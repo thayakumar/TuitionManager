@@ -40,5 +40,8 @@ office-editor/node_modules/
 graphify-out/cache/
 graphify-out/.graphify_python
 graphify-out/.graphify_root
+graphify-out/.graphify_build_state.json
+graphify-out/.rebuild.lock
 .claude/settings.json
+
 

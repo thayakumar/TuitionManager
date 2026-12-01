@@ -2052,10 +2052,10 @@
     "semantic_hash": "dd6c0bb00ea9704868fde7833c7d6c52"
   },
   "CLAUDE.md": {
-    "mtime": 1795691293.6578286,
-    "seen": 1795788799.9469113,
-    "ast_hash": "7c3fc0da56b421cc1a43b5f73314ea99",
-    "semantic_hash": "7c3fc0da56b421cc1a43b5f73314ea99"
+    "mtime": 1795788800.147318,
+    "seen": 1796137028.295055,
+    "ast_hash": "538a17fc79651347daa0f2102f5279b3",
+    "semantic_hash": ""
   },
   "GLOSSARY.md": {
     "mtime": 1795691293.6578286,
@@ -2128,5 +2128,17 @@
     "seen": 1795788799.946937,
     "ast_hash": "59f9cfee2475f4ae0d139aee01ca3f79",
     "semantic_hash": "59f9cfee2475f4ae0d139aee01ca3f79"
+  },
+  "office-editor/package-lock.json": {
+    "mtime": 1795691293.7110424,
+    "seen": 1796137028.295094,
+    "ast_hash": "9b81dd7512f40f13d7c1a8cbee521313",
+    "semantic_hash": ""
+  },
+  "package-lock.json": {
+    "mtime": 1795701815.35877,
+    "seen": 1796137028.2950969,
+    "ast_hash": "b3be5154416c78a756585c8d6f5615cb",
+    "semantic_hash": ""
   }
 }
