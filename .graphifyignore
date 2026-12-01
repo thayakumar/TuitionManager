@@ -1,0 +1,19 @@
+# Historical audit artifacts & screenshots (noise for live codebase retrieval)
+.audit/
+.agents/
+
+# Third-party vendored browser bundles & font licenses
+public/vendor/
+office-editor/vendor/
+styles/SHADCN-LICENSE.md
+
+# Generated static assets, icons & test binary fixtures
+public/teacher-guides/
+public/*.png
+public/*.svg
+public/*.ico
+tests/fixtures/
+
+# NPM lockfiles
+package-lock.json
+office-editor/package-lock.json
