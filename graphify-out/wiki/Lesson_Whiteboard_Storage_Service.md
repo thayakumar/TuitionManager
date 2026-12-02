@@ -28,18 +28,18 @@
 
 ## Relationships
 
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (4 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (2 shared connections)
-- [Storage Secrets & Chunked Uploads](Storage_Secrets_&_Chunked_Uploads.md) (2 shared connections)
-- [Scoped File Byte-Stream Route](Scoped_File_Byte-Stream_Route.md) (2 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (2 shared connections)
-- [Classroom Post Validation & Mutations](Classroom_Post_Validation_&_Mutations.md) (1 shared connections)
-- [Class & Invoice Detail Pages](Class_&_Invoice_Detail_Pages.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (1 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (1 shared connections)
 - [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (1 shared connections)
-- [Core Mutations & Grading Actions](Core_Mutations_&_Grading_Actions.md) (1 shared connections)
-- [System Capabilities & Office Docs](System_Capabilities_&_Office_Docs.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 

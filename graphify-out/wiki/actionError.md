@@ -2,7 +2,7 @@
 
 > God node · 83 connections · `lib/action-errors.ts`
 
-**Community:** [Error Boundary & Classroom Reordering](Error_Boundary_&_Classroom_Reordering.md)
+**Community:** [Community 17](Community_17.md)
 
 ## Connections by Relation
 

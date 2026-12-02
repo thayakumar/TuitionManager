@@ -24,11 +24,11 @@
 ## Relationships
 
 - [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
+- [Core React & Calendar Packages](Core_React_&_Calendar_Packages.md) (1 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [Financial Billing Calculations Tests](Financial_Billing_Calculations_Tests.md) (1 shared connections)
-- [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (1 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (1 shared connections)
 
 ## Source Files
 

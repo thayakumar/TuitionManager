@@ -12,6 +12,7 @@ const PUBLIC_PATHS = [
   "/_next/",
   "/vendor/excaliflow/",
   "/office-editor/",
+  "/quest-map/",
   "/favicon.ico",
   "/favicon.svg",
   "/apple-touch-icon.png",

@@ -1,6 +1,6 @@
 # KSSM Tingkatan 1 Curriculum Bank
 
-> 43 nodes
+> 44 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **ch4a.ts** (5 connections) — `lib/review/content/form1/ch4a.ts`
 - **ch4b.ts** (5 connections) — `lib/review/content/form1/ch4b.ts`
 - **ch4c.ts** (5 connections) — `lib/review/content/form1/ch4c.ts`
+- **Confidence** (4 connections) — `lib/review/types.ts`
 - **Chapter** (3 connections) — `lib/review/types.ts`
 - **findChapter()** (3 connections) — `lib/review/curriculum.ts`
 - **itemIndex()** (3 connections) — `lib/review/curriculum.ts`
@@ -28,16 +29,15 @@
 - **ItemBase** (1 connections) — `lib/review/types.ts`
 - **MatchItem** (1 connections) — `lib/review/types.ts`
 - **McqItem** (1 connections) — `lib/review/types.ts`
-- **MultiItem** (1 connections) — `lib/review/types.ts`
-- *... and 18 more nodes in this community*
+- *... and 19 more nodes in this community*
 
 ## Relationships
 
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (16 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (12 shared connections)
-- [3D Review Quest Game UI](3D_Review_Quest_Game_UI.md) (6 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (17 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (14 shared connections)
 - [Review Game Modes & Timing](Review_Game_Modes_&_Timing.md) (5 shared connections)
-- [Question Bank Studio Manager](Question_Bank_Studio_Manager.md) (1 shared connections)
+- [3D Review Quest Game UI](3D_Review_Quest_Game_UI.md) (5 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (1 shared connections)
 - [Teacher Learner Intelligence Analytics](Teacher_Learner_Intelligence_Analytics.md) (1 shared connections)
 
 ## Source Files
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 104 (100%)
+- EXTRACTED: 107 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

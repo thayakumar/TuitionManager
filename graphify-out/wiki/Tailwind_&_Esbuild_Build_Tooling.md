@@ -27,7 +27,7 @@
 ## Relationships
 
 - [Core React & Calendar Packages](Core_React_&_Calendar_Packages.md) (10 shared connections)
-- [MCP App Bundler & Outbox Tests](MCP_App_Bundler_&_Outbox_Tests.md) (1 shared connections)
+- [Community 66](Community_66.md) (1 shared connections)
 
 ## Source Files
 

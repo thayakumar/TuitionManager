@@ -9,6 +9,7 @@ styles/SHADCN-LICENSE.md
 
 # Generated static assets, icons & test binary fixtures
 public/teacher-guides/
+public/quest-map/
 public/*.png
 public/*.svg
 public/*.ico

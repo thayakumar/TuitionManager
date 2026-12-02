@@ -1970,106 +1970,295 @@ aside nav a[aria-current="page"]::before,
 }
 
 /* ==========================================================================
-   Review Quest — 3D Adventure Map, Biome Trail & Tactile Game Controls
+   Review Quest — 3D Tropical Archipelago Map, Sandy Islets & Cylindrical Pucks
    ========================================================================== */
 
-/* Tropical ocean & sunlit shore world canvas (like image.png) */
-.quest-world-stage {
+.quest-ocean-stage {
   position: relative;
   overflow: hidden;
-  border-radius: 22px;
+  border-radius: 28px;
   padding: 20px;
-  background:
-    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.45) 0%, transparent 48%),
-    linear-gradient(180deg, #38bdf8 0%, #06b6d4 44%, #22d3ee 68%, #fde68a 86%, #fcd34d 100%);
-  box-shadow: 0 14px 32px rgba(14, 90, 111, 0.22);
+  background-color: #1696d4;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 42%, rgba(72, 220, 255, 0.34) 0%, transparent 70%),
+    url("/quest-map/ocean-bg.webp"),
+    linear-gradient(180deg, #27bae9 0%, #1594d3 54%, #0c6db0 100%);
+  background-size: 100% 100%, cover, 100% 100%;
+  background-position: center, center top, center;
+  box-shadow:
+    0 22px 48px rgba(7, 56, 99, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -10px 26px rgba(6, 52, 94, 0.28);
+  color: #0f2942;
 }
 
-/* 3D Bevelled Terracotta & Parchment Map Board */
+.quest-ocean-stage ::selection {
+  background: #ffd43b;
+  color: #4a1800;
+}
+
+.quest-ocean-caustics {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 22% 28%, rgba(255, 255, 255, 0.18) 0%, transparent 26%),
+    radial-gradient(circle at 76% 36%, rgba(165, 243, 252, 0.22) 0%, transparent 30%),
+    radial-gradient(circle at 48% 74%, rgba(255, 255, 255, 0.15) 0%, transparent 28%);
+  animation: quest-caustic-drift 9s ease-in-out infinite alternate;
+}
+
+.quest-font-block {
+  font-family: var(--font-quest-display), var(--font-display), sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Chiseled 3D Golden-Amber Block Title (matches QUEST / GET in reference art) */
+.quest-title-gold {
+  font-family: var(--font-quest-display), var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+  color: #ffd829;
+  -webkit-text-stroke: 2px #8a2800;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #d95300,
+    0 4px 0 #b83b00,
+    0 6px 0 #7d2200,
+    0 11px 18px rgba(7, 50, 89, 0.42);
+}
+
+/* Sculpted 3D Jungle-Emerald Subtitle (matches MAP & PROPS / READY GAME MAP) */
+.quest-title-jungle {
+  font-family: var(--font-quest-display), var(--font-display), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.04;
+  color: #8ce639;
+  -webkit-text-stroke: 1.8px #23590a;
+  paint-order: stroke fill;
+  text-shadow:
+    0 2px 0 #469c18,
+    0 4px 0 #2b6e0c,
+    0 8px 14px rgba(7, 50, 89, 0.38);
+}
+
+/* Deep Ocean HUD Capsule */
+.quest-hud-pill {
+  border-radius: 999px;
+  border: 2px solid rgba(196, 244, 255, 0.62);
+  background: linear-gradient(180deg, rgba(9, 69, 115, 0.78) 0%, rgba(6, 46, 82, 0.86) 100%);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow:
+    0 8px 18px rgba(5, 42, 76, 0.28),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.35);
+}
+
+/* Sunlit Sandstone & Timber Game Board (for GamePlayer arena & empty states) */
 .quest-parchment-board {
   position: relative;
   border-radius: 22px;
-  border: 6px solid #9a3e1a;
+  border: 4px solid #d4944e;
   background:
-    radial-gradient(circle at 50% 45%, #fff9eb 0%, #f8e6c1 72%, #ecd09c 100%);
+    radial-gradient(circle at 50% 35%, #fffef9 0%, #fdf3da 74%, #f6e2b5 100%);
   box-shadow:
-    0 10px 0 #69270e,
-    0 20px 34px rgba(69, 26, 3, 0.34),
-    inset 0 2px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -8px 20px rgba(154, 62, 26, 0.18);
+    0 8px 0 #9c5b21,
+    0 20px 36px rgba(7, 52, 92, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
 }
 
-/* 3D Green-Gold Ribbon Title Banner crowning the Map Board */
-.quest-ribbon-banner {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 9px 26px;
-  border-radius: 999px;
-  border: 3px solid #3f6212;
-  background: linear-gradient(180deg, #a3e635 0%, #65a30d 100%);
-  color: #ffffff;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  text-shadow: 0 2px 0 #365314;
-  box-shadow:
-    0 5px 0 #365314,
-    0 10px 18px rgba(54, 83, 20, 0.32),
-    inset 0 2px 0 rgba(255, 255, 255, 0.55);
-}
-
-/* 3D Hanging Wooden Signboard Plaque for Chapter Trail (like image_2.png) */
+/* 3D Tropical Driftwood & Gold Signboard Header */
 .quest-wood-signboard {
   position: relative;
   border-radius: 22px;
-  border: 5px solid #5c280e;
-  background: linear-gradient(180deg, #b8622f 0%, #8f461d 55%, #743513 100%);
+  border: 3.5px solid #6b3010;
+  background: linear-gradient(180deg, #b86630 0%, #8f481b 56%, #703410 100%);
   color: #fffbeb;
   box-shadow:
-    0 8px 0 #451a03,
-    0 16px 28px rgba(69, 26, 3, 0.3),
-    inset 0 3px 0 rgba(255, 224, 178, 0.45);
+    0 7px 0 #471d05,
+    0 16px 28px rgba(6, 48, 86, 0.32),
+    inset 0 2.5px 0 rgba(255, 228, 186, 0.48);
 }
 
-/* Tactile 3D Island Station Card on the Parchment Map */
-.quest-station-card {
+/* Floating 3D Island Station Plaque on the Archipelago Ocean */
+.quest-island-plaque {
   position: relative;
   border-radius: 18px;
-  border: 3px solid #c2783e;
-  background: linear-gradient(180deg, #fffdf7 0%, #fff4dc 100%);
+  border: 3px solid #dfa35c;
+  background: linear-gradient(180deg, #fffef9 0%, #fef1d1 100%);
   box-shadow:
-    0 7px 0 #9a5220,
-    0 14px 24px rgba(120, 53, 15, 0.18);
+    0 6px 0 #a86628,
+    0 14px 26px rgba(6, 52, 94, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.9);
   transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 150ms ease;
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 180ms ease;
 }
 
-.quest-station-card:hover:not(:disabled) {
+.quest-island-card:hover .quest-island-plaque {
+  transform: translate3d(0, -3px, 0);
+  border-color: #ff5c82;
+  box-shadow:
+    0 9px 0 #a86628,
+    0 20px 32px rgba(6, 52, 94, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+.quest-island-card:active .quest-island-plaque {
+  transform: translate3d(0, 2px, 0);
+  box-shadow:
+    0 3px 0 #a86628,
+    0 8px 16px rgba(6, 52, 94, 0.26);
+}
+
+/* ==========================================================================
+   Exact 2-Tier 3D Cylindrical Level Pucks (matches image_2.png & image_3.png)
+   Outer icy-cyan circular rim + raised glossy Purple / Coral-Red / Slate cylinder
+   ========================================================================== */
+.quest-puck-saucer {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 5px;
+  background: linear-gradient(180deg, #e6faff 0%, #a6e7fc 58%, #6ac0e0 100%);
+  box-shadow:
+    0 5px 0 #3f93b5,
+    0 11px 18px rgba(78, 52, 14, 0.34),
+    inset 0 2px 0 rgba(255, 255, 255, 0.92);
+  transition:
+    transform 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quest-puck-cap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
   transform: translate3d(0, -4px, 0);
-  border-color: #d94625;
-  box-shadow:
-    0 11px 0 #9a5220,
-    0 20px 30px rgba(120, 53, 15, 0.25);
+  transition:
+    transform 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 130ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 130ms ease;
 }
 
-.quest-station-card:active:not(:disabled) {
-  transform: translate3d(0, 4px, 0);
+/* Completed / Mastered — Vibrant Royal-Violet Purple (Pucks 1–5 in image_2.png) */
+.quest-puck-cap-purple {
+  border: 2px solid #dfadff;
+  background: radial-gradient(circle at 36% 26%, #d08bff 0%, #9f3cff 56%, #7d1fe8 100%);
   box-shadow:
-    0 3px 0 #9a5220,
-    0 6px 12px rgba(120, 53, 15, 0.2);
+    0 6px 0 #560eb5,
+    0 8px 12px rgba(58, 10, 122, 0.35),
+    inset 0 3px 3px rgba(255, 255, 255, 0.48);
 }
 
-/* Tactile 3D Raised Stepping-Stone / Arcade Button (for trail checkpoints & game choices!) */
+/* Unlocked Active / Boss Challenge — Juicy Coral-Magenta-Red (Pucks 11–14 in image_2.png) */
+.quest-puck-cap-coral {
+  border: 2px solid #ffb3c6;
+  background: radial-gradient(circle at 36% 26%, #ff7a9e 0%, #f53565 56%, #d41647 100%);
+  box-shadow:
+    0 6px 0 #960a30,
+    0 8px 14px rgba(132, 10, 44, 0.38),
+    inset 0 3px 3px rgba(255, 255, 255, 0.52);
+}
+
+/* Locked — Cool Sculpted Slate-Stone (Pucks 6–10 in image_2.png) */
+.quest-puck-cap-locked {
+  border: 2px solid #b4bac2;
+  background: radial-gradient(circle at 36% 26%, #9aa0a8 0%, #737880 58%, #585d64 100%);
+  box-shadow:
+    0 6px 0 #3c4046,
+    0 7px 10px rgba(30, 35, 42, 0.28),
+    inset 0 2.5px 2px rgba(255, 255, 255, 0.34);
+}
+
+.quest-step-node:hover:not(:disabled) .quest-puck-cap {
+  transform: translate3d(0, -7px, 0);
+  filter: brightness(1.05);
+}
+
+.quest-step-node:hover:not(:disabled) .quest-puck-cap-purple {
+  box-shadow:
+    0 9px 0 #560eb5,
+    0 12px 18px rgba(58, 10, 122, 0.42),
+    inset 0 3px 3px rgba(255, 255, 255, 0.55);
+}
+
+.quest-step-node:hover:not(:disabled) .quest-puck-cap-coral {
+  box-shadow:
+    0 9px 0 #960a30,
+    0 12px 18px rgba(132, 10, 44, 0.45),
+    inset 0 3px 3px rgba(255, 255, 255, 0.58);
+}
+
+.quest-step-node:active:not(:disabled) .quest-puck-cap {
+  transform: translate3d(0, -1px, 0);
+}
+
+.quest-step-node:active:not(:disabled) .quest-puck-cap-purple {
+  box-shadow:
+    0 3px 0 #560eb5,
+    inset 0 2px 2px rgba(255, 255, 255, 0.42);
+}
+
+.quest-step-node:active:not(:disabled) .quest-puck-cap-coral {
+  box-shadow:
+    0 3px 0 #960a30,
+    inset 0 2px 2px rgba(255, 255, 255, 0.45);
+}
+
+/* Chunky 3D Extruded White Numerals on Level Pucks */
+.quest-puck-num {
+  font-family: var(--font-quest-display), var(--font-display), sans-serif;
+  color: #ffffff;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  paint-order: stroke fill;
+}
+
+.quest-puck-num-purple {
+  -webkit-text-stroke: 2px #4a0b9e;
+  text-shadow: 0 2px 0 #3b077d, 0 4px 6px rgba(34, 4, 74, 0.35);
+}
+
+.quest-puck-num-coral {
+  -webkit-text-stroke: 2px #840829;
+  text-shadow: 0 2px 0 #66041e, 0 4px 6px rgba(77, 4, 24, 0.38);
+}
+
+.quest-puck-num-locked {
+  color: #eef2f6;
+  -webkit-text-stroke: 1.8px #34383e;
+  text-shadow: 0 2px 0 #272a2f;
+}
+
+/* Pulsing Sunlit Ring for the Active Next Stepping-Stone */
+.quest-puck-current-ring {
+  box-shadow:
+    0 5px 0 #3f93b5,
+    0 0 0 5px rgba(255, 230, 102, 0.72),
+    0 14px 24px rgba(132, 10, 44, 0.38),
+    inset 0 2px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* Tactile 3D Arcade / Game Buttons (for GamePlayer & CTAs) */
 .quest-3d-btn {
   position: relative;
   border-radius: 16px;
   border: 2.5px solid #cbd5e1;
   background: #ffffff;
-  box-shadow: 0 5px 0 #cbd5e1;
+  box-shadow:
+    0 5px 0 #b8c4d4,
+    0 10px 18px rgba(15, 41, 66, 0.12);
   transition:
     transform 120ms cubic-bezier(0.22, 1, 0.36, 1),
     box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -2079,73 +2268,89 @@ aside nav a[aria-current="page"]::before,
 
 .quest-3d-btn:hover:not(:disabled) {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 7px 0 #94a3b8;
+  box-shadow:
+    0 7px 0 #94a3b8,
+    0 14px 22px rgba(15, 41, 66, 0.16);
 }
 
 .quest-3d-btn:active:not(:disabled) {
   transform: translate3d(0, 3px, 0);
-  box-shadow: 0 2px 0 #94a3b8;
+  box-shadow:
+    0 2px 0 #94a3b8,
+    0 5px 10px rgba(15, 41, 66, 0.12);
 }
 
+/* Juicy Coral-Red Primary CTA (matches coral pucks in reference art) */
 .quest-3d-btn-primary {
-  border-color: #9a2c1d;
-  background: linear-gradient(180deg, #ea580c 0%, #d93624 100%);
+  border-color: #ff9eb5;
+  background: linear-gradient(180deg, #ff5e86 0%, #ef2d5e 58%, #d41647 100%);
   color: #ffffff;
-  box-shadow: 0 5px 0 #881f14;
+  box-shadow:
+    0 5px 0 #940a2f,
+    0 12px 20px rgba(148, 10, 47, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
 }
 
 .quest-3d-btn-primary:hover:not(:disabled) {
   transform: translate3d(0, -2px, 0);
-  box-shadow: 0 7px 0 #881f14;
+  box-shadow:
+    0 7px 0 #940a2f,
+    0 16px 24px rgba(148, 10, 47, 0.36),
+    inset 0 2px 0 rgba(255, 255, 255, 0.5);
 }
 
 .quest-3d-btn-primary:active:not(:disabled) {
   transform: translate3d(0, 3px, 0);
-  box-shadow: 0 2px 0 #881f14;
+  box-shadow:
+    0 2px 0 #940a2f,
+    0 6px 12px rgba(148, 10, 47, 0.25);
 }
 
+/* Royal-Purple 3D Button (matches purple pucks in reference art) */
+.quest-3d-btn-purple {
+  border-color: #dfadff;
+  background: linear-gradient(180deg, #b862ff 0%, #9430f5 58%, #791be0 100%);
+  color: #ffffff;
+  box-shadow:
+    0 5px 0 #530cad,
+    0 12px 20px rgba(83, 12, 173, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
+}
+
+/* Lush Jungle-Emerald 3D Button (matches MAP & PROPS green) */
 .quest-3d-btn-emerald {
-  border-color: #15803d;
-  background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+  border-color: #b7f56b;
+  background: linear-gradient(180deg, #7ad92b 0%, #52af16 58%, #3c8c0d 100%);
   color: #ffffff;
-  box-shadow: 0 5px 0 #14532d;
+  box-shadow:
+    0 5px 0 #245c07,
+    0 12px 20px rgba(36, 92, 7, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.42);
 }
 
+/* Chiseled Sunlit Gold 3D Button (matches QUEST gold) */
 .quest-3d-btn-gold {
-  border-color: #b45309;
-  background: linear-gradient(180deg, #fde047 0%, #f59e0b 100%);
-  color: #451a03;
-  box-shadow: 0 5px 0 #92400e;
-}
-
-/* 3D Round Stepping-Stone Puck on the Chapter Path */
-.quest-puck-open {
-  border: 3px solid #15803d;
-  background: radial-gradient(circle at 35% 28%, #86efac 0%, #22c55e 55%, #16a34a 100%);
-  color: #ffffff;
+  border-color: #fff08a;
+  background: linear-gradient(180deg, #ffe247 0%, #ffb703 60%, #ee8500 100%);
+  color: #4a1900;
   box-shadow:
-    0 6px 0 #14532d,
-    0 10px 18px rgba(20, 83, 45, 0.28);
-}
-
-.quest-puck-current {
-  border: 3px solid #b45309;
-  background: radial-gradient(circle at 35% 28%, #fef08a 0%, #f59e0b 60%, #d97706 100%);
-  color: #451a03;
-  box-shadow:
-    0 6px 0 #78350f,
-    0 0 0 6px rgba(251, 191, 36, 0.38),
-    0 12px 22px rgba(120, 53, 15, 0.32);
-}
-
-.quest-puck-locked {
-  border: 3px solid #57534e;
-  background: radial-gradient(circle at 35% 28%, #d6d3d1 0%, #a8a29e 65%, #78716c 100%);
-  color: #44403c;
-  box-shadow: 0 5px 0 #44403c;
+    0 5px 0 #a34100,
+    0 10px 18px rgba(120, 48, 0, 0.25),
+    inset 0 2px 0 rgba(255, 255, 255, 0.65);
 }
 
 /* Gentle 3D Animations */
+@keyframes quest-caustic-drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.82;
+  }
+  100% {
+    transform: translate3d(10px, -8px, 0) scale(1.03);
+    opacity: 1;
+  }
+}
+
 @keyframes quest-bob {
   0%,
   100% {
@@ -2156,13 +2361,23 @@ aside nav a[aria-current="page"]::before,
   }
 }
 
+@keyframes quest-boat-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-1.5deg);
+  }
+  50% {
+    transform: translate3d(4px, -5px, 0) rotate(1.8deg);
+  }
+}
+
 @keyframes quest-pin-bounce {
   0%,
   100% {
     transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(0, -7px, 0);
+    transform: translate3d(0, -6px, 0);
   }
 }
 
@@ -2193,7 +2408,11 @@ aside nav a[aria-current="page"]::before,
 }
 
 .quest-island-bob {
-  animation: quest-bob 3.6s ease-in-out infinite;
+  animation: quest-bob 4.2s ease-in-out infinite;
+}
+
+.quest-boat-bob {
+  animation: quest-boat-sway 4.6s ease-in-out infinite;
 }
 
 .quest-float-gentle {
@@ -2219,7 +2438,9 @@ aside nav a[aria-current="page"]::before,
   }
   .workspace-page,
   .skeleton-block,
+  .quest-ocean-caustics,
   .quest-island-bob,
+  .quest-boat-bob,
   .quest-float-gentle,
   .quest-pin-marker,
   .quest-star-pop,
@@ -2238,8 +2459,10 @@ aside nav a[aria-current="page"]::before,
   .sidebar-nav a:active,
   .directory-quick-action:hover,
   .directory-quick-action:active,
-  .quest-station-card:hover:not(:disabled),
-  .quest-station-card:active:not(:disabled),
+  .quest-island-card:hover .quest-island-plaque,
+  .quest-island-card:active .quest-island-plaque,
+  .quest-step-node:hover:not(:disabled) .quest-puck-cap,
+  .quest-step-node:active:not(:disabled) .quest-puck-cap,
   .quest-3d-btn:hover:not(:disabled),
   .quest-3d-btn:active:not(:disabled),
   .quest-3d-btn-primary:hover:not(:disabled),

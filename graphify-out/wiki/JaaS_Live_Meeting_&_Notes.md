@@ -31,17 +31,17 @@
 ## Relationships
 
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
-- [Scoped File Byte-Stream Route](Scoped_File_Byte-Stream_Route.md) (2 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
-- [Classroom Domain Types & Views](Classroom_Domain_Types_&_Views.md) (2 shared connections)
 - [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (1 shared connections)
-- [Student Records & KL Formatting](Student_Records_&_KL_Formatting.md) (1 shared connections)
-- [Scheduling & Billing Action Dialogs](Scheduling_&_Billing_Action_Dialogs.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
 - [Core Mutations & Grading Actions](Core_Mutations_&_Grading_Actions.md) (1 shared connections)
-- [Error Boundary & Classroom Reordering](Error_Boundary_&_Classroom_Reordering.md) (1 shared connections)
-- [Storage Secrets & Chunked Uploads](Storage_Secrets_&_Chunked_Uploads.md) (1 shared connections)
-- [Class & Invoice Detail Pages](Class_&_Invoice_Detail_Pages.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (1 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (1 shared connections)
+- [Community 11](Community_11.md) (1 shared connections)
 
 ## Source Files
 

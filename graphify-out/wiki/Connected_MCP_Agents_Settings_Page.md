@@ -14,8 +14,8 @@
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (6 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 - [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (2 shared connections)
-- [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (2 shared connections)
-- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (1 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,8 +1,9 @@
 "use client";
 
+import { LoaderCircle, Lock } from "lucide-react";
 import type { ThemeId } from "@/lib/review/types";
 
-/** 3D Glossy bevelled star (earned = bright gold with specular facet; empty = carved bronze/stone socket). */
+/** 3D Glossy bevelled star (earned = sunlit gold with specular facet; empty = carved pearl-stone socket). */
 export function Star3D({
   filled,
   size = 22,
@@ -23,26 +24,23 @@ export function Star3D({
       className={pop && filled ? "quest-star-pop" : undefined}
       style={pop && filled ? { animationDelay: `${delayMs}ms` } : undefined}
     >
-      {/* 3D Extruded Bottom Rim */}
       <path
         d="M18 4.5l4.2 8.5 9.4 1.4-6.8 6.6 1.6 9.3L18 25.9l-8.4 4.4 1.6-9.3-6.8-6.6 9.4-1.4z"
-        transform="translate(0, 2.4)"
-        fill={filled ? "#b45309" : "#78695e"}
+        transform="translate(0, 2.5)"
+        fill={filled ? "#b44300" : "#64748b"}
       />
-      {/* Main Star Body */}
       <path
         d="M18 3.2l4.3 8.7 9.6 1.4-6.9 6.7 1.6 9.5L18 25l-8.6 4.5 1.6-9.5-6.9-6.7 9.6-1.4z"
-        fill={filled ? "#fbbf24" : "#cfc2b4"}
-        stroke={filled ? "#92400e" : "#857568"}
-        strokeWidth="1.6"
+        fill={filled ? "#ffd426" : "#cbd5e1"}
+        stroke={filled ? "#8a2c00" : "#64748b"}
+        strokeWidth="1.7"
         strokeLinejoin="round"
       />
-      {/* Specular Top Highlight */}
       {filled && (
         <path
           d="M18 5.8l3.1 6.4 6.8 1-5 4.8-4.9-2.5-5 2.5-5-4.8 6.9-1z"
-          fill="#fef08a"
-          opacity="0.72"
+          fill="#fff59d"
+          opacity="0.78"
         />
       )}
     </svg>
@@ -61,13 +59,18 @@ export function StarTrio3D({
   return (
     <span
       className="inline-flex items-end gap-0.5"
-      aria-label={`${stars} out of 3 stars`}
+      aria-label={`${stars} daripada 3 bintang`}
     >
       <span className="translate-y-0.5">
         <Star3D filled={stars >= 1} size={size} delayMs={40} pop={pop} />
       </span>
       <span className="-translate-y-0.5">
-        <Star3D filled={stars >= 2} size={Math.round(size * 1.16)} delayMs={140} pop={pop} />
+        <Star3D
+          filled={stars >= 2}
+          size={Math.round(size * 1.16)}
+          delayMs={140}
+          pop={pop}
+        />
       </span>
       <span className="translate-y-0.5">
         <Star3D filled={stars >= 3} size={size} delayMs={240} pop={pop} />
@@ -76,26 +79,96 @@ export function StarTrio3D({
   );
 }
 
-/** Faceted 3D Turquoise Diamond Gem for XP / Mastery HUD (matches top-right of image.png). */
+/** Faceted 3D Turquoise Diamond Gem for XP / Mastery HUD. */
 export function Gem3D({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 36 36" aria-hidden="true">
       <polygon
         points="10,5 26,5 33,14 18,33 3,14"
-        fill="#06b6d4"
-        stroke="#0e4f63"
+        fill="#22d3ee"
+        stroke="#0c4a6e"
         strokeWidth="1.8"
         strokeLinejoin="round"
       />
-      <polygon points="10,5 26,5 22,14 14,14" fill="#a5f3fc" />
-      <polygon points="3,14 14,14 18,33" fill="#0891b2" />
-      <polygon points="22,14 33,14 18,33" fill="#155e75" opacity="0.65" />
-      <polygon points="14,14 22,14 18,33" fill="#22d3ee" />
+      <polygon points="10,5 26,5 22,14 14,14" fill="#cffafe" />
+      <polygon points="3,14 14,14 18,33" fill="#06b6d4" />
+      <polygon points="22,14 33,14 18,33" fill="#0369a1" opacity="0.72" />
+      <polygon points="14,14 22,14 18,33" fill="#67e8f9" />
     </svg>
   );
 }
 
-/** 3D Treasure Chest for Section Boss Checkpoints (matches bottom chest in image_2.png). */
+/**
+ * 2-Tier 3D Cylindrical Level Button on Icy-Cyan Saucer Rim
+ * Modeled directly after the 3 puck states in image_2.png & image_3.png:
+ * - "purple": completed / passed checkpoint
+ * - "coral": unlocked active / boss checkpoint
+ * - "locked": locked checkpoint
+ */
+export function LevelPuck3D({
+  number,
+  variant,
+  isCurrent = false,
+  loading = false,
+  size = "md",
+}: {
+  number: number | string;
+  variant: "purple" | "coral" | "locked";
+  isCurrent?: boolean;
+  loading?: boolean;
+  size?: "sm" | "md" | "lg";
+}) {
+  const dims =
+    size === "lg"
+      ? "h-18 w-20 text-2xl"
+      : size === "sm"
+        ? "h-11 w-12 text-base"
+        : "h-15 w-17 text-xl sm:h-16 sm:w-18 sm:text-2xl";
+
+  const capClass =
+    variant === "purple"
+      ? "quest-puck-cap-purple"
+      : variant === "coral"
+        ? "quest-puck-cap-coral"
+        : "quest-puck-cap-locked";
+
+  const numClass =
+    variant === "purple"
+      ? "quest-puck-num-purple"
+      : variant === "coral"
+        ? "quest-puck-num-coral"
+        : "quest-puck-num-locked";
+
+  return (
+    <span
+      className={`quest-puck-saucer select-none ${dims} ${
+        isCurrent ? "quest-puck-current-ring" : ""
+      }`}
+    >
+      <span className={`quest-puck-cap ${capClass}`}>
+        {loading ? (
+          <LoaderCircle
+            size={size === "sm" ? 16 : 22}
+            className="animate-spin text-white"
+            aria-hidden="true"
+          />
+        ) : (
+          <span className={`quest-puck-num ${numClass}`}>{number}</span>
+        )}
+      </span>
+      {variant === "locked" && (
+        <span
+          aria-hidden="true"
+          className="absolute -right-1 -bottom-1 inline-flex size-5 items-center justify-center rounded-full border border-white/80 bg-slate-700 text-white shadow-xs"
+        >
+          <Lock size={10} />
+        </span>
+      )}
+    </span>
+  );
+}
+
+/** 3D Treasure Chest for Section Boss Checkpoints. */
 export function TreasureChest3D({
   state,
   size = 56,
@@ -112,27 +185,22 @@ export function TreasureChest3D({
       aria-hidden="true"
       className={state === "ready" ? "quest-float-gentle" : undefined}
     >
-      {/* Drop Shadow */}
-      <ellipse cx="32" cy="57" rx="22" ry="4.5" fill="rgba(0,0,0,0.22)" />
-
-      {/* Base Wooden Box */}
+      <ellipse cx="32" cy="57" rx="22" ry="4.5" fill="rgba(15,41,66,0.24)" />
       <rect
         x="10"
         y="30"
         width="44"
         height="24"
         rx="4"
-        fill={muted ? "#78716c" : "#9a3412"}
+        fill={muted ? "#78716c" : "#a13b12"}
         stroke={muted ? "#44403c" : "#5c1d0c"}
         strokeWidth="2.4"
       />
-      {/* Gold Vertical Straps */}
-      <rect x="16" y="30" width="6" height="24" fill={muted ? "#a8a29e" : "#fbbf24"} />
-      <rect x="42" y="30" width="6" height="24" fill={muted ? "#a8a29e" : "#fbbf24"} />
+      <rect x="16" y="30" width="6" height="24" fill={muted ? "#a8a29e" : "#ffd426"} />
+      <rect x="42" y="30" width="6" height="24" fill={muted ? "#a8a29e" : "#ffd426"} />
 
       {state === "opened" ? (
         <>
-          {/* Tilted Open Lid + Overflowing Gold & Cyan Gems! */}
           <path
             d="M10 26 C10 14, 54 14, 54 26 Z"
             transform="translate(0, -6)"
@@ -143,25 +211,27 @@ export function TreasureChest3D({
           <circle cx="23" cy="29" r="5" fill="#fde047" stroke="#ca8a04" strokeWidth="1.4" />
           <circle cx="31" cy="27" r="5.5" fill="#facc15" stroke="#ca8a04" strokeWidth="1.4" />
           <circle cx="40" cy="29" r="4.8" fill="#fde047" stroke="#ca8a04" strokeWidth="1.4" />
-          <polygon points="28,22 35,22 37,27 31.5,33 26,27" fill="#22d3ee" stroke="#0e7490" strokeWidth="1.2" />
-          {/* Sparkles */}
+          <polygon
+            points="28,22 35,22 37,27 31.5,33 26,27"
+            fill="#22d3ee"
+            stroke="#0e7490"
+            strokeWidth="1.2"
+          />
           <circle cx="16" cy="14" r="2.2" fill="#fef08a" />
           <circle cx="49" cy="15" r="2" fill="#fef08a" />
         </>
       ) : (
         <>
-          {/* Curved Closed Lid */}
           <path
             d="M9 31 C9 16, 55 16, 55 31 Z"
-            fill={muted ? "#8c857f" : "#c2410c"}
+            fill={muted ? "#8c857f" : "#cc4410"}
             stroke={muted ? "#44403c" : "#5c1d0c"}
             strokeWidth="2.4"
           />
           <path
             d="M16 31 L16 20 L22 19 L22 31 Z M42 31 L42 19 L48 20 L48 31 Z"
-            fill={muted ? "#b5afa9" : "#fbbf24"}
+            fill={muted ? "#b5afa9" : "#ffd426"}
           />
-          {/* Gold Rim Band */}
           <rect
             x="9"
             y="29"
@@ -172,7 +242,6 @@ export function TreasureChest3D({
             stroke={muted ? "#44403c" : "#78350f"}
             strokeWidth="1.5"
           />
-          {/* Front Keyhole Clasp */}
           <rect
             x="27"
             y="27"
@@ -190,174 +259,65 @@ export function TreasureChest3D({
   );
 }
 
+const STATION_ISLAND_ASSETS: Record<number, { src: string; alt: string }> = {
+  1: { src: "/quest-map/island-waterfall.webp", alt: "Pulau Air Terjun Tropika" },
+  2: { src: "/quest-map/island-volcano.webp", alt: "Pulau Gunung Berapi" },
+  3: { src: "/quest-map/island-skullcove.webp", alt: "Pulau Teluk Karang" },
+  4: { src: "/quest-map/island-lighthouse.webp", alt: "Pulau Rumah Api" },
+  5: { src: "/quest-map/island-hut.webp", alt: "Pulau Pondok Pantai" },
+  6: { src: "/quest-map/island-twinbay.webp", alt: "Pulau Lagun Kembar" },
+};
+
+const THEME_ISLAND_FALLBACK: Record<ThemeId, string> = {
+  meadow: "/quest-map/island-waterfall.webp",
+  lagoon: "/quest-map/island-skullcove.webp",
+  frost: "/quest-map/island-lighthouse.webp",
+  candy: "/quest-map/island-hut.webp",
+  desert: "/quest-map/island-twinbay.webp",
+  volcano: "/quest-map/island-volcano.webp",
+};
+
 /**
- * Multi-layered 3D Isometric Floating Island Illustration (inspired directly by image.png).
- * Each chapter theme renders its own distinctive miniature 3D world!
+ * Real 3D Sculpted Tropical Island Sprite for Chapter Stations
+ * (replaces flat SVG polygons with high-craft 3D archipelago renders).
  */
 export function IsometricIsland({
   theme,
+  stationNumber,
   locked,
 }: {
   theme: ThemeId;
+  stationNumber?: number;
   locked: boolean;
 }) {
+  const mapped = stationNumber ? STATION_ISLAND_ASSETS[stationNumber] : undefined;
+  const src = mapped?.src ?? THEME_ISLAND_FALLBACK[theme];
+
   return (
-    <svg
-      viewBox="0 0 180 135"
-      className={`h-32 w-40 shrink-0 select-none sm:h-36 sm:w-44 ${
-        locked ? "grayscale-[0.65] opacity-80" : "quest-island-bob"
+    <div
+      className={`relative flex h-44 w-52 shrink-0 select-none items-center justify-center sm:h-52 sm:w-60 ${
+        locked ? "grayscale-[0.55] opacity-85" : "quest-island-bob"
       }`}
       aria-hidden="true"
     >
-      {/* Floating Shadow on Parchment */}
-      <ellipse
-        cx="90"
-        cy="124"
-        rx="54"
-        ry="9"
-        fill="rgba(92, 45, 18, 0.2)"
+      <img
+        src={src}
+        alt=""
+        draggable={false}
+        className="h-full w-full object-contain drop-shadow-[0_14px_18px_rgba(6,52,94,0.34)] transition-transform duration-200 group-hover:scale-[1.04]"
       />
-
-      {/* Common 3D Faceted Cliff Underside */}
-      <polygon
-        points="22,68 90,114 158,68 136,102 90,118 44,102"
-        fill={theme === "frost" ? "#475569" : "#6b3f23"}
-      />
-      <polygon
-        points="22,68 90,94 90,118 44,102"
-        fill={theme === "frost" ? "#64748b" : "#854d2b"}
-      />
-      <polygon
-        points="158,68 90,94 90,118 136,102"
-        fill={theme === "frost" ? "#334155" : "#522f19"}
-      />
-
-      {theme === "meadow" && (
-        <>
-          {/* Lush Emerald Grass Top Plateau */}
-          <polygon
-            points="90,34 160,66 90,96 20,66"
-            fill="#4ade80"
-            stroke="#15803d"
-            strokeWidth="2.2"
-          />
-          <polygon points="90,40 148,66 90,90 32,66" fill="#22c55e" />
-          {/* Sparkling Waterfall Pond */}
-          <ellipse cx="64" cy="70" rx="20" ry="9" fill="#38bdf8" stroke="#0284c7" strokeWidth="1.5" />
-          <path d="M56 72 L52 98 L64 103 L66 74 Z" fill="#7dd3fc" opacity="0.88" />
-          {/* Cozy Timber Study Cabin */}
-          <polygon points="92,42 122,42 122,64 92,64" fill="#fed7aa" stroke="#7c2d12" strokeWidth="1.8" />
-          <polygon points="87,44 107,26 127,44" fill="#ea580c" stroke="#7c2d12" strokeWidth="1.8" />
-          <rect x="103" y="51" width="8" height="13" rx="1.5" fill="#7c2d12" />
-          {/* Lush Round Trees */}
-          <rect x="46" y="45" width="4" height="11" fill="#78350f" />
-          <circle cx="48" cy="41" r="11" fill="#16a34a" />
-          <circle cx="45" cy="38" r="7" fill="#4ade80" />
-          <rect x="131" y="54" width="4" height="10" fill="#78350f" />
-          <circle cx="133" cy="50" r="9" fill="#15803d" />
-        </>
-      )}
-
-      {theme === "lagoon" && (
-        <>
-          {/* Sandy Coral & Turquoise Lagoon Plateau */}
-          <polygon
-            points="90,34 160,66 90,96 20,66"
-            fill="#fde68a"
-            stroke="#b45309"
-            strokeWidth="2.2"
-          />
-          <polygon points="90,44 146,66 90,89 48,68" fill="#22d3ee" />
-          {/* Stone Binary Archway */}
-          <rect x="64" y="34" width="9" height="28" rx="2" fill="#e2e8f0" stroke="#475569" strokeWidth="1.6" />
-          <rect x="94" y="34" width="9" height="28" rx="2" fill="#cbd5e1" stroke="#475569" strokeWidth="1.6" />
-          <rect x="60" y="28" width="47" height="9" rx="2.5" fill="#f1f5f9" stroke="#475569" strokeWidth="1.6" />
-          {/* Glowing Turquoise Crystal Spire */}
-          <polygon points="124,26 134,54 114,54" fill="#06b6d4" stroke="#0e7490" strokeWidth="1.5" />
-          <polygon points="124,26 129,54 119,54" fill="#a5f3fc" />
-          {/* Palm Tree */}
-          <path d="M44 64 Q40 46 47 34" stroke="#92400e" strokeWidth="4.5" fill="none" strokeLinecap="round" />
-          <path d="M47 34 Q32 32 29 41 M47 34 Q60 30 64 39 M47 34 Q46 21 56 23" stroke="#16a34a" strokeWidth="4" fill="none" strokeLinecap="round" />
-        </>
-      )}
-
-      {theme === "frost" && (
-        <>
-          {/* Snow-Capped Glacier Plateau */}
-          <polygon
-            points="90,34 160,66 90,96 20,66"
-            fill="#e0f2fe"
-            stroke="#0284c7"
-            strokeWidth="2.2"
-          />
-          <polygon points="90,40 148,66 90,90 32,66" fill="#f8fafc" />
-          {/* Twin Glacier Mountain Peaks */}
-          <polygon points="62,58 88,18 114,58" fill="#93c5fd" stroke="#1d4ed8" strokeWidth="1.8" />
-          <polygon points="79,32 88,18 97,32 92,36 84,34" fill="#ffffff" />
-          <polygon points="96,64 118,30 140,64" fill="#60a5fa" stroke="#1d4ed8" strokeWidth="1.8" />
-          <polygon points="111,41 118,30 125,41" fill="#ffffff" />
-          {/* Snowy Pine Trees */}
-          <polygon points="48,42 36,64 60,64" fill="#0f766e" />
-          <polygon points="48,33 39,50 57,50" fill="#14b8a6" />
-          <polygon points="48,33 43,42 53,42" fill="#ffffff" />
-          {/* Glowing Amber Lantern */}
-          <circle cx="88" cy="68" r="5" fill="#fbbf24" stroke="#b45309" strokeWidth="1.4" />
-        </>
-      )}
-
-      {(theme === "candy" || theme === "desert" || theme === "volcano") && (
-        <>
-          {/* Warm Amber / Terracotta Workshop Island */}
-          <polygon
-            points="90,34 160,66 90,96 20,66"
-            fill="#fed7aa"
-            stroke="#c2410c"
-            strokeWidth="2.2"
-          />
-          <polygon points="90,40 148,66 90,90 32,66" fill="#ffedd5" />
-          {/* Workshop Bakery / Coding Studio (inspired by center island in image.png!) */}
-          <rect x="66" y="36" width="46" height="28" rx="3" fill="#fde68a" stroke="#9a3412" strokeWidth="1.8" />
-          <polygon points="61,38 89,18 117,38" fill="#d94625" stroke="#7c2d12" strokeWidth="1.8" />
-          {/* Striped Awning */}
-          <rect x="68" y="48" width="22" height="6" rx="1.5" fill="#ef4444" />
-          <rect x="73" y="48" width="4" height="6" fill="#ffffff" />
-          <rect x="81" y="48" width="4" height="6" fill="#ffffff" />
-          {/* Chimney + Beacon */}
-          <rect x="100" y="18" width="8" height="14" rx="1.5" fill="#78350f" />
-          <circle cx="104" cy="13" r="4" fill="#fef08a" stroke="#f59e0b" strokeWidth="1.4" />
-          {/* Warm Trees */}
-          <circle cx="46" cy="54" r="10" fill="#f97316" />
-          <circle cx="132" cy="58" r="9" fill="#22c55e" />
-        </>
-      )}
-
-      {/* 3D Iron & Gold Padlock Shield when Locked */}
       {locked && (
-        <g transform="translate(72, 38)">
-          <rect
-            x="4"
-            y="16"
-            width="28"
-            height="22"
-            rx="5"
-            fill="#44403c"
-            stroke="#fafaf9"
-            strokeWidth="2"
-          />
-          <path
-            d="M10 16 V10 A8 8 0 0 1 26 10 V16"
-            fill="none"
-            stroke="#fafaf9"
-            strokeWidth="3.2"
-          />
-          <circle cx="18" cy="26" r="3" fill="#fbbf24" />
-        </g>
+        <span className="absolute inset-0 flex items-center justify-center">
+          <span className="inline-flex size-11 items-center justify-center rounded-full border-2 border-white/90 bg-slate-800/85 text-amber-300 shadow-lg">
+            <Lock size={20} />
+          </span>
+        </span>
       )}
-    </svg>
+    </div>
   );
 }
 
-/** Friendly Companion Mascot inside the Game Arena (reacts to streaks & answers!). */
+/** Friendly Sea-Captain Explorer Companion inside the Game Arena. */
 export function QuestCompanion({
   mood,
 }: {
@@ -365,38 +325,47 @@ export function QuestCompanion({
 }) {
   const ring =
     mood === "streak"
-      ? "border-amber-400 bg-amber-50"
+      ? "border-amber-300 bg-amber-50/95 text-amber-950"
       : mood === "happy"
-        ? "border-emerald-400 bg-emerald-50"
+        ? "border-lime-400 bg-lime-50/95 text-lime-950"
         : mood === "coach"
-          ? "border-orange-300 bg-orange-50"
-          : "border-[#c98a55] bg-[#fff8ea]";
+          ? "border-pink-300 bg-pink-50/95 text-rose-950"
+          : "border-cyan-200/80 bg-white/95 text-slate-900";
 
   return (
     <div
-      className={`inline-flex items-center gap-2.5 rounded-full border-2 px-3 py-1 shadow-2xs ${ring}`}
+      className={`inline-flex items-center gap-2.5 rounded-full border-2 px-3.5 py-1.5 shadow-sm ${ring}`}
     >
       <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
-        {/* Cute Explorer Bot Helmet */}
-        <circle cx="20" cy="21" r="15" fill="#ea580c" stroke="#7c2d12" strokeWidth="2" />
-        <rect x="9" y="14" width="22" height="13" rx="6" fill="#fef3c7" stroke="#7c2d12" strokeWidth="1.6" />
-        {/* Antenna */}
-        <line x1="20" y1="6" x2="20" y2="2" stroke="#7c2d12" strokeWidth="2.2" />
-        <circle cx="20" cy="2.5" r="2.5" fill={mood === "streak" ? "#fde047" : "#22d3ee"} />
-        {/* Expressive Eyes */}
+        <circle cx="20" cy="21" r="15" fill="#f53565" stroke="#7d0929" strokeWidth="2" />
+        <rect x="9" y="14" width="22" height="13" rx="6" fill="#fffbeb" stroke="#7d0929" strokeWidth="1.6" />
+        <line x1="20" y1="6" x2="20" y2="2" stroke="#7d0929" strokeWidth="2.2" />
+        <circle cx="20" cy="2.5" r="2.6" fill={mood === "streak" ? "#ffd426" : "#22d3ee"} />
         {mood === "happy" || mood === "streak" ? (
           <>
-            <path d="M13 20 Q15.5 17 18 20" stroke="#451a03" strokeWidth="2.2" fill="none" strokeLinecap="round" />
-            <path d="M22 20 Q24.5 17 27 20" stroke="#451a03" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+            <path
+              d="M13 20 Q15.5 17 18 20"
+              stroke="#3b0764"
+              strokeWidth="2.2"
+              fill="none"
+              strokeLinecap="round"
+            />
+            <path
+              d="M22 20 Q24.5 17 27 20"
+              stroke="#3b0764"
+              strokeWidth="2.2"
+              fill="none"
+              strokeLinecap="round"
+            />
           </>
         ) : (
           <>
-            <circle cx="15.5" cy="20" r="2.2" fill="#451a03" />
-            <circle cx="24.5" cy="20" r="2.2" fill="#451a03" />
+            <circle cx="15.5" cy="20" r="2.2" fill="#3b0764" />
+            <circle cx="24.5" cy="20" r="2.2" fill="#3b0764" />
           </>
         )}
       </svg>
-      <span className="text-xs font-bold text-stone-800">
+      <span className="text-xs font-bold">
         {mood === "streak"
           ? "Kombo menyala! Teruskan rentak cemerlang ini!"
           : mood === "happy"
@@ -412,14 +381,14 @@ export function QuestCompanion({
 /** Lightweight pure-CSS celebration confetti burst when a checkpoint is cleared! */
 export function VictoryConfetti() {
   const pieces = [
-    { left: "12%", bg: "#fbbf24", delay: "0ms" },
-    { left: "22%", bg: "#22c55e", delay: "70ms" },
-    { left: "33%", bg: "#06b6d4", delay: "130ms" },
-    { left: "44%", bg: "#f97316", delay: "40ms" },
-    { left: "55%", bg: "#eab308", delay: "110ms" },
-    { left: "66%", bg: "#10b981", delay: "160ms" },
-    { left: "77%", bg: "#ef4444", delay: "60ms" },
-    { left: "88%", bg: "#0ea5e9", delay: "95ms" },
+    { left: "12%", bg: "#ffd426", delay: "0ms" },
+    { left: "22%", bg: "#8ce639", delay: "70ms" },
+    { left: "33%", bg: "#22d3ee", delay: "130ms" },
+    { left: "44%", bg: "#f53565", delay: "40ms" },
+    { left: "55%", bg: "#9f3cff", delay: "110ms" },
+    { left: "66%", bg: "#52af16", delay: "160ms" },
+    { left: "77%", bg: "#ff7a9e", delay: "60ms" },
+    { left: "88%", bg: "#38bdf8", delay: "95ms" },
   ];
   return (
     <div

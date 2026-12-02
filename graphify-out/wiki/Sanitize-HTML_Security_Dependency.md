@@ -9,9 +9,9 @@
 
 ## Relationships
 
-- [Radix & TipTap UI Dependencies](Radix_&_TipTap_UI_Dependencies.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Core React & Calendar Packages](Core_React_&_Calendar_Packages.md) (1 shared connections)
-- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 
 ## Source Files
 

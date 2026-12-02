@@ -6,7 +6,7 @@ import { BusyProvider } from "@/components/action-busy";
 import { LayoutShell } from "@/components/layout-shell";
 import { MainWrapper } from "@/components/main-wrapper";
 import { Toaster } from "sonner";
-import { Bricolage_Grotesque, Inter } from "next/font/google";
+import { Bricolage_Grotesque, Inter, Lilita_One } from "next/font/google";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -18,6 +18,12 @@ const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
   weight: ["500", "600", "700"],
   variable: "--font-display",
+});
+
+const lilitaOne = Lilita_One({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-quest-display",
 });
 
 export const metadata: Metadata = {
@@ -52,7 +58,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${inter.variable} ${bricolage.variable}`}>
+    <html lang="en" className={`${inter.variable} ${bricolage.variable} ${lilitaOne.variable}`}>
       <body className="antialiased font-sans">
         <BusyProvider>
           <NotificationProvider>

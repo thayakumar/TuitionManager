@@ -26,6 +26,7 @@
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (13 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (3 shared connections)
 - [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (3 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (2 shared connections)
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (2 shared connections)
 - [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (2 shared connections)
@@ -34,7 +35,6 @@
 - [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (2 shared connections)
 - [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (2 shared connections)
 - [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (2 shared connections)
-- [Radix & TipTap UI Dependencies](Radix_&_TipTap_UI_Dependencies.md) (2 shared connections)
 
 ## Source Files
 

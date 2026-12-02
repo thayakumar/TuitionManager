@@ -1,9 +1,11 @@
 # Admin & Student Notification Pages
 
-> 11 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **queryAll()** (73 connections) — `lib/db.ts`
+- **queryOne()** (54 connections) — `lib/db.ts`
 - **app/notifications/page.tsx** (24 connections) — `app/notifications/page.tsx`
 - **[studentId]/notifications/page.tsx** (18 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
 - **NotificationsPage()** (12 connections) — `app/notifications/page.tsx`
@@ -11,24 +13,25 @@
 - **StudentNotificationsPage()** (9 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
 - **NotificationReadLink()** (8 connections) — `components/notification-read-link.tsx`
 - **getNotificationSummary()** (7 connections) — `lib/actions.ts`
-- **AppNotification** (2 connections) — `lib/types.ts`
+- **paged()** (3 connections) — `lib/mcp/catalog.ts`
 - **iconForType()** (2 connections) — `app/notifications/page.tsx`
 - **dynamic** (1 connections) — `app/notifications/page.tsx`
 - **dynamic** (1 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
 
 ## Relationships
 
-- [Class & Invoice Detail Pages](Class_&_Invoice_Detail_Pages.md) (13 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (28 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (16 shared connections)
+- [Community 13](Community_13.md) (11 shared connections)
+- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (11 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (9 shared connections)
-- [Core Mutations & Grading Actions](Core_Mutations_&_Grading_Actions.md) (7 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (6 shared connections)
-- [Student Records & KL Formatting](Student_Records_&_KL_Formatting.md) (6 shared connections)
-- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (4 shared connections)
-- [Classroom Domain Types & Views](Classroom_Domain_Types_&_Views.md) (2 shared connections)
-- [Error Boundary & Classroom Reordering](Error_Boundary_&_Classroom_Reordering.md) (2 shared connections)
-- [Scheduling & Billing Action Dialogs](Scheduling_&_Billing_Action_Dialogs.md) (1 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Core Mutations & Grading Actions](Core_Mutations_&_Grading_Actions.md) (10 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (9 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (8 shared connections)
+- [Community 11](Community_11.md) (7 shared connections)
+- [Community 87](Community_87.md) (6 shared connections)
+- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (6 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
 
 ## Source Files
 
@@ -37,11 +40,12 @@
 - `components/notification-actions.tsx`
 - `components/notification-read-link.tsx`
 - `lib/actions.ts`
-- `lib/types.ts`
+- `lib/db.ts`
+- `lib/mcp/catalog.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 78 (100%)
+- EXTRACTED: 199 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

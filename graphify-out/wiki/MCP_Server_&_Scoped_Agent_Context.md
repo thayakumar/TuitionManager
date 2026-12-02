@@ -1,11 +1,11 @@
 # MCP Server & Scoped Agent Context
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **server.ts** (22 connections) — `lib/mcp/server.ts`
-- **DomainError** (16 connections) — `lib/action-errors.ts`
+- **runMutation()** (11 connections) — `lib/mcp/auth.ts`
 - **createMcpServer()** (11 connections) — `lib/mcp/server.ts`
 - **agent-context.ts** (11 connections) — `lib/agent-context.ts`
 - **validatePrincipal()** (6 connections) — `lib/mcp/auth.ts`
@@ -20,28 +20,26 @@
 - **MCP_APP_HTML** (2 connections) — `lib/mcp/app-html.ts`
 - **operations** (2 connections) — `lib/mcp/catalog.ts`
 - **ref_node_async_hooks** (2 connections)
-- **.constructor()** (1 connections) — `lib/action-errors.ts`
 - **agentPrincipal()** (1 connections) — `lib/agent-context.ts`
 - **context** (1 connections) — `lib/agent-context.ts`
 
 ## Relationships
 
-- [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (9 shared connections)
+- [Community 78](Community_78.md) (12 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
 - [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (4 shared connections)
-- [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (3 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
-- [Student Diagnostics Engine](Student_Diagnostics_Engine.md) (2 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (2 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
-- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (2 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 17](Community_17.md) (3 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
 - [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (2 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (1 shared connections)
+- [Password Hashing & Portal Logins](Password_Hashing_&_Portal_Logins.md) (1 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/action-errors.ts`
 - `lib/agent-context.ts`
 - `lib/mcp/app-html.ts`
 - `lib/mcp/auth.ts`
@@ -50,8 +48,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 72 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 65 (97%)
+- INFERRED: 2 (3%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2,7 +2,7 @@
 
 > God node · 169 connections · `components/ui/button.tsx`
 
-**Community:** [Scheduling & Billing Action Dialogs](Scheduling_&_Billing_Action_Dialogs.md)
+**Community:** [Community 17](Community_17.md)
 
 ## Connections by Relation
 

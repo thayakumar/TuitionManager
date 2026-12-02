@@ -2,7 +2,7 @@
 
 > God node · 73 connections · `lib/db.ts`
 
-**Community:** [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md)
+**Community:** [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md)
 
 ## Connections by Relation
 

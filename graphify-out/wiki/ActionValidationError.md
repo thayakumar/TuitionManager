@@ -2,7 +2,7 @@
 
 > God node · 80 connections · `lib/action-errors.ts`
 
-**Community:** [Submission & Comment Rich-Text Validation](Submission_&_Comment_Rich-Text_Validation.md)
+**Community:** [Community 38](Community_38.md)
 
 ## Connections by Relation
 

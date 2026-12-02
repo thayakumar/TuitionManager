@@ -289,123 +289,126 @@ export function GamePlayer({
       : Math.max(15, Math.round(summary.pointsEarned * 10));
 
     return (
-      <section
-        className="quest-parchment-board relative mx-auto max-w-2xl overflow-hidden p-6 sm:p-9"
-        aria-labelledby="quest-result-heading"
-      >
-        {summary.passed && <VictoryConfetti />}
+      <div className="quest-ocean-stage p-4 sm:p-8">
+        <div className="quest-ocean-caustics" aria-hidden="true" />
+        <section
+          className="quest-parchment-board relative z-10 mx-auto max-w-2xl overflow-hidden p-6 sm:p-9"
+          aria-labelledby="quest-result-heading"
+        >
+          {summary.passed && <VictoryConfetti />}
 
-        <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b-2 border-[#d4a373]/50 pb-4">
-          <span className="inline-flex items-center gap-2 rounded-full bg-[#9a3e1a] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-amber-100">
-            <Trophy size={14} aria-hidden="true" />
-            Tahap {session.checkpoint.code} • Cubaan #{session.attemptNumber}
-          </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-cyan-700/30 bg-cyan-950/80 px-3 py-1 text-xs font-extrabold text-cyan-100">
-            <Gem3D size={16} />+{earnedGems} XP
-          </span>
-        </div>
+          <div className="relative z-10 flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-300/60 pb-4">
+            <span className="inline-flex items-center gap-2 rounded-full bg-[#9f3cff] px-3.5 py-1 text-xs font-extrabold uppercase tracking-wider text-white shadow-xs">
+              <Trophy size={14} aria-hidden="true" />
+              Tahap {session.checkpoint.code} • Cubaan #{session.attemptNumber}
+            </span>
+            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-cyan-300/50 bg-sky-950/85 px-3 py-1 text-xs font-extrabold text-cyan-100">
+              <Gem3D size={16} />+{earnedGems} XP
+            </span>
+          </div>
 
-        <div className="relative z-10 mt-6 flex flex-col items-center text-center">
-          {session.checkpoint.boss ? (
-            <TreasureChest3D
-              state={summary.passed ? "opened" : "ready"}
-              size={84}
-            />
-          ) : (
-            <div className="mb-1">
-              <StarTrio3D stars={summary.stars} size={38} pop />
+          <div className="relative z-10 mt-6 flex flex-col items-center text-center">
+            {session.checkpoint.boss ? (
+              <TreasureChest3D
+                state={summary.passed ? "opened" : "ready"}
+                size={84}
+              />
+            ) : (
+              <div className="mb-1">
+                <StarTrio3D stars={summary.stars} size={38} pop />
+              </div>
+            )}
+
+            {session.checkpoint.boss && (
+              <div className="mt-2">
+                <StarTrio3D stars={summary.stars} size={30} pop />
+              </div>
+            )}
+
+            <h1
+              id="quest-result-heading"
+              className="quest-title-gold mt-4 text-3xl sm:text-4xl"
+            >
+              {summary.passed
+                ? summary.scorePct === 100
+                  ? "Syabas! 3 Bintang Penuh!"
+                  : "Tahniah! Pulau Dibuka!"
+                : "Cuba Satu Pusingan Lagi!"}
+            </h1>
+            <p className="mt-2.5 max-w-md text-sm font-medium text-slate-700">
+              {summary.passed
+                ? `Hebat! Anda memperoleh ${summary.scorePct}% (sasaran lulus ${session.checkpoint.passPercent}%) dan membuka batu loncatan seterusnya.`
+                : `Anda mencapai ${summary.scorePct}%. Capai sekurang-kurangnya ${session.checkpoint.passPercent}% untuk membuka pulau seterusnya — setiap cubaan baharu memberi set soalan segar!`}
+            </p>
+          </div>
+
+          <div className="relative z-10 mt-6 grid grid-cols-3 gap-3 text-center">
+            <div className="rounded-xl border-2 border-amber-300 bg-white/95 p-3 shadow-2xs">
+              <div className="text-xs font-bold text-amber-900">Skor</div>
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">
+                {summary.scorePct}%
+              </div>
             </div>
+            <div className="rounded-xl border-2 border-amber-300 bg-white/95 p-3 shadow-2xs">
+              <div className="text-xs font-bold text-amber-900">Mata</div>
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">
+                {summary.pointsEarned} / {summary.pointsMax}
+              </div>
+            </div>
+            <div className="rounded-xl border-2 border-amber-300 bg-white/95 p-3 shadow-2xs">
+              <div className="text-xs font-bold text-amber-900">Masa</div>
+              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">
+                {formatDuration(summary.durationMs)}
+              </div>
+            </div>
+          </div>
+
+          {error && (
+            <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">
+              {error}
+            </p>
           )}
 
-          {session.checkpoint.boss && (
-            <div className="mt-2">
-              <StarTrio3D stars={summary.stars} size={30} pop />
-            </div>
-          )}
-
-          <h1
-            id="quest-result-heading"
-            className="font-display mt-4 text-3xl font-extrabold tracking-tight text-stone-900"
-          >
-            {summary.passed
-              ? summary.scorePct === 100
-                ? "Syabas! 3 Bintang Penuh!"
-                : "Tahniah! Checkpoint Berjaya Dibuka!"
-              : "Percubaan Baik — Cuba Satu Pusingan Lagi!"}
-          </h1>
-          <p className="mt-2 max-w-md text-sm font-medium text-stone-700">
-            {summary.passed
-              ? `Hebat! Anda memperoleh ${summary.scorePct}% (sasaran lulus ${session.checkpoint.passPercent}%) dan membuka laluan ke tahap seterusnya.`
-              : `Anda mencapai ${summary.scorePct}%. Capai sekurang-kurangnya ${session.checkpoint.passPercent}% untuk membuka batu loncatan seterusnya — setiap cubaan baharu memberi set soalan segar!`}
-          </p>
-        </div>
-
-        <div className="relative z-10 mt-6 grid grid-cols-3 gap-3 text-center">
-          <div className="rounded-xl border-2 border-[#d4a373] bg-[#fffdf8] p-3 shadow-2xs">
-            <div className="text-xs font-bold text-[#8c4319]">Skor</div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-stone-900">
-              {summary.scorePct}%
-            </div>
-          </div>
-          <div className="rounded-xl border-2 border-[#d4a373] bg-[#fffdf8] p-3 shadow-2xs">
-            <div className="text-xs font-bold text-[#8c4319]">Mata</div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-stone-900">
-              {summary.pointsEarned} / {summary.pointsMax}
-            </div>
-          </div>
-          <div className="rounded-xl border-2 border-[#d4a373] bg-[#fffdf8] p-3 shadow-2xs">
-            <div className="text-xs font-bold text-[#8c4319]">Masa</div>
-            <div className="mt-1 text-2xl font-extrabold tabular-nums text-stone-900">
-              {formatDuration(summary.durationMs)}
-            </div>
-          </div>
-        </div>
-
-        {error && (
-          <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">
-            {error}
-          </p>
-        )}
-
-        <div className="relative z-10 mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
-          {summary.passed && summary.nextCheckpoint && (
+          <div className="relative z-10 mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            {summary.passed && summary.nextCheckpoint && (
+              <button
+                type="button"
+                onClick={() =>
+                  onStartCheckpoint(summary.nextCheckpoint!.checkpointId)
+                }
+                disabled={restarting}
+                className="quest-3d-btn quest-3d-btn-emerald inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold"
+              >
+                Tahap Seterusnya: {summary.nextCheckpoint.code}
+                <ArrowRight size={17} aria-hidden="true" />
+              </button>
+            )}
             <button
               type="button"
-              onClick={() =>
-                onStartCheckpoint(summary.nextCheckpoint!.checkpointId)
-              }
+              onClick={handleRestart}
               disabled={restarting}
-              className="quest-3d-btn quest-3d-btn-emerald inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold"
+              className={`quest-3d-btn inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold ${
+                summary.passed ? "quest-3d-btn-purple" : "quest-3d-btn-primary"
+              }`}
             >
-              Tahap Seterusnya: {summary.nextCheckpoint.code}
-              <ArrowRight size={17} aria-hidden="true" />
+              {restarting ? (
+                <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
+              ) : (
+                <RotateCcw size={16} aria-hidden="true" />
+              )}
+              {summary.passed ? "Main Semula (Kejar 3 Bintang)" : "Cuba Lagi!"}
             </button>
-          )}
-          <button
-            type="button"
-            onClick={handleRestart}
-            disabled={restarting}
-            className={`quest-3d-btn inline-flex cursor-pointer items-center justify-center gap-2 px-5 py-3 text-sm font-extrabold ${
-              summary.passed ? "quest-3d-btn-gold" : "quest-3d-btn-primary"
-            }`}
-          >
-            {restarting ? (
-              <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
-            ) : (
-              <RotateCcw size={16} aria-hidden="true" />
-            )}
-            {summary.passed ? "Main Semula (Kejar 3 Bintang)" : "Cuba Lagi!"}
-          </button>
-          <button
-            type="button"
-            onClick={onExitToTrail}
-            className="quest-3d-btn inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-3 text-sm font-bold text-stone-800"
-          >
-            <ArrowLeft size={16} aria-hidden="true" />
-            Peta Laluan
-          </button>
-        </div>
-      </section>
+            <button
+              type="button"
+              onClick={onExitToTrail}
+              className="quest-3d-btn quest-3d-btn-gold inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-3 text-sm font-extrabold"
+            >
+              <ArrowLeft size={16} aria-hidden="true" />
+              Peta Laluan
+            </button>
+          </div>
+        </section>
+      </div>
     );
   }
 
@@ -422,166 +425,168 @@ export function GamePlayer({
       : "ready";
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4">
-      {/* Bar HUD Papan Kayu 3D */}
-      <div className="quest-wood-signboard flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <div className="flex min-w-0 items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onExitToTrail}
-            className="quest-3d-btn quest-3d-btn-gold inline-flex shrink-0 cursor-pointer items-center gap-1 px-3 py-1.5 text-xs font-extrabold"
-          >
-            <ArrowLeft size={14} aria-hidden="true" />
-            Laluan
-          </button>
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-md bg-amber-400 px-2 py-0.5 font-mono text-xs font-extrabold text-amber-950">
-                {session.checkpoint.code}
-              </span>
-              <span className="truncate text-sm font-extrabold text-white">
-                {session.checkpoint.title}
-              </span>
+    <div className="quest-ocean-stage p-4 sm:p-7">
+      <div className="quest-ocean-caustics" aria-hidden="true" />
+      <div className="relative z-10 mx-auto max-w-3xl space-y-4">
+        {/* Bar HUD Lautan & Papan Kayu */}
+        <div className="quest-wood-signboard flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <button
+              type="button"
+              onClick={onExitToTrail}
+              className="quest-3d-btn quest-3d-btn-gold inline-flex shrink-0 cursor-pointer items-center gap-1 px-3 py-1.5 text-xs font-extrabold"
+            >
+              <ArrowLeft size={14} aria-hidden="true" />
+              Laluan
+            </button>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-[#ffd426] px-2 py-0.5 font-mono text-xs font-extrabold text-amber-950">
+                  {session.checkpoint.code}
+                </span>
+                <span className="truncate text-sm font-extrabold text-white">
+                  {session.checkpoint.title}
+                </span>
+              </div>
+              <p className="truncate text-[11px] font-medium text-amber-100/90">
+                {session.game.name} • Lulus {session.checkpoint.passPercent}% • Cubaan #
+                {session.attemptNumber}
+              </p>
             </div>
-            <p className="truncate text-[11px] font-medium text-amber-100/85">
-              {session.game.name} • Lulus {session.checkpoint.passPercent}% • Cubaan #
-              {session.attemptNumber}
-            </p>
+          </div>
+
+          <div className="flex items-center gap-2">
+            {streak >= 2 && (
+              <span className="inline-flex items-center gap-1 rounded-full border-2 border-amber-200 bg-gradient-to-r from-[#f53565] to-[#ff7a00] px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
+                <Flame size={13} aria-hidden="true" />
+                {streak}× Kombo!
+              </span>
+            )}
+            <button
+              type="button"
+              onClick={handleRestart}
+              disabled={restarting}
+              title="Mulakan pusingan baharu dengan soalan dikocok"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-amber-200/45 bg-black/25 px-2.5 py-1 text-xs font-bold text-amber-100 hover:bg-black/40"
+            >
+              <RotateCcw size={13} aria-hidden="true" />
+              Kocok
+            </button>
+            <button
+              type="button"
+              onClick={onToggleMute}
+              aria-label={muted ? "Hidupkan kesan bunyi" : "Senyapkan kesan bunyi"}
+              className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-amber-200/45 bg-black/25 text-amber-100 hover:bg-black/40"
+            >
+              {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
+            </button>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          {streak >= 2 && (
-            <span className="inline-flex items-center gap-1 rounded-full border-2 border-amber-300 bg-gradient-to-r from-amber-500 to-orange-600 px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
-              <Flame size={13} aria-hidden="true" />
-              {streak}× Kombo!
+        {/* Teman Kembara + Penunjuk Soalan */}
+        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+          <QuestCompanion mood={companionMood} />
+          <span className="quest-hud-pill px-3 py-1 font-mono text-xs font-extrabold tabular-nums">
+            Soalan {index + 1} / {totalCount}
+          </span>
+        </div>
+
+        <div
+          className="grid gap-2 px-1"
+          style={{ gridTemplateColumns: `repeat(${totalCount}, minmax(0, 1fr))` }}
+          role="list"
+          aria-label="Senarai soalan"
+        >
+          {session.items.map((it, idx) => {
+            const ans = session.answered[it.id];
+            const isCurrent = idx === index;
+            const bg = ans
+              ? ans.result.correct
+                ? "bg-[#9f3cff] border-[#560eb5]"
+                : ans.result.score > 0
+                  ? "bg-[#ffd426] border-[#a34100]"
+                  : "bg-[#f53565] border-[#960a30]"
+              : isCurrent
+                ? "bg-[#f53565] border-[#960a30]"
+                : "bg-white/75 border-cyan-200";
+            return (
+              <button
+                key={it.id}
+                type="button"
+                role="listitem"
+                onClick={() => {
+                  questSfx.tap();
+                  setIndex(idx);
+                }}
+                aria-label={`Soalan ${idx + 1}${ans ? (ans.result.correct ? " (betul)" : " (disemak)") : ""}`}
+                className={`h-3.5 cursor-pointer rounded-full border-b-2 transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-amber-300 ${bg} ${
+                  isCurrent ? "ring-2 ring-amber-300 ring-offset-1 ring-offset-sky-700" : "opacity-90 hover:opacity-100"
+                }`}
+              />
+            );
+          })}
+        </div>
+
+        {/* Pentas Soalan 3D */}
+        <article className="quest-parchment-board p-5 sm:p-7">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-0.5 text-xs font-extrabold text-purple-900">
+              <Sparkles size={13} aria-hidden="true" />
+              {session.game.name}
             </span>
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">
+              {SKILL_LABELS_BM[currentItem.skill] ?? currentItem.skill}
+            </span>
+          </div>
+
+          <h2 className="whitespace-pre-line text-base font-extrabold leading-relaxed text-slate-900 sm:text-lg">
+            {currentItem.prompt}
+          </h2>
+
+          {currentItem.code && (
+            <pre className="mt-3.5 overflow-x-auto rounded-xl border-2 border-slate-800 bg-slate-900 p-4 font-mono text-xs leading-relaxed text-cyan-100 shadow-inner sm:text-sm">
+              <code>{currentItem.code}</code>
+            </pre>
           )}
-          <button
-            type="button"
-            onClick={handleRestart}
-            disabled={restarting}
-            title="Mulakan pusingan baharu dengan soalan dikocok"
-            className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-amber-200/40 bg-black/25 px-2.5 py-1 text-xs font-bold text-amber-100 hover:bg-black/40"
-          >
-            <RotateCcw size={13} aria-hidden="true" />
-            Kocok
-          </button>
-          <button
-            type="button"
-            onClick={onToggleMute}
-            aria-label={muted ? "Hidupkan kesan bunyi" : "Senyapkan kesan bunyi"}
-            className="inline-flex size-8 cursor-pointer items-center justify-center rounded-full border border-amber-200/40 bg-black/25 text-amber-100 hover:bg-black/40"
-          >
-            {muted ? <VolumeX size={15} /> : <Volume2 size={15} />}
-          </button>
-        </div>
-      </div>
 
-      {/* Teman Kembara + Penunjuk Soalan */}
-      <div className="flex flex-wrap items-center justify-between gap-3 px-1">
-        <QuestCompanion mood={companionMood} />
-        <span className="font-mono text-xs font-extrabold text-muted-foreground">
-          Soalan {index + 1} / {totalCount}
-        </span>
-      </div>
-
-      <div
-        className="grid gap-2 px-1"
-        style={{ gridTemplateColumns: `repeat(${totalCount}, minmax(0, 1fr))` }}
-        role="list"
-        aria-label="Senarai soalan"
-      >
-        {session.items.map((it, idx) => {
-          const ans = session.answered[it.id];
-          const isCurrent = idx === index;
-          const bg = ans
-            ? ans.result.correct
-              ? "bg-emerald-500 border-emerald-700"
-              : ans.result.score > 0
-                ? "bg-amber-400 border-amber-700"
-                : "bg-orange-400 border-orange-700"
-            : isCurrent
-              ? "bg-amber-400 border-amber-800"
-              : "bg-stone-200 border-stone-300";
-          return (
-            <button
-              key={it.id}
-              type="button"
-              role="listitem"
-              onClick={() => {
-                questSfx.tap();
-                setIndex(idx);
-              }}
-              aria-label={`Soalan ${idx + 1}${ans ? (ans.result.correct ? " (betul)" : " (disemak)") : ""}`}
-              className={`h-3.5 cursor-pointer rounded-full border-b-2 transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-ring ${bg} ${
-                isCurrent ? "ring-2 ring-primary ring-offset-1" : "opacity-85 hover:opacity-100"
-              }`}
-            />
-          );
-        })}
-      </div>
-
-      {/* Pentas Soalan 3D */}
-      <article className="quest-parchment-board p-5 sm:p-7">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-[#c2783e] bg-[#fff8ea] px-3 py-0.5 text-xs font-extrabold text-[#9a3e1a]">
-            <Sparkles size={13} aria-hidden="true" />
-            {session.game.name}
-          </span>
-          <span className="rounded-full bg-[#9a3e1a]/10 px-2.5 py-0.5 text-xs font-bold text-[#7c3415]">
-            {SKILL_LABELS_BM[currentItem.skill] ?? currentItem.skill}
-          </span>
-        </div>
-
-        <h2 className="whitespace-pre-line text-base font-extrabold leading-relaxed text-stone-900 sm:text-lg">
-          {currentItem.prompt}
-        </h2>
-
-        {currentItem.code && (
-          <pre className="mt-3.5 overflow-x-auto rounded-xl border-2 border-stone-800 bg-stone-900 p-4 font-mono text-xs leading-relaxed text-amber-100 shadow-inner sm:text-sm">
-            <code>{currentItem.code}</code>
-          </pre>
-        )}
-
-        {/* Mekanik Permainan Interaktif */}
-        <div className="mt-5">
-          {currentItem.kind === "mcq" && (
-            <div className="grid gap-3" role="radiogroup" aria-label="Pilihan jawapan">
-              {currentItem.options.map((opt, oi) => {
-                const selected = mcqChoice === opt.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    role="radio"
-                    aria-checked={selected}
-                    disabled={!!savedAnswer}
-                    onClick={() => {
-                      questSfx.tap();
-                      setMcqChoice(opt.id);
-                    }}
-                    className={`quest-3d-btn flex w-full cursor-pointer items-start gap-3 p-3.5 text-left text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default ${
-                      selected
-                        ? "border-[#b82f25] bg-[#fff0e5] font-bold text-stone-900"
-                        : "border-[#d4b499] bg-[#fffdf9] text-stone-800 hover:border-[#c2783e]"
-                    }`}
-                  >
-                    <span
-                      className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
+          {/* Mekanik Permainan Interaktif */}
+          <div className="mt-5">
+            {currentItem.kind === "mcq" && (
+              <div className="grid gap-3" role="radiogroup" aria-label="Pilihan jawapan">
+                {currentItem.options.map((opt, oi) => {
+                  const selected = mcqChoice === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      role="radio"
+                      aria-checked={selected}
+                      disabled={!!savedAnswer}
+                      onClick={() => {
+                        questSfx.tap();
+                        setMcqChoice(opt.id);
+                      }}
+                      className={`quest-3d-btn flex w-full cursor-pointer items-start gap-3 p-3.5 text-left text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default ${
                         selected
-                          ? "bg-[#d93624] text-white"
-                          : "bg-amber-100 text-[#7c3415]"
+                          ? "border-[#9f3cff] bg-purple-50 font-bold text-slate-950"
+                          : "border-amber-200 bg-white text-slate-800 hover:border-purple-300"
                       }`}
                     >
-                      {String.fromCharCode(65 + oi)}
-                    </span>
-                    <span className="pt-0.5 leading-snug">{opt.text}</span>
-                  </button>
-                );
-              })}
-            </div>
-          )}
+                      <span
+                        className={`inline-flex size-7 shrink-0 items-center justify-center rounded-lg font-mono text-xs font-extrabold ${
+                          selected
+                            ? "bg-[#9f3cff] text-white"
+                            : "bg-amber-100 text-amber-950"
+                        }`}
+                      >
+                        {String.fromCharCode(65 + oi)}
+                      </span>
+                      <span className="pt-0.5 leading-snug">{opt.text}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
 
           {currentItem.kind === "multi" && (
             <div className="space-y-3">
@@ -1096,6 +1101,7 @@ export function GamePlayer({
           />
         )}
       </article>
+      </div>
     </div>
   );
 }

@@ -1,16 +1,13 @@
 # Isolated Office Editor Entrypoint
 
-> 12 nodes
+> 9 nodes
 
 ## Key Concepts
 
 - **main.tsx** (12 connections) — `office-editor/src/main.tsx`
-- **word.tsx** (8 connections) — `office-editor/src/word.tsx`
 - **ref_react_dom** (7 connections)
 - **App()** (4 connections) — `office-editor/src/main.tsx`
 - **api()** (2 connections) — `office-editor/src/main.tsx`
-- **blank()** (2 connections) — `office-editor/src/word.tsx`
-- **Editor()** (2 connections) — `office-editor/src/word.tsx`
 - **decode()** (1 connections) — `office-editor/src/main.tsx`
 - **encode()** (1 connections) — `office-editor/src/main.tsx`
 - **textPreview()** (1 connections) — `office-editor/src/main.tsx`
@@ -19,10 +16,10 @@
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 - [Gridcraft & CasualOffice Sheet Editors](Gridcraft_&_CasualOffice_Sheet_Editors.md) (2 shared connections)
-- [System Capabilities & Office Docs](System_Capabilities_&_Office_Docs.md) (2 shared connections)
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (2 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 99](Community_99.md) (1 shared connections)
 - [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (1 shared connections)
 - [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
@@ -32,12 +29,11 @@
 ## Source Files
 
 - `office-editor/src/main.tsx`
-- `office-editor/src/word.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 27 (96%)
-- INFERRED: 1 (4%)
+- EXTRACTED: 21 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
