@@ -16,7 +16,7 @@
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 109](Community_109.md) (1 shared connections)
 - [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
 
 ## Source Files
 

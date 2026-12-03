@@ -27,7 +27,7 @@
 ## Relationships
 
 - [Community 109](Community_109.md) (10 shared connections)
-- [Community 66](Community_66.md) (1 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
 
 ## Source Files
 

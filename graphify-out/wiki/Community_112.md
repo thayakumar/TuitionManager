@@ -1,25 +1,29 @@
 # Community 112
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **@tiptap/extension-text-align** (3 connections) — `package.json`
-- **@tiptap/extension-text-align@^3.34.0** (2 connections) — `package.json`
+- **DiagnosticQuestionnaire()** (14 connections) — `components/diagnostics/questionnaire.tsx`
+- **flush()** (5 connections) — `components/diagnostics/questionnaire.tsx`
+- **move()** (3 connections) — `components/diagnostics/questionnaire.tsx`
+- **DiagnosticFlowchart()** (2 connections) — `components/diagnostics/questionnaire.tsx`
+- **choose()** (2 connections) — `components/diagnostics/questionnaire.tsx`
+- **submit()** (2 connections) — `components/diagnostics/questionnaire.tsx`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (7 shared connections)
+- [Community 35](Community_35.md) (2 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `components/diagnostics/questionnaire.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

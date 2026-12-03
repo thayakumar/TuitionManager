@@ -1,69 +1,45 @@
 # Community 11
 
-> 28 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **Button** (169 connections) — `components/ui/button.tsx`
-- **post-class-report-dialog.tsx** (26 connections) — `components/post-class-report-dialog.tsx`
-- **edit/page.tsx** (24 connections) — `app/students/[id]/edit/page.tsx`
-- **recurring/new/page.tsx** (20 connections) — `app/schedule/recurring/new/page.tsx`
-- **confirm-action.tsx** (20 connections) — `components/confirm-action.tsx`
-- **ConfirmAction()** (19 connections) — `components/confirm-action.tsx`
-- **TextAreaField()** (19 connections) — `components/form-field.tsx`
-- **PostClassReportDialog()** (17 connections) — `components/post-class-report-dialog.tsx`
-- **students/new/page.tsx** (16 connections) — `app/students/new/page.tsx`
-- **LessonActionForm()** (15 connections) — `components/lesson-action-form.tsx`
+- **admin-actions.ts** (16 connections) — `lib/mcp/admin-actions.ts`
 - **agent-connections.tsx** (14 connections) — `components/agent-connections.tsx`
-- **calendar.tsx** (12 connections) — `components/ui/calendar.tsx`
-- **EditStudentPage()** (8 connections) — `app/students/[id]/edit/page.tsx`
+- **agents/page.tsx** (11 connections) — `app/settings/agents/page.tsx`
 - **AgentConnections()** (8 connections) — `components/agent-connections.tsx`
-- **NewRecurringPage()** (7 connections) — `app/schedule/recurring/new/page.tsx`
-- **NewStudentPage()** (7 connections) — `app/students/new/page.tsx`
-- **StorageSetup()** (7 connections) — `components/storage-setup.tsx`
-- **SelectField()** (6 connections) — `components/form-field.tsx`
-- **Calendar()** (5 connections) — `components/ui/calendar.tsx`
-- **handleSubmit()** (4 connections) — `components/post-class-report-dialog.tsx`
-- **buttonVariants** (4 connections) — `components/ui/button.tsx`
-- **CalendarDayButton()** (3 connections) — `components/ui/calendar.tsx`
+- **AgentsPage()** (6 connections) — `app/settings/agents/page.tsx`
+- **browser()** (6 connections) — `lib/mcp/admin-actions.ts`
+- **revokeAgentConnection()** (6 connections) — `lib/mcp/admin-actions.ts`
+- **createAgentKey()** (5 connections) — `lib/mcp/admin-actions.ts`
+- **decideAgentConsent()** (5 connections) — `lib/mcp/admin-actions.ts`
+- **listConnections()** (4 connections) — `lib/mcp/auth.ts`
 - **Connection** (1 connections) — `components/agent-connections.tsx`
-- **handleClose()** (1 connections) — `components/post-class-report-dialog.tsx`
-- **prepare()** (1 connections) — `components/storage-setup.tsx`
-- *... and 3 more nodes in this community*
+- **dynamic** (1 connections) — `app/settings/agents/page.tsx`
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (66 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (59 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (34 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (29 shared connections)
-- [Community 17](Community_17.md) (22 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (19 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (10 shared connections)
-- [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (9 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
-- [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (7 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (6 shared connections)
-- [Community 40](Community_40.md) (6 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
+- [Community 78](Community_78.md) (9 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (7 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [Community 29](Community_29.md) (4 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (3 shared connections)
+- [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
 
 ## Source Files
 
-- `app/schedule/recurring/new/page.tsx`
-- `app/students/[id]/edit/page.tsx`
-- `app/students/new/page.tsx`
+- `app/settings/agents/page.tsx`
 - `components/agent-connections.tsx`
-- `components/confirm-action.tsx`
-- `components/form-field.tsx`
-- `components/lesson-action-form.tsx`
-- `components/post-class-report-dialog.tsx`
-- `components/storage-setup.tsx`
-- `components/ui/button.tsx`
-- `components/ui/calendar.tsx`
+- `lib/mcp/admin-actions.ts`
+- `lib/mcp/auth.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 380 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 61 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

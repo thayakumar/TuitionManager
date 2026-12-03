@@ -19,11 +19,11 @@
 
 ## Relationships
 
+- [Community 100](Community_100.md) (3 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Community 100](Community_100.md) (2 shared connections)
 - [Community 90](Community_90.md) (2 shared connections)
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (2 shared connections)
-- [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (1 shared connections)
+- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 - [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
 - [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (1 shared connections)

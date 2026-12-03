@@ -1,71 +1,69 @@
 # Community 17
 
-> 27 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **actionError()** (83 connections) — `lib/action-errors.ts`
 - **generate-invoice-dialog.tsx** (29 connections) — `components/generate-invoice-dialog.tsx`
+- **form-field.tsx** (25 connections) — `components/form-field.tsx`
+- **Field()** (24 connections) — `components/form-field.tsx`
 - **GenerateInvoiceDialog()** (24 connections) — `components/generate-invoice-dialog.tsx`
+- **edit/page.tsx** (24 connections) — `app/students/[id]/edit/page.tsx`
 - **add-student-dialog.tsx** (24 connections) — `components/add-student-dialog.tsx`
 - **ScheduleClassDialog()** (20 connections) — `components/schedule-class-dialog.tsx`
+- **TextAreaField()** (19 connections) — `components/form-field.tsx`
 - **AddStudentDialog()** (18 connections) — `components/add-student-dialog.tsx`
+- **students/new/page.tsx** (16 connections) — `app/students/new/page.tsx`
+- **Label** (16 connections) — `components/ui/label.tsx`
+- **LessonActionForm()** (15 connections) — `components/lesson-action-form.tsx`
 - **DialogTrigger()** (15 connections) — `components/ui/dialog.tsx`
 - **dashboard-actions.tsx** (13 connections) — `components/dashboard-actions.tsx`
-- **StudentProfileForm()** (11 connections) — `components/student-profile-form.tsx`
+- **lesson-action-form.tsx** (13 connections) — `components/lesson-action-form.tsx`
+- **label.tsx** (13 connections) — `components/ui/label.tsx`
+- **Textarea()** (9 connections) — `components/ui/textarea.tsx`
+- **EditStudentPage()** (8 connections) — `app/students/[id]/edit/page.tsx`
+- **NewStudentPage()** (7 connections) — `app/students/new/page.tsx`
 - **DashboardQuickActions()** (7 connections) — `components/dashboard-actions.tsx`
-- **error.tsx** (5 connections) — `app/error.tsx`
-- **move()** (4 connections) — `components/classroom/classroom-tabs.tsx`
-- **choose()** (4 connections) — `components/student-profile-form.tsx`
-- **GlobalError()** (3 connections) — `app/error.tsx`
-- **handleSubmit()** (3 connections) — `components/add-student-dialog.tsx`
-- **create()** (3 connections) — `components/classroom/topic-manager.tsx`
+- **textarea.tsx** (7 connections) — `components/ui/textarea.tsx`
+- **SelectField()** (6 connections) — `components/form-field.tsx`
+- **class-variance-authority** (5 connections) — `package.json`
 - **DashboardScheduleEmpty()** (3 connections) — `components/dashboard-actions.tsx`
 - **generate()** (3 connections) — `components/generate-invoice-dialog.tsx`
-- **submit()** (3 connections) — `components/recurring-schedule-dialog.tsx`
-- **handleSubmit()** (3 connections) — `components/schedule-class-dialog.tsx`
-- **submit()** (3 connections) — `components/student-profile-form.tsx`
-- **drop()** (2 connections) — `components/classroom/classroom-tabs.tsx`
-- **confirm()** (2 connections) — `components/confirm-action.tsx`
-- **handleSubmit()** (2 connections) — `components/edit-student-dialog.tsx`
-- **monthRange()** (2 connections) — `components/generate-invoice-dialog.tsx`
-- *... and 2 more nodes in this community*
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (56 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (41 shared connections)
-- [Community 11](Community_11.md) (22 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (61 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (61 shared connections)
 - [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (18 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (10 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (16 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (16 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (11 shared connections)
+- [Community 98](Community_98.md) (10 shared connections)
 - [Community 40](Community_40.md) (8 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (8 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 38](Community_38.md) (5 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (4 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (3 shared connections)
+- [Community 81](Community_81.md) (8 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (3 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (3 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
 
 ## Source Files
 
-- `app/error.tsx`
+- `app/students/[id]/edit/page.tsx`
+- `app/students/new/page.tsx`
 - `components/add-student-dialog.tsx`
-- `components/classroom/classroom-tabs.tsx`
-- `components/classroom/topic-manager.tsx`
-- `components/confirm-action.tsx`
 - `components/dashboard-actions.tsx`
-- `components/edit-student-dialog.tsx`
+- `components/form-field.tsx`
 - `components/generate-invoice-dialog.tsx`
-- `components/notes-table.tsx`
-- `components/recurring-schedule-dialog.tsx`
+- `components/lesson-action-form.tsx`
 - `components/schedule-class-dialog.tsx`
-- `components/student-profile-form.tsx`
 - `components/ui/dialog.tsx`
-- `lib/action-errors.ts`
+- `components/ui/label.tsx`
+- `components/ui/textarea.tsx`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 245 (100%)
+- EXTRACTED: 300 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

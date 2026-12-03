@@ -87,6 +87,7 @@ function fixture() {
   const standards = load("lib/review/standards.ts");
   const form1 = load("lib/review/content/form1/index.ts").form1;
   const form2 = load("lib/review/content/form2/index.ts").form2;
+  const form3 = load("lib/review/content/form3/index.ts").form3;
 
   return {
     db,
@@ -97,6 +98,7 @@ function fixture() {
     standards,
     form1,
     form2,
+    form3,
     as(nextRole, nextStudentId = null) {
       role = nextRole;
       studentId = nextStudentId;
@@ -235,9 +237,23 @@ test("sequential 80% gate locks checkpoints until cleared, strips answers from c
     f.as("student", 2);
     const map2 = await f.service.getStudentReviewMap(2);
     assert.equal(map2.student.form, 3);
-    assert.equal(map2.status, "coming_soon");
+    assert.equal(map2.status, "ready");
+    assert.equal(map2.curriculum.form, 3);
     await assert.rejects(
       () => f.service.startOrResumeCheckpoint(2, "f1-1.1.1"),
+      /does not belong to your Form/i,
+    );
+
+    // Unauthored Form ("Tingkatan 4") gracefully returns coming_soon
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (4, 'Ravi', 'Sains Komputer', 'Tingkatan 4', 60, 1)",
+    );
+    f.as("student", 4);
+    const map4 = await f.service.getStudentReviewMap(4);
+    assert.equal(map4.student.form, 4);
+    assert.equal(map4.status, "coming_soon");
+    await assert.rejects(
+      () => f.service.startOrResumeCheckpoint(4, "f1-1.1.1"),
       /coming soon/,
     );
 
@@ -446,7 +462,7 @@ test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bah
     assert.equal(f.form2.chapters.length, 3);
     assert.equal(totalF2Checkpoints, 36);
     assert(totalF2Questions >= 380);
-    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2]);
+    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2, 3]);
 
     // Enrol a Tingkatan 2 student and verify sequential 80% gate on f2-1.1.1 -> f2-1.1.2-i
     await f.db.execute(
@@ -500,6 +516,94 @@ test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bah
       },
     });
     assert(added2.itemId.startsWith("custom-f2-1.1.1-"));
+  } finally {
+    f.close();
+  }
+});
+
+test("Form 3 (Tingkatan 3) ASK question bank validates all 45 checkpoints in Bahasa Melayu, maps KSSM standards, and supports gameplay & Bank Studio CRUD", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const seen = new Set();
+    for (const ch of [...f.form1.chapters, ...f.form2.chapters]) {
+      assert.deepEqual(
+        f.validator.validateCheckpoints(ch.checkpoints, ch.misconceptions, seen),
+        [],
+      );
+    }
+
+    let totalF3Checkpoints = 0;
+    let totalF3Questions = 0;
+    for (const ch of f.form3.chapters) {
+      totalF3Checkpoints += ch.checkpoints.length;
+      const errors = f.validator.validateCheckpoints(
+        ch.checkpoints,
+        ch.misconceptions,
+        seen,
+      );
+      assert.deepEqual(errors, [], `Form 3 chapter ${ch.id} had validation errors`);
+      for (const cp of ch.checkpoints) {
+        totalF3Questions += cp.items.length;
+        assert.ok(
+          f.standards.FORM3_STANDARDS[cp.id],
+          `Missing FORM3_STANDARDS entry for ${cp.id}`,
+        );
+      }
+    }
+    assert.equal(f.form3.chapters.length, 4);
+    assert.equal(totalF3Checkpoints, 45);
+    assert(totalF3Questions >= 470);
+
+    // Student 2 (Mei Ling, Tingkatan 3) plays f3-1.1.1-i and unlocks f3-1.1.1-ii at >= 80%
+    f.as("student", 2);
+    const map3 = await f.service.getStudentReviewMap(2);
+    assert.equal(map3.status, "ready");
+    assert.equal(map3.curriculum.form, 3);
+    assert.equal(map3.curriculum.chapters[0].checkpoints[0].checkpointId, "f3-1.1.1-i");
+    assert.equal(map3.curriculum.chapters[0].checkpoints[1].checkpointId, "f3-1.1.1-ii");
+    assert.equal(map3.curriculum.chapters[0].checkpoints[1].unlocked, false);
+
+    const session3 = await f.service.startOrResumeCheckpoint(2, "f3-1.1.1-i");
+    const rawCp3 = f.form3.chapters[0].checkpoints[0];
+    const pool3 = new Map(rawCp3.items.map((i) => [i.id, i]));
+    let last3 = null;
+    for (const ci of session3.items) {
+      last3 = await f.service.submitCheckpointAnswer({
+        studentId: 2,
+        attemptId: session3.attemptId,
+        itemId: ci.id,
+        response: correctResponseFor(pool3.get(ci.id)),
+        confidence: "sure",
+        timeMs: 12_000,
+      });
+    }
+    assert.equal(last3.summary.passed, true);
+    assert.equal(last3.summary.nextCheckpoint.checkpointId, "f3-1.1.1-ii");
+
+    // Admin manages Form 3 Question Bank Studio
+    f.as("admin");
+    const bank3 = await f.bank.getTeacherQuestionBank(3);
+    assert.equal(bank3.form, 3);
+    assert.equal(bank3.chapters.length, 4);
+    const added3 = await f.bank.saveTeacherBankItem({
+      formLevel: 3,
+      checkpointId: "f3-2.1.1",
+      item: {
+        id: "",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Soalan tambahan guru: perkataan Yunani kryptos membawa maksud?",
+        options: [
+          { id: "a", text: "Sembunyi" },
+          { id: "b", text: "Tulis" },
+          { id: "c", text: "Kunci" },
+        ],
+        answer: "a",
+        explanation: "Kryptos bermaksud sembunyi manakala graphein bermaksud tulis.",
+      },
+    });
+    assert(added3.itemId.startsWith("custom-f3-2.1.1-"));
   } finally {
     f.close();
   }

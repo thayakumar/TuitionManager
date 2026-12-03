@@ -47,6 +47,7 @@ function load(file) {
 
 const { form1 } = load("lib/review/content/form1/index.ts");
 const { form2 } = load("lib/review/content/form2/index.ts");
+const { form3 } = load("lib/review/content/form3/index.ts");
 const { GAMES, PASS_PERCENT } = load("lib/review/games.ts");
 const {
   standardForCheckpoint,
@@ -451,8 +452,14 @@ const outDir = path.resolve(root, "public", "teacher-guides");
 fs.mkdirSync(outDir, { recursive: true });
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
 
+const formFilterArg = process.argv.find((a) => a.startsWith("--form="));
+const formFilter = formFilterArg ? Number(formFilterArg.split("=")[1]) : null;
+const targetCurricula = [form1, form2, form3].filter(
+  (c) => formFilter === null || c.form === formFilter,
+);
+
 try {
-  for (const curriculum of [form1, form2]) {
+  for (const curriculum of targetCurricula) {
     for (const ch of curriculum.chapters) {
       const htmlPath = path.join(tmpDir, `f${curriculum.form}-bab${ch.number}.html`);
       const pdfPath = path.join(

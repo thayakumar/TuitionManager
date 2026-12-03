@@ -29,17 +29,17 @@
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (33 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (27 shared connections)
 - [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (16 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (13 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (13 shared connections)
-- [Community 81](Community_81.md) (8 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (15 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (12 shared connections)
+- [Community 81](Community_81.md) (10 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
 - [Community 35](Community_35.md) (6 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Community 11](Community_11.md) (4 shared connections)
-- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (4 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (4 shared connections)
 
 ## Source Files

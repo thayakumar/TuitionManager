@@ -1,40 +1,40 @@
 # Community 114
 
-> 10 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **rich-text.ts** (21 connections) — `lib/rich-text.ts`
-- **richTextPlainText()** (9 connections) — `lib/rich-text.ts`
-- **escapeRichText()** (7 connections) — `lib/rich-text.ts`
-- **richTextHtml()** (7 connections) — `lib/rich-text.ts`
-- **isRichText()** (6 connections) — `lib/rich-text.ts`
-- **editorHtml()** (5 connections) — `components/rich-text-editor.tsx`
-- **autoLinkText()** (4 connections) — `lib/rich-text.ts`
-- **autoLinkHtml()** (3 connections) — `lib/rich-text.ts`
-- **safeInlineImage()** (2 connections) — `lib/rich-text.ts`
-- **trimUrlPunctuation()** (2 connections) — `lib/rich-text.ts`
+- **verifyAdminSession()** (41 connections) — `lib/auth.ts`
+- **export.ts** (12 connections) — `lib/export.ts`
+- **exportClassesCsv()** (5 connections) — `lib/export.ts`
+- **exportInvoicesCsv()** (5 connections) — `lib/export.ts`
+- **exportStudentsCsv()** (5 connections) — `lib/export.ts`
+- **toCsv()** (4 connections) — `lib/export.ts`
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
-- [Community 38](Community_38.md) (7 shared connections)
-- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (6 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (3 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Sanitize-HTML Security Dependency](Sanitize-HTML_Security_Dependency.md) (1 shared connections)
+- [Community 58](Community_58.md) (4 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (4 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Community 38](Community_38.md) (3 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
+- [Community 5](Community_5.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (2 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (2 shared connections)
 
 ## Source Files
 
-- `components/rich-text-editor.tsx`
-- `lib/rich-text.ts`
+- `lib/auth.ts`
+- `lib/export.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 49 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 58 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

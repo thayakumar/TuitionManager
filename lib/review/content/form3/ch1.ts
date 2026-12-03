@@ -1,0 +1,1632 @@
+import type { Checkpoint } from "@/lib/review/types";
+
+export const misconceptions: Record<string, string> = {
+  "mc-f3-11-tertib-fasa":
+    "Keliru susunan lima fasa pembangunan atur cara (Analisis Masalah → Reka Bentuk Atur Cara → Pengekodan → Pengujian & Penyahpepijatan → Dokumentasi) atau mencampuradukkan tugas antara fasa.",
+  "mc-f3-11-teknik-pk":
+    "Tersilap memadankan teknik pemikiran komputasional (leraian, pengecaman corak, peniskalaan, pengitlakan) dengan penggunaannya dalam setiap fasa pembangunan atur cara.",
+  "mc-f3-11-ipo-formula":
+    "Mengelirukan komponen Input, Proses dan Output atau menulis formula perimeter segi empat tepat tanpa tanda kurung sehingga mencetuskan ralat logik BODMAS.",
+  "mc-f3-11-ralat-python":
+    "Keliru antara ralat sintaks (invalid syntax, tertinggal kurungan/tanda petik), ralat masa larian (TypeError cantum str + float, NameError, pembahagian sifar) dan ralat logik (output terpapar tetapi salah).",
+  "mc-f3-11-dokumentasi":
+    "Mengelirukan dokumentasi dalaman (komen kod untuk pengatur cara baharu/penyenggaraan) dengan dokumentasi luaran (dokumen pustaka dan panduan pengguna untuk pengguna akhir).",
+  "mc-f3-11-komen-python":
+    "Tersalah guna simbol komen tunggal (#) dan komen berbilang baris (\"\"\"...\"\"\") dalam bahasa pengaturcaraan Python.",
+};
+
+export const checkpoints: Checkpoint[] = [
+  // -------------------------------------------------------------------------
+  // 1.1.1(i) — Fasa Analisis Masalah
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.1-i",
+    code: "1.1.1(i)",
+    title: "Fasa Analisis Masalah",
+    titleMs: "Fasa Analisis Masalah",
+    game: "group-sort",
+    objective:
+      "Menggunakan teknik leraian dalam fasa analisis masalah untuk mengenal pasti masalah kecil, sasaran pengguna serta komponen Input, Proses dan Output.",
+    draw: 8,
+    items: [
+      {
+        id: "f3-1.1.1-i-q01",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Merujuk masalah membina atur cara mengira luas dan perimeter padang bola segi empat tepat (halaman 3 buku teks), asingkan item berikut kepada Input, Proses dan Output.",
+        buckets: [
+          { id: "in", label: "Input" },
+          { id: "pr", label: "Proses" },
+          { id: "out", label: "Output" },
+        ],
+        cards: [
+          { id: "c1", text: "Ukuran panjang padang bola", bucket: "in", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c2", text: "Ukuran lebar padang bola", bucket: "in", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c3", text: "Kira luas = panjang × lebar", bucket: "pr", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c4", text: "Kira perimeter = (panjang + lebar) × 2", bucket: "pr", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c5", text: "Nilai luas padang bola yang terhasil", bucket: "out", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c6", text: "Nilai perimeter padang bola yang terhasil", bucket: "out", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "Dalam fasa analisis masalah, panjang dan lebar ialah data input pengguna, pengiraan formula ialah proses, manakala luas dan perimeter ialah output.",
+      },
+      {
+        id: "f3-1.1.1-i-q02",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Asingkan aktiviti berikut sama ada dilakukan dalam Fasa Analisis Masalah atau BUKAN dalam Fasa Analisis Masalah.",
+        buckets: [
+          { id: "ya", label: "Fasa Analisis Masalah" },
+          { id: "bukan", label: "Fasa Lain" },
+        ],
+        cards: [
+          { id: "c1", text: "Mengenal pasti masalah, keperluan sistem dan sasaran pengguna", bucket: "ya", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c2", text: "Mengenal pasti input, proses dan output atur cara", bucket: "ya", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c3", text: "Menemu bual, membuat soal selidik dan pemerhatian keperluan pelanggan", bucket: "ya", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c4", text: "Melukis carta alir dan menulis pseudokod", bucket: "bukan", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c5", text: "Menaip kod arahan Python di dalam perisian IDLE", bucket: "bukan", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c6", text: "Menyediakan panduan pengguna akhir untuk pemasangan", bucket: "bukan", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Fasa analisis masalah menumpukan pengenalpastian masalah, keperluan sistem, sasaran pengguna, IPO serta temu bual/soal selidik sebelum reka bentuk dan pengekodan.",
+      },
+      {
+        id: "f3-1.1.1-i-q03",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Gunakan teknik leraian untuk mengasingkan masalah membina atur cara kiraan tangki air berbentuk silinder (Aktiviti 1.3) kepada Masalah Besar dan Bahagian Kecil.",
+        buckets: [
+          { id: "besar", label: "Masalah Besar" },
+          { id: "kecil", label: "Bahagian Kecil (Masalah Kecil)" },
+        ],
+        cards: [
+          { id: "c1", text: "Membina atur cara mengira jumlah luas permukaan dan isi padu tangki silinder", bucket: "besar", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c2", text: "Kira jumlah luas permukaan tangki air silinder", bucket: "kecil", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c3", text: "Kira isi padu tangki air silinder", bucket: "kecil", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c4", text: "Kenal pasti ukuran jejari dan tinggi silinder yang diperlukan", bucket: "kecil", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        explanation:
+          "Teknik leraian memecahkan masalah besar tangki air silinder kepada masalah-masalah kecil yang lebih mudah diurus.",
+      },
+      {
+        id: "f3-1.1.1-i-q04",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Bagi atur cara mengira harga selepas diskaun dan cukai perkhidmatan di sebuah restoran, asingkan elemen berikut mengikut kategori IPO.",
+        buckets: [
+          { id: "in", label: "Input" },
+          { id: "pr", label: "Proses" },
+          { id: "out", label: "Output" },
+        ],
+        cards: [
+          { id: "c1", text: "Harga asal makanan dan peratus diskaun", bucket: "in", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c2", text: "Tolak nilai diskaun daripada harga asal", bucket: "pr", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c3", text: "Tambah nilai cukai perkhidmatan 6%", bucket: "pr", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c4", text: "Jumlah bayaran bersih pada resit pelanggan", bucket: "out", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "Harga asal serta peratus diskaun diterima sebagai input, operasi tolak diskaun dan tambah cukai ialah proses, dan jumlah bersih ialah output.",
+      },
+      {
+        id: "f3-1.1.1-i-q05",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Asingkan kaedah pengumpulan maklumat keperluan pelanggan dalam fasa analisis masalah berbanding artifak fasa reka bentuk.",
+        buckets: [
+          { id: "analisis", label: "Kaedah Fasa Analisis Masalah" },
+          { id: "rekabentuk", label: "Artifak Fasa Reka Bentuk" },
+        ],
+        cards: [
+          { id: "c1", text: "Menemu bual bakal pengguna sistem", bucket: "analisis", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c2", text: "Mengedarkan borang soal selidik pelanggan", bucket: "analisis", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c3", text: "Membuat pemerhatian di lokasi kerja pengguna", bucket: "analisis", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c4", text: "Melakar reka bentuk antara muka pengguna (GUI)", bucket: "rekabentuk", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c5", text: "Menghasilkan carta alir penyelesaian", bucket: "rekabentuk", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Temu bual, soal selidik dan pemerhatian dijalankan pada fasa analisis masalah, manakala lakaran GUI dan carta alir dihasilkan pada fasa reka bentuk atur cara.",
+      },
+      {
+        id: "f3-1.1.1-i-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Berapakah bilangan fasa utama yang terdapat dalam kitar hayat pembangunan atur cara mengikut Rajah 1.1 buku teks?",
+        options: [
+          { id: "a", text: "3 fasa", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "b", text: "4 fasa", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "5 fasa" },
+          { id: "d", text: "6 fasa", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "c",
+        explanation:
+          "Pembangunan atur cara terdiri daripada lima fasa: Analisis Masalah, Reka Bentuk Atur Cara, Pengekodan, Pengujian dan Penyahpepijatan, serta Dokumentasi.",
+      },
+      {
+        id: "f3-1.1.1-i-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Merujuk Rajah 1.3 buku teks, teknik pemikiran komputasional manakah yang paling utama digunakan semasa **Fasa Analisis Masalah** untuk memecahkan masalah besar kepada bahagian kecil?",
+        options: [
+          { id: "a", text: "Teknik leraian" },
+          { id: "b", text: "Teknik pengitlakan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Teknik peniskalaan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Teknik pengecaman corak", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam fasa analisis masalah, teknik leraian digunakan untuk memecahkan masalah besar (kira luas dan perimeter) kepada bahagian-bahagian kecil.",
+      },
+      {
+        id: "f3-1.1.1-i-q08",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Siapakah tokoh pada tahun 1843 yang menerangkan cara menulis atur cara bagi mesin *Analytical Engine* sehingga digelar pengatur cara komputer yang pertama?",
+        options: [
+          { id: "a", text: "Augusta Ada Lovelace" },
+          { id: "b", text: "Guido van Rossum", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Julius Caesar", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Augusta Ada Lovelace menterjemah dan menerbitkan artikel tentang mesin Analytical Engine pada tahun 1843 dan digelar pengatur cara komputer pertama.",
+      },
+      {
+        id: "f3-1.1.1-i-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Mengapakah pengatur cara menjalankan temu bual, soal selidik dan pemerhatian dalam Fasa Analisis Masalah?",
+        options: [
+          { id: "a", text: "Untuk mengetahui keperluan sebenar pelanggan dan sasaran pengguna" },
+          { id: "b", text: "Untuk menyemak ralat sintaks dalam perisian Python", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Untuk mencetak dokumen pustaka kepada pengatur cara baharu", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Untuk menukar kod sumber kepada bahasa mesin", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Temu bual, soal selidik dan pemerhatian membantu pembangun memahami kehendak pelanggan supaya atur cara yang dibina menepati sasaran pengguna.",
+      },
+      {
+        id: "f3-1.1.1-i-q10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Cikgu meminta murid membina atur cara mengira Indeks Jisim Badan (BMI) murid kelas 3 Bestari. Apakah dua bahagian input penting yang perlu dikenal pasti semasa fasa analisis masalah?",
+        options: [
+          { id: "a", text: "Berat badan (kg) dan tinggi murid (m)" },
+          { id: "b", text: "Warna kasut dan jenama beg sekolah", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "Nama guru kelas dan bilangan tingkap bilik darjah", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "Versi perisian pemprosesan perkataan", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        answer: "a",
+        explanation:
+          "Bagi pengiraan BMI, input yang diperlukan ialah berat badan (kg) dan ukuran tinggi (m) murid.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.1(ii) — Fasa Reka Bentuk Atur Cara
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.1-ii",
+    code: "1.1.1(ii)",
+    title: "Fasa Reka Bentuk Atur Cara",
+    titleMs: "Fasa Reka Bentuk Atur Cara",
+    game: "parsons",
+    objective:
+      "Menggunakan pengecaman corak, peniskalaan dan pengitlakan dalam fasa reka bentuk atur cara untuk menghasilkan pseudokod dan carta alir yang tepat.",
+    draw: 8,
+    items: [
+      {
+        id: "f3-1.1.1-ii-q01",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun semula baris pseudokod bagi mengira luas dan perimeter sebuah padang bola segi empat tepat (Rajah 1.5 buku teks).",
+        steps: [
+          { id: "s1", text: "Mula" },
+          { id: "s2", text: "Masukkan panjang, lebar" },
+          { id: "s3", text: "Kira luas padang bola = panjang × lebar" },
+          { id: "s4", text: "Kira perimeter padang bola = (panjang + lebar) × 2" },
+          { id: "s5", text: "Papar luas padang bola, perimeter padang bola" },
+          { id: "s6", text: "Tamat" },
+        ],
+        misconception: "mc-f3-11-ipo-formula",
+        explanation:
+          "Pseudokod bermula dengan Mula, diikuti input panjang dan lebar, pengiraan luas dan perimeter, paparan kedua-dua hasil, dan diakhiri dengan Tamat.",
+      },
+      {
+        id: "f3-1.1.1-ii-q02",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun urutan penggunaan teknik pemikiran komputasional dalam Fasa Reka Bentuk Atur Cara (halaman 4–5 buku teks).",
+        steps: [
+          { id: "s1", text: "Pengecaman corak: kenal pasti persamaan pemboleh ubah input (panjang dan lebar)" },
+          { id: "s2", text: "Peniskalaan: tekankan aspek penting iaitu pemboleh ubah dan formula matematik luas serta perimeter" },
+          { id: "s3", text: "Pengitlakan: bina algoritma lengkap dalam bentuk pseudokod dan carta alir" },
+        ],
+        misconception: "mc-f3-11-teknik-pk",
+        explanation:
+          "Selepas masalah dileraikan pada fasa analisis, fasa reka bentuk mengecam corak pemboleh ubah, meniskalakan aspek penting formula, dan mengitlakkan model algoritma.",
+      },
+      {
+        id: "f3-1.1.1-ii-q03",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun langkah pseudokod bagi mengira bayaran bil elektrik bulanan berdasarkan kadar RM0.218 (1–200 kWj) dan RM0.492 (> 200 kWj) seperti Aktiviti 1.1.",
+        steps: [
+          { id: "s1", text: "Mula dan masukkan jumlah unit penggunaan elektrik (kWj)" },
+          { id: "s2", text: "Jika unit <= 200, kira bayaran = unit × 0.218" },
+          { id: "s3", text: "Jika tidak, kira bayaran = (200 × 0.218) + ((unit - 200) × 0.492)" },
+          { id: "s4", text: "Papar jumlah bayaran bil elektrik dan Tamat" },
+        ],
+        misconception: "mc-f3-11-ipo-formula",
+        explanation:
+          "Unit penggunaan diterima dahulu, disemak sama ada tidak melebihi 200 kWj atau melebihi 200 kWj untuk mengira tarif berperingkat, kemudian jumlah bayaran dipaparkan.",
+      },
+      {
+        id: "f3-1.1.1-ii-q04",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun bentuk simbol carta alir dari atas ke bawah bagi algoritma mengira luas dan perimeter padang bola (Rajah 1.6 buku teks).",
+        steps: [
+          { id: "s1", text: "Simbol kapsul/terminal: Mula" },
+          { id: "s2", text: "Simbol segi empat selari: Masukkan panjang, lebar" },
+          { id: "s3", text: "Simbol segi empat tepat: Kira luas dan kira perimeter" },
+          { id: "s4", text: "Simbol segi empat selari: Papar luas padang bola, perimeter padang bola" },
+          { id: "s5", text: "Simbol kapsul/terminal: Tamat" },
+        ],
+        misconception: "mc-f3-11-tertib-fasa",
+        explanation:
+          "Terminal menggunakan bentuk kapsul, input dan output menggunakan segi empat selari, manakala proses pengiraan menggunakan segi empat tepat.",
+      },
+      {
+        id: "f3-1.1.1-ii-q05",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun langkah pseudokod bagi mengira isi padu sebuah tangki air berbentuk silinder ($V = \\pi j^2 t$).",
+        steps: [
+          { id: "s1", text: "Mula dan tetapkan nilai pemalar pi = 3.142" },
+          { id: "s2", text: "Masukkan ukuran jejari (j) dan tinggi (t) tangki" },
+          { id: "s3", text: "Kira isipadu = pi × j × j × t" },
+          { id: "s4", text: "Papar isipadu tangki dan Tamat" },
+        ],
+        misconception: "mc-f3-11-ipo-formula",
+        explanation:
+          "Pemalar pi dan input ukuran jejari serta tinggi mesti diperoleh sebelum formula isi padu silinder dikira dan dipaparkan.",
+      },
+      {
+        id: "f3-1.1.1-ii-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Apakah tiga tugasan utama seorang pengatur cara semasa berada dalam **Fasa Reka Bentuk Atur Cara**?",
+        options: [
+          { id: "a", text: "Menulis pseudokod, melukis carta alir dan mereka bentuk antara muka pengguna" },
+          { id: "b", text: "Menemu bual pelanggan, menaip kod Python dan mencetak panduan pengguna", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Memasang perisian IDLE, menguji ralat masa larian dan membaiki sintaks", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Menjual perisian, melatih pengguna akhir dan menyulitkan pangkalan data", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Merujuk halaman 4 buku teks, dalam fasa reka bentuk atur cara, pengatur cara menulis pseudokod, melukis carta alir dan mereka bentuk antara muka pengguna.",
+      },
+      {
+        id: "f3-1.1.1-ii-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Semasa fasa reka bentuk bagi masalah luas dan perimeter padang bola, apakah **corak persamaan** yang dicamkan melalui teknik pengecaman corak (Rajah 1.4)?",
+        options: [
+          { id: "a", text: "Kedua-dua pengiraan luas dan perimeter memerlukan input pemboleh ubah yang sama iaitu panjang dan lebar" },
+          { id: "b", text: "Kedua-dua pengiraan menggunakan formula darab dua yang sama", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "Kedua-dua luas dan perimeter sentiasa menghasilkan nilai output yang sama", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "Kedua-duanya tidak memerlukan sebarang input pengguna", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        answer: "a",
+        explanation:
+          "Walaupun formula luas dan perimeter berbeza, kedua-dua masalah kecil menggunakan pasangan pemboleh ubah input yang sama iaitu panjang dan lebar.",
+      },
+      {
+        id: "f3-1.1.1-ii-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Bagaimanakah **teknik peniskalaan** diaplikasikan dalam fasa reka bentuk atur cara mengira luas dan perimeter padang bola?",
+        options: [
+          { id: "a", text: "Memberikan penekanan kepada aspek penting seperti panjang, lebar serta formula matematik, dan meninggalkan butiran kurang penting seperti jenis rumput padang" },
+          { id: "b", text: "Memecahkan masalah besar kepada empat bahagian pengekodan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Menyemak paparan mesej ralat `SyntaxError` dalam Python Shell", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Menulis komen `#` pada setiap baris kod arahan", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Peniskalaan menapis keluar ciri tidak berkaitan dan memfokuskan aspek penting sahaja iaitu pemboleh ubah panjang, lebar dan formula matematik.",
+      },
+      {
+        id: "f3-1.1.1-ii-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Penghasilan pseudokod dan carta alir yang lengkap dalam Fasa Reka Bentuk Atur Cara merupakan hasil daripada teknik pemikiran komputasional yang mana?",
+        options: [
+          { id: "a", text: "Teknik pengitlakan" },
+          { id: "b", text: "Teknik leraian", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Teknik penyulitan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Teknik penyahpepijatan", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Merujuk halaman 5 buku teks, teknik pengitlakan menghasilkan model penyelesaian berbentuk algoritma (pseudokod dan carta alir).",
+      },
+      {
+        id: "f3-1.1.1-ii-q10",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Mengapakah penggunaan simbol piawai yang betul amat ditekankan semasa melukis carta alir?",
+        options: [
+          { id: "a", text: "Kerana setiap bentuk simbol merujuk kepada suatu fungsi tindakan tertentu seperti terminal, input/output, proses atau syarat" },
+          { id: "b", text: "Kerana penterjemah Python mengimbas lukisan carta alir secara terus", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Supaya saiz fail dokumen pustaka menjadi lebih kecil", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Untuk mengelakkan keperluan menulis sebarang kod arahan", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Setiap simbol geometri dalam carta alir mempunyai makna khusus yang sejagat supaya aliran logik difahami dengan tepat sebelum pengekodan.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.1(iii) — Fasa Pengekodan
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.1-iii",
+    code: "1.1.1(iii)",
+    title: "Fasa Pengekodan",
+    titleMs: "Fasa Pengekodan",
+    game: "code-complete",
+    objective:
+      "Menggunakan leraian, pengecaman corak dan peniskalaan semasa fasa pengekodan untuk menterjemah pseudokod kepada kod arahan Python.",
+    draw: 9,
+    items: [
+      {
+        id: "f3-1.1.1-iii-q01",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Merujuk Rajah 1.8 buku teks, lengkapkan fungsi jenis data supaya ukuran panjang padang bola berperpuluhan dapat diterima daripada pengguna:\n\n`panjang = ____(input(\"Masukkan panjang: \"))`",
+        accept: ["float"],
+        placeholder: "Taip fungsi jenis data...",
+        traps: [
+          { answer: "str", misconception: "mc-f3-11-ralat-python" },
+          { answer: "double", misconception: "mc-f3-11-ralat-python" },
+          { answer: "print", misconception: "mc-f3-11-ralat-python" },
+        ],
+        explanation:
+          "Semua pemboleh ubah ukuran padang bola diisytiharkan menggunakan jenis data `float` supaya boleh menerima nilai perpuluhan.",
+      },
+      {
+        id: "f3-1.1.1-iii-q02",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan operator pendaraban dalam kod proses Python berikut:\n\n`luas = panjang ____ lebar`",
+        accept: ["*"],
+        placeholder: "Taip simbol operator...",
+        traps: [
+          { answer: "x", misconception: "mc-f3-11-ralat-python" },
+          { answer: "×", misconception: "mc-f3-11-ralat-python" },
+          { answer: "+", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "Dalam bahasa pengaturcaraan Python, pendaraban menggunakan simbol asterisk (`*`).",
+      },
+      {
+        id: "f3-1.1.1-iii-q03",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jika pengguna memasukkan `panjang = 2` dan `lebar = 3` pada kod Rajah 1.8:\n\n```python\npanjang = float(input())\nlebar = float(input())\nperimeter = (panjang + lebar) * 2\nprint(perimeter)\n```\nApakah nilai `perimeter` yang terpapar (termasuk titik perpuluhan)?",
+        accept: ["10.0"],
+        placeholder: "Contoh: 10.0",
+        traps: [
+          { answer: "8.0", misconception: "mc-f3-11-ipo-formula" },
+          { answer: "8", misconception: "mc-f3-11-ipo-formula" },
+          { answer: "6.0", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "Oleh sebab `panjang` dan `lebar` berjenis `float` (`2.0` dan `3.0`), `(2.0 + 3.0) * 2` menghasilkan `10.0`.",
+      },
+      {
+        id: "f3-1.1.1-iii-q04",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan simbol pemisah antara teks rentetan dan pemboleh ubah `luas` berjenis `float` dalam fungsi `print()` supaya tiada `TypeError`:\n\n`print(\"Luas padang bola ialah\"____ luas)`",
+        accept: [","],
+        placeholder: "Taip satu simbol...",
+        traps: [
+          { answer: "+", misconception: "mc-f3-11-ralat-python" },
+          { answer: ";", misconception: "mc-f3-11-ralat-python" },
+        ],
+        explanation:
+          "Merujuk Jadual 1.4 buku teks, simbol koma (`,`) memisahkan teks berjenis `string` dengan pemboleh ubah berjenis `float` dalam `print()`.",
+      },
+      {
+        id: "f3-1.1.1-iii-q05",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Dalam Fasa Pengekodan, selain perisian IDLE Python, buku teks halaman 6 menamakan satu lagi perisian pengaturcaraan bagi Python iaitu `____`.",
+        accept: ["Pyscripter", "PyScripter"],
+        placeholder: "Taip nama perisian...",
+        traps: [
+          { answer: "Microsoft Access", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Buku teks halaman 6 menyatakan contoh perisian pengaturcaraan Python seperti Pyscripter dan IDLE.",
+      },
+      {
+        id: "f3-1.1.1-iii-q06",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Siapakah tokoh pertama yang memperkenalkan konsep **pemikiran komputasional** untuk pembelajaran mengikut fakta halaman 6 buku teks?",
+        accept: ["Seymour Papert", "Papert"],
+        placeholder: "Taip nama tokoh...",
+        traps: [
+          { answer: "Guido van Rossum", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        explanation:
+          "Seymour Papert merupakan individu pertama yang memperkenalkan istilah dan konsep pemikiran komputasional untuk pembelajaran.",
+      },
+      {
+        id: "f3-1.1.1-iii-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Merujuk Rajah 1.7 buku teks, apabila **teknik leraian** digunakan semasa Fasa Pengekodan, penulisan kod arahan dipecahkan kepada empat bahagian kecil iaitu:",
+        options: [
+          { id: "a", text: "Pengisytiharan pemboleh ubah dan pemalar, menulis kod input, menulis kod proses, dan menulis kod output" },
+          { id: "b", text: "Temu bual, soal selidik, pemerhatian, dan pembentangan", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Ralat sintaks, ralat masa larian, ralat logik, dan senarai semak", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Dokumen pustaka, panduan pengguna, jadual, dan borang", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Rajah 1.7 memecahkan penulisan kod arahan kepada empat bahagian kecil: pengisytiharan pemboleh ubah/pemalar, kod input, kod proses dan kod output.",
+      },
+      {
+        id: "f3-1.1.1-iii-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah tugasan utama pengatur cara dalam **Fasa Pengekodan**?",
+        options: [
+          { id: "a", text: "Memilih bahasa serta perisian pengaturcaraan dan mengekod atur cara berdasarkan pseudokod serta carta alir" },
+          { id: "b", text: "Menentukan sasaran pengguna melalui pemerhatian lapangan", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Melukis carta alir sebelum memahami pernyataan masalah", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Menyediakan manual pemasangan untuk pengguna akhir sahaja", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Pada fasa pengekodan, pengatur cara memilih bahasa/perisian pengaturcaraan (seperti Python IDLE) dan menterjemah pseudokod serta carta alir kepada kod arahan.",
+      },
+      {
+        id: "f3-1.1.1-iii-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Merujuk laporan Fasa Pengekodan (halaman 20 buku teks), apakah corak persamaan yang dikenal pasti pada semua pemboleh ubah (`panjang`, `lebar`, `luas`, `perimeter`)?",
+        options: [
+          { id: "a", text: "Kesemua pemboleh ubah menggunakan jenis data `float` untuk menyimpan nilai numerik berperpuluhan" },
+          { id: "b", text: "Kesemua pemboleh ubah merupakan jenis data `boolean`", misconception: "mc-f3-11-ralat-python" },
+          { id: "c", text: "Kesemua pemboleh ubah menyimpan teks aksara sahaja", misconception: "mc-f3-11-ralat-python" },
+          { id: "d", text: "Kesemua pemboleh ubah adalah pemalar yang tidak berubah", misconception: "mc-f3-11-ralat-python" },
+        ],
+        answer: "a",
+        explanation:
+          "Corak yang dicamkan pada fasa pengekodan ialah penggunaan jenis data `float` merentasi pemboleh ubah ukuran dan hasil kiraan.",
+      },
+      {
+        id: "f3-1.1.1-iii-q10",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod Python bagi mengira luas dan perimeter padang bola mengikut tertib Input → Proses → Output (Rajah 1.8).",
+        steps: [
+          { id: "s1", text: 'panjang = float(input("Masukkan panjang: "))' },
+          { id: "s2", text: 'lebar = float(input("Masukkan lebar: "))' },
+          { id: "s3", text: "luas = panjang * lebar" },
+          { id: "s4", text: "perimeter = (panjang + lebar) * 2" },
+          { id: "s5", text: 'print("Luas:", luas, "Perimeter:", perimeter)' },
+        ],
+        misconception: "mc-f3-11-ipo-formula",
+        explanation:
+          "Kod arahan terbahagi kepada bahagian input (`panjang`, `lebar`), bahagian proses (`luas`, `perimeter`) dan bahagian output (`print`).",
+      },
+      {
+        id: "f3-1.1.1-iii-q11",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod Python untuk mengira jumlah luas permukaan silinder tertutup ($L = 2\\pi j^2 + 2\\pi jt$) mengikut fasa pengekodan.",
+        steps: [
+          { id: "s1", text: "pi = 3.142" },
+          { id: "s2", text: 'j = float(input("Masukkan jejari: "))' },
+          { id: "s3", text: 't = float(input("Masukkan tinggi: "))' },
+          { id: "s4", text: "luas_permukaan = (2 * pi * j * j) + (2 * pi * j * t)" },
+          { id: "s5", text: 'print("Jumlah luas permukaan ialah", round(luas_permukaan, 2))' },
+        ],
+        misconception: "mc-f3-11-ipo-formula",
+        explanation:
+          "Pengisytiharan pemalar `pi` dilakukan dahulu, diikuti input `j` dan `t`, pengiraan formula luas permukaan, dan cetakan output.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.1(iv) — Fasa Pengujian dan Penyahpepijatan
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.1-iv",
+    code: "1.1.1(iv)",
+    title: "Fasa Pengujian & Penyahpepijatan",
+    titleMs: "Fasa Pengujian & Penyahpepijatan",
+    game: "bug-hunt",
+    objective:
+      "Mengesan, mengelaskan dan membaiki ralat sintaks, ralat masa larian dan ralat logik menggunakan teknik pemikiran komputasional.",
+    draw: 9,
+    items: [
+      {
+        id: "f3-1.1.1-iv-q01",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Merujuk Rajah 1.10 buku teks, klik baris kod yang mengandungi **ralat sintaks** kerana kekurangan satu tanda kurung penutup `)`.",
+        lines: [
+          "# Input ukuran padang bola",
+          'panjang = float(input("Masukkan panjang: ")',
+          'lebar = float(input("Masukkan lebar: "))',
+          "luas = panjang * lebar",
+        ],
+        answer: 1,
+        lineTraps: {
+          "0": "mc-f3-11-komen-python",
+          "3": "mc-f3-11-ipo-formula",
+        },
+        explanation:
+          "Baris ke-2 membuka dua tanda kurung `float(input(` tetapi hanya mempunyai satu tanda kurung penutup `)` di hujung baris.",
+      },
+      {
+        id: "f3-1.1.1-iv-q02",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Merujuk Rajah 1.11 dan Jadual 1.4 buku teks, klik baris yang mencetuskan **ralat masa larian** `TypeError: must be str, not float`.",
+        lines: [
+          'panjang = float(input("Masukkan panjang: "))',
+          'lebar = float(input("Masukkan lebar: "))',
+          "luas = panjang * lebar",
+          'print("Luas padang bola ialah" + luas)',
+        ],
+        answer: 3,
+        lineTraps: {
+          "2": "mc-f3-11-ipo-formula",
+        },
+        explanation:
+          "Operator `+` tidak boleh mencantumkan `string` dengan `float` (`luas`). Simbol `+` perlu digantikan dengan koma `,`.",
+      },
+      {
+        id: "f3-1.1.1-iv-q03",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Merujuk Rajah 1.12 dan Jadual 1.5 buku teks (apabila `panjang = 2` dan `lebar = 3`, perimeter terpapar `8.0` bukannya `10.0`), klik baris yang mengandungi **ralat logik**.",
+        lines: [
+          "panjang = 2.0",
+          "lebar = 3.0",
+          "luas = panjang * lebar",
+          "perimeter = panjang + lebar * 2",
+          'print("Perimeter ialah", perimeter)',
+        ],
+        answer: 3,
+        lineTraps: {
+          "2": "mc-f3-11-ipo-formula",
+        },
+        explanation:
+          "Tanpa tanda kurung `(panjang + lebar) * 2`, Python mendarab `lebar * 2` dahulu mengikut tertib BODMAS/PEMDAS (`2 + 6 = 8`).",
+      },
+      {
+        id: "f3-1.1.1-iv-q04",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Merujuk Jadual 1.3 buku teks, klik baris komen yang mencetuskan **ralat sintaks** kerana tiada simbol hash (`#`).",
+        lines: [
+          "Atur cara mengira luas dan perimeter padang bola",
+          'panjang = float(input("Masukkan panjang: "))',
+          'lebar = float(input("Masukkan lebar: "))',
+          "print(panjang * lebar)",
+        ],
+        answer: 0,
+        lineTraps: {
+          "1": "mc-f3-11-ralat-python",
+        },
+        explanation:
+          "Baris pertama ditulis sebagai ayat biasa tanpa tanda `#` di hadapannya, menyebabkan penterjemah Python memaparkan `SyntaxError: invalid syntax`.",
+      },
+      {
+        id: "f3-1.1.1-iv-q05",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Merujuk Jadual 1.3 buku teks, klik baris yang mencetuskan **ralat masa larian** (`NameError`) kerana menggunakan pemboleh ubah yang tidak wujud.",
+        lines: [
+          'panjang = float(input("Masukkan panjang: "))',
+          'lebar = float(input("Masukkan lebar: "))',
+          "luas = panjang * tinggi",
+          'print("Luas ialah", luas)',
+        ],
+        answer: 2,
+        lineTraps: {
+          "3": "mc-f3-11-ralat-python",
+        },
+        explanation:
+          "Pemboleh ubah yang diisytiharkan pada input ialah `lebar`, bukannya `tinggi`. Merujuk `tinggi` yang belum wujud menyebabkan ralat masa larian.",
+      },
+      {
+        id: "f3-1.1.1-iv-q06",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Klik baris yang mengandungi **ralat sintaks** kerana tertinggal tanda petik penutup (`\"`) sebelum tanda kurung.",
+        lines: [
+          "# Input ukuran",
+          'panjang = float(input("Masukkan panjang: ))',
+          'lebar = float(input("Masukkan lebar: "))',
+          "print(panjang + lebar)",
+        ],
+        answer: 1,
+        lineTraps: {
+          "2": "mc-f3-11-ralat-python",
+        },
+        explanation:
+          "Baris ke-2 tidak menutup rentetan gesaan dengan tanda petik berganda `\"` sebelum kurungan penutup (Jadual 1.3 buku teks).",
+      },
+      {
+        id: "f3-1.1.1-iv-q07",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Klik baris yang mengandungi **ralat logik** kerana menggunakan operator darab `*` di dalam kurungan pengiraan perimeter.",
+        lines: [
+          "panjang = 5.0",
+          "lebar = 4.0",
+          "luas = panjang * lebar",
+          "perimeter = (panjang * lebar) * 2",
+          'print("Perimeter:", perimeter)',
+        ],
+        answer: 3,
+        lineTraps: {
+          "2": "mc-f3-11-ipo-formula",
+        },
+        explanation:
+          "Merujuk Jadual 1.3 buku teks, `perimeter = (panjang * lebar) * 2` tersalah guna operator `*` sedangkan formula perimeter ialah `(panjang + lebar) * 2`.",
+      },
+      {
+        id: "f3-1.1.1-iv-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Merujuk Jadual 1.2 buku teks, bagaimanakah **teknik pengecaman corak** membantu pengatur cara membezakan jenis ralat semasa pengujian?",
+        options: [
+          { id: "a", text: "Ralat sintaks memaparkan `invalid syntax`, ralat masa larian menyatakan nombor baris yang terhenti (cth. `line 13`), manakala ralat logik memaparkan output yang salah tanpa mesej ralat" },
+          { id: "b", text: "Ketiga-tiga ralat memaparkan mesej `SyntaxError` yang serupa", misconception: "mc-f3-11-ralat-python" },
+          { id: "c", text: "Ralat logik sentiasa menghentikan komputer pada baris pertama", misconception: "mc-f3-11-ralat-python" },
+          { id: "d", text: "Ralat masa larian tidak pernah memaparkan sebarang mesej `Traceback`", misconception: "mc-f3-11-ralat-python" },
+        ],
+        answer: "a",
+        explanation:
+          "Jadual 1.2 menghuraikan corak unik setiap ralat: `invalid syntax` bagi ralat sintaks, rujukan baris `Traceback ... line X` bagi ralat masa larian, dan output salah tanpa mesej ralat bagi ralat logik.",
+      },
+      {
+        id: "f3-1.1.1-iv-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Dalam Fasa Pengujian dan Penyahpepijatan (halaman 12 buku teks), penghasilan **senarai semak** pengujian manual dan semasa pelaksanaan adalah hasil daripada teknik:",
+        options: [
+          { id: "a", text: "Teknik pengitlakan" },
+          { id: "b", text: "Teknik leraian", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Teknik penyulitan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Teknik transposisi", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Membina model senarai semak langkah demi langkah yang boleh diguna semula untuk menguji atur cara lain merupakan aplikasi teknik pengitlakan.",
+      },
+      {
+        id: "f3-1.1.1-iv-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Selain empat teknik pemikiran komputasional yang dipelajari semasa Tingkatan 1, apakah **dua lagi teknik** yang dinyatakan pada halaman 7 buku teks?",
+        options: [
+          { id: "a", text: "Penaakulan logik (logical reasoning) dan penilaian (evaluation)" },
+          { id: "b", text: "Penyulitan (encryption) dan nyahsulit (decryption)", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Isihan buih (bubble sort) dan isihan baldi (bucket sort)", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Pangkalan data dan pertanyaan SQL", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Fakta halaman 7 menyatakan dua teknik tambahan pemikiran komputasional iaitu penaakulan logik (logical reasoning) dan penilaian (evaluation).",
+      },
+      {
+        id: "f3-1.1.1-iv-q11",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Siapakah pencipta bahasa pengaturcaraan Python seperti yang dinyatakan pada halaman 8 buku teks?",
+        options: [
+          { id: "a", text: "Guido van Rossum" },
+          { id: "b", text: "Augusta Ada Lovelace", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "George Boole", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Guido van Rossum ialah pencipta bahasa pengaturcaraan Python.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.1(v) — Fasa Dokumentasi
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.1-v",
+    code: "1.1.1(v)",
+    title: "Fasa Dokumentasi",
+    titleMs: "Fasa Dokumentasi",
+    game: "match-up",
+    objective:
+      "Membezakan dokumentasi dalaman dan dokumentasi luaran (dokumen pustaka dan panduan pengguna) serta penulisan komen dalam Python.",
+    draw: 8,
+    items: [
+      {
+        id: "f3-1.1.1-v-q01",
+        kind: "match",
+        skill: "understand",
+        prompt:
+          "Padankan setiap jenis dokumentasi dalam Fasa Dokumentasi (Jadual 1.6 buku teks) dengan tujuan atau sasarannya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Dokumentasi Dalaman",
+            right: "Rujukan pengatur cara baharu dalam organisasi untuk memahami kod dan memudahkan penyenggaraan",
+          },
+          {
+            id: "p2",
+            left: "Dokumen Pustaka (Library Documentation)",
+            right: "Memberikan maklumat perisian, perkakasan, algoritma dan kod arahan atur cara",
+          },
+          {
+            id: "p3",
+            left: "Panduan Pengguna (User Guide)",
+            right: "Memberikan langkah memuat turun, memasang dan melaksanakan atur cara kepada pengguna akhir",
+          },
+          {
+            id: "p4",
+            left: "Komen dalam Kod Python (#)",
+            right: "Penerangan fungsi baris atau segmen kod tanpa dilaksanakan oleh penterjemah",
+          },
+        ],
+        explanation:
+          "Dokumentasi terbahagi kepada dokumentasi dalaman (untuk pengatur cara) dan dokumentasi luaran yang merangkumi dokumen pustaka serta panduan pengguna.",
+      },
+      {
+        id: "f3-1.1.1-v-q02",
+        kind: "match",
+        skill: "understand",
+        prompt:
+          "Padankan setiap butiran maklumat berikut dengan dokumen yang paling tepat mengikut Rajah 1.18 dan Rajah 1.19 buku teks.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Pseudokod, carta alir dan kod sumber atur cara",
+            right: "Dokumen Pustaka",
+          },
+          {
+            id: "p2",
+            left: "Langkah muat turun dan klik Install Now pada python-3.6.5.exe",
+            right: "Panduan Pengguna",
+          },
+          {
+            id: "p3",
+            left: "Baris `# Proses mengira luas` di dalam fail `.py`",
+            right: "Dokumentasi Dalaman",
+          },
+          {
+            id: "p4",
+            left: "Keperluan ingatan minimum 2GB dan sistem pengendalian",
+            right: "Keperluan Perkakasan & Sistem",
+          },
+        ],
+        explanation:
+          "Rajah 1.18 menunjukkan Dokumen Pustaka mengandungi keperluan sistem, pseudokod, carta alir dan kod arahan, manakala Rajah 1.19 menunjukkan langkah pemasangan dalam Panduan Pengguna.",
+      },
+      {
+        id: "f3-1.1.1-v-q03",
+        kind: "match",
+        skill: "understand",
+        prompt:
+          "Padankan setiap teknik pemikiran komputasional dengan penggunaannya semasa Fasa Dokumentasi (halaman 13–14 & 22 buku teks).",
+        pairs: [
+          {
+            id: "p1",
+            left: "Teknik Leraian",
+            right: "Memecahkan penyediaan dokumentasi kepada dokumentasi dalaman dan dokumentasi luaran",
+          },
+          {
+            id: "p2",
+            left: "Teknik Pengecaman Corak",
+            right: "Mengenal pasti keperluan maklumat berbeza mengikut sasaran pengatur cara lwn pengguna akhir",
+          },
+          {
+            id: "p3",
+            left: "Teknik Peniskalaan",
+            right: "Menentukan butiran penting seperti komen kod, tarikh, keperluan perisian dan cara penggunaan",
+          },
+          {
+            id: "p4",
+            left: "Teknik Pengitlakan",
+            right: "Menghasilkan dokumen pustaka dan panduan pengguna sebenar sebagai templat rujukan masa depan",
+          },
+        ],
+        explanation:
+          "Keempat-empat teknik pemikiran komputasional diterapkan secara sistematik untuk menghasilkan dokumentasi dalaman dan luaran yang lengkap.",
+      },
+      {
+        id: "f3-1.1.1-v-q04",
+        kind: "match",
+        skill: "recall",
+        prompt:
+          "Padankan sintaks dan kekunci pintasan IDLE Python berikut dengan fungsinya (halaman 14 & 17 buku teks).",
+        pairs: [
+          {
+            id: "p1",
+            left: "# Komen sebaris",
+            right: "Penulisan komen tunggal satu baris dalam Python",
+          },
+          {
+            id: "p2",
+            left: '"""Komen beberapa baris"""',
+            right: "Penulisan komen berbilang baris dalam Python",
+          },
+          {
+            id: "p3",
+            left: "Ctrl + N dalam IDLE Shell",
+            right: "Membuka tetingkap fail atur cara baharu (New File)",
+          },
+          {
+            id: "p4",
+            left: "Ctrl + S dalam IDLE",
+            right: "Menyimpan fail kod arahan (Save)",
+          },
+        ],
+        explanation:
+          "Simbol `#` digunakan untuk komen sebaris manakala tiga tanda petik `\"\"\"...\"\"\"` digunakan untuk komen berbilang baris.",
+      },
+      {
+        id: "f3-1.1.1-v-q05",
+        kind: "match",
+        skill: "understand",
+        prompt:
+          "Padankan setiap persoalan pengguna dengan jenis dokumentasi yang menjawabnya.",
+        pairs: [
+          {
+            id: "p1",
+            left: '"Bagaimanakah cara saya memasang aplikasi ini pada Windows?"',
+            right: "Panduan Pengguna",
+          },
+          {
+            id: "p2",
+            left: '"Apakah algoritma carta alir asal bagi modul kiraan ini?"',
+            right: "Dokumen Pustaka",
+          },
+          {
+            id: "p3",
+            left: '"Apakah tujuan pemboleh ubah pada baris 18 kod sumber ini?"',
+            right: "Dokumentasi Dalaman (Komen Kod)",
+          },
+        ],
+        explanation:
+          "Pengguna akhir merujuk Panduan Pengguna untuk pemasangan, manakala penyelenggara kod merujuk Dokumen Pustaka dan komen dokumentasi dalaman.",
+      },
+      {
+        id: "f3-1.1.1-v-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Dokumentasi luaran terbahagi kepada dua jenis dokumen iaitu:",
+        options: [
+          { id: "a", text: "Dokumen pustaka (library documentation) dan panduan pengguna (user guide)" },
+          { id: "b", text: "Pseudokod dan carta alir", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Ralat sintaks dan ralat logik", misconception: "mc-f3-11-ralat-python" },
+          { id: "d", text: "Borang soal selidik dan transkrip temu bual", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Merujuk Rajah 1.16 buku teks, dokumentasi luaran dipecahkan kepada dokumen pustaka dan panduan pengguna.",
+      },
+      {
+        id: "f3-1.1.1-v-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah kepentingan utama menyediakan **dokumentasi dalaman** (seperti penulisan komen pada kod arahan)?",
+        options: [
+          { id: "a", text: "Membantu pengatur cara baharu memahami kod arahan dan memudahkan kerja penyenggaraan kelak" },
+          { id: "b", text: "Mempercepat masa kiraan matematik oleh pemproses komputer", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Menghalang pengguna akhir daripada memasukkan nombor negatif", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Menggantikan keperluan menguji atur cara", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Komen dan dokumentasi dalaman membolehkan pengatur cara asal atau pengatur cara baharu memahami fungsi setiap bahagian kod apabila perubahan perlu dibuat.",
+      },
+      {
+        id: "f3-1.1.1-v-q08",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Bagaimanakah cara menulis komen yang melibatkan **lebih daripada satu baris** dalam bahasa pengaturcaraan Python (halaman 14 buku teks)?",
+        options: [
+          { id: "a", text: 'Mengapit teks komen dengan tiga tanda petik berganda `""" ... """`' },
+          { id: "b", text: "Mengapit teks komen dengan simbol `<!-- ... -->`", misconception: "mc-f3-11-komen-python" },
+          { id: "c", text: "Mengapit teks komen dengan simbol `// ... //`", misconception: "mc-f3-11-komen-python" },
+          { id: "d", text: "Meletakkan tanda titik bertindih `:` pada awal baris", misconception: "mc-f3-11-komen-python" },
+        ],
+        answer: "a",
+        explanation:
+          'Dalam Python, komen sebaris menggunakan `#`, manakala komen berbilang baris diapit dengan `""" ... """`.',
+      },
+      {
+        id: "f3-1.1.1-v-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Siapakah sasaran pembaca utama bagi **Panduan Pengguna**?",
+        options: [
+          { id: "a", text: "Pengguna akhir (end user) yang akan memasang dan menggunakan atur cara tersebut" },
+          { id: "b", text: "Penterjemah bahasa mesin di dalam cip CPU", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Penggodam sistem rangkaian", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Juruaudit perkakasan elektrik sahaja", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Jadual 1.6 menyatakan dokumentasi luaran (khususnya panduan pengguna) disediakan untuk kegunaan pengguna akhir sesuatu atur cara.",
+      },
+      {
+        id: "f3-1.1.1-v-q10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Antara maklumat berikut, yang manakah terkandung di dalam **Dokumen Pustaka** tetapi lazimnya TIDAK diperlukan oleh pengguna biasa di dalam Panduan Pengguna?",
+        options: [
+          { id: "a", text: "Pseudokod, carta alir dan kod arahan sumber (source code)" },
+          { id: "b", text: "Nama dan tujuan atur cara", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Keperluan sistem pengendalian", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Langkah melancarkan perisian", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Merujuk halaman 22 buku teks, algoritma (pseudokod dan carta alir) serta kod sumber dimuatkan dalam Dokumen Pustaka untuk rujukan teknikal dan penyelenggaraan.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.2 — Pelaporan Penggunaan Teknik Pemikiran Komputasional
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.2",
+    code: "1.1.2",
+    title: "Pelaporan Teknik Pemikiran Komputasional",
+    titleMs: "Pelaporan Penggunaan Teknik Pemikiran Komputasional",
+    game: "group-sort",
+    objective:
+      "Membuat pelaporan yang terurus dan sistematik tentang penggunaan teknik pemikiran komputasional bagi setiap fasa pembangunan atur cara.",
+    draw: 8,
+    items: [
+      {
+        id: "f3-1.1.2-q01",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Merujuk Contoh Pelaporan (halaman 19–22 buku teks), asingkan petikan kandungan laporan berikut mengikut fasa pembangunan atur cara yang betul.",
+        buckets: [
+          { id: "f1", label: "Fasa 1: Analisis" },
+          { id: "f2", label: "Fasa 2: Reka Bentuk" },
+          { id: "f3", label: "Fasa 3: Pengekodan" },
+          { id: "f4", label: "Fasa 4: Pengujian" },
+        ],
+        cards: [
+          { id: "c1", text: "Leraikan masalah besar kepada kira luas dan kira perimeter", bucket: "f1", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c2", text: "Tulis algoritma penyelesaian dalam bentuk pseudokod", bucket: "f2", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c3", text: "Isytihar semua pemboleh ubah sebagai float dan tulis kod input/proses/output", bucket: "f3", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c4", text: "Bina senarai semak untuk mengesan ralat sintaks, masa larian dan logik", bucket: "f4", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Pelaporan yang baik menyusun penggunaan teknik pemikiran komputasional mengikut tertib Fasa 1 hingga Fasa 5.",
+      },
+      {
+        id: "f3-1.1.2-q02",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Asingkan pernyataan pelaporan Fasa 4 (Pengujian dan Penyahpepijatan, halaman 21) mengikut teknik pemikiran komputasional yang digunakan.",
+        buckets: [
+          { id: "lerai", label: "Leraian" },
+          { id: "corak", label: "Pengecaman Corak" },
+          { id: "skala", label: "Peniskalaan" },
+          { id: "itlak", label: "Pengitlakan" },
+        ],
+        cards: [
+          { id: "c1", text: "Uji secara berasingan: pengisytiharan, kod input, kod proses dan kod output", bucket: "lerai", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c2", text: "Kenal pasti ralat sintaks, masa larian atau logik berdasarkan corak mesej ralat", bucket: "corak", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c3", text: "Semak kesesuaian nama pemboleh ubah, ketepatan formula dan format output", bucket: "skala", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c4", text: "Hasilkan satu senarai semak pengujian yang boleh diguna semula", bucket: "itlak", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        explanation:
+          "Pada Fasa 4, leraian memecahkan skop ujian, pengecaman corak meneliti mesej ralat, peniskalaan memfokuskan semakan kritikal, dan pengitlakan menghasilkan senarai semak.",
+      },
+      {
+        id: "f3-1.1.2-q03",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Asingkan butiran pelaporan Fasa 5 (Dokumentasi, halaman 22) kepada Dokumen Pustaka atau Panduan Pengguna.",
+        buckets: [
+          { id: "pustaka", label: "Dokumen Pustaka" },
+          { id: "panduan", label: "Panduan Pengguna" },
+        ],
+        cards: [
+          { id: "c1", text: "Tarikh dan nama pengatur cara yang membangunkan kod", bucket: "pustaka", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c2", text: "Algoritma lengkap (pseudokod dan carta alir)", bucket: "pustaka", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c3", text: "Kod arahan sumber (source code) untuk penyelenggaraan", bucket: "pustaka", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c4", text: "Langkah cara penggunaan aplikasi oleh pengguna akhir", bucket: "panduan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c5", text: "Panduan memuat turun dan memasang perisian langkah demi langkah", bucket: "panduan", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        explanation:
+          "Dokumen Pustaka merekodkan maklumat teknikal pengatur cara serta kod sumber, manakala Panduan Pengguna menerangkan pemasangan dan penggunaan kepada pengguna akhir.",
+      },
+      {
+        id: "f3-1.1.2-q04",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Dalam pelaporan Fasa 3 (Pengekodan, halaman 20), asingkan kod arahan berikut kepada bahagian kecil yang betul.",
+        buckets: [
+          { id: "input", label: "Bahagian Input" },
+          { id: "proses", label: "Bahagian Proses" },
+          { id: "output", label: "Bahagian Output" },
+        ],
+        cards: [
+          { id: "c1", text: 'panjang = float(input("Masukkan panjang: "))', bucket: "input", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c2", text: 'lebar = float(input("Masukkan lebar: "))', bucket: "input", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c3", text: "luas = panjang * lebar", bucket: "proses", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c4", text: "perimeter = (panjang + lebar) * 2", bucket: "proses", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c5", text: 'print("Luas padang bola ialah", luas)', bucket: "output", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c6", text: 'print("Perimeter padang bola ialah", perimeter)', bucket: "output", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "Pelaporan Fasa 3 mendokumenkan kod mesej dorongan input, kod pengiraan proses, dan kod cetakan output secara berstruktur.",
+      },
+      {
+        id: "f3-1.1.2-q05",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Merujuk Rumusan Grafik Bab 1 (halaman 26 buku teks), tentukan sama ada teknik berikut dilaporkan dalam Fasa Analisis Masalah atau Fasa Pengekodan.",
+        buckets: [
+          { id: "analisis", label: "Dilaporkan dalam Fasa Analisis Masalah" },
+          { id: "kod", label: "Dilaporkan dalam Fasa Pengekodan sahaja (tiada Pengitlakan)" },
+        ],
+        cards: [
+          { id: "c1", text: "Memecahkan pernyataan masalah pelanggan kepada submasalah (Leraian)", bucket: "analisis", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c2", text: "Mengenal pasti sasaran pengguna dan keperluan sistem", bucket: "analisis", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c3", text: "Mengecam penggunaan jenis data float bagi setiap pemboleh ubah kod", bucket: "kod", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c4", text: "Menulis sintaks mesej dorongan input() dan print() Python", bucket: "kod", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Dalam contoh pelaporan buku teks, Fasa 1 menggunakan teknik leraian pada masalah utama, manakala Fasa 3 menerapkan leraian, pengecaman corak dan peniskalaan semasa menulis kod.",
+      },
+      {
+        id: "f3-1.1.2-q06",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah maksud dan tujuan utama **pelaporan** dalam pembangunan atur cara mengikut halaman 18 buku teks?",
+        options: [
+          { id: "a", text: "Melaporkan penggunaan teknik pemikiran komputasional secara terurus dan terancang mengikut format tertentu supaya jelas dan sistematik" },
+          { id: "b", text: "Menyembunyikan algoritma supaya tiada ahli kumpulan lain dapat membacanya", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Menggantikan fasa pengujian supaya kod tidak perlu diuji", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Menukarkan fail Python kepada pangkalan data SQL secara automatik", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Pelaporan bertujuan mengurus maklumat secara sistematik dan menunjukkan dengan jelas bagaimana setiap teknik pemikiran komputasional diaplikasikan pada setiap fasa.",
+      },
+      {
+        id: "f3-1.1.2-q07",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Merujuk Contoh Pelaporan halaman 19–22 buku teks, teknik pemikiran komputasional manakah yang TIDAK disenaraikan dalam Fasa 3 (Pengekodan)?",
+        options: [
+          { id: "a", text: "Teknik pengitlakan" },
+          { id: "b", text: "Teknik leraian", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Teknik pengecaman corak", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Teknik peniskalaan", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Merujuk halaman 20 dan Rumusan Grafik halaman 26, Fasa Pengekodan menggunakan teknik leraian, pengecaman corak dan peniskalaan (tanpa pengitlakan).",
+      },
+      {
+        id: "f3-1.1.2-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Dalam pelaporan Fasa 2 (Reka Bentuk Atur Cara), apakah yang dinyatakan di bawah bahagian **Perbezaan** semasa melakukan pengecaman corak?",
+        options: [
+          { id: "a", text: "Formula pengiraan yang berbeza iaitu `Luas = panjang × lebar` berbanding `Perimeter = (panjang + lebar) × 2`" },
+          { id: "b", text: "Nama pemboleh ubah input yang digunakan", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "Bahasa pengaturcaraan yang berbeza bagi setiap baris", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Sistem pengendalian komputer yang berlainan", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Persamaannya ialah pemboleh ubah input (`panjang` dan `lebar`), manakala perbezaannya ialah formula matematik untuk mengira luas dan perimeter.",
+      },
+      {
+        id: "f3-1.1.2-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Semasa melengkapkan pelaporan Fasa 4 bagi pengujian pengisytiharan pemboleh ubah (halaman 21), apakah tiga perkara penting yang perlu disemak di bawah teknik peniskalaan?",
+        options: [
+          { id: "a", text: "Jenis data betul, kesesuaian serta ejaan nama betul, dan diberikan nilai permulaan (initialised)" },
+          { id: "b", text: "Saiz fon skrin, warna latar belakang editor, dan jenama tetikus", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Harga komputer, kelajuan Internet, dan tarikh pemasangan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Bilangan halaman panduan pengguna dan kulit laporan", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Halaman 21 menyenaraikan tiga semakan utama pengisytiharan pemboleh ubah: jenis data, kesesuaian/ejaan nama, dan nilai permulaan (initialised).",
+      },
+      {
+        id: "f3-1.1.2-q10",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Perisian aplikasi manakah paling sesuai digunakan untuk menaip dan memformat dokumen pelaporan, Dokumen Pustaka serta Panduan Pengguna (Praktis Komputer 1.1)?",
+        options: [
+          { id: "a", text: "Perisian pemprosesan perkataan (word processing)" },
+          { id: "b", text: "Perisian penyunting audio digital", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Perisian imbasan antivirus", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Perisian pemampat fail sahaja", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Praktis Komputer 1.1 halaman 24 menetapkan penggunaan perisian pemprosesan perkataan untuk menghasilkan Dokumen Pustaka, Panduan Pengguna dan pelaporan lengkap.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1.3 — Projek Mini Berdasarkan Fasa Pembangunan Atur Cara
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1.3",
+    code: "1.1.3",
+    title: "Projek Mini Pembangunan Atur Cara",
+    titleMs: "Projek Mini Berdasarkan Fasa Pembangunan Atur Cara",
+    game: "rank-order",
+    objective:
+      "Menghasilkan penyelesaian projek mini secara sistematik mengikut kelima-lima fasa pembangunan atur cara.",
+    draw: 8,
+    items: [
+      {
+        id: "f3-1.1.3-q01",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun kelima-lima fasa pembangunan atur cara mengikut urutan pelaksanaan projek mini dari awal hingga tamat.",
+        steps: [
+          { id: "s1", text: "Fasa 1: Analisis Masalah" },
+          { id: "s2", text: "Fasa 2: Reka Bentuk Atur Cara" },
+          { id: "s3", text: "Fasa 3: Pengekodan" },
+          { id: "s4", text: "Fasa 4: Pengujian dan Penyahpepijatan" },
+          { id: "s5", text: "Fasa 5: Dokumentasi" },
+        ],
+        misconception: "mc-f3-11-tertib-fasa",
+        explanation:
+          "Setiap projek pembangunan atur cara perlu melalui urutan Analisis Masalah → Reka Bentuk Atur Cara → Pengekodan → Pengujian & Penyahpepijatan → Dokumentasi.",
+      },
+      {
+        id: "f3-1.1.3-q02",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Pasukan anda membangunkan projek mini mengira luas permukaan dan isi padu tangki air silinder (Aktiviti 1.3). Susun tindakan kumpulan anda mengikut tertib fasa yang betul.",
+        steps: [
+          { id: "s1", text: "Kenal pasti masalah tangki air serta input jejari (j) dan tinggi (t)" },
+          { id: "s2", text: "Lakar pseudokod dan carta alir bagi formula luas permukaan serta isi padu silinder" },
+          { id: "s3", text: "Taip kod arahan Python menggunakan perisian aplikasi IDLE" },
+          { id: "s4", text: "Uji kod dengan sampel nilai jejari dan tinggi serta baiki sebarang ralat" },
+          { id: "s5", text: "Sediakan Dokumen Pustaka, Panduan Pengguna dan laporan projek" },
+        ],
+        misconception: "mc-f3-11-tertib-fasa",
+        explanation:
+          "Projek mini tangki air bermula dengan analisis IPO, reka bentuk algoritma, pengekodan Python, pengujian sampel data, dan penyediaan tiga laporan dokumentasi.",
+      },
+      {
+        id: "f3-1.1.3-q03",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun langkah senarai semak pengujian dan penyahpepijatan semasa pelaksanaan atur cara projek mini (Rajah 1.15 buku teks).",
+        steps: [
+          { id: "s1", text: "Laksanakan atur cara yang telah dikodkan" },
+          { id: "s2", text: "Baca dan fahami mesej ralat yang dipaparkan" },
+          { id: "s3", text: "Kenal pasti lokasi ralat pada baris kod dan baiki ralat tersebut" },
+          { id: "s4", text: "Ulang pelaksanaan dan pembaikan sehingga tiada lagi mesej ralat" },
+          { id: "s5", text: "Semak ketepatan output menggunakan beberapa set sampel data ujian" },
+        ],
+        misconception: "mc-f3-11-ralat-python",
+        explanation:
+          "Rajah 1.15 menetapkan kitaran laksana → baca mesej ralat → baiki lokasi ralat → ulang sehingga bebas mesej ralat → uji ketepatan output dengan sampel data.",
+      },
+      {
+        id: "f3-1.1.3-q04",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun langkah bagi membina projek mini Kalkulator Jisim Buku Sekolah untuk mengira jumlah berat bungkusan buku teks seorang murid.",
+        steps: [
+          { id: "s1", text: "Analisis: tentukan input bilangan buku serta berat senaskhah, dan output jumlah berat" },
+          { id: "s2", text: "Reka bentuk: bina carta alir gelung menjumlahkan berat setiap buku" },
+          { id: "s3", text: "Pengekodan: tulis segmen kod Python menggunakan gelung dan fungsi float(input())" },
+          { id: "s4", text: "Pengujian: masukkan 5 buku sampel dan sahkan jumlah berat sepadan kiraan manual" },
+          { id: "s5", text: "Dokumentasi: tambah komen `#` dan hasilkan panduan pengguna ringkas" },
+        ],
+        misconception: "mc-f3-11-tertib-fasa",
+        explanation:
+          "Mengikuti kelima-lima fasa memastikan projek mini berfungsi tepat dan mudah difahami oleh pengguna mahupun ahli kumpulan lain.",
+      },
+      {
+        id: "f3-1.1.3-q05",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Merujuk Rajah 1.19 buku teks, susun langkah Panduan Pengguna untuk memuat turun, memasang dan membuka fail baharu Python.",
+        steps: [
+          { id: "s1", text: "Layari laman muat turun Python dan muat turun fail pemasang python-3.6.5.exe" },
+          { id: "s2", text: "Dwiklik fail pemasang, klik Run dan pilih Install Now" },
+          { id: "s3", text: "Buka menu Start >> Python 3.6 >> IDLE (Python 3.6)" },
+          { id: "s4", text: "Dalam tetingkap Python Shell, klik File >> New File untuk mula menulis kod" },
+        ],
+        misconception: "mc-f3-11-dokumentasi",
+        explanation:
+          "Panduan pengguna membimbing pengguna akhir bermula daripada muat turun pemasang, pemasangan perisian, pelancaran IDLE hinggalah membuka fail baharu.",
+      },
+      {
+        id: "f3-1.1.3-q06",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam Aktiviti 1.1 (bil elektrik: 1–200 kWj pada kadar RM0.218, 201 kWj ke atas pada kadar RM0.492), berapakah bayaran bagi penggunaan **250 kWj**?",
+        options: [
+          { id: "a", text: "RM 68.20" },
+          { id: "b", text: "RM 123.00", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "RM 54.50", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "RM 88.75", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        answer: "a",
+        explanation:
+          "200 kWj pertama: `200 × 0.218 = RM43.60`. Baki 50 kWj: `50 × 0.492 = RM24.60`. Jumlah = `43.60 + 24.60 = RM68.20`.",
+      },
+      {
+        id: "f3-1.1.3-q07",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Merujuk Praktis Komputer 1.1 (halaman 24 buku teks), apakah **tiga laporan bertulis** yang perlu dicetak oleh kumpulan selepas membina atur cara projek mini?",
+        options: [
+          { id: "a", text: "Dokumen Pustaka, Panduan Pengguna dan Pelaporan penggunaan teknik pemikiran komputasional" },
+          { id: "b", text: "Resit jualan, sijil penyertaan dan jadual waktu kelas", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Hanya cetakan mesej ralat `SyntaxError` sahaja", misconception: "mc-f3-11-ralat-python" },
+          { id: "d", text: "Kertas soalan peperiksaan dan skema pemarkahan", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Setiap kumpulan menghasilkan Dokumen Pustaka, Panduan Pengguna serta Pelaporan penggunaan teknik pemikiran komputasional dalam pembangunan atur cara.",
+      },
+      {
+        id: "f3-1.1.3-q08",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Apakah tujuan kempen **Hour of Code** yang dianjurkan oleh KPM dan MDEC seperti dinyatakan pada halaman 23 buku teks?",
+        options: [
+          { id: "a", text: "Mendedahkan dan meningkatkan kesedaran murid terhadap pengekodan, pengaturcaraan serta kemahiran penyelesaian masalah ekonomi digital" },
+          { id: "b", text: "Mengehadkan penggunaan komputer kepada satu jam seminggu sahaja", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Menghapuskan penggunaan pseudokod dalam reka bentuk atur cara", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "d", text: "Menggantikan bahasa Python dengan bahasa mesin perduaan", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Kempen Hour of Code mendedahkan murid kepada pengekodan, pengaturcaraan dan sains komputer bagi meningkatkan kemahiran penyelesaian masalah.",
+      },
+      {
+        id: "f3-1.1.3-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Semasa membangunkan projek mini secara berkumpulan, apakah kesan sekiranya kumpulan terus menaip kod Python tanpa melalui Fasa Analisis Masalah dan Fasa Reka Bentuk?",
+        options: [
+          { id: "a", text: "Aliran logik mudah tersasar daripada kehendak pengguna, pemboleh ubah tidak terancang dan banyak masa terbuang membaiki ralat logik" },
+          { id: "b", text: "Atur cara dijamin bebas daripada sebarang ralat sintaks dan logik", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Dokumentasi luaran akan terjana secara automatik oleh IDLE", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Perisian berjalan dua kali lebih pantas", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        answer: "a",
+        explanation:
+          "Tanpa analisis IPO dan reka bentuk algoritma terlebih dahulu, kod yang dibina cenderung tidak menepati keperluan sebenar serta sukar dinyahpepijat.",
+      },
+      {
+        id: "f3-1.1.3-q10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Bagi projek mini mengira jumlah luas permukaan silinder tertutup ($2\\pi j^2 + 2\\pi jt$) dan isi padunya ($\\pi j^2 t$), apakah persamaan corak input kedua-dua formula tersebut?",
+        options: [
+          { id: "a", text: "Kedua-duanya menggunakan nilai pemalar $\\pi$ serta input jejari ($j$) dan tinggi ($t$) yang sama" },
+          { id: "b", text: "Kedua-duanya hanya memerlukan ukuran panjang dan lebar sahaja", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "Kedua-duanya menghasilkan nilai output yang sentiasa sama", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "Kedua-duanya tidak melibatkan operasi darab", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        answer: "a",
+        explanation:
+          "Melalui pengecaman corak, kedua-dua pengiraan silinder berkongsi pemalar `pi` dan pemboleh ubah input `jejari` serta `tinggi`.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 1.1 BOSS — Cabaran Penguasaan Bab 1: Pembangunan Atur Cara
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-1.1",
+    code: "1.1",
+    title: "Cabaran Penguasaan Bab 1: Pembangunan Atur Cara",
+    titleMs: "Cabaran Penguasaan Bab 1: Pembangunan Atur Cara",
+    boss: true,
+    game: "escape-room",
+    objective:
+      "Menguasai kelima-lima fasa pembangunan atur cara, teknik pemikiran komputasional, penyahpepijatan ralat Python, dokumentasi dan pelaporan secara menyeluruh.",
+    draw: 9,
+    items: [
+      {
+        id: "f3-1.1-b01",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Pintu 1 — Susun kelima-lima fasa pembangunan atur cara bersama hasil utamanya mengikut urutan yang betul.",
+        steps: [
+          { id: "s1", text: "Analisis Masalah: kenal pasti masalah kecil, sasaran pengguna dan IPO" },
+          { id: "s2", text: "Reka Bentuk Atur Cara: bina pseudokod, carta alir dan antara muka pengguna" },
+          { id: "s3", text: "Pengekodan: terjemah algoritma kepada kod arahan Python" },
+          { id: "s4", text: "Pengujian & Penyahpepijatan: uji sampel data dan baiki ralat sintaks, masa larian serta logik" },
+          { id: "s5", text: "Dokumentasi: sediakan komen dalaman, dokumen pustaka dan panduan pengguna" },
+        ],
+        misconception: "mc-f3-11-tertib-fasa",
+        explanation:
+          "Lima fasa pembangunan atur cara dilaksanakan secara berurutan dari Analisis Masalah sehingga Dokumentasi.",
+      },
+      {
+        id: "f3-1.1-b02",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Pintu 2 — Asingkan contoh situasi kesalahan berikut kepada jenis ralat yang tepat mengikut Jadual 1.2 dan Jadual 1.3 buku teks.",
+        buckets: [
+          { id: "sintaks", label: "Ralat Sintaks" },
+          { id: "larian", label: "Ralat Masa Larian" },
+          { id: "logik", label: "Ralat Logik" },
+        ],
+        cards: [
+          { id: "c1", text: "Tertinggal tanda kurung `)` lalu memaparkan `invalid syntax`", bucket: "sintaks", misconception: "mc-f3-11-ralat-python" },
+          { id: "c2", text: "Menulis komen tanpa simbol `#` pada awal baris", bucket: "sintaks", misconception: "mc-f3-11-komen-python" },
+          { id: "c3", text: 'Mencantum string dengan float menggunakan `+` (`TypeError`)', bucket: "larian", misconception: "mc-f3-11-ralat-python" },
+          { id: "c4", text: "Melakukan pembahagian dengan sifar semasa atur cara berjalan", bucket: "larian", misconception: "mc-f3-11-ralat-python" },
+          { id: "c5", text: "Menulis `perimeter = panjang + lebar * 2` tanpa tanda kurung", bucket: "logik", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c6", text: "Atur cara berjalan lancar tetapi memaparkan nilai output yang salah", bucket: "logik", misconception: "mc-f3-11-ralat-python" },
+        ],
+        explanation:
+          "Ralat sintaks melanggar tatabahasa bahasa, ralat masa larian menghentikan pelaksanaan secara tiba-tiba, dan ralat logik menghasilkan jawapan tidak tepat tanpa mesej ralat.",
+      },
+      {
+        id: "f3-1.1-b03",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Pintu 3 — Klik baris yang mencetuskan **ralat masa larian** apabila pengguna memasukkan jejari `7`.",
+        lines: [
+          "pi = 3.142",
+          'jejari = float(input("Masukkan jejari: "))',
+          "luas = pi * jejari * jejari",
+          'print("Luas bulatan ialah " + luas)',
+        ],
+        answer: 3,
+        lineTraps: {
+          "2": "mc-f3-11-ipo-formula",
+        },
+        explanation:
+          '`"Luas bulatan ialah " + luas` mencantumkan `str` dengan `float` lalu menghasilkan `TypeError`. Gunakan koma `,` di dalam `print()`.',
+      },
+      {
+        id: "f3-1.1-b04",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Pintu 4 — Atur cara ini bertujuan mengira purata dua markah ujian, tetapi apabila `m1 = 80` dan `m2 = 60` dimasukkan, ia memaparkan `110.0` (**ralat logik**). Klik baris yang salah.",
+        lines: [
+          'm1 = float(input("Markah 1: "))',
+          'm2 = float(input("Markah 2: "))',
+          "purata = m1 + m2 / 2",
+          'print("Purata markah:", purata)',
+        ],
+        answer: 2,
+        lineTraps: {
+          "0": "mc-f3-11-ralat-python",
+        },
+        explanation:
+          "Tanpa kurungan `(m1 + m2) / 2`, operasi `m2 / 2` dilakukan dahulu (`80 + 30 = 110.0`).",
+      },
+      {
+        id: "f3-1.1-b05",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Pintu 5 — Dalam fasa apakah pengatur cara menulis pseudokod, melukis carta alir dan mereka bentuk antara muka pengguna? (Taip nama fasa)",
+        accept: [
+          "Reka Bentuk Atur Cara",
+          "Fasa Reka Bentuk Atur Cara",
+          "Reka bentuk",
+          "Fasa reka bentuk",
+        ],
+        placeholder: "Contoh: Reka Bentuk Atur Cara",
+        traps: [
+          { answer: "Analisis Masalah", misconception: "mc-f3-11-tertib-fasa" },
+          { answer: "Pengekodan", misconception: "mc-f3-11-tertib-fasa" },
+        ],
+        explanation:
+          "Pseudokod, carta alir dan reka bentuk antara muka pengguna dihasilkan semasa Fasa Reka Bentuk Atur Cara.",
+      },
+      {
+        id: "f3-1.1-b06",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Pintu 6 — Diberi `panjang = 4.0` dan `lebar = 2.5`. Apakah nilai `perimeter` bagi pernyataan `perimeter = (panjang + lebar) * 2`?",
+        accept: ["13.0", "13"],
+        placeholder: "Taip nilai...",
+        traps: [
+          { answer: "9.0", misconception: "mc-f3-11-ipo-formula" },
+          { answer: "10.0", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        explanation:
+          "`(4.0 + 2.5) * 2 = 6.5 * 2 = 13.0`.",
+      },
+      {
+        id: "f3-1.1-b07",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Pintu 7 — Simbol apakah yang ditaip pada permulaan baris untuk menulis komen sebaris dalam Python?",
+        accept: ["#"],
+        placeholder: "Taip satu simbol...",
+        traps: [
+          { answer: "//", misconception: "mc-f3-11-komen-python" },
+          { answer: "%", misconception: "mc-f3-11-komen-python" },
+        ],
+        explanation:
+          "Simbol hash (`#`) menandakan komen tunggal sebaris dalam bahasa pengaturcaraan Python.",
+      },
+      {
+        id: "f3-1.1-b08",
+        kind: "multi",
+        skill: "analyse",
+        prompt:
+          "Pintu 8 — Pilih SEMUA pernyataan yang BENAR mengenai Fasa Dokumentasi.",
+        options: [
+          { id: "a", text: "Dokumentasi dalaman membantu pengatur cara baharu memahami dan menyenggara atur cara" },
+          { id: "b", text: "Dokumentasi luaran terbahagi kepada Dokumen Pustaka dan Panduan Pengguna" },
+          { id: "c", text: "Komen di dalam kod sumber meningkatkan kelajuan cip CPU memproses kiraan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Panduan Pengguna menerangkan cara pemasangan dan pelaksanaan atur cara kepada pengguna akhir" },
+        ],
+        answer: ["a", "b", "d"],
+        explanation:
+          "Komen diabaikan oleh penterjemah Python (tidak melajukan CPU), manakala pernyataan A, B dan D tepat menggambarkan dokumentasi dalaman dan luaran.",
+      },
+      {
+        id: "f3-1.1-b09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Pintu 9 — Semasa Fasa Analisis Masalah, pengatur cara memecahkan masalah membina sistem koperasi sekolah kepada modul belian, modul stok dan modul resit. Apakah teknik yang digunakan?",
+        options: [
+          { id: "a", text: "Teknik leraian" },
+          { id: "b", text: "Teknik pengitlakan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Teknik peniskalaan", misconception: "mc-f3-11-teknik-pk" },
+          { id: "d", text: "Teknik pengecaman corak", misconception: "mc-f3-11-teknik-pk" },
+        ],
+        answer: "a",
+        explanation:
+          "Memecahkan masalah yang besar kepada bahagian-bahagian modul yang lebih kecil ialah teknik leraian.",
+      },
+      {
+        id: "f3-1.1-b10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Pintu 10 — Dalam pelaporan penggunaan teknik pemikiran komputasional, mengapakah format yang terurus mengikut fasa amat penting?",
+        options: [
+          { id: "a", text: "Supaya peranan setiap teknik dalam menyelesaikan masalah pada setiap fasa dapat ditunjukkan dengan jelas dan sistematik" },
+          { id: "b", text: "Supaya pengatur cara tidak perlu menulis sebarang kod Python", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c", text: "Supaya semua ralat masa larian hilang dengan sendiri", misconception: "mc-f3-11-ralat-python" },
+          { id: "d", text: "Supaya pengguna akhir terpaksa membaca kod sumber", misconception: "mc-f3-11-dokumentasi" },
+        ],
+        answer: "a",
+        explanation:
+          "Pelaporan sistematik memperlihatkan dengan jelas bagaimana leraian, pengecaman corak, peniskalaan dan pengitlakan menyumbang kepada penyelesaian masalah.",
+      },
+      {
+        id: "f3-1.1-b11",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Pintu 11 — Berdasarkan tarif bil elektrik Aktiviti 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), berapakah jumlah bil bagi penggunaan **150 kWj**?",
+        options: [
+          { id: "a", text: "RM 32.70" },
+          { id: "b", text: "RM 73.80", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "RM 43.60", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "RM 50.00", misconception: "mc-f3-11-ipo-formula" },
+        ],
+        answer: "a",
+        explanation:
+          "Oleh sebab `150 <= 200`, keseluruhan 150 kWj dikira pada kadar RM0.218: `150 × 0.218 = RM32.70`.",
+      },
+    ],
+  },
+];

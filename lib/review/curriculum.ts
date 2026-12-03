@@ -1,9 +1,10 @@
 import type { Chapter, Checkpoint, Curriculum, FormLevel } from "./types";
 import { form1 } from "./content/form1";
 import { form2 } from "./content/form2";
+import { form3 } from "./content/form3";
 
-/** Forms with authored content. Add form3..form5 here as they are written. */
-const CURRICULA: Partial<Record<FormLevel, Curriculum>> = { 1: form1, 2: form2 };
+/** Forms with authored content. Add form4..form5 here as they are written. */
+const CURRICULA: Partial<Record<FormLevel, Curriculum>> = { 1: form1, 2: form2, 3: form3 };
 
 /**
  * The student's form comes from their profile's level field ("Form 1",

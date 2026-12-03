@@ -733,6 +733,427 @@ export const FORM2_STANDARDS: Record<string, LearningStandard> = {
   },
 };
 
+/**
+ * Authoritative KSSM Tingkatan 3 Asas Sains Komputer Standard Pembelajaran mapping
+ * for every checkpoint and boss station.
+ */
+export const FORM3_STANDARDS: Record<string, LearningStandard> = {
+  // Bab 1.1 Pembangunan Atur Cara
+  "f3-1.1.1-i": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.1 Menggunakan konsep pemikiran komputasional dalam fasa pembangunan atur cara bagi membangunkan atur cara aritmetik: (i) Analisis masalah.",
+    standardPembelajaranEn:
+      "1.1.1(i) Apply computational thinking (decomposition) in the problem analysis phase to identify sub-problems, target users, and Input-Process-Output.",
+    measuring:
+      "Breaking a problem into smaller parts via teknik leraian and separating exact Input, Proses, and Output specifications.",
+  },
+  "f3-1.1.1-ii": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.1 Menggunakan konsep pemikiran komputasional dalam fasa pembangunan atur cara bagi membangunkan atur cara aritmetik: (ii) Reka bentuk atur cara.",
+    standardPembelajaranEn:
+      "1.1.1(ii) Apply pattern recognition, abstraction, and generalisation in the program design phase (pseudocode, flowcharts, and GUI layout).",
+    measuring:
+      "Constructing pseudocode, flowcharts, and user interface designs using pengecaman corak, peniskalaan, and pengitlakan.",
+  },
+  "f3-1.1.1-iii": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.1 Menggunakan konsep pemikiran komputasional dalam fasa pembangunan atur cara bagi membangunkan atur cara aritmetik: (iii) Pengekodan.",
+    standardPembelajaranEn:
+      "1.1.1(iii) Apply computational thinking in the coding phase by translating algorithms into working Python arithmetic code.",
+    measuring:
+      "Translating pseudocode/flowchart variables, arithmetic formulas (including parentheses for BODMAS), and I/O into valid Python 3.6.5 statements.",
+  },
+  "f3-1.1.1-iv": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.1 Menggunakan konsep pemikiran komputasional dalam fasa pembangunan atur cara bagi membangunkan atur cara aritmetik: (iv) Pengujian dan penyahpepijatan.",
+    standardPembelajaranEn:
+      "1.1.1(iv) Test and debug syntax errors, runtime errors, and logic errors during the testing and debugging phase.",
+    measuring:
+      "Distinguishing and fixing ralat sintaks, ralat masa larian (TypeError, ZeroDivisionError, NameError), and ralat logik using test cases and error messages.",
+  },
+  "f3-1.1.1-v": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.1 Menggunakan konsep pemikiran komputasional dalam fasa pembangunan atur cara bagi membangunkan atur cara aritmetik: (v) Dokumentasi.",
+    standardPembelajaranEn:
+      "1.1.1(v) Produce internal documentation (code comments) and external documentation (dokumen pustaka and panduan pengguna).",
+    measuring:
+      "Matching internal vs external documentation purposes, target audiences, and writing Python `#` and `\"\"\"...\"\"\"` comments.",
+  },
+  "f3-1.1.2": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.2 Membuat pelaporan penggunaan teknik pemikiran komputasional bagi setiap fasa pembangunan atur cara.",
+    standardPembelajaranEn:
+      "1.1.2 Report the application of computational thinking techniques across each of the five program development phases.",
+    measuring:
+      "Mapping leraian, pengecaman corak, peniskalaan, and pengitlakan accurately to concrete deliverables in Phases 1–5.",
+  },
+  "f3-1.1.3": {
+    standardKandungan: "1.1 Pembangunan Atur Cara",
+    standardPembelajaranMs:
+      "1.1.3 Menghasilkan satu projek mini secara berkumpulan berdasarkan situasi dalam penyelesaian masalah berdasarkan fasa pembangunan atur cara.",
+    standardPembelajaranEn:
+      "1.1.3 Execute an end-to-end mini project systematically following all five program development phases and structured reporting.",
+    measuring:
+      "Sequencing end-to-end mini-project milestones from problem analysis through documentation and final computational thinking report.",
+  },
+  "f3-1.1": {
+    standardKandungan: "1.1 Pembangunan Atur Cara (Mastery)",
+    standardPembelajaranMs:
+      "1.1.1 – 1.1.3 Penguasaan menyeluruh lima fasa pembangunan atur cara dan pelaporan teknik pemikiran komputasional.",
+    standardPembelajaranEn:
+      "1.1.1 – 1.1.3 Integrated mastery of the five program development phases, Python debugging, documentation, and CT reporting.",
+    measuring:
+      "Synthesising IPO analysis, design, Python coding, error diagnosis, internal/external documentation, and CT phase reporting.",
+  },
+
+  // Bab 2.1 Kriptografi dalam Keselamatan Data
+  "f3-2.1.1": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.1 Menerangkan maksud dan kepentingan kriptografi dalam pengkomputeran.",
+    standardPembelajaranEn:
+      "2.1.1 Explain the meaning and importance of cryptography (kerahsiaan, integriti, pengesahan, tiada sangkalan) in data security.",
+    measuring:
+      "Identifying the Greek roots (kryptos + graphein) and matching real-world security scenarios to the four cryptographic services.",
+  },
+  "f3-2.1.2": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.2 Menunjuk cara langkah demi langkah proses sifer yang melibatkan: (i) penyulitan (encryption) (ii) nyahsulit (decryption).",
+    standardPembelajaranEn:
+      "2.1.2 Demonstrate step-by-step encryption (teks biasa → teks sifer) and decryption (teks sifer → teks biasa) in symmetric vs asymmetric ciphers.",
+    measuring:
+      "Sequencing plaintext, cipher algorithm, keys, and ciphertext across sifer kunci simetri (single shared key) and sifer kunci tidak simetri (kunci awam & kunci persendirian).",
+  },
+  "f3-2.1.3-i": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.3 Menghasil dan menterjemah mesej menggunakan kaedah sifer seperti berikut: (i) Reverse cipher.",
+    standardPembelajaranEn:
+      "2.1.3(i) Encrypt and decrypt messages using the three Reverse Cipher techniques (songsang seluruh mesej, setiap perkataan, atau abjad A↔Z).",
+    measuring:
+      "Executing character-order reversal per message, per word, and A↔Z alphabet reflection without mixing up word positions.",
+  },
+  "f3-2.1.3-ii": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.3 Menghasil dan menterjemah mesej menggunakan kaedah sifer seperti berikut: (ii) Substitution cipher (Caesar Cipher, Pigpen Cipher).",
+    standardPembelajaranEn:
+      "2.1.3(ii) Encrypt and decrypt messages using Substitution Ciphers: Caesar Cipher (key shift K) and geometric Pigpen Cipher.",
+    measuring:
+      "Shifting alphabet rows accurately for KSSM Caesar Cipher encryption/decryption and decoding geometric Pigpen grid/X symbols with and without dots.",
+  },
+  "f3-2.1.3-iii": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.3 Menghasil dan menterjemah mesej menggunakan kaedah sifer seperti berikut: (iii) Transposition cipher.",
+    standardPembelajaranEn:
+      "2.1.3(iii) Encrypt and decrypt messages using Columnar Transposition (keyword alphabetical order & filler characters) and Rail Fence Cipher (zig-zag rails).",
+    measuring:
+      "Building row-by-row matrices with alphabetical keyword column reading and filler characters, plus multi-rail zig-zag encryption/decryption.",
+  },
+  "f3-2.1.4": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.4 Membanding beza kaedah sifer yang telah dipelajari.",
+    standardPembelajaranEn:
+      "2.1.4 Compare and contrast Reverse, Substitution (Caesar, Pigpen), and Transposition (Columnar, Rail Fence) cipher mechanisms and weaknesses.",
+    measuring:
+      "Distinguishing character-replacement ciphers from position-rearrangement ciphers and evaluating key space (e.g. 25 shifts in Caesar).",
+  },
+  "f3-2.1.5": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.5 Memilih kaedah sifer terbaik yang telah dipelajari berdasarkan situasi yang telah diberikan dan menyatakan sebab pilihannya.",
+    standardPembelajaranEn:
+      "2.1.5 Select and justify the most appropriate cipher method based on security urgency, recipient needs, and operational constraints.",
+    measuring:
+      "Matching low/moderate/higher classical security needs (e.g. kids' treasure hunt vs confidential club password) to justified cipher choices.",
+  },
+  "f3-2.1.6": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data",
+    standardPembelajaranMs:
+      "2.1.6 Menghasilkan kaedah sifer bagi menyelesaikan masalah dalam kehidupan seharian.",
+    standardPembelajaranEn:
+      "2.1.6 Design and apply custom or hybrid multi-step cipher methods to solve everyday data privacy problems.",
+    measuring:
+      "Executing custom symbol/grid/hybrid substitution-plus-transposition ciphers and reversing steps in exact inverse order to decrypt.",
+  },
+  "f3-2.1": {
+    standardKandungan: "2.1 Kriptografi dalam Keselamatan Data (Mastery)",
+    standardPembelajaranMs:
+      "2.1.1 – 2.1.6 Penguasaan menyeluruh konsep kriptografi, proses penyulitan/nyahsulit serta kaedah Reverse, Substitution dan Transposition Cipher.",
+    standardPembelajaranEn:
+      "2.1.1 – 2.1.6 Integrated mastery of cryptographic principles, symmetric/asymmetric flows, and classical/custom cipher operations.",
+    measuring:
+      "End-to-end encryption, decryption, comparison, and security justification across Reverse, Caesar, Pigpen, Columnar, Rail Fence, and custom ciphers.",
+  },
+
+  // Bab 3.1 Pembangunan Algoritma
+  "f3-3.1.1": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.1 Mengenal pasti ciri-ciri search (linear, binary) dan sort (bubble, bucket).",
+    standardPembelajaranEn:
+      "3.1.1 Identify the characteristics and preconditions of Linear Search, Binary Search, Bubble Sort, and Bucket Sort.",
+    measuring:
+      "Distinguishing sorted vs unsorted list requirements, sequential vs divide-and-conquer search, and adjacent-swap vs range-bucket sorting.",
+  },
+  "f3-3.1.2-i": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.2 Menulis pseudokod dan melukis carta alir yang menunjukkan: (i) linear search.",
+    standardPembelajaranEn:
+      "3.1.2(i) Write pseudocode and draw flowcharts demonstrating Linear Search across an unsorted list.",
+    measuring:
+      "Constructing and tracing index-0-to-n-1 sequential comparison loops with early exit upon match and 'tiada dalam senarai' handling.",
+  },
+  "f3-3.1.2-ii": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.2 Menulis pseudokod dan melukis carta alir yang menunjukkan: (ii) binary search.",
+    standardPembelajaranEn:
+      "3.1.2(ii) Write pseudocode and draw flowcharts demonstrating Binary Search on a sorted list.",
+    measuring:
+      "Tracing `i_tengah = (i_awal + i_akhir) // 2` midpoint calculations and updating `i_awal = i_tengah + 1` or `i_akhir = i_tengah - 1`.",
+  },
+  "f3-3.1.3-i": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.3 Menulis pseudokod dan melukis carta alir yang menunjukkan: (i) bubble sort.",
+    standardPembelajaranEn:
+      "3.1.3(i) Write pseudocode and draw flowcharts demonstrating ascending and descending Bubble Sort.",
+    measuring:
+      "Ordering nested pass/comparison loops, 3-step `temp` variable swaps, and distinguishing `>` (menaik) from `<` (menurun) adjacent comparisons.",
+  },
+  "f3-3.1.3-ii": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.3 Menulis pseudokod dan melukis carta alir yang menunjukkan: (ii) bucket sort.",
+    standardPembelajaranEn:
+      "3.1.3(ii) Write pseudocode and draw flowcharts demonstrating Bucket Sort.",
+    measuring:
+      "Sequencing bucket creation, range-based distribution, intra-bucket sorting, and ordered concatenation.",
+  },
+  "f3-3.1.4-i": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.4 Mengesan dan membaiki ralat dalam pseudokod dan melukis carta alir bagi penyelesaian masalah yang melibatkan: (i) search.",
+    standardPembelajaranEn:
+      "3.1.4(i) Detect and fix logic and boundary errors in Linear Search and Binary Search pseudocode and flowcharts.",
+    measuring:
+      "Debugging unincremented counters, Binary Search on unsorted data, missing `+ 1`/`- 1` bound updates, and reversed `<`/`>` midpoint branches.",
+  },
+  "f3-3.1.4-ii": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.4 Mengesan dan membaiki ralat dalam pseudokod dan melukis carta alir bagi penyelesaian masalah yang melibatkan: (ii) sort.",
+    standardPembelajaranEn:
+      "3.1.4(ii) Detect and fix errors in Bubble Sort and Bucket Sort pseudocode and flowcharts.",
+    measuring:
+      "Catching destructive swaps without `temp`, wrong comparison operators for ascending/descending order, out-of-bounds `j + 1`, and unsorted buckets.",
+  },
+  "f3-3.1.5": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.5 Membandingkan algoritma search dan sort melalui pengecaman corak.",
+    standardPembelajaranEn:
+      "3.1.5 Compare search and sort algorithms using pattern recognition (efficiency, list size, ordering prerequisites).",
+    measuring:
+      "Recognising structural similarities and selecting optimal search/sort strategies for small vs large and unsorted vs sorted datasets.",
+  },
+  "f3-3.1.6": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.6 Menghasilkan strategi penyelesaian masalah yang melibatkan gabungan kedua-dua search dan sort.",
+    standardPembelajaranEn:
+      "3.1.6 Develop problem-solving algorithms combining both Sort and Search (e.g. Bubble/Bucket Sort followed by Binary Search).",
+    measuring:
+      "Ordering end-to-end Sort-then-Binary-Search pipelines so unsorted data is sorted before midpoint search begins.",
+  },
+  "f3-3.1.7": {
+    standardKandungan: "3.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "3.1.7 Menghasilkan strategi penyelesaian masalah yang melibatkan gabungan search atau sort.",
+    standardPembelajaranEn:
+      "3.1.7 Develop problem-solving strategies applying either a targeted Search or Sort algorithm to everyday tasks.",
+    measuring:
+      "Designing complete algorithms for leaderboards, median/top-k ranking, or directory lookup by choosing and applying the right search or sort.",
+  },
+  "f3-3.1": {
+    standardKandungan: "3.1 Pembangunan Algoritma (Mastery)",
+    standardPembelajaranMs:
+      "3.1.1 – 3.1.7 Penguasaan menyeluruh pembangunan, penjejakan, pembaikan ralat dan gabungan algoritma Linear/Binary Search serta Bubble/Bucket Sort.",
+    standardPembelajaranEn:
+      "3.1.1 – 3.1.7 Integrated mastery of Linear Search, Binary Search, Bubble Sort, Bucket Sort, algorithm debugging, and combined strategies.",
+    measuring:
+      "Tracing passes and midpoints, repairing search/sort pseudocode bugs, and combining sort + binary search fluently.",
+  },
+
+  // Bab 4.1 Pangkalan Data
+  "f3-4.1.1": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.1 Menerangkan maksud dan penggunaan: (i) Pangkalan Data (ii) Structured Query Language (SQL).",
+    standardPembelajaranEn:
+      "4.1.1 Explain the meaning, evolution, advantages, and use of Databases and Structured Query Language (SQL).",
+    measuring:
+      "Distinguishing manual/flat file limitations from relational DBMS advantages (data integrity, minimal redundancy) and the role of SQL.",
+  },
+  "f3-4.1.2": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.2 Menyenaraikan entiti dan atribut berdasarkan situasi dalam suatu masalah.",
+    standardPembelajaranEn:
+      "4.1.2 Identify entities (tables/rectangles) and attributes (columns/ovals) from real-world problem scenarios and ERD notation.",
+    measuring:
+      "Separating object/noun entities (`MURID`, `BUKU`) from descriptive field attributes (`ID_Murid`, `Judul`) and Chen ERD symbols.",
+  },
+  "f3-4.1.3": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.3 Mengenal pasti dan menerangkan kekunci primer dan kekunci asing.",
+    standardPembelajaranEn:
+      "4.1.3 Identify and explain Primary Keys (kekunci primer) and Foreign Keys (kekunci asing) in relational tables.",
+    measuring:
+      "Enforcing uniqueness and non-null constraints on Primary Keys and linking tables via Foreign Keys that reference another table's Primary Key.",
+  },
+  "f3-4.1.4": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.4 Mengenal pasti dan menjelaskan kekardinalan (cardinality) antara entiti dalam hubungan: (i) one to one (1:1) (ii) one to many (1:M).",
+    standardPembelajaranEn:
+      "4.1.4 Identify and explain `1:1` (one-to-one) and `1:M` (one-to-many) cardinality relationships in ERDs.",
+    measuring:
+      "Classifying real-world entity pairs into `1:1` vs `1:M` relationships and placing Foreign Keys on the `M` (many) side.",
+  },
+  "f3-4.1.5": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.5 Membina pangkalan data yang terdiri daripada: (i) entiti (table) (ii) atribut (field) (iii) hubungan.",
+    standardPembelajaranEn:
+      "4.1.5 Build relational database tables, field data types (`AutoNumber`, `Short Text`, `Number`, `Date/Time`, `Currency`), and table relationships in a DBMS.",
+    measuring:
+      "Matching attributes to appropriate Access DBMS data types and establishing primary-to-foreign-key relationships.",
+  },
+  "f3-4.1.6": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.6 Menghasilkan borang (form) dan memasukkan data dalam jadual melalui borang bagi pangkalan data yang telah dibina.",
+    standardPembelajaranEn:
+      "4.1.6 Create user-friendly forms (`Form Wizard`) and enter/navigate table records via forms.",
+    measuring:
+      "Sequencing DBMS form creation steps and understanding how form record operations update underlying tables.",
+  },
+  "f3-4.1.7": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.7 Menggunakan arahan SQL yang melibatkan: (i) SELECT… (ii) SELECT…WHERE (iii) SELECT…ORDER BY.",
+    standardPembelajaranEn:
+      "4.1.7 Write and trace SQL queries using `SELECT *`, `SELECT medan FROM jadual`, `WHERE` filtering, and `ORDER BY ... ASC/DESC`.",
+    measuring:
+      "Writing accurate `SELECT ... FROM ... WHERE ... ORDER BY ... ASC|DESC;` queries with proper text quotes and wildcard `*`.",
+  },
+  "f3-4.1.8": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.8 Menggunakan arahan SQL yang melibatkan ungkapan Boolean: (i) Operator OR (ii) Operator AND.",
+    standardPembelajaranEn:
+      "4.1.8 Write and trace SQL `WHERE` queries combining Boolean operators `AND` and `OR`.",
+    measuring:
+      "Predicting exact returned row counts and values when filtering relational tables with `AND` (both true) vs `OR` (either true).",
+  },
+  "f3-4.1.9": {
+    standardKandungan: "4.1 Pangkalan Data",
+    standardPembelajaranMs:
+      "4.1.9 Menjana laporan berdasarkan hasil pertanyaan (query).",
+    standardPembelajaranEn:
+      "4.1.9 Generate structured printable reports (`Report Wizard`) from tables and SQL queries.",
+    measuring:
+      "Ordering `Report Wizard` steps (source query/table → fields → grouping → sorting → layout → title) and distinguishing forms from reports.",
+  },
+  "f3-4.1": {
+    standardKandungan: "4.1 Pangkalan Data (Mastery)",
+    standardPembelajaranMs:
+      "4.1.1 – 4.1.9 Penguasaan menyeluruh reka bentuk pangkalan data hubungan, ERD, borang, laporan serta pertanyaan SQL.",
+    standardPembelajaranEn:
+      "4.1.1 – 4.1.9 Integrated mastery of relational databases, PK/FK, 1:1 & 1:M ERD cardinality, DBMS objects, and SQL queries.",
+    measuring:
+      "Synthesising entity/attribute modelling, key constraints, DBMS forms/reports, and `SELECT`/`WHERE`/`AND`/`OR`/`ORDER BY` SQL queries.",
+  },
+
+  // Bab 4.2 Struktur Kod Arahan
+  "f3-4.2.1": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.1 Menerangkan fungsi struktur berikut dalam atur cara: (i) function (ii) procedure.",
+    standardPembelajaranEn:
+      "4.2.1 Explain the role of `function` (returns value via `return`) and `procedure` (executes task without returning a value) in modular programs.",
+    measuring:
+      "Distinguishing value-returning functions from procedures (`None` implicit return in Python) and separating parameters from arguments.",
+  },
+  "f3-4.2.2": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.2 Memberi contoh penggunaan penyataan function: (i) dalaman (built-in) (ii) dihasilkan sendiri (user-defined).",
+    standardPembelajaranEn:
+      "4.2.2 Use and trace Python built-in functions (`sum`, `max`, `min`, `len`, `abs`, `round`, `type`, `random.randint`) and user-defined functions.",
+    measuring:
+      "Tracing Python standard library / built-in calls (including `import random` and `.index()`) alongside custom `def` functions.",
+  },
+  "f3-4.2.3": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.3 Menulis pernyataan function dan procedure.",
+    standardPembelajaranEn:
+      "4.2.3 Write Python `def` statements and calls for procedures and single- or multi-value returning functions.",
+    measuring:
+      "Authoring `def name(params):` headers, indented bodies, `return` statements (single and tuple/comma-separated), and subprogram calls.",
+  },
+  "f3-4.2.4": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.4 Menghasilkan atur cara yang melibatkan: (i) function (ii) procedure.",
+    standardPembelajaranEn:
+      "4.2.4 Produce modular Python programs (such as menu-driven calculators) coordinating multiple functions and procedures.",
+    measuring:
+      "Assembling multi-subprogram Python applications where input validation functions, multi-value unpacks, and output procedures work together.",
+  },
+  "f3-4.2.5": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.5 Menguji atur cara dan membaiki ralat pada atur cara yang dihasilkan.",
+    standardPembelajaranEn:
+      "4.2.5 Unit-test functions/procedures modularly and fix syntax, runtime, and logic errors.",
+    measuring:
+      "Pinpointing parameter mismatches (`NameError`), empty-list `ZeroDivisionError`, uncast `input()` string comparisons, quoted literal arguments, and missing `return`.",
+  },
+  "f3-4.2.6": {
+    standardKandungan: "4.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "4.2.6 Menghasilkan atur cara yang melibatkan gabungan struktur kod arahan bagi menyelesaikan masalah dalam kehidupan seharian.",
+    standardPembelajaranEn:
+      "4.2.6 Combine sequence, selection, repetition, functions, and procedures to solve real-world problems (e.g. profit/loss percentage).",
+    measuring:
+      "Building and tracing complete modular Python solutions combining `def`, `float(input())`, `round()`, `abs()`, `if-elif-else`, and `for`/`while` loops.",
+  },
+  "f3-4.2": {
+    standardKandungan: "4.2 Struktur Kod Arahan (Mastery)",
+    standardPembelajaranMs:
+      "4.2.1 – 4.2.6 Penguasaan menyeluruh penulisan, penjejakan, pengujian modular serta gabungan function dan procedure Python.",
+    standardPembelajaranEn:
+      "4.2.1 – 4.2.6 Integrated mastery of Python built-in and user-defined functions, procedures, modular debugging, and combined problem solving.",
+    measuring:
+      "Synthesising built-in functions, multi-return `def` subprograms, modular bug repair, and combined control structures in Python 3.6.5.",
+  },
+};
+
 export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
   recall: "Recall — Retrieve exact terminology, symbol, or rule from memory",
   understand: "Understand — Classify concepts, compare formats, or explain why a rule holds",
@@ -745,7 +1166,8 @@ export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
 export function standardForCheckpoint(cp: Checkpoint): LearningStandard {
   return (
     FORM1_STANDARDS[cp.id] ??
-    FORM2_STANDARDS[cp.id] ?? {
+    FORM2_STANDARDS[cp.id] ??
+    FORM3_STANDARDS[cp.id] ?? {
       standardKandungan: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranMs: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranEn: `${cp.code} ${cp.title}`,

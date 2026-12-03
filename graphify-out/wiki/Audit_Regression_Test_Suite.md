@@ -26,10 +26,11 @@
 
 ## Relationships
 
-- [Community 66](Community_66.md) (5 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (4 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (5 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (2 shared connections)
+- [Community 66](Community_66.md) (2 shared connections)
 - [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (2 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
 - [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (2 shared connections)
 - [Business Rules Stress Tests](Business_Rules_Stress_Tests.md) (2 shared connections)
 - [Community 83](Community_83.md) (2 shared connections)
@@ -37,7 +38,6 @@
 - [Community 90](Community_90.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
-- [Review Question Bank Validator](Review_Question_Bank_Validator.md) (1 shared connections)
 
 ## Source Files
 

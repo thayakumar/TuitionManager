@@ -1,0 +1,1891 @@
+import type { Checkpoint } from "../../types";
+
+/**
+ * Bab 4.2: Struktur Kod Arahan (Function dan Procedure dalam Python 3.6.5)
+ * Buku Teks KSSM Asas Sains Komputer Tingkatan 3 (hlm. 167–216).
+ */
+export const misconceptions: Record<string, string> = {
+  "fn-vs-proc-return":
+    "Function memulangkan satu atau lebih nilai kepada pemanggil menggunakan penyataan return, manakala procedure melaksanakan tugas khusus tanpa memulangkan nilai (memulangkan None secara implisit dalam Python).",
+  "fn-param-vs-arg":
+    "Parameter ialah pemboleh ubah yang disenaraikan dalam takrifan def subatur cara, manakala argumen ialah nilai atau data sebenar yang dihantar semasa subatur cara dipanggil.",
+  "fn-builtin-vs-user":
+    "Built-in function tersedia dalam pustaka Python (seperti print, input, sum, max, min, len, abs, round) dan namanya tidak boleh diubah, manakala user-defined function ditulis sendiri oleh pengatur cara menggunakan def.",
+  "fn-import-random":
+    "Modul luaran seperti random wajib diimport terlebih dahulu dengan penyataan import random sebelum memanggil random.randint(a, b); randint(a, b) merangkumi kedua-dua had a dan b.",
+  "fn-def-syntax":
+    "Takrifan function atau procedure dalam Python wajib bermula dengan kata kunci huruf kecil def diikuti nama subatur cara, tanda kurung parameter (), titik bertindih :, dan blok kod yang diinden.",
+  "fn-missing-return":
+    "Jika sebuah function terlupa meletakkan penyataan return pada akhir pengiraan, pemanggil hanya menerima nilai lalai None dan bukannya hasil kiraan.",
+  "fn-multi-return-order":
+    "Dalam Python, penyataan return boleh memulangkan beberapa nilai dipisahkan koma mengikut tertib tepat pemboleh ubah penerima seperti [nom1, nom2] = dptDuaNombor().",
+  "fn-modular-testing":
+    "Setiap function dan procedure bersifat modular, maka subatur cara perlu diuji serta dinyahpepijat secara berasingan terlebih dahulu sebelum digabungkan ke dalam atur cara utama.",
+  "fn-param-mismatch":
+    "Pemboleh ubah yang digunakan di dalam badan function mesti sepadan dengan nama parameter dalam kepala def; merujuk nama luar yang tidak ditakrifkan mencetuskan NameError.",
+  "fn-input-str-type":
+    "Fungsi input() sentiasa memulangkan data bertipe str; membandingkan atau mengira terus tanpa penukaran int() atau float() menghasilkan ralat logik atau TypeError.",
+  "fn-zero-division":
+    "Pembahagian seperti jumlah / bilangan apabila senarai kosong (bilangan == 0) mencetuskan ralat masa larian ZeroDivisionError dan perlu dikawal dengan struktur pilihan if bilangan > 0.",
+  "fn-quoted-arg-literal":
+    "Menghantar argumen bertanda petik seperti bilangturun(\"aksara\") menghantar rentetan literal \"aksara\" dan bukannya nilai di dalam pemboleh ubah aksara.",
+  "fn-unbound-branch":
+    "Pemboleh ubah tempatan yang dipulangkan oleh return mesti diberi nilai dalam setiap cabang struktur kawalan pilihan (if dan else) supaya tidak mencetuskan UnboundLocalError.",
+  "fn-abs-round-profit":
+    "Dalam pengiraan peratus untung/rugi ((h2 - h1) / h1) * 100, harga kos asal h1 menjadi pembawah, round(nilai, 2) membundarkan kepada 2 tempat perpuluhan, dan abs() mempositifkan nilai peratus kerugian.",
+};
+
+export const checkpoints: Checkpoint[] = [
+  // -------------------------------------------------------------------------
+  // 4.2.1 Menerangkan fungsi struktur Function dan Procedure dalam atur cara
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.1",
+    code: "4.2.1",
+    title: "Fungsi Function dan Procedure dalam Atur Cara",
+    titleMs: "Fungsi Function dan Procedure dalam Atur Cara",
+    objective:
+      "Menerangkan fungsi struktur function dan procedure dalam menjadikan atur cara modular serta membezakan nilai pulangan, parameter dan argumen.",
+    game: "group-sort",
+    draw: 8,
+    items: [
+      {
+        id: "f3-4.2.1-q01",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Kelaskan setiap ciri subatur cara berikut kepada sama ada Function atau Procedure mengikut konsep pengaturcaraan KSSM.",
+        buckets: [
+          { id: "fn", label: "Function" },
+          { id: "proc", label: "Procedure" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Memulangkan satu atau beberapa nilai kepada pemanggil menggunakan penyataan return",
+            bucket: "fn",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c2",
+            text: "Melaksanakan tugas khusus seperti memaparkan menu tanpa memulangkan nilai kiraan",
+            bucket: "proc",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c3",
+            text: "Hasil panggilannya boleh terus disimpan ke dalam pemboleh ubah seperti baki = kiraBaki(220, 200)",
+            bucket: "fn",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c4",
+            text: "Dalam Python, dianggap sebagai implicit function yang memulangkan nilai lalai None",
+            bucket: "proc",
+            misconception: "fn-vs-proc-return",
+          },
+        ],
+        explanation:
+          "Function memproses data dan memulangkan nilai melalui return, manakala procedure menjalankan tindakan (seperti cetakan skrin) tanpa memulangkan nilai kiraan (memulangkan None secara implisit dalam Python).",
+      },
+      {
+        id: "f3-4.2.1-q02",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Berdasarkan segmen kod Python `def sambut(nama):` dan panggilan `sambut(\"Aina\")`, kelaskan setiap unsur kepada Parameter atau Argumen.",
+        buckets: [
+          { id: "param", label: "Parameter" },
+          { id: "arg", label: "Argumen" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Pemboleh ubah `nama` di dalam takrifan `def sambut(nama):`",
+            bucket: "param",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "c2",
+            text: "Data sebenar `\"Aina\"` semasa panggilan `sambut(\"Aina\")`",
+            bucket: "arg",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "c3",
+            text: "Pemboleh ubah `(panjang, lebar)` pada kepala `def kiraLuas(panjang, lebar):`",
+            bucket: "param",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "c4",
+            text: "Nilai `(12, 5)` yang dihantar dalam penyataan `luas = kiraLuas(12, 5)`",
+            bucket: "arg",
+            misconception: "fn-param-vs-arg",
+          },
+        ],
+        explanation:
+          "Parameter ialah pemboleh ubah penerima dalam kepala takrifan def, manakala argumen ialah nilai atau data sebenar yang dihantar apabila subatur cara dipanggil.",
+      },
+      {
+        id: "f3-4.2.1-q03",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Dalam permainan simulasi bandar *MyStemVille*, kelaskan setiap tugasan berikut sama ada lebih sesuai dibina sebagai Function atau Procedure.",
+        buckets: [
+          { id: "fn", label: "Sesuai sebagai Function" },
+          { id: "proc", label: "Sesuai sebagai Procedure" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Mengira dan memulangkan baki dana selepas membeli lampu jalan (220 - 200 = 20)",
+            bucket: "fn",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c2",
+            text: "Memaparkan skrin ucapan selamat datang dan peraturan permainan",
+            bucket: "proc",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c3",
+            text: "Menentukan dan memulangkan jumlah mata ganjaran tenaga hijau pemain",
+            bucket: "fn",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c4",
+            text: "Mencetak senarai pilihan bangunan pada menu utama",
+            bucket: "proc",
+            misconception: "fn-vs-proc-return",
+          },
+        ],
+        explanation:
+          "Sebarang subatur cara yang perlu menghantar semula nilai kiraan (seperti baki dana 20 dalam MyStemVille) dibina sebagai function, manakala paparan menu atau arahan dibina sebagai procedure.",
+      },
+      {
+        id: "f3-4.2.1-q04",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Kelaskan pernyataan berikut kepada Kelebihan Subatur Cara Modular atau Amalan Atur Cara Tidak Modular.",
+        buckets: [
+          { id: "mod", label: "Kelebihan Subatur Cara Modular" },
+          { id: "nonmod", label: "Atur Cara Tidak Modular" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Kod arahan yang sama boleh dipanggil berulang kali tanpa menyalin semula baris kod",
+            bucket: "mod",
+          },
+          {
+            id: "c2",
+            text: "Mudah dinyahpepijat dan diselenggara kerana masalah dipecahkan kepada bahagian kecil",
+            bucket: "mod",
+          },
+          {
+            id: "c3",
+            text: "Menulis blok pengiraan yang serupa berulang-ulang di setiap bahagian atur cara panjang",
+            bucket: "nonmod",
+          },
+          {
+            id: "c4",
+            text: "Sukar disemak apabila berlaku ralat kerana semua arahan bercampur dalam satu blok tunggal",
+            bucket: "nonmod",
+          },
+        ],
+        explanation:
+          "Penggunaan function dan procedure menjadikan atur cara kemas, teratur, bersifat modular, boleh diguna semula serta mudah dinyahpepijat.",
+      },
+      {
+        id: "f3-4.2.1-q05",
+        kind: "sort",
+        skill: "recall",
+        prompt:
+          "Kelaskan komponen sintaks subatur cara Python berikut mengikut peranannya.",
+        buckets: [
+          { id: "definisi", label: "Komponen Takrifan Subatur Cara" },
+          { id: "pulangan", label: "Komponen Penghantaran / Nilai Pulangan" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Kata kunci `def` diikuti nama subatur cara dan titik bertindih `:`",
+            bucket: "definisi",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c2",
+            text: "Blok penyataan badan subatur cara yang diinden dari jidar kiri",
+            bucket: "definisi",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c3",
+            text: "Penyataan `return` yang menghantar hasil pemprosesan kepada pemanggil",
+            bucket: "pulangan",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c4",
+            text: "Nilai lalai `None` apabila subatur cara tamat tanpa penyataan `return`",
+            bucket: "pulangan",
+            misconception: "fn-vs-proc-return",
+          },
+        ],
+        explanation:
+          "Takrifan subatur cara menggunakan `def nama(parameter):` dengan badan berinden, manakala `return` (atau `None` secara implisit bagi procedure) mengurus nilai pulangan.",
+      },
+      {
+        id: "f3-4.2.1-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Apakah perbezaan utama antara `function` dengan `procedure` dalam struktur kod arahan?",
+        options: [
+          {
+            id: "a",
+            text: "Function memulangkan nilai kepada pemanggil melalui penyataan return, manakala procedure melaksanakan tugas tanpa memulangkan nilai kiraan.",
+          },
+          {
+            id: "b",
+            text: "Procedure wajib mempunyai penyataan return, manakala function tidak dibenarkan menggunakan return.",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c",
+            text: "Function tidak boleh menerima sebarang parameter, manakala procedure wajib menerima sekurang-kurangnya dua parameter.",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "d",
+            text: "Procedure hanya wujud sebagai built-in dalam Python dan tidak boleh ditulis oleh pengatur cara.",
+            misconception: "fn-builtin-vs-user",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Ciri penentu function ialah memulangkan satu atau lebih nilai menggunakan penyataan `return`, sedangkan procedure menjalankan tugasan khusus tanpa memulangkan nilai.",
+      },
+      {
+        id: "f3-4.2.1-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Dalam bahasa pengaturcaraan Python, apakah nilai yang dipulangkan secara automatik oleh sebuah `procedure` (subatur cara tanpa penyataan `return`) apabila dipanggil?",
+        options: [
+          { id: "a", text: "0", misconception: "fn-vs-proc-return" },
+          { id: "b", text: "False", misconception: "fn-vs-proc-return" },
+          { id: "c", text: "None" },
+          { id: "d", text: "Rentetan kosong \"\"", misconception: "fn-vs-proc-return" },
+        ],
+        answer: "c",
+        explanation:
+          "Dalam Python, procedure ialah implicit function yang memulangkan nilai lalai `None` apabila tiada penyataan `return` dinyatakan.",
+      },
+      {
+        id: "f3-4.2.1-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Perhatikan kod di bawah. Apakah istilah yang tepat bagi `x, y` pada baris 1 dan `8, 3` pada baris 4?",
+        code: "def tolak(x, y):\n    hasil = x - y\n    return hasil\n\njawapan = tolak(8, 3)",
+        options: [
+          {
+            id: "a",
+            text: "`x, y` ialah argumen; `8, 3` ialah parameter.",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "b",
+            text: "`x, y` ialah parameter; `8, 3` ialah argumen.",
+          },
+          {
+            id: "c",
+            text: "Kedua-dua `x, y` dan `8, 3` ialah pemalar global.",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "d",
+            text: "`x, y` ialah nilai pulangan; `8, 3` ialah built-in function.",
+            misconception: "fn-builtin-vs-user",
+          },
+        ],
+        answer: "b",
+        explanation:
+          "`x, y` dalam kepala takrifan `def tolak(x, y):` ialah parameter, manakala `8, 3` semasa panggilan `tolak(8, 3)` ialah argumen.",
+      },
+      {
+        id: "f3-4.2.1-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam contoh permainan *MyStemVille* pada buku teks, pemain mempunyai dana RM220 dan membeli lampu jalan berharga RM200. Mengapakah subatur cara pengiraan baki dana sesuai ditulis sebagai `function`?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana baki RM20 perlu dipulangkan semula kepada atur cara utama untuk mengemas kini dana semasa pemain.",
+          },
+          {
+            id: "b",
+            text: "Kerana procedure tidak dibenarkan melakukan sebarang operasi tolak `-` di dalam badannya.",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c",
+            text: "Kerana kata kunci `def` dalam Python hanya sah untuk pengiraan kewangan.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "d",
+            text: "Kerana function tidak memerlukan sebarang argumen input daripada pemain.",
+            misconception: "fn-param-vs-arg",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Baki baharu (RM20) mesti dipulangkan melalui `return` supaya atur cara utama dapat menyimpan dan menggunakannya bagi pembelian seterusnya.",
+      },
+      {
+        id: "f3-4.2.1-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Manakah antara berikut **bukan** tujuan membahagikan atur cara yang besar kepada beberapa `function` dan `procedure`?",
+        options: [
+          {
+            id: "a",
+            text: "Menjadikan struktur kod arahan lebih kemas, teratur dan bersifat modular.",
+          },
+          {
+            id: "b",
+            text: "Membolehkan subatur cara yang sama diguna semula berulang kali tanpa menulis semula kod.",
+          },
+          {
+            id: "c",
+            text: "Memudahkan proses penyahpepijatan dan penyelenggaraan atur cara.",
+          },
+          {
+            id: "d",
+            text: "Menghalang pengatur cara daripada menggunakan struktur kawalan pilihan dan ulangan.",
+          },
+        ],
+        answer: "d",
+        explanation:
+          "Function dan procedure boleh menggabungkan struktur jujukan, pilihan dan ulangan di dalamnya; tujuannya adalah modulariti, guna semula kod dan kemudahan penyelenggaraan.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2.2 Memberi contoh penggunaan penyataan function (built-in & user-defined)
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.2",
+    code: "4.2.2",
+    title: "Penggunaan Pernyataan Function (Built-in dan User-defined)",
+    titleMs: "Penggunaan Pernyataan Function (Built-in dan User-defined)",
+    objective:
+      "Memberi contoh serta menjejak output built-in function dalam pustaka Python dan user-defined function yang ditulis sendiri.",
+    game: "trace-predict",
+    draw: 10,
+    items: [
+      {
+        id: "f3-4.2.2-q01",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak kod Python di bawah (berdasarkan Contoh 4.8 buku teks) dan nyatakan output yang dipaparkan.",
+        code: "jumlah = [87, 70, 80, 78]\nprint(sum(jumlah))",
+        accept: ["315"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "4", misconception: "fn-builtin-vs-user" },
+          { answer: "87", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "Built-in function `sum()` menjumlahkan semua elemen dalam senarai: 87 + 70 + 80 + 78 = 315.",
+      },
+      {
+        id: "f3-4.2.2-q02",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Nyatakan output yang tercetak apabila segmen kod berikut dilaksanakan.",
+        code: "markah = [87, 70, 80, 78]\ntertinggi = max(markah)\nterendah = min(markah)\nprint(tertinggi - terendah)",
+        accept: ["17"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "87", misconception: "fn-builtin-vs-user" },
+          { answer: "70", misconception: "fn-builtin-vs-user" },
+          { answer: "9", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "`max(markah)` memulangkan 87 dan `min(markah)` memulangkan 70. Maka 87 - 70 = 17.",
+      },
+      {
+        id: "f3-4.2.2-q03",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Apakah nilai indeks yang dipaparkan oleh sub-function `.index()` dalam kod di bawah?",
+        code: "jumlah = [87, 70, 80, 78]\nterendah = min(jumlah)\nprint(jumlah.index(terendah))",
+        accept: ["1"],
+        placeholder: "Masukkan indeks...",
+        traps: [
+          { answer: "2", misconception: "fn-builtin-vs-user" },
+          { answer: "70", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "`min(jumlah)` ialah 70. Dalam senarai Python berindeks mula 0 (`87` pada indeks 0, `70` pada indeks 1), `jumlah.index(70)` memulangkan `1`.",
+      },
+      {
+        id: "f3-4.2.2-q04",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak panggilan built-in function `abs()` dan `len()` di bawah, kemudian taip outputnya.",
+        code: "kata = \"KRIPTO\"\nbeza = abs(-14)\nprint(len(kata) + beza)",
+        accept: ["20"],
+        placeholder: "Masukkan nilai...",
+        traps: [
+          { answer: "-8", misconception: "fn-abs-round-profit" },
+          { answer: "14", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "`len(\"KRIPTO\")` memulangkan 6 aksara dan `abs(-14)` mempositifkan nilai negatif menjadi 14. Maka 6 + 14 = 20.",
+      },
+      {
+        id: "f3-4.2.2-q05",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Apakah nilai yang dipaparkan oleh built-in function `round()` dalam penyataan berikut?",
+        code: "purata = 78.8674\nprint(round(purata, 2))",
+        accept: ["78.87"],
+        placeholder: "Masukkan nilai bundar...",
+        traps: [
+          { answer: "78.86", misconception: "fn-abs-round-profit" },
+          { answer: "79", misconception: "fn-abs-round-profit" },
+        ],
+        explanation:
+          "`round(78.8674, 2)` membundarkan nilai perpuluhan kepada 2 tempat perpuluhan; digit ketiga ialah 7 (>= 5), maka hasilnya `78.87`.",
+      },
+      {
+        id: "f3-4.2.2-q06",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak *user-defined function* tempahan kek di bawah dan nyatakan output akhirnya.",
+        code: "def jumlah_harga(biji, harga_sebiji):\n    jumlah = biji * harga_sebiji\n    return jumlah\n\nbayaran = jumlah_harga(3, 45)\nprint(bayaran)",
+        accept: ["135"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "48", misconception: "fn-param-vs-arg" },
+          { answer: "None", misconception: "fn-missing-return" },
+        ],
+        explanation:
+          "User-defined function `jumlah_harga(3, 45)` mendarab 3 × 45 = 135 dan memulangkan 135 ke dalam pemboleh ubah `bayaran`.",
+      },
+      {
+        id: "f3-4.2.2-q07",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan baris pertama yang wajib ditulis bagi membolehkan `random.randint(1, 6)` digunakan dalam Python.",
+        code: "______\ndadu = random.randint(1, 6)\nprint(dadu)",
+        accept: ["import random"],
+        placeholder: "Taip penyataan Python...",
+        traps: [
+          { answer: "def random", misconception: "fn-import-random" },
+          { answer: "random()", misconception: "fn-import-random" },
+        ],
+        explanation:
+          "Modul `random` perlu dipanggil menggunakan penyataan `import random` sebelum sub-function `random.randint(1, 6)` boleh dilaksanakan.",
+      },
+      {
+        id: "f3-4.2.2-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Manakah pernyataan yang benar mengenai *built-in function* (fungsi dalaman) dalam Python?",
+        options: [
+          {
+            id: "a",
+            text: "Disimpan dalam pustaka Python, kod sumbernya tersembunyi dan nama fungsinya tidak boleh ditukar sesuka hati.",
+          },
+          {
+            id: "b",
+            text: "Wajib ditakrifkan semula menggunakan kata kunci `def` pada permulaan setiap fail atur cara baharu.",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "c",
+            text: "Hanya terhad kepada fungsi `print()` dan `input()` sahaja dalam Python 3.6.5.",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "d",
+            text: "Tidak boleh menerima senarai atau pemboleh ubah sebagai argumen.",
+            misconception: "fn-param-vs-arg",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Built-in functions disediakan siap di dalam pustaka Python dengan nama deskriptif tetap seperti `print()`, `sum()`, `max()`, `min()`, `len()`, `abs()` dan `round()`.",
+      },
+      {
+        id: "f3-4.2.2-q09",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Antara berikut, yang manakah merupakan contoh *user-defined function*?",
+        options: [
+          { id: "a", text: "`max(senarai_markah)`", misconception: "fn-builtin-vs-user" },
+          { id: "b", text: "`round(purata, 2)`", misconception: "fn-builtin-vs-user" },
+          { id: "c", text: "`kira_diskaun(harga_asal, kadar)` yang ditakrifkan dengan `def kira_diskaun(harga_asal, kadar):`" },
+          { id: "d", text: "`len(nama_murid)`", misconception: "fn-builtin-vs-user" },
+        ],
+        answer: "c",
+        explanation:
+          "`max()`, `round()` dan `len()` ialah built-in function Python, manakala `kira_diskaun()` ditulis sendiri oleh pengatur cara menggunakan `def`.",
+      },
+      {
+        id: "f3-4.2.2-q10",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah julat integer rawak yang boleh dijana oleh panggilan `random.randint(0, 5)` selepas `import random`?",
+        options: [
+          {
+            id: "a",
+            text: "Mana-mana integer daripada 0 hingga 5 termasuk kedua-dua 0 dan 5.",
+          },
+          {
+            id: "b",
+            text: "Integer daripada 0 hingga 4 sahaja (5 tidak termasuk seperti range).",
+            misconception: "fn-import-random",
+          },
+          {
+            id: "c",
+            text: "Nombor perpuluhan rawak antara 0.0 hingga 5.0.",
+            misconception: "fn-import-random",
+          },
+          {
+            id: "d",
+            text: "Hanya nilai 0 atau nilai 5 sahaja.",
+            misconception: "fn-import-random",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Berbeza dengan `range(0, 5)`, fungsi `random.randint(a, b)` memulangkan integer rawak `N` yang memenuhi `a <= N <= b` (termasuk 0 dan 5).",
+      },
+      {
+        id: "f3-4.2.2-q11",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Apakah output yang dipaparkan oleh kod Python berikut?",
+        code: "x = 25.0\nprint(type(x))",
+        options: [
+          { id: "a", text: "`<class 'int'>`", misconception: "fn-builtin-vs-user" },
+          { id: "b", text: "`<class 'float'>`" },
+          { id: "c", text: "`<class 'str'>`", misconception: "fn-input-str-type" },
+          { id: "d", text: "`25`", misconception: "fn-builtin-vs-user" },
+        ],
+        answer: "b",
+        explanation:
+          "Nilai `25.0` mempunyai titik perpuluhan, maka built-in function `type(x)` memulangkan `<class 'float'>`.",
+      },
+      {
+        id: "f3-4.2.2-q12",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam atur cara tempahan kek (Contoh 4.8 buku teks), mengapakah pengatur cara membina `def jumlah_harga():` secara *user-defined* walaupun Python sudah mempunyai `sum()`?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana pengiraan khusus darab kuantiti setiap jenis kek dengan harga seunit mengikut keperluan kedai tidak wujud sebagai satu built-in function siap guna.",
+          },
+          {
+            id: "b",
+            text: "Kerana built-in function `sum()` tidak dibenarkan digunakan bersama fungsi `print()`.",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "c",
+            text: "Kerana Python melarang penggunaan senarai di dalam atur cara utama.",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "d",
+            text: "Kerana user-defined function tidak memerlukan kata kunci `return` untuk memulangkan jumlah harga.",
+            misconception: "fn-missing-return",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "User-defined function membolehkan pengatur cara menulis logik penyelesaian masalah khusus mengikut keperluan pengguna yang tiada dalam pustaka standard.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2.3 Menulis pernyataan function dan procedure
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.3",
+    code: "4.2.3",
+    title: "Menulis Pernyataan Function dan Procedure Python",
+    titleMs: "Menulis Pernyataan Function dan Procedure Python",
+    objective:
+      "Menulis takrifan serta panggilan function (pulangan nilai tunggal atau berbilang nilai) dan procedure dalam Python.",
+    game: "code-complete",
+    draw: 9,
+    items: [
+      {
+        id: "f3-4.2.3-q01",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Isi kata kunci Python yang digunakan untuk memulakan takrifan sebuah `function` atau `procedure`.",
+        code: "___ kuasa_dua(nombor):\n    return nombor * nombor",
+        accept: ["def"],
+        placeholder: "Kata kunci...",
+        traps: [
+          { answer: "function", misconception: "fn-def-syntax" },
+          { answer: "define", misconception: "fn-def-syntax" },
+          { answer: "proc", misconception: "fn-def-syntax" },
+        ],
+        explanation:
+          "Dalam Python, kedua-dua function dan procedure ditakrifkan menggunakan kata kunci huruf kecil `def`.",
+      },
+      {
+        id: "f3-4.2.3-q02",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan penyataan pada baris terakhir supaya function `tambah(x, y)` memulangkan hasil tambah `x + y`.",
+        code: "def tambah(x, y):\n    jumlah = x + y\n    ______ jumlah",
+        accept: ["return"],
+        placeholder: "Kata kunci...",
+        traps: [
+          { answer: "print", misconception: "fn-missing-return" },
+          { answer: "pulang", misconception: "fn-def-syntax" },
+        ],
+        explanation:
+          "Penyataan `return jumlah` memulangkan nilai kiraan kepada penyataan pemanggil.",
+      },
+      {
+        id: "f3-4.2.3-q03",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Berdasarkan Contoh 4.12 buku teks (lagu *Selamat Hari Jadi*), tulis baris panggilan `procedure` `lirik` dengan menghantar argumen rentetan `\"Ali\"`.",
+        code: "def lirik(nama):\n    print(\"Selamat hari jadi\")\n    print(\"Selamat hari jadi kepada\", nama)\n\n# Panggil procedure lirik untuk Ali\n______",
+        accept: ["lirik(\"Ali\")", "lirik('Ali')"],
+        placeholder: "Tulis penyataan panggilan...",
+        traps: [
+          { answer: "def lirik(\"Ali\")", misconception: "fn-def-syntax" },
+          { answer: "lirik(nama)", misconception: "fn-param-vs-arg" },
+          { answer: "lirik(Ali)", misconception: "fn-quoted-arg-literal" },
+        ],
+        explanation:
+          "Procedure dipanggil terus dengan namanya berserta argumen rentetan dalam tanda petik: `lirik(\"Ali\")`.",
+      },
+      {
+        id: "f3-4.2.3-q04",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Function Python boleh memulangkan lebih daripada satu nilai (Contoh 4.11). Apakah output yang dicetak oleh kod berikut?",
+        code: "def susun_naik(x, y):\n    if x > y:\n        return (y, x)\n    else:\n        return (x, y)\n\nkecil, besar = susun_naik(19, 7)\nprint(kecil, besar)",
+        accept: ["7 19"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "19 7", misconception: "fn-multi-return-order" },
+          { answer: "(7, 19)", misconception: "fn-multi-return-order" },
+        ],
+        explanation:
+          "Kerana `19 > 7` adalah `True`, function memulangkan `(7, 19)` ke dalam `kecil, besar`. `print(kecil, besar)` mencetak `7 19`.",
+      },
+      {
+        id: "f3-4.2.3-q05",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan kepala takrifan `procedure` `cetak_garis` yang menerima satu parameter bernama `panjang` (jangan lupa simbol penutup kepala blok).",
+        code: "____________________\n    print(\"-\" * panjang)",
+        accept: ["def cetak_garis(panjang):"],
+        placeholder: "def ...",
+        traps: [
+          { answer: "def cetak_garis(panjang)", misconception: "fn-def-syntax" },
+          { answer: "cetak_garis(panjang):", misconception: "fn-def-syntax" },
+        ],
+        explanation:
+          "Kepala takrifan subatur cara mesti mempunyai `def`, nama subatur cara, `(panjang)` dan diakhiri titik bertindih `:`.",
+      },
+      {
+        id: "f3-4.2.3-q06",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Dalam simulasi *Batu Seremban*, katakan `random.randint(0, x)` memulangkan nilai `4` apabila `x = 5`. Apakah output kod di bawah?",
+        code: "def baki_batu(asal, dikutip):\n    return asal - dikutip\n\nprint(baki_batu(5, 4))",
+        accept: ["1"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "9", misconception: "fn-param-vs-arg" },
+          { answer: "-1", misconception: "fn-multi-return-order" },
+        ],
+        explanation:
+          "`asal` menerima 5 dan `dikutip` menerima 4, maka `5 - 4` memulangkan `1`.",
+      },
+      {
+        id: "f3-4.2.3-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Perhatikan segmen kod di bawah. Mengapakah `cetak_salam` dikategorikan sebagai `procedure` dan bukannya `function`?",
+        code: "def cetak_salam(waktu):\n    print(\"Selamat\", waktu)",
+        options: [
+          {
+            id: "a",
+            text: "Kerana ia melaksanakan cetakan terus ke skrin tanpa sebarang penyataan `return` yang memulangkan nilai.",
+          },
+          {
+            id: "b",
+            text: "Kerana ia menggunakan kata kunci `def` pada baris pertama.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c",
+            text: "Kerana ia mempunyai satu parameter bernama `waktu`.",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "d",
+            text: "Kerana ia merupakan built-in function dalam pustaka Python.",
+            misconception: "fn-builtin-vs-user",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam Python, kedua-dua function dan procedure ditulis menggunakan `def`; ketiadaan nilai pulangan (`return`) menjadikannya procedure.",
+      },
+      {
+        id: "f3-4.2.3-q08",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Manakah cara panggilan yang betul bagi menyimpan dua nilai yang dipulangkan oleh `def kira_luas_perimeter(sisi): return luas, perimeter`?",
+        options: [
+          {
+            id: "a",
+            text: "`L, P = kira_luas_perimeter(6)`",
+          },
+          {
+            id: "b",
+            text: "`def L, P = kira_luas_perimeter(6):`",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c",
+            text: "`return L, P = kira_luas_perimeter(6)`",
+            misconception: "fn-multi-return-order",
+          },
+          {
+            id: "d",
+            text: "`kira_luas_perimeter(L, P, 6)`",
+            misconception: "fn-param-vs-arg",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Apabila function memulangkan dua nilai dipisahkan koma (`return luas, perimeter`), pemanggil menerimanya dengan dua pemboleh ubah di sebelah kiri `=` mengikut tertib yang sepadan.",
+      },
+      {
+        id: "f3-4.2.3-q09",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Apakah yang berlaku sebaik sahaja penyataan `return` dilaksanakan di dalam sesebuah `function`?",
+        options: [
+          {
+            id: "a",
+            text: "Pelaksanaan function tersebut tamat serta-merta dan kawalan bersama nilai pulangan kembali kepada baris pemanggil.",
+          },
+          {
+            id: "b",
+            text: "Function akan mengulang semula baris pertama `def` secara automatik seperti gelung `while`.",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c",
+            text: "Semua baris kod selepas `return` di dalam blok yang sama tetap dijalankan sehingga habis.",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "d",
+            text: "Nilai pulangan dicetak terus ke skrin walaupun tanpa fungsi `print()` dalam skrip `.py`.",
+            misconception: "fn-missing-return",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`return` menamatkan pelaksanaan subatur cara dengan serta-merta dan memulangkan nilai kepada penyataan yang memanggilnya.",
+      },
+      {
+        id: "f3-4.2.3-q10",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod Python berikut bagi membentuk *function* simulasi *Batu Seremban* dan panggilannya yang lengkap.",
+        steps: [
+          { id: "s1", text: "import random" },
+          { id: "s2", text: "def bilangan_batu(x):" },
+          { id: "s3", text: "    hasil = random.randint(0, x)" },
+          { id: "s4", text: "    return hasil" },
+          { id: "s5", text: "dapat = bilangan_batu(7)" },
+          { id: "s6", text: "print(\"Batu dapat dikutip:\", dapat)" },
+        ],
+        misconception: "fn-import-random",
+        explanation:
+          "Import modul `random` dahulu, takrifkan `def bilangan_batu(x):` berserta pengiraan dan `return hasil`, kemudian panggil function dalam atur cara utama.",
+      },
+      {
+        id: "f3-4.2.3-q11",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod berikut untuk menulis *procedure* rangkap lagu *Chan Mali Chan* dan memanggilnya dua kali.",
+        steps: [
+          { id: "s1", text: "def korus(haiwan):" },
+          { id: "s2", text: "    print(\"Di mana dia anak\", haiwan, \"saya?\")" },
+          { id: "s3", text: "    print(\"Chan mali chan, ketipung payung\")" },
+          { id: "s4", text: "korus(\"kambing\")" },
+          { id: "s5", text: "korus(\"itik\")" },
+        ],
+        misconception: "fn-def-syntax",
+        explanation:
+          "Procedure `korus(haiwan)` ditakrifkan terlebih dahulu dengan badan berinden sebelum dipanggil semula dengan argumen berbeza `\"kambing\"` dan `\"itik\"`.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2.4 Menghasilkan atur cara yang melibatkan function dan procedure
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.4",
+    code: "4.2.4",
+    title: "Menghasilkan Atur Cara Melibatkan Function dan Procedure",
+    titleMs: "Menghasilkan Atur Cara Melibatkan Function dan Procedure",
+    objective:
+      "Menghasilkan atur cara lengkap seperti Kalkulator Bermenu yang menggabungkan beberapa function dan procedure secara modular.",
+    game: "parsons",
+    draw: 8,
+    items: [
+      {
+        id: "f3-4.2.4-q01",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod bagi membentuk *function* `dptPilihanPengguna()` dalam *Kalkulator Bermenu_2.py* (Contoh 4.13 buku teks) yang mengesahkan input 1 hingga 5.",
+        steps: [
+          { id: "s1", text: "def dptPilihanPengguna():" },
+          { id: "s2", text: "    noPilihan = 0" },
+          { id: "s3", text: "    while (noPilihan < 1) or (noPilihan > 5):" },
+          { id: "s4", text: "        noPilihan = int(input(\"Pilihan anda [1 hingga 5]: \"))" },
+          { id: "s5", text: "    return noPilihan" },
+        ],
+        misconception: "fn-def-syntax",
+        explanation:
+          "Pemboleh ubah `noPilihan` diset kepada 0 supaya gelung `while` meminta input sehingga pengguna memasukkan nombor sah 1..5, kemudian `return noPilihan` memulangkannya.",
+      },
+      {
+        id: "f3-4.2.4-q02",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod bagi *function* `dptDuaNombor()` yang membaca dua integer daripada pengguna dan memulangkan kedua-duanya serentak.",
+        steps: [
+          { id: "s1", text: "def dptDuaNombor():" },
+          { id: "s2", text: "    nombor1 = int(input(\"Masukkan nombor pertama: \"))" },
+          { id: "s3", text: "    nombor2 = int(input(\"Masukkan nombor kedua: \"))" },
+          { id: "s4", text: "    return nombor1, nombor2" },
+        ],
+        misconception: "fn-multi-return-order",
+        explanation:
+          "`dptDuaNombor()` membaca kedua-dua integer menggunakan `int(input(...))` dan memulangkan pasangan `nombor1, nombor2` melalui `return`.",
+      },
+      {
+        id: "f3-4.2.4-q03",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun aliran bahagian **atur cara utama** bagi *Kalkulator Bermenu_2.py* supaya gelung menu berfungsi dengan betul sehingga pengguna memilih `5` (Tamat).",
+        steps: [
+          { id: "s1", text: "aktif = 1" },
+          { id: "s2", text: "while aktif == 1:" },
+          { id: "s3", text: "    menu()" },
+          { id: "s4", text: "    jenisOperasi = dptPilihanPengguna()" },
+          { id: "s5", text: "    if jenisOperasi == 5:" },
+          { id: "s6", text: "        aktif = 0" },
+          { id: "s7", text: "    else:" },
+          { id: "s8", text: "        [nom1, nom2] = dptDuaNombor()" },
+          { id: "s9", text: "        kiraCetak(jenisOperasi, nom1, nom2)" },
+        ],
+        misconception: "fn-multi-return-order",
+        explanation:
+          "Dalam gelung `while aktif == 1:`, procedure `menu()` dipaparkan, `dptPilihanPengguna()` diambil; jika 5 gelung ditamatkan (`aktif = 0`), jika tidak dua nombor diambil dan dihantar kepada procedure `kiraCetak()`.",
+      },
+      {
+        id: "f3-4.2.4-q04",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod bagi *procedure* `kiraCetak(jenisOperator, a, b)` yang melaksanakan operasi tambah atau tolak dan mencetak jawapannya.",
+        steps: [
+          { id: "s1", text: "def kiraCetak(jenisOperator, a, b):" },
+          { id: "s2", text: "    if jenisOperator == 1:" },
+          { id: "s3", text: "        print(\"Output:\", a, \"+\", b, \"=\", a + b)" },
+          { id: "s4", text: "    elif jenisOperator == 2:" },
+          { id: "s5", text: "        print(\"Output:\", a, \"-\", b, \"=\", a - b)" },
+        ],
+        misconception: "fn-vs-proc-return",
+        explanation:
+          "`kiraCetak` menerima pilihan operator serta dua nombor `a` dan `b`, kemudian memilih operasi menggunakan `if-elif` dan terus mencetak output tanpa `return`.",
+      },
+      {
+        id: "f3-4.2.4-q05",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun atur cara modular bagi mengira bil elektrik yang mempunyai satu *procedure* tajuk dan satu *function* kiraan.",
+        steps: [
+          { id: "s1", text: "def papar_tajuk():" },
+          { id: "s2", text: "    print(\"=== SISTEM BIL ELEKTRIK ===\")" },
+          { id: "s3", text: "def kira_caj(unit):" },
+          { id: "s4", text: "    return round(unit * 0.218, 2)" },
+          { id: "s5", text: "papar_tajuk()" },
+          { id: "s6", text: "jumlah = kira_caj(150)" },
+          { id: "s7", text: "print(\"Jumlah RM:\", jumlah)" },
+        ],
+        misconception: "fn-vs-proc-return",
+        explanation:
+          "Kedua-dua subatur cara ditakrifkan dahulu sebelum atur cara utama memanggil procedure `papar_tajuk()` diikuti function `kira_caj(150)`.",
+      },
+      {
+        id: "f3-4.2.4-q06",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam *Kalkulator Bermenu_2.py* (Contoh 4.13), terdapat empat subatur cara: `menu()`, `dptPilihanPengguna()`, `dptDuaNombor()` dan `kiraCetak(jenisOperator, a, b)`. Manakah pasangan yang merupakan **procedure**?",
+        options: [
+          {
+            id: "a",
+            text: "`menu()` dan `kiraCetak(jenisOperator, a, b)`",
+          },
+          {
+            id: "b",
+            text: "`dptPilihanPengguna()` dan `dptDuaNombor()`",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c",
+            text: "`menu()` dan `dptDuaNombor()`",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "d",
+            text: "Keempat-empatnya ialah function kerana semuanya menggunakan `def`.",
+            misconception: "fn-def-syntax",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`menu()` dan `kiraCetak()` hanya memaparkan teks/hasil ke skrin tanpa penyataan `return`, manakala `dptPilihanPengguna()` dan `dptDuaNombor()` memulangkan nilai input kepada atur cara utama.",
+      },
+      {
+        id: "f3-4.2.4-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah fungsi penyataan `[nom1, nom2] = dptDuaNombor()` dalam atur cara utama *Kalkulator Bermenu_2.py*?",
+        options: [
+          {
+            id: "a",
+            text: "Menerima dan menyimpan dua nilai yang dipulangkan oleh function `dptDuaNombor()` secara berturutan ke dalam `nom1` dan `nom2`.",
+          },
+          {
+            id: "b",
+            text: "Menghantar nilai `nom1` dan `nom2` masuk sebagai argumen kepada `dptDuaNombor()`.",
+            misconception: "fn-param-vs-arg",
+          },
+          {
+            id: "c",
+            text: "Menakrifkan satu procedure baharu bernama `dptDuaNombor`.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "d",
+            text: "Menukar `nom1` dan `nom2` menjadi pemalar rentetan.",
+            misconception: "fn-input-str-type",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Apabila `dptDuaNombor()` berakhir dengan `return nombor1, nombor2`, penyataan `[nom1, nom2] = dptDuaNombor()` mengumpukkan nilai pertama kepada `nom1` dan nilai kedua kepada `nom2`.",
+      },
+      {
+        id: "f3-4.2.4-q08",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Dalam `dptPilihanPengguna()`, gelung ditulis sebagai `while (noPilihan < 1) or (noPilihan > 5):`. Jika pengguna menaip `0`, kemudian `7`, dan akhirnya `3`, berapa kalikah baris `input()` di dalam gelung itu dilaksanakan?",
+        options: [
+          { id: "a", text: "1 kali", misconception: "fn-modular-testing" },
+          { id: "b", text: "2 kali", misconception: "fn-modular-testing" },
+          { id: "c", text: "3 kali" },
+          { id: "d", text: "5 kali", misconception: "fn-modular-testing" },
+        ],
+        answer: "c",
+        explanation:
+          "Nilai awal `0` memulakan gelung: cubaan pertama `0` (< 1, ulang), cubaan kedua `7` (> 5, ulang), cubaan ketiga `3` (syarat menjadi False lalu keluar gelung dan memulangkan 3) — sejumlah 3 kali.",
+      },
+      {
+        id: "f3-4.2.4-q09",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Berdasarkan Rajah 4.58 dalam buku teks, manakah antara berikut menerangkan kepentingan penggunaan `function` dan `procedure` apabila membangunkan projek berkumpulan?",
+        options: [
+          {
+            id: "a",
+            text: "Subatur cara boleh dibahagikan, dikongsi antara ahli kumpulan dan diguna semula bagi menjimatkan masa serta mengurangkan ralat.",
+          },
+          {
+            id: "b",
+            text: "Setiap ahli kumpulan terpaksa menulis keseluruhan atur cara dari mula hingga tamat secara berasingan.",
+          },
+          {
+            id: "c",
+            text: "Atur cara tidak perlu diuji lagi kerana penggunaan `def` menghapuskan semua ralat logik secara automatik.",
+            misconception: "fn-modular-testing",
+          },
+          {
+            id: "d",
+            text: "Saiz fail kod sumber sentiasa menjadi sifar bait.",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Pendekatan modular membolehkan subatur cara dipecahkan mengikut tugas, diuji berasingan, dikongsi serta diguna semula oleh rakan sepasukan.",
+      },
+      {
+        id: "f3-4.2.4-q10",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Jejak kod lengkap di bawah dan tentukan output yang dipaparkan.",
+        code: "def ganda(n):\n    return n * 2\n\ndef papar(teks, nilai):\n    print(teks, nilai)\n\nhasil = ganda(4) + ganda(3)\npapar(\"Jumlah:\", hasil)",
+        options: [
+          { id: "a", text: "`Jumlah: 14`" },
+          { id: "b", text: "`Jumlah: 7`", misconception: "fn-vs-proc-return" },
+          { id: "c", text: "`Jumlah: None`", misconception: "fn-missing-return" },
+          { id: "d", text: "`teks nilai`", misconception: "fn-quoted-arg-literal" },
+        ],
+        answer: "a",
+        explanation:
+          "`ganda(4)` memulangkan 8 dan `ganda(3)` memulangkan 6; `hasil = 8 + 6 = 14`. Procedure `papar(\"Jumlah:\", 14)` mencetak `Jumlah: 14`.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2.5 Menguji atur cara dan membaiki ralat pada atur cara yang dihasilkan
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.5",
+    code: "4.2.5",
+    title: "Menguji Atur Cara dan Membaiki Ralat Function & Procedure",
+    titleMs: "Menguji Atur Cara dan Membaiki Ralat Function & Procedure",
+    objective:
+      "Menguji subatur cara secara modular serta mengesan dan membaiki ralat sintaks, ralat masa larian dan ralat logik pada function dan procedure.",
+    game: "bug-hunt",
+    draw: 9,
+    items: [
+      {
+        id: "f3-4.2.5-q01",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Berdasarkan Contoh 4.16 buku teks (pengiraan isi padu piramid), klik baris yang mencetuskan `NameError` apabila function ini diuji.",
+        lines: [
+          "def kira_Isipadu_piramid(a, b):",
+          "    isipadu_piramid = (1/3) * (sisi * sisi) * tinggi",
+          "    return (isipadu_piramid)",
+          "",
+          "print(kira_Isipadu_piramid(6, 5))",
+        ],
+        answer: 1,
+        lineTraps: {
+          "0": "fn-def-syntax",
+          "2": "fn-missing-return",
+          "4": "fn-param-vs-arg",
+        },
+        explanation:
+          "Kepala function pada baris 1 menakrifkan parameter `(a, b)`, tetapi baris 2 menggunakan pemboleh ubah `sisi` dan `tinggi` yang tidak pernah ditakrifkan (`NameError`). Ia sepatutnya `(1/3) * (a * a) * b` atau menukar parameter kepada `(sisi, tinggi)`.",
+      },
+      {
+        id: "f3-4.2.5-q02",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Berdasarkan Contoh 4.17 buku teks, pengguna terus menaip `'X'` tanpa memasukkan sebarang nombor (maka `senaraiNo` kosong). Klik baris yang mencetuskan `ZeroDivisionError`.",
+        lines: [
+          "def kira_purata(senaraiNo):",
+          "    jumlah = sum(senaraiNo)",
+          "    bilangan = len(senaraiNo)",
+          "    purata = jumlah / bilangan",
+          "    return purata",
+        ],
+        answer: 3,
+        lineTraps: {
+          "1": "fn-builtin-vs-user",
+          "2": "fn-builtin-vs-user",
+          "4": "fn-missing-return",
+        },
+        explanation:
+          "Apabila `senaraiNo` kosong, `len(senaraiNo)` ialah `0`. Pembahagian `jumlah / bilangan` pada baris 4 cuba membahagi dengan sifar lalu mencetuskan ralat masa larian `ZeroDivisionError` (perlu dikawal dengan `if bilangan > 0:`).",
+      },
+      {
+        id: "f3-4.2.5-q03",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Berdasarkan Contoh 4.18 buku teks (kuiz tambah matematik), walaupun murid menaip jawapan yang betul bagi `3 + 4` iaitu `7`, atur cara tetap memaparkan `Salah!`. Klik baris punca **ralat logik** tersebut.",
+        lines: [
+          "def semak_jawapan(a, b):",
+          "    jumlah = a + b",
+          "    jawapan = input(\"Jawapan anda: \")",
+          "    if jawapan == jumlah:",
+          "        print(\"Tahniah! Jawapan betul.\")",
+          "    else:",
+          "        print(\"Salah! Jawapannya ialah\", jumlah)",
+        ],
+        answer: 2,
+        lineTraps: {
+          "1": "fn-param-vs-arg",
+          "3": "fn-def-syntax",
+          "6": "fn-quoted-arg-literal",
+        },
+        explanation:
+          "Pada baris 3, `input()` memulangkan rentetan `\"7\"` (`str`), menyebabkan perbandingan `\"7\" == 7` pada baris 4 sentiasa `False`. Ia mesti ditulis `jawapan = int(input(\"Jawapan anda: \"))`.",
+      },
+      {
+        id: "f3-4.2.5-q04",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Berdasarkan Aktiviti 4.12 buku teks, pengatur cara mahu mencetak simbol yang dimasukkan pengguna (contohnya `*`), tetapi atur cara sebaliknya mencetak perkataan `aksara`. Klik baris yang mempunyai ralat argumen.",
+        lines: [
+          "def bilangturun(simbol):",
+          "    for i in range(3, 0, -1):",
+          "        print(simbol * i)",
+          "",
+          "aksara = input(\"Masukkan satu simbol: \")",
+          "bilangturun(\"aksara\")",
+        ],
+        answer: 5,
+        lineTraps: {
+          "0": "fn-param-vs-arg",
+          "2": "fn-param-mismatch",
+          "4": "fn-input-str-type",
+        },
+        explanation:
+          "Baris 6 menulis `bilangturun(\"aksara\")` dengan tanda petik, lalu menghantar rentetan literal `\"aksara\"` dan bukannya nilai pemboleh ubah `aksara`. Ia mesti dipanggil sebagai `bilangturun(aksara)`.",
+      },
+      {
+        id: "f3-4.2.5-q05",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Perhatikan function `banding(x, y)` (Aktiviti 4.12). Apabila diuji dengan `banding(10, 4)`, ralat `UnboundLocalError: local variable 'kecil' referenced before assignment` berlaku. Klik baris dalam cabang `if` yang tidak lengkap.",
+        lines: [
+          "def banding(x, y):",
+          "    if x > y:",
+          "        besar = x",
+          "    else:",
+          "        besar = y",
+          "        kecil = x",
+          "    return kecil, besar",
+        ],
+        answer: 2,
+        lineTraps: {
+          "1": "fn-def-syntax",
+          "4": "fn-multi-return-order",
+          "6": "fn-multi-return-order",
+        },
+        explanation:
+          "Apabila `x > y` bernilai `True` (contoh `10 > 4`), cabang `if` pada baris 3 hanya menetapkan `besar = x` tetapi terlupa menetapkan `kecil = y`, menyebabkan `return kecil, besar` gagal menemui nilai `kecil`.",
+      },
+      {
+        id: "f3-4.2.5-q06",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Function `kira_luas_segitiga` sepatutnya memulangkan nilai luas supaya `jumlah = kira_luas_segitiga(10, 6) + 5` dapat dikira, tetapi `TypeError` berlaku kerana `None + 5`. Klik baris dalam function yang silap.",
+        lines: [
+          "def kira_luas_segitiga(tapak, tinggi):",
+          "    luas = 0.5 * tapak * tinggi",
+          "    print(luas)",
+          "",
+          "jumlah = kira_luas_segitiga(10, 6) + 5",
+          "print(jumlah)",
+        ],
+        answer: 2,
+        lineTraps: {
+          "0": "fn-def-syntax",
+          "1": "fn-param-vs-arg",
+          "4": "fn-param-vs-arg",
+        },
+        explanation:
+          "Baris 3 hanya menggunakan `print(luas)` tanpa `return luas`, menyebabkan subatur cara memulangkan `None`. `None + 5` mencetuskan `TypeError`; baris 3 sepatutnya `return luas`.",
+      },
+      {
+        id: "f3-4.2.5-q07",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Klik baris yang mengandungi **ralat sintaks** dalam takrifan procedure di bawah.",
+        lines: [
+          "def papar_markah(nama, skor)",
+          "    if skor >= 80:",
+          "        print(nama, \"Cemerlang\")",
+          "    else:",
+          "        print(nama, \"Baik\")",
+        ],
+        answer: 0,
+        lineTraps: {
+          "1": "fn-def-syntax",
+          "2": "fn-quoted-arg-literal",
+          "3": "fn-def-syntax",
+        },
+        explanation:
+          "Kepala takrifan `def papar_markah(nama, skor)` pada baris 1 tertinggal titik bertindih `:` pada hujung baris (`SyntaxError`).",
+      },
+      {
+        id: "f3-4.2.5-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Mengikut amalan pengujian atur cara modular dalam buku teks, bilakah setiap `function` dan `procedure` patut diuji?",
+        options: [
+          {
+            id: "a",
+            text: "Diuji dan dibaiki ralatnya secara berasingan sebaik sahaja setiap subatur cara siap ditulis, sebelum digabungkan ke dalam atur cara utama.",
+          },
+          {
+            id: "b",
+            text: "Hanya selepas kesemua beratus-ratus baris atur cara utama siap digabungkan sepenuhnya.",
+            misconception: "fn-modular-testing",
+          },
+          {
+            id: "c",
+            text: "Tidak perlu diuji jika tiada ralat sintaks berwarna merah pada IDLE.",
+            misconception: "fn-modular-testing",
+          },
+          {
+            id: "d",
+            text: "Hanya procedure yang perlu diuji, manakala function sentiasa bebas ralat.",
+            misconception: "fn-modular-testing",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Pengujian unit secara modular (seperti memanggil `print(nama_fungsi(2, 3))` secara berasingan) memudahkan pengatur cara mengesan punca sebenar ralat sebelum integrasi.",
+      },
+      {
+        id: "f3-4.2.5-q09",
+        kind: "mcq",
+        skill: "debug",
+        prompt:
+          "Apakah jenis ralat apabila atur cara kuiz tambah berjalan lancar tanpa mesej ralat Python, tetapi memaparkan `Salah!` walaupun pengguna menaip jawapan matematik yang betul akibat tiada fungsi `int()`?",
+        options: [
+          { id: "a", text: "Ralat sintaks", misconception: "fn-def-syntax" },
+          { id: "b", text: "Ralat masa larian", misconception: "fn-zero-division" },
+          { id: "c", text: "Ralat logik" },
+          { id: "d", text: "Ralat perkakasan", misconception: "fn-modular-testing" },
+        ],
+        answer: "c",
+        explanation:
+          "Atur cara berjaya dilaksanakan dari mula hingga tamat tanpa terhenti, namun menghasilkan output yang tidak menepati kehendak sebenar akibat perbandingan `str == int` yang bernilai `False` — ini ialah ralat logik.",
+      },
+      {
+        id: "f3-4.2.5-q10",
+        kind: "mcq",
+        skill: "debug",
+        prompt:
+          "Bagaimanakah cara terbaik mengelakkan `ZeroDivisionError` di dalam `def kira_purata(senaraiNo):` apabila `senaraiNo` mungkin kosong?",
+        options: [
+          {
+            id: "a",
+            text: "Menyemak `if len(senaraiNo) > 0:` sebelum melakukan pembahagian `sum(senaraiNo) / len(senaraiNo)`.",
+          },
+          {
+            id: "b",
+            text: "Menukar fungsi `len(senaraiNo)` kepada `max(senaraiNo)`.",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "c",
+            text: "Membuang penyataan `return` daripada function tersebut.",
+            misconception: "fn-missing-return",
+          },
+          {
+            id: "d",
+            text: "Meletakkan tanda petik pada `\"senaraiNo\"` semasa memanggil `sum()`.",
+            misconception: "fn-quoted-arg-literal",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Struktur kawalan pilihan `if bilangan > 0:` memastikan pembahagian hanya dijalankan apabila terdapat sekurang-kurangnya satu nombor dalam senarai.",
+      },
+      {
+        id: "f3-4.2.5-q11",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Selepas ralat pada Contoh 4.16 dibaiki menjadi kod di bawah, apakah output yang dicetak?",
+        code: "def kira_Isipadu_piramid(sisi, tinggi):\n    isipadu = (1/3) * (sisi * sisi) * tinggi\n    return isipadu\n\nprint(round(kira_Isipadu_piramid(6, 5), 1))",
+        options: [
+          { id: "a", text: "`60.0`" },
+          { id: "b", text: "`180.0`", misconception: "fn-param-vs-arg" },
+          { id: "c", text: "`10.0`", misconception: "fn-param-vs-arg" },
+          { id: "d", text: "`None`", misconception: "fn-missing-return" },
+        ],
+        answer: "a",
+        explanation:
+          "`(1/3) * (6 * 6) * 5 = (1/3) * 36 * 5 = 12 * 5 = 60.0`.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2.6 Gabungan struktur kod arahan dalam penyelesaian masalah
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2.6",
+    code: "4.2.6",
+    title: "Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah",
+    titleMs: "Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah",
+    objective:
+      "Menghasilkan atur cara gabungan struktur jujukan, pilihan, ulangan, function dan procedure bagi menyelesaikan masalah seharian.",
+    game: "code-complete",
+    draw: 9,
+    items: [
+      {
+        id: "f3-4.2.6-q01",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Berdasarkan Contoh 4.19 buku teks (*Peratus Keuntungan dan Kerugian Tarmini*), lengkapkan baris terakhir `inputPengguna` supaya input harga dipulangkan sebagai nombor perpuluhan.",
+        code: "def inputPengguna(mesejInput):\n    print(mesejInput)\n    harga = ______(input())\n    return harga",
+        accept: ["float"],
+        placeholder: "Fungsi jenis data...",
+        traps: [
+          { answer: "str", misconception: "fn-input-str-type" },
+          { answer: "abs", misconception: "fn-abs-round-profit" },
+        ],
+        explanation:
+          "Harga barangan dalam Ringgit Malaysia melibatkan sen (titik perpuluhan), maka `float(input())` digunakan untuk menukar rentetan input kepada nombor perpuluhan.",
+      },
+      {
+        id: "f3-4.2.6-q02",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Dalam `def kiraPeratus(h1, h2):` (Contoh 4.19), `h1` ialah harga kos dan `h2` ialah harga jualan. Apabila berlaku kerugian (`peratus < 0`), apakah *built-in function* yang digunakan untuk mempositifkan nilai peratus tersebut sebelum dicetak?",
+        code: "if peratus > 0:\n    print(\"Keuntungan ialah\", peratus, \"%\")\nelse:\n    print(\"Kerugian ialah\", ___(peratus), \"%\")",
+        accept: ["abs"],
+        placeholder: "Nama built-in function...",
+        traps: [
+          { answer: "round", misconception: "fn-abs-round-profit" },
+          { answer: "int", misconception: "fn-abs-round-profit" },
+          { answer: "max", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "Apabila `h2 < h1`, nilai `peratus` adalah negatif (contoh `-15.0`). Fungsi `abs(peratus)` mempositifkannya menjadi `15.0` supaya ayat `Kerugian ialah 15.0 %` dipaparkan dengan kemas.",
+      },
+      {
+        id: "f3-4.2.6-q03",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak panggilan `kiraPeratus(50, 60)` di bawah (harga kos RM50, harga jualan RM60). Apakah nilai `peratus` yang dicetak?",
+        code: "def kiraPeratus(h1, h2):\n    peratus = round(((h2 - h1) / h1) * 100, 2)\n    print(peratus)\n\nkiraPeratus(50, 60)",
+        accept: ["20.0", "20"],
+        placeholder: "Masukkan nilai peratus...",
+        traps: [
+          { answer: "16.67", misconception: "fn-abs-round-profit" },
+          { answer: "10", misconception: "fn-abs-round-profit" },
+          { answer: "-20.0", misconception: "fn-multi-return-order" },
+        ],
+        explanation:
+          "`((60 - 50) / 50) * 100 = (10 / 50) * 100 = 0.2 * 100 = 20.0`.",
+      },
+      {
+        id: "f3-4.2.6-q04",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak atur cara semakan BMI modular di bawah apabila berat `45` kg dan tinggi `1.5` m dihantar. Apakah output yang dicetak?",
+        code: "def kira_bmi(berat, tinggi):\n    return round(berat / (tinggi ** 2), 1)\n\ndef status_bmi(nilai):\n    if nilai < 18.5:\n        print(\"Kurang berat\")\n    elif nilai < 25.0:\n        print(\"Normal\")\n    else:\n        print(\"Lebih berat\")\n\nb = kira_bmi(45, 1.5)\nstatus_bmi(b)",
+        accept: ["Normal"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "20.0", misconception: "fn-vs-proc-return" },
+          { answer: "Kurang berat", misconception: "fn-modular-testing" },
+          { answer: "Lebih berat", misconception: "fn-modular-testing" },
+        ],
+        explanation:
+          "`45 / (1.5 ** 2) = 45 / 2.25 = 20.0`. Dalam `status_bmi(20.0)`, `20.0 < 18.5` ialah `False`, manakala `20.0 < 25.0` ialah `True`, lalu mencetak `Normal`.",
+      },
+      {
+        id: "f3-4.2.6-q05",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak gabungan gelung `for`, `if` dan `function` bagi mengira jumlah mata lulus (>= 50) di bawah. Nyatakan output akhirnya.",
+        code: "def lulus(m):\n    if m >= 50:\n        return 1\n    else:\n        return 0\n\nsen = [42, 65, 80, 49, 50]\nbil_lulus = 0\nfor skor in sen:\n    bil_lulus = bil_lulus + lulus(skor)\nprint(bil_lulus)",
+        accept: ["3"],
+        placeholder: "Masukkan bilangan...",
+        traps: [
+          { answer: "2", misconception: "fn-modular-testing" },
+          { answer: "5", misconception: "fn-modular-testing" },
+          { answer: "195", misconception: "fn-vs-proc-return" },
+        ],
+        explanation:
+          "Markah yang memenuhi `m >= 50` ialah `65`, `80` dan `50` (setiap satu memulangkan `1`), maka `bil_lulus` ialah `3`.",
+      },
+      {
+        id: "f3-4.2.6-q06",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Lengkapkan syarat pada atur cara utama Contoh 4.19 bagi mengesan situasi tiada keuntungan mahupun kerugian (harga kos sama dengan harga jualan).",
+        code: "h1 = inputPengguna(\"Masukkan harga kos RM:\")\nh2 = inputPengguna(\"Masukkan harga jualan RM:\")\nif ________:\n    print(\"Tiada keuntungan\")\nelse:\n    kiraPeratus(h1, h2)",
+        accept: ["h1 == h2", "h2 == h1"],
+        placeholder: "Tulis syarat perbandingan...",
+        traps: [
+          { answer: "h1 = h2", misconception: "fn-def-syntax" },
+          { answer: "h1 > h2", misconception: "fn-abs-round-profit" },
+        ],
+        explanation:
+          "Operator perbandingan kesamaan `h1 == h2` menyemak sama ada harga kos dan harga jualan adalah sama sebelum memanggil `kiraPeratus(h1, h2)`.",
+      },
+      {
+        id: "f3-4.2.6-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Berdasarkan aliran kerja pembangunan atur cara dalam Rajah 4.61 buku teks (Contoh 4.19), urutan manakah yang diamalkan oleh pengatur cara yang baik?",
+        options: [
+          {
+            id: "a",
+            text: "Bina dan uji function `inputPengguna` → bina dan uji procedure `kiraPeratus` → bina dan uji kod atur cara utama.",
+          },
+          {
+            id: "b",
+            text: "Tulis kod atur cara utama dahulu dan jalankannya tanpa menakrifkan sebarang function atau procedure.",
+            misconception: "fn-modular-testing",
+          },
+          {
+            id: "c",
+            text: "Gabungkan semua kod tanpa sebarang ujian sehingga pengguna akhir melaporkan ralat.",
+            misconception: "fn-modular-testing",
+          },
+          {
+            id: "d",
+            text: "Tukar semua function kepada pemalar rentetan supaya tidak perlu menggunakan `def`.",
+            misconception: "fn-def-syntax",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Rajah 4.61 menunjukkan setiap subatur cara (`inputPengguna`, diikuti `kiraPeratus`) dibina serta diuji secara berasingan dahulu sebelum diintegrasikan ke dalam atur cara utama.",
+      },
+      {
+        id: "f3-4.2.6-q08",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam formula `peratus = round(((h2 - h1) / h1) * 100, 2)`, apakah kesilapan logik yang berlaku jika pengatur cara tersilap menulis pembawah sebagai `h2` iaitu `((h2 - h1) / h2) * 100`?",
+        options: [
+          {
+            id: "a",
+            text: "Peratus untung atau rugi dikira berdasarkan harga jualan dan bukannya harga kos asal barangan.",
+          },
+          {
+            id: "b",
+            text: "Python akan mencetuskan `SyntaxError` kerana `h2` tidak boleh berada selepas tanda `/`.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c",
+            text: "Fungsi `round()` akan memadamkan semua tempat perpuluhan.",
+            misconception: "fn-abs-round-profit",
+          },
+          {
+            id: "d",
+            text: "Nilai `h1` dan `h2` bertukar menjadi rentetan teks.",
+            misconception: "fn-input-str-type",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Secara matematik, peratus keuntungan atau kerugian mesti dibahagikan dengan harga kos asal (`h1`), bukannya harga jualan (`h2`).",
+      },
+      {
+        id: "f3-4.2.6-q09",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Apakah output penuh apabila atur cara di bawah dilaksanakan?",
+        code: "def kira_diskaun(harga):\n    if harga >= 100:\n        return harga * 0.9\n    else:\n        return harga\n\nbakul = [120, 50]\njumlah = 0\nfor item in bakul:\n    jumlah = jumlah + kira_diskaun(item)\nprint(int(jumlah))",
+        options: [
+          { id: "a", text: "`158`" },
+          { id: "b", text: "`170`", misconception: "fn-modular-testing" },
+          { id: "c", text: "`153`", misconception: "fn-modular-testing" },
+          { id: "d", text: "`108`", misconception: "fn-modular-testing" },
+        ],
+        answer: "a",
+        explanation:
+          "Item pertama `120 >= 100` mendapat diskaun 10%: `120 * 0.9 = 108.0`. Item kedua `50 < 100` kekal `50`. Jumlah = `108.0 + 50 = 158.0`, dicetak sebagai `158`.",
+      },
+      {
+        id: "f3-4.2.6-q10",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod bagi lengkapkan *procedure* `kiraPeratus(h1, h2)` dalam Contoh 4.19 buku teks.",
+        steps: [
+          { id: "s1", text: "def kiraPeratus(h1, h2):" },
+          { id: "s2", text: "    peratus = round(((h2 - h1) / h1) * 100, 2)" },
+          { id: "s3", text: "    if peratus > 0:" },
+          { id: "s4", text: "        print(\"Keuntungan ialah\", peratus, \"%\")" },
+          { id: "s5", text: "    else:" },
+          { id: "s6", text: "        print(\"Kerugian ialah\", abs(peratus), \"%\")" },
+        ],
+        misconception: "fn-abs-round-profit",
+        explanation:
+          "Procedure mengira `peratus` dibundarkan kepada 2 tempat perpuluhan, menyemak `if peratus > 0:` untuk keuntungan, dan menggunakan `abs(peratus)` pada cabang `else:` untuk kerugian.",
+      },
+      {
+        id: "f3-4.2.6-q11",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun atur cara utama *Peratus Keuntungan dan Kerugian* supaya ia memanggil `inputPengguna` dua kali dan membuat keputusan dengan betul.",
+        steps: [
+          { id: "s1", text: "h1 = inputPengguna(\"Masukkan harga kos RM:\")" },
+          { id: "s2", text: "h2 = inputPengguna(\"Masukkan harga jualan RM:\")" },
+          { id: "s3", text: "if h1 == h2:" },
+          { id: "s4", text: "    print(\"Tiada keuntungan\")" },
+          { id: "s5", text: "else:" },
+          { id: "s6", text: "    kiraPeratus(h1, h2)" },
+        ],
+        misconception: "fn-vs-proc-return",
+        explanation:
+          "Atur cara utama mendapatkan `h1` dan `h2` melalui function `inputPengguna()`, menyemak kes `h1 == h2`, dan jika berbeza memanggil procedure `kiraPeratus(h1, h2)`.",
+      },
+    ],
+  },
+
+  // -------------------------------------------------------------------------
+  // 4.2 Cabaran Penguasaan Bab 4.2: Function dan Procedure Python (Boss)
+  // -------------------------------------------------------------------------
+  {
+    id: "f3-4.2",
+    code: "4.2",
+    title: "Cabaran Penguasaan: Function dan Procedure Python",
+    titleMs: "Cabaran Penguasaan: Function dan Procedure Python",
+    objective:
+      "Menguasai sepenuhnya konsep, sintaks, penjejakan, penyahpepijatan serta gabungan struktur kod arahan melibatkan function dan procedure Python.",
+    game: "escape-room",
+    boss: true,
+    draw: 9,
+    items: [
+      {
+        id: "f3-4.2-b01",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Kelaskan setiap panggilan atau takrifan berikut kepada Built-in Function, User-defined Function atau Procedure.",
+        buckets: [
+          { id: "bi", label: "Built-in Function" },
+          { id: "udf", label: "User-defined Function" },
+          { id: "proc", label: "Procedure" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "`sum(markah)` dan `round(purata, 2)` daripada pustaka Python",
+            bucket: "bi",
+            misconception: "fn-builtin-vs-user",
+          },
+          {
+            id: "c2",
+            text: "`def kira_faedah(pokok, kadar): return pokok * kadar`",
+            bucket: "udf",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c3",
+            text: "`def papar_menu(): print(\"1. Tambah  2. Keluar\")` (tiada return)",
+            bucket: "proc",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "c4",
+            text: "`abs(peratus)` dan `min(senarai_masa)`",
+            bucket: "bi",
+            misconception: "fn-builtin-vs-user",
+          },
+        ],
+        explanation:
+          "`sum`, `round`, `abs` dan `min` ialah built-in function Python; subatur cara `def` yang memulangkan nilai dengan `return` ialah user-defined function; subatur cara `def` tanpa `return` ialah procedure.",
+      },
+      {
+        id: "f3-4.2-b02",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak kod Python di bawah dan nyatakan output akhirnya.",
+        code: "skors = [64, 92, 75, 81]\nbeza = max(skors) - min(skors)\nprint(beza + skors.index(92))",
+        accept: ["29"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "28", misconception: "fn-builtin-vs-user" },
+          { answer: "30", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation:
+          "`max(skors) - min(skors) = 92 - 64 = 28`. Indeks bagi `92` dalam senarai ialah `1`. Maka `28 + 1 = 29`.",
+      },
+      {
+        id: "f3-4.2-b03",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Jejak function yang memulangkan dua nilai ini dan taip output yang dicetak.",
+        code: "def tukar_tertib(a, b):\n    return b * 2, a + 3\n\nx, y = tukar_tertib(5, 4)\nprint(x - y)",
+        accept: ["0"],
+        placeholder: "Masukkan output...",
+        traps: [
+          { answer: "3", misconception: "fn-multi-return-order" },
+          { answer: "-3", misconception: "fn-multi-return-order" },
+        ],
+        explanation:
+          "`b * 2 = 4 * 2 = 8` disimpan dalam `x`, manakala `a + 3 = 5 + 3 = 8` disimpan dalam `y`. Maka `x - y = 8 - 8 = 0`.",
+      },
+      {
+        id: "f3-4.2-b04",
+        kind: "input",
+        skill: "trace",
+        prompt:
+          "Tarmini membeli sepasang kasut pada harga kos RM80 (`h1 = 80`) dan menjualnya pada harga RM68 (`h2 = 68`). Apakah nilai nombor yang dicetak oleh `abs(round(((h2 - h1) / h1) * 100, 2))`?",
+        accept: ["15.0", "15"],
+        placeholder: "Masukkan peratus kerugian...",
+        traps: [
+          { answer: "-15.0", misconception: "fn-abs-round-profit" },
+          { answer: "17.65", misconception: "fn-abs-round-profit" },
+          { answer: "12", misconception: "fn-abs-round-profit" },
+        ],
+        explanation:
+          "`((68 - 80) / 80) * 100 = (-12 / 80) * 100 = -15.0`. Fungsi `abs(-15.0)` mempositifkannya kepada `15.0`.",
+      },
+      {
+        id: "f3-4.2-b05",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Pengatur cara mahu mengira purata markah menggunakan *function* `purata_senarai`, tetapi panggilan `print(purata_senarai(data) + 10)` mencetuskan `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'`. Klik baris punca pepijat tersebut.",
+        lines: [
+          "def purata_senarai(sen):",
+          "    if len(sen) > 0:",
+          "        p = sum(sen) / len(sen)",
+          "        print(p)",
+          "",
+          "data = [70, 80, 90]",
+          "print(purata_senarai(data) + 10)",
+        ],
+        answer: 3,
+        lineTraps: {
+          "1": "fn-zero-division",
+          "2": "fn-builtin-vs-user",
+          "6": "fn-param-vs-arg",
+        },
+        explanation:
+          "Baris 4 menggunakan `print(p)` dan bukannya `return p`, menyebabkan `purata_senarai(data)` memulangkan `None` lalu gagal ditambah dengan `10`.",
+      },
+      {
+        id: "f3-4.2-b06",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Klik baris yang menyebabkan ralat `NameError` apabila kod di bawah dijalankan.",
+        lines: [
+          "def kira_perimeter(panjang, lebar):",
+          "    p = 2 * (p + l)",
+          "    return p",
+          "",
+          "print(kira_perimeter(8, 5))",
+        ],
+        answer: 1,
+        lineTraps: {
+          "0": "fn-def-syntax",
+          "2": "fn-missing-return",
+          "4": "fn-param-vs-arg",
+        },
+        explanation:
+          "Parameter yang ditakrifkan pada baris 1 ialah `(panjang, lebar)`, tetapi baris 2 merujuk pemboleh ubah `p` dan `l` yang belum wujud (`NameError`).",
+      },
+      {
+        id: "f3-4.2-b07",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun baris kod berikut untuk membina atur cara modular yang menukar suhu Celsius ke Fahrenheit menggunakan `function` dan mencetak keputusannya.",
+        steps: [
+          { id: "s1", text: "def tukar_fahrenheit(celsius):" },
+          { id: "s2", text: "    f = (celsius * 1.8) + 32" },
+          { id: "s3", text: "    return round(f, 1)" },
+          { id: "s4", text: "suhu_c = float(input(\"Suhu Celsius: \"))" },
+          { id: "s5", text: "suhu_f = tukar_fahrenheit(suhu_c)" },
+          { id: "s6", text: "print(\"Suhu Fahrenheit:\", suhu_f)" },
+        ],
+        misconception: "fn-def-syntax",
+        explanation:
+          "Takrifkan function `tukar_fahrenheit(celsius)` dengan `return round(f, 1)` terlebih dahulu, kemudian baca `float(input(...))`, panggil function dan cetak hasilnya.",
+      },
+      {
+        id: "f3-4.2-b08",
+        kind: "multi",
+        skill: "analyse",
+        prompt:
+          "Pilih **semua** pernyataan yang betul tentang penulisan dan pengujian `function` serta `procedure` dalam Python.",
+        options: [
+          {
+            id: "a",
+            text: "Setiap function dan procedure patut diuji secara berasingan sebelum digabungkan ke dalam atur cara utama.",
+          },
+          {
+            id: "b",
+            text: "Sebuah function dalam Python boleh memulangkan lebih daripada satu nilai menggunakan koma pada penyataan `return`.",
+          },
+          {
+            id: "c",
+            text: "Procedure dalam Python wajib bermula dengan kata kunci `proc` dan bukannya `def`.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "d",
+            text: "Menghantar argumen `kira(\"x\")` menghantar rentetan huruf `\"x\"` dan bukannya nilai pemboleh ubah `x`.",
+          },
+        ],
+        answer: ["a", "b", "d"],
+        explanation:
+          "Dalam Python, kedua-dua function dan procedure menggunakan `def` (tiada kata kunci `proc`); pengujian modular berasingan, pulangan berbilang nilai melalui koma, dan perbezaan `\"x\"` berbanding `x` adalah benar.",
+      },
+      {
+        id: "f3-4.2-b09",
+        kind: "mcq",
+        skill: "trace",
+        prompt:
+          "Apakah output yang dipaparkan oleh atur cara berikut?",
+        code: "def mata_ganjaran(belanja):\n    if belanja >= 200:\n        return 30\n    elif belanja >= 100:\n        return 10\n    else:\n        return 0\n\nsen_resit = [85, 150, 220]\njumlah_mata = 0\nfor r in sen_resit:\n    jumlah_mata = jumlah_mata + mata_ganjaran(r)\nprint(jumlah_mata)",
+        options: [
+          { id: "a", text: "`40`" },
+          { id: "b", text: "`50`", misconception: "fn-modular-testing" },
+          { id: "c", text: "`30`", misconception: "fn-modular-testing" },
+          { id: "d", text: "`455`", misconception: "fn-vs-proc-return" },
+        ],
+        answer: "a",
+        explanation:
+          "`mata_ganjaran(85)` → `0`, `mata_ganjaran(150)` → `10`, `mata_ganjaran(220)` → `30`. Jumlah mata = `0 + 10 + 30 = 40`.",
+      },
+      {
+        id: "f3-4.2-b10",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Mengapakah panggilan `random.randint(1, 10)` terus pada baris pertama fail Python mencetuskan `NameError: name 'random' is not defined`?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana modul `random` belum diimport menggunakan penyataan `import random`.",
+          },
+          {
+            id: "b",
+            text: "Kerana `randint` hanya menerima nombor negatif sebagai argumen.",
+            misconception: "fn-import-random",
+          },
+          {
+            id: "c",
+            text: "Kerana Python 3.6.5 tidak menyokong penjanaan nombor rawak.",
+            misconception: "fn-import-random",
+          },
+          {
+            id: "d",
+            text: "Kerana `random.randint` ialah sebuah procedure yang tidak memulangkan sebarang nilai.",
+            misconception: "fn-vs-proc-return",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`random` ialah modul pustaka yang wajib dipanggil dengan `import random` pada bahagian atas kod sebelum fungsinya digunakan.",
+      },
+      {
+        id: "f3-4.2-b11",
+        kind: "mcq",
+        skill: "debug",
+        prompt:
+          "Dalam `def semak(n):`, jika `n` ialah nombor genap function memulangkan `\"Genap\"`, tetapi bagi nombor ganjil ia memulangkan `None`. Apakah puncanya?",
+        code: "def semak(n):\n    if n % 2 == 0:\n        return \"Genap\"",
+        options: [
+          {
+            id: "a",
+            text: "Tiada cabang `else: return \"Ganjil\"`, maka apabila syarat `if` bernilai `False`, function tamat dan memulangkan nilai lalai `None`.",
+          },
+          {
+            id: "b",
+            text: "Operator modulus `%` tidak boleh digunakan di dalam badan function.",
+            misconception: "fn-def-syntax",
+          },
+          {
+            id: "c",
+            text: "Rentetan `\"Genap\"` tidak boleh dipulangkan oleh penyataan `return`.",
+            misconception: "fn-vs-proc-return",
+          },
+          {
+            id: "d",
+            text: "Parameter `n` wajib dinamakan sebagai `nombor` dalam Python.",
+            misconception: "fn-param-vs-arg",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Apabila `n` ganjil (`n % 2 == 0` adalah `False`), pelaksanaan sampai ke penghujung function tanpa menemui sebarang `return`, lalu Python memulangkan `None` secara implisit.",
+      },
+    ],
+  },
+];

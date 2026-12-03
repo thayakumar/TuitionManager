@@ -33,14 +33,13 @@
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (20 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (18 shared connections)
 - [Community 44](Community_44.md) (8 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (6 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (8 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
 - [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (6 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
 - [Community 5](Community_5.md) (2 shared connections)
-- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (2 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
+- [Community 112](Community_112.md) (2 shared connections)
 - [Community 81](Community_81.md) (1 shared connections)
 
 ## Source Files

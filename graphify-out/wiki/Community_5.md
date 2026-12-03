@@ -38,13 +38,13 @@
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (3 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
+- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (2 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [Community 54](Community_54.md) (2 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 - [Community 35](Community_35.md) (2 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,10 +1,10 @@
 # Teacher Guide A4 PDF Generator
 
-> 20 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **generate-teacher-guide-pdfs.cjs** (25 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **generate-teacher-guide-pdfs.cjs** (28 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **buildChapterHtml()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **esc()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **load()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
@@ -15,6 +15,8 @@
 - **{ execFileSync }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ form1 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ form2 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **{ form3 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **formFilterArg** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **fs** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ GAMES, PASS_PERCENT }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **os** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
@@ -27,15 +29,16 @@
   formatItemAnswerKey,
   extractItemTraps,
 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **targetCurricula** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **tmpDir** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **ts** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 
 ## Relationships
 
 - [Audit Regression Test Suite](Audit_Regression_Test_Suite.md) (2 shared connections)
-- [Community 66](Community_66.md) (2 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 - [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
 
 ## Source Files
 
@@ -43,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 32 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

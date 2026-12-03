@@ -1,48 +1,56 @@
 # Community 54
 
-> 13 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **[fileId]/route.ts** (24 connections) — `app/api/files/[fileId]/route.ts`
-- **driveFileId()** (16 connections) — `lib/attachment-url.ts`
-- **ref_crypto** (14 connections)
-- **attachment-url.ts** (11 connections) — `lib/attachment-url.ts`
-- **serveFile()** (9 connections) — `app/api/files/[fileId]/route.ts`
-- **LegacyConnectorError** (2 connections) — `app/api/files/[fileId]/route.ts`
-- **read()** (2 connections) — `app/api/files/[fileId]/route.ts`
-- **open()** (2 connections) — `components/attachment-preview.tsx`
-- **GET** (2 connections) — `app/api/files/[fileId]/route.ts`
-- **dynamic** (1 connections) — `app/api/files/[fileId]/route.ts`
-- **HEAD** (1 connections) — `app/api/files/[fileId]/route.ts`
-- **headers** (1 connections) — `app/api/files/[fileId]/route.ts`
-- **maxDuration** (1 connections) — `app/api/files/[fileId]/route.ts`
+- **getStudentSession()** (34 connections) — `lib/auth.ts`
+- **notification-feed.ts** (19 connections) — `lib/notification-feed.ts`
+- **ChatError** (15 connections) — `lib/family-chat.ts`
+- **chatActor()** (11 connections) — `lib/family-chat.ts`
+- **notificationFeed()** (10 connections) — `lib/notification-feed.ts`
+- **chats/route.ts** (8 connections) — `app/api/chats/route.ts`
+- **live/route.ts** (6 connections) — `app/api/notifications/live/route.ts`
+- **ChatActor** (5 connections) — `lib/family-chat.ts`
+- **ChatRole** (4 connections) — `lib/family-chat.ts`
+- **chatRooms()** (4 connections) — `lib/family-chat.ts`
+- **chatUnread()** (4 connections) — `lib/family-chat.ts`
+- **AlertCursor** (2 connections) — `lib/notification-feed.ts`
+- **AlertNotice** (2 connections) — `lib/notification-feed.ts`
+- **GET()** (2 connections) — `app/api/notifications/live/route.ts`
+- **requireStudent()** (2 connections) — `lib/auth.ts`
+- **GET()** (1 connections) — `app/api/chats/route.ts`
+- **.constructor()** (1 connections) — `lib/family-chat.ts`
+- **dynamic** (1 connections) — `app/api/chats/route.ts`
+- **dynamic** (1 connections) — `app/api/notifications/live/route.ts`
 
 ## Relationships
 
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (11 shared connections)
-- [Community 82](Community_82.md) (9 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (7 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (4 shared connections)
-- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (4 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (3 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (2 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (20 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (5 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (4 shared connections)
+- [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (4 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 114](Community_114.md) (2 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 40](Community_40.md) (2 shared connections)
 
 ## Source Files
 
-- `app/api/files/[fileId]/route.ts`
-- `components/attachment-preview.tsx`
-- `lib/attachment-url.ts`
+- `app/api/chats/route.ts`
+- `app/api/notifications/live/route.ts`
+- `lib/auth.ts`
+- `lib/family-chat.ts`
+- `lib/notification-feed.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 101 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2,7 +2,7 @@
 
 > God node · 80 connections · `lib/action-errors.ts`
 
-**Community:** [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md)
+**Community:** [Community 56](Community_56.md)
 
 ## Connections by Relation
 
