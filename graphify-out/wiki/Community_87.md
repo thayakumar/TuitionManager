@@ -1,53 +1,47 @@
 # Community 87
 
-> 14 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **dashboard/page.tsx** (36 connections) — `app/dashboard/page.tsx`
-- **profile/page.tsx** (29 connections) — `app/portal/student/[studentId]/profile/page.tsx`
-- **DashboardPage()** (20 connections) — `app/dashboard/page.tsx`
-- **StudentProfilePage()** (15 connections) — `app/portal/student/[studentId]/profile/page.tsx`
-- **getInitials()** (13 connections) — `lib/initials.ts`
-- **initials.ts** (7 connections) — `lib/initials.ts`
-- **fmtTime()** (4 connections) — `lib/format.ts`
-- **AttendanceChart()** (3 connections) — `components/attendance-chart.tsx`
-- **attendance-chart.tsx** (3 connections) — `components/attendance-chart.tsx`
-- **ClassWithStudent** (2 connections) — `lib/types.ts`
-- **InfoRow()** (2 connections) — `app/portal/student/[studentId]/profile/page.tsx`
-- **AttendanceData** (1 connections) — `components/attendance-chart.tsx`
-- **dynamic** (1 connections) — `app/dashboard/page.tsx`
-- **dynamic** (1 connections) — `app/portal/student/[studentId]/profile/page.tsx`
+- **TuitionHub Project Architecture & Policy Guide (CLAUDE.md)** (23 connections) — `CLAUDE.md`
+- **TuitionHub Business Domain Glossary** (6 connections) — `GLOSSARY.md`
+- **23 Nov 2026 Deep-Module Architecture Refactor** (4 connections) — `docs/ARCHITECTURE-REFACTOR.md`
+- **Attendance States and Lesson-Month Billing Rules** (4 connections) — `CLAUDE.md`
+- **Invoice-Eligible and Billable Lesson** (3 connections) — `GLOSSARY.md`
+- **Submitted Work and Gradable Current Submission** (3 connections) — `GLOSSARY.md`
+- **Turso-Compatible Schema Version and Serialized Write Strategy** (3 connections) — `CLAUDE.md`
+- **Submission Current Projection and Immutable Attempt Lineage** (3 connections) — `CLAUDE.md`
+- **Managed Attachment Transfer** (2 connections) — `GLOSSARY.md`
+- **Malaysia-Time Billing Month** (2 connections) — `GLOSSARY.md`
+- **Revocable Guardian Parent Link** (2 connections) — `GLOSSARY.md`
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (16 shared connections)
-- [Community 11](Community_11.md) (13 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (9 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (9 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (7 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (6 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (6 shared connections)
-- [Community 17](Community_17.md) (5 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (5 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [Classroom Domain Types & Views](Classroom_Domain_Types_&_Views.md) (3 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (6 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Community 45](Community_45.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (1 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
+- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Community 90](Community_90.md) (1 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 
 ## Source Files
 
-- `app/dashboard/page.tsx`
-- `app/portal/student/[studentId]/profile/page.tsx`
-- `components/attendance-chart.tsx`
-- `lib/format.ts`
-- `lib/initials.ts`
-- `lib/types.ts`
+- `CLAUDE.md`
+- `GLOSSARY.md`
+- `docs/ARCHITECTURE-REFACTOR.md`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (100%)
-- INFERRED: 0 (0%)
-- AMBIGUOUS: 0 (0%)
+- EXTRACTED: 35 (81%)
+- INFERRED: 7 (16%)
+- AMBIGUOUS: 1 (2%)
 
 ---
 

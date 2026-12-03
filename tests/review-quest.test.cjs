@@ -84,7 +84,9 @@ function fixture() {
   const bank = load("lib/review/bank.ts");
   const curriculumMod = load("lib/review/curriculum.ts");
   const validator = load("lib/review/validate.ts");
+  const standards = load("lib/review/standards.ts");
   const form1 = load("lib/review/content/form1/index.ts").form1;
+  const form2 = load("lib/review/content/form2/index.ts").form2;
 
   return {
     db,
@@ -92,7 +94,9 @@ function fixture() {
     bank,
     curriculumMod,
     validator,
+    standards,
     form1,
+    form2,
     as(nextRole, nextStudentId = null) {
       role = nextRole;
       studentId = nextStudentId;
@@ -383,18 +387,119 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
       "Expected at least one item showing multiple attempts needed to get right",
     );
 
-    // Promote student to Form 2 next year -> Form 1 history stays preserved and inspectable!
+    // Promote student to Form 2 next year -> switches immediately to Form 2 map while Form 1 history stays preserved!
     await f.service.setStudentReviewForm({ studentId: 1, formLevel: 2 });
     f.as("student", 1);
     const promotedMap = await f.service.getStudentReviewMap(1);
     assert.equal(promotedMap.student.form, 2);
-    assert.equal(promotedMap.status, "coming_soon");
+    assert.equal(promotedMap.status, "ready");
+    assert.equal(promotedMap.curriculum.form, 2);
+    assert.equal(promotedMap.curriculum.chapters[0].checkpoints[0].checkpointId, "f2-1.1.1");
+    assert.equal(promotedMap.curriculum.chapters[0].checkpoints[0].passed, false);
+
+    // Form 2 student cannot start Form 1 checkpoints
+    await assert.rejects(
+      () => f.service.startOrResumeCheckpoint(1, "f1-1.1.1"),
+      /does not belong to your Form/i,
+    );
 
     f.as("admin");
     const archivedForm1 = await f.service.getTeacherStudentReviewReport(1, 1);
     assert.deepEqual(archivedForm1.historicalForms, [1, 2]);
     assert.equal(archivedForm1.overview.passedCheckpoints, 1);
     assert.equal(archivedForm1.overview.completedAttempts, 2);
+  } finally {
+    f.close();
+  }
+});
+
+test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bahasa Melayu, maps KSSM standards, and supports gameplay & Bank Studio CRUD", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const seen = new Set();
+    for (const ch of f.form1.chapters) {
+      assert.deepEqual(
+        f.validator.validateCheckpoints(ch.checkpoints, ch.misconceptions, seen),
+        [],
+      );
+    }
+
+    let totalF2Checkpoints = 0;
+    let totalF2Questions = 0;
+    for (const ch of f.form2.chapters) {
+      totalF2Checkpoints += ch.checkpoints.length;
+      const errors = f.validator.validateCheckpoints(
+        ch.checkpoints,
+        ch.misconceptions,
+        seen,
+      );
+      assert.deepEqual(errors, [], `Form 2 chapter ${ch.id} had validation errors`);
+      for (const cp of ch.checkpoints) {
+        totalF2Questions += cp.items.length;
+        assert.ok(
+          f.standards.FORM2_STANDARDS[cp.id],
+          `Missing FORM2_STANDARDS entry for ${cp.id}`,
+        );
+      }
+    }
+    assert.equal(f.form2.chapters.length, 3);
+    assert.equal(totalF2Checkpoints, 36);
+    assert(totalF2Questions >= 380);
+    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2]);
+
+    // Enrol a Tingkatan 2 student and verify sequential 80% gate on f2-1.1.1 -> f2-1.1.2-i
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (3, 'Siti', 'Asas Sains Komputer', 'Tingkatan 2', 55, 1)",
+    );
+    f.as("student", 3);
+    const map = await f.service.getStudentReviewMap(3);
+    assert.equal(map.status, "ready");
+    assert.equal(map.curriculum.form, 2);
+    assert.equal(map.curriculum.chapters[0].checkpoints[0].checkpointId, "f2-1.1.1");
+    assert.equal(map.curriculum.chapters[0].checkpoints[1].checkpointId, "f2-1.1.2-i");
+    assert.equal(map.curriculum.chapters[0].checkpoints[1].unlocked, false);
+
+    const session = await f.service.startOrResumeCheckpoint(3, "f2-1.1.1");
+    const rawCp = f.form2.chapters[0].checkpoints[0];
+    const pool = new Map(rawCp.items.map((i) => [i.id, i]));
+    let last = null;
+    for (const ci of session.items) {
+      last = await f.service.submitCheckpointAnswer({
+        studentId: 3,
+        attemptId: session.attemptId,
+        itemId: ci.id,
+        response: correctResponseFor(pool.get(ci.id)),
+        confidence: "sure",
+        timeMs: 12_000,
+      });
+    }
+    assert.equal(last.summary.passed, true);
+    assert.equal(last.summary.nextCheckpoint.checkpointId, "f2-1.1.2-i");
+
+    // Admin manages Form 2 Question Bank Studio
+    f.as("admin");
+    const bank2 = await f.bank.getTeacherQuestionBank(2);
+    assert.equal(bank2.form, 2);
+    assert.equal(bank2.chapters.length, 3);
+    const added2 = await f.bank.saveTeacherBankItem({
+      formLevel: 2,
+      checkpointId: "f2-1.1.1",
+      item: {
+        id: "",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Soalan tambahan guru: manakah digit sah sistem nombor perlapanan?",
+        options: [
+          { id: "a", text: "0 hingga 7" },
+          { id: "b", text: "0 hingga 8" },
+          { id: "c", text: "0 hingga 9" },
+        ],
+        answer: "a",
+        explanation: "Sistem nombor perlapanan hanya menggunakan digit 0 hingga 7.",
+      },
+    });
+    assert(added2.itemId.startsWith("custom-f2-1.1.1-"));
   } finally {
     f.close();
   }

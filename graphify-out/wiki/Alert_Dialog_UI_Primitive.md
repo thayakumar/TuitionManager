@@ -20,7 +20,7 @@
 
 ## Relationships
 
-- [Community 17](Community_17.md) (3 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
 - [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (2 shared connections)
 

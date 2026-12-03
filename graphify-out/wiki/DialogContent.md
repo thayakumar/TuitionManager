@@ -21,9 +21,9 @@
 - ConfirmAction() `EXTRACTED`
 - NotesTable() `EXTRACTED`
 - AddStudentDialog() `EXTRACTED`
+- QuestionBankManager() `EXTRACTED`
 - TopicActions() `EXTRACTED`
 - PostClassReportDialog() `EXTRACTED`
-- QuestionBankManager() `EXTRACTED`
 - RecurrenceManager() `EXTRACTED`
 - RecurringScheduleDialog() `EXTRACTED`
 - ShareTokenButton() `EXTRACTED`

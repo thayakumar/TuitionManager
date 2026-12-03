@@ -143,10 +143,13 @@ function blankItemForKind(kind: ItemKind): Item {
 
 export function QuestionBankManager({
   initialBank,
+  forms = [1, 2],
 }: {
   initialBank: BankStudioPayload;
+  forms?: Array<1 | 2 | 3 | 4 | 5>;
 }) {
   const [bank, setBank] = useState<BankStudioPayload>(initialBank);
+  const [switchingForm, setSwitchingForm] = useState<number | null>(null);
   const [chapterId, setChapterId] = useState<string>(
     initialBank.chapters[0]?.id ?? "",
   );
@@ -172,6 +175,30 @@ export function QuestionBankManager({
     });
     if (res.ok) {
       setBank((await res.json()) as BankStudioPayload);
+    }
+  }
+
+  async function switchForm(nextForm: number) {
+    if (nextForm === bank.form || switchingForm !== null) return;
+    setSwitchingForm(nextForm);
+    setError(null);
+    try {
+      const res = await fetch(`/api/review/bank?form=${nextForm}`, {
+        cache: "no-store",
+      });
+      const data = (await res.json()) as BankStudioPayload & { error?: string };
+      if (!res.ok) throw new Error(data.error || "Could not load form question bank.");
+      setBank(data);
+      const firstCh = data.chapters[0];
+      setChapterId(firstCh?.id ?? "");
+      setCheckpointId(firstCh?.checkpoints[0]?.id ?? "");
+      if (typeof window !== "undefined") {
+        window.history.replaceState(null, "", `/review/bank?form=${nextForm}`);
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not load form question bank.");
+    } finally {
+      setSwitchingForm(null);
     }
   }
 
@@ -293,7 +320,35 @@ export function QuestionBankManager({
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {forms.length > 1 && (
+            <div
+              role="group"
+              aria-label="Select Form level"
+              className="inline-flex rounded-md border border-border bg-muted/40 p-0.5"
+            >
+              {forms.map((f) => {
+                const active = f === bank.form;
+                const loading = switchingForm === f;
+                return (
+                  <button
+                    key={f}
+                    type="button"
+                    disabled={switchingForm !== null}
+                    onClick={() => void switchForm(f)}
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-bold transition-colors ${
+                      active
+                        ? "bg-primary text-primary-foreground shadow-2xs"
+                        : "text-muted-foreground hover:text-foreground"
+                    }`}
+                  >
+                    {loading && <LoaderCircle size={12} className="animate-spin" />}
+                    Tingkatan {f}
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <Button asChild variant="outline" size="sm">
             <Link href={guideHref}>
               <BookOpenCheck size={15} /> Live Chapter Guide

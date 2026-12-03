@@ -397,6 +397,342 @@ export const FORM1_STANDARDS: Record<string, LearningStandard> = {
   },
 };
 
+export const FORM2_STANDARDS: Record<string, LearningStandard> = {
+  // Bab 1.1 Sistem Nombor Perlapanan
+  "f2-1.1.1": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.1 Membezakan nombor perlapanan dan nombor perpuluhan.",
+    standardPembelajaranEn:
+      "1.1.1 Distinguish octal numbers (base-8) and decimal numbers (base-10).",
+    measuring:
+      "Ability to recognise valid octal digits (0–7 only, rejecting 8 and 9), base subscripts (8 vs 10), and powers-of-eight place values (8⁰ = 1, 8¹ = 8, 8² = 64, 8³ = 512).",
+  },
+  "f2-1.1.2-i": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.2 Menukar nombor (i) perpuluhan kepada nombor perlapanan.",
+    standardPembelajaranEn:
+      "1.1.2(i) Convert decimal numbers (base-10) into octal numbers (base-8).",
+    measuring:
+      "Procedural fluency executing repeated division by 8 (kaedah bahagi dengan 8 dan gunakan bakinya) until quotient 0 and reading remainders bottom-to-top.",
+  },
+  "f2-1.1.2-ii": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.2 Menukar nombor (ii) perlapanan kepada nombor perpuluhan.",
+    standardPembelajaranEn:
+      "1.1.2(ii) Convert octal numbers (base-8) into decimal numbers (base-10).",
+    measuring:
+      "Accurate multiplication of each octal digit by its right-to-left place weight (1, 8, 64, 512) and summing without confusing 8² = 64 with 8 × 2 = 16.",
+  },
+  "f2-1.1.2-iii": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.2 Menukar nombor (iii) perlapanan kepada nombor perduaan.",
+    standardPembelajaranEn:
+      "1.1.2(iii) Convert octal numbers (base-8) into binary numbers (base-2).",
+    measuring:
+      "Mapping every octal digit directly to its 3-bit binary triplet (4-2-1 weights, e.g. 2 → 010₂ preserving leading zeros on middle/right triplets).",
+  },
+  "f2-1.1.2-iv": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.2 Menukar nombor (iv) perduaan kepada nombor perlapanan.",
+    standardPembelajaranEn:
+      "1.1.2(iv) Convert binary numbers (base-2) into octal numbers (base-8).",
+    measuring:
+      "Grouping bits in 3s from right to left (kaedah pengumpulan tiga digit perduaan), padding left with zeros if needed, and summing 4-2-1 per group.",
+  },
+  "f2-1.1.3": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.3 Menukar pengekodan ASCII kepada nombor perlapanan berdasarkan aksara yang diberi.",
+    standardPembelajaranEn:
+      "1.1.3 Convert ASCII character codes into octal numbers based on given characters.",
+    measuring:
+      "Translating characters ('0'–'9', 'A'–'Z', 'a'–'z') via decimal/8-bit ASCII codes into 3-digit octal (e.g. 'A' = 65₁₀ = 101₈, 'a' = 97₁₀ = 141₈).",
+  },
+  "f2-1.1.4": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan",
+    standardPembelajaranMs:
+      "1.1.4 Menghubungkaitkan nombor perlapanan dengan pengekodan ASCII yang digunakan dalam bahasa mesin.",
+    standardPembelajaranEn:
+      "1.1.4 Relate octal numbers with ASCII encoding used in machine language.",
+    measuring:
+      "Decoding sequences of octal ASCII codes into words and linking compact 3-bit octal representation to 8-bit machine-language bytes.",
+  },
+  "f2-1.1": {
+    standardKandungan: "1.1 Sistem Nombor Perlapanan (Mastery)",
+    standardPembelajaranMs:
+      "1.1.1 – 1.1.4 Penguasaan menyeluruh sistem nombor perlapanan, penukaran antara asas 2/8/10 dan pengekodan ASCII.",
+    standardPembelajaranEn:
+      "1.1.1 – 1.1.4 Integrated mastery of octal number representation, base-2/8/10 conversions, and ASCII encoding.",
+    measuring:
+      "Interleaved accuracy switching between octal validity checks, division-by-8, 3-bit binary grouping, and ASCII character translation.",
+  },
+
+  // Bab 1.2 Sistem Nombor Perenambelasan
+  "f2-1.2.1": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.1 Membezakan nombor perenambelasan dan nombor perpuluhan.",
+    standardPembelajaranEn:
+      "1.2.1 Distinguish hexadecimal numbers (base-16) and decimal numbers (base-10).",
+    measuring:
+      "Understanding the 16 hexadecimal symbols (0–9 and A=10 through F=15, rejecting G+), powers-of-16 place values (1, 16, 256, 4096), and RGB colour usage.",
+  },
+  "f2-1.2.2-i": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.2 Menukar nombor (i) perpuluhan kepada nombor perenambelasan.",
+    standardPembelajaranEn:
+      "1.2.2(i) Convert decimal numbers (base-10) into hexadecimal numbers (base-16).",
+    measuring:
+      "Accurate repeated division by 16, converting remainders 10–15 into single hex letters A–F (rather than writing two decimal digits), read bottom-to-top.",
+  },
+  "f2-1.2.2-ii": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.2 Menukar nombor (ii) perenambelasan kepada nombor perpuluhan.",
+    standardPembelajaranEn:
+      "1.2.2(ii) Convert hexadecimal numbers (base-16) into decimal numbers (base-10).",
+    measuring:
+      "Translating hex letters A–F to 10–15 and multiplying by powers of 16 (16⁰ = 1, 16¹ = 16, 16² = 256) from right to left.",
+  },
+  "f2-1.2.2-iii": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.2 Menukar nombor (iii) perenambelasan kepada nombor perduaan.",
+    standardPembelajaranEn:
+      "1.2.2(iii) Convert hexadecimal numbers (base-16) into binary numbers (base-2).",
+    measuring:
+      "Expanding every hex digit into an exact 4-bit binary nibble (8-4-2-1 weights) without dropping leading zeros on non-leading nibbles.",
+  },
+  "f2-1.2.2-iv": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.2 Menukar nombor (iv) perduaan kepada nombor perenambelasan.",
+    standardPembelajaranEn:
+      "1.2.2(iv) Convert binary numbers (base-2) into hexadecimal numbers (base-16).",
+    measuring:
+      "Grouping binary digits in nibbles of 4 from right to left (8-4-2-1 weights) and mapping sums 10–15 to A–F.",
+  },
+  "f2-1.2.3": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.3 Menukar pengekodan ASCII kepada nombor perenambelasan berdasarkan aksara yang diberi.",
+    standardPembelajaranEn:
+      "1.2.3 Convert ASCII character codes into hexadecimal numbers based on given characters.",
+    measuring:
+      "Converting ASCII characters into 2-digit hexadecimal codes (e.g. '0' = 30₁₆, 'A' = 41₁₆, 'a' = 61₁₆) via base-10 division or 8-bit nibble splitting.",
+  },
+  "f2-1.2.4": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan",
+    standardPembelajaranMs:
+      "1.2.4 Menghubungkaitkan nombor perenambelasan dengan pengekodan ASCII yang digunakan dalam bahasa mesin.",
+    standardPembelajaranEn:
+      "1.2.4 Relate hexadecimal numbers with ASCII encoding used in machine language.",
+    measuring:
+      "Decoding hex ASCII byte streams into text and understanding why 2 hex digits cleanly represent one 8-bit machine byte and memory addresses.",
+  },
+  "f2-1.2": {
+    standardKandungan: "1.2 Sistem Nombor Perenambelasan (Mastery)",
+    standardPembelajaranMs:
+      "1.2.1 – 1.2.4 Penguasaan menyeluruh sistem nombor perenambelasan, penukaran antara asas 2/8/10/16 dan pengekodan ASCII.",
+    standardPembelajaranEn:
+      "1.2.1 – 1.2.4 Integrated mastery of hexadecimal numbers, base-2/8/10/16 conversions, and machine-language ASCII representation.",
+    measuring:
+      "Fluent cross-base conversion (including octal ↔ binary ↔ hex bridges), RGB/memory applications, and hex ASCII decoding.",
+  },
+
+  // Bab 2.1 Pembangunan Algoritma
+  "f2-2.1.1-i": {
+    standardKandungan: "2.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "2.1.1 Menulis pseudokod dan melukis carta alir menggunakan (i) struktur kawalan pilihan bersarang dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "2.1.1(i) Write pseudocode and draw flowcharts using nested selection control structures in problem solving.",
+    measuring:
+      "Constructing and tracing inner vs outer decision diamonds and nested JIKA…JIKA TIDAK blocks without testing inner conditions when outer conditions fail.",
+  },
+  "f2-2.1.1-ii": {
+    standardKandungan: "2.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "2.1.1 Menulis pseudokod dan melukis carta alir menggunakan (ii) struktur kawalan ulangan (for, while) dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "2.1.1(ii) Write pseudocode and draw flowcharts using repetition control structures (for, while) in problem solving.",
+    measuring:
+      "Distinguishing counter-controlled UNTUK (for) loops from condition-controlled SELAGI (while) pre-test loops and tracing exact iteration counts.",
+  },
+  "f2-2.1.2": {
+    standardKandungan: "2.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "2.1.2 Mengesan dan membaiki ralat daripada pseudokod dan carta alir dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "2.1.2 Detect and fix syntax, runtime, and logic errors in pseudocode and flowcharts.",
+    measuring:
+      "Using semakan meja and langkah demi langkah to spot infinite loops, off-by-one conditions, misplaced print/update steps, and wrong flowchart symbols.",
+  },
+  "f2-2.1.3": {
+    standardKandungan: "2.1 Pembangunan Algoritma",
+    standardPembelajaranMs:
+      "2.1.3 Menyelesaikan masalah menggunakan pseudokod dan carta alir dengan menggabungkan pelbagai struktur kawalan.",
+    standardPembelajaranEn:
+      "2.1.3 Solve problems using pseudocode and flowcharts by combining multiple control structures.",
+    measuring:
+      "Designing complete algorithms that combine sequence, nested selection, and for/while loops for real-world scenarios.",
+  },
+  "f2-2.1": {
+    standardKandungan: "2.1 Pembangunan Algoritma (Mastery)",
+    standardPembelajaranMs:
+      "2.1.1 – 2.1.3 Penguasaan menyeluruh pembangunan, penjejakan dan pembaikan ralat pseudokod serta carta alir.",
+    standardPembelajaranEn:
+      "2.1.1 – 2.1.3 Integrated mastery of nested selection, for/while loops, error fixing, and combined control-structure algorithms.",
+    measuring:
+      "End-to-end algorithmic reasoning across nested flowcharts, counter/sentinel loops, desk-check tracing, and bug repair.",
+  },
+
+  // Bab 3.1 Persekitaran Kod Arahan
+  "f2-3.1.1": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.1 Menggunakan jenis data (integer, boolean, double, char dan string) dalam segmen kod.",
+    standardPembelajaranEn:
+      "3.1.1 Use data types (integer/int, boolean/bool, double/float, char, and string/str) in Python code segments.",
+    measuring:
+      "Classifying values and Python type-casting functions (int, float, str, join), case-sensitive True/False, and counting spaces inside strings.",
+  },
+  "f2-3.1.2": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.2 Membezakan antara pemboleh ubah dan pemalar dalam segmen kod.",
+    standardPembelajaranEn:
+      "3.1.2 Distinguish between variables (pemboleh ubah) and constants (pemalar) and apply valid identifier rules in code segments.",
+    measuring:
+      "Applying Python identifier naming rules (no leading digit, no spaces, underscore allowed) and distinguishing mutable variables from fixed constants like pi = 3.142.",
+  },
+  "f2-3.1.3-i": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.3 Menghasilkan segmen kod menggunakan: (i) fungsi input dan output.",
+    standardPembelajaranEn:
+      "3.1.3(i) Produce code segments using input() and print() functions in Human-Computer Interaction (IMK).",
+    measuring:
+      "Wrapping input() inside int()/float() in the right order, separating print() arguments with commas, and printing variables without quotation marks.",
+  },
+  "f2-3.1.3-ii": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.3 Menghasilkan segmen kod menggunakan: (ii) operator perbandingan.",
+    standardPembelajaranEn:
+      "3.1.3(ii) Produce and evaluate code segments using relational/comparison operators (==, !=, >, <, >=, <=).",
+    measuring:
+      "Evaluating relational expressions to Boolean True/False, handling boundary equality (>= vs >), and never confusing == with assignment =.",
+  },
+  "f2-3.1.3-iii": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.3 Menghasilkan segmen kod menggunakan: (iii) operator logik.",
+    standardPembelajaranEn:
+      "3.1.3(iii) Produce and evaluate code segments using logical operators (and, or, not).",
+    measuring:
+      "Evaluating compound Boolean expressions across truth tables for and (DAN), or (ATAU), and not (TIDAK).",
+  },
+  "f2-3.1.4": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.4 Mengesan dan membaiki ralat pada segmen kod yang dihasilkan dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "3.1.4 Detect and fix syntax errors, runtime errors, and logic errors in Python code segments.",
+    measuring:
+      "Pinpointing missing commas/quotes/keywords (ralat sintaks), division by zero / str+int TypeError / NameError (ralat masa larian), and operator-precedence formula flaws (ralat logik).",
+  },
+  "f2-3.1.5": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan",
+    standardPembelajaranMs:
+      "3.1.5 Menyelesaikan masalah yang melibatkan gabungan jenis data, pemboleh ubah, pemalar dan operator dalam segmen kod.",
+    standardPembelajaranEn:
+      "3.1.5 Solve problems combining data types, variables, constants, and arithmetic/extended operators (%, **, //, round).",
+    measuring:
+      "Accurate computation with modulus (%), exponent (**), floor division (//), and round(val, n) in multi-type Python expressions.",
+  },
+  "f2-3.1": {
+    standardKandungan: "3.1 Persekitaran Kod Arahan (Mastery)",
+    standardPembelajaranMs:
+      "3.1.1 – 3.1.5 Penguasaan menyeluruh jenis data, pemboleh ubah, pemalar, input/output, operator dan penyahpepijatan segmen kod Python.",
+    standardPembelajaranEn:
+      "3.1.1 – 3.1.5 Integrated mastery of Python data types, identifiers, I/O, relational/logical/math operators, and segment debugging.",
+    measuring:
+      "Fluency combining type conversion, Boolean logic, `%`/`**`/`//` arithmetic, and error diagnosis across unseen Python snippets.",
+  },
+
+  // Bab 3.2 Struktur Kod Arahan
+  "f2-3.2.1-i": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.1 Menghasilkan atur cara yang melibatkan: (i) struktur kawalan jujukan dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "3.2.1(i) Produce Python programs involving sequential control structures in problem solving.",
+    measuring:
+      "Ordering top-to-bottom linear Python statements (constants/inputs → formula processing → formatted output) and tracing sequential reassignments.",
+  },
+  "f2-3.2.1-ii": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.1 Menghasilkan atur cara yang melibatkan: (ii) struktur kawalan pilihan dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "3.2.1(ii) Produce Python programs involving single (if), dual (if-else), and multi-way (if-elif-else) selection.",
+    measuring:
+      "Using Python `if` / `elif` / `else:` syntax with colons and consistent indentation, and tracing first-match branch execution.",
+  },
+  "f2-3.2.1-iii": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.1 Menghasilkan atur cara yang melibatkan: (iii) struktur kawalan pilihan bersarang dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "3.2.1(iii) Produce Python programs involving nested selection control structures in problem solving.",
+    measuring:
+      "Structuring two-level indented `if-else` blocks inside outer `if`/`else` branches and tracing multi-condition decision paths.",
+  },
+  "f2-3.2.1-iv": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.1 Menghasilkan atur cara yang melibatkan: (iv) struktur kawalan ulangan dalam penyelesaian masalah.",
+    standardPembelajaranEn:
+      "3.2.1(iv) Produce Python programs involving repetition control structures (`for`, `range()`, and `while`).",
+    measuring:
+      "Tracing `range(stop)`, `range(start, stop)`, and `range(start, stop, step)` exclusive upper bounds alongside pre-test `while` loop counters.",
+  },
+  "f2-3.2.2": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.2 Menguji atur cara dan membaiki ralat pada kod arahan yang dihasilkan.",
+    standardPembelajaranEn:
+      "3.2.2 Test programs and debug syntax, runtime, and logic errors in Python control-structure programs.",
+    measuring:
+      "Catching `input(float(...))` ValueErrors, missing colons/parens, misaligned `else:` indentation, unindented `while` counters, and shadowed range thresholds.",
+  },
+  "f2-3.2.3": {
+    standardKandungan: "3.2 Struktur Kod Arahan",
+    standardPembelajaranMs:
+      "3.2.3 Menghasilkan atur cara yang melibatkan gabungan pelbagai struktur kawalan.",
+    standardPembelajaranEn:
+      "3.2.3 Produce dynamic, interactive Python programs combining sequence, selection, nested selection, and loops.",
+    measuring:
+      "Building and tracing multi-control-structure programs such as number-guessing games (`while` + `if-elif` + `for`), filtered accumulators, and quiz scorers.",
+  },
+  "f2-3.2": {
+    standardKandungan: "3.2 Struktur Kod Arahan (Mastery)",
+    standardPembelajaranMs:
+      "3.2.1 – 3.2.3 Penguasaan menyeluruh struktur kod arahan Python, pengujian atur cara dan gabungan pelbagai struktur kawalan.",
+    standardPembelajaranEn:
+      "3.2.1 – 3.2.3 Integrated mastery of Python control structures, program testing/debugging, and combined interactive programs.",
+    measuring:
+      "Synthesising sequential calculation, `if-elif-else`, nested `if`, `for`/`range()`/`while` loops, and full-program debugging.",
+  },
+};
+
 export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
   recall: "Recall — Retrieve exact terminology, symbol, or rule from memory",
   understand: "Understand — Classify concepts, compare formats, or explain why a rule holds",
@@ -408,7 +744,8 @@ export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
 
 export function standardForCheckpoint(cp: Checkpoint): LearningStandard {
   return (
-    FORM1_STANDARDS[cp.id] ?? {
+    FORM1_STANDARDS[cp.id] ??
+    FORM2_STANDARDS[cp.id] ?? {
       standardKandungan: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranMs: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranEn: `${cp.code} ${cp.title}`,

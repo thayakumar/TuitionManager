@@ -4,45 +4,60 @@
 
 ## Key Concepts
 
-- **EventCalendarApi** (25 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **CalendarEvent** (15 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
-- **EventCalendarEventId** (6 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
-- **.toZoned()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.getEvent()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.updateEvent()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **midnightTicker** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.addEvent()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.getEvents()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.getOccurrencesForDay()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.removeEvent()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.select()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.setEvents()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.setInteractions()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.setViewSettings()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.clearSelection()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.next()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.prev()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.scrollToTime()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.selectEvent()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.setDayCount()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.today()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **fmtDateTime()** (55 connections) — `lib/format.ts`
+- **format.ts** (54 connections) — `lib/format.ts`
+- **app/notifications/page.tsx** (24 connections) — `app/notifications/page.tsx`
+- **[studentId]/notifications/page.tsx** (18 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
+- **NotificationsPage()** (12 connections) — `app/notifications/page.tsx`
+- **StudentHistory()** (12 connections) — `app/students/[id]/history/page.tsx`
+- **[classId]/whiteboard/page.tsx** (12 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **NotificationReadAction()** (11 connections) — `components/notification-actions.tsx`
+- **app/whiteboard/page.tsx** (11 connections) — `app/whiteboard/page.tsx`
+- **StudentNotificationsPage()** (9 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
+- **NotificationReadLink()** (8 connections) — `components/notification-read-link.tsx`
+- **SubmissionHistory()** (7 connections) — `components/classroom/submission-history.tsx`
+- **getNotificationSummary()** (7 connections) — `lib/actions.ts`
+- **parseMYT()** (7 connections) — `lib/format.ts`
+- **LessonWhiteboard()** (5 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **WhiteboardPage()** (4 connections) — `app/whiteboard/page.tsx`
+- **fmtTime()** (4 connections) — `lib/format.ts`
+- **iconForType()** (2 connections) — `app/notifications/page.tsx`
+- **dynamic** (1 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **dynamic** (1 connections) — `app/notifications/page.tsx`
+- **dynamic** (1 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
+- **dynamic** (1 connections) — `app/whiteboard/page.tsx`
 
 ## Relationships
 
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (19 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (3 shared connections)
-- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (3 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (32 shared connections)
+- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (23 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (20 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (19 shared connections)
+- [Community 81](Community_81.md) (11 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
+- [Community 13](Community_13.md) (10 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (9 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (8 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (8 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (4 shared connections)
 
 ## Source Files
 
-- `components/reui/event-calendar/event-calendar-types.tsx`
-- `components/reui/event-calendar/event-calendar.tsx`
+- `app/meeting/[classId]/whiteboard/page.tsx`
+- `app/notifications/page.tsx`
+- `app/portal/student/[studentId]/notifications/page.tsx`
+- `app/students/[id]/history/page.tsx`
+- `app/whiteboard/page.tsx`
+- `components/classroom/submission-history.tsx`
+- `components/notification-actions.tsx`
+- `components/notification-read-link.tsx`
+- `lib/actions.ts`
+- `lib/format.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 55 (100%)
+- EXTRACTED: 227 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

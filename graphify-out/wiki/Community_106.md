@@ -1,24 +1,27 @@
 # Community 106
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **scripts** (3 connections) — `office-editor/package.json`
-- **build** (1 connections) — `office-editor/package.json`
-- **typecheck** (1 connections) — `office-editor/package.json`
+- **@date-fns/tz** (5 connections) — `package.json`
+- **@date-fns/tz@^1.5.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
-- `office-editor/package.json`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 6 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

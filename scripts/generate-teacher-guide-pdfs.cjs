@@ -46,6 +46,7 @@ function load(file) {
 }
 
 const { form1 } = load("lib/review/content/form1/index.ts");
+const { form2 } = load("lib/review/content/form2/index.ts");
 const { GAMES, PASS_PERCENT } = load("lib/review/games.ts");
 const {
   standardForCheckpoint,
@@ -117,13 +118,13 @@ function renderItemStructureHtml(item) {
   }
 }
 
-function buildChapterHtml(chapter) {
+function buildChapterHtml(formLevel, chapter) {
   const totalQ = chapter.checkpoints.reduce((s, c) => s + c.items.length, 0);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Form 1 ASK — Bab ${chapter.number} Teacher's Guide</title>
+<title>Form ${formLevel} ASK — Bab ${chapter.number} Teacher's Guide</title>
 <style>
   @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
   * { box-sizing: border-box; }
@@ -336,7 +337,7 @@ function buildChapterHtml(chapter) {
 </head>
 <body>
   <div class="cover">
-    <div class="eyebrow">TuitionHub Teacher's Review &amp; Discussion Guide • Tingkatan 1 Asas Sains Komputer (KSSM)</div>
+    <div class="eyebrow">TuitionHub Teacher's Review &amp; Discussion Guide • Tingkatan ${formLevel} Asas Sains Komputer (KSSM)</div>
     <h1>Bab ${chapter.number}: ${esc(chapter.titleMs)}</h1>
     <p class="sub">${esc(chapter.blurb)}</p>
     <div class="pills">
@@ -451,24 +452,29 @@ fs.mkdirSync(outDir, { recursive: true });
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
 
 try {
-  for (const ch of form1.chapters) {
-    const htmlPath = path.join(tmpDir, `bab${ch.number}.html`);
-    const pdfPath = path.join(outDir, `Form1-Bab${ch.number}-Teachers-Guide.pdf`);
-    fs.writeFileSync(htmlPath, buildChapterHtml(ch), "utf8");
-    execFileSync(
-      "/usr/bin/google-chrome",
-      [
-        "--headless",
-        "--no-sandbox",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        `--print-to-pdf=${pdfPath}`,
-        `file://${htmlPath}`,
-      ],
-      { stdio: "pipe" },
-    );
-    const sizeKb = Math.round(fs.statSync(pdfPath).size / 1024);
-    console.log(`Generated ${path.relative(root, pdfPath)} (${sizeKb} KB)`);
+  for (const curriculum of [form1, form2]) {
+    for (const ch of curriculum.chapters) {
+      const htmlPath = path.join(tmpDir, `f${curriculum.form}-bab${ch.number}.html`);
+      const pdfPath = path.join(
+        outDir,
+        `Form${curriculum.form}-Bab${ch.number}-Teachers-Guide.pdf`,
+      );
+      fs.writeFileSync(htmlPath, buildChapterHtml(curriculum.form, ch), "utf8");
+      execFileSync(
+        "/usr/bin/google-chrome",
+        [
+          "--headless",
+          "--no-sandbox",
+          "--disable-gpu",
+          "--no-pdf-header-footer",
+          `--print-to-pdf=${pdfPath}`,
+          `file://${htmlPath}`,
+        ],
+        { stdio: "pipe" },
+      );
+      const sizeKb = Math.round(fs.statSync(pdfPath).size / 1024);
+      console.log(`Generated ${path.relative(root, pdfPath)} (${sizeKb} KB)`);
+    }
   }
 } finally {
   fs.rmSync(tmpDir, { recursive: true, force: true });

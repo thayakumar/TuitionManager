@@ -1,45 +1,37 @@
 # Community 56
 
-> 18 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **diagnostic-scoring.ts** (25 connections) — `lib/diagnostic-scoring.ts`
-- **diagnostic-bank.ts** (19 connections) — `lib/diagnostic-bank.ts`
-- **computeDiagnosticReport()** (8 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticQuestion** (5 connections) — `lib/diagnostic-types.ts`
-- **normalizeDiagnosticAnswers()** (4 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticBank** (3 connections) — `lib/diagnostic-bank.ts`
-- **DIAGNOSTIC_VERSION** (3 connections) — `lib/diagnostic-bank.ts`
-- **DiagnosticBankQuestion** (2 connections) — `lib/diagnostic-bank.ts`
-- **checkDiagnosticAnswer()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **diagnosticBand()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **percent()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **ACTION_TEMPLATES** (2 connections) — `lib/diagnostic-bank.ts`
-- **RISK_RULES** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRAND_ORDER** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRANDS** (2 connections) — `lib/diagnostic-bank.ts`
-- **ref_server_only** (2 connections)
-- **PROFILES** (1 connections) — `lib/diagnostic-scoring.ts`
-- **TIERS** (1 connections) — `lib/diagnostic-scoring.ts`
+- **event-calendar-recurrence.tsx** (18 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **EventCalendarRecurrenceError** (5 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **expandRecurrence()** (5 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **parseRRuleString()** (4 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **parseRRuleDate()** (3 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **resolveRule()** (3 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **EventCalendarRecurrenceRule** (2 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
+- **EventCalendarWeekday** (2 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
+- **.constructor()** (1 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **formatRRuleString()** (1 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **PERIOD_MS** (1 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **WEEKDAYS** (1 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- **RFC-5545** (1 connections) — `components/reui/event-calendar/event-calendar-recurrence.tsx`
 
 ## Relationships
 
-- [Student Diagnostics Engine](Student_Diagnostics_Engine.md) (13 shared connections)
-- [Community 40](Community_40.md) (11 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (1 shared connections)
-- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (1 shared connections)
-- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (1 shared connections)
+- [Event Calendar Core API](Event_Calendar_Core_API.md) (7 shared connections)
+- [Community 63](Community_63.md) (3 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/diagnostic-bank.ts`
-- `lib/diagnostic-scoring.ts`
-- `lib/diagnostic-types.ts`
+- `components/reui/event-calendar/event-calendar-recurrence.tsx`
+- `components/reui/event-calendar/event-calendar-types.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

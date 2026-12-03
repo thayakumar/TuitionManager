@@ -2,7 +2,7 @@
 
 > God node · 169 connections · `components/ui/button.tsx`
 
-**Community:** [Community 17](Community_17.md)
+**Community:** [Community 11](Community_11.md)
 
 ## Connections by Relation
 
@@ -26,7 +26,7 @@
 - ConfirmAction() `EXTRACTED`
 - NotesTable() `EXTRACTED`
 - AddStudentDialog() `EXTRACTED`
-- StudentPostDetailPage() `EXTRACTED`
+- QuestionBankManager() `EXTRACTED`
 - *…and 71 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains

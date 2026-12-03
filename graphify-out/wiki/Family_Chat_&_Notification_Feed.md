@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Community 82](Community_82.md) (8 shared connections)
-- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (8 shared connections)
-- [Community 38](Community_38.md) (6 shared connections)
-- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (6 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Community 81](Community_81.md) (6 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (5 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (4 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (4 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
 - [Community 114](Community_114.md) (4 shared connections)
 - [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (4 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Password Hashing & Portal Logins](Password_Hashing_&_Portal_Logins.md) (3 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 
 ## Source Files
 

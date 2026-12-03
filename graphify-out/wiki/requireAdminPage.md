@@ -23,9 +23,9 @@
 - NewInvoicePage() `EXTRACTED`
 - ChapterTeacherGuidePage() `EXTRACTED`
 - PostDetailPage() `EXTRACTED`
+- AdminReviewOverviewPage() `EXTRACTED`
 - EditStudentPage() `EXTRACTED`
 - ClassroomPage() `EXTRACTED`
-- AdminReviewOverviewPage() `EXTRACTED`
 - NewRecurringPage() `EXTRACTED`
 - *…and 15 more `calls` connection(s) not listed (lowest-degree first to go)*
 

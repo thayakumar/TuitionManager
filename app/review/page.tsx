@@ -13,6 +13,7 @@ import {
 import { requireAdminPage } from "@/lib/auth";
 import { getTeacherReviewOverview } from "@/lib/review/service";
 import { loadEffectiveCurriculum } from "@/lib/review/bank";
+import { availableForms } from "@/lib/review/curriculum";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 
@@ -27,10 +28,14 @@ function fmtDuration(ms: number): string {
 
 export default async function AdminReviewOverviewPage() {
   await requireAdminPage();
-  const [{ students }, form1] = await Promise.all([
+  const forms = availableForms();
+  const [{ students }, ...loadedCurricula] = await Promise.all([
     getTeacherReviewOverview(),
-    loadEffectiveCurriculum(1),
+    ...forms.map((f) => loadEffectiveCurriculum(f)),
   ]);
+  const curricula = loadedCurricula.filter(
+    (c): c is NonNullable<typeof c> => Boolean(c),
+  );
 
   const activeStudents = students.filter((s) => s.active);
   const totalCompletedRounds = activeStudents.reduce(
@@ -56,30 +61,38 @@ export default async function AdminReviewOverviewPage() {
         }
       />
 
-      {form1 && (
+      {curricula.map((curriculum) => (
         <section
-          aria-labelledby="teacher-guides-heading"
+          key={curriculum.form}
+          aria-labelledby={`teacher-guides-heading-f${curriculum.form}`}
           className="rounded-lg border border-border bg-card p-5 shadow-xs"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2
-                id="teacher-guides-heading"
+                id={`teacher-guides-heading-f${curriculum.form}`}
                 className="flex items-center gap-2 text-sm font-bold text-foreground"
               >
                 <BookOpenCheck size={17} className="text-primary" aria-hidden="true" />
-                Form 1 Teacher&apos;s Review & Discussion Guides (KSSM ASK)
+                Form {curriculum.form} (Tingkatan {curriculum.form}) Teacher&apos;s Review & Discussion Guides (KSSM ASK)
               </h2>
               <p className="text-xs text-muted-foreground">
                 Full question bank, answer keys, KSSM Standard Pembelajaran mapping, diagnostic misconception probes, and discussion notes per chapter.
               </p>
             </div>
+            <Link
+              href={`/review/bank?form=${curriculum.form}`}
+              className="inline-flex items-center gap-1 rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-semibold text-foreground hover:border-primary/40"
+            >
+              <Edit3 size={12} aria-hidden="true" />
+              Form {curriculum.form} Bank
+            </Link>
           </div>
 
           <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {form1.chapters.map((ch) => {
+            {curriculum.chapters.map((ch) => {
               const qCount = ch.checkpoints.reduce((s, c) => s + c.items.length, 0);
-              const pdfUrl = `/teacher-guides/Form1-Bab${ch.number}-Teachers-Guide.pdf`;
+              const pdfUrl = `/teacher-guides/Form${curriculum.form}-Bab${ch.number}-Teachers-Guide.pdf`;
               return (
                 <div
                   key={ch.id}
@@ -102,7 +115,7 @@ export default async function AdminReviewOverviewPage() {
 
                   <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border/70 pt-2.5">
                     <Link
-                      href={`/review/guide/1/${ch.id}`}
+                      href={`/review/guide/${curriculum.form}/${ch.id}`}
                       className="inline-flex flex-1 items-center justify-center gap-1 rounded-sm bg-secondary px-2 py-1.5 font-semibold text-primary hover:bg-secondary/80"
                     >
                       <BookOpenCheck size={13} aria-hidden="true" />
@@ -122,7 +135,7 @@ export default async function AdminReviewOverviewPage() {
             })}
           </div>
         </section>
-      )}
+      ))}
 
       <section aria-label="Roster summary" className="grid gap-3.5 sm:grid-cols-3">
         <div className="kpi-hero-surface rounded-lg border border-border p-4 shadow-xs">

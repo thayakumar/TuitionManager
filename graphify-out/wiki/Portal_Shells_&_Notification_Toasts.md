@@ -1,6 +1,6 @@
 # Portal Shells & Notification Toasts
 
-> 80 nodes
+> 91 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,9 @@
 - **notification-provider.tsx** (27 connections) — `components/notification-provider.tsx`
 - **parent-nav.tsx** (25 connections) — `components/parent-nav.tsx`
 - **portal-nav.tsx** (22 connections) — `components/portal-nav.tsx`
+- **app/layout.tsx** (19 connections) — `app/layout.tsx`
 - **ui/sheet.tsx** (19 connections) — `components/ui/sheet.tsx`
-- **app/layout.tsx** (18 connections) — `app/layout.tsx`
+- **WhiteboardCanvas()** (17 connections) — `components/whiteboard-canvas.tsx`
 - **BrandHomeLink()** (16 connections) — `components/brand-home-link.tsx`
 - **AdminNavigation()** (13 connections) — `components/Nav.tsx`
 - **StudentNavigation()** (12 connections) — `components/portal-nav.tsx`
@@ -28,23 +29,22 @@
 - **Sheet()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTitle()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTrigger()** (7 connections) — `components/ui/sheet.tsx`
-- **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
-- *... and 55 more nodes in this community*
+- *... and 66 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (41 shared connections)
-- [Community 17](Community_17.md) (8 shared connections)
-- [Core Mutations & Grading Actions](Core_Mutations_&_Grading_Actions.md) (6 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (6 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (40 shared connections)
+- [Community 11](Community_11.md) (9 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Classroom Assignment Detail & RichText](Classroom_Assignment_Detail_&_RichText.md) (5 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (3 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
+- [Community 46](Community_46.md) (4 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (3 shared connections)
 - [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (3 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
 - [Password Hashing & Portal Logins](Password_Hashing_&_Portal_Logins.md) (2 shared connections)
-- [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (2 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
-- [Interactive Lesson Whiteboard Canvas](Interactive_Lesson_Whiteboard_Canvas.md) (1 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (2 shared connections)
 
 ## Source Files
 
@@ -63,16 +63,16 @@
 - `components/portal-nav.tsx`
 - `components/ui/sheet.tsx`
 - `components/use-notification-sound.ts`
+- `components/whiteboard-canvas.tsx`
 - `components/workspace-header.tsx`
 - `docs/NOTIFICATION-TOASTS.md`
 - `lib/domain/notification-alerts.ts`
 - `lib/notification-feed.ts`
-- `lib/route-shell.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 273 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 298 (98%)
+- INFERRED: 6 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

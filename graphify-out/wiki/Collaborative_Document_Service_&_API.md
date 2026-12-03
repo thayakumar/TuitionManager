@@ -36,15 +36,15 @@
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (9 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (8 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
-- [Community 44](Community_44.md) (5 shared connections)
-- [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md) (5 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (5 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (3 shared connections)
 - [Community 82](Community_82.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
-- [Turso libSQL Database & Migrations](Turso_libSQL_Database_&_Migrations.md) (2 shared connections)
-- [Whiteboard Tests & Office Build](Whiteboard_Tests_&_Office_Build.md) (1 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (1 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
 
 ## Source Files
 

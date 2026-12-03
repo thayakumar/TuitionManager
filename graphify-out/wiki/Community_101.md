@@ -4,28 +4,25 @@
 
 ## Key Concepts
 
-- **documents/new/page.tsx** (7 connections) — `app/documents/new/page.tsx`
-- **DocumentCreation()** (5 connections) — `components/document-creation.tsx`
-- **NewDocument()** (3 connections) — `app/documents/new/page.tsx`
-- **create()** (2 connections) — `components/document-creation.tsx`
-- **dynamic** (1 connections) — `app/documents/new/page.tsx`
+- **diagnostics/[studentId]/route.ts** (10 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **POST()** (4 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **failure()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **GET()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **dynamic** (1 connections) — `app/api/diagnostics/[studentId]/route.ts`
 
 ## Relationships
 
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
+- [Community 5](Community_5.md) (8 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `app/documents/new/page.tsx`
-- `components/document-creation.tsx`
+- `app/api/diagnostics/[studentId]/route.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 15 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

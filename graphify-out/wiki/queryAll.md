@@ -2,7 +2,7 @@
 
 > God node · 73 connections · `lib/db.ts`
 
-**Community:** [Admin & Student Notification Pages](Admin_&_Student_Notification_Pages.md)
+**Community:** [Community 26](Community_26.md)
 
 ## Connections by Relation
 

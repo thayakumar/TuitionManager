@@ -183,7 +183,7 @@ export default async function ChapterTeacherGuidePage({
 
         <div className="flex flex-wrap items-center gap-2">
           <Button asChild variant="outline" size="sm">
-            <Link href="/review/bank">
+            <Link href={`/review/bank?form=${form}`}>
               <Edit3 size={14} /> Edit Questions
             </Link>
           </Button>

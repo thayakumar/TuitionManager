@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **@tiptap/extension-underline** (3 connections) — `package.json`
-- **@tiptap/extension-underline@^3.34.0** (2 connections) — `package.json`
+- **@radix-ui/react-dropdown-menu** (3 connections) — `package.json`
+- **@radix-ui/react-dropdown-menu@^2.2.1** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Core React & Calendar Packages](Core_React_&_Calendar_Packages.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 
 ## Source Files
 

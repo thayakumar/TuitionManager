@@ -1,0 +1,2590 @@
+import type { Checkpoint } from "@/lib/review/types";
+
+export const misconceptions: Record<string, string> = {
+  "mc-f2-31-jenis-data": "Mengelirukan jenis data int, float/double, char, str dan bool — Murid menganggap nombor bertitik perpuluhan ialah integer, terlupa bahawa nombor di dalam tanda petikan ialah string, atau tidak mengambil kira ruang kosong sebagai satu aksara dalam string.",
+  "mc-f2-31-pengecam": "Melanggar syarat pengecam atau keliru pemboleh ubah dengan pemalar — Murid memulakan nama pemboleh ubah dengan digit atau meletakkan ruang kosong dalam pengecam, atau menyangka nilai pemalar berubah sepanjang pelaksanaan atur cara.",
+  "mc-f2-31-io-jenis": "Terlupa menukar jenis data fungsi input() atau meletakkan tanda petikan pada pemboleh ubah print() — Murid menyangka input() memulangkan nombor secara automatik tanpa int()/float(), menyongsangkan susunan seperti input(float(...)), atau meletakkan tanda petikan pada nama pemboleh ubah dalam print().",
+  "mc-f2-31-perbandingan": "Mengelirukan operator perbandingan (==, !=, >=, <=) dengan operator umpukan (=) — Murid menggunakan '=' untuk membandingkan dua nilai, atau terkeliru antara '<' dengan '<=' serta '>' dengan '>=' apabila kedua-dua operan mempunyai nilai yang sama.",
+  "mc-f2-31-logik": "Tersalah menilai jadual kebenaran operator logik and, or dan not — Murid menyangka 'and' bernilai True apabila salah satu operan True, menyangka 'or' memerlukan kedua-dua operan True, atau gagal menyongsangkan keputusan dengan 'not'.",
+  "mc-f2-31-ralat-kod": "Mengelirukan ralat sintaks, ralat masa larian dan ralat logik pada segmen kod — Murid gagal membezakan kesalahan ejaan sintaks (seperti printf atau tertinggal koma), ralat masa larian (pembahagian sifar atau gabung str + int), dan ralat logik (rumus salah tetapi kod berjaya dilaksanakan).",
+  "mc-f2-31-operator-math": "Keliru fungsi operator modulus (%), eksponen (**) dan floor division (//) — Murid mengelirukan baki pembahagian (%) dengan hasil bahagi bulat (//), atau mendarab dengan 2 apabila melihat operator kuasa (** 2)."
+};
+
+export const checkpoints: Checkpoint[] = [
+  {
+    "id": "f2-3.1.1",
+    "code": "3.1.1",
+    "title": "Jenis Data dalam Segmen Kod",
+    "titleMs": "Jenis Data dalam Segmen Kod",
+    "game": "group-sort",
+    "objective": "Menggunakan jenis data integer, boolean, double/float, char dan string dalam segmen kod Python.",
+    "draw": 8,
+    "items": [
+      {
+        "id": "f2-3.1.1-q01",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Asingkan setiap nilai data berikut mengikut jenis data utamanya dalam pengaturcaraan.",
+        "buckets": [
+          {
+            "id": "int",
+            "label": "Integer (int)"
+          },
+          {
+            "id": "float",
+            "label": "Double / Float"
+          },
+          {
+            "id": "str",
+            "label": "String (str)"
+          },
+          {
+            "id": "bool",
+            "label": "Boolean (bool)"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "-25",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "0",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "3.142",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "-1.5",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "\"NEGARAKU\"",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "'123abc'",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c7",
+            "text": "True",
+            "bucket": "bool",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c8",
+            "text": "False",
+            "bucket": "bool",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "Integer ialah nombor bulat tanpa titik perpuluhan (-25, 0), double/float mempunyai titik perpuluhan (3.142, -1.5), string diapit tanda petikan, dan boolean hanya mempunyai nilai True atau False."
+      },
+      {
+        "id": "f2-3.1.1-q02",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Kelaskan contoh penggunaan data berikut kepada tiga pengelasan utama jenis data mengikut Rajah 3.2 buku teks.",
+        "buckets": [
+          {
+            "id": "nombor",
+            "label": "Nombor (Integer / Double)"
+          },
+          {
+            "id": "teks",
+            "label": "Teks (Char / String)"
+          },
+          {
+            "id": "logik",
+            "label": "Nilai Logik (Boolean)"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "Bilangan murid di dalam kelas: 32",
+            "bucket": "nombor",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "Harga sepinggan nasi lemak: 3.50",
+            "bucket": "nombor",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "Gred peperiksaan tunggal: 'A'",
+            "bucket": "teks",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "Nama sekolah: \"SMK Seri Indah\"",
+            "bucket": "teks",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "Status lulus ujian: True",
+            "bucket": "logik",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "Keadaan lampu isyarat menyala: False",
+            "bucket": "logik",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "Pengelasan jenis data terbahagi kepada tiga cabang utama: Nombor (integer & double), Teks (char & string), dan Nilai Logik (boolean Benar/Palsu)."
+      },
+      {
+        "id": "f2-3.1.1-q03",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Asingkan fungsi terbina dalam Python berikut mengikut tujuan penukaran atau pengolahan datanya.",
+        "buckets": [
+          {
+            "id": "bulat",
+            "label": "Nombor Bulat"
+          },
+          {
+            "id": "perpuluhan",
+            "label": "Nombor Perpuluhan"
+          },
+          {
+            "id": "rentetan",
+            "label": "Rentetan Aksara (String)"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "int(45.8)",
+            "bucket": "bulat",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "int(\"120\")",
+            "bucket": "bulat",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "float(45)",
+            "bucket": "perpuluhan",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "round(12.3456, 2)",
+            "bucket": "perpuluhan",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "str(2026)",
+            "bucket": "rentetan",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "\"-\".join(\"ASK\")",
+            "bucket": "rentetan",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "int() menukar nilai kepada integer, float() dan round(..., 2) mengolah nombor perpuluhan, manakala str() dan join() menghasilkan rentetan aksara (string)."
+      },
+      {
+        "id": "f2-3.1.1-q04",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Tentukan sama ada setiap aksara tunggal (char) berikut tergolong dalam kategori Huruf, Angka atau Simbol berdasarkan Jadual 3.2 ASCII.",
+        "buckets": [
+          {
+            "id": "huruf",
+            "label": "Huruf"
+          },
+          {
+            "id": "angka",
+            "label": "Angka"
+          },
+          {
+            "id": "simbol",
+            "label": "Simbol"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "'Q'",
+            "bucket": "huruf",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "'m'",
+            "bucket": "huruf",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "'7'",
+            "bucket": "angka",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "'0'",
+            "bucket": "angka",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "'@'",
+            "bucket": "simbol",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "'#'",
+            "bucket": "simbol",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "Jenis data char mewakili satu aksara berasaskan kod ASCII yang merangkumi huruf (A–Z, a–z), angka (0–9) dan simbol (@, #, %, $)."
+      },
+      {
+        "id": "f2-3.1.1-q05",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Asingkan pernyataan pengisytiharan Python berikut mengikut jenis data nilai yang dipegang oleh pemboleh ubah tersebut.",
+        "buckets": [
+          {
+            "id": "int",
+            "label": "int"
+          },
+          {
+            "id": "float",
+            "label": "float"
+          },
+          {
+            "id": "str",
+            "label": "str"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "umur = int(14)",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "suhu = -4",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "berat = float(45)",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "tinggi = 1.62",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "poskod = \"43000\"",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "lagu = str('Negaraku')",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "berat = float(45) menghasilkan 45.0 (float), manakala \"43000\" diapit tanda petikan maka jenis datanya ialah string (str) walaupun aksaranya terdiri daripada digit."
+      },
+      {
+        "id": "f2-3.1.1-q06",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Berapakah bilangan aksara bagi nilai string `\"SAYA BIJAK\"` dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "9 aksara",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "10 aksara"
+          },
+          {
+            "id": "c",
+            "text": "2 aksara",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "12 aksara",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "b",
+        "explanation": "\"SAYA\" (4) + ruang kosong (1) + \"BIJAK\" (5) = 10 aksara. Ruang kosong di dalam string turut diambil kira sebagai satu aksara."
+      },
+      {
+        "id": "f2-3.1.1-q07",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output yang dipaparkan oleh segmen kod Python berikut?\n\n```python\nberat = float(45)\nprint(berat)\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "45",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "45.0"
+          },
+          {
+            "id": "c",
+            "text": "\"45.0\"",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "float(45)",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Fungsi float(45) menukarkan nombor bulat 45 kepada nilai nombor perpuluhan 45.0."
+      },
+      {
+        "id": "f2-3.1.1-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam bahasa pengaturcaraan Python, bagaimanakah dua nilai logik bagi jenis data boolean ditulis dengan betul?",
+        "options": [
+          {
+            "id": "a",
+            "text": "true dan false",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "TRUE dan FALSE",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c",
+            "text": "True dan False"
+          },
+          {
+            "id": "d",
+            "text": "Benar dan Palsu",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Python peka huruf besar/kecil (case-sensitive): nilai boolean wajib ditulis dengan huruf pertama besar iaitu True (1) dan False (0)."
+      },
+      {
+        "id": "f2-3.1.1-q09",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output bagi pernyataan Python `print(\"*\".join(\"KOD\"))`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "K*O*D"
+          },
+          {
+            "id": "b",
+            "text": "*KOD*",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c",
+            "text": "KOD*",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "*K*O*D*",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Fungsi join() menyisipkan aksara '*' di antara setiap aksara dalam rentetan 'KOD', menghasilkan K*O*D."
+      },
+      {
+        "id": "f2-3.1.1-q10",
+        "kind": "mcq",
+        "skill": "analyse",
+        "prompt": "Jenis data manakah paling sesuai untuk menyimpan ukuran jejari bulatan berunit meter seperti `1.75` dalam pengiraan matematik yang jitu?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Integer (int)",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "Double / Float (float)"
+          },
+          {
+            "id": "c",
+            "text": "Boolean (bool)",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "Char",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Double atau float mewakili nombor yang mempunyai bahagian pecahan/titik perpuluhan supaya pengiraan matematik lebih jitu."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.2",
+    "code": "3.1.2",
+    "title": "Pemboleh Ubah lawan Pemalar",
+    "titleMs": "Pemboleh Ubah lawan Pemalar",
+    "game": "odd-one-out",
+    "objective": "Membezakan antara pemboleh ubah dan pemalar serta mengenal pasti syarat penamaan pengecam yang sah dalam segmen kod.",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.1.2-q01",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA nama pengecam pemboleh ubah yang SAH mengikut syarat penamaan dalam Python.",
+        "options": [
+          {
+            "id": "a",
+            "text": "jumlah_markah"
+          },
+          {
+            "id": "b",
+            "text": "2murid",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "c",
+            "text": "nama penuh",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "purata2"
+          }
+        ],
+        "answer": [
+          "a",
+          "d"
+        ],
+        "explanation": "Nama pemboleh ubah boleh mengandungi huruf, digit dan garis bawah (_), tetapi TIDAK boleh dimulakan dengan nombor (2murid) dan TIDAK boleh mempunyai ruang kosong (nama penuh)."
+      },
+      {
+        "id": "f2-3.1.2-q02",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA nilai yang wajar diisytiharkan sebagai PEMALAR (nilai tetap) dalam sesebuah atur cara.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nilai Pi (3.142) dalam pengiraan luas bulatan"
+          },
+          {
+            "id": "b",
+            "text": "Markah ujian yang dimasukkan oleh setiap murid",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "c",
+            "text": "Bilangan hari dalam seminggu (7)"
+          },
+          {
+            "id": "d",
+            "text": "Jumlah harga belian pelanggan yang berubah-ubah",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": [
+          "a",
+          "c"
+        ],
+        "explanation": "Pemalar menyimpan nilai tetap yang tidak berubah sepanjang pelaksanaan atur cara seperti Pi = 3.142 dan bilangan hari seminggu = 7."
+      },
+      {
+        "id": "f2-3.1.2-q03",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA nama pengecam yang TIDAK SAH (akan mencetuskan ralat sintaks) dalam Python.",
+        "options": [
+          {
+            "id": "a",
+            "text": "kos tetap"
+          },
+          {
+            "id": "b",
+            "text": "kos_tetap",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "c",
+            "text": "1st_skor"
+          },
+          {
+            "id": "d",
+            "text": "skorPertama",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": [
+          "a",
+          "c"
+        ],
+        "explanation": "'kos tetap' mengandungi ruang kosong manakala '1st_skor' bermula dengan digit nombor; kedua-duanya melanggar syarat pengecam."
+      },
+      {
+        "id": "f2-3.1.2-q04",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA pernyataan yang BENAR tentang pemboleh ubah dalam pengaturcaraan komputer.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Merupakan ruang storan ingatan komputer yang dilabelkan dengan pengecam"
+          },
+          {
+            "id": "b",
+            "text": "Nilainya boleh berubah atau dikemas kini semasa pelaksanaan atur cara"
+          },
+          {
+            "id": "c",
+            "text": "Nilainya kekal tetap dan dilarang berubah sepanjang atur cara berjalan",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Diisytiharkan dalam Python menggunakan tanda sama dengan (=)"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "d"
+        ],
+        "explanation": "Pemboleh ubah ialah storan ingatan berlabel pengecam yang diumpukkan dengan tanda '=' dan nilainya boleh dimanipulasi/diubah oleh atur cara."
+      },
+      {
+        "id": "f2-3.1.2-q05",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA nilai yang sesuai dijadikan PEMBOLEH UBAH dalam aplikasi kaunter bayaran kantin sekolah.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nama makanan yang dipilih oleh murid"
+          },
+          {
+            "id": "b",
+            "text": "Kuantiti pinggan yang dibeli"
+          },
+          {
+            "id": "c",
+            "text": "Nilai matematik Pi = 3.142",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Jumlah bayaran yang perlu dijelaskan"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "d"
+        ],
+        "explanation": "Nama makanan, kuantiti dan jumlah bayaran berbeza mengikut setiap transaksi pengguna, maka ketiga-tiganya ialah pemboleh ubah."
+      },
+      {
+        "id": "f2-3.1.2-q06",
+        "kind": "multi",
+        "skill": "analyse",
+        "prompt": "Pilih SEMUA amalan terbaik semasa menamakan pengecam pemboleh ubah.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menggunakan nama yang menggambarkan nilai yang dipegang (contohnya `luas_bulatan`)"
+          },
+          {
+            "id": "b",
+            "text": "Menggunakan garis bawah `_` bagi menggantikan ruang kosong antara perkataan"
+          },
+          {
+            "id": "c",
+            "text": "Memulakan setiap pengecam dengan angka supaya mudah disusun",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Meletakkan simbol khas seperti `@` atau `$` di tengah pengecam",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": [
+          "a",
+          "b"
+        ],
+        "explanation": "Nama pengecam hendaklah bermakna serta menggunakan garis bawah (_) untuk memisahkan perkataan tanpa ruang kosong atau simbol khas."
+      },
+      {
+        "id": "f2-3.1.2-q07",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam pernyataan Python `nama = str(\"Daniel\")`, apakah peranan perkataan `nama`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Jenis data",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "b",
+            "text": "Pengecam bagi pemboleh ubah"
+          },
+          {
+            "id": "c",
+            "text": "Nilai pemalar",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Fungsi output",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Merujuk Rajah 3.9 buku teks, 'nama' ialah pengecam bagi pemboleh ubah, 'str' ialah jenis data, dan 'Daniel' ialah nilai yang disimpan."
+      },
+      {
+        "id": "f2-3.1.2-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah perbezaan utama antara pemboleh ubah dengan pemalar dalam segmen kod?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pemalar tidak disimpan di dalam ingatan komputer manakala pemboleh ubah disimpan",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "b",
+            "text": "Nilai pemboleh ubah boleh diubah semasa pelaksanaan atur cara, manakala nilai pemalar kekal tetap"
+          },
+          {
+            "id": "c",
+            "text": "Pemalar hanya boleh menyimpan teks, manakala pemboleh ubah hanya menyimpan nombor",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Pemboleh ubah tidak memerlukan pengecam dalam segmen kod",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Kedua-duanya disimpan dalam ingatan komputer, tetapi nilai pemboleh ubah boleh berubah manakala nilai pemalar kekal sama sepanjang pelaksanaan atur cara."
+      },
+      {
+        "id": "f2-3.1.2-q09",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output akhir bagi segmen kod Python berikut?\n\n```python\nmarkah = 65\nmarkah = 82\nprint(markah)\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "65",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "b",
+            "text": "82"
+          },
+          {
+            "id": "c",
+            "text": "147",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "markah",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Apabila pemboleh ubah `markah` diumpukkan nilai baharu 82, nilai asal 65 digantikan dengan 82 di dalam storan ingatan."
+      },
+      {
+        "id": "f2-3.1.2-q10",
+        "kind": "mcq",
+        "skill": "debug",
+        "prompt": "Mengapakah pernyataan `jumlah kos = 25.50` menghasilkan ralat sintaks dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Nilai 25.50 bukan integer",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "Nama pengecam `jumlah kos` mengandungi ruang kosong"
+          },
+          {
+            "id": "c",
+            "text": "Tanda `=` tidak dibenarkan dalam Python",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "d",
+            "text": "Huruf kecil tidak dibenarkan pada pengecam",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Nama pemboleh ubah tidak boleh mengandungi ruang kosong; ia sepatutnya ditulis seperti `jumlah_kos = 25.50`."
+      },
+      {
+        "id": "f2-3.1.2-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Simbol manakah digunakan untuk mengumpukkan (menetapkan) sesuatu nilai kepada pemboleh ubah dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "==",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "b",
+            "text": "="
+          },
+          {
+            "id": "c",
+            "text": "!=",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "d",
+            "text": "->",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Tanda sama dengan tunggal (=) ialah operator umpukan untuk menetapkan nilai kepada pengecam pemboleh ubah."
+      },
+      {
+        "id": "f2-3.1.2-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam segmen kod mengira luas bulatan `pi = 3.142` diikuti `luas = pi * jejari * jejari`, pengecam manakah bertindak sebagai pemalar?",
+        "options": [
+          {
+            "id": "a",
+            "text": "pi"
+          },
+          {
+            "id": "b",
+            "text": "jejari",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "c",
+            "text": "luas",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "Tiada pemalar",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Nilai pi (3.142) ialah pemalar matematik yang kekal tetap bagi sebarang ukuran jejari yang dimasukkan."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.3-i",
+    "code": "3.1.3(i)",
+    "title": "Fungsi Input dan Fungsi Output",
+    "titleMs": "Fungsi Input dan Fungsi Output",
+    "game": "code-complete",
+    "objective": "Menghasilkan segmen kod Python menggunakan fungsi input() dan fungsi print() dengan penukaran jenis data yang betul.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.1.3-i-q01",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Lengkapkan nama fungsi Python untuk menerima data papan kekunci daripada pengguna:\n\n`nama = ____(\"Masukkan nama anda: \")`",
+        "accept": [
+          "input"
+        ],
+        "placeholder": "Taip nama fungsi...",
+        "traps": [
+          {
+            "answer": "input()",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "print",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "scanf",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "explanation": "Fungsi input() digunakan dalam Python untuk membaca input pengguna melalui papan kekunci."
+      },
+      {
+        "id": "f2-3.1.3-i-q02",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Lengkapkan nama fungsi Python untuk memaparkan maklumat ke skrin komputer:\n\n`____(\"Selamat datang,\", nama)`",
+        "accept": [
+          "print"
+        ],
+        "placeholder": "Taip nama fungsi...",
+        "traps": [
+          {
+            "answer": "printf",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "answer": "output",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "input",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "explanation": "Fungsi print() ialah fungsi output standard dalam Python 3 untuk memaparkan teks atau nilai pemboleh ubah ke skrin."
+      },
+      {
+        "id": "f2-3.1.3-i-q03",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Lengkapkan fungsi penukaran jenis data supaya umur yang dimasukkan disimpan sebagai nombor bulat (integer):\n\n`umur = ____(input(\"Masukkan umur anda: \"))`",
+        "accept": [
+          "int"
+        ],
+        "placeholder": "Taip fungsi jenis data...",
+        "traps": [
+          {
+            "answer": "str",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "integer",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "answer": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "Secara lalai input() memulangkan jenis data string. Fungsi int() menukarkan rentetan digit tersebut kepada integer."
+      },
+      {
+        "id": "f2-3.1.3-i-q04",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Lengkapkan fungsi penukaran jenis data supaya ukuran tinggi dalam meter (contohnya `1.62`) disimpan sebagai nombor perpuluhan:\n\n`tinggi = ____(input(\"Masukkan tinggi (m): \"))`",
+        "accept": [
+          "float"
+        ],
+        "placeholder": "Taip fungsi jenis data...",
+        "traps": [
+          {
+            "answer": "double",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "answer": "int",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "str",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "explanation": "Dalam Python, sintaks umum float() digunakan untuk menukar input rentetan kepada nombor perpuluhan."
+      },
+      {
+        "id": "f2-3.1.3-i-q05",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Pengguna menaip `5` dan diikuti `3` bagi kod berikut:\n\n```python\na = input(\"Nombor 1: \")\nb = input(\"Nombor 2: \")\nprint(a + b)\n```\nApakah output yang terpapar pada skrin?",
+        "accept": [
+          "53"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "8",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "5 + 3",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "explanation": "Tanpa fungsi int(), pemboleh ubah a dan b ialah string ('5' dan '3'). Operator '+' menggabungkan kedua-dua rentetan menjadi '53' dan bukannya 8!"
+      },
+      {
+        "id": "f2-3.1.3-i-q06",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Apakah output yang dipaparkan oleh segmen kod berikut?\n\n```python\nskor = 95\nprint(\"skor\")\n```",
+        "accept": [
+          "skor"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "95",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "answer": "\"skor\"",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "explanation": "Meletakkan tanda petikan berganda pada `\"skor\"` menyebabkan Python mencetak perkataan literal `skor`, bukannya nilai pemboleh ubah `95`. Mencetak pemboleh ubah tidak memerlukan tanda petikan."
+      },
+      {
+        "id": "f2-3.1.3-i-q07",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam konteks Interaksi Manusia Komputer (IMK), apakah peranan utama fungsi `input()` dan `print()`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menjadi perantaraan komunikasi supaya mesej yang diterima dan dipaparkan dapat difahami oleh pengguna dan komputer"
+          },
+          {
+            "id": "b",
+            "text": "Menambahkan kelajuan pemprosesan cip ingatan komputer secara fizikal",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "c",
+            "text": "Menghapuskan semua ralat logik dalam atur cara secara automatik",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "d",
+            "text": "Menukarkan semua pemboleh ubah kepada pemalar",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Merujuk Rajah 3.10 buku teks, fungsi input dan output merupakan kaedah interaktif dalam IMK agar mesej yang disampaikan dan diterima difahami oleh manusia serta komputer."
+      },
+      {
+        "id": "f2-3.1.3-i-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Baris kod Python manakah yang BETUL untuk membaca harga makanan bertitik perpuluhan daripada pengguna?",
+        "options": [
+          {
+            "id": "a",
+            "text": "harga = input(float(\"Masukkan harga: RM \"))",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "b",
+            "text": "harga = float(input(\"Masukkan harga: RM \"))"
+          },
+          {
+            "id": "c",
+            "text": "harga = int(input(\"Masukkan harga: RM \"))",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "harga = print(float(\"Masukkan harga: RM \"))",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Fungsi input() mesti dilaksanakan di bahagian dalam terlebih dahulu untuk mendapatkan teks pengguna, kemudian dibalut dengan float(...) di luar."
+      },
+      {
+        "id": "f2-3.1.3-i-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Pernyataan `print()` manakah yang memaparkan teks `Umur saya: 14 tahun` sekiranya `umur = 14`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "print(\"Umur saya:\", umur, \"tahun\")"
+          },
+          {
+            "id": "b",
+            "text": "print(\"Umur saya:\", \"umur\", \"tahun\")",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "c",
+            "text": "print(\"Umur saya:\" umur \"tahun\")",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "d",
+            "text": "input(\"Umur saya:\", umur, \"tahun\")",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Dalam fungsi print(), setiap argumen dipisahkan dengan tanda koma (,) dan nama pemboleh ubah `umur` ditulis tanpa tanda petikan."
+      },
+      {
+        "id": "f2-3.1.3-i-q10",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python berikut supaya meminta pengguna memasukkan nama dan tahun lahir, mengira umur pada tahun 2026, dan memaparkan hasilnya.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "nama = input(\"Masukkan nama anda: \")"
+          },
+          {
+            "id": "s2",
+            "text": "tahun_lahir = int(input(\"Masukkan tahun lahir: \"))"
+          },
+          {
+            "id": "s3",
+            "text": "umur = 2026 - tahun_lahir"
+          },
+          {
+            "id": "s4",
+            "text": "print(\"Hai\", nama, \"umur anda ialah\", umur)"
+          }
+        ],
+        "misconception": "mc-f2-31-io-jenis",
+        "explanation": "Atur cara membaca input nama dan tahun_lahir (ditukar kepada int), mengira umur, dan akhirnya memaparkan output menggunakan print()."
+      },
+      {
+        "id": "f2-3.1.3-i-q11",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python berikut untuk menerima panjang dan lebar segi empat tepat dalam sentimeter (perpuluhan) dan memaparkan luasnya.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "panjang = float(input(\"Masukkan panjang (cm): \"))"
+          },
+          {
+            "id": "s2",
+            "text": "lebar = float(input(\"Masukkan lebar (cm): \"))"
+          },
+          {
+            "id": "s3",
+            "text": "luas = panjang * lebar"
+          },
+          {
+            "id": "s4",
+            "text": "print(\"Luas segi empat tepat ialah\", luas, \"cm persegi\")"
+          }
+        ],
+        "misconception": "mc-f2-31-io-jenis",
+        "explanation": "Kedua-dua input panjang dan lebar perlu diterima dan ditukar kepada float sebelum pendaraban luas dan cetakan output dilakukan."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.3-ii",
+    "code": "3.1.3(ii)",
+    "title": "Operator Perbandingan",
+    "titleMs": "Operator Perbandingan",
+    "game": "trace-predict",
+    "objective": "Menghasilkan dan menilai segmen kod menggunakan enam operator perbandingan (==, !=, >, <, >=, <=).",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.1.3-ii-q01",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `a = 5` dan `b = 10` (Jadual 3.7 buku teks). Apakah output bagi `print(a == b)`?",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "5",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "answer": "True",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "5 tidak sama dengan 10, maka ungkapan perbandingan `a == b` memulangkan nilai boolean `False`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q02",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `a = 5` dan `b = 10`. Apakah output bagi `print(a != b)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "Operator `!=` menyemak sama ada nilai dua operan TIDAK sama. Oleh sebab 5 != 10, hasilnya ialah `True`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q03",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `markah = 80`. Apakah output bagi `print(markah >= 80)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "Operator `>=` bermaksud lebih besar daripada ATAU sama dengan. Oleh sebab 80 sama dengan 80, hasilnya ialah `True`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q04",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `umur = 14`. Apakah output bagi `print(umur < 14)`?",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "True",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "14 tidak kurang daripada 14 (ia sama dengan 14), maka `14 < 14` memulangkan `False`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `x = 12` dan `y = 3 * 4`. Apakah output bagi `print(x <= y)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "12",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "Nilai y ialah 12. Ungkapan `12 <= 12` adalah benar (`True`) kerana 12 sama dengan 12."
+      },
+      {
+        "id": "f2-3.1.3-ii-q06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Lengkapkan operator perbandingan untuk menyemak sama ada pemboleh ubah `baki` sama dengan sifar:\n\n`baki ____ 0`",
+        "accept": [
+          "=="
+        ],
+        "placeholder": "Taip simbol operator...",
+        "traps": [
+          {
+            "answer": "=",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "answer": "!=",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "Operator `==` digunakan untuk membandingkan kesamaan dua nilai, manakala `=` ialah umpukan nilai."
+      },
+      {
+        "id": "f2-3.1.3-ii-q07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `suhu = -2` dan `takat_beku = 0`. Apakah output bagi `print(suhu > takat_beku)`?",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "True",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "explanation": "Nombor negatif -2 adalah lebih kecil daripada 0, maka `-2 > 0` memulangkan `False`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah nama lain bagi operator perbandingan dalam pengaturcaraan mengikut buku teks ASK Tingkatan 2?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pengendali perhubungan"
+          },
+          {
+            "id": "b",
+            "text": "Pengendali umpukan",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "c",
+            "text": "Operator eksponen",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "d",
+            "text": "Fungsi rentetan",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Operator perbandingan juga dikenali sebagai pengendali perhubungan (relational operators) kerana ia membandingkan hubungan nilai kiri dan kanan."
+      },
+      {
+        "id": "f2-3.1.3-ii-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah jenis data bagi hasil yang dipulangkan oleh setiap ungkapan yang menggunakan operator perbandingan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Integer",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "b",
+            "text": "Boolean (nilai logik True atau False)"
+          },
+          {
+            "id": "c",
+            "text": "String",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "Float",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Hasil kepada hubungan perbandingan sentiasa merupakan nilai logik boolean iaitu True (Benar) atau False (Palsu)."
+      },
+      {
+        "id": "f2-3.1.3-ii-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Ungkapan perbandingan manakah yang menghasilkan nilai `True` apabila `p = 15` dan `q = 15`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "p != q",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "b",
+            "text": "p > q",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "c",
+            "text": "p < q",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "d",
+            "text": "p == q"
+          }
+        ],
+        "answer": "d",
+        "explanation": "Apabila kedua-dua operan bernilai 15, hanya `p == q` (serta `>=` dan `<=`) bernilai `True`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Seorang murid menulis `if markah = 100:` untuk menyemak markah penuh. Mengapakah baris ini salah?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Beliau menggunakan operator umpukan `=` dan bukannya operator perbandingan `==`"
+          },
+          {
+            "id": "b",
+            "text": "Nombor 100 wajib diletakkan di dalam tanda petikan",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c",
+            "text": "Python tidak menyokong nombor tiga digit dalam syarat",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "d",
+            "text": "Tanda titik bertindih tidak dibenarkan selepas syarat",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Untuk menyemak kesamaan dalam pernyataan bersyarat, simbol `==` wajib digunakan dan bukannya `=`."
+      },
+      {
+        "id": "f2-3.1.3-ii-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Bagi syarat kelayakan diskaun kanak-kanak berumur **12 tahun dan ke bawah**, ungkapan manakah paling tepat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "umur < 12",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "b",
+            "text": "umur <= 12"
+          },
+          {
+            "id": "c",
+            "text": "umur >= 12",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "id": "d",
+            "text": "umur != 12",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Frasa '12 tahun dan ke bawah' merangkumi umur 12 tahun itu sendiri, jadi operator `<=` (kurang daripada atau sama dengan) digunakan."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.3-iii",
+    "code": "3.1.3(iii)",
+    "title": "Operator Logik",
+    "titleMs": "Operator Logik",
+    "game": "trace-predict",
+    "objective": "Menghasilkan dan menilai segmen kod menggunakan operator logik and (DAN), or (ATAU) dan not (TIDAK).",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.1.3-iii-q01",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Berdasarkan Jadual 3.8 buku teks, diberi `a = True` dan `b = False`. Apakah output bagi `print(a and b)`?",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "True",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "Operator `and` (DAN) hanya menjadi `True` jika KEDUA-DUA operan adalah `True`. Oleh sebab `b` ialah `False`, hasilnya `False`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q02",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `a = True` dan `b = False`. Apakah output bagi `print(a or b)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "Operator `or` (ATAU) menjadi `True` jika SALAH SATU atau kedua-dua operan adalah `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q03",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `a = True` dan `b = False`. Apakah output bagi `print(not (a and b))`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "Nilai dalam kurungan `(a and b)` ialah `False`. Operator `not` menyongsangkan `False` menjadi `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q04",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `x = 8` dan `y = 3`. Apakah output bagi `print(x > 5 and y > 5)`?",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "True",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "`x > 5` ialah `True`, tetapi `y > 5` (3 > 5) ialah `False`. Maka `True and False` menghasilkan `False`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `x = 8` dan `y = 3`. Apakah output bagi `print(x > 5 or y > 5)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "`x > 5` ialah `True` dan `y > 5` ialah `False`. Bagi operator `or`, `True or False` menghasilkan `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `markah = 75`. Apakah output bagi `print(markah >= 70 and markah < 80)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "`75 >= 70` ialah `True` dan `75 < 80` juga `True`. Kedua-dua syarat dipenuhi, maka hasilnya `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Diberi `hujan = False`. Apakah output bagi `print(not hujan)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "Operator `not` menyongsangkan keadaan logik operan daripada `False` kepada `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Bilakah ungkapan `syarat1 and syarat2` memulangkan nilai `True`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apabila kedua-dua `syarat1` dan `syarat2` bernilai `True`"
+          },
+          {
+            "id": "b",
+            "text": "Apabila salah satu syarat sahaja bernilai `True`",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "c",
+            "text": "Apabila kedua-dua syarat bernilai `False`",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "d",
+            "text": "Apabila `syarat1` bernilai `False`",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Operator logik DAN (`and`) mewajibkan kedua-dua operan bernilai benar untuk menghasilkan keadaan `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Bilakah ungkapan `syarat1 or syarat2` memulangkan nilai `False`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Apabila `syarat1` True dan `syarat2` False",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "b",
+            "text": "Apabila kedua-dua `syarat1` dan `syarat2` bernilai `True`",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "c",
+            "text": "Hanya apabila kedua-dua `syarat1` dan `syarat2` bernilai `False`"
+          },
+          {
+            "id": "d",
+            "text": "Apabila `syarat2` bernilai `True`",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Operator logik ATAU (`or`) bernilai `True` selagi sekurang-kurangnya satu operan `True`; ia hanya `False` apabila kedua-duanya `False`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Seorang murid layak menyertai pertandingan jika **berumur 14 tahun DAN mendapat kebenaran ibu bapa (`izin == True`)**. Ungkapan Python manakah yang tepat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "umur == 14 or izin == True",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "b",
+            "text": "umur == 14 and izin == True"
+          },
+          {
+            "id": "c",
+            "text": "not (umur == 14 and izin == True)",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "d",
+            "text": "umur = 14 and izin = True",
+            "misconception": "mc-f2-31-perbandingan"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Kedua-dua syarat wajib dipenuhi serentak, maka operator perbandingan `==` digabungkan menggunakan operator logik `and`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Tiket diskaun diberikan pada hari Sabtu ATAU Ahad. Jika `hari = \"Ahad\"`, apakah nilai bagi `hari == \"Sabtu\" or hari == \"Ahad\"`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "True"
+          },
+          {
+            "id": "b",
+            "text": "False",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "c",
+            "text": "\"Ahad\"",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "Ralat masa larian",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`hari == \"Sabtu\"` ialah `False`, manakala `hari == \"Ahad\"` ialah `True`. Hasil `False or True` ialah `True`."
+      },
+      {
+        "id": "f2-3.1.3-iii-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah output bagi `print((10 > 7) and not (4 == 9))`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "True"
+          },
+          {
+            "id": "b",
+            "text": "False",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "c",
+            "text": "10",
+            "misconception": "mc-f2-31-logik"
+          },
+          {
+            "id": "d",
+            "text": "0",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`10 > 7` ialah `True`. `4 == 9` ialah `False`, maka `not (4 == 9)` ialah `True`. Akhirnya `True and True` menghasilkan `True`."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.4",
+    "code": "3.1.4",
+    "title": "Mengesan & Membaiki Ralat Segmen Kod",
+    "titleMs": "Mengesan & Membaiki Ralat Segmen Kod",
+    "game": "bug-hunt",
+    "objective": "Mengesan dan membaiki ralat sintaks, ralat masa larian dan ralat logik pada segmen kod Python.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.1.4-q01",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Berdasarkan Contoh 3.18 buku teks (mengira purata ketinggian), klik baris yang mempunyai **ralat sintaks** kerana ketiadaan tanda koma `,`.",
+        "lines": [
+          "t1 = 1.54",
+          "t2 = 1.60",
+          "purata = (t1 + t2) / 2",
+          "print(\"Purata Ketinggian:\" round(purata, 2), \"m\")"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "2": "mc-f2-31-ralat-kod"
+        },
+        "explanation": "Pada baris ke-4, tanda koma (`,`) tertinggal di antara `\"Purata Ketinggian:\"` dan `round(purata, 2)`, menyebabkan ralat sintaks."
+      },
+      {
+        "id": "f2-3.1.4-q02",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mengandungi **ralat sintaks** kerana tersilap menggunakan kata kunci daripada bahasa pengaturcaraan lain (bukan Python).",
+        "lines": [
+          "harga = 12.50",
+          "kuantiti = 3",
+          "jumlah = harga * kuantiti",
+          "printf(\"Jumlah bayaran ialah RM\", jumlah)"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "0": "mc-f2-31-jenis-data"
+        },
+        "explanation": "`printf` ialah sintaks bahasa C, bukannya Python. Dalam Python, fungsi output yang sah ialah `print(...)`."
+      },
+      {
+        "id": "f2-3.1.4-q03",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mencetuskan **ralat masa larian** (`ZeroDivisionError`) apabila dilaksanakan.",
+        "lines": [
+          "jumlah_guli = 48",
+          "bil_bekas = 0",
+          "guli_sebekas = jumlah_guli / bil_bekas",
+          "print(guli_sebekas)"
+        ],
+        "answer": 2,
+        "lineTraps": {
+          "1": "mc-f2-31-ralat-kod"
+        },
+        "explanation": "Baris ke-3 membahagikan `jumlah_guli` dengan `bil_bekas` yang bernilai `0`. Pembahagian dengan sifar menyebabkan ralat masa larian."
+      },
+      {
+        "id": "f2-3.1.4-q04",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Berdasarkan Contoh 3.19 (kos perkhemahan), klik baris yang mencetuskan **ralat masa larian** (`TypeError`) kerana menjumlahkan `float` dengan `str`.",
+        "lines": [
+          "kos_tetap = 13.50 + 105.90 + 12.00",
+          "kos_berubah = input(\"Masukkan kos memasak: RM \")",
+          "jumlah_kos = kos_tetap + kos_berubah",
+          "print(\"Jumlah kos: RM\", jumlah_kos)"
+        ],
+        "answer": 2,
+        "lineTraps": {
+          "0": "mc-f2-31-jenis-data"
+        },
+        "explanation": "`kos_berubah` masih berjenis `str` kerana `input()` belum ditukar dengan `float()`. Menambah `float` dan `str` pada baris ke-3 mencetuskan ralat masa larian."
+      },
+      {
+        "id": "f2-3.1.4-q05",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mencetuskan **ralat masa larian** (`NameError`) kerana nama pemboleh ubah dieja salah (belum ditakrifkan).",
+        "lines": [
+          "panjang = 8",
+          "lebar = 5",
+          "luas_bilik = panjang * lebar",
+          "print(\"Luas bilik ialah\", luasbilik)"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "2": "mc-f2-31-pengecam"
+        },
+        "explanation": "Pemboleh ubah yang ditakrifkan ialah `luas_bilik` (dengan garis bawah), tetapi baris ke-4 memanggil `luasbilik` yang belum wujud."
+      },
+      {
+        "id": "f2-3.1.4-q06",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Segmen kod ini bertujuan mengira **purata** tiga markah ujian, tetapi jawapannya salah kerana keutamaan operator matematik (**ralat logik**). Klik baris yang bermasalah.",
+        "lines": [
+          "m1 = 80",
+          "m2 = 70",
+          "m3 = 90",
+          "purata = m1 + m2 + m3 / 3",
+          "print(\"Purata:\", purata)"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "4": "mc-f2-31-io-jenis"
+        },
+        "explanation": "Tanpa tanda kurungan `(m1 + m2 + m3) / 3`, Python membahagikan `m3 / 3` terlebih dahulu (80 + 70 + 30 = 180). Ini ialah ralat logik."
+      },
+      {
+        "id": "f2-3.1.4-q07",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mempunyai **ralat sintaks** kerana tanda petikan pembuka dan penutup tidak sepadan.",
+        "lines": [
+          "sekolah = \"SMK Taman Melati'",
+          "tingkatan = 2",
+          "print(\"Sekolah:\", sekolah)",
+          "print(\"Tingkatan:\", tingkatan)"
+        ],
+        "answer": 0,
+        "lineTraps": {
+          "2": "mc-f2-31-io-jenis"
+        },
+        "explanation": "Baris pertama dibuka dengan tanda petikan berganda `\"` tetapi ditutup dengan tanda petikan tunggal `'`, menyebabkan ralat sintaks (`EOL while scanning string literal`)."
+      },
+      {
+        "id": "f2-3.1.4-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Antara situasi berikut, yang manakah merupakan contoh **ralat masa larian (runtime error)** mengikut buku teks?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tertinggal tanda kurungan penutup pada fungsi `print()`",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "b",
+            "text": "Melaksanakan operasi pembahagian dengan sifar atau menggunakan pemboleh ubah yang belum ditakrifkan"
+          },
+          {
+            "id": "c",
+            "text": "Menggunakan formula tambah sedangkan soalan meminta operasi tolak",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "d",
+            "text": "Mengeja kata kunci `print` sebagai `prnt` pada sintaks",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Pembahagian dengan sifar, operasi antara jenis data tidak serasi, dan pemboleh ubah belum ditakrifkan menyebabkan pelaksanaan terhenti secara tiba-tiba (ralat masa larian)."
+      },
+      {
+        "id": "f2-3.1.4-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah ciri utama **ralat logik** apabila sesuatu segmen kod dilaksanakan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pentafsir Python memaparkan mesej `SyntaxError` berwarna merah sebelum kod bermula",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "b",
+            "text": "Atur cara berjalan lancar tanpa mesej ralat, tetapi menghasilkan output yang tidak tepat"
+          },
+          {
+            "id": "c",
+            "text": "Komputer terpadam serta-merta kerana kehabisan storan",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "d",
+            "text": "Fail kod sumber tidak boleh disimpan ke dalam cakera keras",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Ralat logik tidak memaparkan sebarang mesej ralat daripada pentafsir, namun hasil output yang diperoleh berbeza daripada output yang diingini."
+      },
+      {
+        "id": "f2-3.1.4-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dua teknik semakan kualiti yang boleh digunakan untuk mengesan ralat pada segmen kod ialah:",
+        "options": [
+          {
+            "id": "a",
+            "text": "Teknik semakan meja dan teknik langkah demi langkah (step through)"
+          },
+          {
+            "id": "b",
+            "text": "Teknik mampatan fail dan teknik penyulitan",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "c",
+            "text": "Teknik penukaran asas 8 dan asas 16",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "d",
+            "text": "Teknik cantuman rentetan dan bundaran",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Teknik semakan meja (desk check) menggunakan sampel data di atas kertas dan teknik langkah demi langkah (step through) menyemak kod sebaris demi sebaris."
+      },
+      {
+        "id": "f2-3.1.4-q11",
+        "kind": "mcq",
+        "skill": "debug",
+        "prompt": "Bagaimanakah cara membaiki ralat masa larian pada baris `umur = input(\"Umur: \") + 5` supaya ia menambah 5 tahun kepada umur pengguna?",
+        "options": [
+          {
+            "id": "a",
+            "text": "umur = int(input(\"Umur: \")) + 5"
+          },
+          {
+            "id": "b",
+            "text": "umur = input(int(\"Umur: \")) + 5",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "c",
+            "text": "umur = str(input(\"Umur: \")) + 5",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "d",
+            "text": "umur = input(\"Umur: \") + \"5\"",
+            "misconception": "mc-f2-31-io-jenis"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Membungkus `input(\"Umur: \")` dengan `int(...)` menukarkan rentetan input kepada integer supaya operasi tambah `+ 5` dapat dilaksanakan dengan betul."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1.5",
+    "code": "3.1.5",
+    "title": "Gabungan Jenis Data, Pemalar & Operator",
+    "titleMs": "Gabungan Jenis Data, Pemalar & Operator",
+    "game": "trace-predict",
+    "objective": "Menyelesaikan masalah yang melibatkan gabungan jenis data, pemboleh ubah, pemalar dan operator matematik (termasuk %, **, //) dalam segmen kod.",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.1.5-q01",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Berdasarkan Jadual 3.9 buku teks, apakah output bagi `print(11 % 2)`?",
+        "accept": [
+          "1"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "0",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "5",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "5.5",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "Operator modulus (`%`) memulangkan BAKI pembahagian: 11 dibahagi 2 ialah 5 dengan baki `1`."
+      },
+      {
+        "id": "f2-3.1.5-q02",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output bagi `print(11 // 2)` dalam Python?",
+        "accept": [
+          "5"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "1",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "6",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "5.5",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "Operator floor division (`//`) memulangkan hasil bahagi nombor bulat tanpa bahagian perpuluhan: `11 // 2` menghasilkan `5`."
+      },
+      {
+        "id": "f2-3.1.5-q03",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output bagi `print(3 ** 4)` dalam Python?",
+        "accept": [
+          "81"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "7",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "12",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "64",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "Operator eksponen (`**`) menguasakan operan kiri mengikut operan kanan: 3 kuasa 4 = 3 × 3 × 3 × 3 = `81`."
+      },
+      {
+        "id": "f2-3.1.5-q04",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Jejari sebuah bulatan ialah `j = 10` dan pemalar `pi = 3.142`. Apakah output bagi:\n\n```python\nluas = pi * (j ** 2)\nprint(round(luas, 1))\n```",
+        "accept": [
+          "314.2"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "62.8",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "314.20",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "`j ** 2` ialah 10² = 100. Maka `3.142 * 100 = 314.2`."
+      },
+      {
+        "id": "f2-3.1.5-q05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Seorang juruwang ingin mengira bilangan keping RM10 penuh daripada jumlah `wang = 47`:\n\n```python\nkeping_10 = wang // 10\nbaki_rm = wang % 10\nprint(keping_10, baki_rm)\n```\nApakah dua nombor yang dipaparkan (pisahkan dengan satu ruang kosong)?",
+        "accept": [
+          "4 7"
+        ],
+        "placeholder": "Contoh: 4 7",
+        "traps": [
+          {
+            "answer": "4.7 7",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "7 4",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "`47 // 10` memberi `4` keping RM10 penuh, manakala `47 % 10` memberi baki `7` ringgit."
+      },
+      {
+        "id": "f2-3.1.5-q06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah nilai yang dipaparkan oleh segmen kod berikut?\n\n```python\nharga_asal = 80\ndiskaun = 0.25\nbayar = harga_asal - (harga_asal * diskaun)\nprint(int(bayar))\n```",
+        "accept": [
+          "60"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "20",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "answer": "60.0",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "Potongan diskaun ialah `80 * 0.25 = 20.0`. Jumlah bayar ialah `80 - 20.0 = 60.0`, dan `int(bayar)` memaparkan `60`."
+      },
+      {
+        "id": "f2-3.1.5-q07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output bagi `print(20 % 5 == 0)`?",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "0",
+            "misconception": "mc-f2-31-perbandingan"
+          },
+          {
+            "answer": "4",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "`20 % 5` menghasilkan baki `0`. Seterusnya perbandingan `0 == 0` menghasilkan nilai boolean `True`."
+      },
+      {
+        "id": "f2-3.1.5-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Ungkapan Python manakah paling sesuai digunakan untuk menyemak sama ada sesuatu nombor bulat `n` ialah **nombor genap**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "n % 2 == 0"
+          },
+          {
+            "id": "b",
+            "text": "n // 2 == 0",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "c",
+            "text": "n ** 2 == 0",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "d",
+            "text": "n / 2 == 0",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Nombor genap apabila dibahagi dengan 2 tidak mempunyai baki (baki sama dengan 0), maka `n % 2 == 0` digunakan."
+      },
+      {
+        "id": "f2-3.1.5-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah fungsi `round(purata, 2)` dalam segmen kod Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mendarab nilai `purata` dengan 2",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "b",
+            "text": "Membundarkan nilai `purata` kepada dua tempat perpuluhan"
+          },
+          {
+            "id": "c",
+            "text": "Membahagikan nilai `purata` kepada dua bahagian sama rata",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "d",
+            "text": "Menukarkan nilai `purata` kepada rentetan teks",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Fungsi `round(nilai, n)` membundarkan nombor perpuluhan (float) kepada `n` tempat perpuluhan."
+      },
+      {
+        "id": "f2-3.1.5-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Merujuk Jadual 3.10 buku teks, bagi sebuah **permainan perlumbaan kereta**, padanan jenis data manakah yang paling tepat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kedudukan pemenang: Integer, Perkiraan masa: Float/Double, Nama pemain: String"
+          },
+          {
+            "id": "b",
+            "text": "Kedudukan pemenang: Boolean, Perkiraan masa: Char, Nama pemain: Integer",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c",
+            "text": "Kedudukan pemenang: Float, Perkiraan masa: Boolean, Nama pemain: Float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "d",
+            "text": "Kedudukan pemenang: Char, Perkiraan masa: Integer, Nama pemain: Boolean",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Kedudukan tempat (1, 2, 3) ialah nombor bulat (integer), masa catatan saat (cth. 54.32s) ialah float/double, dan nama pemain ialah rentetan teks (string)."
+      },
+      {
+        "id": "f2-3.1.5-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Formula Indeks Jisim Badan (BMI) ialah $\\text{berat} \\div \\text{tinggi}^2$. Baris kod Python manakah yang menulis formula ini dengan betul?",
+        "options": [
+          {
+            "id": "a",
+            "text": "bmi = berat / (tinggi ** 2)"
+          },
+          {
+            "id": "b",
+            "text": "bmi = berat / (tinggi * 2)",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "c",
+            "text": "bmi = berat % (tinggi ** 2)",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "d",
+            "text": "bmi = berat // tinggi + 2",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Kuasa dua ditulis menggunakan operator eksponen `** 2`, dan dibahagi menggunakan `/`."
+      },
+      {
+        "id": "f2-3.1.5-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah hasil bagi ungkapan `17 // 5 + 17 % 5`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "5"
+          },
+          {
+            "id": "b",
+            "text": "5.4",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "c",
+            "text": "6",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "id": "d",
+            "text": "34",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`17 // 5` ialah `3` dan `17 % 5` ialah `2`. Hasil tambah `3 + 2` ialah `5`."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.1",
+    "code": "3.1",
+    "title": "Cabaran Penguasaan 3.1: Persekitaran Kod Arahan",
+    "titleMs": "Cabaran Penguasaan 3.1: Persekitaran Kod Arahan",
+    "boss": true,
+    "game": "escape-room",
+    "objective": "Menguasai jenis data, pemboleh ubah, pemalar, fungsi input/output, operator perbandingan, operator logik, operator matematik tambahan dan pembaikan ralat segmen kod.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.1-b01",
+        "kind": "sort",
+        "skill": "understand",
+        "prompt": "Pintu 1 — Asingkan setiap ungkapan Python berikut mengikut jenis data nilai yang terhasil.",
+        "buckets": [
+          {
+            "id": "int",
+            "label": "int"
+          },
+          {
+            "id": "float",
+            "label": "float"
+          },
+          {
+            "id": "bool",
+            "label": "bool"
+          },
+          {
+            "id": "str",
+            "label": "str"
+          }
+        ],
+        "cards": [
+          {
+            "id": "c1",
+            "text": "25 // 4",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c2",
+            "text": "2 ** 3",
+            "bucket": "int",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c3",
+            "text": "float(12)",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c4",
+            "text": "round(9.876, 2)",
+            "bucket": "float",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c5",
+            "text": "15 >= 10 and 3 != 3",
+            "bucket": "bool",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c6",
+            "text": "not (4 == 5)",
+            "bucket": "bool",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c7",
+            "text": "\"-\".join(\" UJIAN \".strip())",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "id": "c8",
+            "text": "str(2026)",
+            "bucket": "str",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "`//` dan `**` pada integer menghasilkan `int`, `float()`/`round()` menghasilkan `float`, operator perbandingan/logik menghasilkan `bool`, dan `join()`/`str()` menghasilkan `str`."
+      },
+      {
+        "id": "f2-3.1-b02",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Pintu 2 — Susun baris kod Python untuk mengira luas permukaan bulatan menggunakan pemalar `pi = 3.142` dan jejari input pengguna, dibundarkan kepada 2 tempat perpuluhan.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "pi = 3.142"
+          },
+          {
+            "id": "s2",
+            "text": "jejari = float(input(\"Masukkan jejari bulatan (m): \"))"
+          },
+          {
+            "id": "s3",
+            "text": "luas = pi * (jejari ** 2)"
+          },
+          {
+            "id": "s4",
+            "text": "print(\"Luas bulatan ialah\", round(luas, 2), \"m persegi\")"
+          }
+        ],
+        "misconception": "mc-f2-31-io-jenis",
+        "explanation": "Tetapkan pemalar `pi`, baca dan tukar `jejari` kepada `float`, kira `luas = pi * (jejari ** 2)`, kemudian paparkan hasil bundaran `round(luas, 2)`."
+      },
+      {
+        "id": "f2-3.1-b03",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Pintu 3 — Klik baris yang menyebabkan **ralat masa larian** apabila pengguna menaip `25.00`.",
+        "lines": [
+          "DISKAUN_TETAP = 5.00",
+          "harga_barang = input(float(\"Masukkan harga: RM \"))",
+          "jumlah_bayar = harga_barang - DISKAUN_TETAP",
+          "print(\"Perlu dibayar: RM\", round(jumlah_bayar, 2))"
+        ],
+        "answer": 1,
+        "lineTraps": {
+          "2": "mc-f2-31-ralat-kod"
+        },
+        "explanation": "`float(\"Masukkan harga: RM \")` cuba menukar teks gesaan kepada nombor perpuluhan dan mencetuskan `ValueError`. Susunan yang betul ialah `float(input(\"Masukkan harga: RM \"))`."
+      },
+      {
+        "id": "f2-3.1-b04",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Pintu 4 — Klik baris yang mengandungi **ralat sintaks** pada pengecam pemboleh ubah.",
+        "lines": [
+          "bil_murid = 30",
+          "yuran seorang = 15.50",
+          "jumlah_kutipan = bil_murid * yuran_seorang",
+          "print(\"Jumlah kutipan: RM\", jumlah_kutipan)"
+        ],
+        "answer": 1,
+        "lineTraps": {
+          "0": "mc-f2-31-pengecam"
+        },
+        "explanation": "Baris ke-2 menulis `yuran seorang` dengan ruang kosong pada nama pemboleh ubah, yang melanggar syarat sintaks pengecam Python."
+      },
+      {
+        "id": "f2-3.1-b05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 5 — Berapakah bilangan aksara dalam nilai string `\"ASK T2\"`?",
+        "accept": [
+          "6"
+        ],
+        "placeholder": "Taip bilangan...",
+        "traps": [
+          {
+            "answer": "5",
+            "misconception": "mc-f2-31-jenis-data"
+          },
+          {
+            "answer": "8",
+            "misconception": "mc-f2-31-jenis-data"
+          }
+        ],
+        "explanation": "\"ASK\" (3 aksara) + ruang kosong (1 aksara) + \"T2\" (2 aksara) = 6 aksara."
+      },
+      {
+        "id": "f2-3.1-b06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 6 — Diberi `m = 29` dan `n = 6`. Apakah nilai bagi `(m // n) + (m % n)`?",
+        "accept": [
+          "9"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "5",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "9.83",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "`29 // 6 = 4` (hasil bahagi bulat) dan `29 % 6 = 5` (baki). Maka `4 + 5 = 9`."
+      },
+      {
+        "id": "f2-3.1-b07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 7 — Diberi `skor = 85` dan `hadir_penuh = False`. Apakah output bagi:\n\n`print(skor >= 80 and not hadir_penuh)`",
+        "accept": [
+          "True"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "False",
+            "misconception": "mc-f2-31-logik"
+          }
+        ],
+        "explanation": "`skor >= 80` ialah `True`, dan `not hadir_penuh` (`not False`) juga `True`. Maka `True and True` menghasilkan `True`."
+      },
+      {
+        "id": "f2-3.1-b08",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 8 — Apakah output bagi `print(2 ** 5 - 10)`?",
+        "accept": [
+          "22"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "0",
+            "misconception": "mc-f2-31-operator-math"
+          },
+          {
+            "answer": "32",
+            "misconception": "mc-f2-31-operator-math"
+          }
+        ],
+        "explanation": "`2 ** 5` dikira dahulu menghasilkan `32`, kemudian `32 - 10 = 22`."
+      },
+      {
+        "id": "f2-3.1-b09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Pintu 9 — Antara pengecam berikut, yang manakah SAH digunakan dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "markah_ujian_1"
+          },
+          {
+            "id": "b",
+            "text": "1_markah_ujian",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "c",
+            "text": "markah ujian 1",
+            "misconception": "mc-f2-31-pengecam"
+          },
+          {
+            "id": "d",
+            "text": "markah-ujian-1",
+            "misconception": "mc-f2-31-pengecam"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`markah_ujian_1` bermula dengan huruf dan hanya mengandungi huruf, digit serta garis bawah `_`."
+      },
+      {
+        "id": "f2-3.1-b10",
+        "kind": "mcq",
+        "skill": "debug",
+        "prompt": "Pintu 10 — Apakah jenis ralat sekiranya pengatur cara menulis formula `luas_segi_tiga = tapak * tinggi` (terlupa membahagi dengan 2)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ralat sintaks",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "b",
+            "text": "Ralat masa larian",
+            "misconception": "mc-f2-31-ralat-kod"
+          },
+          {
+            "id": "c",
+            "text": "Ralat logik"
+          },
+          {
+            "id": "d",
+            "text": "Ralat perkakasan",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Sintaksnya sah dan tiada gangguan masa larian, tetapi rumus matematik yang salah menyebabkan output luas tidak tepat — iaitu ralat logik."
+      },
+      {
+        "id": "f2-3.1-b11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Pintu 11 — Jika pengguna memasukkan `\"7\"` bagi `x = input(\"Nilai: \")`, apakah hasil `print(x * 3)` dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "21",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "b",
+            "text": "777"
+          },
+          {
+            "id": "c",
+            "text": "10",
+            "misconception": "mc-f2-31-io-jenis"
+          },
+          {
+            "id": "d",
+            "text": "Ralat masa larian",
+            "misconception": "mc-f2-31-ralat-kod"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Oleh sebab `x` ialah string `\"7\"` (tanpa `int()`), pendaraban string `\"7\" * 3` mengulang aksara tersebut sebanyak tiga kali menjadi `\"777\"`."
+      }
+    ]
+  }
+];

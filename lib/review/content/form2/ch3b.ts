@@ -1,0 +1,2115 @@
+import type { Checkpoint } from "@/lib/review/types";
+
+export const misconceptions: Record<string, string> = {
+  "mc-f2-32-jujukan": "Tersalah tertib aliran linear dalam struktur kawalan jujukan — Murid melakukan pengiraan atau cetakan output sebelum pemboleh ubah input diterima dan diisytiharkan mengikut aliran atas ke bawah.",
+  "mc-f2-32-pilihan": "Tersalah guna sintaks if, elif, else, titik bertindih (:) atau inden blok — Murid menggunakan 'else if' bukannya 'elif', meletakkan syarat pada pernyataan 'else', tertinggal titik bertindih (:), atau gagal menjejak cabang pertama yang bernilai True.",
+  "mc-f2-32-bersarang": "Keliru paras inden dan aliran syarat dalam pilihan bersarang Python — Murid tersilap menjajarkan inden blok 'if' dalaman sehingga pernyataan dilaksanakan pada cabang luar yang salah.",
+  "mc-f2-32-ulangan": "Tersalah kira batas fungsi range() atau syarat lelaran gelung for/while — Murid menyangka nilai henti kedua dalam range(mula, tamat) turut disertakan, terlupa range(n) bermula daripada 0, atau gagal mengemas kini pembilang dalam gelung while.",
+  "mc-f2-32-nyahpepijat": "Gagal mengesan pepijat gelung tak terhingga, inden else atau susunan syarat julat — Murid tidak menyedari ketiadaan kemas kini pembilang menghasilkan gelung tak terhingga, atau menyemak syarat julat rendah (> 500) sebelum syarat julat tinggi (> 800).",
+  "mc-f2-32-gabungan": "Tersilap menggabungkan struktur kawalan pilihan di dalam gelung ulangan — Murid meletakkan syarat penamatan atau pengumpukan bendera boolean (seperti teka = False) di luar blok pilihan yang sepatutnya."
+};
+
+export const checkpoints: Checkpoint[] = [
+  {
+    "id": "f2-3.2.1-i",
+    "code": "3.2.1(i)",
+    "title": "Struktur Kawalan Jujukan Python",
+    "titleMs": "Struktur Kawalan Jujukan Python",
+    "game": "parsons",
+    "objective": "Menghasilkan atur cara Python yang melibatkan struktur kawalan jujukan secara linear dari atas ke bawah.",
+    "draw": 8,
+    "items": [
+      {
+        "id": "f2-3.2.1-i-q01",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python berikut mengikut struktur kawalan jujukan untuk mengira luas permukaan bulatan ($\\text{Luas} = \\pi j^2$) seperti aktiviti halaman 127 buku teks.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "pi = 3.142"
+          },
+          {
+            "id": "s2",
+            "text": "j = float(input(\"Masukkan ukuran jejari bulatan (m): \"))"
+          },
+          {
+            "id": "s3",
+            "text": "luas = pi * (j ** 2)"
+          },
+          {
+            "id": "s4",
+            "text": "print(\"Luas permukaan bulatan ialah\", round(luas, 2), \"m persegi\")"
+          }
+        ],
+        "misconception": "mc-f2-32-jujukan",
+        "explanation": "Secara jujukan: tetapkan pemalar `pi`, terima input jejari `j`, kira `luas`, dan akhirnya cetak hasil yang dibundarkan."
+      },
+      {
+        "id": "f2-3.2.1-i-q02",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python untuk menukar suhu darjah Celsius kepada Fahrenheit menggunakan rumus $F = (C \\times 1.8) + 32$.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "celsius = float(input(\"Masukkan suhu dalam Celsius: \"))"
+          },
+          {
+            "id": "s2",
+            "text": "fahrenheit = (celsius * 1.8) + 32"
+          },
+          {
+            "id": "s3",
+            "text": "fahrenheit_bundar = round(fahrenheit, 1)"
+          },
+          {
+            "id": "s4",
+            "text": "print(\"Suhu dalam Fahrenheit ialah\", fahrenheit_bundar)"
+          }
+        ],
+        "misconception": "mc-f2-32-jujukan",
+        "explanation": "Setiap baris dilaksanakan mengikut tertib satu aliran linear: input `celsius` → kira `fahrenheit` → bundar → cetak."
+      },
+      {
+        "id": "f2-3.2.1-i-q03",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python untuk mengira jumlah dan purata markah bagi dua ujian bulanan.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "ujian1 = int(input(\"Masukkan markah Ujian 1: \"))"
+          },
+          {
+            "id": "s2",
+            "text": "ujian2 = int(input(\"Masukkan markah Ujian 2: \"))"
+          },
+          {
+            "id": "s3",
+            "text": "jumlah = ujian1 + ujian2"
+          },
+          {
+            "id": "s4",
+            "text": "purata = jumlah / 2"
+          },
+          {
+            "id": "s5",
+            "text": "print(\"Jumlah:\", jumlah, \"Purata:\", purata)"
+          }
+        ],
+        "misconception": "mc-f2-32-jujukan",
+        "explanation": "Kedua-dua markah perlu dibaca terlebih dahulu, diikuti pengiraan `jumlah`, pengiraan `purata`, dan paparan output."
+      },
+      {
+        "id": "f2-3.2.1-i-q04",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python untuk mengira baki wang pelanggan selepas membeli beberapa batang pen berharga RM2.50 sebatang.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "harga_sebatang = 2.50"
+          },
+          {
+            "id": "s2",
+            "text": "kuantiti = int(input(\"Masukkan bilangan pen: \"))"
+          },
+          {
+            "id": "s3",
+            "text": "wang_tunai = float(input(\"Masukkan wang dibayar: RM \"))"
+          },
+          {
+            "id": "s4",
+            "text": "baki = wang_tunai - (harga_sebatang * kuantiti)"
+          },
+          {
+            "id": "s5",
+            "text": "print(\"Baki wang anda: RM\", round(baki, 2))"
+          }
+        ],
+        "misconception": "mc-f2-32-jujukan",
+        "explanation": "Harga seunit, kuantiti dan wang tunai mesti diperoleh sebelum formula baki dikira dan dicetak."
+      },
+      {
+        "id": "f2-3.2.1-i-q05",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python untuk menukar tempoh masa dalam minit kepada jam penuh dan baki minit.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "jumlah_minit = int(input(\"Masukkan jumlah minit: \"))"
+          },
+          {
+            "id": "s2",
+            "text": "jam = jumlah_minit // 60"
+          },
+          {
+            "id": "s3",
+            "text": "baki_minit = jumlah_minit % 60"
+          },
+          {
+            "id": "s4",
+            "text": "print(jam, \"jam dan\", baki_minit, \"minit\")"
+          }
+        ],
+        "misconception": "mc-f2-32-jujukan",
+        "explanation": "Input `jumlah_minit` diterima dahulu, kemudian `// 60` mendapatkan jam penuh dan `% 60` mendapatkan baki minit sebelum dicetak."
+      },
+      {
+        "id": "f2-3.2.1-i-q06",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Bagaimanakah struktur kawalan jujukan melaksanakan pernyataan kod dalam sesebuah atur cara?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Melaksanakan arahan baris demi baris secara linear dari atas ke bawah mengikut urutan"
+          },
+          {
+            "id": "b",
+            "text": "Melompat secara rawak antara baris mengikut saiz nombor",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "Mengulang baris terakhir tanpa henti sehingga papan kekunci ditekan",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Melaksanakan baris terakhir terlebih dahulu sebelum baris pertama",
+            "misconception": "mc-f2-32-jujukan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Merujuk halaman 122 buku teks, struktur kawalan jujukan melaksanakan arahan baris demi baris mengikut satu aliran linear dari atas ke bawah."
+      },
+      {
+        "id": "f2-3.2.1-i-q07",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah yang berlaku jika baris `luas = panjang * lebar` diletakkan SEBELUM baris input `panjang` dan `lebar`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Atur cara terhenti dengan ralat masa larian (`NameError`) kerana pemboleh ubah belum ditakrifkan"
+          },
+          {
+            "id": "b",
+            "text": "Python menunggu sehingga baris bawah selesai secara automatik",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "Nilai `luas` ditetapkan kepada 1 secara lalai",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "d",
+            "text": "Tiada sebarang kesan terhadap output",
+            "misconception": "mc-f2-32-jujukan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Oleh sebab Python membaca kod dari atas ke bawah, merujuk pemboleh ubah yang belum diisytiharkan pada baris atas mencetuskan `NameError`."
+      },
+      {
+        "id": "f2-3.2.1-i-q08",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output akhir bagi atur cara jujukan berikut?\n\n```python\nx = 10\ny = x + 5\nx = 20\nprint(y)\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "15"
+          },
+          {
+            "id": "b",
+            "text": "25",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "20",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "d",
+            "text": "35",
+            "misconception": "mc-f2-32-jujukan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Semasa baris ke-2 dilaksanakan, nilai `x` ialah 10, maka `y = 15`. Perubahan `x = 20` pada baris ke-3 tidak mengubah nilai `y` yang telah dikira."
+      },
+      {
+        "id": "f2-3.2.1-i-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Antara masalah berikut, yang manakah dapat diselesaikan sepenuhnya menggunakan **struktur kawalan jujukan sahaja** tanpa struktur pilihan atau ulangan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menentukan gred A, B, C atau Gagal berdasarkan markah peperiksaan",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "b",
+            "text": "Mengira isi padu silinder apabila jejari dan tinggi dimasukkan oleh pengguna"
+          },
+          {
+            "id": "c",
+            "text": "Meminta kata laluan berulang kali sehingga kata laluan betul dimasukkan",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Memilih kadar diskaun berbeza mengikut kategori ahli atau bukan ahli",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Pengiraan terus menggunakan formula matematik tetap (input → proses → output) tidak memerlukan sebarang syarat bercabang atau gelung ulangan."
+      },
+      {
+        "id": "f2-3.2.1-i-q10",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output bagi segmen kod jujukan berikut?\n\n```python\na = 6\nb = 4\na = a + b\nb = a - b\nprint(a, b)\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "10 6"
+          },
+          {
+            "id": "b",
+            "text": "10 2",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "6 4",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "d",
+            "text": "4 6",
+            "misconception": "mc-f2-32-jujukan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Baris ke-3 menjadikan `a = 6 + 4 = 10`. Baris ke-4 menggunakan nilai terkini `a = 10`, maka `b = 10 - 4 = 6`. Output ialah `10 6`."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2.1-ii",
+    "code": "3.2.1(ii)",
+    "title": "Struktur Kawalan Pilihan Python",
+    "titleMs": "Struktur Kawalan Pilihan Python",
+    "game": "trace-predict",
+    "objective": "Menghasilkan dan menjejak atur cara Python yang melibatkan struktur kawalan pilihan tunggal (if), dwipilihan (if-else) dan pelbagai pilihan (if-elif-else).",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.2.1-ii-q01",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output apabila `markah = 72`?\n\n```python\nif markah >= 80:\n    print(\"Cemerlang\")\nelif markah >= 60:\n    print(\"Kepujian\")\nelse:\n    print(\"Lulus\")\n```",
+        "accept": [
+          "Kepujian"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "Cemerlang",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Lulus",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "`72 >= 80` ialah `False`. Cabang seterusnya `72 >= 60` ialah `True`, maka `Kepujian` dicetak dan cabang `else` dilangkau."
+      },
+      {
+        "id": "f2-3.2.1-ii-q02",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Lengkapkan kata kunci Python bagi cabang kedua struktur kawalan pelbagai pilihan:\n\n```python\nif skor >= 85:\n    gred = 'A'\n____ skor >= 70:\n    gred = 'B'\nelse:\n    gred = 'C'\n```",
+        "accept": [
+          "elif"
+        ],
+        "placeholder": "Taip kata kunci...",
+        "traps": [
+          {
+            "answer": "else if",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "elseif",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "else",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "Dalam Python, singkatan rasmi bagi 'else if' untuk struktur kawalan pelbagai pilihan ialah `elif`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q03",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output bagi segmen kod pilihan tunggal berikut apabila `suhu = 35`?\n\n```python\nif suhu > 37:\n    print(\"Demam\")\nprint(\"Selesai\")\n```",
+        "accept": [
+          "Selesai"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "Demam",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Demam Selesai",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Tiada",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "Syarat `35 > 37` ialah `False`, maka baris berinden `print(\"Demam\")` dilangkau. Baris `print(\"Selesai\")` berada di luar blok `if` (tidak berinden), jadi ia tetap dilaksanakan."
+      },
+      {
+        "id": "f2-3.2.1-ii-q04",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Berdasarkan mesin layan diri minuman RM2 (halaman 113 buku teks), apakah nilai ` mesej` jika `wang = 5`?\n\n```python\nif wang == 1:\n    mesej = \"Tidak cukup\"\nelif wang == 2:\n    mesej = \"Terima kasih\"\nelif wang == 5:\n    mesej = \"Ada baki\"\nprint(mesej)\n```",
+        "accept": [
+          "Ada baki"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "Terima kasih",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Tidak cukup",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "Apabila `wang = 5`, syarat ketiga `elif wang == 5:` bernilai `True` lalu mencetak `Ada baki`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah nilai yang dicetak apabila `nombor = 18`?\n\n```python\nif nombor % 2 == 0:\n    print(\"Genap\")\nelse:\n    print(\"Ganjil\")\n```",
+        "accept": [
+          "Genap"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "0",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Ganjil",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "`18 % 2` menghasilkan baki `0`. Oleh sebab `0 == 0` bernilai `True`, cabang `if` mencetak `Genap`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Simbol tanda baca apakah yang WAJIB ditaip pada penghujung baris `if syarat`, `elif syarat` dan `else` dalam Python?",
+        "accept": [
+          ":"
+        ],
+        "placeholder": "Taip simbol...",
+        "traps": [
+          {
+            "answer": ";",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": ".",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "Setiap kepala penyataan blok kawalan (`if`, `elif`, `else`, `for`, `while`) dalam Python mesti diakhiri dengan tanda titik bertindih (`:`)."
+      },
+      {
+        "id": "f2-3.2.1-ii-q07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Merujuk Aktiviti 3.8 buku teks, apakah kategori yang dicetak apabila `umur = 16`?\n\n```python\nif umur > 30:\n    print(\"Dewasa\")\nelif umur > 14:\n    print(\"Belia\")\nelif umur > 12:\n    print(\"Remaja\")\nelse:\n    print(\"Kanak-kanak\")\n```",
+        "accept": [
+          "Belia"
+        ],
+        "placeholder": "Taip kategori...",
+        "traps": [
+          {
+            "answer": "Remaja",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Dewasa",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "answer": "Kanak-kanak",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "explanation": "`16 > 30` ialah `False`, seterusnya `16 > 14` ialah `True`. Python mencetak `Belia` dan terus keluar daripada struktur `if-elif-else`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Merujuk Rajah 3.12 buku teks, apakah padanan yang betul antara jenis struktur kawalan pilihan dengan kenyataan Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tunggal: `if`, Dwipilihan: `if-else`, Pelbagai pilihan: `if-elif-else`"
+          },
+          {
+            "id": "b",
+            "text": "Tunggal: `if-else`, Dwipilihan: `elif`, Pelbagai pilihan: `while`",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "c",
+            "text": "Tunggal: `for`, Dwipilihan: `if`, Pelbagai pilihan: `if-else`",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Tunggal: `else`, Dwipilihan: `elif-else`, Pelbagai pilihan: `switch`",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Kenyataan `if` mempunyai satu cabang (tunggal), `if-else` mempunyai dua cabang (dwipilihan), dan `if-elif-else` mempunyai lebih daripada dua cabang (pelbagai pilihan)."
+      },
+      {
+        "id": "f2-3.2.1-ii-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Mengapakah baris `else markah < 40:` menghasilkan ralat sintaks dalam Python?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Kenyataan `else` ialah cabang lalai terakhir dan TIDAK boleh menerima sebarang ungkapan syarat"
+          },
+          {
+            "id": "b",
+            "text": "Tanda `<` tidak dibenarkan dalam struktur pilihan",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "c",
+            "text": "Perkataan `else` wajib ditulis dengan huruf besar `ELSE`",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Nombor `40` mesti diapit tanda petikan",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Kenyataan `else:` menangkap semua kes selebihnya apabila semua syarat `if` dan `elif` di atasnya bernilai `False`, maka tiada syarat ditulis selepas `else`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Bagaimanakah Python mengenal pasti pernyataan-pernyataan yang tergolong di dalam sesuatu blok `if` atau `else`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Melalui jarak inden (indentation) yang seragam pada awal baris"
+          },
+          {
+            "id": "b",
+            "text": "Melalui kurungan kerinting `{ }` seperti bahasa C",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "c",
+            "text": "Melalui kata kunci `TAMAT JIKA` pada baris akhir",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Melalui tanda koma bernoktah `;` pada hujung baris",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Python menggunakan struktur blok berasaskan inden (lazimnya 4 ruang kosong) untuk menentukan pernyataan di dalam sesuatu cabang kawalan."
+      },
+      {
+        "id": "f2-3.2.1-ii-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah nilai `yuran` selepas kod ini dilaksanakan dengan `ahli = False`?\n\n```python\nyuran = 50\nif ahli == True:\n    yuran = yuran - 15\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "50"
+          },
+          {
+            "id": "b",
+            "text": "35",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "c",
+            "text": "15",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "0",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Oleh sebab `ahli == True` bernilai `False`, penolakan diskaun tidak dilaksanakan dan `yuran` kekal `50`."
+      },
+      {
+        "id": "f2-3.2.1-ii-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam struktur `if-elif-else`, jika syarat `if` pertama dan syarat `elif` kedua KEDUA-DUANYA bernilai `True`, cabang manakah yang dilaksanakan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hanya cabang `if` yang pertama sahaja dilaksanakan"
+          },
+          {
+            "id": "b",
+            "text": "Kedua-dua cabang `if` dan `elif` dilaksanakan serentak",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "c",
+            "text": "Hanya cabang `else` dilaksanakan",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Cabang `elif` kedua sahaja dilaksanakan",
+            "misconception": "mc-f2-32-pilihan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Dalam rangkaian `if-elif-else`, sebaik sahaja satu cabang bernilai `True` ditemui dan dilaksanakan, semua cabang `elif`/`else` di bawahnya dilangkau."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2.1-iii",
+    "code": "3.2.1(iii)",
+    "title": "Struktur Kawalan Pilihan Bersarang Python",
+    "titleMs": "Struktur Kawalan Pilihan Bersarang Python",
+    "game": "parsons",
+    "objective": "Menghasilkan atur cara Python yang melibatkan struktur kawalan pilihan bersarang dalam penyelesaian masalah.",
+    "draw": 8,
+    "items": [
+      {
+        "id": "f2-3.2.1-iii-q01",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Merujuk Rajah 3.13 buku teks (membandingkan nombor `a` dan `b`), susun baris kod Python bagi struktur kawalan pilihan bersarang tersebut.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if a < b:"
+          },
+          {
+            "id": "s2",
+            "text": "    print(\"b lebih besar daripada a.\")"
+          },
+          {
+            "id": "s3",
+            "text": "else:"
+          },
+          {
+            "id": "s4",
+            "text": "    if a > b:"
+          },
+          {
+            "id": "s5",
+            "text": "        print(\"a lebih besar daripada b.\")"
+          },
+          {
+            "id": "s6",
+            "text": "    else: print(\"a dan b adalah sama.\")"
+          }
+        ],
+        "misconception": "mc-f2-32-bersarang",
+        "explanation": "Jika `a < b` palsu, aliran masuk ke blok `else:` luar yang mengandungi `if a > b:` bersarang (inden 4 ruang) dan pernyataan cetakannya (inden 8 ruang)."
+      },
+      {
+        "id": "f2-3.2.1-iii-q02",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun kod pilihan bersarang untuk menyemak kelayakan memohon lesen motosikal: pemohon mesti berumur sekurang-kurangnya 16 tahun, dan seterusnya lulus ujian komputer.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if umur >= 16:"
+          },
+          {
+            "id": "s2",
+            "text": "    if lulus_ujian == \"Ya\":"
+          },
+          {
+            "id": "s3",
+            "text": "        print(\"Layak mendapat lesen L\")"
+          },
+          {
+            "id": "s4",
+            "text": "    else: print(\"Sila duduki semula ujian komputer\")"
+          },
+          {
+            "id": "s5",
+            "text": "else:"
+          },
+          {
+            "id": "s6",
+            "text": "    print(\"Belum cukup umur 16 tahun\")"
+          }
+        ],
+        "misconception": "mc-f2-32-bersarang",
+        "explanation": "Semakan kedua `lulus_ujian == \"Ya\"` bersarang di dalam cabang benar `umur >= 16`, manakala `else:` paling luar menangani kes umur bawah 16 tahun."
+      },
+      {
+        "id": "f2-3.2.1-iii-q03",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun kod pilihan bersarang untuk menentukan bayaran tiket taman tema: pelawat warganegara mendapat harga RM15 (dewasa) atau RM8 (kanak-kanak < 12 tahun), manakala bukan warganegara RM30.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if warganegara == \"Ya\":"
+          },
+          {
+            "id": "s2",
+            "text": "    if umur < 12:"
+          },
+          {
+            "id": "s3",
+            "text": "        tiket = 8"
+          },
+          {
+            "id": "s4",
+            "text": "    else: tiket = 15"
+          },
+          {
+            "id": "s5",
+            "text": "else:"
+          },
+          {
+            "id": "s6",
+            "text": "    tiket = 30"
+          },
+          {
+            "id": "s7",
+            "text": "print(\"Harga tiket: RM\", tiket)"
+          }
+        ],
+        "misconception": "mc-f2-32-bersarang",
+        "explanation": "Syarat `umur < 12` hanya disemak bagi warganegara sahaja, kemudian harga tiket dicetak pada akhir aliran."
+      },
+      {
+        "id": "f2-3.2.1-iii-q04",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun kod pilihan bersarang untuk menyemak log masuk pengguna: semak ID pengguna dahulu, kemudian semak kata laluan.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if id_pengguna == \"admin\":"
+          },
+          {
+            "id": "s2",
+            "text": "    if kata_laluan == \"ask2026\":"
+          },
+          {
+            "id": "s3",
+            "text": "        print(\"Akses dibenarkan\")"
+          },
+          {
+            "id": "s4",
+            "text": "    else: print(\"Kata laluan salah\")"
+          },
+          {
+            "id": "s5",
+            "text": "else:"
+          },
+          {
+            "id": "s6",
+            "text": "    print(\"ID pengguna tidak wujud\")"
+          }
+        ],
+        "misconception": "mc-f2-32-bersarang",
+        "explanation": "Kata laluan hanya disemak sekiranya `id_pengguna == \"admin\"` bernilai `True`."
+      },
+      {
+        "id": "f2-3.2.1-iii-q05",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun kod pilihan bersarang untuk menentukan sama ada satu integer `n` ialah sifar, positif genap, atau positif ganjil (andaikan `n >= 0`).",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if n == 0:"
+          },
+          {
+            "id": "s2",
+            "text": "    print(\"Sifar\")"
+          },
+          {
+            "id": "s3",
+            "text": "else:"
+          },
+          {
+            "id": "s4",
+            "text": "    if n % 2 == 0:"
+          },
+          {
+            "id": "s5",
+            "text": "        print(\"Positif Genap\")"
+          },
+          {
+            "id": "s6",
+            "text": "    else: print(\"Positif Ganjil\")"
+          }
+        ],
+        "misconception": "mc-f2-32-bersarang",
+        "explanation": "Kes khas `n == 0` ditapis pada syarat luar; bagi nilai positif selebihnya, `n % 2 == 0` bersarang di dalam `else:`."
+      },
+      {
+        "id": "f2-3.2.1-iii-q06",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah maksud **struktur kawalan pilihan bersarang** mengikut halaman 136 buku teks?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Suatu struktur kawalan pilihan berada di dalam suatu struktur kawalan pilihan yang lain"
+          },
+          {
+            "id": "b",
+            "text": "Dua struktur kawalan jujukan ditulis bersebelahan tanpa syarat",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "Sebuah gelung `while` yang tidak mempunyai syarat berhenti",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Penggunaan lebih daripada satu fungsi `print()` pada baris yang sama",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Pilihan bersarang bermaksud satu blok `if` / `if-else` terbenam (nested) di dalam cabang `if` atau `else` struktur pilihan luar."
+      },
+      {
+        "id": "f2-3.2.1-iii-q07",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Apakah output bagi kod berikut apabila `markah = 85` dan `hadir = 75`?\n\n```python\nif markah >= 80:\n    if hadir >= 90:\n        print(\"Anugerah Pengetua\")\n    else:\n        print(\"Cemerlang Akademik\")\nelse:\n    print(\"Cuba Lagi\")\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anugerah Pengetua",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "b",
+            "text": "Cemerlang Akademik"
+          },
+          {
+            "id": "c",
+            "text": "Cuba Lagi",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "d",
+            "text": "Tiada output",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "answer": "b",
+        "explanation": "Syarat luar `85 >= 80` ialah `True`. Syarat dalaman `75 >= 90` ialah `False`, maka cabang `else` dalaman mencetak `Cemerlang Akademik`."
+      },
+      {
+        "id": "f2-3.2.1-iii-q08",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Berdasarkan kod pada soalan sebelumnya, apakah output apabila `markah = 68` dan `hadir = 98`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anugerah Pengetua",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "b",
+            "text": "Cemerlang Akademik",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "c",
+            "text": "Cuba Lagi"
+          },
+          {
+            "id": "d",
+            "text": "Ralat inden",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Syarat luar `68 >= 80` bernilai `False`, jadi keseluruhan blok dalaman dilangkau terus ke `else:` luar yang mencetak `Cuba Lagi`."
+      },
+      {
+        "id": "f2-3.2.1-iii-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Berapakah jarak inden lazim (dalam bilangan ruang kosong) bagi pernyataan cetakan yang berada di dalam `if` kedua (paras dalaman) struktur pilihan bersarang?",
+        "options": [
+          {
+            "id": "a",
+            "text": "0 ruang kosong",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "b",
+            "text": "4 ruang kosong (sama dengan paras pertama)",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "c",
+            "text": "8 ruang kosong (dua aras inden Masuk)"
+          },
+          {
+            "id": "d",
+            "text": "Bebas berubah-ubah pada setiap baris",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "answer": "c",
+        "explanation": "Blok luar diinden 4 ruang kosong, manakala pernyataan di dalam blok `if` bersarang diinden satu aras lagi iaitu 8 ruang kosong."
+      },
+      {
+        "id": "f2-3.2.1-iii-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Gabungan syarat bersarang `if a > 0:` diikuti `if b > 0:` di dalamnya adalah setara dengan ungkapan tunggal manakah?",
+        "options": [
+          {
+            "id": "a",
+            "text": "if a > 0 and b > 0:"
+          },
+          {
+            "id": "b",
+            "text": "if a > 0 or b > 0:",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "c",
+            "text": "if not (a > 0 and b > 0):",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "id": "d",
+            "text": "if a == b:",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Pernyataan di dalam `if` kedua hanya tercapai jika `a > 0` benar DAN `b > 0` juga benar, setara dengan `a > 0 and b > 0`."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2.1-iv",
+    "code": "3.2.1(iv)",
+    "title": "Struktur Kawalan Ulangan Python",
+    "titleMs": "Struktur Kawalan Ulangan Python",
+    "game": "trace-predict",
+    "objective": "Menghasilkan dan menjejak atur cara Python yang melibatkan gelung for, fungsi range() dan gelung while.",
+    "draw": 10,
+    "items": [
+      {
+        "id": "f2-3.2.1-iv-q01",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Merujuk Cabar Diri Anda halaman 146 buku teks: apakah nombor TERAKHIR yang dijana oleh fungsi `range(10)`?",
+        "accept": [
+          "9"
+        ],
+        "placeholder": "Taip nombor terakhir...",
+        "traps": [
+          {
+            "answer": "1",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "10",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`range(10)` menjana jujukan 10 integer bermula daripada `0` hingga `9` (nilai parameter henti `10` tidak termasuk)."
+      },
+      {
+        "id": "f2-3.2.1-iv-q02",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Merujuk Cabar Diri Anda halaman 146: apakah nombor PERTAMA dan nombor TERAKHIR yang dijana oleh `range(5, 16)`? (Pisahkan dengan satu ruang kosong, contoh: `5 16`)",
+        "accept": [
+          "5 15"
+        ],
+        "placeholder": "Contoh: 5 15",
+        "traps": [
+          {
+            "answer": "5 16",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "6 15",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`range(5, 16)` bermula pada `5` dan berhenti satu langkah sebelum `16`, iaitu pada `15`."
+      },
+      {
+        "id": "f2-3.2.1-iv-q03",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Berapakah bilangan nombor yang dijana oleh `range(0, 30, 5)` (iaitu `0, 5, 10, ...`)?",
+        "accept": [
+          "6"
+        ],
+        "placeholder": "Taip bilangan lelaran...",
+        "traps": [
+          {
+            "answer": "5",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "7",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "Nombor yang dijana ialah `0, 5, 10, 15, 20, 25` (`30` tidak termasuk), iaitu sebanyak `6` nombor."
+      },
+      {
+        "id": "f2-3.2.1-iv-q04",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah nombor TERAKHIR yang dicetak oleh gelung menurun `for i in range(5, -1, -1): print(i)`?",
+        "accept": [
+          "0"
+        ],
+        "placeholder": "Taip nombor...",
+        "traps": [
+          {
+            "answer": "1",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "-1",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`range(5, -1, -1)` mengira menurun `5, 4, 3, 2, 1, 0` dan berhenti sebelum nilai henti `-1`."
+      },
+      {
+        "id": "f2-3.2.1-iv-q05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah output akhir bagi segmen kod `for` berikut?\n\n```python\njumlah = 0\nfor n in [2, 4, 6, 8]:\n    jumlah = jumlah + n\nprint(jumlah)\n```",
+        "accept": [
+          "20"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "8",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "12",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "Gelung `for` menjumlahkan setiap elemen dalam senarai: `2 + 4 + 6 + 8 = 20`."
+      },
+      {
+        "id": "f2-3.2.1-iv-q06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Berapa kalikah perkataan `Tahniah` dicetak oleh gelung `while` berikut?\n\n```python\nkira = 1\nwhile kira <= 5:\n    print(\"Tahniah\")\n    kira = kira + 1\n```",
+        "accept": [
+          "5"
+        ],
+        "placeholder": "Taip bilangan...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "6",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`kira` mengambil nilai `1, 2, 3, 4, 5` (5 lelaran). Apabila `kira` menjadi `6`, syarat `6 <= 5` menjadi `False` lalu gelung berhenti."
+      },
+      {
+        "id": "f2-3.2.1-iv-q07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Apakah nilai akhir `x` yang dicetak selepas gelung `while` ini tamat?\n\n```python\nx = 3\nwhile x < 20:\n    x = x * 2\nprint(x)\n```",
+        "accept": [
+          "24"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "12",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "18",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "20",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "Jejak nilai `x`: `3 → 6 → 12 → 24`. Apabila `x = 24`, syarat `24 < 20` menjadi `False` dan `24` dicetak."
+      },
+      {
+        "id": "f2-3.2.1-iv-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Merujuk Rajah 3.14 buku teks, apakah perbezaan utama antara gelung `for` dengan gelung `while`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gelung `for` dikawal dengan bilangan lelaran yang diketahui, manakala gelung `while` dikawal dengan keadaan yang bilangan lelarannya tidak diketahui"
+          },
+          {
+            "id": "b",
+            "text": "Gelung `for` hanya boleh mencetak teks, manakala gelung `while` hanya mengira nombor",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "Gelung `while` tidak menggunakan titik bertindih `:` pada hujung syarat",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Gelung `for` sentiasa menghasilkan gelung tak terhingga",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Struktur `for` sesuai apabila bilangan pusingan (lelaran) ditetapkan, manakala `while` berulang berdasarkan syarat boolean sehingga syarat menjadi palsu."
+      },
+      {
+        "id": "f2-3.2.1-iv-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam pengaturcaraan, apakah istilah bagi **setiap satu pusingan ulangan** yang dilaksanakan di dalam sesuatu gelung?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Lelaran (iteration)"
+          },
+          {
+            "id": "b",
+            "text": "Pengecam (identifier)",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "Pemalar (constant)",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Pepijat (bug)",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Bahagian kod yang berulang dipanggil gelung (loop), manakala setiap pusingan ulangan yang dilaksanakan disebut lelaran (iteration)."
+      },
+      {
+        "id": "f2-3.2.1-iv-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Untuk menjana sifir darab daripada `1 × n` hingga `12 × n` (Aktiviti 3.10 buku teks), kepala gelung `for` manakah yang paling tepat?",
+        "options": [
+          {
+            "id": "a",
+            "text": "for i in range(1, 13):"
+          },
+          {
+            "id": "b",
+            "text": "for i in range(1, 12):",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "for i in range(12):",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "for i in range(0, 12):",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`range(1, 13)` menjana integer `1` hingga `12` dengan tepat kerana nilai parameter henti `13` tidak disertakan."
+      },
+      {
+        "id": "f2-3.2.1-iv-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah kekunci pintasan papan kekunci dalam IDLE Python untuk menghentikan **gelung tak terhingga** secara paksa (Amali Komputer 3.3)?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ctrl + C"
+          },
+          {
+            "id": "b",
+            "text": "Ctrl + V",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "Ctrl + S",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Alt + Tab",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Menekan `Ctrl + C` mencetuskan `KeyboardInterrupt` untuk menghentikan pelaksanaan gelung tak terhingga dalam IDLE Python."
+      },
+      {
+        "id": "f2-3.2.1-iv-q12",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Berapa kalikah badan gelung `while` dilaksanakan bagi kod berikut?\n\n```python\nbil = 10\nwhile bil < 5:\n    print(bil)\n    bil = bil + 1\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "0 kali (tidak dilaksanakan langsung)"
+          },
+          {
+            "id": "b",
+            "text": "1 kali",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "5 kali",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "Tak terhingga",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Gelung `while` ialah gelung praujian (pretest): syarat `10 < 5` diuji pada permulaan dan terus bernilai `False`, maka badan gelung langsung tidak dimasuki."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2.2",
+    "code": "3.2.2",
+    "title": "Menguji & Membaiki Ralat Kod Arahan",
+    "titleMs": "Menguji & Membaiki Ralat Kod Arahan",
+    "game": "bug-hunt",
+    "objective": "Menguji atur cara serta mengesan dan membaiki ralat sintaks, ralat masa larian dan ralat logik pada kod arahan Python.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.2.2-q01",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Merujuk Contoh 3.28 buku teks (Program Jualan Amal), klik baris yang mencetuskan **ralat masa larian** `ValueError: could not convert string to float`.",
+        "lines": [
+          "buah = input(float(\"Masukkan jualan buah: RM \"))",
+          "minuman = float(input(\"Masukkan jualan minuman: RM \"))",
+          "jum_jualan = buah + minuman",
+          "print(\"Jumlah jualan: RM\", round(jum_jualan, 2))"
+        ],
+        "answer": 0,
+        "lineTraps": {
+          "1": "mc-f2-32-nyahpepijat"
+        },
+        "explanation": "Pada baris pertama, `float(...)` diletakkan di dalam `input(...)` dan cuba menukar rentetan gesaan kepada nombor perpuluhan. Ia wajib ditulis `float(input(...))` seperti baris ke-2."
+      },
+      {
+        "id": "f2-3.2.2-q02",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Merujuk Contoh 3.28 (komisen 8% untuk jualan > RM800, komisen 5% untuk jualan > RM500), jualan RM900 tersilap mendapat 5% (**ralat logik**). Klik baris syarat yang tersalah susun.",
+        "lines": [
+          "jum_jualan = 900",
+          "if jum_jualan > 500:",
+          "    komisen = 0.05",
+          "elif jum_jualan > 800:",
+          "    komisen = 0.08",
+          "else:",
+          "    komisen = 0"
+        ],
+        "answer": 1,
+        "lineTraps": {
+          "5": "mc-f2-32-pilihan"
+        },
+        "explanation": "Oleh sebab `900 > 500` disemak dahulu pada baris ke-2 dan bernilai `True`, syarat `> 800` tidak pernah dicapai. Syarat `jum_jualan > 800` mesti disemak terlebih dahulu."
+      },
+      {
+        "id": "f2-3.2.2-q03",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mempunyai **ralat sintaks** kerana ketiadaan tanda titik bertindih (`:`).",
+        "lines": [
+          "markah = 45",
+          "if markah >= 40:",
+          "    print(\"Lulus\")",
+          "else",
+          "    print(\"Gagal\")"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "1": "mc-f2-32-pilihan"
+        },
+        "explanation": "Kenyataan `else` pada baris ke-4 tidak mempunyai tanda titik bertindih (`else:`), menyebabkan ralat sintaks."
+      },
+      {
+        "id": "f2-3.2.2-q04",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang menyebabkan **gelung tak terhingga** kerana pembilang dikemas kini di luar blok gelung `while` (salah inden).",
+        "lines": [
+          "pembilang = 1",
+          "while pembilang <= 5:",
+          "    print(\"Pusingan\", pembilang)",
+          "pembilang = pembilang + 1"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "1": "mc-f2-32-ulangan"
+        },
+        "explanation": "Baris ke-4 tidak diinden ke dalam blok `while`, maka `pembilang` kekal `1` selama-lamanya dan menghasilkan gelung tak terhingga."
+      },
+      {
+        "id": "f2-3.2.2-q05",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mempunyai **ralat sintaks** kerana terlupa menutup kurungan `)` pada fungsi `int(input(...))`.",
+        "lines": [
+          "sifir = int(input(\"Masukkan nombor sifir: \")",
+          "for i in range(1, 13):",
+          "    hasil = i * sifir",
+          "    print(i, \"x\", sifir, \"=\", hasil)"
+        ],
+        "answer": 0,
+        "lineTraps": {
+          "1": "mc-f2-32-ulangan"
+        },
+        "explanation": "Baris pertama membuka dua kurungan `int(input(` tetapi hanya menutup satu kurungan `)`. Kurungan penutup kedua wajib ditambah."
+      },
+      {
+        "id": "f2-3.2.2-q06",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Atur cara ini ingin mencetak integer `1` hingga `5` termasuk `5`, tetapi ia berhenti pada `4` (**ralat logik**). Klik baris yang perlu dibaiki.",
+        "lines": [
+          "jumlah = 0",
+          "for nom in range(1, 5):",
+          "    print(nom)",
+          "    jumlah = jumlah + nom"
+        ],
+        "answer": 1,
+        "lineTraps": {
+          "3": "mc-f2-32-ulangan"
+        },
+        "explanation": "`range(1, 5)` hanya menjana `1, 2, 3, 4`. Untuk menyertakan `5`, ia perlu ditulis `range(1, 6)`."
+      },
+      {
+        "id": "f2-3.2.2-q07",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Klik baris yang mempunyai **ralat sintaks** kerana inden kenyataan `else:` tidak sejajar dengan `if`.",
+        "lines": [
+          "umur = 15",
+          "if umur >= 13:",
+          "    print(\"Sekolah Menengah\")",
+          "  else:",
+          "    print(\"Sekolah Rendah\")"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "2": "mc-f2-32-pilihan"
+        },
+        "explanation": "Merujuk TIP halaman 150 buku teks, inden kenyataan `else:` yang salah (tidak sejajar pada lajur yang sama dengan `if`) menghasilkan `IndentationError`."
+      },
+      {
+        "id": "f2-3.2.2-q08",
+        "kind": "mcq",
+        "skill": "debug",
+        "prompt": "Merujuk halaman 150 buku teks, apakah istilah bagi ralat dalam atur cara dan proses mencari serta menghapuskannya?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ralat dirujuk sebagai pepijat (bug), dan proses membaikinya dipanggil penyahpepijat (debugging)"
+          },
+          {
+            "id": "b",
+            "text": "Ralat dirujuk sebagai lelaran, dan proses membaikinya dipanggil pengitlakan",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "c",
+            "text": "Ralat dirujuk sebagai pemalar, dan proses membaikinya dipanggil umpukan",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "d",
+            "text": "Ralat dirujuk sebagai pengecam, dan proses membaikinya dipanggil kompilasi",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Kesilapan dalam kod atur cara digelar pepijat (bug), manakala proses mengesan dan membaikinya dipanggil penyahpepijat (debugging)."
+      },
+      {
+        "id": "f2-3.2.2-q09",
+        "kind": "mcq",
+        "skill": "debug",
+        "prompt": "Dalam Contoh 3.28 (ketua bersama 5 orang rakan menjalankan jualan amal), mengapakah rumus `ind_komisen = jum_komisen / 5` menghasilkan **ralat logik**?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Jumlah ahli pasukan termasuk ketua ialah 6 orang, maka jumlah komisen sepatutnya dibahagi dengan 6"
+          },
+          {
+            "id": "b",
+            "text": "Simbol `/` tidak boleh digunakan untuk nombor perpuluhan dalam Python",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "c",
+            "text": "Pembahagian dengan 5 mencetuskan `ZeroDivisionError`",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "d",
+            "text": "Pemboleh ubah tidak boleh mengandungi garis bawah `_`",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Ketua (1 orang) + 5 orang rakan = 6 orang ahli pasukan. Membahagi dengan 5 menghasilkan komisen individu yang salah (ralat logik)."
+      },
+      {
+        "id": "f2-3.2.2-q10",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Apakah perubahan utama yang menukarkan satu `gelung_tak_terhingga.py` kepada `gelung_terhingga.py` dalam Amali Komputer 3.3?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menambah pernyataan kemas kini pemboleh ubah kawalan di dalam gelung supaya syarat `while` akhirnya menjadi `False`"
+          },
+          {
+            "id": "b",
+            "text": "Menukar semua fungsi `print()` kepada `input()`",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "c",
+            "text": "Memadamkan tanda titik bertindih `:` pada baris `while`",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Menukarkan syarat `while` kepada `while True:`",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Gelung `while` memerlukan kemas kini syarat/pembilang di dalam badan gelung agar ia berhenti apabila mencapai syarat penamatan."
+      },
+      {
+        "id": "f2-3.2.2-q11",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Mengapakah pengujian atur cara wajib dilakukan setiap kali baris kod ditulis, diubah atau dipadamkan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Bagi memastikan atur cara bebas daripada pepijat dan masih bertindak tepat sebagaimana yang diharapkan"
+          },
+          {
+            "id": "b",
+            "text": "Supaya saiz fail `.py` menjadi lebih besar di dalam folder",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "c",
+            "text": "Kerana Python memadamkan kod secara automatik jika tidak diuji",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "d",
+            "text": "Untuk menukarkan kod Python kepada bahasa mesin secara manual",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Setiap pengubahsuaian kod berisiko memperkenalkan ralat sintaks, masa larian atau logik baharu, maka pengujian berterusan memastikan kualiti output."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2.3",
+    "code": "3.2.3",
+    "title": "Gabungan Pelbagai Struktur Kawalan Python",
+    "titleMs": "Gabungan Pelbagai Struktur Kawalan Python",
+    "game": "code-complete",
+    "objective": "Menghasilkan atur cara Python yang dinamik dan interaktif dengan menggabungkan struktur kawalan jujukan, pilihan, pilihan bersarang dan ulangan.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.2.3-q01",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Merujuk Contoh 3.29 buku teks (permainan meneka nombor Yoke Lian), lengkapkan nilai boolean untuk menghentikan gelung `while teka == True:` sebaik sahaja pengguna meneka nombor rahsia dengan betul:\n\n```python\nif rahsia == nombor:\n    teka = ____\n```",
+        "accept": [
+          "False"
+        ],
+        "placeholder": "True atau False",
+        "traps": [
+          {
+            "answer": "0",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "answer": "True",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "explanation": "Menetapkan `teka = False` menyebabkan syarat `while teka == True:` bernilai palsu pada semakan seterusnya lalu menamatkan permainan."
+      },
+      {
+        "id": "f2-3.2.3-q02",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Dalam Contoh 3.29, setelah tekaan betul, atur cara memaparkan `\"Syabas!\"` sebanyak 5 kali menggunakan `for i in range(____):`. Apakah integer yang perlu diisi?",
+        "accept": [
+          "5"
+        ],
+        "placeholder": "Taip integer...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "6",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`range(5)` menjana `0, 1, 2, 3, 4` iaitu tepat 5 lelaran untuk mencetak `Syabas!` sebanyak lima kali."
+      },
+      {
+        "id": "f2-3.2.3-q03",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Jejak output akhir `bil_genap` bagi gabungan gelung `for` dan pilihan `if` berikut:\n\n```python\nbil_genap = 0\nfor n in range(1, 8):\n    if n % 2 == 0:\n        bil_genap = bil_genap + 1\nprint(bil_genap)\n```",
+        "accept": [
+          "3"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "7",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "answer": "12",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "explanation": "`range(1, 8)` menguji `1, 2, 3, 4, 5, 6, 7`. Nombor genap di dalamnya ialah `2, 4, 6` iaitu sebanyak `3` nombor."
+      },
+      {
+        "id": "f2-3.2.3-q04",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Jejak nilai `jumlah` yang dicetak oleh kod gabungan berikut:\n\n```python\njumlah = 0\nfor x in [10, -5, 20, -3, 15]:\n    if x > 0:\n        jumlah = jumlah + x\nprint(jumlah)\n```",
+        "accept": [
+          "45"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "3",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "answer": "37",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "explanation": "Syarat `if x > 0:` hanya memilih nombor positif `10, 20, 15`. Hasil tambahnya ialah `10 + 20 + 15 = 45`."
+      },
+      {
+        "id": "f2-3.2.3-q05",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Dalam atur cara kuiz matematik 5 soalan (halaman 165 buku teks), setiap jawapan betul menambah 20 markah:\n\n```python\nskor = 0\nfor s in range(1, 6):\n    # pengguna menjawab betul bagi 4 daripada 5 soalan\n``` \nBerapakah nilai akhir `skor` jika murid menjawab **4 soalan betul** dan **1 salah**?",
+        "accept": [
+          "80"
+        ],
+        "placeholder": "Taip markah...",
+        "traps": [
+          {
+            "answer": "4",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "answer": "100",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "explanation": "Cawangan `if jawapan == betul:` menambah 20 markah sebanyak 4 kali (`4 × 20 = 80`)."
+      },
+      {
+        "id": "f2-3.2.3-q06",
+        "kind": "input",
+        "skill": "apply",
+        "prompt": "Apakah output yang dicetak oleh segmen kod berikut?\n\n```python\nkira_a = 0\nfor huruf in \"MALAYSIA\":\n    if huruf == \"A\":\n        kira_a = kira_a + 1\nprint(kira_a)\n```",
+        "accept": [
+          "3"
+        ],
+        "placeholder": "Taip bilangan...",
+        "traps": [
+          {
+            "answer": "2",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "answer": "8",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "explanation": "Gelung `for` menyemak setiap aksara dalam `\"MALAYSIA\"` dan mengira aksara `\"A\"`, iaitu sebanyak `3` kali."
+      },
+      {
+        "id": "f2-3.2.3-q07",
+        "kind": "mcq",
+        "skill": "analyse",
+        "prompt": "Merujuk Rajah 3.16 buku teks, apakah tujuan utama menggabungkan pelbagai struktur kawalan dalam sesebuah atur cara?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Menghasilkan atur cara yang lebih dinamik, kompleks, interaktif dan berupaya melakukan pelbagai fungsi"
+          },
+          {
+            "id": "b",
+            "text": "Mengelakkan penggunaan sebarang pemboleh ubah dalam ingatan komputer",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "id": "c",
+            "text": "Menghadkan atur cara supaya hanya mempunyai satu fungsi stereotaip sahaja",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "id": "d",
+            "text": "Menggantikan keperluan menguji atur cara",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Penggabungan jujukan, pilihan, pilihan bersarang dan ulangan menjadikan aplikasi dunia sebenar lebih dinamik, menarik dan pelbagai fungsi."
+      },
+      {
+        "id": "f2-3.2.3-q08",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam permainan meneka nombor Contoh 3.29, struktur kawalan manakah yang digunakan bersama-sama?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Jujukan, gelung `while` (ulangan meneka), pilihan `if-elif` (banding tekaan) dan gelung `for` (papar 'Syabas!' 5 kali)"
+          },
+          {
+            "id": "b",
+            "text": "Struktur kawalan jujukan semata-mata tanpa sebarang syarat",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "Hanya satu penyataan `if` tunggal tanpa gelung",
+            "misconception": "mc-f2-32-pilihan"
+          },
+          {
+            "id": "d",
+            "text": "Hanya operator penukaran nombor perlapanan",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Contoh 3.29 menggabungkan pengisytiharan jujukan, gelung `while` untuk meneka sehingga betul, struktur pilihan untuk memberi petunjuk lebih besar/kecil, dan gelung `for` untuk mencetak 'Syabas!' 5 kali."
+      },
+      {
+        "id": "f2-3.2.3-q09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Dalam Amali Komputer 3.6 (`main_tekaan.py`), mengapakah syarat ulangan digabungkan dengan semakan bilangan peluang meneka?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Supaya permainan berhenti sama ada apabila tekaan betul ATAU apabila bilangan cubaan pemain telah habis"
+          },
+          {
+            "id": "b",
+            "text": "Supaya pemain terperangkap dalam gelung tak terhingga",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "Supaya jawapan rahsia berubah menjadi ralat masa larian",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "id": "d",
+            "text": "Supaya fungsi `input()` tidak diperlukan langsung",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Menggabungkan syarat peluang cubaan dengan `if-else` di dalam `while` mengawal aliran permainan secara adil dan terhingga."
+      },
+      {
+        "id": "f2-3.2.3-q10",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python bagi permainan ringkas meneka nombor rahsia `49` sehingga pengguna memasukkan tekaan yang tepat.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "rahsia = 49"
+          },
+          {
+            "id": "s2",
+            "text": "teka = True"
+          },
+          {
+            "id": "s3",
+            "text": "while teka == True:"
+          },
+          {
+            "id": "s4",
+            "text": "    nombor = int(input(\"Masukkan tekaan: \"))"
+          },
+          {
+            "id": "s5",
+            "text": "    if nombor == rahsia:"
+          },
+          {
+            "id": "s6",
+            "text": "        print(\"Syabas! Tekaan tepat.\")"
+          },
+          {
+            "id": "s7",
+            "text": "        teka = False"
+          },
+          {
+            "id": "s8",
+            "text": "    else:"
+          },
+          {
+            "id": "s9",
+            "text": "        print(\"Cuba lagi!\")"
+          }
+        ],
+        "misconception": "mc-f2-32-gabungan",
+        "explanation": "Pemalar `rahsia` dan bendera `teka = True` ditetapkan di luar gelung; di dalam `while`, input dibaca dan disemak menggunakan `if-else` untuk mengemas kini `teka = False` apabila tepat."
+      },
+      {
+        "id": "f2-3.2.3-q11",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Susun baris kod Python untuk membaca markah 5 orang murid menggunakan gelung `for` dan mengira berapa orang yang lulus (`>= 40`).",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "bil_lulus = 0"
+          },
+          {
+            "id": "s2",
+            "text": "for i in range(1, 6):"
+          },
+          {
+            "id": "s3",
+            "text": "    markah = int(input(\"Masukkan markah murid: \"))"
+          },
+          {
+            "id": "s4",
+            "text": "    if markah >= 40:"
+          },
+          {
+            "id": "s5",
+            "text": "        bil_lulus = bil_lulus + 1"
+          },
+          {
+            "id": "s6",
+            "text": "print(\"Bilangan murid lulus:\", bil_lulus)"
+          }
+        ],
+        "misconception": "mc-f2-32-gabungan",
+        "explanation": "`bil_lulus` disifarkan sebelum gelung, `for i in range(1, 6):` mengulang 5 kali dengan semakan `if markah >= 40:` di dalamnya, dan jumlah akhir dicetak di luar gelung."
+      }
+    ]
+  },
+  {
+    "id": "f2-3.2",
+    "code": "3.2",
+    "title": "Cabaran Penguasaan Bab 3: Struktur Kod Arahan",
+    "titleMs": "Cabaran Penguasaan Bab 3: Struktur Kod Arahan",
+    "boss": true,
+    "game": "escape-room",
+    "objective": "Menguasai keseluruhan struktur kod arahan Python merangkumi jujukan, pilihan, pilihan bersarang, ulangan, penyahpepijatan dan gabungan pelbagai struktur kawalan.",
+    "draw": 9,
+    "items": [
+      {
+        "id": "f2-3.2-b01",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Pintu 1 — Susun kod Python Program Jualan Amal (Contoh 3.28 yang telah dibaiki) untuk menentukan kadar komisen berdasarkan `jum_jualan`.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "if jum_jualan > 800:"
+          },
+          {
+            "id": "s2",
+            "text": "    komisen = 0.08"
+          },
+          {
+            "id": "s3",
+            "text": "elif jum_jualan > 500:"
+          },
+          {
+            "id": "s4",
+            "text": "    komisen = 0.05"
+          },
+          {
+            "id": "s5",
+            "text": "else:"
+          },
+          {
+            "id": "s6",
+            "text": "    komisen = 0"
+          },
+          {
+            "id": "s7",
+            "text": "jum_komisen = jum_jualan * komisen"
+          }
+        ],
+        "misconception": "mc-f2-32-nyahpepijat",
+        "explanation": "Syarat tertinggi `> 800` disemak dahulu, diikuti `elif jum_jualan > 500:`, kemudian `else: komisen = 0`, sebelum `jum_komisen` dikira."
+      },
+      {
+        "id": "f2-3.2-b02",
+        "kind": "order",
+        "skill": "apply",
+        "prompt": "Pintu 2 — Susun atur cara gabungan untuk menjumlahkan hanya nombor ganjil daripada `1` hingga `9`.",
+        "steps": [
+          {
+            "id": "s1",
+            "text": "hasil_tambah = 0"
+          },
+          {
+            "id": "s2",
+            "text": "for n in range(1, 10):"
+          },
+          {
+            "id": "s3",
+            "text": "    if n % 2 != 0:"
+          },
+          {
+            "id": "s4",
+            "text": "        hasil_tambah = hasil_tambah + n"
+          },
+          {
+            "id": "s5",
+            "text": "print(\"Jumlah ganjil:\", hasil_tambah)"
+          }
+        ],
+        "misconception": "mc-f2-32-gabungan",
+        "explanation": "`range(1, 10)` menguji 1 hingga 9; `if n % 2 != 0:` memilih nombor ganjil untuk ditambah ke dalam `hasil_tambah`, kemudian mencetaknya selepas gelung tamat."
+      },
+      {
+        "id": "f2-3.2-b03",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Pintu 3 — Klik baris yang mengandungi **ralat masa larian** (`NameError`) kerana kesalahan ejaan pemboleh ubah seperti dalam Contoh 3.28 buku teks.",
+        "lines": [
+          "buah = 300.0",
+          "minuman = 250.0",
+          "jum_jualan = buah + minuman",
+          "print(\"Jumlah jualan: RM\", round(jumjualan, 2))"
+        ],
+        "answer": 3,
+        "lineTraps": {
+          "2": "mc-f2-32-nyahpepijat"
+        },
+        "explanation": "Pemboleh ubah diisytiharkan sebagai `jum_jualan`, tetapi baris ke-4 menulis `jumjualan` tanpa garis bawah lalu mencetuskan `NameError`."
+      },
+      {
+        "id": "f2-3.2-b04",
+        "kind": "bug",
+        "skill": "debug",
+        "prompt": "Pintu 4 — Klik baris yang menyebabkan `print(\"Tamat kiraan\")` dicetak berulang kali pada setiap lelaran dan bukannya sekali sahaja pada akhir atur cara (**ralat logik inden**).",
+        "lines": [
+          "for k in range(1, 4):",
+          "    print(\"Langkah\", k)",
+          "    print(\"Tamat kiraan\")"
+        ],
+        "answer": 2,
+        "lineTraps": {
+          "0": "mc-f2-32-ulangan"
+        },
+        "explanation": "Baris `print(\"Tamat kiraan\")` terinden di dalam blok `for`, menyebabkannya berulang 3 kali. Ia perlu diletakkan tanpa inden pada permulaan baris."
+      },
+      {
+        "id": "f2-3.2-b05",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 5 — Apakah nilai akhir `jumlah` bagi kod berikut?\n\n```python\njumlah = 0\nfor i in range(2, 9, 2):\n    jumlah = jumlah + i\nprint(jumlah)\n```",
+        "accept": [
+          "20"
+        ],
+        "placeholder": "Taip nilai...",
+        "traps": [
+          {
+            "answer": "12",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "30",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "`range(2, 9, 2)` menjana `2, 4, 6, 8` (`9` tidak termasuk). Hasil tambahnya ialah `2 + 4 + 6 + 8 = 20`."
+      },
+      {
+        "id": "f2-3.2-b06",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 6 — Apakah output bagi pilihan bersarang ini apabila `a = 12` dan `b = 12`?\n\n```python\nif a < b:\n    print(\"Kecil\")\nelse:\n    if a > b:\n        print(\"Besar\")\n    else:\n        print(\"Sama\")\n```",
+        "accept": [
+          "Sama"
+        ],
+        "placeholder": "Taip output...",
+        "traps": [
+          {
+            "answer": "Kecil",
+            "misconception": "mc-f2-32-bersarang"
+          },
+          {
+            "answer": "Besar",
+            "misconception": "mc-f2-32-bersarang"
+          }
+        ],
+        "explanation": "`12 < 12` ialah `False` dan `12 > 12` juga `False`, maka aliran sampai ke `else:` dalaman dan mencetak `Sama`."
+      },
+      {
+        "id": "f2-3.2-b07",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 7 — Berapa kalikah gelung `while` ini berulang sebelum berhenti?\n\n```python\nn = 16\nwhile n > 1:\n    n = n // 2\n```",
+        "accept": [
+          "4"
+        ],
+        "placeholder": "Taip bilangan lelaran...",
+        "traps": [
+          {
+            "answer": "3",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "5",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "answer": "8",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "explanation": "Jejak nilai `n`: `16 → 8` (1), `8 → 4` (2), `4 → 2` (3), `2 → 1` (4). Apabila `n = 1`, syarat `1 > 1` palsu lalu berhenti selepas `4` lelaran."
+      },
+      {
+        "id": "f2-3.2-b08",
+        "kind": "input",
+        "skill": "trace",
+        "prompt": "Pintu 8 — Dalam Contoh 3.28 yang telah dibaiki, jika `jum_jualan = 900` (`komisen = 0.08`) dibahagikan sama rata kepada `6` orang ahli pasukan, berapakah komisen individu (RM) bagi setiap ahli?",
+        "accept": [
+          "12",
+          "12.0"
+        ],
+        "placeholder": "Taip nilai RM...",
+        "traps": [
+          {
+            "answer": "9",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "answer": "72",
+            "misconception": "mc-f2-32-nyahpepijat"
+          },
+          {
+            "answer": "14.4",
+            "misconception": "mc-f2-32-nyahpepijat"
+          }
+        ],
+        "explanation": "`jum_komisen = 900 * 0.08 = 72`. Dibahagikan kepada 6 orang ahli (`72 / 6`), setiap ahli menerima RM `12`."
+      },
+      {
+        "id": "f2-3.2-b09",
+        "kind": "mcq",
+        "skill": "understand",
+        "prompt": "Pintu 9 — Senarai nombor manakah yang dijana oleh `range(10, 0, -3)`?",
+        "options": [
+          {
+            "id": "a",
+            "text": "10, 7, 4, 1"
+          },
+          {
+            "id": "b",
+            "text": "10, 7, 4, 1, 0",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "c",
+            "text": "10, 9, 8, 7",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "7, 4, 1, -2",
+            "misconception": "mc-f2-32-ulangan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Bermula pada `10` dengan langkah `-3`: `10, 7, 4, 1`. Langkah seterusnya `-2` tidak disertakan kerana telah melepasi batas henti `0`."
+      },
+      {
+        "id": "f2-3.2-b10",
+        "kind": "mcq",
+        "skill": "analyse",
+        "prompt": "Pintu 10 — Struktur kawalan manakah paling sesuai untuk meminta pengguna memasukkan nombor PIN ATM sehingga PIN yang betul dimasukkan?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gabungan gelung `while` dan struktur pilihan `if-else`"
+          },
+          {
+            "id": "b",
+            "text": "Struktur kawalan jujukan sahaja",
+            "misconception": "mc-f2-32-jujukan"
+          },
+          {
+            "id": "c",
+            "text": "Satu pernyataan `print()` tunggal",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "id": "d",
+            "text": "Pengisytiharan pemalar sahaja",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "Bilangan cubaan pengguna tidak diketahui lebih awal, maka gelung `while` digabungkan dengan semakan `if-else` pada PIN yang dimasukkan."
+      },
+      {
+        "id": "f2-3.2-b11",
+        "kind": "mcq",
+        "skill": "trace",
+        "prompt": "Pintu 11 — Apakah output bagi kod gabungan ini?\n\n```python\nteks = \"\"\nfor i in range(1, 5):\n    if i % 2 == 0:\n        teks = teks + \"G\"\n    else:\n        teks = teks + \"J\"\nprint(teks)\n```",
+        "options": [
+          {
+            "id": "a",
+            "text": "JGJG"
+          },
+          {
+            "id": "b",
+            "text": "GJGJ",
+            "misconception": "mc-f2-32-gabungan"
+          },
+          {
+            "id": "c",
+            "text": "JGJGJ",
+            "misconception": "mc-f2-32-ulangan"
+          },
+          {
+            "id": "d",
+            "text": "GGGG",
+            "misconception": "mc-f2-32-gabungan"
+          }
+        ],
+        "answer": "a",
+        "explanation": "`i` mengambil nilai `1` (ganjil → J), `2` (genap → G), `3` (ganjil → J), dan `4` (genap → G), menghasilkan `JGJG`."
+      }
+    ]
+  }
+];

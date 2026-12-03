@@ -15,7 +15,7 @@
 
 ## Relationships
 
-- [Core React & Calendar Packages](Core_React_&_Calendar_Packages.md) (1 shared connections)
+- [Community 109](Community_109.md) (1 shared connections)
 
 ## Source Files
 

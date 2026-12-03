@@ -25,18 +25,18 @@
 
 ## Relationships
 
-- [Community 78](Community_78.md) (12 shared connections)
+- [Community 78](Community_78.md) (11 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
 - [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (4 shared connections)
 - [Community 17](Community_17.md) (3 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (3 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (2 shared connections)
+- [MCP Auth & OAuth Consent](MCP_Auth_&_OAuth_Consent.md) (2 shared connections)
 - [Community 82](Community_82.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (1 shared connections)
 - [Password Hashing & Portal Logins](Password_Hashing_&_Portal_Logins.md) (1 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 
