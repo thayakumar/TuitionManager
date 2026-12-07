@@ -48,6 +48,7 @@ function load(file) {
 const { form1 } = load("lib/review/content/form1/index.ts");
 const { form2 } = load("lib/review/content/form2/index.ts");
 const { form3 } = load("lib/review/content/form3/index.ts");
+const { form4 } = load("lib/review/content/form4/index.ts");
 const { GAMES, PASS_PERCENT } = load("lib/review/games.ts");
 const {
   standardForCheckpoint,
@@ -119,13 +120,13 @@ function renderItemStructureHtml(item) {
   }
 }
 
-function buildChapterHtml(formLevel, chapter) {
+function buildChapterHtml(formLevel, subject, chapter) {
   const totalQ = chapter.checkpoints.reduce((s, c) => s + c.items.length, 0);
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Form ${formLevel} ASK — Bab ${chapter.number} Teacher's Guide</title>
+<title>Form ${formLevel} ${esc(subject)} — Bab ${chapter.number} Teacher's Guide</title>
 <style>
   @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
   * { box-sizing: border-box; }
@@ -338,7 +339,7 @@ function buildChapterHtml(formLevel, chapter) {
 </head>
 <body>
   <div class="cover">
-    <div class="eyebrow">TuitionHub Teacher's Review &amp; Discussion Guide • Tingkatan ${formLevel} Asas Sains Komputer (KSSM)</div>
+    <div class="eyebrow">TuitionHub Teacher's Review &amp; Discussion Guide • Tingkatan ${formLevel} ${esc(subject)} (KSSM)</div>
     <h1>Bab ${chapter.number}: ${esc(chapter.titleMs)}</h1>
     <p class="sub">${esc(chapter.blurb)}</p>
     <div class="pills">
@@ -454,7 +455,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
 
 const formFilterArg = process.argv.find((a) => a.startsWith("--form="));
 const formFilter = formFilterArg ? Number(formFilterArg.split("=")[1]) : null;
-const targetCurricula = [form1, form2, form3].filter(
+const targetCurricula = [form1, form2, form3, form4].filter(
   (c) => formFilter === null || c.form === formFilter,
 );
 
@@ -466,7 +467,11 @@ try {
         outDir,
         `Form${curriculum.form}-Bab${ch.number}-Teachers-Guide.pdf`,
       );
-      fs.writeFileSync(htmlPath, buildChapterHtml(curriculum.form, ch), "utf8");
+      fs.writeFileSync(
+        htmlPath,
+        buildChapterHtml(curriculum.form, curriculum.subject, ch),
+        "utf8",
+      );
       execFileSync(
         "/usr/bin/google-chrome",
         [

@@ -20,7 +20,8 @@
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (3 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
 - [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (2 shared connections)
 
 ## Source Files

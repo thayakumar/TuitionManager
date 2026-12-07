@@ -1,35 +1,26 @@
 # Community 100
 
-> 8 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **src/sheet.tsx** (7 connections) — `office-editor/src/sheet.tsx`
-- **legacy-sheet.tsx** (6 connections) — `office-editor/src/legacy-sheet.tsx`
-- **jszip** (4 connections) — `office-editor/package.json`
-- **Editor()** (3 connections) — `office-editor/src/legacy-sheet.tsx`
-- **GridcraftEditor()** (3 connections) — `office-editor/src/sheet.tsx`
-- **blank()** (2 connections) — `office-editor/src/legacy-sheet.tsx`
-- **Editor()** (2 connections) — `office-editor/src/sheet.tsx`
-- **jszip@3.10.2** (2 connections) — `office-editor/package.json`
+- **@tiptap/extension-highlight** (3 connections) — `package.json`
+- **@tiptap/extension-highlight@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Community 73](Community_73.md) (3 shared connections)
-- [Community 90](Community_90.md) (2 shared connections)
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (2 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
 
 ## Source Files
 
-- `office-editor/package.json`
-- `office-editor/src/legacy-sheet.tsx`
-- `office-editor/src/sheet.tsx`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 17 (89%)
-- INFERRED: 2 (11%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

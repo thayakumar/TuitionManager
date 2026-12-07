@@ -1,64 +1,69 @@
 # Calendar Wrapper & Reschedule Flows
 
-> 33 nodes
+> 42 nodes
 
 ## Key Concepts
 
-- **schedule-calendar-wrapper.tsx** (49 connections) — `components/schedule-calendar-wrapper.tsx`
 - **recurring-schedule-dialog.tsx** (34 connections) — `components/recurring-schedule-dialog.tsx`
-- **app/schedule/page.tsx** (28 connections) — `app/schedule/page.tsx`
+- **reschedule-actions.tsx** (31 connections) — `components/reschedule-actions.tsx`
+- **ScheduleCalendarWrapper()** (29 connections) — `components/schedule-calendar-wrapper.tsx`
+- **form-field.tsx** (25 connections) — `components/form-field.tsx`
+- **Field()** (24 connections) — `components/form-field.tsx`
+- **edit/page.tsx** (24 connections) — `app/students/[id]/edit/page.tsx`
 - **scheduling-fields.tsx** (23 connections) — `components/scheduling-fields.tsx`
+- **RescheduleActions()** (20 connections) — `components/reschedule-actions.tsx`
 - **recurring/new/page.tsx** (20 connections) — `app/schedule/recurring/new/page.tsx`
-- **RecurringScheduleDialog()** (16 connections) — `components/recurring-schedule-dialog.tsx`
+- **fmtDateInput()** (16 connections) — `lib/format.ts`
+- **students/new/page.tsx** (16 connections) — `app/students/new/page.tsx`
+- **LessonActionForm()** (15 connections) — `components/lesson-action-form.tsx`
 - **DateTimeField()** (15 connections) — `components/scheduling-fields.tsx`
-- **SchedulePage()** (10 connections) — `app/schedule/page.tsx`
-- **ExportButton()** (10 connections) — `components/export-button.tsx`
+- **lesson-action-form.tsx** (13 connections) — `components/lesson-action-form.tsx`
 - **RecurringScheduleFields()** (9 connections) — `components/recurring-schedule-dialog.tsx`
 - **ScheduleFields()** (9 connections) — `components/scheduling-fields.tsx`
+- **Textarea()** (9 connections) — `components/ui/textarea.tsx`
+- **EditStudentPage()** (8 connections) — `app/students/[id]/edit/page.tsx`
 - **DateControl()** (8 connections) — `components/scheduling-fields.tsx`
 - **NewRecurringPage()** (7 connections) — `app/schedule/recurring/new/page.tsx`
+- **NewStudentPage()** (7 connections) — `app/students/new/page.tsx`
+- **EmptyState()** (7 connections) — `components/empty-state.tsx`
 - **DateField()** (7 connections) — `components/scheduling-fields.tsx`
+- **textarea.tsx** (7 connections) — `components/ui/textarea.tsx`
 - **DurationField()** (6 connections) — `components/scheduling-fields.tsx`
-- **TimeField()** (6 connections) — `components/scheduling-fields.tsx`
-- **fmtISODate()** (6 connections) — `lib/format.ts`
-- **TimeControl()** (4 connections) — `components/scheduling-fields.tsx`
-- **todayMYT()** (4 connections) — `components/scheduling-fields.tsx`
-- **submit()** (3 connections) — `components/recurring-schedule-dialog.tsx`
-- **dateLabel()** (3 connections) — `components/scheduling-fields.tsx`
-- **isoDay()** (3 connections) — `components/scheduling-fields.tsx`
-- **localDate()** (3 connections) — `components/scheduling-fields.tsx`
-- **moveMonth()** (2 connections) — `components/scheduling-fields.tsx`
-- **StudentOption** (1 connections) — `components/recurring-schedule-dialog.tsx`
-- *... and 8 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (42 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (31 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (19 shared connections)
-- [Community 17](Community_17.md) (18 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (6 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (70 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (61 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (21 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (17 shared connections)
+- [Community 30](Community_30.md) (14 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (13 shared connections)
+- [Community 13](Community_13.md) (9 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (8 shared connections)
+- [Community 98](Community_98.md) (7 shared connections)
 - [Community 81](Community_81.md) (6 shared connections)
-- [Community 30](Community_30.md) (5 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (5 shared connections)
-- [Community 108](Community_108.md) (4 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (3 shared connections)
+- [Community 37](Community_37.md) (6 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (3 shared connections)
 
 ## Source Files
 
-- `app/schedule/page.tsx`
 - `app/schedule/recurring/new/page.tsx`
-- `components/export-button.tsx`
+- `app/students/[id]/edit/page.tsx`
+- `app/students/new/page.tsx`
+- `components/empty-state.tsx`
+- `components/form-field.tsx`
+- `components/lesson-action-form.tsx`
 - `components/recurring-schedule-dialog.tsx`
+- `components/reschedule-actions.tsx`
 - `components/schedule-calendar-wrapper.tsx`
 - `components/scheduling-fields.tsx`
+- `components/ui/textarea.tsx`
 - `lib/format.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 230 (100%)
+- EXTRACTED: 336 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

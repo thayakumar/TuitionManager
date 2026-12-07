@@ -143,7 +143,7 @@ function blankItemForKind(kind: ItemKind): Item {
 
 export function QuestionBankManager({
   initialBank,
-  forms = [1, 2, 3],
+  forms = [1, 2, 3, 4],
 }: {
   initialBank: BankStudioPayload;
   forms?: Array<1 | 2 | 3 | 4 | 5>;

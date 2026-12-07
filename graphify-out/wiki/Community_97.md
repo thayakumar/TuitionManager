@@ -1,29 +1,25 @@
 # Community 97
 
-> 7 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **devDependencies** (3 connections) — `office-editor/package.json`
-- **vite** (3 connections) — `office-editor/package.json`
-- **typescript@5.9.3** (2 connections) — `office-editor/package.json`
-- **vite@6.4.1** (2 connections) — `office-editor/package.json`
-- **vite.config.mjs** (2 connections) — `office-editor/vite.config.mjs`
-- **typescript** (2 connections) — `office-editor/package.json`
-- **transform()** (1 connections) — `office-editor/vite.config.mjs`
+- **@radix-ui/react-tooltip** (3 connections) — `package.json`
+- **@radix-ui/react-tooltip@^1.4.1** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (3 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 
 ## Source Files
 
-- `office-editor/package.json`
-- `office-editor/vite.config.mjs`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 9 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

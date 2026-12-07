@@ -26,11 +26,10 @@
 
 ## Relationships
 
-- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (18 shared connections)
+- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (17 shared connections)
+- [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (6 shared connections)
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (5 shared connections)
-- [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (4 shared connections)
 - [Community 63](Community_63.md) (1 shared connections)
-- [Community 110](Community_110.md) (1 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files

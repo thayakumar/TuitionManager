@@ -1,24 +1,25 @@
 # Community 103
 
-> 3 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **scripts** (3 connections) — `office-editor/package.json`
-- **build** (1 connections) — `office-editor/package.json`
-- **typecheck** (1 connections) — `office-editor/package.json`
+- **@tiptap/react** (3 connections) — `package.json`
+- **@tiptap/react@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
 
 ## Source Files
 
-- `office-editor/package.json`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

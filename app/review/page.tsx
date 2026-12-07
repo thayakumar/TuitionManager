@@ -74,7 +74,7 @@ export default async function AdminReviewOverviewPage() {
                 className="flex items-center gap-2 text-sm font-bold text-foreground"
               >
                 <BookOpenCheck size={17} className="text-primary" aria-hidden="true" />
-                Form {curriculum.form} (Tingkatan {curriculum.form}) Teacher&apos;s Review & Discussion Guides (KSSM ASK)
+                Form {curriculum.form} (Tingkatan {curriculum.form}) Teacher&apos;s Review & Discussion Guides (KSSM {curriculum.subject})
               </h2>
               <p className="text-xs text-muted-foreground">
                 Full question bank, answer keys, KSSM Standard Pembelajaran mapping, diagnostic misconception probes, and discussion notes per chapter.

@@ -20,16 +20,16 @@
 
 - [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (6 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 45](Community_45.md) (3 shared connections)
 - [Community 26](Community_26.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (1 shared connections)
 - [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
-- [Community 90](Community_90.md) (1 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 

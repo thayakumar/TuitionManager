@@ -10,7 +10,7 @@
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
 

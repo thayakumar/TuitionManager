@@ -10,8 +10,8 @@
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 109](Community_109.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)

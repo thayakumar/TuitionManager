@@ -1,27 +1,25 @@
 # Community 101
 
-> 5 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **diagnostics/[studentId]/route.ts** (10 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **POST()** (4 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **failure()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **GET()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **dynamic** (1 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **@tiptap/extension-text-align** (3 connections) — `package.json`
+- **@tiptap/extension-text-align@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (8 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
 
 ## Source Files
 
-- `app/api/diagnostics/[studentId]/route.ts`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

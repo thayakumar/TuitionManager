@@ -1,6 +1,6 @@
 # MCP Streamable HTTP & Discovery
 
-> 23 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -9,19 +9,15 @@
 - **resourceUrl()** (13 connections) — `lib/mcp/auth.ts`
 - **oauth-protected-resource/route.ts** (7 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **POST()** (6 connections) — `app/api/mcp/route.ts`
-- **authenticateAgent()** (6 connections) — `lib/mcp/auth.ts`
-- **instructions/route.ts** (6 connections) — `app/api/mcp/instructions/route.ts`
 - **oauth-authorization-server/route.ts** (5 connections) — `app/.well-known/oauth-authorization-server/route.ts`
 - **GET()** (4 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **permittedOrigin()** (4 connections) — `lib/mcp/http.ts`
 - **oauth-protected-resource/api/mcp/route.ts** (3 connections) — `app/.well-known/oauth-protected-resource/api/mcp/route.ts`
 - **ALL_SCOPES** (3 connections) — `lib/mcp/auth.ts`
-- **GET()** (2 connections) — `app/api/mcp/instructions/route.ts`
 - **GET()** (2 connections) — `app/.well-known/oauth-authorization-server/route.ts`
 - **request()** (2 connections) — `lib/mcp/catalog.ts`
 - **dynamic** (2 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **GET()** (1 connections) — `app/api/mcp/route.ts`
-- **dynamic** (1 connections) — `app/api/mcp/instructions/route.ts`
 - **DELETE** (1 connections) — `app/api/mcp/route.ts`
 - **dynamic** (1 connections) — `app/api/mcp/route.ts`
 - **maxDuration** (1 connections) — `app/api/mcp/route.ts`
@@ -34,11 +30,10 @@
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (4 shared connections)
 - [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (4 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
 - [Community 11](Community_11.md) (2 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (2 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
 - [Community 45](Community_45.md) (1 shared connections)
 
 ## Source Files
@@ -46,7 +41,6 @@
 - `app/.well-known/oauth-authorization-server/route.ts`
 - `app/.well-known/oauth-protected-resource/api/mcp/route.ts`
 - `app/.well-known/oauth-protected-resource/route.ts`
-- `app/api/mcp/instructions/route.ts`
 - `app/api/mcp/route.ts`
 - `lib/mcp/auth.ts`
 - `lib/mcp/catalog.ts`
@@ -54,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 68 (100%)
+- EXTRACTED: 60 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

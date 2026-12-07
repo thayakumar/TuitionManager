@@ -1154,6 +1154,623 @@ export const FORM3_STANDARDS: Record<string, LearningStandard> = {
   },
 };
 
+/**
+ * Authoritative KSSM Tingkatan 4 Sains Komputer Standard Pembelajaran mapping
+ * for every checkpoint and boss station (65 checkpoints across Bab 1, Bab 2, Bab 3).
+ */
+export const FORM4_STANDARDS: Record<string, LearningStandard> = {
+  // Bab 1.1 Strategi Penyelesaian Masalah
+  "f4-1.1.1": {
+    standardKandungan: "1.1 Strategi Penyelesaian Masalah",
+    standardPembelajaranMs:
+      "1.1.1 Menerangkan keperluan penyelesaian masalah berstrategi.",
+    standardPembelajaranEn:
+      "1.1.1 Explain the need for strategic problem solving in computer science and everyday decision-making.",
+    measuring:
+      "Connecting structured problem-solving strategies to improved thinking skills, systematic computer instruction planning, and better outcomes.",
+  },
+  "f4-1.1.2": {
+    standardKandungan: "1.1 Strategi Penyelesaian Masalah",
+    standardPembelajaranMs:
+      "1.1.2 Menjelaskan ciri-ciri penyelesaian masalah berkesan.",
+    standardPembelajaranEn:
+      "1.1.2 Explain the characteristics of effective problem solving (kos, masa, sumber manusia).",
+    measuring:
+      "Classifying project constraints and evaluating trade-offs across cost, time/schedule, and human resource capability.",
+  },
+  "f4-1.1.3": {
+    standardKandungan: "1.1 Strategi Penyelesaian Masalah",
+    standardPembelajaranMs:
+      "1.1.3 Menggunakan proses penyelesaian masalah: kumpulkan dan analisis data, tentukan masalah, jana idea – hapus halangan, jana penyelesaian, tentukan tindakan, laksanakan penyelesaian, buat penilaian, dan buat penambahbaikan.",
+    standardPembelajaranEn:
+      "1.1.3 Apply the 8-step problem-solving process from data collection and analysis through evaluation and continuous improvement.",
+    measuring:
+      "Sequencing and applying all eight problem-solving steps in order to real-world computing scenarios.",
+  },
+  "f4-1.1": {
+    standardKandungan: "1.1 Strategi Penyelesaian Masalah (Mastery)",
+    standardPembelajaranMs:
+      "1.1.1 – 1.1.3 Penguasaan menyeluruh keperluan, ciri keberkesanan (kos, masa, sumber) dan lapan langkah proses penyelesaian masalah.",
+    standardPembelajaranEn:
+      "1.1.1 – 1.1.3 Integrated mastery of strategic problem solving, effectiveness criteria, and the 8-step problem-solving cycle.",
+    measuring:
+      "Synthesising cost/time/resource analysis and ordering all 8 problem-solving phases across unseen scenarios.",
+  },
+
+  // Bab 1.2 Algoritma
+  "f4-1.2.1": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.1 Menggunakan algoritma untuk menyatakan penyelesaian kepada masalah.",
+    standardPembelajaranEn:
+      "1.2.1 Use algorithms (pseudocode and flowcharts) with clear, executable, finite instructions to express problem solutions.",
+    measuring:
+      "Evaluating algorithm quality criteria (butiran jelas, boleh dilaksanakan, mempunyai had masa) and flowchart/pseudocode conventions.",
+  },
+  "f4-1.2.2": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.2 Membina algoritma penyelesaian masalah dengan menggunakan struktur kawalan dalam pengaturcaraan (urutan, pilihan dan pengulangan).",
+    standardPembelajaranEn:
+      "1.2.2 Construct problem-solving algorithms using sequence, selection, and repetition control structures.",
+    measuring:
+      "Building ordered pseudocode and flowcharts combining urutan, pilihan (JIKA/TAMAT JIKA), and pengulangan (SELAGI/UNTUK).",
+  },
+  "f4-1.2.3": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.3 Menguji dan membaiki ralat dalam algoritma.",
+    standardPembelajaranEn:
+      "1.2.3 Test and repair logic and structural defects in pseudocode and flowcharts.",
+    measuring:
+      "Pinpointing wrong formulas, reversed relational operators, missing loop counter updates, and misplaced initialisation in algorithms.",
+  },
+  "f4-1.2.4": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.4 Mengesan nilai pemboleh ubah pada setiap tahap dalam algoritma.",
+    standardPembelajaranEn:
+      "1.2.4 Track variable values step-by-step at every stage of an algorithm using trace tables (jadual surihan).",
+    measuring:
+      "Completing desk-check trace tables accurately across sequential updates, conditional branches, and loop iterations.",
+  },
+  "f4-1.2.5": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.5 Mengenal pasti output yang betul dari algoritma berdasarkan input yang diberikan.",
+    standardPembelajaranEn:
+      "1.2.5 Determine the exact output produced by an algorithm for a given set of inputs.",
+    measuring:
+      "Predicting exact printed output values and messages from unseen pseudocode and flowcharts given test inputs.",
+  },
+  "f4-1.2.6": {
+    standardKandungan: "1.2 Algoritma",
+    standardPembelajaranMs:
+      "1.2.6 Menterjemah algoritma ke dalam bahasa pengaturcaraan.",
+    standardPembelajaranEn:
+      "1.2.6 Translate pseudocode and flowcharts into valid Java program statements.",
+    measuring:
+      "Mapping MULA/TAMAT, BACA/INPUT, PAPAR/CETAK, and formula steps into `public static void main`, `Scanner`, arithmetic, and `System.out.println`.",
+  },
+  "f4-1.2": {
+    standardKandungan: "1.2 Algoritma (Mastery)",
+    standardPembelajaranMs:
+      "1.2.1 – 1.2.6 Penguasaan menyeluruh pembinaan, pengujian, jadual surihan, ramalan output dan terjemahan algoritma ke Java.",
+    standardPembelajaranEn:
+      "1.2.1 – 1.2.6 Integrated mastery of algorithm construction, debugging, trace tables, output prediction, and Java translation.",
+    measuring:
+      "End-to-end algorithmic reasoning from pseudocode/flowchart construction and desk checking to Java code translation.",
+  },
+
+  // Bab 1.3 Pemboleh Ubah, Pemalar dan Jenis Data
+  "f4-1.3.1": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.1 Menjelaskan hubungan antara jenis data, saiz data dan kapasiti ingatan komputer.",
+    standardPembelajaranEn:
+      "1.3.1 Explain the relationship between Java data types, bit/byte data sizes, and computer memory capacity.",
+    measuring:
+      "Calculating bit/byte memory footprints (`byte`, `short`, `int` 4 bait/32 bit, `double` 8 bait/64 bit, `char` 2 bait, `boolean` 1 bit) to avoid memory waste or overflow.",
+  },
+  "f4-1.3.2": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.2 Memilih dan menggunakan jenis data yang bersesuaian: Integer (int), nombor nyata (float, double), aksara (char), rentetan (String) dan Boolean.",
+    standardPembelajaranEn:
+      "1.3.2 Select and use appropriate Java data types (`int`, `float`, `double`, `char`, `String`, `boolean`).",
+    measuring:
+      "Matching real-world values and literals (`'A'` vs `\"A\"`, `3.14f`, `true`/`false`) to exact Java primitive and `String` types.",
+  },
+  "f4-1.3.3": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.3 Membezakan pemboleh ubah sejagat (global) dan setempat (local).",
+    standardPembelajaranEn:
+      "1.3.3 Distinguish between global/class-scope (`static`) variables and local method-scope variables in Java.",
+    measuring:
+      "Identifying declaration placement, lifetime, and accessibility of pemboleh ubah sejagat vs pemboleh ubah setempat.",
+  },
+  "f4-1.3.4": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.4 Mengisytiharkan, memulakan dan menetapkan nilai pada pemboleh ubah dan pemalar.",
+    standardPembelajaranEn:
+      "1.3.4 Declare, initialise, and assign values to Java variables and `final` constants.",
+    measuring:
+      "Writing valid Java declarations (`int umur = 16;`, `final double PI = 3.142;`) with semicolons and camelCase/UPPER_CASE conventions.",
+  },
+  "f4-1.3.5": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.5 Menggunakan penyataan umpukan dan penyataan aritmetik.",
+    standardPembelajaranEn:
+      "1.3.5 Use assignment statements (`=`) and Java arithmetic operators (`+`, `-`, `*`, `/`, `%`) including integer division and precedence.",
+    measuring:
+      "Evaluating Java arithmetic expressions, integer vs floating-point division, modulus `%`, and compound assignments.",
+  },
+  "f4-1.3.6": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data",
+    standardPembelajaranMs:
+      "1.3.6 Menulis atur cara untuk memasukkan input dari papan kekunci dan memaparkan output.",
+    standardPembelajaranEn:
+      "1.3.6 Write Java programs reading keyboard input (`java.util.Scanner` / `JOptionPane`) and displaying output (`System.out.print/println`).",
+    measuring:
+      "Combining `import java.util.Scanner;`, `nextInt()`/`nextDouble()`/`nextLine()`, and `System.out.println(...)` string concatenation.",
+  },
+  "f4-1.3": {
+    standardKandungan: "1.3 Pemboleh Ubah, Pemalar dan Jenis Data (Mastery)",
+    standardPembelajaranMs:
+      "1.3.1 – 1.3.6 Penguasaan menyeluruh jenis data Java, skop pemboleh ubah, pemalar final, aritmetik serta input/output.",
+    standardPembelajaranEn:
+      "1.3.1 – 1.3.6 Integrated mastery of Java memory sizes, data types, variable scope, `final` constants, arithmetic, and `Scanner` I/O.",
+    measuring:
+      "Synthesising Java declarations, scope rules, integer/double arithmetic, and `Scanner`/`System.out` programs.",
+  },
+
+  // Bab 1.4 Struktur Kawalan
+  "f4-1.4.1-i": {
+    standardKandungan: "1.4 Struktur Kawalan",
+    standardPembelajaranMs:
+      "1.4.1 Menerangkan aliran struktur kawalan pilihan: (i) If-else.",
+    standardPembelajaranEn:
+      "1.4.1(i) Explain and trace the flow of Java `if`, `if-else`, `if-else-if`, and nested `if` selection control structures.",
+    measuring:
+      "Tracing single, dual, multi-branch, and nested `if-else` blocks in Java (including curly-brace scoping and semicolon traps).",
+  },
+  "f4-1.4.1-ii": {
+    standardKandungan: "1.4 Struktur Kawalan",
+    standardPembelajaranMs:
+      "1.4.1 Menerangkan aliran struktur kawalan pilihan: (ii) Switch-case.",
+    standardPembelajaranEn:
+      "1.4.1(ii) Explain and write Java `switch-case-break-default` selection control structures.",
+    measuring:
+      "Using `switch`, `case`, `break`, and `default` accurately and predicting fall-through behaviour when `break;` is omitted.",
+  },
+  "f4-1.4.2": {
+    standardKandungan: "1.4 Struktur Kawalan",
+    standardPembelajaranMs:
+      "1.4.2 Menulis atur cara menggunakan struktur kawalan pilihan dengan menggabungkan operator hubungan dan operator logik.",
+    standardPembelajaranEn:
+      "1.4.2 Write and trace Java selection programs combining relational (`==`, `!=`, `>`, `<`, `>=`, `<=`) and logical (`&&`, `||`, `!`) operators.",
+    measuring:
+      "Evaluating compound Boolean conditions with `&&` (DAN), `||` (ATAU), and `!` (TIDAK) inside Java selection statements.",
+  },
+  "f4-1.4.3": {
+    standardKandungan: "1.4 Struktur Kawalan",
+    standardPembelajaranMs:
+      "1.4.3 Menerangkan aliran struktur kawalan ulangan: (i) For (ii) While (iii) Do-while.",
+    standardPembelajaranEn:
+      "1.4.3 Explain and compare the execution flow of `for`, `while` (pre-test), and `do-while` (post-test) loops in Java.",
+    measuring:
+      "Distinguishing pre-test `while` from post-test `do { ... } while (...);` (executes at least once) and counter-controlled `for` loops.",
+  },
+  "f4-1.4.4": {
+    standardKandungan: "1.4 Struktur Kawalan",
+    standardPembelajaranMs:
+      "1.4.4 Menulis atur cara menggunakan struktur kawalan ulangan yang melibatkan: (i) Operator increment (++) dan decrement (--) (ii) Class Math (method random) (iii) Boolean.",
+    standardPembelajaranEn:
+      "1.4.4 Write Java loop programs using `++`/`--` operators, `Math.random()`, and `boolean` flags.",
+    measuring:
+      "Tracing pre/post increment & decrement, scaling `(int)(Math.random() * N) + M` ranges, and controlling sentinel `boolean` loops.",
+  },
+  "f4-1.4": {
+    standardKandungan: "1.4 Struktur Kawalan (Mastery)",
+    standardPembelajaranMs:
+      "1.4.1 – 1.4.4 Penguasaan menyeluruh struktur kawalan pilihan (`if-else`, `switch-case`), operator logik dan ulangan (`for`, `while`, `do-while`).",
+    standardPembelajaranEn:
+      "1.4.1 – 1.4.4 Integrated mastery of Java selection, logical operators, and repetition structures (`++`/`--`, `Math.random()`, `boolean`).",
+    measuring:
+      "Synthesising multi-branch/switch selection, `&&`/`||`/`!`, and `for`/`while`/`do-while` loops in Java.",
+  },
+
+  // Bab 1.5 Amalan Terbaik Pengaturcaraan
+  "f4-1.5.1": {
+    standardKandungan: "1.5 Amalan Terbaik Pengaturcaraan",
+    standardPembelajaranMs:
+      "1.5.1 Membezakan jenis ralat dalam atur cara (sintaks, masa larian dan logik).",
+    standardPembelajaranEn:
+      "1.5.1 Distinguish between syntax errors, runtime errors, and logic errors in Java programs.",
+    measuring:
+      "Classifying compile-time syntax violations, runtime exceptions (`ArithmeticException`, `InputMismatchException`, `ArrayIndexOutOfBoundsException`), and wrong-output logic flaws.",
+  },
+  "f4-1.5.2": {
+    standardKandungan: "1.5 Amalan Terbaik Pengaturcaraan",
+    standardPembelajaranMs:
+      "1.5.2 Mengesan, mengenal pasti, menterjemah mesej ralat dan membaiki ralat.",
+    standardPembelajaranEn:
+      "1.5.2 Detect, interpret compiler/JVM error messages, and fix defects in Java code.",
+    measuring:
+      "Translating Java compiler/runtime diagnostics (`';' expected`, `cannot find symbol`, `/ by zero`) into exact line fixes.",
+  },
+  "f4-1.5.3": {
+    standardKandungan: "1.5 Amalan Terbaik Pengaturcaraan",
+    standardPembelajaranMs:
+      "1.5.3 Mengenal pasti nilai bagi pemboleh ubah pada bahagian tertentu atur cara.",
+    standardPembelajaranEn:
+      "1.5.3 Determine exact variable values at specific checkpoints within a Java program.",
+    measuring:
+      "Tracing intermediate and final variable states across loops, conditionals, and reassignments.",
+  },
+  "f4-1.5.4": {
+    standardKandungan: "1.5 Amalan Terbaik Pengaturcaraan",
+    standardPembelajaranMs:
+      "1.5.4 Menghasilkan atur cara yang mudah dibaca dengan menggunakan gaya yang baik (komen, nama pemboleh ubah yang bermakna, inden).",
+    standardPembelajaranEn:
+      "1.5.4 Write readable, maintainable Java code using comments (`//`, `/*...*/`), meaningful variable names, and consistent indentation.",
+    measuring:
+      "Evaluating code readability best practices vs poor naming, missing indentation, and misused comments.",
+  },
+  "f4-1.5": {
+    standardKandungan: "1.5 Amalan Terbaik Pengaturcaraan (Mastery)",
+    standardPembelajaranMs:
+      "1.5.1 – 1.5.4 Penguasaan menyeluruh pengelasan ralat, penyahpepijatan mesej ralat Java, penjejakan pemboleh ubah dan amalan pengaturcaraan terbaik.",
+    standardPembelajaranEn:
+      "1.5.1 – 1.5.4 Integrated mastery of Java error classification, compiler/runtime debugging, variable tracing, and clean code style.",
+    measuring:
+      "Diagnosing Java errors, tracing variable mutations, and enforcing readable coding conventions.",
+  },
+
+  // Bab 1.6 Struktur Data dan Modular
+  "f4-1.6.1": {
+    standardKandungan: "1.6 Struktur Data dan Modular",
+    standardPembelajaranMs:
+      "1.6.1 Menerangkan struktur tatasusunan (array) satu dimensi: (i) Isytihar nilai (ii) Umpukan nilai awal.",
+    standardPembelajaranEn:
+      "1.6.1 Explain and write 1D Java arrays (`new` declaration, initialiser lists `{...}`, 0-based indexing, and `.length`).",
+    measuring:
+      "Declaring, initialising, indexing (`0` to `length - 1`), and iterating over one-dimensional Java arrays.",
+  },
+  "f4-1.6.2": {
+    standardKandungan: "1.6 Struktur Data dan Modular",
+    standardPembelajaranMs:
+      "1.6.2 Menggunakan subatur cara dan memahami konsep menghantar parameter ke subatur cara dan mengembalikan data.",
+    standardPembelajaranEn:
+      "1.6.2 Use Java subprograms (static methods), pass parameters/arguments, and return processed data.",
+    measuring:
+      "Tracing parameter passing (formal vs actual parameters) and `return` values across Java method calls.",
+  },
+  "f4-1.6.3": {
+    standardKandungan: "1.6 Struktur Data dan Modular",
+    standardPembelajaranMs:
+      "1.6.3 Membezakan antara function dan procedure pada subatur cara.",
+    standardPembelajaranEn:
+      "1.6.3 Distinguish between `function` (non-`void` return type + `return` value) and `procedure` (`void` return type) in Java subprograms.",
+    measuring:
+      "Classifying Java `static` method headers (`void` vs `int`/`double`/`String`/`boolean`) and how each is invoked.",
+  },
+  "f4-1.6.4": {
+    standardKandungan: "1.6 Struktur Data dan Modular",
+    standardPembelajaranMs:
+      "1.6.4 Menulis atur cara bermodular yang mengandungi struktur tatasusunan.",
+    standardPembelajaranEn:
+      "1.6.4 Write modular Java programs passing and processing 1D arrays across functions and procedures.",
+    measuring:
+      "Assembling modular Java programs that pass arrays (`int[] markah`) into subprograms to compute totals, averages, or maximums.",
+  },
+  "f4-1.6": {
+    standardKandungan: "1.6 Struktur Data dan Modular (Mastery)",
+    standardPembelajaranMs:
+      "1.6.1 – 1.6.4 Penguasaan menyeluruh tatasusunan satu dimensi, parameter subatur cara, perbezaan function/procedure serta atur cara bermodular Java.",
+    standardPembelajaranEn:
+      "1.6.1 – 1.6.4 Integrated mastery of 1D Java arrays, parameterised methods, `void` vs value-returning methods, and modular array programs.",
+    measuring:
+      "Synthesising 0-indexed arrays, `.length`, `void` procedures, typed `return` functions, and modular decomposition in Java.",
+  },
+
+  // Bab 1.7 Pembangunan Aplikasi
+  "f4-1.7.1": {
+    standardKandungan: "1.7 Pembangunan Aplikasi",
+    standardPembelajaranMs:
+      "1.7.1 Menghuraikan setiap fasa dalam Kitaran Hayat Pembangunan Sistem (SDLC): (i) Menganalisis masalah bagi menentukan keperluan (ii) Mereka bentuk penyelesaian (iii) Melaksanakan penyelesaian (iv) Menguji dan menyah ralat (v) Dokumentasi.",
+    standardPembelajaranEn:
+      "1.7.1 Describe all five phases of the Waterfall SDLC (Analisis Masalah, Reka Bentuk Penyelesaian, Pelaksanaan, Uji dan Nyah Ralat, Dokumentasi).",
+    measuring:
+      "Ordering and matching deliverables across all five SDLC phases from IPO analysis to testing and documentation.",
+  },
+  "f4-1.7.2": {
+    standardKandungan: "1.7 Pembangunan Aplikasi",
+    standardPembelajaranMs:
+      "1.7.2 Mencipta aplikasi atau aplet dengan antara muka bergrafik.",
+    standardPembelajaranEn:
+      "1.7.2 Create GUI applications or applets in Java (`JFrame`, `JLabel`, `JTextField`, `JButton`, event handling) following SDLC.",
+    measuring:
+      "Matching Java Swing/GUI components, parsing text field inputs (`Integer.parseInt`/`Double.parseDouble`), and handling button action events.",
+  },
+  "f4-1.7": {
+    standardKandungan: "1.7 Pembangunan Aplikasi (Mastery)",
+    standardPembelajaranMs:
+      "1.7.1 – 1.7.2 Penguasaan menyeluruh lima fasa SDLC Model Air Terjun serta pembangunan aplikasi Java berantara muka grafik (GUI).",
+    standardPembelajaranEn:
+      "1.7.1 – 1.7.2 Integrated mastery of the 5-phase SDLC and event-driven Java GUI application development.",
+    measuring:
+      "Combining SDLC phase artefacts with Java Swing GUI component wiring, input parsing, and debugging.",
+  },
+
+  // Bab 2.1 Pangkalan Data Hubungan
+  "f4-2.1.1": {
+    standardKandungan: "2.1 Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.1.1 Menjelaskan kepentingan integriti data, ketekalan data dan kelewahan data.",
+    standardPembelajaranEn:
+      "2.1.1 Explain the importance of data integrity (integriti data), data consistency (ketekalan data), and minimising data redundancy (kelewahan data).",
+    measuring:
+      "Distinguishing integrity, consistency, and redundancy, and diagnosing insertion, update, and deletion anomalies in unnormalised tables.",
+  },
+  "f4-2.1.2": {
+    standardKandungan: "2.1 Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.1.2 Membezakan model-model pangkalan data: hierarki, rangkaian, hubungan (relational), berorientasi objek (object oriented).",
+    standardPembelajaranEn:
+      "2.1.2 Differentiate hierarchical, network, relational, and object-oriented database models.",
+    measuring:
+      "Matching tree (1:M parent-child), graph/network (M:N pointers), 2D relational tables, and object-class encapsulation models.",
+  },
+  "f4-2.1.3": {
+    standardKandungan: "2.1 Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.1.3 Mengenal pasti entiti, atribut, set hubungan dan kekardinalan (satu ke satu, satu ke banyak dan banyak ke banyak) berdasarkan keperluan pengguna.",
+    standardPembelajaranEn:
+      "2.1.3 Identify entities, attributes, relationship sets, and cardinalities (`1:1`, `1:M`, `M:N`) from user requirements.",
+    measuring:
+      "Classifying entities, attributes, verb relationship sets, and `1:1`, `1:M`, and `M:N` cardinalities in real-world scenarios.",
+  },
+  "f4-2.1": {
+    standardKandungan: "2.1 Pangkalan Data Hubungan (Mastery)",
+    standardPembelajaranMs:
+      "2.1.1 – 2.1.3 Penguasaan menyeluruh integriti/ketekalan/kelewahan data, empat model pangkalan data serta entiti, atribut dan kekardinalan `1:1`/`1:M`/`M:N`.",
+    standardPembelajaranEn:
+      "2.1.1 – 2.1.3 Integrated mastery of data quality principles, database models, and entity-relationship cardinality analysis.",
+    measuring:
+      "Synthesising anomaly prevention, database model trade-offs, and `1:1`/`1:M`/`M:N` requirement modelling.",
+  },
+
+  // Bab 2.2 Reka Bentuk Pangkalan Data Hubungan
+  "f4-2.2.1": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.2.1 Menentukan kunci primer dan/atau kunci asing yang sesuai bagi setiap entiti.",
+    standardPembelajaranEn:
+      "2.2.1 Determine appropriate primary keys (`KP`, including composite keys) and foreign keys (`KA`) for each entity.",
+    measuring:
+      "Selecting unique, non-null primary/composite keys and placing foreign keys accurately to link related tables.",
+  },
+  "f4-2.2.2": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.2.2 Menghasilkan gambar rajah perhubungan entiti (ERD) untuk memodelkan data hubungan.",
+    standardPembelajaranEn:
+      "2.2.2 Construct Entity Relationship Diagrams (ERD) using Chen notation (rectangles, ovals, underlined PKs, diamonds, cardinality labels).",
+    measuring:
+      "Mapping ERD components, underlined key attributes, relationship diamonds, and `1:1`/`1:M`/`M:N` notation accurately.",
+  },
+  "f4-2.2.3": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.2.3 Mereka bentuk pangkalan data hubungan dengan menukar ERD ke skema hubungan.",
+    standardPembelajaranEn:
+      "2.2.3 Design relational databases by converting ERDs into relational schemas (`ENTITI(Atribut <KP>, Atribut <KA>)`).",
+    measuring:
+      "Writing exact relational schema statements with `<KP>` and `<KA>` tags, including junction tables for `M:N` relationships.",
+  },
+  "f4-2.2.4": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.2.4 Menjelaskan konsep kebergantungan fungsi sepenuh, kebergantungan fungsi separa dan kebergantungan fungsi transitif.",
+    standardPembelajaranEn:
+      "2.2.4 Explain full functional dependency (sepenuh), partial functional dependency (separa), and transitive functional dependency (transitif).",
+    measuring:
+      "Classifying attribute dependencies against single vs composite primary keys and non-key determinant chains.",
+  },
+  "f4-2.2.5": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.2.5 Melaksanakan proses penormalan data sehingga 3NF terhadap skema hubungan.",
+    standardPembelajaranEn:
+      "2.2.5 Perform data normalisation from `0NF` through `1NF`, `2NF`, and `3NF` on relational schemas.",
+    measuring:
+      "Eliminating repeating groups/non-atomic values (`1NF`), partial dependencies (`2NF`), and transitive dependencies (`3NF`).",
+  },
+  "f4-2.2": {
+    standardKandungan: "2.2 Reka Bentuk Pangkalan Data Hubungan (Mastery)",
+    standardPembelajaranMs:
+      "2.2.1 – 2.2.5 Penguasaan menyeluruh kunci primer/asing, ERD, skema hubungan, kebergantungan fungsi dan penormalan sehingga 3NF.",
+    standardPembelajaranEn:
+      "2.2.1 – 2.2.5 Integrated mastery of PK/FK selection, ERD modelling, relational schemas, functional dependencies, and `0NF–3NF` normalisation.",
+    measuring:
+      "End-to-end relational design from ERD and schema notation through dependency diagnosis and `3NF` decomposition.",
+  },
+
+  // Bab 2.3 Pembangunan Pangkalan Data Hubungan
+  "f4-2.3.1": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.1 Membina jadual berpandukan skema hubungan menggunakan perisian pangkalan data hubungan.",
+    standardPembelajaranEn:
+      "2.3.1 Build tables from relational schemas in a RDBMS (Microsoft Access Design View, data types, field properties, and Referential Integrity).",
+    measuring:
+      "Matching Access field types/sizes, setting Primary Keys, and linking tables with Enforce Referential Integrity.",
+  },
+  "f4-2.3.2": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.2 Mencipta borang yang berkaitan dengan kandungan jadual.",
+    standardPembelajaranEn:
+      "2.3.2 Create forms bound to table contents using Form Wizard and Design/Layout View.",
+    measuring:
+      "Sequencing form creation steps and customising titles, labels, and controls bound to underlying table fields.",
+  },
+  "f4-2.3.3": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.3 Memasukkan data dalam jadual melalui borang.",
+    standardPembelajaranEn:
+      "2.3.3 Enter, navigate, edit, and validate table records via forms while respecting referential integrity.",
+    measuring:
+      "Distinguishing form navigation/record actions and diagnosing parent-child foreign key entry order rules.",
+  },
+  "f4-2.3.4": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.4 Menghasilkan query untuk mendapatkan maklumat yang diperlukan semula daripada: (i) Satu jadual menggunakan kriteria lebih daripada satu (ii) Dua jadual menggunakan satu kriteria.",
+    standardPembelajaranEn:
+      "2.3.4 Build queries retrieving information from (i) a single table with multiple criteria (`Criteria`/`Or` rows, comparison/wildcard operators) and (ii) two linked tables with a criterion.",
+    measuring:
+      "Writing Access Query Design criteria expressions (`AND` on same row vs `OR` on separate row, `Like`, `Between`, `>=`) across 1 or 2 tables.",
+  },
+  "f4-2.3.5": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.5 Menjana laporan berdasarkan hasil query.",
+    standardPembelajaranEn:
+      "2.3.5 Generate formatted reports based on query results using Report Wizard and Design View.",
+    measuring:
+      "Ordering report generation steps from selecting a query source through grouping, sorting, layout, and report headers.",
+  },
+  "f4-2.3.6": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.6 Menghasilkan satu sistem maklumat mudah melalui makro menggunakan menu (switchboard) yang mengandungi: (i) Borang (ii) Laporan (iii) Keluar dari sistem.",
+    standardPembelajaranEn:
+      "2.3.6 Create a simple information system using Macros and a Switchboard menu opening Forms, Reports, and Exiting the system.",
+    measuring:
+      "Sequencing Macro actions (`OpenForm`, `OpenReport`, `CloseDatabase`/`QuitAccess`) and Switchboard Manager menu items.",
+  },
+  "f4-2.3.7": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan",
+    standardPembelajaranMs:
+      "2.3.7 Mendokumentasikan hasil kerja.",
+    standardPembelajaranEn:
+      "2.3.7 Document database development work (data dictionary, ERD/schemas, technical & user documentation).",
+    measuring:
+      "Matching database documentation components (kamus data, ERD, manual pengguna) to maintenance and user-support needs.",
+  },
+  "f4-2.3": {
+    standardKandungan: "2.3 Pembangunan Pangkalan Data Hubungan (Mastery)",
+    standardPembelajaranMs:
+      "2.3.1 – 2.3.7 Penguasaan menyeluruh pembinaan jadual, borang, query berbilang kriteria/jadual, laporan, makro/switchboard dan dokumentasi.",
+    standardPembelajaranEn:
+      "2.3.1 – 2.3.7 Integrated mastery of RDBMS tables, forms, multi-criteria & two-table queries, reports, macros/switchboards, and documentation.",
+    measuring:
+      "Synthesising end-to-end Microsoft Access database construction, query logic, switchboard automation, and documentation.",
+  },
+
+  // Bab 2.4 Pembangunan Sistem Pangkalan Data
+  "f4-2.4.1": {
+    standardKandungan: "2.4 Pembangunan Sistem Pangkalan Data",
+    standardPembelajaranMs:
+      "2.4.1 Menghasilkan sebuah pangkalan data yang ternormal.",
+    standardPembelajaranEn:
+      "2.4.1 Produce a complete normalised (`3NF`) relational database from user requirements and raw forms/records.",
+    measuring:
+      "Executing requirement analysis → `0NF–3NF` normalisation → ERD → relational schema → RDBMS table implementation.",
+  },
+  "f4-2.4.2": {
+    standardKandungan: "2.4 Pembangunan Sistem Pangkalan Data",
+    standardPembelajaranMs:
+      "2.4.2 Membangunkan sistem pangkalan data dengan antara muka bergrafik menggunakan perisian pembangunan sistem pangkalan data mengikut SDLC untuk menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "2.4.2 Develop a GUI database system using RDBMS tools following all five SDLC phases to solve a real-world problem.",
+    measuring:
+      "Ordering SDLC deliverables (IPO/ERD analysis, 3NF/screen design, Access build, testing/debugging, documentation) for a complete database information system.",
+  },
+  "f4-2.4": {
+    standardKandungan: "2.4 Pembangunan Sistem Pangkalan Data (Mastery)",
+    standardPembelajaranMs:
+      "2.4.1 – 2.4.2 Penguasaan menyeluruh penghasilan pangkalan data ternormal dan pembangunan sistem pangkalan data berantara muka grafik mengikut SDLC.",
+    standardPembelajaranEn:
+      "2.4.1 – 2.4.2 Integrated mastery of normalised database engineering and full-SDLC GUI database system delivery.",
+    measuring:
+      "End-to-end architectural reasoning from unnormalised business records to a tested, documented GUI database system.",
+  },
+
+  // Bab 3.1 Reka Bentuk Interaksi
+  "f4-3.1.1": {
+    standardKandungan: "3.1 Reka Bentuk Interaksi",
+    standardPembelajaranMs:
+      "3.1.1 Mengkaji keperluan interaksi antara manusia dan komputer.",
+    standardPembelajaranEn:
+      "3.1.1 Examine the need for Human-Computer Interaction (HCI) in market demand, productivity, support/development cost reduction, learning, and social computing.",
+    measuring:
+      "Classifying business, user-safety, productivity, and cost impacts of good vs poor human-computer interaction.",
+  },
+  "f4-3.1.2": {
+    standardKandungan: "3.1 Reka Bentuk Interaksi",
+    standardPembelajaranMs:
+      "3.1.2 Menilai produk interaktif berdasarkan tujuan dan prinsip asas reka bentuk interaktif.",
+    standardPembelajaranEn:
+      "3.1.2 Evaluate interactive products based on purpose and the five core interactive design principles (konsistensi, kebolehan membuat pemerhatian, boleh dipelajari, kebolehan untuk menjangka, maklum balas).",
+    measuring:
+      "Matching UI design strengths and flaws to consistency, perceivability, learnability, predictability, and feedback.",
+  },
+  "f4-3.1": {
+    standardKandungan: "3.1 Reka Bentuk Interaksi (Mastery)",
+    standardPembelajaranMs:
+      "3.1.1 – 3.1.2 Penguasaan menyeluruh keperluan Interaksi Manusia dengan Komputer (IMK) serta penilaian lima prinsip asas reka bentuk interaktif.",
+    standardPembelajaranEn:
+      "3.1.1 – 3.1.2 Integrated mastery of HCI rationale and product evaluation across all five interactive design principles.",
+    measuring:
+      "Critiquing real-world digital interfaces against HCI needs and the five interactive design principles.",
+  },
+
+  // Bab 3.2 Paparan dan Reka Bentuk Skrin
+  "f4-3.2.1": {
+    standardKandungan: "3.2 Paparan dan Reka Bentuk Skrin",
+    standardPembelajaranMs:
+      "3.2.1 Mengaplikasi proses reka bentuk interaksi dalam atur cara yang dibangunkan.",
+    standardPembelajaranEn:
+      "3.2.1 Apply the four-activity interaction design process (mengenal pasti keperluan, membangunkan reka bentuk alternatif, membina prototaip interaksi, membuat penilaian).",
+    measuring:
+      "Sequencing and applying all four iterative interaction design activities to software projects.",
+  },
+  "f4-3.2.2": {
+    standardKandungan: "3.2 Paparan dan Reka Bentuk Skrin",
+    standardPembelajaranMs:
+      "3.2.2 Menghasilkan prototaip paparan dan reka bentuk skrin.",
+    standardPembelajaranEn:
+      "3.2.2 Produce screen layout and display prototypes using appropriate UI controls, layout hierarchy, and low-fidelity/storyboard sketches.",
+    measuring:
+      "Constructing screen prototypes with appropriate GUI widgets (radio buttons, checkboxes, dropdowns, navigation buttons) before coding.",
+  },
+  "f4-3.2.3": {
+    standardKandungan: "3.2 Paparan dan Reka Bentuk Skrin",
+    standardPembelajaranMs:
+      "3.2.3 Membincangkan laporan daripada penilaian kuantitatif terhadap paparan dan reka bentuk skrin.",
+    standardPembelajaranEn:
+      "3.2.3 Compute, interpret, and discuss quantitative screen evaluation reports (questionnaires, Likert scales, percentages, and averages).",
+    measuring:
+      "Calculating respondent percentages/means from quantitative usability survey tables and deriving evidence-based UI improvements.",
+  },
+  "f4-3.2": {
+    standardKandungan: "3.2 Paparan dan Reka Bentuk Skrin (Mastery)",
+    standardPembelajaranMs:
+      "3.2.1 – 3.2.3 Penguasaan menyeluruh proses reka bentuk interaksi, penghasilan prototaip skrin serta analisis penilaian kuantitatif.",
+    standardPembelajaranEn:
+      "3.2.1 – 3.2.3 Integrated mastery of the 4-step interaction design process, screen prototyping, and quantitative usability evaluation.",
+    measuring:
+      "Synthesising iterative HCI process steps, widget/layout prototyping, and quantitative survey analysis.",
+  },
+};
+
 export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
   recall: "Recall — Retrieve exact terminology, symbol, or rule from memory",
   understand: "Understand — Classify concepts, compare formats, or explain why a rule holds",
@@ -1167,7 +1784,8 @@ export function standardForCheckpoint(cp: Checkpoint): LearningStandard {
   return (
     FORM1_STANDARDS[cp.id] ??
     FORM2_STANDARDS[cp.id] ??
-    FORM3_STANDARDS[cp.id] ?? {
+    FORM3_STANDARDS[cp.id] ??
+    FORM4_STANDARDS[cp.id] ?? {
       standardKandungan: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranMs: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranEn: `${cp.code} ${cp.title}`,

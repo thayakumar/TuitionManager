@@ -88,6 +88,7 @@ function fixture() {
   const form1 = load("lib/review/content/form1/index.ts").form1;
   const form2 = load("lib/review/content/form2/index.ts").form2;
   const form3 = load("lib/review/content/form3/index.ts").form3;
+  const form4 = load("lib/review/content/form4/index.ts").form4;
 
   return {
     db,
@@ -99,6 +100,7 @@ function fixture() {
     form1,
     form2,
     form3,
+    form4,
     as(nextRole, nextStudentId = null) {
       role = nextRole;
       studentId = nextStudentId;
@@ -244,16 +246,16 @@ test("sequential 80% gate locks checkpoints until cleared, strips answers from c
       /does not belong to your Form/i,
     );
 
-    // Unauthored Form ("Tingkatan 4") gracefully returns coming_soon
+    // Unauthored Form ("Tingkatan 5") gracefully returns coming_soon
     await f.db.execute(
-      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (4, 'Ravi', 'Sains Komputer', 'Tingkatan 4', 60, 1)",
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (5, 'Kavitha', 'Sains Komputer', 'Tingkatan 5', 65, 1)",
     );
-    f.as("student", 4);
-    const map4 = await f.service.getStudentReviewMap(4);
-    assert.equal(map4.student.form, 4);
-    assert.equal(map4.status, "coming_soon");
+    f.as("student", 5);
+    const map5 = await f.service.getStudentReviewMap(5);
+    assert.equal(map5.student.form, 5);
+    assert.equal(map5.status, "coming_soon");
     await assert.rejects(
-      () => f.service.startOrResumeCheckpoint(4, "f1-1.1.1"),
+      () => f.service.startOrResumeCheckpoint(5, "f1-1.1.1"),
       /coming soon/,
     );
 
@@ -462,7 +464,7 @@ test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bah
     assert.equal(f.form2.chapters.length, 3);
     assert.equal(totalF2Checkpoints, 36);
     assert(totalF2Questions >= 380);
-    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2, 3]);
+    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2, 3, 4]);
 
     // Enrol a Tingkatan 2 student and verify sequential 80% gate on f2-1.1.1 -> f2-1.1.2-i
     await f.db.execute(
@@ -604,6 +606,103 @@ test("Form 3 (Tingkatan 3) ASK question bank validates all 45 checkpoints in Bah
       },
     });
     assert(added3.itemId.startsWith("custom-f3-2.1.1-"));
+  } finally {
+    f.close();
+  }
+});
+
+test("Form 4 (Tingkatan 4) Sains Komputer question bank validates all 65 checkpoints in Bahasa Melayu, maps KSSM standards, and supports gameplay & Bank Studio CRUD", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const seen = new Set();
+    for (const ch of [
+      ...f.form1.chapters,
+      ...f.form2.chapters,
+      ...f.form3.chapters,
+    ]) {
+      assert.deepEqual(
+        f.validator.validateCheckpoints(ch.checkpoints, ch.misconceptions, seen),
+        [],
+      );
+    }
+
+    let totalF4Checkpoints = 0;
+    let totalF4Questions = 0;
+    for (const ch of f.form4.chapters) {
+      totalF4Checkpoints += ch.checkpoints.length;
+      const errors = f.validator.validateCheckpoints(
+        ch.checkpoints,
+        ch.misconceptions,
+        seen,
+      );
+      assert.deepEqual(errors, [], `Form 4 chapter ${ch.id} had validation errors`);
+      for (const cp of ch.checkpoints) {
+        totalF4Questions += cp.items.length;
+        assert.ok(
+          f.standards.FORM4_STANDARDS[cp.id],
+          `Missing FORM4_STANDARDS entry for ${cp.id}`,
+        );
+      }
+    }
+    assert.equal(f.form4.subject, "Sains Komputer");
+    assert.equal(f.form4.chapters.length, 3);
+    assert.equal(totalF4Checkpoints, 65);
+    assert(totalF4Questions >= 660);
+
+    // Enrol a Tingkatan 4 Sains Komputer student and verify sequential 80% gate on f4-1.1.1 -> f4-1.1.2
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (4, 'Ravi', 'Sains Komputer', 'Tingkatan 4', 60, 1)",
+    );
+    f.as("student", 4);
+    const map4 = await f.service.getStudentReviewMap(4);
+    assert.equal(map4.status, "ready");
+    assert.equal(map4.curriculum.form, 4);
+    assert.equal(map4.curriculum.subject, "Sains Komputer");
+    assert.equal(map4.curriculum.chapters[0].checkpoints[0].checkpointId, "f4-1.1.1");
+    assert.equal(map4.curriculum.chapters[0].checkpoints[1].checkpointId, "f4-1.1.2");
+    assert.equal(map4.curriculum.chapters[0].checkpoints[1].unlocked, false);
+
+    const session4 = await f.service.startOrResumeCheckpoint(4, "f4-1.1.1");
+    const rawCp4 = f.form4.chapters[0].checkpoints[0];
+    const pool4 = new Map(rawCp4.items.map((i) => [i.id, i]));
+    let last4 = null;
+    for (const ci of session4.items) {
+      last4 = await f.service.submitCheckpointAnswer({
+        studentId: 4,
+        attemptId: session4.attemptId,
+        itemId: ci.id,
+        response: correctResponseFor(pool4.get(ci.id)),
+        confidence: "sure",
+        timeMs: 12_000,
+      });
+    }
+    assert.equal(last4.summary.passed, true);
+    assert.equal(last4.summary.nextCheckpoint.checkpointId, "f4-1.1.2");
+
+    // Admin manages Form 4 Question Bank Studio
+    f.as("admin");
+    const bank4 = await f.bank.getTeacherQuestionBank(4);
+    assert.equal(bank4.form, 4);
+    assert.equal(bank4.chapters.length, 3);
+    const added4 = await f.bank.saveTeacherBankItem({
+      formLevel: 4,
+      checkpointId: "f4-1.1.1",
+      item: {
+        id: "",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Soalan tambahan guru: komponen manakah dalam komputer yang melaksanakan arahan penyelesaian masalah?",
+        options: [
+          { id: "a", text: "Unit Pemprosesan Utama (CPU)" },
+          { id: "b", text: "Papan Kekunci" },
+          { id: "c", text: "Pencetak" },
+        ],
+        answer: "a",
+        explanation: "CPU melaksanakan arahan yang diterima bagi memproses data kepada maklumat.",
+      },
+    });
+    assert(added4.itemId.startsWith("custom-f4-1.1.1-"));
   } finally {
     f.close();
   }

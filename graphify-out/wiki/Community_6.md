@@ -1,6 +1,6 @@
 # Community 6
 
-> 82 nodes
+> 84 nodes
 
 ## Key Concepts
 
@@ -18,33 +18,33 @@
 - **StudentPostDetailPage()** (17 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
 - **submitted-work.ts** (17 connections) — `lib/submitted-work.ts`
 - **ClassroomTabs()** (16 connections) — `components/classroom/classroom-tabs.tsx`
-- **driveFileId()** (16 connections) — `lib/attachment-url.ts`
+- **PostComments()** (15 connections) — `components/post-comments.tsx`
 - **ClassworkPanel()** (14 connections) — `components/classroom/classroom-tabs.tsx`
 - **[studentId]/classroom/page.tsx** (13 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
+- **ClassroomActions()** (11 connections) — `components/classroom-post-dialog.tsx`
 - **attachmentHref()** (11 connections) — `lib/attachment-url.ts`
 - **fmtShortDate()** (11 connections) — `lib/format.ts`
 - **attachment-url.ts** (11 connections) — `lib/attachment-url.ts`
 - **PostContent()** (10 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
 - **AttemptWork()** (10 connections) — `components/classroom/submission-history.tsx`
+- **ImagePreviewDialog()** (9 connections) — `components/attachment-preview.tsx`
 - **AssignmentStatus()** (9 connections) — `components/classroom/assignment-status.tsx`
-- **richTextPlainText()** (9 connections) — `lib/rich-text.ts`
-- **assignment-status.tsx** (9 connections) — `components/classroom/assignment-status.tsx`
-- *... and 57 more nodes in this community*
+- *... and 59 more nodes in this community*
 
 ## Relationships
 
 - [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (50 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (40 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (22 shared connections)
-- [Community 13](Community_13.md) (17 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (37 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (30 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (28 shared connections)
+- [Community 26](Community_26.md) (18 shared connections)
+- [Community 23](Community_23.md) (17 shared connections)
 - [Community 81](Community_81.md) (16 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (16 shared connections)
-- [Community 26](Community_26.md) (14 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (14 shared connections)
-- [Community 30](Community_30.md) (14 shared connections)
-- [Community 38](Community_38.md) (14 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (10 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (6 shared connections)
+- [Community 13](Community_13.md) (14 shared connections)
+- [Community 30](Community_30.md) (13 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (9 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (7 shared connections)
+- [Community 82](Community_82.md) (7 shared connections)
 
 ## Source Files
 
@@ -52,7 +52,6 @@
 - `app/classroom/[studentId]/post/[postId]/page.tsx`
 - `app/portal/student/[studentId]/classroom/page.tsx`
 - `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
-- `app/portal/student/[studentId]/notes/page.tsx`
 - `components/attachment-preview.tsx`
 - `components/classroom-post-dialog.tsx`
 - `components/classroom/assignment-status.tsx`
@@ -60,6 +59,7 @@
 - `components/classroom/classroom-tabs.tsx`
 - `components/classroom/grade-submission.tsx`
 - `components/classroom/submission-history.tsx`
+- `components/post-comments.tsx`
 - `components/rich-text-editor.tsx`
 - `components/rich-text.tsx`
 - `components/ui/tabs.tsx`
@@ -71,7 +71,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 492 (100%)
+- EXTRACTED: 502 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

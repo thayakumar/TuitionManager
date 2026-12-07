@@ -1,0 +1,3447 @@
+import type { Checkpoint } from "@/lib/review/types";
+
+export const misconceptions: Record<string, string> = {
+  "mc-f4-2a-data-vs-info":
+    "Mengelirukan data mentah yang belum diproses dengan maklumat yang telah diproses serta dianalisis untuk membantu membuat keputusan.",
+  "mc-f4-2a-integrity-consistency-swap":
+    "Bertukar maksud antara integriti data (ketepatan dan kesahan data mengikut peraturan) dengan ketekalan data (keseragaman salinan data merentasi semua lokasi simpanan).",
+  "mc-f4-2a-redundancy-is-backup":
+    "Menganggap kelewahan data dalam jadual sebagai salinan keselamatan yang baik, sedangkan pertindihan data membazirkan ruang storan dan mencetuskan anomali kemasukan, kemas kini serta hapus.",
+  "mc-f4-2a-hierarchy-vs-network":
+    "Keliru antara model hierarki (struktur pepohon dengan satu induk sahaja, tidak menyokong M:N) dengan model rangkaian (menyokong banyak induk dan hubungan M:N melalui penunjuk).",
+  "mc-f4-2a-relational-vs-oop":
+    "Mengelirukan model hubungan berasaskan jadual lajur dan baris dengan model berorientasikan objek yang menyimpan kelas, atribut serta kaedah (method).",
+  "mc-f4-2a-entity-vs-instance":
+    "Menggunakan kata nama khusus atau nilai rekod individu (kejadian entiti seperti 'Adam') sebagai nama entiti, bukannya kata nama umum seperti 'MURID'.",
+  "mc-f4-2a-entity-vs-attribute":
+    "Keliru antara entiti (objek atau konsep unik yang diwakili sebuah jadual) dengan atribut (ciri deskriptif yang diwakili lajur dalam jadual).",
+  "mc-f4-2a-cardinality-direction":
+    "Tersilap menentukan kekardinalan (1:1, 1:M atau M:N) kerana hanya meneliti satu arah hubungan tanpa menyemak bilangan rekod pada kedua-dua entiti.",
+  "mc-f4-2a-pk-non-unique-or-null":
+    "Memilih atribut yang nilainya boleh berulang (seperti nama atau tarikh lahir) atau membenarkan nilai kosong (null) sebagai kunci primer.",
+  "mc-f4-2a-pk-vs-fk":
+    "Keliru antara peranan kunci primer (<KP>) yang mengenal pasti setiap rekod secara unik dalam jadual sendiri dengan kunci asing (<KA>) yang merujuk kunci primer jadual sasaran.",
+  "mc-f4-2a-fk-placement-reversed":
+    "Meletakkan kunci asing (<KA>) pada entiti bahagian 'satu' (1) dan bukannya pada entiti bahagian 'banyak' (M) dalam hubungan satu ke banyak (1:M).",
+  "mc-f4-2a-erd-chen-symbols":
+    "Tertukar simbol notasi Chen dalam ERD antara segi empat tepat (entiti), elips atau bulatan bujur (atribut) dan rombus (hubungan).",
+  "mc-f4-2a-schema-syntax":
+    "Tersilap menulis format penyataan teks skema hubungan NAMA_ENTITI(Atribut1 <KP>, Atribut2 <KA>) atau tertinggal penanda <KP> <KA> pada kunci komposit jadual penghubung.",
+  "mc-f4-2a-fd-full-vs-partial":
+    "Keliru antara kebergantungan fungsi sepenuh (bergantung pada kesemua atribut kunci komposit) dengan kebergantungan fungsi separa (bergantung pada salah satu atribut kunci komposit sahaja).",
+  "mc-f4-2a-fd-partial-vs-transitive":
+    "Menganggap kebergantungan antara dua atribut biasa (bukan kunci) sebagai kebergantungan fungsi separa, sedangkan keadaan itu ialah kebergantungan fungsi transitif.",
+  "mc-f4-2a-nf-stage-order":
+    "Tersilap urutan atau objektif peringkat penormalan: 1NF memastikan lajur atomik dan kunci primer, 2NF menghapuskan kebergantungan fungsi separa, manakala 3NF menghapuskan kebergantungan fungsi transitif.",
+};
+
+export const checkpoints: Checkpoint[] = [
+  // =========================================================================
+  // 1. f4-2.1.1 — Integriti Data, Ketekalan Data dan Kelewahan Data
+  // =========================================================================
+  {
+    id: "f4-2.1.1",
+    code: "2.1.1",
+    title: "Kepentingan Integriti Data, Ketekalan Data dan Kelewahan Data",
+    titleMs: "Kepentingan Integriti Data, Ketekalan Data dan Kelewahan Data",
+    game: "group-sort",
+    objective:
+      "Menjelaskan kepentingan integriti data, ketekalan data dan pengurangan kelewahan data serta membezakan isu kualiti data dan anomali dalam pangkalan data.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.1.1-q01",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap contoh berikut kepada kategori Data atau Maklumat.",
+        buckets: [
+          { id: "data", label: "Data" },
+          { id: "maklumat", label: "Maklumat" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Markah ujian bulanan Sejarah bagi seorang murid 4 Dinamik iaitu 78",
+            bucket: "data",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "c2",
+            text: "Purata markah ujian bulanan Sejarah bagi keseluruhan kelas 4 Dinamik",
+            bucket: "maklumat",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "c3",
+            text: "Senarai mentah nombor kad pengenalan peserta kem kepimpinan",
+            bucket: "data",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "c4",
+            text: "Peratus kehadiran bulanan murid untuk mengenal pasti murid kerap ponteng",
+            bucket: "maklumat",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "c5",
+            text: "Bacaan harga seunit bagi satu kod bar barangan di kaunter",
+            bucket: "data",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "c6",
+            text: "Laporan analisis jualan tertinggi mengikut kategori produk pasar raya",
+            bucket: "maklumat",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+        ],
+        explanation:
+          "Data ialah fakta mentah yang belum diproses (seperti markah individu), manakala maklumat ialah hasil pengumpulan, pemprosesan dan penganalisisan data (seperti purata atau laporan analisis) untuk membuat keputusan.",
+      },
+      {
+        id: "f4-2.1.1-q02",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Kategorikan setiap situasi masalah pangkalan data berikut mengikut isu kualiti data yang tepat.",
+        buckets: [
+          { id: "integriti", label: "Isu Integriti Data" },
+          { id: "ketekalan", label: "Isu Ketekalan Data" },
+          { id: "kelewahan", label: "Isu Kelewahan Data" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Dua orang murid berbeza didaftarkan menggunakan nombor pendaftaran 123/16 yang sama",
+            bucket: "integriti",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c2",
+            text: "Tan mengemas kini nombor telefon pelanggan dalam diari tetapi terlupa mengemas kininya dalam buku nota",
+            bucket: "ketekalan",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c3",
+            text: "Butiran kad pengenalan dan nama Alia bt Roslan disimpan berulang sebanyak tiga baris dalam sistem fail",
+            bucket: "kelewahan",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c4",
+            text: "Nama tingkatan yang sama direkodkan sebagai '4 Sains', 'Empat sains' dan '4 sains' pada baris berbeza",
+            bucket: "ketekalan",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c5",
+            text: "Nilai atribut markah peperiksaan dimasukkan sebagai -45 di luar julat domain 0 hingga 100",
+            bucket: "integriti",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c6",
+            text: "Senarai 25 orang murid kelas 5 Cerdas menjadi 27 rekod kerana dua rekod murid tersalin dua kali",
+            bucket: "kelewahan",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+        ],
+        explanation:
+          "Integriti data menjamin ketepatan dan kesahan peraturan (keunikan entiti, rujukan, domain); ketekalan data menjamin keseragaman nilai merentasi salinan; kelewahan data merujuk pertindihan salinan data yang berulang.",
+      },
+      {
+        id: "f4-2.1.1-q03",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Padankan setiap penyataan peraturan berikut kepada jenis integriti data yang betul.",
+        buckets: [
+          { id: "entiti", label: "Integriti Entiti" },
+          { id: "rujukan", label: "Integriti Rujukan" },
+          { id: "domain", label: "Integriti Domain" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Setiap rekod dalam jadual mesti mempunyai sekurang-kurangnya satu atribut unik seperti Nombor Murid",
+            bucket: "entiti",
+          },
+          {
+            id: "c2",
+            text: "Dua jadual berbeza dihubungkan melalui perkongsian nilai atribut yang sama atau dibiarkan kosong jika tiada kaitan",
+            bucket: "rujukan",
+          },
+          {
+            id: "c3",
+            text: "Nilai atribut yang dimasukkan mestilah sah mengikut batas jenis dan julat masalah yang ditetapkan",
+            bucket: "domain",
+          },
+          {
+            id: "c4",
+            text: "Sistem menolak pendaftaran peserta baharu yang menggunakan ID Peserta sedia ada",
+            bucket: "entiti",
+          },
+          {
+            id: "c5",
+            text: "Nilai KodVendor dalam jadual PRODUK mesti sepadan dengan KodVendor yang wujud dalam jadual VENDOR",
+            bucket: "rujukan",
+          },
+          {
+            id: "c6",
+            text: "Atribut Jantina hanya membenarkan nilai 'Lelaki' atau 'Perempuan' sahaja",
+            bucket: "domain",
+          },
+        ],
+        explanation:
+          "Tiga peraturan utama integriti data ialah integriti entiti (keunikan rekod), integriti rujukan (kesepadanan kunci penghubung antara dua jadual) dan integriti domain (kesahan jenis serta julat nilai atribut).",
+      },
+      {
+        id: "f4-2.1.1-q04",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Dalam sebuah jadual tunggal yang tidak ternormal dan lewah, asingkan setiap masalah operasi berikut kepada jenis anomali yang berlaku.",
+        buckets: [
+          { id: "kemasukan", label: "Anomali Kemasukan" },
+          { id: "kemaskini", label: "Anomali Kemas Kini" },
+          { id: "hapus", label: "Anomali Hapus" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Subjek baharu tidak dapat didaftarkan ke dalam jadual selagi belum ada murid yang mendaftar subjek itu",
+            bucket: "kemasukan",
+          },
+          {
+            id: "c2",
+            text: "Pertukaran nama guru tingkatan memerlukan perubahan pada 35 baris murid dan sebahagiannya tertinggal",
+            bucket: "kemaskini",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c3",
+            text: "Memadam rekod pinjaman terakhir sebuah buku turut memadam maklumat judul dan pengarang buku tersebut",
+            bucket: "hapus",
+          },
+          {
+            id: "c4",
+            text: "Pertukaran nombor telefon vendor perlu disunting berulang kali pada setiap baris produk bekalan",
+            bucket: "kemaskini",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c5",
+            text: "Butiran kelas baharu tidak boleh disimpan kerana kunci primer jadual memerlukan ID Murid",
+            bucket: "kemasukan",
+          },
+          {
+            id: "c6",
+            text: "Mengeluarkan satu-satunya murid dalam sebuah kelab menyebabkan rekod nama guru penasihat kelab turut hilang",
+            bucket: "hapus",
+          },
+        ],
+        explanation:
+          "Kelewahan data mencetuskan tiga anomali: anomali kemasukan (gagal menambah data baharu tanpa data lain), anomali kemas kini (kemas kini berulang tidak menyeluruh) dan anomali hapus (kehilangan data penting apabila satu rekod dipadam).",
+      },
+      {
+        id: "f4-2.1.1-q05",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Klasifikasikan ciri pengurusan data berikut mengikut peringkat evolusi sistem pemprosesan data.",
+        buckets: [
+          { id: "manual", label: "Sistem Pemprosesan Manual" },
+          { id: "fail", label: "Sistem Pemprosesan Fail" },
+          { id: "pd", label: "Sistem Pangkalan Data" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Menggunakan tenaga manusia sepenuhnya serta menyimpan dokumen kertas di dalam fail dan kabinet",
+            bucket: "manual",
+          },
+          {
+            id: "c2",
+            text: "Menyimpan dokumen digital secara berasingan tetapi sukar mengesan salinan data sama dalam fail berlainan",
+            bucket: "fail",
+          },
+          {
+            id: "c3",
+            text: "Menyimpan koleksi data logikal berkaitan bersama strukturnya dalam ruang storan kecil untuk dikongsi pelbagai pengguna",
+            bucket: "pd",
+          },
+          {
+            id: "c4",
+            text: "Memerlukan ruang bilik yang besar dan pencarian rekod menjadi sangat perlahan apabila kertas bertambah",
+            bucket: "manual",
+          },
+          {
+            id: "c5",
+            text: "Mempunyai pengasingan data dan aplikasi, kurang pertindihan serta dilengkapi bahasa pertanyaan",
+            bucket: "pd",
+          },
+        ],
+        explanation:
+          "Evolusi pengurusan data berkembang daripada Sistem Pemprosesan Manual (kertas/kabinet) kepada Sistem Pemprosesan Fail (fail digital berasingan yang mudah lewah) dan akhirnya Sistem Pangkalan Data yang cekap serta bersepadu.",
+      },
+      {
+        id: "f4-2.1.1-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah maksud integriti data dalam sistem pangkalan data?",
+        options: [
+          {
+            id: "a",
+            text: "Kesempurnaan, ketepatan dan kesahan data melalui keseluruhan kitaran hayat data",
+          },
+          {
+            id: "b",
+            text: "Pertindihan data berpunca daripada salinan data yang berulang di lokasi berlainan",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c",
+            text: "Penyimpanan salinan data yang banyak supaya semua fail mempunyai saiz maksimum",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "d",
+            text: "Keupayaan menyimpan semua rekod di dalam memori meruap tanpa cakera keras",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Integriti data merujuk kesempurnaan, ketepatan dan kesahan data (validation) mengikut peraturan yang ditetapkan sepanjang kitaran hayat data supaya maklumat tidak korup.",
+      },
+      {
+        id: "f4-2.1.1-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Apakah yang berlaku sekiranya kelewahan data dalam sesebuah pangkalan data tidak diatasi?",
+        options: [
+          {
+            id: "a",
+            text: "Proses kemas kini memakan banyak masa, membazir ruang simpanan dan boleh menyebabkan data tidak konsisten",
+          },
+          {
+            id: "b",
+            text: "Saiz pangkalan data menjadi semakin kecil dan capaian carian menjadi lebih pantas",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c",
+            text: "Semua jadual mencapai bentuk penormalan 3NF secara automatik",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "d",
+            text: "Ketekalan data sentiasa terjamin walaupun hanya satu lokasi salinan dikemas kini",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kelewahan data menggunakan lebihan ruang storan komputer, melambatkan proses kemas kini, menjejaskan ketekalan jika kemas kini tidak menyeluruh dan boleh menyebabkan data menjadi korup.",
+      },
+      {
+        id: "f4-2.1.1-q08",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Jadual kelas menyenaraikan 30 orang murid Tingkatan 4 Sains bersama lajur `NamaGuruTingkatan`. Apabila guru tingkatan bertukar, kerani hanya mengemas kini 28 baris rekod sahaja. Apakah kesan langsung situasi ini?",
+        options: [
+          {
+            id: "a",
+            text: "Data kehilangan ketekalan kerana wujud percanggahan nama guru tingkatan bagi kelas yang sama",
+          },
+          {
+            id: "b",
+            text: "Data mencapai integriti rujukan yang lebih tinggi antara jadual",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c",
+            text: "Kelewahan data berjaya dihapuskan sepenuhnya daripada jadual",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "d",
+            text: "Kunci primer bagi setiap murid secara automatik bertukar menjadi nilai kosong (null)",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kelewahan menyimpan `NamaGuruTingkatan` pada setiap baris murid menyebabkan anomali kemas kini; apabila tidak semua salinan dikemas kini dengan rapi, ketekalan (konsistensi) data terjejas.",
+      },
+      {
+        id: "f4-2.1.1-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Data kad pengenalan di Jabatan Pendaftaran Negara boleh dicapai oleh Jabatan Imigresen untuk permohonan pasport dan Jabatan Pengangkutan Jalan untuk lesen memandu. Ciri ini menunjukkan kelebihan pangkalan data dari segi...",
+        options: [
+          {
+            id: "a",
+            text: "Format piawai yang membolehkan perkongsian data secara efisien merentasi sistem berbeza",
+          },
+          {
+            id: "b",
+            text: "Penggandaan fail manual secara berasingan di setiap pejabat daerah",
+          },
+          {
+            id: "c",
+            text: "Penghapusan keperluan sebarang kunci primer dalam rekod warganegara",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "d",
+            text: "Penyimpanan data tanpa sebarang struktur supaya tidak boleh dikemas kini",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Pangkalan data menyimpan data dalam format piawai (standard) supaya data yang sama boleh dikongsi dan digunakan semula oleh pelbagai pengguna melalui sistem berbeza tanpa pertindihan melampau.",
+      },
+      {
+        id: "f4-2.1.1-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Mengapakah data yang dimasukkan ke dalam memori komputer perlu disimpan ke dalam cakera keras sebagai pangkalan data?",
+        options: [
+          {
+            id: "a",
+            text: "Data dalam memori utama boleh hilang apabila bekalan elektrik diputuskan, manakala cakera keras menyimpan data secara kekal",
+          },
+          {
+            id: "b",
+            text: "Memori utama komputer hanya boleh menyimpan imej dan tidak boleh menyimpan teks atau angka",
+          },
+          {
+            id: "c",
+            text: "Cakera keras secara automatik menukar fakta mentah kepada keputusan tanpa sebarang perisian",
+            misconception: "mc-f4-2a-data-vs-info",
+          },
+          {
+            id: "d",
+            text: "Penyimpanan dalam cakera keras menghapuskan keperluan menggunakan Sistem Pengurusan Pangkalan Data (DBMS)",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Memori komputer bersifat meruap (hilang apabila bekalan elektrik terputus), maka pangkalan data perlu disimpan pada storan sekunder seperti cakera keras supaya kekal dan mudah dicapai semula.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 2. f4-2.1.2 — Model-model Pangkalan Data
+  // =========================================================================
+  {
+    id: "f4-2.1.2",
+    code: "2.1.2",
+    title: "Model-model Pangkalan Data",
+    titleMs: "Model-model Pangkalan Data",
+    game: "match-up",
+    objective:
+      "Membezakan empat model pangkalan data iaitu hierarki, rangkaian, hubungan (relational) dan berorientasikan objek dari segi struktur, kelebihan serta batasan.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.1.2-q01",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap model pangkalan data dengan cara penyusunan struktur datanya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Model Hierarki",
+            right: "Menyusun rekod dalam struktur pepohon satu induk kepada satu atau banyak anak",
+          },
+          {
+            id: "p2",
+            left: "Model Rangkaian",
+            right: "Menghubungkan rekod melalui penunjuk dan membenarkan entiti mempunyai lebih daripada satu induk",
+          },
+          {
+            id: "p3",
+            left: "Model Hubungan (Relational)",
+            right: "Menyusun data di dalam jadual dua dimensi yang terdiri daripada lajur dan baris",
+          },
+          {
+            id: "p4",
+            left: "Model Berorientasikan Objek",
+            right: "Menyimpan takrifan kelas objek yang merangkumi atribut serta kaedah (method)",
+          },
+        ],
+        explanation:
+          "Empat model pangkalan data utama dibezakan oleh strukturnya: pepohon induk-anak (hierarki), graf penunjuk berbilang induk (rangkaian), jadual baris-lajur (hubungan) dan kelas objek berserta kaedah (berorientasikan objek).",
+      },
+      {
+        id: "f4-2.1.2-q02",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap model pangkalan data dengan kelebihan atau ciri utamanya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Model Hierarki",
+            right: "Model terawal sejak 1950-an dengan konsep mudah bagi hubungan satu induk ke banyak anak",
+          },
+          {
+            id: "p2",
+            left: "Model Rangkaian",
+            right: "Mengatasi kelemahan model hierarki dengan mewakilkan hubungan banyak ke banyak (M:N)",
+          },
+          {
+            id: "p3",
+            left: "Model Hubungan",
+            right: "Paling popular digunakan kerana mudah dibina, digunakan dan diuruskan tanpa struktur tetap awal",
+          },
+          {
+            id: "p4",
+            left: "Model Berorientasikan Objek",
+            right: "Mempunyai prestasi pencarian terbaik bagi hubungan kompleks antara objek yang boleh diguna semula",
+          },
+        ],
+        explanation:
+          "Setiap model mempunyai kekuatan tersendiri: hierarki paling awal dan ringkas untuk 1:M, rangkaian menyelesaikan M:N, hubungan paling meluas dan mudah diurus, manakala berorientasikan objek cemerlang untuk struktur objek kompleks.",
+      },
+      {
+        id: "f4-2.1.2-q03",
+        kind: "match",
+        skill: "recall",
+        prompt:
+          "Padankan setiap komponen dalam Model Pangkalan Data Berorientasikan Objek dengan penerangannya (contoh: kelas `Pensyarah`).",
+        pairs: [
+          {
+            id: "p1",
+            left: "Kelas (Class)",
+            right: "Takrifan yang menggambarkan keadaan entiti objek sebenar seperti Pensyarah",
+          },
+          {
+            id: "p2",
+            left: "Atribut (Attributes)",
+            right: "Data yang mewakili sifat objek seperti Nama, Staff_No dan Fakulti",
+          },
+          {
+            id: "p3",
+            left: "Kaedah (Method)",
+            right: "Prosedur atau fungsi yang menjelaskan kelakuan objek seperti KemaskiniProfil()",
+          },
+          {
+            id: "p4",
+            left: "Kejadian Kelas (Class Instance)",
+            right: "Objek khusus dalam kelas yang mempunyai nilai data tersendiri seperti Staff_No = 0421",
+          },
+        ],
+        explanation:
+          "Dalam model berorientasikan objek, kelas mentakrifkan rangka entiti dengan atribut (sifat) dan kaedah (kelakuan/fungsi), manakala setiap rekod objek sebenar dipanggil kejadian kelas.",
+      },
+      {
+        id: "f4-2.1.2-q04",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan batasan, notasi atau fakta sejarah berikut dengan elemen yang berkaitan.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Kelemahan Model Hierarki",
+            right: "Tidak menyokong hubungan banyak entiti induk kepada banyak entiti anak",
+          },
+          {
+            id: "p2",
+            left: "Kelemahan Model Rangkaian",
+            right: "Struktur penunjuk yang kompleks menyukarkan penambahan hubungan baharu",
+          },
+          {
+            id: "p3",
+            left: "Edgar Frank Codd",
+            right: "Tokoh pemenang Turing Award di IBM yang mengemukakan idea pangkalan data hubungan",
+          },
+          {
+            id: "p4",
+            left: "Simbol hash (#) dalam rekod hierarki",
+            right: "Penanda atribut unik yang dipilih sebagai kunci primer bagi sesuatu rekod entiti",
+          },
+        ],
+        explanation:
+          "Model hierarki tidak mampu mewakili M:N dan menanda kunci primer dengan `#`; model rangkaian sukar diubah suai apabila menambah hubungan baharu; Edgar F. Codd pula mempelopori model hubungan pada tahun 1960-an.",
+      },
+      {
+        id: "f4-2.1.2-q05",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan keperluan senario sistem berikut dengan model pangkalan data yang paling tepat digambarkan.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Sekolah → Kelas → Murid disusun mengikut aras induk-anak tunggal seperti pokok",
+            right: "Model Pangkalan Data Hierarki",
+          },
+          {
+            id: "p2",
+            left: "Entiti Subjek dihubungkan terus kepada dua induk serentak iaitu Kelas dan Murid melalui penunjuk",
+            right: "Model Pangkalan Data Rangkaian",
+          },
+          {
+            id: "p3",
+            left: "Jadual MURID dan SUBJEK digabungkan melalui kunci primer serta kunci asing dalam jadual PENDAFTARAN",
+            right: "Model Pangkalan Data Hubungan",
+          },
+          {
+            id: "p4",
+            left: "Perisian kejuruteraan menyimpan objek multimedia berserta fungsi PaparKod() untuk diguna semula",
+            right: "Model Pangkalan Data Berorientasikan Objek",
+          },
+        ],
+        explanation:
+          "Pemilihan model bergantung pada keperluan hubungan: pokok satu induk (hierarki), penunjuk berbilang induk (rangkaian), jadual berkunci primer/asing (hubungan), atau objek berserta kaedah perisian (berorientasikan objek).",
+      },
+      {
+        id: "f4-2.1.2-q06",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Mengapakah Model Pangkalan Data Hierarki kurang sesuai digunakan untuk mewakili pendaftaran subjek oleh ramai murid?",
+        options: [
+          {
+            id: "a",
+            text: "Model hierarki tidak menyokong hubungan banyak induk kepada banyak anak (banyak murid mengambil subjek yang sama)",
+          },
+          {
+            id: "b",
+            text: "Model hierarki tidak membenarkan sebarang atribut kunci primer ditandakan pada rekod",
+          },
+          {
+            id: "c",
+            text: "Model hierarki mewajibkan setiap rekod disimpan bersama kaedah (method) pengaturcaraan",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+          {
+            id: "d",
+            text: "Model hierarki hanya membenarkan satu entiti sahaja wujud di dalam keseluruhan pangkalan data",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam model hierarki, setiap entiti anak hanya boleh mempunyai satu entiti induk, jadi subjek seperti Fizik tidak dapat dihubungkan kepada ramai murid berbeza tanpa menduplikasi rekod subjek.",
+      },
+      {
+        id: "f4-2.1.2-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Bagaimanakah Model Pangkalan Data Rangkaian mengatasi kelemahan utama yang terdapat pada Model Hierarki?",
+        options: [
+          {
+            id: "a",
+            text: "Membenarkan satu entiti anak mempunyai lebih daripada satu entiti induk melalui penunjuk bagi menyokong hubungan banyak ke banyak",
+          },
+          {
+            id: "b",
+            text: "Menghapuskan semua hubungan antara rekod dan menyimpan semua data dalam satu fail teks rata",
+          },
+          {
+            id: "c",
+            text: "Mengehadkan setiap induk supaya hanya boleh mempunyai tepat satu entiti anak sahaja",
+            misconception: "mc-f4-2a-hierarchy-vs-network",
+          },
+          {
+            id: "c4",
+            text: "Menggantikan semua atribut data dengan fungsi matematik tanpa menyimpan sebarang rekod",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Model rangkaian menggunakan penunjuk (pointer) yang membolehkan sesuatu entiti (contohnya `Subjek` atau `Pendaftaran`) mempunyai dua atau lebih induk sekali gus menyokong hubungan banyak ke banyak (`M:N`).",
+      },
+      {
+        id: "f4-2.1.2-q08",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah kelebihan utama Model Pangkalan Data Hubungan (Relational) sehingga menjadikannya model paling popular?",
+        options: [
+          {
+            id: "a",
+            text: "Mudah dibina, digunakan dan diuruskan dalam bentuk jadual lajur dan baris serta struktur tidak perlu dinyatakan terlebih dahulu",
+          },
+          {
+            id: "b",
+            text: "Merupakan model pangkalan data terawal yang dicipta pada tahun 1950 untuk komputer kerangka utama",
+            misconception: "mc-f4-2a-hierarchy-vs-network",
+          },
+          {
+            id: "c",
+            text: "Menyimpan prosedur dan kaedah (method) bersama setiap baris jadual secara automatik",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+          {
+            id: "d",
+            text: "Tidak memerlukan sebarang kunci primer atau kunci asing untuk menggabungkan data antara jadual",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Model hubungan menyusun data dalam jadual dua dimensi (baris dan lajur) yang mudah difahami, fleksibel tanpa perlu menetapkan struktur fizikal awal yang kaku, dan menggabungkan jadual melalui kunci primer serta kunci asing.",
+      },
+      {
+        id: "f4-2.1.2-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Teliti perwakilan kelas berikut dalam Model Pangkalan Data Berorientasikan Objek. Apakah komponen yang diwakili oleh `KemaskiniProfil()` dan `DapatkanKodPenyelidikan()`?",
+        code: "Kelas: Pensyarah\n- Nama, Staff_No, Fakulti, Jantina\n- KemaskiniProfil()\n- DapatkanKodPenyelidikan()",
+        options: [
+          {
+            id: "a",
+            text: "Kaedah (method) yang menjelaskan kelakuan atau fungsi bagi objek Pensyarah",
+          },
+          {
+            id: "b",
+            text: "Kunci asing yang menghubungkan jadual Pensyarah kepada jadual Fakulti",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+          {
+            id: "c",
+            text: "Atribut komposit yang menyimpan nilai teks tetap bagi setiap rekod",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "d",
+            text: "Kejadian kelas (class instance) bagi seorang pensyarah tertentu",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`Nama`, `Staff_No`, `Fakulti` dan `Jantina` ialah atribut (sifat objek), manakala `KemaskiniProfil()` dan `DapatkanKodPenyelidikan()` ialah kaedah (method), iaitu prosedur atau fungsi yang menentukan kelakuan objek.",
+      },
+      {
+        id: "f4-2.1.2-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Antara empat model pangkalan data yang dipelajari, model manakah yang mempunyai prestasi pencarian terbaik bagi hubungan kompleks antara objek?",
+        options: [
+          {
+            id: "a",
+            text: "Model Pangkalan Data Berorientasikan Objek",
+          },
+          {
+            id: "b",
+            text: "Model Pangkalan Data Hierarki",
+            misconception: "mc-f4-2a-hierarchy-vs-network",
+          },
+          {
+            id: "c",
+            text: "Sistem Pemprosesan Manual",
+          },
+          {
+            id: "d",
+            text: "Sistem Pemprosesan Fail",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Berdasarkan perbandingan model pangkalan data dalam buku teks KSSM, Model Pangkalan Data Berorientasikan Objek sesuai untuk hubungan kompleks antara objek dan mempunyai prestasi pencarian terbaik.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 3. f4-2.1.3 — Entiti, Atribut, Set Hubungan dan Kekardinalan
+  // =========================================================================
+  {
+    id: "f4-2.1.3",
+    code: "2.1.3",
+    title: "Entiti, Atribut, Set Hubungan dan Kekardinalan",
+    titleMs: "Entiti, Atribut, Set Hubungan dan Kekardinalan dalam Pangkalan Data",
+    game: "group-sort",
+    objective:
+      "Mengenal pasti entiti, atribut, set hubungan (<entiti subjek> <hubungan> <entiti objek>) dan jenis kekardinalan (1:1, 1:M, M:N) berdasarkan keperluan pengguna.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.1.3-q01",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Dalam persekitaran pangkalan data sekolah dan perbankan, asingkan setiap istilah berikut kepada kategori Entiti, Atribut atau Hubungan.",
+        buckets: [
+          { id: "entiti", label: "Entiti (Kata Nama Umum)" },
+          { id: "atribut", label: "Atribut (Ciri Deskriptif)" },
+          { id: "hubungan", label: "Hubungan (Kata Kerja)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Murid",
+            bucket: "entiti",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c2",
+            text: "Akaun",
+            bucket: "entiti",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c3",
+            text: "Tarikh_Lahir",
+            bucket: "atribut",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c4",
+            text: "Baki_Akaun",
+            bucket: "atribut",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c5",
+            text: "mendaftar",
+            bucket: "hubungan",
+          },
+          {
+            id: "c6",
+            text: "meminjam",
+            bucket: "hubungan",
+          },
+        ],
+        explanation:
+          "Entiti diwakili oleh kata nama umum bagi objek/konsep yang mempunyai rekod (`Murid`, `Akaun`); atribut menerangkan ciri entiti (`Tarikh_Lahir`, `Baki_Akaun`); hubungan diwakili oleh kata kerja (`mendaftar`, `meminjam`).",
+      },
+      {
+        id: "f4-2.1.3-q02",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Bezakan sama ada setiap item berikut ialah Nama Entiti yang sesuai atau Kejadian Entiti (nilai rekod individu).",
+        buckets: [
+          { id: "nama_entiti", label: "Nama Entiti (Kata Nama Umum)" },
+          { id: "kejadian", label: "Kejadian Entiti (Nilai Individu)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Mata Pelajaran",
+            bucket: "nama_entiti",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c2",
+            text: "Sains Komputer",
+            bucket: "kejadian",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c3",
+            text: "Syarikat Penerbangan",
+            bucket: "nama_entiti",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c4",
+            text: "Malaysia Airlines",
+            bucket: "kejadian",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c5",
+            text: "Negeri",
+            bucket: "nama_entiti",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c6",
+            text: "Selangor",
+            bucket: "kejadian",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+        ],
+        explanation:
+          "Nama entiti mestilah kata nama umum yang mewakili keseluruhan jadual (`Mata Pelajaran`, `Syarikat Penerbangan`, `Negeri`), manakala kata nama khusus seperti `Sains Komputer` atau `Selangor` ialah kejadian entiti (rekod).",
+      },
+      {
+        id: "f4-2.1.3-q03",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Asingkan setiap keperluan hubungan pengguna berikut kepada kekardinalan `1:1`, `1:M` atau `M:N`.",
+        buckets: [
+          { id: "1:1", label: "Satu ke Satu (1:1)" },
+          { id: "1:M", label: "Satu ke Banyak (1:M)" },
+          { id: "M:N", label: "Banyak ke Banyak (M:N)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Seorang warganegara mempunyai satu kad pengenalan sahaja dan satu kad pengenalan dimiliki seorang warganegara",
+            bucket: "1:1",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c2",
+            text: "Sebuah syarikat pengeluar kereta mengeluarkan banyak model kereta, dan setiap model milik satu pengeluar itu sahaja",
+            bucket: "1:M",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c3",
+            text: "Ramai pelanggan di sebuah pasar raya membeli pelbagai jenis barangan",
+            bucket: "M:N",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c4",
+            text: "Seorang pengetua mengetuai sebuah sekolah pada satu masa dan sebuah sekolah mempunyai seorang pengetua",
+            bucket: "1:1",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c5",
+            text: "Seorang murid mengambil beberapa mata pelajaran dan setiap mata pelajaran diambil oleh ramai murid",
+            bucket: "M:N",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c6",
+            text: "Sebuah kelas tingkatan menempatkan ramai murid, tetapi setiap murid ditempatkan di satu kelas sahaja",
+            bucket: "1:M",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+        ],
+        explanation:
+          "Kekardinalan ditentukan dengan menyemak kedua-dua arah hubungan: 1:1 (satu rekod A dengan tepat satu rekod B), 1:M (satu rekod A dengan banyak rekod B, tetapi satu B hanya satu A) dan M:N (banyak A dengan banyak B).",
+      },
+      {
+        id: "f4-2.1.3-q04",
+        kind: "sort",
+        skill: "understand",
+        prompt:
+          "Berdasarkan sintaks set hubungan `<entiti subjek> <hubungan> <entiti objek>` bagi penyataan 'Pelanggan bank mendepositkan wang ke dalam Akaun' dan 'Murid mengambil Peperiksaan', asingkan peranan setiap komponen.",
+        buckets: [
+          { id: "subjek", label: "Entiti Subjek (Pelaku)" },
+          { id: "hubungan", label: "Hubungan (Perbuatan)" },
+          { id: "objek", label: "Entiti Objek (Penerima Kesan)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Pelanggan Bank",
+            bucket: "subjek",
+          },
+          {
+            id: "c2",
+            text: "Murid",
+            bucket: "subjek",
+          },
+          {
+            id: "c3",
+            text: "deposit",
+            bucket: "hubungan",
+          },
+          {
+            id: "c4",
+            text: "mengambil",
+            bucket: "hubungan",
+          },
+          {
+            id: "c5",
+            text: "Akaun",
+            bucket: "objek",
+          },
+          {
+            id: "c6",
+            text: "Peperiksaan",
+            bucket: "objek",
+          },
+        ],
+        explanation:
+          "Dalam set hubungan `<entiti subjek> <hubungan> <entiti objek>`, entiti subjek ialah pelaku tindakan (`Pelanggan Bank`, `Murid`), hubungan ialah kata kerja (`deposit`, `mengambil`) dan entiti objek menerima kesan tindakan (`Akaun`, `Peperiksaan`).",
+      },
+      {
+        id: "f4-2.1.3-q05",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Kategorikan setiap contoh atribut berikut mengikut jenis atribut dalam pangkalan data.",
+        buckets: [
+          { id: "mudah", label: "Atribut Mudah" },
+          { id: "komposit", label: "Atribut Komposit" },
+          { id: "terbitan", label: "Atribut Terbitan" },
+          { id: "gandaan", label: "Atribut Nilai Gandaan" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Nombor kad pengenalan 12 digit yang atomik dan tidak boleh dibahagikan lagi",
+            bucket: "mudah",
+          },
+          {
+            id: "c2",
+            text: "Nama penuh murid yang terbentuk daripada gabungan nama_awal dan nama_akhir",
+            bucket: "komposit",
+          },
+          {
+            id: "c3",
+            text: "Umur murid yang dikira secara automatik berdasarkan atribut Tarikh_Lahir",
+            bucket: "terbitan",
+          },
+          {
+            id: "c4",
+            text: "Nombor telefon seseorang pelanggan yang memiliki lebih daripada satu talian aktif",
+            bucket: "gandaan",
+          },
+          {
+            id: "c5",
+            text: "Kod Jantina tunggal yang tidak boleh dipecahkan kepada sub-komponen",
+            bucket: "mudah",
+          },
+          {
+            id: "c6",
+            text: "Tempoh perkhidmatan pekerja yang diterbitkan daripada Tarikh_Lantikan",
+            bucket: "terbitan",
+          },
+        ],
+        explanation:
+          "Atribut mudah tidak boleh dipecahkan lagi; atribut komposit menggabungkan beberapa atribut mudah; atribut terbitan dijana daripada atribut lain (seperti umur daripada tarikh lahir); atribut nilai gandaan memegang beberapa nilai serentak.",
+      },
+      {
+        id: "f4-2.1.3-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah yang dimaksudkan dengan entiti dalam reka bentuk pangkalan data?",
+        options: [
+          {
+            id: "a",
+            text: "Suatu objek unik dan boleh dikenal pasti dalam persekitaran seperti orang, tempat atau benda yang mempunyai data deskriptif untuk disimpan",
+          },
+          {
+            id: "b",
+            text: "Kata kerja yang menghubungkan dua jadual berasingan melalui operasi pengiraan",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c",
+            text: "Nilai tunggal di dalam satu sel jadual seperti angka '92' atau 'Brenda'",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "d",
+            text: "Bilangan maksimum baris yang dibenarkan oleh sistem pengoperasian komputer",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Entiti merujuk objek unik (orang, tempat, objek, peristiwa atau konsep) dalam sesuatu persekitaran yang mempunyai data deskriptif untuk dikutip dan disimpan sebagai jadual.",
+      },
+      {
+        id: "f4-2.1.3-q07",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Teliti jadual `PENSYARAH` di bawah. Antara berikut, pernyataan manakah yang betul tentang komponen jadual tersebut?",
+        code: "PENSYARAH\nID_Pensyarah | Nama            | Fakulti       | Kursus\nAMIN011      | Aminah bt Darus | Bahasa        | Bahasa Melayu\nCHONG012     | Chong Wei Hou   | Fakulti Sains | JAVA",
+        options: [
+          {
+            id: "a",
+            text: "PENSYARAH ialah entiti, manakala ID_Pensyarah, Nama, Fakulti dan Kursus ialah atribut",
+          },
+          {
+            id: "b",
+            text: "AMIN011 dan CHONG012 ialah atribut, manakala PENSYARAH ialah nilai atribut",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c",
+            text: "ID_Pensyarah dan Nama ialah entiti, manakala Aminah bt Darus ialah set hubungan",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "d",
+            text: "Setiap lajur mewakili satu kejadian entiti dan setiap baris mewakili satu atribut",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Jadual mewakili entiti (`PENSYARAH`), nama-nama lajur mewakili atribut (`ID_Pensyarah`, `Nama`, `Fakulti`, `Kursus`), dan setiap baris data mewakili satu rekod atau kejadian entiti.",
+      },
+      {
+        id: "f4-2.1.3-q08",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Diberikan fakta persekitaran berikut:\n• Tze-Ming mengambil peperiksaan Matematik Tambahan.\n• Rahmat mengambil peperiksaan Kimia.\n• Ganesh mengambil peperiksaan Perakaunan.\nApakah pasangan `<entiti subjek> <hubungan> <entiti objek>` yang paling tepat?",
+        options: [
+          {
+            id: "a",
+            text: "Murid mengambil Peperiksaan",
+          },
+          {
+            id: "b",
+            text: "Tze-Ming mengambil Matematik Tambahan",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c",
+            text: "Peperiksaan mengambil Rahmat",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "d",
+            text: "Mengambil mempunyai Kimia",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Tze-Ming, Rahmat dan Ganesh ialah kejadian bagi entiti subjek `Murid`; Matematik Tambahan, Kimia dan Perakaunan ialah kejadian bagi entiti objek `Peperiksaan`; perkaitannya ialah kata kerja `mengambil`.",
+      },
+      {
+        id: "f4-2.1.3-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Jika kekardinalan antara Jadual A dan Jadual B ialah `1:M` (satu ke banyak), apakah syarat hubungan rekod antara kedua-dua jadual tersebut?",
+        options: [
+          {
+            id: "a",
+            text: "Satu baris rekod dalam Jadual A boleh dihubungkan kepada satu atau lebih baris rekod dalam Jadual B, tetapi setiap rekod dalam Jadual B hanya berhubung dengan satu rekod dalam Jadual A",
+          },
+          {
+            id: "b",
+            text: "Satu baris rekod dalam Jadual A hanya boleh dihubungkan kepada tepat satu baris rekod sahaja dalam Jadual B",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "c",
+            text: "Banyak baris rekod dalam Jadual A dihubungkan kepada banyak baris rekod dalam Jadual B dan sebaliknya",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "d",
+            text: "Tiada sebarang rekod dalam Jadual A dibenarkan mempunyai perkaitan dengan rekod dalam Jadual B",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam kekardinalan `1:M`, satu rekod pada bahagian `1` (Jadual A) berpadanan dengan satu atau banyak rekod pada bahagian `M` (Jadual B), namun setiap rekod dalam Jadual B hanya merujuk satu rekod dalam Jadual A.",
+      },
+      {
+        id: "f4-2.1.3-q10",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Mengapakah bukan semua objek di dalam sesuatu persekitaran sesuai dijadikan entiti dalam pangkalan data?",
+        options: [
+          {
+            id: "a",
+            text: "Jika tiada data deskriptif dapat dikaitkan atau tiada keperluan sistem untuk menyimpan data berkenaan objek tersebut",
+          },
+          {
+            id: "b",
+            text: "Kerana hanya objek fizikal bernyawa seperti manusia sahaja dibenarkan menjadi entiti",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c",
+            text: "Kerana sebuah pangkalan data hubungan dihadkan kepada maksimum dua entiti sahaja",
+          },
+          {
+            id: "d",
+            text: "Kerana objek abstrak seperti Akaun dan Kursus dilarang sama sekali menjadi entiti",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Sesuatu objek (fizikal atau abstrak) hanya dijadikan entiti sekiranya terdapat keperluan pengguna untuk mengutip dan menyimpan data deskriptif (atribut) mengenainya dalam sistem maklumat.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 4. f4-2.1 — BOSS: Cabaran Penguasaan 2.1: Pangkalan Data Hubungan
+  // =========================================================================
+  {
+    id: "f4-2.1",
+    code: "2.1",
+    title: "Cabaran Penguasaan 2.1: Pangkalan Data Hubungan",
+    titleMs: "Cabaran Penguasaan 2.1: Pangkalan Data Hubungan",
+    boss: true,
+    game: "escape-room",
+    objective:
+      "Mengintegrasikan pemahaman tentang integriti, ketekalan dan kelewahan data, model-model pangkalan data serta komponen entiti, atribut, set hubungan dan kekardinalan.",
+    draw: 9,
+    items: [
+      {
+        id: "f4-2.1-b01",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Sebuah pasar raya menyimpan rekod produk di dalam dua fail berasingan iaitu Fail Gudang dan Fail Kaunter. Harga sekotak susu dikemas kini kepada RM6.50 di dalam Fail Gudang tetapi kekal RM5.90 di dalam Fail Kaunter. Apakah punca struktur dan isu kualiti data yang tercetus?",
+        options: [
+          {
+            id: "a",
+            text: "Berpunca daripada kelewahan data dalam sistem fail sehingga menjejaskan ketekalan data",
+          },
+          {
+            id: "b",
+            text: "Berpunca daripada penggunaan kunci primer unik sehingga menyebabkan integriti entiti rosak",
+            misconception: "mc-f4-2a-integrity-consistency-swap",
+          },
+          {
+            id: "c",
+            text: "Berpunca daripada penormalan 3NF yang menghasilkan terlalu sedikit jadual hubungan",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "d",
+            text: "Berpunca daripada model berorientasikan objek yang tidak menyokong atribut harga",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Salinan data harga yang berulang di dua fail berasingan (kelewahan data) menyebabkan kemas kini tidak seragam, lalu harga produk menjadi bercanggah dan hilang ketekalan data.",
+      },
+      {
+        id: "f4-2.1-b02",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih TIGA ciri yang benar mengenai Sistem Pangkalan Data moden berbanding Sistem Pemprosesan Fail.",
+        options: [
+          {
+            id: "a",
+            text: "Mengasingkan data daripada perisian aplikasi supaya mudah diuruskan",
+          },
+          {
+            id: "b",
+            text: "Mengurangkan pertindihan data (kelewahan) serta mengekalkan ketekalan data",
+          },
+          {
+            id: "c",
+            text: "Menyediakan bahasa pertanyaan dan pelbagai paparan mengikut keperluan pengguna",
+          },
+          {
+            id: "d",
+            text: "Mewajibkan data disalin berulang kali ke dalam setiap folder pengguna bagi menjamin keselamatan",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "e",
+            text: "Tidak memerlukan sebarang storan sekunder kerana semua data kekal di dalam RAM tanpa elektrik",
+          },
+        ],
+        answer: ["a", "b", "c"],
+        explanation:
+          "Sistem Pangkalan Data moden menampilkan pengasingan data dan aplikasi, kurang pertindihan, ketekalan data yang tinggi, keselamatan, pelbagai paparan dan bahasa pertanyaan.",
+      },
+      {
+        id: "f4-2.1-b03",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih DUA model pangkalan data yang berupaya mewakilkan hubungan banyak ke banyak (`M:N`) secara langsung dalam strukturnya.",
+        options: [
+          {
+            id: "a",
+            text: "Model Pangkalan Data Rangkaian",
+          },
+          {
+            id: "b",
+            text: "Model Pangkalan Data Berorientasikan Objek",
+          },
+          {
+            id: "c",
+            text: "Model Pangkalan Data Hierarki",
+            misconception: "mc-f4-2a-hierarchy-vs-network",
+          },
+          {
+            id: "d",
+            text: "Sistem Pemprosesan Kertas Kabinet Manual",
+          },
+        ],
+        answer: ["a", "b"],
+        explanation:
+          "Buku teks KSSM menegaskan bahawa Model Rangkaian mengatasi kelemahan Model Hierarki dengan menyokong hubungan banyak induk ke banyak anak (`M:N`), dan Model Berorientasikan Objek turut mempunyai ciri yang sama bagi hubungan `M:N` antara objek.",
+      },
+      {
+        id: "f4-2.1-b04",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Nyatakan notasi kekardinalan (sama ada `1:1`, `1:M` atau `M:N`) bagi hubungan berikut:\n\"Seorang warganegara Malaysia hanya mempunyai satu kad pengenalan, dan satu kad pengenalan hanya dimiliki oleh seorang warganegara.\"",
+        placeholder: "Contoh: 1:M",
+        accept: ["1:1", "satu ke satu", "satu-ke-satu"],
+        traps: [
+          { answer: "1:M", misconception: "mc-f4-2a-cardinality-direction" },
+          { answer: "M:N", misconception: "mc-f4-2a-cardinality-direction" },
+          { answer: "M:1", misconception: "mc-f4-2a-cardinality-direction" },
+        ],
+        explanation:
+          "Apabila satu kejadian entiti `Warganegara` hanya berpadanan dengan tepat satu kejadian entiti `Kad Pengenalan` dan sebaliknya, kekardinalannya ialah satu ke satu (`1:1`).",
+      },
+      {
+        id: "f4-2.1-b05",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Seorang murid menyediakan jadual pendaftaran peserta Kem Kepimpinan Pengawas di bawah. Ketik baris rekod yang melanggar peraturan **integriti entiti**.",
+        lines: [
+          "No_Pendaftaran | Nama_Peserta       | Tingkatan",
+          "123/16         | Adam bin Ali       | 4 Amanah",
+          "124/16         | Yap Ling Tzi       | 4 Bakti",
+          "125/16         | Suraj A/L Ramu     | 4 Amanah",
+          "123/16         | Fatihah bt Roslan  | 4 Cerdas",
+        ],
+        answer: 4,
+        lineTraps: {
+          "0": "mc-f4-2a-entity-vs-attribute",
+          "3": "mc-f4-2a-pk-non-unique-or-null",
+        },
+        explanation:
+          "Baris ke-5 mendaftarkan `Fatihah bt Roslan` menggunakan `No_Pendaftaran` `123/16` yang telah pun digunakan oleh `Adam bin Ali`. Integriti entiti menuntut pengecam setiap rekod adalah unik.",
+      },
+      {
+        id: "f4-2.1-b06",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap profesion dalam bidang teknologi pangkalan data atau konsep persekitaran dengan peranannya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Persekitaran Pangkalan Data",
+            right: "Organisasi tempat pangkalan data direka bentuk, dibangunkan dan digunakan seperti perpustakaan awam",
+          },
+          {
+            id: "p2",
+            left: "Pereka Bentuk Pangkalan Data",
+            right: "Menentukan struktur entiti, atribut, hubungan dan kekardinalan sebelum pangkalan data dibina",
+          },
+          {
+            id: "p3",
+            left: "Pentadbir Pangkalan Data (DBA)",
+            right: "Mengurus operasi, keselamatan, prestasi dan penyelenggaraan sistem pengurusan pangkalan data",
+          },
+          {
+            id: "p4",
+            left: "Pembangun Aplikasi",
+            right: "Membina antara muka dan perisian sistem maklumat yang berhubung dengan pangkalan data",
+          },
+        ],
+        explanation:
+          "Teknologi pangkalan data dalam pelbagai persekitaran organisasi mewujudkan kerjaya khusus termasuk Pentadbir Data (DA), Pentadbir Pangkalan Data (DBA), Pereka Bentuk Pangkalan Data dan Pembangun Aplikasi.",
+      },
+      {
+        id: "f4-2.1-b07",
+        kind: "sort",
+        skill: "apply",
+        prompt:
+          "Berdasarkan penyataan keperluan pangkalan data perpustakaan sekolah, asingkan setiap elemen berikut kepada kategori komponen yang tepat.",
+        buckets: [
+          { id: "entiti", label: "Entiti" },
+          { id: "atribut", label: "Atribut" },
+          { id: "kekardinalan", label: "Kekardinalan" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Buku",
+            bucket: "entiti",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c2",
+            text: "Peminjam",
+            bucket: "entiti",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c3",
+            text: "Tarikh_Pulang",
+            bucket: "atribut",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c4",
+            text: "Judul_Buku",
+            bucket: "atribut",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "c5",
+            text: "1:M (Seorang peminjam meminjam banyak salinan buku berlainan kod)",
+            bucket: "kekardinalan",
+          },
+          {
+            id: "c6",
+            text: "1:1 (Seorang ahli perpustakaan memiliki satu kad keahlian)",
+            bucket: "kekardinalan",
+          },
+        ],
+        explanation:
+          "`Buku` dan `Peminjam` ialah entiti objek/orang; `Tarikh_Pulang` dan `Judul_Buku` ialah atribut deskriptif; `1:M` dan `1:1` menyatakan kekardinalan perhubungan.",
+      },
+      {
+        id: "f4-2.1-b08",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Diberikan hubungan-hubungan berikut:\n• Cikgu Saad mengajar Matematik Moden.\n• Cikgu Dinesh mengajar Matematik Tambahan.\n• Cikgu Chong mengajar Bahasa Melayu.\nBerdasarkan format `<entiti subjek> <hubungan> <entiti objek>`, apakah kata kerja yang mewakili `<hubungan>`?",
+        placeholder: "Taip kata kerja hubungan",
+        accept: ["mengajar", "ajar"],
+        traps: [
+          { answer: "guru", misconception: "mc-f4-2a-entity-vs-instance" },
+          { answer: "cikgu saad", misconception: "mc-f4-2a-entity-vs-instance" },
+          { answer: "mata pelajaran", misconception: "mc-f4-2a-entity-vs-attribute" },
+        ],
+        explanation:
+          "Dalam `<entiti subjek> <hubungan> <entiti objek>`, `Guru` ialah entiti subjek, `Mata Pelajaran` ialah entiti objek, dan kata kerja `mengajar` mewakili set hubungan antara kedua-duanya.",
+      },
+      {
+        id: "f4-2.1-b09",
+        kind: "order",
+        skill: "understand",
+        prompt:
+          "Susun peringkat evolusi pengurusan data dan transformasi data kepada maklumat mengikut urutan kronologi daripada yang paling asas kepada yang paling maju.",
+        steps: [
+          {
+            id: "s1",
+            text: "Sistem Pemprosesan Manual menyimpan rekod kertas di dalam fail dan kabinet menggunakan tenaga manusia",
+          },
+          {
+            id: "s2",
+            text: "Sistem Pemprosesan Fail menyimpan dokumen dalam fail digital berasingan melalui sistem pengoperasian",
+          },
+          {
+            id: "s3",
+            text: "Sistem Pangkalan Data mengurus koleksi data berstruktur secara berpusat melalui perisian DBMS",
+          },
+          {
+            id: "s4",
+            text: "Sistem maklumat memproses dan menganalisis data tersimpan untuk menghasilkan maklumat bagi membuat keputusan",
+          },
+        ],
+        misconception: "mc-f4-2a-data-vs-info",
+        explanation:
+          "Pengurusan data berkembang daripada pemprosesan manual kepada pemprosesan fail digital, kemudian sistem pangkalan data melalui DBMS, sebelum diproses menjadi maklumat bermakna untuk keputusan.",
+      },
+      {
+        id: "f4-2.1-b10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam Model Pangkalan Data Hubungan sekolah, jadual `MURID` (kunci primer `ID_Murid`) dan jadual `SUBJEK` (kunci primer `Kod_Subjek`) mempunyai hubungan banyak ke banyak (`M:N`). Bagaimanakah kedua-dua jadual ini digabungkan dalam Rajah 2.15 buku teks?",
+        options: [
+          {
+            id: "a",
+            text: "Melalui jadual ketiga `PENDAFTARAN` yang mengandungi kunci asing `ID_Murid` dan `Kod_Subjek`",
+          },
+          {
+            id: "b",
+            text: "Dengan melukis anak panah terus antara sel nama murid tanpa sebarang atribut kunci",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "c",
+            text: "Dengan menukar semua baris jadual `MURID` menjadi kaedah `PaparSubjek()`",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+          {
+            id: "d",
+            text: "Dengan memadam kunci primer pada kedua-dua jadual supaya semua data bercantum dalam satu lajur",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam model hubungan, jadual `MURID` dan `SUBJEK` dihubungkan melalui jadual `PENDAFTARAN` yang memegang `ID_Murid` dan `Kod_Subjek` sebagai kunci asing yang merujuk kunci primer jadual masing-masing.",
+      },
+      {
+        id: "f4-2.1-b11",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Diberikan fakta berikut:\n• Pengeluar kereta Proton mengeluarkan model Iriz dan Perdana.\n• Pengeluar kereta Perodua mengeluarkan model Axia dan Bezza.\nApakah entiti subjek, entiti objek dan kekardinalan yang paling sesuai?",
+        options: [
+          {
+            id: "a",
+            text: "Entiti subjek: Pengeluar Kereta, Entiti objek: Model Kereta, Kekardinalan: 1:M",
+          },
+          {
+            id: "b",
+            text: "Entiti subjek: Proton, Entiti objek: Iriz, Kekardinalan: 1:1",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c",
+            text: "Entiti subjek: Model Kereta, Entiti objek: Pengeluar Kereta, Kekardinalan: M:N",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "d",
+            text: "Entiti subjek: Mengeluarkan, Entiti objek: Kereta, Kekardinalan: 1:1",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`Pengeluar Kereta` ialah entiti subjek (kata nama umum bagi Proton, Perodua) dan `Model Kereta` ialah entiti objek (Iriz, Perdana, Axia, Bezza) dengan kekardinalan `1:M` kerana satu pengeluar mengeluarkan banyak model kereta.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 5. f4-2.2.1 — Kunci Primer dan Kunci Asing bagi Setiap Entiti
+  // =========================================================================
+  {
+    id: "f4-2.2.1",
+    code: "2.2.1",
+    title: "Kunci Primer dan Kunci Asing bagi Setiap Entiti",
+    titleMs: "Kunci Primer dan Kunci Asing",
+    game: "odd-one-out",
+    objective:
+      "Menentukan kunci primer (termasuk kunci komposit) dan kunci asing yang sesuai bagi setiap entiti serta membezakan ciri dan peranan kedua-dua kunci hubungan.",
+    draw: 10,
+    items: [
+      {
+        id: "f4-2.2.1-q01",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Tiga daripada berikut ialah ciri wajib bagi **kunci primer**. Pilih satu penyataan yang **TERKELUAR** (bukan ciri kunci primer).",
+        options: [
+          {
+            id: "a",
+            text: "Boleh dibiarkan kosong (null) sekiranya data belum diperoleh semasa pendaftaran",
+          },
+          {
+            id: "b",
+            text: "Mempunyai nilai yang unik bagi mewakili setiap baris rekod",
+          },
+          {
+            id: "c",
+            text: "Tidak boleh mengandungi nilai yang sama secara berulang dalam jadual",
+          },
+          {
+            id: "d",
+            text: "Mempunyai nilai yang tetap dan tidak mudah berubah",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kunci primer mesti unik, tetap, tidak berulang dan TIDAK BOLEH dibiarkan kosong (null). Menerima nilai null ialah ciri yang boleh berlaku pada kunci asing, bukan kunci primer.",
+      },
+      {
+        id: "f4-2.2.1-q02",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Bagi entiti `MURID` di sebuah sekolah menengah di Malaysia, tiga atribut berikut sesuai dipertimbangkan sebagai pengecam unik, **KECUALI** satu yang tidak sesuai dijadikan kunci primer. Yang manakah ganjil?",
+        options: [
+          {
+            id: "a",
+            text: "Nama_Murid",
+          },
+          {
+            id: "b",
+            text: "No_Kad_Pengenalan",
+          },
+          {
+            id: "c",
+            text: "ID_Murid",
+          },
+          {
+            id: "d",
+            text: "No_Pendaftaran_Sekolah",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`Nama_Murid` tidak sesuai dijadikan kunci primer kerana dua orang murid yang berbeza berkemungkinan mempunyai nama yang sama (berulang), berbeza dengan `ID_Murid`, `No_Kad_Pengenalan` atau `No_Pendaftaran_Sekolah`.",
+      },
+      {
+        id: "f4-2.2.1-q03",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Tiga penyataan berikut menerangkan kepentingan kunci primer dengan betul. Pilih satu penyataan yang **SALAH**.",
+        options: [
+          {
+            id: "a",
+            text: "Menggandakan rekod yang sama di dalam banyak jadual supaya ruang storan cepat penuh",
+          },
+          {
+            id: "b",
+            text: "Memberikan identiti unik bagi setiap rekod supaya rekod baharu tidak bertindih dengan rekod lama",
+          },
+          {
+            id: "c",
+            text: "Mengelakkan pertindihan rekod berulang dan menjimatkan ruang storan komputer",
+          },
+          {
+            id: "d",
+            text: "Memudahkan serta mempercepatkan proses carian dan capaian ke atas sesuatu rekod",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kunci primer bertujuan mengelakkan pertindihan rekod, memberikan identiti unik, menjimatkan storan dan memudahkan carian — bukannya menggandakan rekod.",
+      },
+      {
+        id: "f4-2.2.1-q04",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Teliti jadual `VENDOR` dan `PRODUK` di bawah. Antara empat atribut berikut, yang manakah berfungsi sebagai **kunci asing**?",
+        code: "VENDOR(KodVendor, NamaVendor, TelefonVendor, PoskodVendor)\nPRODUK(KodProduk, NamaProduk, HargaSeunit, KodVendor)",
+        options: [
+          {
+            id: "a",
+            text: "KodVendor di dalam jadual PRODUK",
+          },
+          {
+            id: "b",
+            text: "KodVendor di dalam jadual VENDOR",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "c",
+            text: "KodProduk di dalam jadual PRODUK",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "d",
+            text: "NamaProduk di dalam jadual PRODUK",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`KodVendor` ialah kunci primer dalam jadual sasaran `VENDOR`. Apabila `KodVendor` dimasukkan ke dalam jadual `PRODUK` untuk mewujudkan hubungan bekalan, ia berperanan sebagai kunci asing dalam `PRODUK`.",
+      },
+      {
+        id: "f4-2.2.1-q05",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Tiga penyataan berikut adalah benar tentang **kunci asing**, manakala satu penyataan adalah **PALSU**. Pilih yang palsu.",
+        options: [
+          {
+            id: "a",
+            text: "Setiap jadual dalam pangkalan data wajib mengandungi sekurang-kurangnya satu kunci asing",
+          },
+          {
+            id: "b",
+            text: "Kunci asing mengandungi nilai kunci primer daripada jadual sasaran yang dirujuk",
+          },
+          {
+            id: "c",
+            text: "Satu jadual boleh mempunyai lebih daripada satu kunci asing jika berhubung dengan beberapa jadual",
+          },
+          {
+            id: "d",
+            text: "Kunci asing boleh menerima nilai kosong (null) sekiranya rekod tersebut tiada hubungan",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Tidak semua jadual mempunyai kunci asing! Contohnya jadual induk seperti `PEMINJAM` atau `VENDOR` hanya mempunyai kunci primer dan tiada kunci asing kerana tidak merujuk kunci primer jadual lain.",
+      },
+      {
+        id: "f4-2.2.1-q06",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam jadual `PINJAMAN_BUKU(KodBuku, IDMurid, TarikhPinjam, TarikhPulang)`, buku yang sama boleh dipinjam oleh murid berlainan pada tarikh berbeza, dan seorang murid boleh meminjam beberapa buku. Kunci primer manakah yang paling sesuai?",
+        options: [
+          {
+            id: "a",
+            text: "Gabungan komposit KodBuku dan IDMurid (atau bersama TarikhPinjam)",
+          },
+          {
+            id: "b",
+            text: "IDMurid sahaja kerana seorang murid hanya dibenarkan meminjam sebuah buku seumur hidup",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "c",
+            text: "TarikhPulang sahaja kerana semua murid memulangkan buku pada hari berbeza",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "d",
+            text: "Tiada sebarang kunci primer diperlukan bagi jadual transaksi pinjaman",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Apabila tiada atribut tunggal yang unik bagi setiap baris transaksi (kerana `IDMurid` dan `KodBuku` masing-masing boleh berulang), gabungan beberapa atribut digunakan sebagai kunci primer (kunci komposit).",
+      },
+      {
+        id: "f4-2.2.1-q07",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Anda diberikan jadual murid Tingkatan 4 yang hanya mengandungi tiga lajur: `Nama_Murid`, `Tarikh_Lahir` dan `Alamat_Rumah`. Mengapakah ketiga-tiga atribut ini tidak sesuai dijadikan kunci primer tunggal?",
+        options: [
+          {
+            id: "a",
+            text: "Nama boleh serupa, tarikh lahir boleh berkongsi hari yang sama, dan pasangan adik-beradik berkongsi alamat rumah yang sama",
+          },
+          {
+            id: "b",
+            text: "Ketiga-tiga atribut mengandungi huruf abjad sedangkan kunci primer hanya membenarkan nombor bulat",
+          },
+          {
+            id: "c",
+            text: "Ketiga-tiga atribut merupakan atribut terbitan yang tidak wujud secara fizikal dalam jadual",
+            misconception: "mc-f4-2a-entity-vs-attribute",
+          },
+          {
+            id: "d",
+            text: "Alamat rumah merupakan kata kerja hubungan dan bukannya atribut entiti",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kunci primer menuntut nilai yang dijamin unik dan tetap. `Nama_Murid`, `Tarikh_Lahir` dan `Alamat_Rumah` semuanya berisiko berulang bagi murid berbeza (atau berubah apabila berpindah rumah), maka atribut unik seperti `ID_Murid` diperlukan.",
+      },
+      {
+        id: "f4-2.2.1-q08",
+        kind: "mcq",
+        skill: "understand",
+        prompt:
+          "Antara pasangan perbandingan kunci primer dan kunci asing berikut, yang manakah **TIDAK TEPAT** (ganjil)?",
+        options: [
+          {
+            id: "a",
+            text: "Satu jadual boleh mempunyai tiga kunci primer berasingan, tetapi dihadkan kepada satu kunci asing sahaja",
+          },
+          {
+            id: "b",
+            text: "Kunci primer tidak menerima nilai kosong (null), manakala kunci asing boleh menerima nilai kosong (null)",
+          },
+          {
+            id: "c",
+            text: "Nilai kunci primer tidak boleh berulang, manakala nilai kunci asing boleh berulang pada banyak baris",
+          },
+          {
+            id: "d",
+            text: "Kunci primer mengenal pasti rekod jadual semasa, manakala kunci asing menghubungkannya ke jadual sasaran",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Setiap jadual hanya boleh mempunyai SATU kunci primer sahaja (sama ada atribut tunggal atau komposit), sebaliknya sebuah jadual boleh mempunyai banyak kunci asing yang merujuk pelbagai jadual sasaran.",
+      },
+      {
+        id: "f4-2.2.1-q09",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Teliti hubungan antara jadual `PEMINJAM(ID_Murid, Nama_Murid, Kelas)` dan `PINJAMAN(Kod_Buku, ID_Murid, Tarikh_Pinjam, Tarikh_Pulang)` dalam Rajah 2.25 buku teks. Mengapakah jadual `PEMINJAM` tidak mempunyai kunci asing?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana jadual PEMINJAM ialah jadual sasaran (induk) yang tidak merujuk kunci primer mana-mana jadual lain",
+          },
+          {
+            id: "b",
+            text: "Kerana atribut Nama_Murid secara automatik menggantikan fungsi kunci asing dan kunci primer",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "c",
+            text: "Kerana pangkalan data hubungan melarang jadual yang mempunyai tiga atribut daripada memiliki kunci",
+          },
+          {
+            id: "d",
+            text: "Kerana ID_Murid dalam PEMINJAM dibiarkan kosong (null) untuk semua baris rekod",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Jadual `PEMINJAM` memegang `ID_Murid` sebagai kunci primer dan tidak merujuk jadual lain, manakala jadual `PINJAMAN` yang memerlukan penghubung mengambil `ID_Murid` sebagai kunci asing.",
+      },
+      {
+        id: "f4-2.2.1-q10",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih TIGA penyataan yang **BENAR** mengenai kunci hubungan dalam pangkalan data hubungan.",
+        options: [
+          {
+            id: "a",
+            text: "Kunci hubungan mengekalkan integriti data hubungan apabila jadual besar dipecahkan kepada beberapa jadual",
+          },
+          {
+            id: "b",
+            text: "Terdapat dua jenis kunci hubungan utama iaitu kunci primer dan kunci asing",
+          },
+          {
+            id: "c",
+            text: "Kunci komposit terbentuk apabila gabungan dua atau lebih atribut diperlukan bersama sebagai satu kunci primer unik",
+          },
+          {
+            id: "d",
+            text: "Nilai kunci primer digalakkan berubah setiap minggu supaya sukar diteka oleh pengguna",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "e",
+            text: "Kunci asing tidak boleh mempunyai nilai yang sama dengan kunci primer jadual sasaran",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: ["a", "b", "c"],
+        explanation:
+          "Kunci hubungan (kunci primer termasuk kunci komposit, serta kunci asing) bertindak sebagai penghubung logikal antara jadual supaya carian dan kemas kini mengekalkan integriti data hubungan.",
+      },
+      {
+        id: "f4-2.2.1-q11",
+        kind: "multi",
+        skill: "apply",
+        prompt:
+          "Berdasarkan skema `MURID(IDMurid, NamaMurid, KodKelas)`, `KELAS(KodKelas, NamaKelas)` dan `MARKAH(IDMarkah, IDMurid, KodSubjek, Skor)`, pilih TIGA atribut yang bertindak sebagai **kunci asing**.",
+        options: [
+          {
+            id: "a",
+            text: "KodKelas di dalam jadual MURID",
+          },
+          {
+            id: "b",
+            text: "IDMurid di dalam jadual MARKAH",
+          },
+          {
+            id: "c",
+            text: "KodSubjek di dalam jadual MARKAH (merujuk jadual SUBJEK)",
+          },
+          {
+            id: "d",
+            text: "IDMurid di dalam jadual MURID",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "e",
+            text: "KodKelas di dalam jadual KELAS",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: ["a", "b", "c"],
+        explanation:
+          "`IDMurid` dalam `MURID` dan `KodKelas` dalam `KELAS` ialah kunci primer jadual asal masing-masing. Apabila muncul dalam jadual lain (`MURID.KodKelas`, `MARKAH.IDMurid`, `MARKAH.KodSubjek`), atribut tersebut menjadi kunci asing.",
+      },
+      {
+        id: "f4-2.2.1-q12",
+        kind: "multi",
+        skill: "apply",
+        prompt: "Pilih DUA calon atribut yang paling sesuai dijadikan **kunci primer** bagi entiti masing-masing.",
+        options: [
+          {
+            id: "a",
+            text: "No_Akaun bagi entiti AKAUN_BANK",
+          },
+          {
+            id: "b",
+            text: "Kod_Produk bagi entiti PRODUK_PASAR_RAYA",
+          },
+          {
+            id: "c",
+            text: "Harga_Seunit bagi entiti PRODUK_PASAR_RAYA",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "d",
+            text: "Baki_Semasa bagi entiti AKAUN_BANK",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "e",
+            text: "Jantina bagi entiti PELANGGAN",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: ["a", "b"],
+        explanation:
+          "`No_Akaun` dan `Kod_Produk` masing-masing unik, tetap dan tidak kosong bagi setiap rekod, manakala harga, baki akaun dan jantina kerap berulang atau sentiasa berubah.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 6. f4-2.2.2 — Gambar Rajah Perhubungan Entiti (ERD)
+  // =========================================================================
+  {
+    id: "f4-2.2.2",
+    code: "2.2.2",
+    title: "Gambar Rajah Perhubungan Entiti (ERD)",
+    titleMs: "Gambar Rajah Perhubungan Entiti (ERD)",
+    game: "match-up",
+    objective:
+      "Mengenal pasti simbol komponen asas ERD notasi Chen (entiti, atribut, hubungan dan kekardinalan) serta mengaplikasikan langkah pemodelan ERD berdasarkan situasi.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.2.2-q01",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap komponen Gambar Rajah Perhubungan Entiti (ERD) notasi Chen dengan simbol grafiknya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Entiti",
+            right: "Segi empat tepat dengan kata nama entiti ditulis di tengah-tengah",
+          },
+          {
+            id: "p2",
+            left: "Hubungan",
+            right: "Rombus dengan label kata kerja perhubungan di tengah-tengah",
+          },
+          {
+            id: "p3",
+            left: "Atribut",
+            right: "Elips (bulatan bujur) yang disambungkan ke entiti menggunakan garis lurus",
+          },
+          {
+            id: "p4",
+            left: "Kekardinalan",
+            right: "Label kuantiti seperti 1:1, 1:M atau M:N di atas garis penghubung entiti dan hubungan",
+          },
+        ],
+        explanation:
+          "Dalam ERD notasi Chen yang digunakan dalam KSSM Sains Komputer: segi empat tepat mewakili entiti, rombus mewakili hubungan, elips mewakili atribut dan 1/M/N pada garis menunjukkan kekardinalan.",
+      },
+      {
+        id: "f4-2.2.2-q02",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap jenis elemen persekitaran entiti lazim (Jadual 2.6 buku teks) dengan contoh entiti yang betul.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Orang",
+            right: "Guru, Murid, Doktor",
+          },
+          {
+            id: "p2",
+            left: "Tempat",
+            right: "Negara, Negeri, Daerah, Bandar",
+          },
+          {
+            id: "p3",
+            left: "Objek",
+            right: "Produk, Kenderaan, Peralatan, Bangunan",
+          },
+          {
+            id: "p4",
+            left: "Peristiwa",
+            right: "Pendaftaran, Permohonan, Rayuan, Transaksi",
+          },
+          {
+            id: "p5",
+            left: "Konsep",
+            right: "Akaun, Kursus",
+          },
+        ],
+        explanation:
+          "Entiti boleh terdiri daripada elemen fizikal (Orang, Tempat, Objek) mahupun elemen berbentuk abstrak (Peristiwa seperti Transaksi/Pendaftaran dan Konsep seperti Akaun/Kursus).",
+      },
+      {
+        id: "f4-2.2.2-q03",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan jenis entiti berikut dengan takrifannya dalam pemodelan ERD.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Entiti Teguh",
+            right: "Entiti yang kewujudannya berdikari dan tidak bergantung pada entiti lain",
+          },
+          {
+            id: "p2",
+            left: "Entiti Lemah",
+            right: "Entiti yang kewujudannya bergantung pada entiti lain",
+          },
+          {
+            id: "p3",
+            left: "Entiti Bersama",
+            right: "Entiti penghubung yang wujud bersama hasil hubungan antara satu atau banyak jenis entiti lain",
+          },
+        ],
+        explanation:
+          "Tiga jenis entiti dalam pemodelan data ialah entiti teguh (wujud sendiri), entiti lemah (bergantung pada entiti lain) dan entiti bersama (terjadi bersama antara beberapa entiti).",
+      },
+      {
+        id: "f4-2.2.2-q04",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan lakaran ERD teks berikut dengan tafsiran keperluan pengguna yang tepat.",
+        pairs: [
+          {
+            id: "p1",
+            left: "[Warga] ──1── <mempunyai> ──1── [KadPengenalan]",
+            right: "Seorang warganegara hanya mempunyai satu kad pengenalan sahaja",
+          },
+          {
+            id: "p2",
+            left: "[Guru] ──1── <ajar> ──M── [Murid]",
+            right: "Seorang guru mengajar ramai murid dalam sesuatu kelas",
+          },
+          {
+            id: "p3",
+            left: "[Pelanggan] ──M── <membeli> ──N── [Barang]",
+            right: "Ramai pelanggan pasar raya membeli pelbagai jenis barangan",
+          },
+          {
+            id: "p4",
+            left: "[Pelanggan] ──1── <memiliki> ──M── [Akaun]",
+            right: "Seorang pelanggan bank boleh memiliki satu atau lebih akaun bank",
+          },
+        ],
+        explanation:
+          "Bacaan ERD bermula daripada entiti subjek, melalui kata kerja dalam rombus `<hubungan>`, ke entiti objek mengikut tanda kekardinalan `1:1`, `1:M` atau `M:N`.",
+      },
+      {
+        id: "f4-2.2.2-q05",
+        kind: "match",
+        skill: "apply",
+        prompt:
+          "Berdasarkan situasi 'Seorang pelanggan bank memiliki sekurang-kurangnya satu akaun; pelanggan mempunyai nama dan NoKP; akaun mempunyai NoAkaun dan baki', padankan elemen dengan perwakilan ERD yang betul.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Pelanggan dan Akaun",
+            right: "Dilukis menggunakan dua simbol segi empat tepat sebagai entiti",
+          },
+          {
+            id: "p2",
+            left: "memiliki",
+            right: "Dilukis menggunakan simbol rombus di antara entiti Pelanggan dan Akaun",
+          },
+          {
+            id: "p3",
+            left: "NoKP dan Nama",
+            right: "Dilukis dalam simbol elips yang disambung terus ke segi empat tepat Pelanggan",
+          },
+          {
+            id: "p4",
+            left: "NoAkaun dan Baki",
+            right: "Dilukis dalam simbol elips yang disambung terus ke segi empat tepat Akaun",
+          },
+        ],
+        explanation:
+          "Setiap atribut mesti disambungkan dengan garis lurus kepada entiti pemiliknya sahaja (`NoKP` dan `Nama` pada `Pelanggan`; `NoAkaun` dan `Baki` pada `Akaun`), manakala `memiliki` berada dalam rombus hubungan.",
+      },
+      {
+        id: "f4-2.2.2-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah fungsi utama Gambar Rajah Perhubungan Entiti (ERD) dalam pembangunan pangkalan data?",
+        options: [
+          {
+            id: "a",
+            text: "Teknik grafik untuk memodelkan data pada tahap konsep tanpa terikat kepada mana-mana perisian DBMS tertentu",
+          },
+          {
+            id: "b",
+            text: "Bahasa pengaturcaraan untuk menulis pertanyaan SQL dan mencetak borang laporan akhir",
+          },
+          {
+            id: "c",
+            text: "Perkakasan storan fizikal untuk menyandarkan fail cakera keras secara automatik",
+          },
+          {
+            id: "d",
+            text: "Teknik menyulitkan kata laluan pengguna supaya tidak dapat dibaca oleh pentadbir",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "ERD ialah teknik grafik pemodelan data secara konseptual yang menggambarkan struktur entiti, atribut dan hubungan persekitaran sebelum dilaksanakan dalam mana-mana DBMS.",
+      },
+      {
+        id: "f4-2.2.2-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Susunan langkah asas manakah yang betul semasa melukis ERD bagi sesuatu persekitaran sistem?",
+        options: [
+          {
+            id: "a",
+            text: "Kenal pasti data diperlukan → Kumpulkan data berkaitan sebagai entiti → Kenal pasti hubungan dan kekardinalan antara entiti",
+          },
+          {
+            id: "b",
+            text: "Lukis rombus hubungan dahulu → Cipta borang cetakan → Padam semua atribut kunci primer",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+          {
+            id: "c",
+            text: "Laksanakan penormalan 3NF dahulu → Gabungkan jadual kepada 0NF → Lukis elips sebagai entiti",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "d",
+            text: "Pilih perisian DBMS dahulu → Tulis kod Java → Lukis anak panah model hierarki",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Langkah melukis ERD bermula dengan mengenal pasti keperluan data dari persekitaran, mengelompokkan data berkaitan secara logikal kepada entiti (berserta atribut), dan mengenal pasti perkaitan (hubungan serta kekardinalan) antara entiti.",
+      },
+      {
+        id: "f4-2.2.2-q08",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Seorang pelajar melukis perkataan `mendaftar` di dalam simbol segi empat tepat, manakala `Murid` dan `Kursus` dilukis di dalam simbol rombus. Apakah kesilapan rajah tersebut?",
+        options: [
+          {
+            id: "a",
+            text: "Simbol entiti dan hubungan telah tertukar; `Murid` dan `Kursus` sepatutnya di dalam segi empat tepat manakala `mendaftar` di dalam rombus",
+          },
+          {
+            id: "b",
+            text: "`Murid` dan `Kursus` sepatutnya dilukis di dalam simbol elips kerana kedua-duanya ialah atribut",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+          {
+            id: "c",
+            text: "`mendaftar` sepatutnya dilukis di dalam simbol elips sebagai kunci primer",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+          {
+            id: "d",
+            text: "Tiada sebarang kesilapan kerana semua bentuk geometri mempunyai maksud yang sama dalam ERD",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Mengikut piawaian ERD notasi Chen, kata nama entiti (`Murid`, `Kursus`) wajib dilukis menggunakan segi empat tepat dan kata kerja hubungan (`mendaftar`) wajib dilukis menggunakan rombus.",
+      },
+      {
+        id: "f4-2.2.2-q09",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Jasmin Kaur sering mengunjungi pameran buku untuk membeli pelbagai buku daripada pelbagai genre, dan setiap tajuk buku di pameran itu turut dibeli oleh ramai pengunjung lain. Bagaimanakah kekardinalan ERD antara entiti `Pengunjung` dan `Buku` dilabelkan?",
+        options: [
+          {
+            id: "a",
+            text: "M di sebelah Pengunjung dan N di sebelah Buku bagi hubungan membeli (M:N)",
+          },
+          {
+            id: "b",
+            text: "1 di sebelah Pengunjung dan 1 di sebelah Buku kerana Jasmin seorang sahaja disebut (1:1)",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "c",
+            text: "Jasmin Kaur dijadikan nama entiti segi empat tepat dan membeli dijadikan elips atribut",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "d",
+            text: "Tiada garis hubungan diperlukan antara Pengunjung dan Buku",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Ramai pengunjung membeli banyak buku dan sesuatu buku dibeli oleh ramai pengunjung, maka entiti umum ialah `Pengunjung` dan `Buku` dengan hubungan `membeli` berkekardinalan `M:N`.",
+      },
+      {
+        id: "f4-2.2.2-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Selain ERD konseptual, apakah dua lagi jenis ERD yang dinyatakan dalam informasi tambahan buku teks?",
+        options: [
+          {
+            id: "a",
+            text: "ERD logikal dan ERD fizikal",
+          },
+          {
+            id: "b",
+            text: "ERD manual dan ERD kabinet",
+          },
+          {
+            id: "c",
+            text: "ERD separa dan ERD transitif",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "d",
+            text: "ERD perduaan dan ERD perpuluhan",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Terdapat tiga peringkat/jenis ERD dalam kejuruteraan pangkalan data iaitu ERD konseptual, ERD logikal dan ERD fizikal.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 7. f4-2.2.3 — Menukar ERD kepada Skema Hubungan
+  // =========================================================================
+  {
+    id: "f4-2.2.3",
+    code: "2.2.3",
+    title: "Menukar ERD kepada Skema Hubungan",
+    titleMs: "Mereka Bentuk Pangkalan Data Hubungan",
+    game: "code-complete",
+    objective:
+      "Menukar Gambar Rajah Perhubungan Entiti (ERD) kepada skema hubungan dalam format penyataan teks NAMA_ENTITI(Atribut1 <KP>, Atribut2 <KA>, ...) dengan tepat.",
+    draw: 9,
+    items: [
+      {
+        id: "f4-2.2.3-q01",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Lengkapkan penanda kunci primer pada penyataan teks skema hubungan di bawah mengikut format piawai buku teks KSSM (termasuk kurungan sudut):",
+        code: "MURID(IDMurid ____, Nama, Jantina, Tingkatan)",
+        placeholder: "Contoh: <KP>",
+        accept: ["<KP>", "KP"],
+        traps: [
+          { answer: "<KA>", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "KA", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "#", misconception: "mc-f4-2a-schema-syntax" },
+          { answer: "<PK>", misconception: "mc-f4-2a-schema-syntax" },
+        ],
+        explanation:
+          "Dalam penyataan teks skema hubungan KSSM, atribut yang berfungsi sebagai kunci primer ditandakan dengan menambah `<KP>` selepas nama atribut.",
+      },
+      {
+        id: "f4-2.2.3-q02",
+        kind: "input",
+        skill: "recall",
+        prompt:
+          "Lengkapkan penanda kunci asing bagi atribut `KodVendor` dalam skema hubungan `PRODUK` di bawah mengikut format piawai KSSM:",
+        code: "VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor)\nPRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor ____)",
+        placeholder: "Contoh: <KA>",
+        accept: ["<KA>", "KA"],
+        traps: [
+          { answer: "<KP>", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "KP", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "<FK>", misconception: "mc-f4-2a-schema-syntax" },
+        ],
+        explanation:
+          "Atribut yang berfungsi sebagai kunci asing ditandakan dengan menambah `<KA>` selepas nama atribut berkenaan dalam skema hubungan.",
+      },
+      {
+        id: "f4-2.2.3-q03",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Teliti ERD hubungan `1:M` berikut. Lengkapkan atribut kunci asing berserta penandanya (format `NamaAtribut <KA>`) di tempat kosong `____` dalam skema `AKAUN`:",
+        code: "[PELANGGAN] (NoKP, Nama, Alamat) ──1── <memiliki> ──M── [AKAUN] (NoAkaun, JenisAkaun, Baki)\n\nPELANGGAN(NoKP <KP>, Nama, Alamat)\nAKAUN(NoAkaun <KP>, JenisAkaun, Baki, ____)",
+        placeholder: "Contoh: IDMurid <KA>",
+        accept: ["NoKP <KA>", "NoKP<KA>"],
+        traps: [
+          { answer: "NoKP <KP>", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "NoKP", misconception: "mc-f4-2a-schema-syntax" },
+          { answer: "NoAkaun <KA>", misconception: "mc-f4-2a-pk-vs-fk" },
+          { answer: "Nama <KA>", misconception: "mc-f4-2a-pk-non-unique-or-null" },
+        ],
+        explanation:
+          "Bagi hubungan `1:M` antara `PELANGGAN` (1) dan `AKAUN` (M), kunci primer `NoKP` daripada `PELANGGAN` dimasukkan ke dalam skema `AKAUN` sebagai `NoKP <KA>`.",
+      },
+      {
+        id: "f4-2.2.3-q04",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Diberikan ERD `[KELAS] ──1── <menempatkan> ──M── [MURID]` dengan `KELAS` mempunyai kunci primer `KodKelas <KP>` dan `MURID` mempunyai kunci primer `IDMurid <KP>`. Antara `KELAS` dan `MURID`, tuliskan nama skema entiti yang mesti menerima atribut `KodKelas <KA>`.",
+        placeholder: "Taip KELAS atau MURID",
+        accept: ["MURID", "Skema MURID", "Jadual MURID"],
+        traps: [
+          { answer: "KELAS", misconception: "mc-f4-2a-fk-placement-reversed" },
+          { answer: "Jadual KELAS", misconception: "mc-f4-2a-fk-placement-reversed" },
+          { answer: "MENEMPATKAN", misconception: "mc-f4-2a-erd-chen-symbols" },
+        ],
+        explanation:
+          "Dalam hubungan `1:M`, kunci asing sentiasa diletakkan pada entiti bahagian `M` (`MURID`), kerana setiap murid mempunyai satu `KodKelas` sahaja manakala satu kelas mempunyai ramai murid.",
+      },
+      {
+        id: "f4-2.2.3-q05",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Dalam skema jadual penghubung `PINJAMAN` di bawah, kedua-dua `KodBuku` dan `IDMurid` bersama-sama membentuk kunci primer komposit sambil masing-masing merujuk jadual `BUKU` dan `MURID`. Lengkapkan kedua-dua penanda kunci pada `IDMurid`:",
+        code: "BUKU(KodBuku <KP>, NamaBuku, Pengarang)\nMURID(IDMurid <KP>, NamaMurid)\nPINJAMAN(KodBuku <KP> <KA>, IDMurid ____, TarikhPinjam, TarikhHantar)",
+        placeholder: "Contoh: <KP> <KA>",
+        accept: ["<KP> <KA>", "<KP><KA>", "<KA> <KP>", "<KA><KP>"],
+        traps: [
+          { answer: "<KP>", misconception: "mc-f4-2a-schema-syntax" },
+          { answer: "<KA>", misconception: "mc-f4-2a-schema-syntax" },
+        ],
+        explanation:
+          "Apabila sesuatu atribut menjadi sebahagian daripada kunci primer komposit dan serentak menjadi kunci asing kepada jadual induk, kedua-dua penanda `<KP> <KA>` ditulis selepas nama atribut tersebut.",
+      },
+      {
+        id: "f4-2.2.3-q06",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Tukar ERD entiti tunggal berikut kepada nama entiti skema hubungan di tempat kosong `____`:\nEntiti: `Peserta` dengan atribut `NoKP` (unik), `Nama`, `Umur`, `Tingkatan`.",
+        code: "____(NoKP <KP>, Nama, Umur, Tingkatan)",
+        placeholder: "Taip nama entiti",
+        accept: ["PESERTA"],
+        traps: [
+          { answer: "NoKP", misconception: "mc-f4-2a-entity-vs-attribute" },
+          { answer: "MURID", misconception: "mc-f4-2a-schema-syntax" },
+        ],
+        explanation:
+          "Dalam penyataan teks skema hubungan, nama entiti ditulis di hadapan tanda kurungan dengan huruf besar iaitu `PESERTA(NoKP <KP>, Nama, Umur, Tingkatan)`.",
+      },
+      {
+        id: "f4-2.2.3-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Antara ERD dan skema (set) hubungan, yang manakah lebih mudah disunting berulang kali semasa proses analisis struktur jadual?",
+        options: [
+          {
+            id: "a",
+            text: "Skema hubungan lebih sesuai disunting berulang kali untuk analisis struktur, manakala ERD sesuai untuk melakar gambaran konsep awal",
+          },
+          {
+            id: "b",
+            text: "ERD jauh lebih ringkas ditaip dalam satu baris teks berbanding penyataan teks skema hubungan",
+          },
+          {
+            id: "c",
+            text: "Skema hubungan tidak menunjukkan sebarang kunci primer atau kunci asing berbanding ERD",
+            misconception: "mc-f4-2a-schema-syntax",
+          },
+          {
+            id: "d",
+            text: "Kedua-duanya tidak boleh diubah langsung sebaik sahaja dilakar di atas kertas",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Buku teks menyatakan bahawa ERD sesuai digunakan untuk melakar entiti, atribut dan hubungan secara visual, manakala set/skema hubungan lebih mudah disunting berulang kali semasa analisis seperti penormalan.",
+      },
+      {
+        id: "f4-2.2.3-q08",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Pilih penyataan teks skema hubungan yang **BETUL** bagi menukar ERD `[GURU] (IDGuru, NamaGuru) ──1── <ajar> ──M── [SUBJEK] (KodSubjek, NamaSubjek)`.",
+        options: [
+          {
+            id: "a",
+            text: "GURU(IDGuru <KP>, NamaGuru) dan SUBJEK(KodSubjek <KP>, NamaSubjek, IDGuru <KA>)",
+          },
+          {
+            id: "b",
+            text: "GURU(IDGuru <KP>, NamaGuru, KodSubjek <KA>) dan SUBJEK(KodSubjek <KP>, NamaSubjek)",
+            misconception: "mc-f4-2a-fk-placement-reversed",
+          },
+          {
+            id: "c",
+            text: "GURU(IDGuru <KA>, NamaGuru) dan SUBJEK(KodSubjek <KA>, NamaSubjek)",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "d",
+            text: "AJAR(IDGuru, NamaGuru, KodSubjek, NamaSubjek)",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "`IDGuru <KP>` menjadi kunci primer `GURU`, `KodSubjek <KP>` menjadi kunci primer `SUBJEK`, dan oleh sebab seorang guru mengajar banyak subjek (`1:M`), `IDGuru <KA>` diletakkan di dalam `SUBJEK`.",
+      },
+      {
+        id: "f4-2.2.3-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Apakah tiga pertimbangan utama dalam mereka bentuk pangkalan data hubungan yang baik mengikut Rajah 2.31 buku teks?",
+        options: [
+          {
+            id: "a",
+            text: "Data lengkap yang diperlukan sahaja, menggunakan model yang sesuai, serta memudahkan penyimpanan, pencarian dan pengemaskinian",
+          },
+          {
+            id: "b",
+            text: "Menyimpan sebanyak mungkin lajur lewah, menggabungkan semua entiti dalam satu jadual lebar dan mengelakkan kunci primer",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "c",
+            text: "Menggunakan kata nama khusus sebagai nama jadual, membiarkan kunci primer kosong dan menyembunyikan hubungan",
+            misconception: "mc-f4-2a-entity-vs-instance",
+          },
+          {
+            id: "d",
+            text: "Memastikan setiap jadual mempunyai sekurang-kurangnya sepuluh kunci asing walaupun tiada hubungan",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Tiga pertimbangan utama reka bentuk pangkalan data ialah mengandungi data lengkap yang diperlukan sahaja, memilih model pangkalan data yang sesuai (seperti model hubungan), dan memudahkan penyimpanan, pencarian serta pengemaskinian.",
+      },
+      {
+        id: "f4-2.2.3-q10",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun langkah menukar ERD hubungan `1:M` kepada penyataan teks skema hubungan mengikut urutan kerja yang sistematik.",
+        steps: [
+          {
+            id: "s1",
+            text: "Kenal pasti setiap entiti dalam ERD dan tulis NAMA_ENTITI dalam huruf besar diikuti tanda kurungan",
+          },
+          {
+            id: "s2",
+            text: "Senaraikan semua atribut milik setiap entiti di dalam kurungan jadual masing-masing",
+          },
+          {
+            id: "s3",
+            text: "Tentukan atribut unik bagi setiap entiti dan tandakan kunci primer dengan akhiran <KP>",
+          },
+          {
+            id: "s4",
+            text: "Salin atribut kunci primer daripada entiti bahagian '1' ke dalam skema entiti bahagian 'M' dengan penanda <KA>",
+          },
+        ],
+        misconception: "mc-f4-2a-fk-placement-reversed",
+        explanation:
+          "Penukaran ERD `1:M` ke skema hubungan dimulakan dengan menulis nama entiti dan senarai atributnya, menetapkan `<KP>` setiap entiti, kemudian menghubungkan jadual dengan menyalin `<KP>` bahagian `1` sebagai `<KA>` pada bahagian `M`.",
+      },
+      {
+        id: "f4-2.2.3-q11",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Bagi pertandingan 'Mereka Cipta Replika Robot', susun proses menghasilkan skema hubungan daripada pernyataan masalah sehingga perwakilan grafik satu-baris siap.",
+        steps: [
+          {
+            id: "s1",
+            text: "Analisis situasi pertandingan untuk mengenal pasti butiran peserta yang perlu disimpan seperti NoKP, Nama, Umur, Jantina dan Kelas",
+          },
+          {
+            id: "s2",
+            text: "Lakar ERD dengan entiti PESERTA (segi empat tepat) yang dihubungkan kepada elips atribut-atributnya",
+          },
+          {
+            id: "s3",
+            text: "Pilih NoKP sebagai pengecam unik dan tulis penyataan teks PESERTA(NoKP <KP>, Nama, Umur, Jantina, Kelas)",
+          },
+          {
+            id: "s4",
+            text: "Lukis jadual perwakilan grafik satu-baris berlabel PESERTA di atas dengan lajur NoKP <KP> diikuti atribut-atribut lain",
+          },
+        ],
+        misconception: "mc-f4-2a-schema-syntax",
+        explanation:
+          "Daripada situasi masalah, pereka bentuk mengenal pasti keperluan data, melakar ERD, menterjemahkannya kepada penyataan teks skema hubungan dengan `<KP>`, dan boleh mewakilinya sebagai jadual grafik satu-baris.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 8. f4-2.2.4 — Kebergantungan Fungsi Sepenuh, Separa dan Transitif
+  // =========================================================================
+  {
+    id: "f4-2.2.4",
+    code: "2.2.4",
+    title: "Kebergantungan Fungsi Sepenuh, Separa dan Transitif",
+    titleMs: "Kebergantungan Fungsi Sepenuh, Separa dan Transitif",
+    game: "group-sort",
+    objective:
+      "Menjelaskan dan mengenal pasti kebergantungan fungsi sepenuh, kebergantungan fungsi separa dan kebergantungan fungsi transitif dalam sesuatu skema hubungan.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.2.4-q01",
+        kind: "sort",
+        skill: "apply",
+        prompt:
+          "Berdasarkan skema `BUKU_PINJAMAN(KodBuku <KP>, IDMurid <KP>, NamaBuku, Pengarang, NamaMurid, NoTelefonBimbit, TarikhPinjam, TarikhHantar)` dalam buku teks, asingkan kebergantungan atribut berikut.",
+        buckets: [
+          { id: "sepenuh", label: "Kebergantungan Fungsi Sepenuh" },
+          { id: "separa", label: "Kebergantungan Fungsi Separa" },
+          { id: "transitif", label: "Kebergantungan Fungsi Transitif" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "TarikhHantar bergantung kepada kedua-dua KodBuku <KP> dan IDMurid <KP>",
+            bucket: "sepenuh",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c2",
+            text: "TarikhPinjam bergantung kepada kedua-dua KodBuku <KP> dan IDMurid <KP>",
+            bucket: "sepenuh",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c3",
+            text: "NamaBuku bergantung kepada KodBuku <KP> sahaja tanpa memerlukan IDMurid <KP>",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c4",
+            text: "Pengarang bergantung kepada KodBuku <KP> sahaja daripada kunci komposit",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c5",
+            text: "NamaMurid turut bergantung kepada atribut biasa NoTelefonBimbit (bukan kunci primer)",
+            bucket: "transitif",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+        ],
+        explanation:
+          "`TarikhPinjam` dan `TarikhHantar` memerlukan kedua-dua kunci primer (sepenuh); `NamaBuku` dan `Pengarang` hanya bergantung pada `KodBuku` (separa); kebergantungan antara `NamaMurid` dan `NoTelefonBimbit` tidak melibatkan kunci primer (transitif).",
+      },
+      {
+        id: "f4-2.2.4-q02",
+        kind: "sort",
+        skill: "apply",
+        prompt:
+          "Teliti skema `PEPERIKSAAN(KodUjian <KP>, IDMurid <KP>, Subjek, NamaMurid, Tingkatan, KodGred, KeteranganGred, Markah)`. Kategorikan kebergantungan fungsi setiap atribut berikut.",
+        buckets: [
+          { id: "sepenuh", label: "Kebergantungan Fungsi Sepenuh" },
+          { id: "separa", label: "Kebergantungan Fungsi Separa" },
+          { id: "transitif", label: "Kebergantungan Fungsi Transitif" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Markah bergantung kepada gabungan KodUjian <KP> dan IDMurid <KP>",
+            bucket: "sepenuh",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c2",
+            text: "Subjek hanya bergantung kepada KodUjian <KP> sahaja",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c3",
+            text: "NamaMurid dan Tingkatan hanya bergantung kepada IDMurid <KP> sahaja",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c4",
+            text: "KeteranganGred ('Cemerlang Tinggi') bergantung kepada atribut bukan kunci KodGred ('A+')",
+            bucket: "transitif",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c5",
+            text: "KodGred diperoleh berdasarkan Markah ujian bagi pasangan KodUjian <KP> dan IDMurid <KP>",
+            bucket: "sepenuh",
+          },
+        ],
+        explanation:
+          "Markah ujian adalah khusus bagi seorang murid dalam sesuatu kertas ujian (`KodUjian` + `IDMurid` → sepenuh), `Subjek` hanya bergantung pada `KodUjian` (separa), butiran murid hanya pada `IDMurid` (separa), dan `KeteranganGred` bergantung pada `KodGred` (transitif).",
+      },
+      {
+        id: "f4-2.2.4-q03",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Padankan ciri konsep berikut kepada jenis kebergantungan fungsi yang betul.",
+        buckets: [
+          { id: "sepenuh", label: "Kebergantungan Fungsi Sepenuh" },
+          { id: "separa", label: "Kebergantungan Fungsi Separa" },
+          { id: "transitif", label: "Kebergantungan Fungsi Transitif" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "Atribut bukan kunci bergantung sepenuhnya kepada kesemua atribut kunci primer dalam jadual",
+            bucket: "sepenuh",
+          },
+          {
+            id: "c2",
+            text: "Atribut bukan kunci bergantung kepada salah satu daripada atribut kunci komposit sahaja",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c3",
+            text: "Atribut biasa bergantung kepada atribut biasa yang lain tanpa melibatkan atribut kunci primer",
+            bucket: "transitif",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c4",
+            text: "Dikekalkan dalam semua jadual selepas penormalan mencapai tahap 3NF",
+            bucket: "sepenuh",
+          },
+          {
+            id: "c5",
+            text: "Dihapuskan semasa menukar skema hubungan daripada bentuk 1NF kepada 2NF",
+            bucket: "separa",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c6",
+            text: "Dihapuskan semasa menukar skema hubungan daripada bentuk 2NF kepada 3NF",
+            bucket: "transitif",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+        ],
+        explanation:
+          "Kebergantungan separa (pada sebahagian kunci komposit) dihapuskan untuk mencapai 2NF; kebergantungan transitif (antara atribut biasa) dihapuskan untuk mencapai 3NF; akhirnya hanya kebergantungan fungsi sepenuh kekal.",
+      },
+      {
+        id: "f4-2.2.4-q04",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Dalam jadual `REKOD_PELANGGAN(IDPelanggan <KP>, KodServis <KP>, TarikhHantar <KP>, NamaPelanggan, Alamat, TarikhAmbil, JenisServis, KodHarga, HargaServis)`, klasifikasikan kebergantungan berikut.",
+        buckets: [
+          { id: "sepenuh", label: "Kebergantungan Fungsi Sepenuh" },
+          { id: "separa", label: "Kebergantungan Fungsi Separa" },
+          { id: "transitif", label: "Kebergantungan Fungsi Transitif" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "TarikhAmbil bergantung kepada gabungan IDPelanggan <KP>, KodServis <KP> dan TarikhHantar <KP>",
+            bucket: "sepenuh",
+          },
+          {
+            id: "c2",
+            text: "NamaPelanggan dan Alamat hanya bergantung kepada IDPelanggan <KP> sahaja",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c3",
+            text: "JenisServis hanya bergantung kepada KodServis <KP> sahaja",
+            bucket: "separa",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c4",
+            text: "HargaServis bergantung kepada atribut bukan kunci KodHarga (contoh: BB001 → RM12.00)",
+            bucket: "transitif",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+        ],
+        explanation:
+          "Dalam Latihan Formatif 2.2 Soalan 10, `TarikhAmbil` bergantung penuh pada transaksi servis pelanggan, `NamaPelanggan`/`Alamat` separa pada `IDPelanggan`, `JenisServis` separa pada `KodServis`, dan `HargaServis` transitif melalui `KodHarga`.",
+      },
+      {
+        id: "f4-2.2.4-q05",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Tentukan sama ada setiap jadual berikut **BOLEH** atau **MUSTAHIL** mengandungi kebergantungan fungsi separa berdasarkan struktur kunci primernya.",
+        buckets: [
+          { id: "boleh", label: "Boleh Mempunyai Kebergantungan Separa" },
+          { id: "mustahil", label: "Tiada Kebergantungan Separa (Kunci Tunggal)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "PENDAFTARAN(IDMurid <KP>, KodKursus <KP>, NamaKursus, TarikhDaftar)",
+            bucket: "boleh",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c2",
+            text: "MURID(IDMurid <KP>, NamaMurid, KodKelas, GuruKelas)",
+            bucket: "mustahil",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c3",
+            text: "PESANAN_ITEM(NoPesanan <KP>, KodBarang <KP>, HargaBarang, Kuantiti)",
+            bucket: "boleh",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c4",
+            text: "PRODUK(KodProduk <KP>, NamaProduk, KodVendor, NamaVendor)",
+            bucket: "mustahil",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+        ],
+        explanation:
+          "Kebergantungan fungsi separa hanya boleh wujud apabila kunci primer terdiri daripada gabungan beberapa atribut (kunci komposit). Jika kunci primer hanyalah satu atribut tunggal (`IDMurid <KP>` atau `KodProduk <KP>`), sebarang kebergantungan tambahan pada atribut lain ialah transitif, bukan separa!",
+      },
+      {
+        id: "f4-2.2.4-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Bilakah kebergantungan fungsi sepenuh berlaku dalam sesebuah jadual hubungan?",
+        options: [
+          {
+            id: "a",
+            text: "Apabila atribut bukan kunci bergantung sepenuhnya kepada kesemua atribut kunci primer dalam jadual",
+          },
+          {
+            id: "b",
+            text: "Apabila atribut bukan kunci hanya bergantung kepada salah satu daripada atribut kunci komposit",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c",
+            text: "Apabila atribut biasa bergantung kepada atribut biasa yang lain tanpa melibatkan kunci primer",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "d",
+            text: "Apabila jadual tidak mempunyai sebarang kunci primer mahupun kunci asing",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Kebergantungan fungsi sepenuh bermaksud nilai sesuatu atribut hanya dapat ditentukan apabila kesemua atribut yang membentuk kunci primer jadual tersebut diketahui.",
+      },
+      {
+        id: "f4-2.2.4-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Mengapakah analisis kebergantungan fungsi amat penting dalam reka bentuk pangkalan data hubungan?",
+        options: [
+          {
+            id: "a",
+            text: "Membolehkan jadual dipecahkan kepada jadual hubungan lebih kecil melalui penormalan bagi mengurangkan kelewahan tanpa menjejaskan integriti rujukan",
+          },
+          {
+            id: "b",
+            text: "Membolehkan semua jadual digabungkan semula menjadi satu fail teks 0NF supaya banyak salinan berulang terhasil",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "Menghapuskan keperluan menggunakan sebarang kunci primer dalam pangkalan data",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "d",
+            text: "Menukar model pangkalan data hubungan kepada sistem pemprosesan manual berasaskan kertas",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Memahami kebergantungan fungsi sepenuh, separa dan transitif memandu proses penormalan supaya jadual lebar dapat dipecahkan secara tepat bagi mengurangkan kelewahan data sambil memelihara integriti rujukan.",
+      },
+      {
+        id: "f4-2.2.4-q08",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Teliti skema `PESERTA_KEMPEN(NoKP <KP>, NamaPeserta, KodKelas, NamaGuruKelas)`. Atribut `NamaGuruKelas` ditentukan oleh `KodKelas`, manakala `KodKelas` ditentukan oleh `NoKP <KP>`. Apakah jenis kebergantungan `NamaGuruKelas`?",
+        options: [
+          {
+            id: "a",
+            text: "Kebergantungan fungsi transitif kerana `NamaGuruKelas` bergantung kepada atribut biasa `KodKelas`",
+          },
+          {
+            id: "b",
+            text: "Kebergantungan fungsi separa kerana `NoKP` merupakan kunci komposit dua atribut",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c",
+            text: "Kebergantungan fungsi sepenuh yang sudah memenuhi syarat 3NF tanpa sebarang isu",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "d",
+            text: "Tiada sebarang kebergantungan fungsi wujud dalam skema tersebut",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Oleh sebab `NoKP <KP>` ialah kunci primer tunggal dan `KodKelas` ialah atribut bukan kunci dalam jadual itu, rantaian `NoKP → KodKelas → NamaGuruKelas` mewujudkan kebergantungan fungsi transitif.",
+      },
+      {
+        id: "f4-2.2.4-q09",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Dalam jadual `BUKU_PINJAMAN(KodBuku <KP>, IDMurid <KP>, TarikhHantar)`, mengapakah `TarikhHantar` dikatakan mempunyai kebergantungan fungsi sepenuh?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana sekiranya salah satu antara `KodBuku` atau `IDMurid` tiada, `TarikhHantar` bagi pinjaman tersebut tidak dapat ditentukan",
+          },
+          {
+            id: "b",
+            text: "Kerana `TarikhHantar` hanya bergantung kepada `KodBuku` sahaja tanpa mengambil kira peminjam",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c",
+            text: "Kerana `TarikhHantar` ditentukan oleh atribut `NoTelefonBimbit` murid",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "d",
+            text: "Kerana `TarikhHantar` sendiri merupakan kunci primer tunggal bagi jadual `BUKU`",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Buku teks menjelaskan bahawa jika tiada salah satu kunci primer (`KodBuku` atau `IDMurid`), `TarikhHantar` buku tidak dapat ditentukan secara tepat — maka ia mempunyai kebergantungan fungsi sepenuh terhadap kedua-dua kunci primer.",
+      },
+      {
+        id: "f4-2.2.4-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt:
+          "Selain kebergantungan fungsi sepenuh, separa dan transitif, apakah dua lagi jenis kebergantungan fungsi yang dinyatakan dalam ruangan *Tahukah Anda* buku teks?",
+        options: [
+          {
+            id: "a",
+            text: "Kebergantungan fungsi tunggal dan kebergantungan fungsi trivial",
+          },
+          {
+            id: "b",
+            text: "Kebergantungan fungsi hierarki dan kebergantungan fungsi rangkaian",
+            misconception: "mc-f4-2a-hierarchy-vs-network",
+          },
+          {
+            id: "c",
+            text: "Kebergantungan fungsi manual dan kebergantungan fungsi automatik",
+          },
+          {
+            id: "d",
+            text: "Kebergantungan fungsi komposit dan kebergantungan fungsi elips",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Ruangan *Tahukah Anda* pada halaman 229 menyatakan dua lagi jenis kebergantungan fungsi iaitu kebergantungan fungsi tunggal dan kebergantungan fungsi trivial.",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 9. f4-2.2.5 — Proses Penormalan Data sehingga 3NF
+  // =========================================================================
+  {
+    id: "f4-2.2.5",
+    code: "2.2.5",
+    title: "Proses Penormalan Data sehingga 3NF",
+    titleMs: "Proses Penormalan Data Sehingga 3NF Terhadap Skema Hubungan",
+    game: "parsons",
+    objective:
+      "Melaksanakan proses penormalan data secara berperingkat daripada bentuk tidak ternormal (0NF) kepada 1NF, 2NF dan 3NF terhadap skema hubungan.",
+    draw: 8,
+    items: [
+      {
+        id: "f4-2.2.5-q01",
+        kind: "order",
+        skill: "understand",
+        prompt: "Susun peringkat proses penormalan jadual daripada keadaan asal tidak ternormal sehingga mencapai bentuk normal ketiga (`3NF`).",
+        steps: [
+          {
+            id: "s1",
+            text: "0NF: Jadual asal mempunyai lajur tidak atomik (gabungan atribut) serta banyak duplikasi nilai atribut",
+          },
+          {
+            id: "s2",
+            text: "1NF: Pastikan semua lajur jadual adalah atomik dan kenal pasti atribut kunci primer (<KP>) dalam skema hubungan",
+          },
+          {
+            id: "s3",
+            text: "2NF: Hapuskan kebergantungan fungsi separa dengan mengasingkan atribut berkenaan ke jadual baharu yang dihubungkan melalui <KA>",
+          },
+          {
+            id: "s4",
+            text: "3NF: Hapuskan kebergantungan fungsi transitif antara atribut biasa supaya semua jadual bebas kebergantungan separa dan transitif",
+          },
+        ],
+        misconception: "mc-f4-2a-nf-stage-order",
+        explanation:
+          "Penormalan dilakukan secara berperingkat: `0NF → 1NF` (atomik + kunci primer), `1NF → 2NF` (hapus kebergantungan separa), dan `2NF → 3NF` (hapus kebergantungan transitif).",
+      },
+      {
+        id: "f4-2.2.5-q02",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun evolusi skema hubungan bagi contoh `BUKU PINJAMAN` dalam buku teks daripada `1NF` sehingga mencapai bentuk `3NF`.",
+        steps: [
+          {
+            id: "s1",
+            text: "1NF: BUKU_PINJAMAN(KodBuku <KP>, NamaBuku, Pengarang, IDMurid <KP>, NamaMurid, NoTelefonBimbit, TarikhPinjam, TarikhHantar)",
+          },
+          {
+            id: "s2",
+            text: "Pecahan awal: Asingkan kumpulan berulang murid kepada MURID(IDMurid <KP>, NamaMurid, NoTelefonBimbit) dengan IDMurid <KP> <KA> dalam PINJAMAN",
+          },
+          {
+            id: "s3",
+            text: "2NF: Asingkan kebergantungan separa buku kepada BUKU(KodBuku <KP>, NamaBuku, Pengarang) dan PINJAMAN(KodBuku <KP> <KA>, IDMurid <KP> <KA>, TarikhPinjam, TarikhHantar)",
+          },
+          {
+            id: "s4",
+            text: "3NF: Asingkan kebergantungan transitif dalam MURID kepada MURID(IDMurid <KP>, NoTelefonBimbit <KA>) dan TELEFON(NoTelefonBimbit <KP>, NamaMurid)",
+          },
+        ],
+        misconception: "mc-f4-2a-nf-stage-order",
+        explanation:
+          "Daripada skema `1NF` `BUKU_PINJAMAN`, kebergantungan separa dipecahkan kepada `MURID`, `BUKU` dan `PINJAMAN` (`2NF`), kemudian kebergantungan transitif antara `NamaMurid` dan `NoTelefonBimbit` diasingkan kepada jadual `TELEFON` (`3NF`).",
+      },
+      {
+        id: "f4-2.2.5-q03",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Diberikan jadual tidak ternormal `PEPERIKSAAN` (Aktiviti 39 buku teks) dengan lajur gabungan `Kertas(KodUjian, Subjek)` dan `Murid(IDMurid, NamaMurid, Tingkatan)` serta `Markah` dan `Gred`. Susun langkah penormalannya sehingga `3NF`.",
+        steps: [
+          {
+            id: "s1",
+            text: "Pisahkan semua lajur gabungan menjadi atomik untuk membentuk skema 1NF PEPERIKSAAN(KodUjian <KP>, Subjek, IDMurid <KP>, NamaMurid, Tingkatan, TarikhUjian, Markah, Gred)",
+          },
+          {
+            id: "s2",
+            text: "Kenal pasti kebergantungan separa: Subjek bergantung pada KodUjian sahaja, manakala NamaMurid dan Tingkatan bergantung pada IDMurid sahaja",
+          },
+          {
+            id: "s3",
+            text: "Bentuk skema 2NF: UJIAN(KodUjian <KP>, Subjek), MURID(IDMurid <KP>, NamaMurid, Tingkatan) dan MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, TarikhUjian, Markah, Gred)",
+          },
+          {
+            id: "s4",
+            text: "Hapuskan kebergantungan transitif Markah → Gred untuk membentuk 3NF dengan jadual GRED_MARKAH(Markah <KP>, Gred) dan Markah <KA> dalam MARKAH_UJIAN",
+          },
+        ],
+        misconception: "mc-f4-2a-nf-stage-order",
+        explanation:
+          "Lajur gabungan `Kertas` dan `Murid` dijadikan atomik (`1NF`), kebergantungan separa pada `KodUjian` dan `IDMurid` dipecahkan (`2NF`), dan kebergantungan transitif `Gred` pada `Markah` diasingkan (`3NF`).",
+      },
+      {
+        id: "f4-2.2.5-q04",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun prosedur yang tepat untuk menukar sebuah skema `2NF` `VENDOR_PRODUK` iaitu `PRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor, NamaVendor, TelefonVendor)` kepada `3NF`.",
+        steps: [
+          {
+            id: "s1",
+            text: "Semak skema 2NF PRODUK dan kesan bahawa NamaVendor serta TelefonVendor bergantung kepada atribut bukan kunci KodVendor",
+          },
+          {
+            id: "s2",
+            text: "Wujudkan skema hubungan baharu VENDOR yang mengandungi atribut KodVendor, NamaVendor dan TelefonVendor",
+          },
+          {
+            id: "s3",
+            text: "Tetapkan KodVendor <KP> sebagai kunci primer dalam skema VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor)",
+          },
+          {
+            id: "s4",
+            text: "Kemas kini skema asal kepada PRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor <KA>) sebagai penghubung ke VENDOR",
+          },
+        ],
+        misconception: "mc-f4-2a-fd-partial-vs-transitive",
+        explanation:
+          "Untuk menghapuskan kebergantungan transitif (`KodProduk → KodVendor → NamaVendor, TelefonVendor`), atribut transitif diasingkan ke jadual `VENDOR` dengan `KodVendor <KP>`, manakala `KodVendor <KA>` dikekalkan dalam `PRODUK`.",
+      },
+      {
+        id: "f4-2.2.5-q05",
+        kind: "order",
+        skill: "trace",
+        prompt:
+          "Bagi jadual `REKOD_PELANGGAN` kedai komputer (Latihan Formatif 2.2 Soalan 10), susun langkah penormalan sehingga menghasilkan empat jadual `3NF`.",
+        steps: [
+          {
+            id: "s1",
+            text: "Bentuk skema 1NF: REKOD_PELANGGAN(IDPelanggan <KP>, TarikhHantar <KP>, KodServis <KP>, NamaPelanggan, Alamat, TarikhAmbil, JenisServis, KodHarga, HargaServis)",
+          },
+          {
+            id: "s2",
+            text: "Asingkan kebergantungan separa pelanggan kepada PELANGGAN(IDPelanggan <KP>, NamaPelanggan, Alamat)",
+          },
+          {
+            id: "s3",
+            text: "Asingkan kebergantungan separa servis kepada SERVIS(KodServis <KP>, JenisServis, KodHarga, HargaServis) dan kekalkan TRANSAKSI_SERVIS(IDPelanggan <KP> <KA>, TarikhHantar <KP>, KodServis <KP> <KA>, TarikhAmbil) untuk mencapai 2NF",
+          },
+          {
+            id: "s4",
+            text: "Pecahkan kebergantungan transitif KodHarga → HargaServis dalam SERVIS kepada HARGA(KodHarga <KP>, HargaServis) dan SERVIS(KodServis <KP>, JenisServis, KodHarga <KA>) untuk mencapai 3NF",
+          },
+        ],
+        misconception: "mc-f4-2a-nf-stage-order",
+        explanation:
+          "Penormalan `REKOD_PELANGGAN` menghasilkan empat jadual `3NF`: `PELANGGAN`, `TRANSAKSI_SERVIS`, `SERVIS` dan `HARGA` yang bebas daripada kebergantungan separa dan transitif.",
+      },
+      {
+        id: "f4-2.2.5-q06",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah takrifan tepat bagi **penormalan** dalam reka bentuk pangkalan data hubungan?",
+        options: [
+          {
+            id: "a",
+            text: "Kaedah menganalisis jadual berasaskan atribut kunci dan kebergantungan fungsi untuk mengurangkan duplikasi data dalam pangkalan data",
+          },
+          {
+            id: "b",
+            text: "Kaedah menggabungkan beberapa jadual kecil menjadi satu jadual tunggal yang sangat lebar",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "Proses menghasilkan duplikasi data secara sengaja di dalam jadual 2NF untuk mempercepatkan carian",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+          {
+            id: "d",
+            text: "Proses memadam semua kunci primer dan kunci asing daripada skema hubungan",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Penormalan menganalisis jadual berasaskan atribut kunci dan kebergantungan fungsi untuk memecahkan jadual tidak ternormal kepada jadual-jadual hubungan yang mengurangkan kelewahan/duplikasi data.",
+      },
+      {
+        id: "f4-2.2.5-q07",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Mengapakah jadual asal `BUKU PINJAMAN` dalam Rajah 2.38 buku teks dikategorikan berada dalam bentuk tidak ternormal (`0NF`)?",
+        options: [
+          {
+            id: "a",
+            text: "Lajurnya tidak atomik kerana lajur `Buku` menggabungkan `KodBuku`, `NamaBuku` dan `Pengarang`, serta mengandungi banyak duplikasi nilai atribut",
+          },
+          {
+            id: "b",
+            text: "Semua lajurnya sudah atomik dan semua kebergantungan separa serta transitif telah dihapuskan",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "Jadual tersebut hanya mengandungi satu baris rekod sahaja tanpa sebarang data murid",
+          },
+          {
+            id: "d",
+            text: "Jadual tersebut menggunakan model berorientasikan objek dan bukannya jadual baris-lajur",
+            misconception: "mc-f4-2a-relational-vs-oop",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Jadual `0NF` mempunyai lajur yang tidak atomik (gabungan beberapa atribut di bawah satu tajuk lajur atau beberapa nilai dalam satu sel) di samping pengulangan data yang tinggi.",
+      },
+      {
+        id: "f4-2.2.5-q08",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Selepas menukar skema kepada `2NF`, kita memperoleh jadual `BUKU(KodBuku <KP>, NamaBuku, Pengarang)`. Mengapakah jadual `BUKU` ini juga sudah memenuhi kriteria `3NF` tanpa perlu dipecahkan lagi?",
+        options: [
+          {
+            id: "a",
+            text: "Kerana tiada kebergantungan fungsi transitif wujud antara `NamaBuku` dengan `Pengarang`; kedua-duanya bergantung terus kepada `KodBuku <KP>` sahaja",
+          },
+          {
+            id: "b",
+            text: "Kerana mana-mana jadual yang mempunyai tepat tiga atribut dilarang menjalani penormalan 3NF",
+          },
+          {
+            id: "c",
+            text: "Kerana `Pengarang` merupakan kunci asing yang merujuk jadual `PINJAMAN`",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "d",
+            text: "Kerana jadual `BUKU` masih mempunyai kebergantungan fungsi separa yang tersembunyi",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Penormalan ke `3NF` bertujuan menghapuskan kebergantungan fungsi transitif. Oleh sebab `BUKU(KodBuku <KP>, NamaBuku, Pengarang)` tiada kebergantungan separa mahupun transitif, skema itu telah pun memenuhi syarat `3NF`.",
+      },
+      {
+        id: "f4-2.2.5-q09",
+        kind: "mcq",
+        skill: "understand",
+        prompt: "Apakah kriteria lengkap bagi sesebuah skema pangkalan data yang telah mencapai bentuk normal ketiga (`3NF`)?",
+        options: [
+          {
+            id: "a",
+            text: "Semua lajur adalah atomik, setiap jadual mempunyai kunci primer, dan tiada lagi kebergantungan fungsi separa mahupun transitif",
+          },
+          {
+            id: "b",
+            text: "Semua lajur adalah atomik tetapi masih mengekalkan kebergantungan fungsi separa dan transitif",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "Tiada kebergantungan fungsi separa, tetapi kebergantungan fungsi transitif masih wujud antara atribut biasa",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "d",
+            text: "Semua jadual tidak lagi mempunyai sebarang kunci asing untuk menghubungkan rekod",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Pada peringkat `3NF`, kesemua kriteria `1NF` (atomik + `<KP>`) dan `2NF` (tiada kebergantungan separa) dipenuhi, dan semua kebergantungan fungsi transitif telah dihapuskan sepenuhnya.",
+      },
+      {
+        id: "f4-2.2.5-q10",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Apakah contoh bentuk penormalan yang lebih tinggi daripada `3NF` seperti yang dinyatakan dalam buku teks?",
+        options: [
+          {
+            id: "a",
+            text: "Bentuk Penormalan Boyce-Codd (BCNF)",
+          },
+          {
+            id: "b",
+            text: "Bentuk Penormalan Tidak Ternormal (0NF)",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "Bentuk Penormalan Chen-Ellison (CENF)",
+          },
+          {
+            id: "d",
+            text: "Bentuk Penormalan Hierarki Pertama (1HF)",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Ruangan *Tahukah Anda* pada halaman 235 menyatakan bahawa terdapat bentuk penormalan yang lebih tinggi daripada `3NF`, contohnya Bentuk Penormalan Boyce-Codd (`BCNF`).",
+      },
+    ],
+  },
+
+  // =========================================================================
+  // 10. f4-2.2 — BOSS: Cabaran Penguasaan 2.2: Reka Bentuk & Penormalan
+  // =========================================================================
+  {
+    id: "f4-2.2",
+    code: "2.2",
+    title: "Cabaran Penguasaan 2.2: Reka Bentuk & Penormalan Pangkalan Data",
+    titleMs: "Cabaran Penguasaan 2.2: Reka Bentuk Pangkalan Data Hubungan",
+    boss: true,
+    game: "escape-room",
+    objective:
+      "Menguasai penentuan kunci primer dan kunci asing, pemodelan ERD Chen, penukaran ERD ke skema hubungan, analisis kebergantungan fungsi serta penormalan 0NF hingga 3NF.",
+    draw: 9,
+    items: [
+      {
+        id: "f4-2.2-b01",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Diberikan ERD `[JABATAN] (KodJabatan, NamaJabatan) ──1── <mengurus> ──M── [PEKERJA] (IDPekerja, NamaPekerja)`. Skema hubungan manakah yang mengekalkan integriti rujukan dengan betul?",
+        options: [
+          {
+            id: "a",
+            text: "JABATAN(KodJabatan <KP>, NamaJabatan) dan PEKERJA(IDPekerja <KP>, NamaPekerja, KodJabatan <KA>)",
+          },
+          {
+            id: "b",
+            text: "JABATAN(KodJabatan <KP>, NamaJabatan, IDPekerja <KA>) dan PEKERJA(IDPekerja <KP>, NamaPekerja)",
+            misconception: "mc-f4-2a-fk-placement-reversed",
+          },
+          {
+            id: "c",
+            text: "JABATAN(KodJabatan <KA>, NamaJabatan) dan PEKERJA(IDPekerja <KA>, NamaPekerja)",
+            misconception: "mc-f4-2a-pk-vs-fk",
+          },
+          {
+            id: "d",
+            text: "MENGURUS(KodJabatan, NamaJabatan, IDPekerja, NamaPekerja)",
+            misconception: "mc-f4-2a-erd-chen-symbols",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Satu jabatan mengurus ramai pekerja (`1:M`), maka `KodJabatan <KP>` daripada `JABATAN` disalin ke dalam skema bahagian `M` iaitu `PEKERJA` sebagai kunci asing `KodJabatan <KA>`.",
+      },
+      {
+        id: "f4-2.2-b02",
+        kind: "multi",
+        skill: "understand",
+        prompt:
+          "Berdasarkan Latihan Formatif 2.2 buku teks, pilih TIGA penyataan yang **BENAR** tentang reka bentuk dan penormalan pangkalan data.",
+        options: [
+          {
+            id: "a",
+            text: "Penormalan mengurangkan kelewahan data dan meninggikan integriti pangkalan data",
+          },
+          {
+            id: "b",
+            text: "Atribut kunci primer membolehkan setiap baris rekod dikenal pasti secara unik",
+          },
+          {
+            id: "c",
+            text: "Kunci asing merupakan atribut yang merujuk kunci primer dalam jadual sasaran",
+          },
+          {
+            id: "d",
+            text: "Penormalan menggabungkan beberapa jadual kecil supaya menjadi satu jadual tunggal yang besar",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "e",
+            text: "Data lewah dan integriti data ialah dua perkara yang langsung tidak berkaitan semasa kemas kini",
+            misconception: "mc-f4-2a-redundancy-is-backup",
+          },
+        ],
+        answer: ["a", "b", "c"],
+        explanation:
+          "Penormalan memecahkan jadual untuk mengurangkan kelewahan dan meningkatkan integriti; kunci primer mengenal pasti rekod secara unik; kunci asing pula merujuk kunci primer jadual sasaran.",
+      },
+      {
+        id: "f4-2.2-b03",
+        kind: "input",
+        skill: "analyse",
+        prompt:
+          "Sebuah jadual `MARKAH_MURID(KodSubjek <KP>, IDMurid <KP>, NamaSubjek, NamaMurid, Markah)` mempunyai nilai atomik pada semua lajur dan kunci primer komposit telah dikenal pasti, namun `NamaSubjek` hanya bergantung kepada `KodSubjek <KP>`. Nyatakan tahap bentuk normal semasa jadual ini (`0NF`, `1NF`, `2NF` atau `3NF`).",
+        placeholder: "Contoh: 1NF",
+        accept: ["1NF"],
+        traps: [
+          { answer: "0NF", misconception: "mc-f4-2a-nf-stage-order" },
+          { answer: "2NF", misconception: "mc-f4-2a-fd-full-vs-partial" },
+          { answer: "3NF", misconception: "mc-f4-2a-nf-stage-order" },
+        ],
+        explanation:
+          "Lajur yang sudah atomik berserta kunci primer bermaksud jadual telah melepasi `0NF` ke `1NF`, tetapi kewujudan kebergantungan fungsi separa (`KodSubjek → NamaSubjek`) menghalangnya daripada mencapai `2NF`.",
+      },
+      {
+        id: "f4-2.2-b04",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Seorang pelajar menukar jadual tempahan dewan kepada empat skema hubungan `3NF` di bawah, tetapi salah satu baris skema mengandungi kesilapan penanda kunci. Ketik baris yang **BERMASALAH**.",
+        lines: [
+          "PELANGGAN(IDPelanggan <KP>, NamaPelanggan, NoTelefon)",
+          "DEWAN(KodDewan <KP>, NamaDewan, KodKadar <KA>)",
+          "KADAR_SEWA(KodKadar <KA>, KadarSejam)",
+          "TEMPAHAN(IDPelanggan <KP> <KA>, KodDewan <KP> <KA>, TarikhTempah <KP>, TempohJam)",
+        ],
+        answer: 2,
+        lineTraps: {
+          "0": "mc-f4-2a-pk-vs-fk",
+          "1": "mc-f4-2a-fk-placement-reversed",
+          "3": "mc-f4-2a-schema-syntax",
+        },
+        explanation:
+          "Pada baris ke-3, jadual sasaran `KADAR_SEWA` tidak mempunyai kunci primer kerana `KodKadar` tersilap ditandakan sebagai `<KA>`. Ia sepatutnya ditulis `KADAR_SEWA(KodKadar <KP>, KadarSejam)` supaya `DEWAN.KodKadar <KA>` dapat merujuknya.",
+      },
+      {
+        id: "f4-2.2-b05",
+        kind: "bug",
+        skill: "debug",
+        prompt:
+          "Semak draf peraturan lukisan ERD notasi Chen yang ditulis oleh seorang pelajar di bawah. Ketik baris peraturan yang mengandungi **RALAT KONSEP**.",
+        lines: [
+          "1. Lukis segi empat tepat bagi mewakili setiap entiti menggunakan kata nama umum.",
+          "2. Lukis elips bagi setiap atribut dan sambungkan kepada entiti berkaitan dengan garis lurus.",
+          "3. Lukis elips bagi kata kerja hubungan untuk menyambungkan dua segi empat tepat entiti.",
+          "4. Tulis kekardinalan seperti 1:1, 1:M atau M:N pada garis perhubungan antara entiti.",
+        ],
+        answer: 2,
+        lineTraps: {
+          "0": "mc-f4-2a-entity-vs-instance",
+          "1": "mc-f4-2a-erd-chen-symbols",
+          "3": "mc-f4-2a-cardinality-direction",
+        },
+        explanation:
+          "Baris ke-3 salah kerana kata kerja hubungan dalam ERD notasi Chen wajib dilukis menggunakan simbol **rombus**, bukannya simbol elips (elips hanya untuk atribut).",
+      },
+      {
+        id: "f4-2.2-b06",
+        kind: "input",
+        skill: "apply",
+        prompt:
+          "Dalam proses menormalkan skema `2NF` `SERVIS(KodServis <KP>, JenisServis, KodHarga, HargaServis)` kepada `3NF` kerana `HargaServis` bergantung secara transitif kepada `KodHarga`, skema baharu `HARGA(____ <KP>, HargaServis)` diwujudkan. Lengkapkan nama atribut kunci primer bagi `HARGA`.",
+        placeholder: "Taip nama atribut",
+        accept: ["KodHarga", "Kod Harga"],
+        traps: [
+          { answer: "KodServis", misconception: "mc-f4-2a-fd-partial-vs-transitive" },
+          { answer: "HargaServis", misconception: "mc-f4-2a-pk-non-unique-or-null" },
+          { answer: "JenisServis", misconception: "mc-f4-2a-pk-non-unique-or-null" },
+        ],
+        explanation:
+          "Apabila menghapuskan kebergantungan fungsi transitif `KodServis → KodHarga → HargaServis`, atribut penentu `KodHarga` menjadi `<KP>` dalam jadual baharu `HARGA(KodHarga <KP>, HargaServis)` dan tinggal sebagai `KodHarga <KA>` dalam `SERVIS`.",
+      },
+      {
+        id: "f4-2.2-b07",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap peringkat atau konsep reka bentuk pangkalan data dengan fungsi atau masalah yang ditanganinya.",
+        pairs: [
+          {
+            id: "p1",
+            left: "Penukaran 0NF kepada 1NF",
+            right: "Memastikan semua lajur jadual bersifat atomik dan mengenal pasti kunci primer",
+          },
+          {
+            id: "p2",
+            left: "Penukaran 1NF kepada 2NF",
+            right: "Menghapuskan kebergantungan fungsi separa terhadap sebahagian kunci komposit",
+          },
+          {
+            id: "p3",
+            left: "Penukaran 2NF kepada 3NF",
+            right: "Menghapuskan kebergantungan fungsi transitif antara atribut bukan kunci",
+          },
+          {
+            id: "p4",
+            left: "Pasangan <KP> dan <KA>",
+            right: "Mengekalkan integriti rujukan supaya jadual berpecah masih boleh dihubungkan semula",
+          },
+        ],
+        explanation:
+          "Setiap langkah penormalan menyelesaikan isu spesifik (1NF: keatomikan + `<KP>`, 2NF: separa, 3NF: transitif), manakala pasangan `<KP>` dan `<KA>` memastikan jadual-jadual hubungan kekal berhubung secara logikal.",
+      },
+      {
+        id: "f4-2.2-b08",
+        kind: "sort",
+        skill: "analyse",
+        prompt:
+          "Klasifikasikan setiap skema hubungan di bawah mengikut tahap bentuk normal tertinggi yang telah dicapainya (`1NF`, `2NF` atau `3NF`).",
+        buckets: [
+          { id: "1nf", label: "Hanya 1NF (Ada Kebergantungan Separa)" },
+          { id: "2nf", label: "Hanya 2NF (Ada Kebergantungan Transitif)" },
+          { id: "3nf", label: "Mencapai 3NF (Tiada Separa & Transitif)" },
+        ],
+        cards: [
+          {
+            id: "c1",
+            text: "PINJAMAN(KodBuku <KP>, IDMurid <KP>, NamaBuku, TarikhPinjam) — NamaBuku bergantung pada KodBuku sahaja",
+            bucket: "1nf",
+            misconception: "mc-f4-2a-fd-full-vs-partial",
+          },
+          {
+            id: "c2",
+            text: "MURID(IDMurid <KP>, KodKelas, NamaGuruKelas) — NamaGuruKelas bergantung pada KodKelas",
+            bucket: "2nf",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c3",
+            text: "BUKU(KodBuku <KP>, NamaBuku, Pengarang) — semua atribut bergantung terus pada KodBuku sahaja",
+            bucket: "3nf",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c4",
+            text: "PRODUK(KodProduk <KP>, NamaProduk, KodVendor, PoskodVendor) — PoskodVendor bergantung pada KodVendor",
+            bucket: "2nf",
+            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+          },
+          {
+            id: "c5",
+            text: "KELAS(KodKelas <KP>, NamaKelas, IDGuruKelas <KA>) — tiada kebergantungan separa atau transitif",
+            bucket: "3nf",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+        ],
+        explanation:
+          "Jadual berkunci komposit yang masih ada kebergantungan separa berada pada `1NF`; jadual tanpa kebergantungan separa tetapi mempunyai kebergantungan antara atribut biasa berada pada `2NF`; jadual bebas kedua-duanya mencapai `3NF`.",
+      },
+      {
+        id: "f4-2.2-b09",
+        kind: "order",
+        skill: "apply",
+        prompt:
+          "Susun aliran kerja lengkap mereka bentuk pangkalan data hubungan daripada keperluan pengguna sehingga menghasilkan skema `3NF`.",
+        steps: [
+          {
+            id: "s1",
+            text: "Kumpul keperluan pengguna daripada persekitaran untuk mengenal pasti entiti, atribut, hubungan dan kekardinalan",
+          },
+          {
+            id: "s2",
+            text: "Lakar Gambar Rajah Perhubungan Entiti (ERD) menggunakan simbol segi empat tepat, elips dan rombus",
+          },
+          {
+            id: "s3",
+            text: "Terjemahkan ERD kepada skema hubungan awal dengan menandakan kunci primer <KP> dan kunci asing <KA>",
+          },
+          {
+            id: "s4",
+            text: "Analisis kebergantungan fungsi dan laksanakan penormalan 1NF → 2NF → 3NF bagi menghapuskan kelewahan data",
+          },
+        ],
+        misconception: "mc-f4-2a-nf-stage-order",
+        explanation:
+          "Reka bentuk pangkalan data yang sistematik bergerak daripada analisis keperluan persekitaran kepada pemodelan konsep (ERD), penukaran ke skema hubungan, dan penormalan sehingga `3NF`.",
+      },
+      {
+        id: "f4-2.2-b10",
+        kind: "mcq",
+        skill: "analyse",
+        prompt:
+          "Sekiranya seorang pereka bentuk tersilap meninggalkan kebergantungan fungsi transitif `KodPoskod → Bandar` di dalam jadual `PELANGGAN(IDPelanggan <KP>, Nama, KodPoskod, Bandar)`, apakah masalah yang masih boleh berlaku?",
+        options: [
+          {
+            id: "a",
+            text: "Kelewahan nilai `Bandar` bagi poskod yang sama serta risiko anomali hapus dan kemas kini kerana jadual baru berada pada tahap 2NF",
+          },
+          {
+            id: "b",
+            text: "Jadual tersebut kembali menjadi 0NF kerana mempunyai kunci primer tunggal",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "`IDPelanggan` kehilangan keunikannya dan bertukar menjadi atribut nilai gandaan",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+          {
+            id: "d",
+            text: "Tiada sebarang data lewah boleh berlaku dalam jadual 2NF",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Dalam jadual `2NF` yang masih mempunyai kebergantungan transitif (`KodPoskod → Bandar`), nama bandar diulang bagi setiap pelanggan di kawasan poskod sama, dan memadam pelanggan terakhir suatu poskod akan turut memadam maklumat poskod-bandar tersebut.",
+      },
+      {
+        id: "f4-2.2-b11",
+        kind: "mcq",
+        skill: "apply",
+        prompt:
+          "Seorang murid boleh menyertai maksimum tiga kelab di sekolah, dan setiap kelab disertai oleh ramai murid (`M:N`). Apabila ditukar kepada skema hubungan yang ternormal, struktur manakah yang betul?",
+        options: [
+          {
+            id: "a",
+            text: "MURID(IDMurid <KP>, NamaMurid), KELAB(KodKelab <KP>, NamaKelab) dan KEAHLIAN(IDMurid <KP> <KA>, KodKelab <KP> <KA>, Jawatan)",
+          },
+          {
+            id: "b",
+            text: "MURID(IDMurid <KP>, NamaMurid, KodKelab1, KodKelab2, KodKelab3) sahaja tanpa jadual KELAB",
+            misconception: "mc-f4-2a-nf-stage-order",
+          },
+          {
+            id: "c",
+            text: "MURID(IDMurid <KP>, NamaMurid) dan KELAB(KodKelab <KP>, NamaKelab, IDMurid <KA>)",
+            misconception: "mc-f4-2a-cardinality-direction",
+          },
+          {
+            id: "d",
+            text: "KEAHLIAN(NamaMurid <KA>, NamaKelab <KA>) tanpa sebarang kunci primer",
+            misconception: "mc-f4-2a-pk-non-unique-or-null",
+          },
+        ],
+        answer: "a",
+        explanation:
+          "Hubungan banyak ke banyak (`M:N`) antara `MURID` dan `KELAB` diselesaikan dengan jadual penghubung `KEAHLIAN` yang menggunakan gabungan `IDMurid <KP> <KA>` dan `KodKelab <KP> <KA>` sebagai kunci primer komposit merangkap kunci asing.",
+      },
+    ],
+  },
+];

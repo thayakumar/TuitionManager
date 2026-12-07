@@ -9,8 +9,8 @@
 - **TableExplorer()** (25 connections) — `components/table-explorer.tsx`
 - **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
 - **FinancialHistoryPage()** (20 connections) — `app/financial-history/page.tsx`
-- **fmtDate()** (20 connections) — `lib/format.ts`
 - **table-explorer.tsx** (17 connections) — `components/table-explorer.tsx`
+- **ExportButton()** (10 connections) — `components/export-button.tsx`
 - **finance.ts** (10 connections) — `lib/finance.ts`
 - **currentBillingMonth()** (6 connections) — `lib/finance.ts`
 - **financeTotals()** (6 connections) — `lib/finance.ts`
@@ -29,31 +29,31 @@
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (27 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (16 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (15 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (12 shared connections)
-- [Community 81](Community_81.md) (10 shared connections)
-- [Community 26](Community_26.md) (10 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Community 35](Community_35.md) (6 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (25 shared connections)
+- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (19 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (16 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (14 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 30](Community_30.md) (9 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (9 shared connections)
+- [Community 26](Community_26.md) (6 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (4 shared connections)
+- [Community 35](Community_35.md) (5 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 
 ## Source Files
 
 - `app/financial-history/page.tsx`
 - `app/invoices/page.tsx`
+- `components/export-button.tsx`
 - `components/revenue-chart.tsx`
 - `components/table-explorer.tsx`
 - `lib/finance.ts`
-- `lib/format.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (100%)
+- EXTRACTED: 175 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

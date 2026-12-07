@@ -30,18 +30,18 @@
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (3 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
+- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 - [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (1 shared connections)
 - [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 98](Community_98.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 82](Community_82.md) (1 shared connections)
 
 ## Source Files
 

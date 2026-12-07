@@ -29,18 +29,18 @@
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (27 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (20 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (9 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (6 shared connections)
+- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (32 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (15 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (8 shared connections)
 - [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (6 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (5 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (5 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
 - [Community 13](Community_13.md) (3 shared connections)
-- [Community 81](Community_81.md) (3 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
