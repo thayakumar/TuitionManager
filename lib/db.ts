@@ -8,7 +8,7 @@ import {
 
 // Bump only when a reviewed migration is added. A prepared database needs one
 // version read per process, rather than executing DDL on every cold page request.
-export const SCHEMA_VERSION = 13;
+export const SCHEMA_VERSION = 14;
 let client: Client | null = null;
 let initialization: Promise<void> | undefined;
 let writeQueue: Promise<void> = Promise.resolve();
@@ -601,6 +601,21 @@ async function migrateReviewBankItems(tx: Transaction) {
   `);
 }
 
+async function migrateLessonPlans(tx: Transaction) {
+  await tx.executeMultiple(`
+    CREATE TABLE IF NOT EXISTS student_lesson_progress (
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      form_level INTEGER NOT NULL CHECK(form_level BETWEEN 1 AND 5),
+      subchapter_id TEXT NOT NULL,
+      class_id INTEGER REFERENCES classes(id) ON DELETE SET NULL,
+      completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+      PRIMARY KEY (student_id, form_level, subchapter_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_lesson_progress_student_form ON student_lesson_progress(student_id, form_level);
+    CREATE INDEX IF NOT EXISTS idx_lesson_progress_class ON student_lesson_progress(class_id) WHERE class_id IS NOT NULL;
+  `);
+}
+
 const INCREMENTAL_MIGRATIONS: ReadonlyArray<{
   version: number;
   up: (tx: Transaction) => Promise<void>;
@@ -616,6 +631,7 @@ const INCREMENTAL_MIGRATIONS: ReadonlyArray<{
   { version: 11, up: migrateSecurityAndIndexes },
   { version: 12, up: migrateReviewQuest },
   { version: 13, up: migrateReviewBankItems },
+  { version: 14, up: migrateLessonPlans },
 ];
 
 async function applyMigration(tx: Transaction, fromVersion = 0) {

@@ -18,10 +18,10 @@
 
 ## Relationships
 
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 13](Community_13.md) (4 shared connections)
+- [Community 23](Community_23.md) (1 shared connections)
 - [Community 1](Community_1.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 

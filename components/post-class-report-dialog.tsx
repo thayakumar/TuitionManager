@@ -17,16 +17,20 @@ import { Button } from "@/components/ui/button";
 import { TextAreaField, SelectField } from "@/components/form-field";
 import { toast } from "sonner";
 import { saveReportQuick } from "@/lib/actions";
+import { LessonPlanReportChecklist } from "@/components/lesson-plan-report-checklist";
+import type { ClassReportLessonPlanPayload } from "@/lib/lesson-plans";
 import type { Report } from "@/lib/types";
 
 export function PostClassReportDialog({
   classId,
   studentName,
   initialReport,
+  lessonPlan,
 }: {
   classId: number;
   studentName: string;
   initialReport?: Report | null;
+  lessonPlan?: ClassReportLessonPlanPayload;
 }) {
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -109,6 +113,7 @@ export function PostClassReportDialog({
             disabled={isPending}
             className="min-w-0 space-y-5 border-0 p-0"
           >
+            {lessonPlan && <LessonPlanReportChecklist lessonPlan={lessonPlan} />}
             <div className="grid gap-5 md:grid-cols-2">
               <section className="form-section space-y-4">
                 <div>

@@ -1,43 +1,63 @@
 # Community 38
 
-> 10 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **[token]/layout.tsx** (10 connections) — `app/share/[token]/layout.tsx`
-- **workspace-header.tsx** (9 connections) — `components/workspace-header.tsx`
-- **WorkspaceHeader()** (8 connections) — `components/workspace-header.tsx`
-- **[studentId]/layout.tsx** (8 connections) — `app/portal/student/[studentId]/layout.tsx`
-- **ParentShareLayout()** (5 connections) — `app/share/[token]/layout.tsx`
-- **StudentPortalLayout()** (4 connections) — `app/portal/student/[studentId]/layout.tsx`
-- **PortalNav()** (4 connections) — `components/portal-nav.tsx`
-- **dynamic** (1 connections) — `app/portal/student/[studentId]/layout.tsx`
-- **dynamic** (1 connections) — `app/share/[token]/layout.tsx`
-- **labels** (1 connections) — `components/workspace-header.tsx`
+- **actionError()** (83 connections) — `lib/action-errors.ts`
+- **StudentProfileForm()** (11 connections) — `components/student-profile-form.tsx`
+- **Input()** (7 connections) — `components/ui/input.tsx`
+- **error.tsx** (5 connections) — `app/error.tsx`
+- **handleSubmit()** (4 connections) — `components/post-class-report-dialog.tsx`
+- **choose()** (4 connections) — `components/student-profile-form.tsx`
+- **GlobalError()** (3 connections) — `app/error.tsx`
+- **handleSubmit()** (3 connections) — `components/add-student-dialog.tsx`
+- **create()** (3 connections) — `components/classroom/topic-manager.tsx`
+- **generate()** (3 connections) — `components/generate-invoice-dialog.tsx`
+- **submit()** (3 connections) — `components/recurring-schedule-dialog.tsx`
+- **handleSubmit()** (3 connections) — `components/schedule-class-dialog.tsx`
+- **submit()** (3 connections) — `components/student-profile-form.tsx`
+- **confirm()** (2 connections) — `components/confirm-action.tsx`
+- **handleSubmit()** (2 connections) — `components/edit-student-dialog.tsx`
+- **confirmDelete()** (2 connections) — `components/notes-table.tsx`
+- **run()** (2 connections) — `components/schedule-calendar-wrapper.tsx`
 
 ## Relationships
 
-- [Community 1](Community_1.md) (6 shared connections)
-- [Community 54](Community_54.md) (3 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 81](Community_81.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 2](Community_2.md) (20 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (20 shared connections)
+- [Community 98](Community_98.md) (11 shared connections)
+- [Community 56](Community_56.md) (8 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (6 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 37](Community_37.md) (5 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
 
 ## Source Files
 
-- `app/portal/student/[studentId]/layout.tsx`
-- `app/share/[token]/layout.tsx`
-- `components/portal-nav.tsx`
-- `components/workspace-header.tsx`
+- `app/error.tsx`
+- `components/add-student-dialog.tsx`
+- `components/classroom/topic-manager.tsx`
+- `components/confirm-action.tsx`
+- `components/edit-student-dialog.tsx`
+- `components/generate-invoice-dialog.tsx`
+- `components/notes-table.tsx`
+- `components/post-class-report-dialog.tsx`
+- `components/recurring-schedule-dialog.tsx`
+- `components/schedule-calendar-wrapper.tsx`
+- `components/schedule-class-dialog.tsx`
+- `components/student-profile-form.tsx`
+- `components/ui/input.tsx`
+- `lib/action-errors.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 123 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

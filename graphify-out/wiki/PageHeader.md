@@ -1,6 +1,6 @@
 # PageHeader()
 
-> God node · 73 connections · `components/page-header.tsx`
+> God node · 75 connections · `components/page-header.tsx`
 
 **Community:** [Community 7](Community_7.md)
 
@@ -13,6 +13,7 @@
 - InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
+- QuestionBankManager() `EXTRACTED`
 - SettingsPage() `EXTRACTED`
 - StudentProfilePage() `EXTRACTED`
 - ParentDashboard() `EXTRACTED`
@@ -26,8 +27,7 @@
 - SchedulePage() `EXTRACTED`
 - ParentInvoiceDetailPage() `EXTRACTED`
 - NewInvoicePage() `EXTRACTED`
-- StudentNotificationsPage() `EXTRACTED`
-- *…and 16 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 17 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - page-header.tsx `EXTRACTED`
@@ -45,6 +45,7 @@
 - profile/page.tsx `EXTRACTED`
 - \[studentId\]/schedule/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`
+- question-bank-manager.tsx `EXTRACTED`
 - schedule/new/page.tsx `EXTRACTED`
 - attendance/page.tsx `EXTRACTED`
 - \[token\]/invoices/page.tsx `EXTRACTED`
@@ -52,8 +53,7 @@
 - app/notifications/page.tsx `EXTRACTED`
 - \[invoiceId\]/page.tsx `EXTRACTED`
 - edit/page.tsx `EXTRACTED`
-- recurring/new/page.tsx `EXTRACTED`
-- *…and 16 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 17 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **@tiptap/extension-underline** (3 connections) — `package.json`
-- **@tiptap/extension-underline@^3.34.0** (2 connections) — `package.json`
+- **@tiptap/extension-text-align** (3 connections) — `package.json`
+- **@tiptap/extension-text-align@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 

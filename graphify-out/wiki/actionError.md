@@ -2,7 +2,7 @@
 
 > God node · 83 connections · `lib/action-errors.ts`
 
-**Community:** [Community 98](Community_98.md)
+**Community:** [Community 38](Community_38.md)
 
 ## Connections by Relation
 
@@ -15,9 +15,9 @@
 - ConfirmAction() `EXTRACTED`
 - NotesTable() `EXTRACTED`
 - AddStudentDialog() `EXTRACTED`
+- PostClassReportDialog() `EXTRACTED`
 - TopicActions() `EXTRACTED`
 - MeetingRoom() `EXTRACTED`
-- PostClassReportDialog() `EXTRACTED`
 - RecurrenceManager() `EXTRACTED`
 - RecurringScheduleDialog() `EXTRACTED`
 - ShareTokenButton() `EXTRACTED`
@@ -39,13 +39,13 @@
 - classroom-post-dialog.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
 - reschedule-actions.tsx `EXTRACTED`
+- post-class-report-dialog.tsx `EXTRACTED`
 - generate-invoice-dialog.tsx `EXTRACTED`
 - notes-table.tsx `EXTRACTED`
 - reschedule-request-dialog.tsx `EXTRACTED`
 - schedule-class-dialog.tsx `EXTRACTED`
 - topic-manager.tsx `EXTRACTED`
 - submission-form.tsx `EXTRACTED`
-- post-class-report-dialog.tsx `EXTRACTED`
 - edit-student-dialog.tsx `EXTRACTED`
 - recurrence-manager.tsx `EXTRACTED`
 - add-student-dialog.tsx `EXTRACTED`

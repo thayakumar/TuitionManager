@@ -1,25 +1,31 @@
 # Community 90
 
-> 2 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **@radix-ui/react-tabs** (3 connections) — `package.json`
-- **@radix-ui/react-tabs@^1.2.1** (2 connections) — `package.json`
+- **use-chat-outbox.ts** (8 connections) — `components/use-chat-outbox.ts`
+- **useChatOutbox()** (6 connections) — `components/use-chat-outbox.ts`
+- **chat-outbox.ts** (6 connections) — `lib/chat-outbox.ts`
+- **privateChatBody()** (4 connections) — `lib/chat-outbox.ts`
+- **restoreOutbox()** (4 connections) — `lib/chat-outbox.ts`
+- **reconcileOutbox()** (3 connections) — `lib/chat-outbox.ts`
+- **OutboxItem** (2 connections) — `lib/chat-outbox.ts`
+- **OutboxAttachment** (1 connections) — `lib/chat-outbox.ts`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `components/use-chat-outbox.ts`
+- `lib/chat-outbox.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

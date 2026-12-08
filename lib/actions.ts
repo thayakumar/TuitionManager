@@ -863,6 +863,14 @@ async function report(classId: number, f: FormData) {
     "areas_to_improve",
     "next_focus",
   ] as const;
+  const hasLessonPlan = f.has("lesson_plan_present");
+  const lessonPlanMod = hasLessonPlan
+    ? await import("./lesson-plans")
+    : null;
+  const parseFormFn = hasLessonPlan
+    ? (await import("./review/curriculum")).parseForm
+    : null;
+
   const sid = await withTransaction(async (tx) => {
     const c = await lesson(tx, classId),
       old = await row<Record<string, InValue>>(
@@ -878,8 +886,78 @@ async function report(classId: number, f: FormData) {
         ? numberIn(f.get("rating"), 1, 5, "Rating", true)
         : null
       : (old?.rating ?? null);
-    if (old && (c.status === "completed" || c.status === "canceled") &&
-      fields.every((field,index) => !changed(old[field],values[index])) && !changed(old.rating,rating)) return c.student_id;
+
+    let lessonPlanChanged = false;
+    if (hasLessonPlan && lessonPlanMod && parseFormFn) {
+      const studentRow = await row<{ grade_level: string | null }>(
+        tx,
+        "SELECT grade_level FROM students WHERE id=?",
+        [c.student_id],
+      );
+      const form = parseFormFn(studentRow?.grade_level);
+      const plan = lessonPlanMod.getFormLessonPlan(form);
+      if (form && plan) {
+        const validIds = new Set(plan.subchapters.map((s) => s.id));
+        const submittedIds = new Set<string>();
+        for (const raw of f.getAll("completed_subchapters")) {
+          if (typeof raw === "string" && validIds.has(raw.trim())) {
+            submittedIds.add(raw.trim());
+          }
+        }
+
+        const existingRows = (
+          await tx.execute({
+            sql: "SELECT subchapter_id, class_id FROM student_lesson_progress WHERE student_id=? AND form_level=?",
+            args: [c.student_id, form],
+          })
+        ).rows as unknown as Array<{
+          subchapter_id: string;
+          class_id: number | null;
+        }>;
+
+        const completedElsewhere = new Set<string>();
+        const previouslyCheckedHere = new Set<string>();
+        for (const r of existingRows) {
+          if (r.class_id !== null && Number(r.class_id) === c.id) {
+            previouslyCheckedHere.add(r.subchapter_id);
+          } else {
+            completedElsewhere.add(r.subchapter_id);
+          }
+        }
+
+        for (const prevId of previouslyCheckedHere) {
+          if (!submittedIds.has(prevId)) {
+            lessonPlanChanged = true;
+            await tx.execute({
+              sql: "DELETE FROM student_lesson_progress WHERE student_id=? AND form_level=? AND class_id=? AND subchapter_id=?",
+              args: [c.student_id, form, c.id, prevId],
+            });
+          }
+        }
+
+        for (const nextId of submittedIds) {
+          if (
+            !completedElsewhere.has(nextId) &&
+            !previouslyCheckedHere.has(nextId)
+          ) {
+            lessonPlanChanged = true;
+            await tx.execute({
+              sql: "INSERT OR IGNORE INTO student_lesson_progress(student_id,form_level,subchapter_id,class_id,completed_at) VALUES(?,?,?,?,datetime('now'))",
+              args: [c.student_id, form, nextId, c.id],
+            });
+          }
+        }
+      }
+    }
+
+    const reportFieldsUnchanged =
+      Boolean(old) &&
+      (c.status === "completed" || c.status === "canceled") &&
+      fields.every((field, index) => !changed(old![field], values[index])) &&
+      !changed(old!.rating, rating);
+
+    if (reportFieldsUnchanged) return c.student_id;
+
     await tx.execute({
       sql: `INSERT INTO reports(class_id,topics_covered,homework,performance,strengths,areas_to_improve,next_focus,rating) VALUES(?,?,?,?,?,?,?,?) ON CONFLICT(class_id) DO UPDATE SET topics_covered=excluded.topics_covered,homework=excluded.homework,performance=excluded.performance,strengths=excluded.strengths,areas_to_improve=excluded.areas_to_improve,next_focus=excluded.next_focus,rating=excluded.rating,updated_at=datetime('now')`,
       args: [c.id, ...values, rating],
@@ -899,6 +977,7 @@ async function report(classId: number, f: FormData) {
       randomUUID(),
       `/portal/student/${c.student_id}`,
     );
+    void lessonPlanChanged;
     return c.student_id;
   });
   refresh(sid);
@@ -909,6 +988,61 @@ export async function saveReport(classId: number, f: FormData) {
 }
 export async function saveReportQuick(classId: number, f: FormData) {
   await report(classId, f);
+}
+export async function toggleStudentLessonSubchapter(
+  studentId: number,
+  subchapterId: string,
+  completed: boolean,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    await requireAdmin();
+    const sid = id(studentId);
+    const subId = text(subchapterId, "Subchapter", 80);
+    if (!subId) throw new ActionValidationError("Subchapter is required");
+    const [{ getFormLessonPlan }, { parseForm }] = await Promise.all([
+      import("./lesson-plans"),
+      import("./review/curriculum"),
+    ]);
+    await withTransaction(async (tx) => {
+      const studentRow = await row<{ id: number; grade_level: string | null }>(
+        tx,
+        "SELECT id, grade_level FROM students WHERE id=?",
+        [sid],
+      );
+      if (!studentRow) throw new ActionValidationError("Student not found");
+      const form = parseForm(studentRow.grade_level);
+      const plan = getFormLessonPlan(form);
+      if (!form || !plan) {
+        throw new ActionValidationError(
+          "Set the student's grade level to Form 1–5 first.",
+        );
+      }
+      if (!plan.subchapters.some((s) => s.id === subId)) {
+        throw new ActionValidationError("Unknown subchapter for this Form.");
+      }
+      if (completed) {
+        await tx.execute({
+          sql: "INSERT OR IGNORE INTO student_lesson_progress(student_id,form_level,subchapter_id,class_id,completed_at) VALUES(?,?,?,NULL,datetime('now'))",
+          args: [sid, form, subId],
+        });
+      } else {
+        await tx.execute({
+          sql: "DELETE FROM student_lesson_progress WHERE student_id=? AND form_level=? AND subchapter_id=?",
+          args: [sid, form, subId],
+        });
+      }
+    });
+    refresh(sid);
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof ActionValidationError
+          ? error.message
+          : "Could not update lesson plan.",
+    };
+  }
 }
 export async function generateInvoiceQuick(f: FormData): Promise<number> {
   await requireAdmin();

@@ -1,40 +1,45 @@
 # Community 83
 
-> 12 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **security.test.cjs** (19 connections) — `tests/security.test.cjs`
-- **load()** (3 connections) — `tests/security.test.cjs`
-- **fixture()** (2 connections) — `tests/security.test.cjs`
-- **Module** (2 connections) — `tests/security.test.cjs`
-- **assert** (1 connections) — `tests/security.test.cjs`
-- **crypto** (1 connections) — `tests/security.test.cjs`
-- **fs** (1 connections) — `tests/security.test.cjs`
-- **os** (1 connections) — `tests/security.test.cjs`
-- **path** (1 connections) — `tests/security.test.cjs`
-- **root** (1 connections) — `tests/security.test.cjs`
-- **test** (1 connections) — `tests/security.test.cjs`
-- **ts** (1 connections) — `tests/security.test.cjs`
+- **TuitionHub Project Architecture & Policy Guide (CLAUDE.md)** (23 connections) — `CLAUDE.md`
+- **TuitionHub Business Domain Glossary** (6 connections) — `GLOSSARY.md`
+- **Attendance States and Lesson-Month Billing Rules** (4 connections) — `CLAUDE.md`
+- **Invoice-Eligible and Billable Lesson** (3 connections) — `GLOSSARY.md`
+- **Submitted Work and Gradable Current Submission** (3 connections) — `GLOSSARY.md`
+- **Turso-Compatible Schema Version and Serialized Write Strategy** (3 connections) — `CLAUDE.md`
+- **Submission Current Projection and Immutable Attempt Lineage** (3 connections) — `CLAUDE.md`
+- **Managed Attachment Transfer** (2 connections) — `GLOSSARY.md`
+- **Malaysia-Time Billing Month** (2 connections) — `GLOSSARY.md`
+- **Revocable Guardian Parent Link** (2 connections) — `GLOSSARY.md`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 48](Community_48.md) (2 shared connections)
-- [Community 84](Community_84.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (5 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
+- [Community 86](Community_86.md) (4 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/security.test.cjs`
+- `CLAUDE.md`
+- `GLOSSARY.md`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
-- INFERRED: 0 (0%)
-- AMBIGUOUS: 0 (0%)
+- EXTRACTED: 32 (80%)
+- INFERRED: 7 (18%)
+- AMBIGUOUS: 1 (2%)
 
 ---
 

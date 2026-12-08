@@ -46,6 +46,8 @@ import { Field, TextAreaField, SelectField } from "@/components/form-field";
 import { CancelClassDialog } from "@/components/cancel-dialog";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { PostClassReportDialog } from "@/components/post-class-report-dialog";
+import { LessonPlanReportChecklist } from "@/components/lesson-plan-report-checklist";
+import { getClassReportLessonPlan } from "@/lib/lesson-plans";
 import { currency, fmtDateTime, fmtDateInput } from "@/lib/format";
 import type { ClassRow, Report, Student, Attendance } from "@/lib/types";
 
@@ -85,6 +87,11 @@ export default async function ClassDetailPage({
   ]);
   if (!student) notFound();
 
+  const classLessonPlan = await getClassReportLessonPlan(
+    student.id,
+    student.grade_level,
+    id,
+  );
   const currencySymbol = currencySetting || "RM";
   const attend = markAttendance.bind(null, id);
   const saveR = saveReport.bind(null, id);
@@ -312,6 +319,7 @@ export default async function ClassDetailPage({
                   </span>
                 </div>
                 <div className="grid grid-cols-1 gap-4">
+                  <LessonPlanReportChecklist lessonPlan={classLessonPlan} />
                   <TextAreaField
                     label="Topics covered"
                     name="topics_covered"
@@ -441,6 +449,7 @@ export default async function ClassDetailPage({
           classId={id}
           studentName={student.name}
           initialReport={report}
+          lessonPlan={classLessonPlan}
         />
       </Suspense>
     </>

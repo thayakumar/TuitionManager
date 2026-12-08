@@ -1,6 +1,6 @@
 # Community 2
 
-> 80 nodes
+> 55 nodes
 
 ## Key Concepts
 
@@ -10,41 +10,41 @@
 - **DialogTitle()** (57 connections) — `components/ui/dialog.tsx`
 - **DialogHeader()** (55 connections) — `components/ui/dialog.tsx`
 - **DialogFooter()** (48 connections) — `components/ui/dialog.tsx`
+- **classroom-post-dialog.tsx** (48 connections) — `components/classroom-post-dialog.tsx`
 - **dialog.tsx** (42 connections) — `components/ui/dialog.tsx`
-- **document-library.tsx** (29 connections) — `components/document-library.tsx`
-- **schedule-class-dialog.tsx** (28 connections) — `components/schedule-class-dialog.tsx`
-- **topic-manager.tsx** (27 connections) — `components/classroom/topic-manager.tsx`
 - **edit-student-dialog.tsx** (25 connections) — `components/edit-student-dialog.tsx`
-- **recurrence-manager.tsx** (25 connections) — `components/recurrence-manager.tsx`
 - **add-student-dialog.tsx** (24 connections) — `components/add-student-dialog.tsx`
-- **DocumentLibrary()** (23 connections) — `components/document-library.tsx`
 - **cancel-dialog.tsx** (22 connections) — `components/cancel-dialog.tsx`
+- **PostDialog()** (20 connections) — `components/classroom-post-dialog.tsx`
+- **RescheduleActions()** (20 connections) — `components/reschedule-actions.tsx`
+- **RescheduleRequestDialog()** (20 connections) — `components/reschedule-request-dialog.tsx`
+- **share-token-button.tsx** (20 connections) — `components/share-token-button.tsx`
 - **AttachmentCard()** (19 connections) — `components/attachment-preview.tsx`
+- **ConfirmAction()** (19 connections) — `components/confirm-action.tsx`
 - **NotesTable()** (19 connections) — `components/notes-table.tsx`
 - **attachment-preview.tsx** (19 connections) — `components/attachment-preview.tsx`
-- **questionnaire.tsx** (19 connections) — `components/diagnostics/questionnaire.tsx`
 - **AddStudentDialog()** (18 connections) — `components/add-student-dialog.tsx`
-- **TopicActions()** (17 connections) — `components/classroom/topic-manager.tsx`
-- **PostClassReportDialog()** (17 connections) — `components/post-class-report-dialog.tsx`
-- **dropdown-menu.tsx** (17 connections) — `components/ui/dropdown-menu.tsx`
 - **RecurrenceManager()** (16 connections) — `components/recurrence-manager.tsx`
 - **RecurringScheduleDialog()** (16 connections) — `components/recurring-schedule-dialog.tsx`
-- *... and 55 more nodes in this community*
+- **ShareTokenButton()** (16 connections) — `components/share-token-button.tsx`
+- **post-attachments-input.tsx** (16 connections) — `components/post-attachments-input.tsx`
+- **CancelClassDialog()** (15 connections) — `components/cancel-dialog.tsx`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (109 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (74 shared connections)
-- [Community 98](Community_98.md) (65 shared connections)
-- [Community 6](Community_6.md) (28 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (27 shared connections)
-- [Community 46](Community_46.md) (24 shared connections)
-- [Community 35](Community_35.md) (17 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (17 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (94 shared connections)
+- [Community 98](Community_98.md) (66 shared connections)
+- [Community 23](Community_23.md) (36 shared connections)
+- [Community 11](Community_11.md) (27 shared connections)
+- [Community 35](Community_35.md) (24 shared connections)
+- [Community 27](Community_27.md) (23 shared connections)
+- [Community 38](Community_38.md) (20 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (19 shared connections)
+- [Community 46](Community_46.md) (19 shared connections)
 - [Community 95](Community_95.md) (16 shared connections)
-- [Community 25](Community_25.md) (13 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (13 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (13 shared connections)
+- [Community 58](Community_58.md) (13 shared connections)
+- [Community 29](Community_29.md) (12 shared connections)
 
 ## Source Files
 
@@ -52,27 +52,25 @@
 - `components/attachment-preview.tsx`
 - `components/cancel-dialog.tsx`
 - `components/classroom-post-dialog.tsx`
+- `components/classroom/classroom-tabs.tsx`
 - `components/classroom/topic-manager.tsx`
 - `components/command-palette.tsx`
+- `components/confirm-action.tsx`
 - `components/copy-link-button.tsx`
-- `components/diagnostics/questionnaire.tsx`
-- `components/document-library.tsx`
 - `components/edit-student-dialog.tsx`
 - `components/notes-table.tsx`
-- `components/post-class-report-dialog.tsx`
+- `components/post-attachments-input.tsx`
 - `components/recurrence-manager.tsx`
 - `components/recurring-schedule-dialog.tsx`
-- `components/schedule-class-dialog.tsx`
+- `components/reschedule-actions.tsx`
+- `components/reschedule-request-dialog.tsx`
 - `components/share-token-button.tsx`
 - `components/ui/dialog.tsx`
-- `components/ui/dropdown-menu.tsx`
-- `lib/attachment-url.ts`
-- `lib/diagnostic-types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 747 (100%)
-- INFERRED: 2 (0%)
+- EXTRACTED: 695 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

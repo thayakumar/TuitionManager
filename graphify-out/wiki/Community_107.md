@@ -1,30 +1,26 @@
 # Community 107
 
-> 4 nodes
+> 2 nodes
 
 ## Key Concepts
 
-- **Google Apps Script Private Drive Connector v2** (3 connections) — `appscript-upload.txt`
-- **authorizeConnector Drive & UrlFetch Scope Initializer** (2 connections) — `appscript-upload.txt`
-- **Resumable 2 MiB Attachment Uploads and Byte-Range PDF Viewer** (2 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- **Optional Apps Script Upload and JaaS Video Integrations** (2 connections) — `README.md`
+- **@radix-ui/react-slot** (3 connections) — `package.json`
+- **@radix-ui/react-slot@^1.5.0** (2 connections) — `package.json`
 
 ## Relationships
 
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `README.md`
-- `appscript-upload.txt`
-- `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (83%)
-- INFERRED: 1 (17%)
+- EXTRACTED: 4 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

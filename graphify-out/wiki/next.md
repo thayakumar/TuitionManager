@@ -1,6 +1,6 @@
 # next
 
-> God node · 115 connections · `package.json`
+> God node · 118 connections · `package.json`
 
 **Community:** [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md)
 
@@ -18,22 +18,22 @@
 - lib/auth.ts `EXTRACTED`
 - students/\[id\]/page.tsx `EXTRACTED`
 - classroom-tabs.tsx `EXTRACTED`
-- \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
+- \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - schedule-calendar-wrapper.tsx `EXTRACTED`
 - classroom-post-dialog.tsx `EXTRACTED`
 - students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - portal-context.ts `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
-- *…and 93 more `imports_from` connection(s) not listed (lowest-degree first to go)*
+- *…and 96 more `imports_from` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

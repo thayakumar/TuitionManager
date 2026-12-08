@@ -51,6 +51,8 @@ import { ShareTokenButton } from "@/components/share-token-button";
 import { CopyLoginButton } from "@/components/copy-login-button";
 import { ReportRow } from "@/components/report-row";
 import { NotesTable } from "@/components/notes-table";
+import { StudentLessonPlanCard } from "@/components/student-lesson-plan-card";
+import { getStudentFullLessonPlan } from "@/lib/lesson-plans";
 import { currency, fmtDateTime, fmtDate } from "@/lib/format";
 import { StickyNote } from "lucide-react";
 import type { Student, ClassRow, Invoice, StudentNote } from "@/lib/types";
@@ -181,6 +183,11 @@ export default async function StudentDetailPage({
       [id, id, id, id, id, id],
     ),
   ]);
+
+  const studentLessonPlan = await getStudentFullLessonPlan(
+    id,
+    student.grade_level,
+  );
 
   const stats = statsRow ?? {
     total_classes: 0,
@@ -433,6 +440,9 @@ export default async function StudentDetailPage({
           </Card>
         ))}
       </div>
+
+      {/* Lesson Plan Progress & Checklist */}
+      <StudentLessonPlanCard plan={studentLessonPlan} />
 
       {/* Upcoming + Past Classes */}
       <div className="grid grid-cols-1 items-start lg:grid-cols-2 gap-6 mb-6">

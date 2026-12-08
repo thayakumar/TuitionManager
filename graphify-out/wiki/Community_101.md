@@ -4,25 +4,27 @@
 
 ## Key Concepts
 
-- **NoteSaveQueue** (7 connections) — `components/note-save-queue.ts`
-- **note-save-queue.ts** (2 connections) — `components/note-save-queue.ts`
-- **.constructor()** (1 connections) — `components/note-save-queue.ts`
-- **.dirty()** (1 connections) — `components/note-save-queue.ts`
-- **.flush()** (1 connections) — `components/note-save-queue.ts`
-- **.update()** (1 connections) — `components/note-save-queue.ts`
+- **chunk/route.ts** (11 connections) — `app/api/upload/chunk/route.ts`
+- **PUT()** (5 connections) — `app/api/upload/chunk/route.ts`
+- **failure()** (2 connections) — `app/api/upload/chunk/route.ts`
+- **dynamic** (1 connections) — `app/api/upload/chunk/route.ts`
+- **headers** (1 connections) — `app/api/upload/chunk/route.ts`
+- **maxDuration** (1 connections) — `app/api/upload/chunk/route.ts`
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
+- [Community 82](Community_82.md) (3 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `components/note-save-queue.ts`
+- `app/api/upload/chunk/route.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 8 (100%)
+- EXTRACTED: 15 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

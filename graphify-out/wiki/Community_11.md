@@ -1,34 +1,57 @@
 # Community 11
 
-> 6 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **admin-actions.ts** (16 connections) — `lib/mcp/admin-actions.ts`
-- **browser()** (6 connections) — `lib/mcp/admin-actions.ts`
-- **revokeAgentConnection()** (6 connections) — `lib/mcp/admin-actions.ts`
-- **revokeConnection()** (6 connections) — `lib/mcp/auth.ts`
-- **createAgentKey()** (5 connections) — `lib/mcp/admin-actions.ts`
-- **decideAgentConsent()** (5 connections) — `lib/mcp/admin-actions.ts`
+- **document-library.tsx** (29 connections) — `components/document-library.tsx`
+- **topic-manager.tsx** (27 connections) — `components/classroom/topic-manager.tsx`
+- **DocumentLibrary()** (23 connections) — `components/document-library.tsx`
+- **TopicActions()** (17 connections) — `components/classroom/topic-manager.tsx`
+- **dropdown-menu.tsx** (17 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuContent** (7 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuItem** (7 connections) — `components/ui/dropdown-menu.tsx`
+- **actions()** (5 connections) — `components/document-library.tsx`
+- **components_ui_dropdown_menu_dropdownmenu** (3 connections)
+- **components_ui_dropdown_menu_dropdownmenutrigger** (3 connections)
+- **openDialog()** (2 connections) — `components/document-library.tsx`
+- **Student** (1 connections) — `components/document-library.tsx`
+- **start()** (1 connections) — `components/classroom/topic-manager.tsx`
+- **changeView()** (1 connections) — `components/document-library.tsx`
+- **fileIcon()** (1 connections) — `components/document-library.tsx`
+- **submit()** (1 connections) — `components/document-library.tsx`
+- **DropdownMenuShortcut()** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuCheckboxItem** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuRadioItem** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuSeparator** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuSubContent** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuSubTrigger** (1 connections) — `components/ui/dropdown-menu.tsx`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (9 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
-- [Community 56](Community_56.md) (4 shared connections)
-- [Community 17](Community_17.md) (4 shared connections)
-- [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (1 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
+- [Community 2](Community_2.md) (27 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (15 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (10 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (6 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
+- [Community 13](Community_13.md) (3 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/mcp/admin-actions.ts`
-- `lib/mcp/auth.ts`
+- `components/classroom/topic-manager.tsx`
+- `components/document-library.tsx`
+- `components/ui/dropdown-menu.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 34 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 119 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

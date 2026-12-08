@@ -1,72 +1,71 @@
 # Student & Parent Portal Pages
 
-> 44 nodes
+> 34 nodes
 
 ## Key Concepts
 
+- **classes/[id]/page.tsx** (58 connections) — `app/classes/[id]/page.tsx`
+- **Card** (56 connections) — `components/ui/card.tsx`
+- **CardContent** (56 connections) — `components/ui/card.tsx`
 - **queryOne()** (54 connections) — `lib/db.ts`
-- **classes/[id]/page.tsx** (54 connections) — `app/classes/[id]/page.tsx`
-- **Card** (54 connections) — `components/ui/card.tsx`
-- **CardContent** (54 connections) — `components/ui/card.tsx`
 - **invoices/[id]/page.tsx** (44 connections) — `app/invoices/[id]/page.tsx`
-- **dashboard/page.tsx** (36 connections) — `app/dashboard/page.tsx`
-- **card.tsx** (36 connections) — `components/ui/card.tsx`
-- **CardHeader** (31 connections) — `components/ui/card.tsx`
-- **CardTitle** (31 connections) — `components/ui/card.tsx`
-- **[token]/page.tsx** (30 connections) — `app/share/[token]/page.tsx`
+- **card.tsx** (37 connections) — `components/ui/card.tsx`
+- **settings/page.tsx** (33 connections) — `app/settings/page.tsx`
+- **CardHeader** (33 connections) — `components/ui/card.tsx`
+- **CardTitle** (33 connections) — `components/ui/card.tsx`
 - **profile/page.tsx** (29 connections) — `app/portal/student/[studentId]/profile/page.tsx`
-- **[token]/schedule/page.tsx** (25 connections) — `app/share/[token]/schedule/page.tsx`
-- **CardDescription** (25 connections) — `components/ui/card.tsx`
-- **ClassDetailPage()** (24 connections) — `app/classes/[id]/page.tsx`
-- **DashboardPage()** (20 connections) — `app/dashboard/page.tsx`
+- **CardDescription** (27 connections) — `components/ui/card.tsx`
+- **ClassDetailPage()** (26 connections) — `app/classes/[id]/page.tsx`
 - **InvoiceDetailPage()** (20 connections) — `app/invoices/[id]/page.tsx`
-- **app/classroom/page.tsx** (18 connections) — `app/classroom/page.tsx`
+- **student-lesson-plan-card.tsx** (18 connections) — `components/student-lesson-plan-card.tsx`
 - **invoices/new/page.tsx** (17 connections) — `app/invoices/new/page.tsx`
 - **SettingsPage()** (16 connections) — `app/settings/page.tsx`
 - **StudentProfilePage()** (15 connections) — `app/portal/student/[studentId]/profile/page.tsx`
 - **ParentDashboard()** (15 connections) — `app/share/[token]/page.tsx`
+- **StudentDashboardPage()** (14 connections) — `app/portal/student/[studentId]/page.tsx`
 - **Student** (13 connections) — `lib/types.ts`
-- **getInitials()** (13 connections) — `lib/initials.ts`
-- **ParentSchedulePage()** (11 connections) — `app/share/[token]/schedule/page.tsx`
-- **ClassRow** (10 connections) — `lib/types.ts`
-- *... and 19 more nodes in this community*
+- **ChangePasswordForm()** (13 connections) — `components/change-password-form.tsx`
+- **StudentLessonPlanCard()** (11 connections) — `components/student-lesson-plan-card.tsx`
+- **FormBusy()** (10 connections) — `components/action-busy.tsx`
+- **NewInvoicePage()** (9 connections) — `app/invoices/new/page.tsx`
+- **WhatsAppShare()** (6 connections) — `components/whatsapp-share.tsx`
+- *... and 9 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (59 shared connections)
-- [Community 81](Community_81.md) (54 shared connections)
-- [Community 25](Community_25.md) (53 shared connections)
-- [Community 7](Community_7.md) (53 shared connections)
-- [Community 6](Community_6.md) (43 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (41 shared connections)
-- [Community 26](Community_26.md) (35 shared connections)
-- [Community 30](Community_30.md) (21 shared connections)
-- [Community 98](Community_98.md) (21 shared connections)
-- [Community 2](Community_2.md) (13 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (10 shared connections)
-- [Community 17](Community_17.md) (10 shared connections)
+- [Community 25](Community_25.md) (58 shared connections)
+- [Community 81](Community_81.md) (45 shared connections)
+- [Community 7](Community_7.md) (39 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (38 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (33 shared connections)
+- [Community 26](Community_26.md) (31 shared connections)
+- [Community 44](Community_44.md) (27 shared connections)
+- [Community 98](Community_98.md) (22 shared connections)
+- [Community 23](Community_23.md) (13 shared connections)
+- [Community 66](Community_66.md) (13 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 2](Community_2.md) (11 shared connections)
 
 ## Source Files
 
 - `app/classes/[id]/page.tsx`
-- `app/classroom/page.tsx`
-- `app/dashboard/page.tsx`
 - `app/invoices/[id]/page.tsx`
 - `app/invoices/new/page.tsx`
+- `app/portal/student/[studentId]/page.tsx`
 - `app/portal/student/[studentId]/profile/page.tsx`
 - `app/settings/page.tsx`
 - `app/share/[token]/page.tsx`
-- `app/share/[token]/schedule/page.tsx`
-- `components/attendance-chart.tsx`
+- `components/action-busy.tsx`
+- `components/change-password-form.tsx`
+- `components/student-lesson-plan-card.tsx`
 - `components/ui/card.tsx`
 - `components/whatsapp-share.tsx`
 - `lib/db.ts`
-- `lib/initials.ts`
 - `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 600 (100%)
+- EXTRACTED: 554 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

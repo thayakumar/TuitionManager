@@ -11,7 +11,7 @@
 
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 

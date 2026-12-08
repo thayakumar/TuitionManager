@@ -1,6 +1,6 @@
 # ActionValidationError
 
-> God node · 80 connections · `lib/action-errors.ts`
+> God node · 81 connections · `lib/action-errors.ts`
 
 **Community:** [Community 56](Community_56.md)
 
@@ -27,7 +27,7 @@
 - deletePostComment() `EXTRACTED`
 - extendRecurrence() `EXTRACTED`
 - updateClass() `EXTRACTED`
-- *…and 43 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 44 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - action-errors.ts `EXTRACTED`

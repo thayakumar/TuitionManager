@@ -1,6 +1,6 @@
 # withTransaction()
 
-> God node · 82 connections · `lib/db.ts`
+> God node · 83 connections · `lib/db.ts`
 
 **Community:** [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md)
 
@@ -27,7 +27,7 @@
 - submitCheckpointAnswer() `EXTRACTED`
 - cancelClass() `EXTRACTED`
 - deletePostComment() `EXTRACTED`
-- *…and 49 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 50 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - db.ts `EXTRACTED`
@@ -39,8 +39,8 @@
 - mcp/auth.ts `EXTRACTED`
 - diagnostics.ts `EXTRACTED`
 - family-chat.ts `EXTRACTED`
-- bank.ts `EXTRACTED`
 - documents.ts `EXTRACTED`
+- bank.ts `EXTRACTED`
 - invoice-generation.ts `EXTRACTED`
 - whiteboards.ts `EXTRACTED`
 - student-profile-actions.ts `EXTRACTED`

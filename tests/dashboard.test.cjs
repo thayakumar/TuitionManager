@@ -1,11 +1,24 @@
 const test = require('node:test'), assert = require('node:assert/strict'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), Module = require('node:module'), ts = require('typescript'), React = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
 const root = path.resolve(__dirname, '..');
+const cache = new Map();
 function load(file, stubs = {}) {
-  const filename = path.join(root, file), m = new Module(filename, module);
+  const filename = path.isAbsolute(file) ? file : path.join(root, file);
+  if (!Object.keys(stubs).length && cache.has(filename)) return cache.get(filename).exports;
+  const m = new Module(filename, module);
   m.filename = filename; m.paths = Module._nodeModulePaths(root);
+  if (!Object.keys(stubs).length) cache.set(filename, m);
   const original = m.require.bind(m);
-  m.require = name => Object.hasOwn(stubs, name) ? stubs[name] : original(name);
+  m.require = name => {
+    if (Object.hasOwn(stubs, name)) return stubs[name];
+    if (name.startsWith('.') || name.startsWith('@/')) {
+      const base = name.startsWith('@/') ? path.join(root, name.slice(2)) : path.resolve(path.dirname(filename), name);
+      for (const candidate of [base + '.ts', base + '.tsx', path.join(base, 'index.ts')]) {
+        if (fs.existsSync(candidate)) return load(candidate, stubs);
+      }
+    }
+    return original(name);
+  };
   m._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), {compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText, filename);
   return m.exports;
 }
@@ -15,9 +28,11 @@ test('actionable dashboard counts all tasks, limits glance lists, uses current w
   delete process.env.TURSO_AUTH_TOKEN;
   const db = load('lib/db.ts');
   let authorized = true, reads = 0;
+  const trackedDb = {...db, queryAll:async (...a)=>{reads++;return db.queryAll(...a)},queryOne:async (...a)=>{reads++;return db.queryOne(...a)}};
   const Pass = ({children, ...props}) => React.createElement('div', props, children);
   const stubs = {
-    '@/lib/db': {...db, queryAll:async (...a)=>{reads++;return db.queryAll(...a)},queryOne:async (...a)=>{reads++;return db.queryOne(...a)}},
+    '@/lib/db': trackedDb,
+    './db': trackedDb,
     '@/lib/auth': {requireAdminPage:async()=>{if(!authorized)throw Error('UNAUTHORIZED')}},
     '@/lib/finance': load('lib/finance.ts'),
     '@/lib/domain/business-time':load('lib/domain/business-time.ts', {'../action-errors':load('lib/action-errors.ts')}),
@@ -30,6 +45,7 @@ test('actionable dashboard counts all tasks, limits glance lists, uses current w
     '@/components/attendance-chart':{AttendanceChart:()=>React.createElement('div',null,'ATTENDANCE_DONUT')},
     '@/components/lesson-status-badge':{LessonStatusBadge:({status})=>React.createElement('span',null,status)},
   };
+  stubs['@/lib/lesson-plans'] = load('lib/lesson-plans.ts', stubs);
   const Dashboard = load('app/dashboard/page.tsx', stubs).default;
   try {
     await db.ensureMigrated();

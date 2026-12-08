@@ -1,6 +1,6 @@
 # Concurrent State Stress Tests
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **fixture()** (2 connections) — `tests/stress-state.test.cjs`
 - **template()** (2 connections) — `tests/stress-state.test.cjs`
 - **Module** (2 connections) — `tests/stress-state.test.cjs`
+- **ref_node_async_hooks** (2 connections)
 - **correctWork()** (1 connections) — `tests/stress-state.test.cjs`
 - **form()** (1 connections) — `tests/stress-state.test.cjs`
 - **opened()** (1 connections) — `tests/stress-state.test.cjs`
@@ -26,12 +27,11 @@
 
 ## Relationships
 
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
 - [Community 75](Community_75.md) (2 shared connections)
-- [Community 84](Community_84.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
 
 ## Source Files
@@ -40,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

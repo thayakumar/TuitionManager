@@ -16,14 +16,14 @@
 - PostDialog() `EXTRACTED`
 - RescheduleActions() `EXTRACTED`
 - RescheduleRequestDialog() `EXTRACTED`
+- QuestionBankManager() `EXTRACTED`
 - ScheduleClassDialog() `EXTRACTED`
 - AttachmentCard() `EXTRACTED`
 - ConfirmAction() `EXTRACTED`
 - NotesTable() `EXTRACTED`
 - AddStudentDialog() `EXTRACTED`
-- QuestionBankManager() `EXTRACTED`
-- TopicActions() `EXTRACTED`
 - PostClassReportDialog() `EXTRACTED`
+- TopicActions() `EXTRACTED`
 - RecurrenceManager() `EXTRACTED`
 - RecurringScheduleDialog() `EXTRACTED`
 - ShareTokenButton() `EXTRACTED`
@@ -40,17 +40,17 @@
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
 - reschedule-actions.tsx `EXTRACTED`
+- post-class-report-dialog.tsx `EXTRACTED`
 - document-library.tsx `EXTRACTED`
 - generate-invoice-dialog.tsx `EXTRACTED`
 - notes-table.tsx `EXTRACTED`
 - reschedule-request-dialog.tsx `EXTRACTED`
+- question-bank-manager.tsx `EXTRACTED`
 - schedule-class-dialog.tsx `EXTRACTED`
 - topic-manager.tsx `EXTRACTED`
-- post-class-report-dialog.tsx `EXTRACTED`
 - edit-student-dialog.tsx `EXTRACTED`
 - recurrence-manager.tsx `EXTRACTED`
 - add-student-dialog.tsx `EXTRACTED`
-- question-bank-manager.tsx `EXTRACTED`
 - cancel-dialog.tsx `EXTRACTED`
 - confirm-action.tsx `EXTRACTED`
 - *…and 6 more `imports` connection(s) not listed (lowest-degree first to go)*

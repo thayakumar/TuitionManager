@@ -1,9 +1,9 @@
 import type { Chapter, Checkpoint, Curriculum, FormLevel } from "./types";
-import { form1 } from "./content/form1";
-import { form2 } from "./content/form2";
-import { form3 } from "./content/form3";
-import { form4 } from "./content/form4";
-import { form5 } from "./content/form5";
+import { form1 } from "./content/form1/index";
+import { form2 } from "./content/form2/index";
+import { form3 } from "./content/form3/index";
+import { form4 } from "./content/form4/index";
+import { form5 } from "./content/form5/index";
 
 /** Authored KSSM Computer Science curricula across Forms 1–5 (ASK Tingkatan 1–3 & SK Tingkatan 4–5). */
 const CURRICULA: Partial<Record<FormLevel, Curriculum>> = {

@@ -15,6 +15,8 @@ import {
   Trash2,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { PageHeader } from "@/components/page-header";
+import { ReviewSubnav } from "@/components/review/review-subnav";
 import {
   Dialog,
   DialogContent,
@@ -302,21 +304,22 @@ export function QuestionBankManager({
 
   return (
     <div className="space-y-6">
-      {/* Top Header */}
-      <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-5 shadow-xs lg:flex-row lg:items-center">
-        <div className="space-y-1">
-          <Link
-            href="/review"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-          >
-            <ArrowLeft size={13} aria-hidden="true" />
-            Back to Review Quest Roster
-          </Link>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Question Bank Studio & Teacher&apos;s Guides
-          </h1>
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            Form {bank.form} • {bank.subject} — Add, edit, or remove questions on any checkpoint, or open the Chapter Teacher&apos;s Guide & PDF.
+      <PageHeader
+        eyebrow="Learner Intelligence"
+        title="Review Quest"
+        subtitle="Manage Form 1–5 KSSM question banks, answer keys, misconception probes, and downloadable Teacher's Guides."
+      />
+
+      <ReviewSubnav active="bank" />
+
+      {/* Form Selector & Active Chapter Guide Toolbar */}
+      <div className="flex flex-col justify-between gap-4 rounded-lg border border-border bg-card p-4 shadow-xs lg:flex-row lg:items-center">
+        <div className="space-y-0.5">
+          <h2 className="font-display text-lg font-bold tracking-tight text-foreground">
+            Form {bank.form} (Tingkatan {bank.form}) • {bank.subject}
+          </h2>
+          <p className="text-xs text-muted-foreground">
+            Select a Form and chapter below to edit questions, open the discussion Scroll Guide, or download the A4 PDF.
           </p>
         </div>
 
@@ -325,7 +328,7 @@ export function QuestionBankManager({
             <div
               role="group"
               aria-label="Select Form level"
-              className="inline-flex rounded-md border border-border bg-muted/40 p-0.5"
+              className="inline-flex flex-wrap rounded-md border border-border bg-muted/40 p-0.5"
             >
               {forms.map((f) => {
                 const active = f === bank.form;
@@ -336,7 +339,7 @@ export function QuestionBankManager({
                     type="button"
                     disabled={switchingForm !== null}
                     onClick={() => void switchForm(f)}
-                    className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 text-xs font-bold transition-colors ${
+                    className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1.5 text-xs font-bold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                       active
                         ? "bg-primary text-primary-foreground shadow-2xs"
                         : "text-muted-foreground hover:text-foreground"
@@ -355,50 +358,74 @@ export function QuestionBankManager({
             </Link>
           </Button>
           <Button asChild variant="outline" size="sm">
-            <a href={pdfHref} target="_blank" rel="noopener noreferrer">
+            <a href={pdfHref} download>
               <Download size={15} /> Bab {currentChapter.number} PDF
             </a>
           </Button>
         </div>
       </div>
 
-      {/* Chapter Tabs */}
-      <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Chapters">
+      {/* Chapter Cards with Direct Scroll Guide & PDF Download */}
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Chapters">
         {bank.chapters.map((ch) => {
           const selected = ch.id === currentChapter.id;
           const totalQ = ch.checkpoints.reduce((s, c) => s + c.activeCount, 0);
+          const chGuideHref = `/review/guide/${bank.form}/${ch.id}`;
+          const chPdfHref = `/teacher-guides/Form${bank.form}-Bab${ch.number}-Teachers-Guide.pdf`;
           return (
-            <button
+            <div
               key={ch.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => {
-                setChapterId(ch.id);
-                setCheckpointId(ch.checkpoints[0]?.id ?? "");
-                setError(null);
-              }}
-              className={`cursor-pointer rounded-lg border p-3.5 text-left transition-colors duration-150 ${
+              className={`flex flex-col justify-between rounded-lg border p-3.5 transition-colors duration-150 ${
                 selected
                   ? "border-primary bg-secondary/70 shadow-xs"
                   : "border-border bg-card hover:border-primary/40"
               }`}
             >
-              <div className="flex items-center justify-between text-xs font-bold text-primary">
-                <span>Bab {ch.number}</span>
-                <span className="tabular-nums text-muted-foreground">
-                  {ch.checkpoints.length} checkpoints • {totalQ} q
-                </span>
-              </div>
-              <div className="mt-1 text-sm font-bold text-foreground">
-                {ch.title}
-              </div>
-              {ch.titleMs !== ch.title && (
-                <div className="truncate text-xs text-muted-foreground">
-                  {ch.titleMs}
+              <button
+                type="button"
+                role="tab"
+                aria-selected={selected}
+                onClick={() => {
+                  setChapterId(ch.id);
+                  setCheckpointId(ch.checkpoints[0]?.id ?? "");
+                  setError(null);
+                }}
+                className="w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <div className="flex items-center justify-between text-xs font-bold text-primary">
+                  <span>Bab {ch.number}</span>
+                  <span className="tabular-nums text-muted-foreground">
+                    {ch.checkpoints.length} checkpoints • {totalQ} q
+                  </span>
                 </div>
-              )}
-            </button>
+                <div className="mt-1 text-sm font-bold text-foreground">
+                  {ch.title}
+                </div>
+                {ch.titleMs !== ch.title && (
+                  <div className="truncate text-xs text-muted-foreground">
+                    {ch.titleMs}
+                  </div>
+                )}
+              </button>
+
+              <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border/70 pt-2.5 text-xs">
+                <Link
+                  href={chGuideHref}
+                  className="inline-flex flex-1 items-center justify-center gap-1 rounded-sm bg-secondary px-2 py-1.5 font-semibold text-primary transition-colors duration-150 hover:bg-secondary/80"
+                >
+                  <BookOpenCheck size={13} aria-hidden="true" />
+                  Scroll Guide
+                </Link>
+                <a
+                  href={chPdfHref}
+                  download
+                  className="inline-flex items-center justify-center gap-1 rounded-sm border border-border bg-background px-2.5 py-1.5 font-semibold text-foreground transition-colors duration-150 hover:border-primary/40"
+                >
+                  <Download size={13} aria-hidden="true" />
+                  PDF
+                </a>
+              </div>
+            </div>
           );
         })}
       </div>

@@ -1,13 +1,14 @@
 # Admin Dashboard Metrics Tests
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **dashboard.test.cjs** (20 connections) — `tests/dashboard.test.cjs`
-- **load()** (2 connections) — `tests/dashboard.test.cjs`
+- **dashboard.test.cjs** (21 connections) — `tests/dashboard.test.cjs`
+- **load()** (4 connections) — `tests/dashboard.test.cjs`
 - **Module** (2 connections) — `tests/dashboard.test.cjs`
 - **assert** (1 connections) — `tests/dashboard.test.cjs`
+- **cache** (1 connections) — `tests/dashboard.test.cjs`
 - **fs** (1 connections) — `tests/dashboard.test.cjs`
 - **os** (1 connections) — `tests/dashboard.test.cjs`
 - **path** (1 connections) — `tests/dashboard.test.cjs`
@@ -20,12 +21,12 @@
 ## Relationships
 
 - [Community 75](Community_75.md) (2 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 48](Community_48.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Community 84](Community_84.md) (1 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 106](Community_106.md) (1 shared connections)
+- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +34,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

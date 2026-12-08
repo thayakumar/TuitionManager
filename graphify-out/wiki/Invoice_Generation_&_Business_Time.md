@@ -1,6 +1,6 @@
 # Invoice Generation & Business Time
 
-> 28 nodes
+> 29 nodes
 
 ## Key Concepts
 
@@ -26,29 +26,30 @@
 - **createDraftInvoice()** (3 connections) — `lib/invoice-generation.ts`
 - **unclaimedLessons()** (3 connections) — `lib/invoice-generation.ts`
 - **Malaysia Month-End Cron Window and Atomic Completion Marker** (3 connections) — `docs/MONTHLY-DRAFT-INVOICES.md`
+- **run()** (2 connections) — `components/monthly-drafts-button.tsx`
 - **roundedItems()** (2 connections) — `lib/invoice-generation.ts`
 - **vercel.json** (2 connections) — `vercel.json`
-- **InvoiceEligibleLesson** (1 connections) — `lib/invoice-generation.ts`
-- *... and 3 more nodes in this community*
+- *... and 4 more nodes in this community*
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (18 shared connections)
-- [Community 37](Community_37.md) (12 shared connections)
-- [Community 56](Community_56.md) (9 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (8 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (7 shared connections)
-- [Community 23](Community_23.md) (6 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (15 shared connections)
+- [Community 37](Community_37.md) (13 shared connections)
+- [Community 56](Community_56.md) (12 shared connections)
+- [Community 44](Community_44.md) (7 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
+- [Community 84](Community_84.md) (5 shared connections)
+- [Community 83](Community_83.md) (5 shared connections)
 - [Community 7](Community_7.md) (3 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
-- [Monthly Draft Invoice Tests](Monthly_Draft_Invoice_Tests.md) (1 shared connections)
 
 ## Source Files
 
 - `app/api/cron/monthly-invoices/route.ts`
+- `components/monthly-drafts-button.tsx`
 - `docs/ARCHITECTURE-REFACTOR.md`
 - `docs/MONTHLY-DRAFT-INVOICES.md`
 - `lib/actions.ts`
@@ -59,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 134 (97%)
+- EXTRACTED: 135 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

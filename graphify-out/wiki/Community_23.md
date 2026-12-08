@@ -1,57 +1,57 @@
 # Community 23
 
-> 21 nodes
+> 18 nodes
 
 ## Key Concepts
 
-- **id()** (41 connections) — `lib/domain/validation.ts`
-- **updatePost()** (21 connections) — `lib/actions.ts`
-- **createPostAction()** (20 connections) — `lib/actions.ts`
-- **createTopic()** (15 connections) — `lib/actions.ts`
-- **submitRescheduleRequest()** (15 connections) — `lib/actions.ts`
-- **activeStudent()** (12 connections) — `lib/actions.ts`
-- **generateShareToken()** (10 connections) — `lib/actions.ts`
-- **row()** (10 connections) — `lib/actions.ts`
-- **revokeShareToken()** (9 connections) — `lib/actions.ts`
-- **createRescheduleRequest()** (7 connections) — `lib/actions.ts`
-- **deleteStudentNote()** (7 connections) — `lib/actions.ts`
-- **topicOwner()** (7 connections) — `lib/actions.ts`
-- **errorMessage()** (5 connections) — `components/classroom-post-dialog.tsx`
-- **submit()** (5 connections) — `components/classroom-post-dialog.tsx`
-- **TopicSelector()** (5 connections) — `components/classroom-post-dialog.tsx`
-- **create()** (4 connections) — `components/classroom-post-dialog.tsx`
-- **updateAccess()** (4 connections) — `components/share-token-button.tsx`
-- **points()** (4 connections) — `lib/actions.ts`
-- **remove()** (3 connections) — `components/classroom-post-dialog.tsx`
-- **attachFiles()** (3 connections) — `lib/actions.ts`
-- **Lesson** (2 connections) — `lib/actions.ts`
+- **Button** (167 connections) — `components/ui/button.tsx`
+- **ScheduleClassDialog()** (20 connections) — `components/schedule-class-dialog.tsx`
+- **dashboard-actions.tsx** (13 connections) — `components/dashboard-actions.tsx`
+- **calendar.tsx** (12 connections) — `components/ui/calendar.tsx`
+- **DashboardQuickActions()** (7 connections) — `components/dashboard-actions.tsx`
+- **StorageSetup()** (7 connections) — `components/storage-setup.tsx`
+- **documents/new/page.tsx** (7 connections) — `app/documents/new/page.tsx`
+- **DocumentCreation()** (5 connections) — `components/document-creation.tsx`
+- **Calendar()** (5 connections) — `components/ui/calendar.tsx`
+- **buttonVariants** (4 connections) — `components/ui/button.tsx`
+- **NewDocument()** (3 connections) — `app/documents/new/page.tsx`
+- **DashboardScheduleEmpty()** (3 connections) — `components/dashboard-actions.tsx`
+- **CalendarDayButton()** (3 connections) — `components/ui/calendar.tsx`
+- **create()** (2 connections) — `components/document-creation.tsx`
+- **StudentOption** (1 connections) — `components/dashboard-actions.tsx`
+- **prepare()** (1 connections) — `components/storage-setup.tsx`
+- **test()** (1 connections) — `components/storage-setup.tsx`
+- **dynamic** (1 connections) — `app/documents/new/page.tsx`
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (41 shared connections)
-- [Community 56](Community_56.md) (29 shared connections)
-- [Community 37](Community_37.md) (24 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (9 shared connections)
-- [Community 2](Community_2.md) (6 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (6 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (4 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (39 shared connections)
+- [Community 2](Community_2.md) (36 shared connections)
+- [Community 98](Community_98.md) (13 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (13 shared connections)
+- [Community 7](Community_7.md) (12 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (10 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 25](Community_25.md) (6 shared connections)
+- [Community 44](Community_44.md) (5 shared connections)
+- [Community 38](Community_38.md) (5 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (5 shared connections)
 
 ## Source Files
 
-- `components/classroom-post-dialog.tsx`
-- `components/share-token-button.tsx`
-- `lib/actions.ts`
-- `lib/domain/validation.ts`
+- `app/documents/new/page.tsx`
+- `components/dashboard-actions.tsx`
+- `components/document-creation.tsx`
+- `components/schedule-class-dialog.tsx`
+- `components/storage-setup.tsx`
+- `components/ui/button.tsx`
+- `components/ui/calendar.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 173 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 233 (99%)
+- INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

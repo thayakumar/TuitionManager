@@ -1,16 +1,16 @@
 # queryAll()
 
-> God node · 73 connections · `lib/db.ts`
+> God node · 75 connections · `lib/db.ts`
 
-**Community:** [Community 30](Community_30.md)
+**Community:** [Community 44](Community_44.md)
 
 ## Connections by Relation
 
 ### calls
 - StudentDetailPage() `EXTRACTED`
 - StudentsPage() `EXTRACTED`
-- InvoicesPage() `EXTRACTED`
 - DashboardPage() `EXTRACTED`
+- InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
 - getTeacherStudentReviewReport() `EXTRACTED`
@@ -27,7 +27,7 @@
 - getTeacherReviewOverview() `EXTRACTED`
 - loadPostWork() `EXTRACTED`
 - getNotificationSummary() `EXTRACTED`
-- *…and 9 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 10 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - db.ts `EXTRACTED`
@@ -43,17 +43,17 @@
 - diagnostics.ts `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - family-chat.ts `EXTRACTED`
-- bank.ts `EXTRACTED`
 - documents.ts `EXTRACTED`
-- app/invoices/page.tsx `EXTRACTED`
+- bank.ts `EXTRACTED`
 - dashboard/page.tsx `EXTRACTED`
+- app/invoices/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - \[token\]/page.tsx `EXTRACTED`
 - \[studentId\]/schedule/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`
 - student/\[studentId\]/page.tsx `EXTRACTED`
-- *…and 23 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 24 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

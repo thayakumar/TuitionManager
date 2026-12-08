@@ -11,9 +11,11 @@ import {
   CircleHelp,
   ClipboardCheck,
   CheckCircle2,
+  BookCheck,
 } from "lucide-react";
 import { requireAdminPage } from "@/lib/auth";
 import { queryAll, queryOne } from "@/lib/db";
+import { getDashboardLessonPlans } from "@/lib/lesson-plans";
 import { currentBillingMonth } from "@/lib/finance";
 import {
   businessDateTime,
@@ -53,6 +55,7 @@ export default async function DashboardPage() {
     pendingRequests,
     unmarked,
     attentionCounts,
+    lessonPlans,
   ] = await Promise.all([
     queryAll<{ id: number; name: string; subject: string | null }>(
       "SELECT id,name,subject FROM students WHERE active=1 ORDER BY name",
@@ -96,6 +99,7 @@ export default async function DashboardPage() {
         (SELECT COUNT(*) FROM submissions s JOIN posts p ON p.id=s.post_id WHERE p.type IN ('assignment','quiz') AND s.grade IS NULL AND s.graded_at IS NULL) AS ungraded`,
       [iso, iso],
     ),
+    getDashboardLessonPlans(iso),
   ]);
   const pendingCount = Number(pendingRequests?.count ?? 0),
     reportCount = Number(attentionCounts?.reports ?? 0),
@@ -441,6 +445,134 @@ export default async function DashboardPage() {
           </CardContent>
         </Card>
       </div>
+      <Card id="student-lesson-plans" className="mb-6">
+        <CardHeader>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <CardTitle className="flex items-center gap-2">
+                <BookCheck size={19} className="text-primary" aria-hidden="true" />
+                Student lesson plans
+              </CardTitle>
+              <CardDescription className="mt-1">
+                Next 2 unchecked textbook subchapters per student for your upcoming lessons
+              </CardDescription>
+            </div>
+            <Link
+              href="/students"
+              className="group inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+            >
+              Manage students
+              <ArrowRight
+                size={13}
+                className="transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </Link>
+          </div>
+        </CardHeader>
+        <CardContent>
+          {lessonPlans.length === 0 ? (
+            <p className="py-6 text-sm text-muted-foreground">
+              No active students yet. Add a student with Form 1–5 to track their lesson plan.
+            </p>
+          ) : (
+            <div className="divide-y divide-border/60">
+              {lessonPlans.map((plan) => (
+                <div
+                  key={plan.studentId}
+                  className="flex flex-col gap-3 py-4 first:pt-1 last:pb-1 lg:flex-row lg:items-start lg:justify-between"
+                >
+                  <div className="flex min-w-0 items-start gap-3 lg:w-72 lg:shrink-0">
+                    <div aria-hidden="true" className="lesson-avatar mt-0.5">
+                      {getInitials(plan.studentName)}
+                    </div>
+                    <div className="min-w-0 flex-1">
+                      <Link
+                        href={`/students/${plan.studentId}`}
+                        className="block truncate text-sm font-semibold text-foreground hover:text-primary hover:underline"
+                      >
+                        {plan.studentName}
+                      </Link>
+                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
+                        {plan.form ? (
+                          <>
+                            <span className="rounded-sm bg-secondary px-2 py-0.5 font-bold text-primary">
+                              Tingkatan {plan.form}
+                            </span>
+                            <span className="tabular-nums text-muted-foreground">
+                              {plan.completedCount}/{plan.totalCount} ({plan.progressPct}%)
+                            </span>
+                          </>
+                        ) : (
+                          <Link
+                            href={`/students/${plan.studentId}`}
+                            className="rounded-sm bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 hover:underline"
+                          >
+                            Set Form (1–5)
+                          </Link>
+                        )}
+                      </div>
+                      {plan.nextClass && (
+                        <Link
+                          href={`/classes/${plan.nextClass.id}`}
+                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary"
+                        >
+                          <CalendarDays size={12} aria-hidden="true" />
+                          Next: {fmtDateTime(plan.nextClass.scheduledAt)}
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="min-w-0 flex-1">
+                    {!plan.form ? (
+                      <div className="rounded-lg border border-dashed border-border bg-muted/30 px-3.5 py-2.5 text-xs text-muted-foreground">
+                        Assign Form 1–5 on{" "}
+                        <Link
+                          href={`/students/${plan.studentId}`}
+                          className="font-semibold text-primary hover:underline"
+                        >
+                          {plan.studentName}&apos;s profile
+                        </Link>{" "}
+                        to auto-populate KSSM textbook subchapters.
+                      </div>
+                    ) : plan.allCompleted ? (
+                      <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3.5 py-2.5 text-xs font-semibold text-emerald-900">
+                        <CheckCircle2 size={15} className="shrink-0 text-emerald-700" aria-hidden="true" />
+                        All {plan.totalCount} Tingkatan {plan.form} subchapters completed!
+                      </div>
+                    ) : (
+                      <div className="grid gap-2 sm:grid-cols-2">
+                        {plan.nextSubchapters.map((sub, idx) => (
+                          <div
+                            key={sub.id}
+                            className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/25 px-3 py-2.5 text-xs"
+                          >
+                            <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary font-bold tabular-nums text-primary">
+                              {idx + 1}
+                            </span>
+                            <div className="min-w-0">
+                              <div className="font-semibold leading-snug text-foreground">
+                                <span className="font-mono text-primary">
+                                  {sub.code}
+                                </span>{" "}
+                                {sub.titleMs}
+                              </div>
+                              <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                                Bab {sub.chapterNumber}: {sub.chapterTitleMs}
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </CardContent>
+      </Card>
       <Card id="upcoming-lessons" className="mt-6">
         <CardHeader>
           <div className="flex flex-wrap items-center justify-between gap-3">

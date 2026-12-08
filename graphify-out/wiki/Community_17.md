@@ -1,59 +1,63 @@
 # Community 17
 
-> 21 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **lib/auth.ts** (78 connections) — `lib/auth.ts`
-- **getStudentSession()** (34 connections) — `lib/auth.ts`
 - **execute()** (31 connections) — `lib/db.ts`
-- **notification-feed.ts** (19 connections) — `lib/notification-feed.ts`
-- **[classId]/whiteboard/page.tsx** (12 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
-- **verifyBrowserAdminSession()** (10 connections) — `lib/auth.ts`
-- **notificationFeed()** (10 connections) — `lib/notification-feed.ts`
+- **password.ts** (14 connections) — `lib/password.ts`
+- **loginAdmin()** (12 connections) — `lib/actions.ts`
+- **loginStudent()** (10 connections) — `lib/actions.ts`
+- **changeAdminPasswordAction()** (9 connections) — `lib/actions.ts`
 - **hashToken()** (7 connections) — `lib/auth.ts`
-- **live/route.ts** (6 connections) — `app/api/notifications/live/route.ts`
-- **ChatActor** (5 connections) — `lib/family-chat.ts`
-- **LessonWhiteboard()** (5 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **clearLoginFailures()** (6 connections) — `lib/password.ts`
+- **recordLoginFailure()** (6 connections) — `lib/password.ts`
+- **verifyPassword()** (6 connections) — `lib/password.ts`
 - **createAdminSession()** (5 connections) — `lib/auth.ts`
 - **createStudentSession()** (5 connections) — `lib/auth.ts`
 - **destroyAdminSession()** (5 connections) — `lib/auth.ts`
 - **destroyStudentSession()** (5 connections) — `lib/auth.ts`
-- **requireStudentPage()** (3 connections) — `lib/auth.ts`
-- **GET()** (2 connections) — `app/api/notifications/live/route.ts`
-- **requireStudent()** (2 connections) — `lib/auth.ts`
-- **dynamic** (1 connections) — `app/api/notifications/live/route.ts`
-- **dynamic** (1 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
-- **cookieOptions** (1 connections) — `lib/auth.ts`
+- **isLoginRateLimited()** (5 connections) — `lib/password.ts`
+- **loginLimitKey()** (5 connections) — `lib/password.ts`
+- **hashPassword()** (4 connections) — `lib/password.ts`
+- **logoutAdmin()** (3 connections) — `lib/actions.ts`
+- **logoutStudent()** (3 connections) — `lib/actions.ts`
+- **queuedWrite()** (3 connections) — `lib/db.ts`
+- **handleSubmit()** (2 connections) — `app/portal/admin/page.tsx`
+- **handleSubmit()** (2 connections) — `app/portal/student/page.tsx`
+- **onSubmit()** (2 connections) — `components/change-password-form.tsx`
+- **sha256Hex()** (2 connections) — `lib/password.ts`
+- **timingSafeTextEqual()** (2 connections) — `lib/password.ts`
 
 ## Relationships
 
-- [Community 82](Community_82.md) (15 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (14 shared connections)
-- [Community 37](Community_37.md) (13 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (10 shared connections)
-- [Community 7](Community_7.md) (10 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Community 78](Community_78.md) (7 shared connections)
-- [Community 58](Community_58.md) (6 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (4 shared connections)
+- [Community 37](Community_37.md) (19 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
+- [Community 7](Community_7.md) (6 shared connections)
+- [Community 78](Community_78.md) (6 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (5 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
 
 ## Source Files
 
-- `app/api/notifications/live/route.ts`
-- `app/meeting/[classId]/whiteboard/page.tsx`
+- `app/portal/admin/page.tsx`
+- `app/portal/student/page.tsx`
+- `components/change-password-form.tsx`
+- `lib/actions.ts`
 - `lib/auth.ts`
 - `lib/db.ts`
-- `lib/family-chat.ts`
-- `lib/notification-feed.ts`
+- `lib/password.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 206 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 110 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -2,20 +2,15 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowRight,
-  BookOpenCheck,
   CheckCircle2,
   Clock,
   Compass,
-  Download,
-  Edit3,
   Sparkles,
 } from "lucide-react";
 import { requireAdminPage } from "@/lib/auth";
 import { getTeacherReviewOverview } from "@/lib/review/service";
-import { loadEffectiveCurriculum } from "@/lib/review/bank";
-import { availableForms } from "@/lib/review/curriculum";
 import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
+import { ReviewSubnav } from "@/components/review/review-subnav";
 
 export const dynamic = "force-dynamic";
 
@@ -28,14 +23,7 @@ function fmtDuration(ms: number): string {
 
 export default async function AdminReviewOverviewPage() {
   await requireAdminPage();
-  const forms = availableForms();
-  const [{ students }, ...loadedCurricula] = await Promise.all([
-    getTeacherReviewOverview(),
-    ...forms.map((f) => loadEffectiveCurriculum(f)),
-  ]);
-  const curricula = loadedCurricula.filter(
-    (c): c is NonNullable<typeof c> => Boolean(c),
-  );
+  const { students } = await getTeacherReviewOverview();
 
   const activeStudents = students.filter((s) => s.active);
   const totalCompletedRounds = activeStudents.reduce(
@@ -50,92 +38,11 @@ export default async function AdminReviewOverviewPage() {
     <div className="space-y-6">
       <PageHeader
         eyebrow="Learner Intelligence"
-        title="Review Quest Progress"
+        title="Review Quest"
         subtitle="Track station mastery, retry learning gains, misconceptions, confidence blind spots, and study pace across every learner."
-        action={
-          <Button asChild>
-            <Link href="/review/bank">
-              <Edit3 size={15} /> Manage Question Bank
-            </Link>
-          </Button>
-        }
       />
 
-      {curricula.map((curriculum) => (
-        <section
-          key={curriculum.form}
-          aria-labelledby={`teacher-guides-heading-f${curriculum.form}`}
-          className="rounded-lg border border-border bg-card p-5 shadow-xs"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h2
-                id={`teacher-guides-heading-f${curriculum.form}`}
-                className="flex items-center gap-2 text-sm font-bold text-foreground"
-              >
-                <BookOpenCheck size={17} className="text-primary" aria-hidden="true" />
-                Form {curriculum.form} (Tingkatan {curriculum.form}) Teacher&apos;s Review & Discussion Guides (KSSM {curriculum.subject})
-              </h2>
-              <p className="text-xs text-muted-foreground">
-                Full question bank, answer keys, KSSM Standard Pembelajaran mapping, diagnostic misconception probes, and discussion notes per chapter.
-              </p>
-            </div>
-            <Link
-              href={`/review/bank?form=${curriculum.form}`}
-              className="inline-flex items-center gap-1 rounded-sm border border-border bg-background px-2.5 py-1 text-xs font-semibold text-foreground hover:border-primary/40"
-            >
-              <Edit3 size={12} aria-hidden="true" />
-              Form {curriculum.form} Bank
-            </Link>
-          </div>
-
-          <div className="mt-3.5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            {curriculum.chapters.map((ch) => {
-              const qCount = ch.checkpoints.reduce((s, c) => s + c.items.length, 0);
-              const pdfUrl = `/teacher-guides/Form${curriculum.form}-Bab${ch.number}-Teachers-Guide.pdf`;
-              return (
-                <div
-                  key={ch.id}
-                  className="flex flex-col justify-between rounded-md border border-border bg-background p-3.5 text-xs"
-                >
-                  <div>
-                    <div className="flex items-center justify-between font-bold text-primary">
-                      <span>Bab {ch.number}</span>
-                      <span className="tabular-nums text-muted-foreground">
-                        {ch.checkpoints.length} checkpoints • {qCount} q
-                      </span>
-                    </div>
-                    <div className="mt-1 text-sm font-bold text-foreground">
-                      {ch.title}
-                    </div>
-                    <div className="truncate text-muted-foreground">
-                      {ch.titleMs !== ch.title ? ch.titleMs : ch.blurb}
-                    </div>
-                  </div>
-
-                  <div className="mt-3 flex flex-wrap gap-1.5 border-t border-border/70 pt-2.5">
-                    <Link
-                      href={`/review/guide/${curriculum.form}/${ch.id}`}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-sm bg-secondary px-2 py-1.5 font-semibold text-primary hover:bg-secondary/80"
-                    >
-                      <BookOpenCheck size={13} aria-hidden="true" />
-                      Scroll Guide
-                    </Link>
-                    <a
-                      href={pdfUrl}
-                      download
-                      className="inline-flex items-center justify-center gap-1 rounded-sm border border-border bg-card px-2.5 py-1.5 font-semibold text-foreground hover:border-primary/40"
-                    >
-                      <Download size={13} aria-hidden="true" />
-                      PDF
-                    </a>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      ))}
+      <ReviewSubnav active="students" />
 
       <section aria-label="Roster summary" className="grid gap-3.5 sm:grid-cols-3">
         <div className="kpi-hero-surface rounded-lg border border-border p-4 shadow-xs">

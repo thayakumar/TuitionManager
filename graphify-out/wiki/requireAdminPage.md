@@ -10,8 +10,8 @@
 - StudentDetailPage() `EXTRACTED`
 - ClassDetailPage() `EXTRACTED`
 - StudentsPage() `EXTRACTED`
-- InvoicesPage() `EXTRACTED`
 - DashboardPage() `EXTRACTED`
+- InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
 - SettingsPage() `EXTRACTED`
@@ -23,10 +23,10 @@
 - NewInvoicePage() `EXTRACTED`
 - ChapterTeacherGuidePage() `EXTRACTED`
 - PostDetailPage() `EXTRACTED`
-- AdminReviewOverviewPage() `EXTRACTED`
 - EditStudentPage() `EXTRACTED`
 - ClassroomPage() `EXTRACTED`
 - NewRecurringPage() `EXTRACTED`
+- NewStudentPage() `EXTRACTED`
 - *…and 15 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
@@ -34,12 +34,12 @@
 
 ### imports
 - students/\[id\]/page.tsx `EXTRACTED`
-- \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
+- \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
-- app/invoices/page.tsx `EXTRACTED`
 - dashboard/page.tsx `EXTRACTED`
+- app/invoices/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`
