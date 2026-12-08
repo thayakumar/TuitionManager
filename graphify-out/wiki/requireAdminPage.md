@@ -2,7 +2,7 @@
 
 > God node · 71 connections · `lib/auth.ts`
 
-**Community:** [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md)
+**Community:** [Community 7](Community_7.md)
 
 ## Connections by Relation
 

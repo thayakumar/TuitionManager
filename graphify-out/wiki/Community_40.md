@@ -1,36 +1,55 @@
 # Community 40
 
-> 6 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **app/review/page.tsx** (17 connections) — `app/review/page.tsx`
-- **availableForms()** (9 connections) — `lib/review/curriculum.ts`
-- **AdminReviewOverviewPage()** (8 connections) — `app/review/page.tsx`
-- **getTeacherReviewOverview()** (8 connections) — `lib/review/service.ts`
-- **fmtDuration()** (2 connections) — `app/review/page.tsx`
-- **dynamic** (1 connections) — `app/review/page.tsx`
+- **notification-provider.tsx** (27 connections) — `components/notification-provider.tsx`
+- **NotificationProvider()** (10 connections) — `components/notification-provider.tsx`
+- **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
+- **show()** (5 connections) — `components/notification-provider.tsx`
+- **isKeepOpenWorkspace()** (5 connections) — `lib/route-shell.ts`
+- **targetFor()** (4 connections) — `components/notification-provider.tsx`
+- **safeAlertHref()** (4 connections) — `lib/domain/notification-alerts.ts`
+- **use-notification-sound.ts** (4 connections) — `components/use-notification-sound.ts`
+- **notification-alerts.ts** (4 connections) — `lib/domain/notification-alerts.ts`
+- **Tab-Shared Delivery Watermarks and Cooldown Chime** (4 connections) — `docs/NOTIFICATION-TOASTS.md`
+- **claim()** (3 connections) — `components/notification-provider.tsx`
+- **refresh()** (3 connections) — `components/notification-provider.tsx`
+- **useNotificationSound()** (3 connections) — `components/use-notification-sound.ts`
+- **freshAlerts()** (3 connections) — `lib/domain/notification-alerts.ts`
+- **NotificationCounts** (2 connections) — `components/notification-context.tsx`
+- **AlertWatermarks** (2 connections) — `lib/domain/notification-alerts.ts`
+- **AlertCursor** (2 connections) — `lib/notification-feed.ts`
+- **AlertNotice** (2 connections) — `lib/notification-feed.ts`
+- **NotificationCountContext** (2 connections) — `components/notification-context.tsx`
+- **memory** (1 connections) — `components/notification-provider.tsx`
+- **In-App Notification Popups and Audio Chime Guide** (1 connections) — `docs/NOTIFICATION-TOASTS.md`
 
 ## Relationships
 
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (7 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (6 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (6 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (2 shared connections)
-- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (2 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 54](Community_54.md) (7 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
+- [Community 17](Community_17.md) (4 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
+- [Community 37](Community_37.md) (1 shared connections)
 
 ## Source Files
 
-- `app/review/page.tsx`
-- `lib/review/curriculum.ts`
-- `lib/review/service.ts`
+- `components/notification-context.tsx`
+- `components/notification-provider.tsx`
+- `components/use-notification-sound.ts`
+- `docs/NOTIFICATION-TOASTS.md`
+- `lib/domain/notification-alerts.ts`
+- `lib/notification-feed.ts`
+- `lib/route-shell.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 58 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

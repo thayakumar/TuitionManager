@@ -4,7 +4,7 @@
 
 ## Key Concepts
 
-- **ref_typescript** (30 connections)
+- **ref_node_assert** (28 connections)
 - **finance.test.cjs** (15 connections) — `tests/finance.test.cjs`
 - **invoice()** (1 connections) — `tests/finance.test.cjs`
 - **assert** (1 connections) — `tests/finance.test.cjs`
@@ -18,13 +18,13 @@
 
 ## Relationships
 
-- [Community 75](Community_75.md) (4 shared connections)
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
+- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (5 shared connections)
+- [Community 75](Community_75.md) (3 shared connections)
+- [Community 84](Community_84.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (2 shared connections)
-- [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (2 shared connections)
-- [Audit Regression Test Suite](Audit_Regression_Test_Suite.md) (2 shared connections)
 - [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
-- [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (1 shared connections)
+- [Audit Regression Test Suite](Audit_Regression_Test_Suite.md) (1 shared connections)
 - [Core Business Logic Tests](Core_Business_Logic_Tests.md) (1 shared connections)
 - [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
@@ -37,7 +37,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 44 (100%)
+- EXTRACTED: 42 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

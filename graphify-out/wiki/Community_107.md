@@ -1,34 +1,30 @@
 # Community 107
 
-> 2 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **@libsql/client** (11 connections) — `package.json`
-- **@libsql/client@^0.18.0** (2 connections) — `package.json`
+- **Google Apps Script Private Drive Connector v2** (3 connections) — `appscript-upload.txt`
+- **authorizeConnector Drive & UrlFetch Scope Initializer** (2 connections) — `appscript-upload.txt`
+- **Resumable 2 MiB Attachment Uploads and Byte-Range PDF Viewer** (2 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
+- **Optional Apps Script Upload and JaaS Video Integrations** (2 connections) — `README.md`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (1 shared connections)
-- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `README.md`
+- `appscript-upload.txt`
+- `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 5 (83%)
+- INFERRED: 1 (17%)
 - AMBIGUOUS: 0 (0%)
 
 ---

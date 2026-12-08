@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **@radix-ui/react-slot** (3 connections) — `package.json`
-- **@radix-ui/react-slot@^1.5.0** (2 connections) — `package.json`
+- **@radix-ui/react-avatar** (3 connections) — `package.json`
+- **@radix-ui/react-avatar@^1.3.1** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Community 25](Community_25.md) (1 shared connections)
 
 ## Source Files
 

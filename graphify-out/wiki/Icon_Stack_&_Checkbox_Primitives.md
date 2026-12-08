@@ -40,11 +40,11 @@
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (6 shared connections)
 - [Community 81](Community_81.md) (6 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (3 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (3 shared connections)
+- [Community 97](Community_97.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 41](Community_41.md) (3 shared connections)
 - [Alert Dialog UI Primitive](Alert_Dialog_UI_Primitive.md) (2 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (2 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
 
 ## Source Files
 

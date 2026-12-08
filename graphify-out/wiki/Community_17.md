@@ -1,43 +1,59 @@
 # Community 17
 
-> 16 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **mcp.test.cjs** (23 connections) — `tests/mcp.test.cjs`
-- **load()** (4 connections) — `tests/mcp.test.cjs`
-- **fixture()** (2 connections) — `tests/mcp.test.cjs`
-- **Module** (2 connections) — `tests/mcp.test.cjs`
-- **consent()** (1 connections) — `tests/mcp.test.cjs`
-- **registered()** (1 connections) — `tests/mcp.test.cjs`
-- **tokenBody()** (1 connections) — `tests/mcp.test.cjs`
-- **assert** (1 connections) — `tests/mcp.test.cjs`
-- **crypto** (1 connections) — `tests/mcp.test.cjs`
-- **fs** (1 connections) — `tests/mcp.test.cjs`
-- **os** (1 connections) — `tests/mcp.test.cjs`
-- **path** (1 connections) — `tests/mcp.test.cjs`
-- **root** (1 connections) — `tests/mcp.test.cjs`
-- **test** (1 connections) — `tests/mcp.test.cjs`
-- **ts** (1 connections) — `tests/mcp.test.cjs`
-- **ref_node_http** (1 connections)
+- **lib/auth.ts** (78 connections) — `lib/auth.ts`
+- **getStudentSession()** (34 connections) — `lib/auth.ts`
+- **execute()** (31 connections) — `lib/db.ts`
+- **notification-feed.ts** (19 connections) — `lib/notification-feed.ts`
+- **[classId]/whiteboard/page.tsx** (12 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **verifyBrowserAdminSession()** (10 connections) — `lib/auth.ts`
+- **notificationFeed()** (10 connections) — `lib/notification-feed.ts`
+- **hashToken()** (7 connections) — `lib/auth.ts`
+- **live/route.ts** (6 connections) — `app/api/notifications/live/route.ts`
+- **ChatActor** (5 connections) — `lib/family-chat.ts`
+- **LessonWhiteboard()** (5 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **createAdminSession()** (5 connections) — `lib/auth.ts`
+- **createStudentSession()** (5 connections) — `lib/auth.ts`
+- **destroyAdminSession()** (5 connections) — `lib/auth.ts`
+- **destroyStudentSession()** (5 connections) — `lib/auth.ts`
+- **requireStudentPage()** (3 connections) — `lib/auth.ts`
+- **GET()** (2 connections) — `app/api/notifications/live/route.ts`
+- **requireStudent()** (2 connections) — `lib/auth.ts`
+- **dynamic** (1 connections) — `app/api/notifications/live/route.ts`
+- **dynamic** (1 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **cookieOptions** (1 connections) — `lib/auth.ts`
 
 ## Relationships
 
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [HTTP Input Validation Stress Tests](HTTP_Input_Validation_Stress_Tests.md) (1 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 82](Community_82.md) (15 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (14 shared connections)
+- [Community 37](Community_37.md) (13 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (10 shared connections)
+- [Community 7](Community_7.md) (10 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
+- [Community 78](Community_78.md) (7 shared connections)
+- [Community 58](Community_58.md) (6 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (6 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/mcp.test.cjs`
+- `app/api/notifications/live/route.ts`
+- `app/meeting/[classId]/whiteboard/page.tsx`
+- `lib/auth.ts`
+- `lib/db.ts`
+- `lib/family-chat.ts`
+- `lib/notification-feed.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 206 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

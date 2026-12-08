@@ -1,17 +1,17 @@
-# Community 118
+# Community 111
 
 > 2 nodes
 
 ## Key Concepts
 
-- **jose** (3 connections) — `package.json`
-- **jose@^6.2.17** (2 connections) — `package.json`
+- **react-day-picker** (3 connections) — `package.json`
+- **react-day-picker@^10.0.2** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 

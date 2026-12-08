@@ -89,6 +89,7 @@ function fixture() {
   const form2 = load("lib/review/content/form2/index.ts").form2;
   const form3 = load("lib/review/content/form3/index.ts").form3;
   const form4 = load("lib/review/content/form4/index.ts").form4;
+  const form5 = load("lib/review/content/form5/index.ts").form5;
 
   return {
     db,
@@ -101,6 +102,7 @@ function fixture() {
     form2,
     form3,
     form4,
+    form5,
     as(nextRole, nextStudentId = null) {
       role = nextRole;
       studentId = nextStudentId;
@@ -246,17 +248,30 @@ test("sequential 80% gate locks checkpoints until cleared, strips answers from c
       /does not belong to your Form/i,
     );
 
-    // Unauthored Form ("Tingkatan 5") gracefully returns coming_soon
+    // Form 5 ("Tingkatan 5") is ready and rejects Form 1 checkpoints; unset Form ("Year 9") returns unset_form
     await f.db.execute(
       "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (5, 'Kavitha', 'Sains Komputer', 'Tingkatan 5', 65, 1)",
     );
     f.as("student", 5);
     const map5 = await f.service.getStudentReviewMap(5);
     assert.equal(map5.student.form, 5);
-    assert.equal(map5.status, "coming_soon");
+    assert.equal(map5.status, "ready");
+    assert.equal(map5.curriculum.form, 5);
     await assert.rejects(
       () => f.service.startOrResumeCheckpoint(5, "f1-1.1.1"),
-      /coming soon/,
+      /does not belong to your Form/i,
+    );
+
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (6, 'Daniel', 'Sains Komputer', 'Year 9', 60, 1)",
+    );
+    f.as("student", 6);
+    const map6 = await f.service.getStudentReviewMap(6);
+    assert.equal(map6.student.form, null);
+    assert.equal(map6.status, "unset_form");
+    await assert.rejects(
+      () => f.service.startOrResumeCheckpoint(6, "f1-1.1.1"),
+      /not assigned your Form level yet/i,
     );
 
     // Student 1 (Form 1) sees Station 1 open, checkpoint 1.1.1 unlocked, 1.1.2 locked
@@ -464,7 +479,7 @@ test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bah
     assert.equal(f.form2.chapters.length, 3);
     assert.equal(totalF2Checkpoints, 36);
     assert(totalF2Questions >= 380);
-    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2, 3, 4]);
+    assert.deepEqual(f.curriculumMod.availableForms(), [1, 2, 3, 4, 5]);
 
     // Enrol a Tingkatan 2 student and verify sequential 80% gate on f2-1.1.1 -> f2-1.1.2-i
     await f.db.execute(
@@ -703,6 +718,104 @@ test("Form 4 (Tingkatan 4) Sains Komputer question bank validates all 65 checkpo
       },
     });
     assert(added4.itemId.startsWith("custom-f4-1.1.1-"));
+  } finally {
+    f.close();
+  }
+});
+
+test("Form 5 (Tingkatan 5) Sains Komputer question bank validates all 59 checkpoints in Bahasa Melayu, maps KSSM standards, and supports gameplay & Bank Studio CRUD", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const seen = new Set();
+    for (const ch of [
+      ...f.form1.chapters,
+      ...f.form2.chapters,
+      ...f.form3.chapters,
+      ...f.form4.chapters,
+    ]) {
+      assert.deepEqual(
+        f.validator.validateCheckpoints(ch.checkpoints, ch.misconceptions, seen),
+        [],
+      );
+    }
+
+    let totalF5Checkpoints = 0;
+    let totalF5Questions = 0;
+    for (const ch of f.form5.chapters) {
+      totalF5Checkpoints += ch.checkpoints.length;
+      const errors = f.validator.validateCheckpoints(
+        ch.checkpoints,
+        ch.misconceptions,
+        seen,
+      );
+      assert.deepEqual(errors, [], `Form 5 chapter ${ch.id} had validation errors`);
+      for (const cp of ch.checkpoints) {
+        totalF5Questions += cp.items.length;
+        assert.ok(
+          f.standards.FORM5_STANDARDS[cp.id],
+          `Missing FORM5_STANDARDS entry for ${cp.id}`,
+        );
+      }
+    }
+    assert.equal(f.form5.subject, "Sains Komputer");
+    assert.equal(f.form5.chapters.length, 3);
+    assert.equal(totalF5Checkpoints, 59);
+    assert(totalF5Questions >= 600);
+
+    // Enrol a Tingkatan 5 Sains Komputer student and verify sequential 80% gate on f5-1.1.1 -> f5-1.1.2
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate, active) VALUES (5, 'Kavitha', 'Sains Komputer', 'Tingkatan 5', 65, 1)",
+    );
+    f.as("student", 5);
+    const map5 = await f.service.getStudentReviewMap(5);
+    assert.equal(map5.status, "ready");
+    assert.equal(map5.curriculum.form, 5);
+    assert.equal(map5.curriculum.subject, "Sains Komputer");
+    assert.equal(map5.curriculum.chapters[0].checkpoints[0].checkpointId, "f5-1.1.1");
+    assert.equal(map5.curriculum.chapters[0].checkpoints[1].checkpointId, "f5-1.1.2");
+    assert.equal(map5.curriculum.chapters[0].checkpoints[1].unlocked, false);
+
+    const session5 = await f.service.startOrResumeCheckpoint(5, "f5-1.1.1");
+    const rawCp5 = f.form5.chapters[0].checkpoints[0];
+    const pool5 = new Map(rawCp5.items.map((i) => [i.id, i]));
+    let last5 = null;
+    for (const ci of session5.items) {
+      last5 = await f.service.submitCheckpointAnswer({
+        studentId: 5,
+        attemptId: session5.attemptId,
+        itemId: ci.id,
+        response: correctResponseFor(pool5.get(ci.id)),
+        confidence: "sure",
+        timeMs: 12_000,
+      });
+    }
+    assert.equal(last5.summary.passed, true);
+    assert.equal(last5.summary.nextCheckpoint.checkpointId, "f5-1.1.2");
+
+    // Admin manages Form 5 Question Bank Studio
+    f.as("admin");
+    const bank5 = await f.bank.getTeacherQuestionBank(5);
+    assert.equal(bank5.form, 5);
+    assert.equal(bank5.chapters.length, 3);
+    const added5 = await f.bank.saveTeacherBankItem({
+      formLevel: 5,
+      checkpointId: "f5-1.3.1",
+      item: {
+        id: "",
+        kind: "mcq",
+        skill: "recall",
+        prompt: "Soalan tambahan guru: bahan logam apakah menyambungkan serpihan silikon kepada pin litar bersepadu?",
+        options: [
+          { id: "a", text: "Lembaran emas" },
+          { id: "b", text: "Plastik PVC" },
+          { id: "c", text: "Getah asli" },
+        ],
+        answer: "a",
+        explanation: "Lembaran emas digunakan untuk menyambungkan serpihan silikon pada pin-pin litar bersepadu.",
+      },
+    });
+    assert(added5.itemId.startsWith("custom-f5-1.3.1-"));
   } finally {
     f.close();
   }

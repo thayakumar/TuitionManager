@@ -1,25 +1,28 @@
 # Community 101
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **@tiptap/extension-text-align** (3 connections) — `package.json`
-- **@tiptap/extension-text-align@^3.34.0** (2 connections) — `package.json`
+- **NoteSaveQueue** (7 connections) — `components/note-save-queue.ts`
+- **note-save-queue.ts** (2 connections) — `components/note-save-queue.ts`
+- **.constructor()** (1 connections) — `components/note-save-queue.ts`
+- **.dirty()** (1 connections) — `components/note-save-queue.ts`
+- **.flush()** (1 connections) — `components/note-save-queue.ts`
+- **.update()** (1 connections) — `components/note-save-queue.ts`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `components/note-save-queue.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

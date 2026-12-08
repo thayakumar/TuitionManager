@@ -1,6 +1,6 @@
 # MCP Server & Scoped Agent Context
 
-> 17 nodes
+> 16 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **validatePrincipal()** (6 connections) — `lib/mcp/auth.ts`
 - **requireScope()** (5 connections) — `lib/mcp/auth.ts`
 - **AgentPrincipal** (4 connections) — `lib/mcp/auth.ts`
-- **agentAdminAuthorized()** (4 connections) — `lib/agent-context.ts`
 - **withAgentAdmin()** (3 connections) — `lib/agent-context.ts`
 - **catalog()** (3 connections) — `lib/mcp/catalog.ts`
 - **failure()** (3 connections) — `lib/mcp/server.ts`
@@ -27,15 +26,15 @@
 - [Community 78](Community_78.md) (10 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
 - [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (4 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (2 shared connections)
+- [Community 82](Community_82.md) (2 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (2 shared connections)
 - [Community 98](Community_98.md) (2 shared connections)
-- [Community 82](Community_82.md) (1 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 116](Community_116.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
+- [Community 5](Community_5.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Concurrent State Stress Tests](Concurrent_State_Stress_Tests.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +46,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 57 (98%)
+- EXTRACTED: 55 (98%)
 - INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 

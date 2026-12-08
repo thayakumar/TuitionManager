@@ -1,47 +1,44 @@
 # Community 87
 
-> 11 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **TuitionHub Project Architecture & Policy Guide (CLAUDE.md)** (23 connections) — `CLAUDE.md`
-- **TuitionHub Business Domain Glossary** (6 connections) — `GLOSSARY.md`
-- **23 Nov 2026 Deep-Module Architecture Refactor** (4 connections) — `docs/ARCHITECTURE-REFACTOR.md`
-- **Attendance States and Lesson-Month Billing Rules** (4 connections) — `CLAUDE.md`
-- **Invoice-Eligible and Billable Lesson** (3 connections) — `GLOSSARY.md`
-- **Submitted Work and Gradable Current Submission** (3 connections) — `GLOSSARY.md`
-- **Turso-Compatible Schema Version and Serialized Write Strategy** (3 connections) — `CLAUDE.md`
-- **Submission Current Projection and Immutable Attempt Lineage** (3 connections) — `CLAUDE.md`
-- **Managed Attachment Transfer** (2 connections) — `GLOSSARY.md`
-- **Malaysia-Time Billing Month** (2 connections) — `GLOSSARY.md`
-- **Revocable Guardian Parent Link** (2 connections) — `GLOSSARY.md`
+- **rich-text.ts** (21 connections) — `lib/rich-text.ts`
+- **sanitizeRichText()** (16 connections) — `lib/rich-text.ts`
+- **escapeRichText()** (7 connections) — `lib/rich-text.ts`
+- **richTextHtml()** (7 connections) — `lib/rich-text.ts`
+- **isRichText()** (6 connections) — `lib/rich-text.ts`
+- **editorHtml()** (5 connections) — `components/rich-text-editor.tsx`
+- **autoLinkText()** (4 connections) — `lib/rich-text.ts`
+- **autoLinkHtml()** (3 connections) — `lib/rich-text.ts`
+- **safeInlineImage()** (2 connections) — `lib/rich-text.ts`
+- **trimUrlPunctuation()** (2 connections) — `lib/rich-text.ts`
 
 ## Relationships
 
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (6 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (1 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
-- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (7 shared connections)
+- [Community 6](Community_6.md) (5 shared connections)
+- [Community 56](Community_56.md) (5 shared connections)
+- [Community 46](Community_46.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (3 shared connections)
+- [Community 23](Community_23.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 95](Community_95.md) (1 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `CLAUDE.md`
-- `GLOSSARY.md`
-- `docs/ARCHITECTURE-REFACTOR.md`
+- `components/rich-text-editor.tsx`
+- `lib/rich-text.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 35 (81%)
-- INFERRED: 7 (16%)
-- AMBIGUOUS: 1 (2%)
+- EXTRACTED: 53 (100%)
+- INFERRED: 0 (0%)
+- AMBIGUOUS: 0 (0%)
 
 ---
 

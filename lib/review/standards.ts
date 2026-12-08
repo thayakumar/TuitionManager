@@ -1771,6 +1771,557 @@ export const FORM4_STANDARDS: Record<string, LearningStandard> = {
   },
 };
 
+/**
+ * Authoritative KSSM Tingkatan 5 Sains Komputer Standard Pembelajaran mapping
+ * for every checkpoint and boss station (59 checkpoints across Bab 1, Bab 2, Bab 3).
+ */
+export const FORM5_STANDARDS: Record<string, LearningStandard> = {
+  // Bab 1.1 Komputer dan Impak
+  "f5-1.1.1": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.1 Menganalisis kesan inovasi dalam pengkomputeran.",
+    standardPembelajaranEn:
+      "1.1.1 Analyse the positive impacts (networking, storage, operating systems, online systems) and negative impacts (cybercrime against individuals/institutions and national security) of computing innovation.",
+    measuring:
+      "Classifying computing innovations and distinguishing individual/institutional cybercrimes (phishing, malware, DDoS) from national-security cyber threats.",
+  },
+  "f5-1.1.2": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.2 Mengenal pasti aktiviti tidak beretika dalam pengkomputeran.",
+    standardPembelajaranEn:
+      "1.1.2 Identify unethical activities in computing based on the 10 Computer Ethics Institute guidelines and 7 core ethical components.",
+    measuring:
+      "Evaluating real-world digital actions against the 10 computer ethics guidelines (privacy, intellectual property, false witness, social impact).",
+  },
+  "f5-1.1.3": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.3 Menjelaskan keperluan keselamatan data dalam rangkaian komputer dan langkah keselamatan (encrypted email, double verification, password).",
+    standardPembelajaranEn:
+      "1.1.3 Explain the need for network data security and protective measures (encrypted email, double verification, strong 8–12 character passwords, biometrics).",
+    measuring:
+      "Matching network threats (e.g. public Wi-Fi interception) to encrypted email tools, two-factor verification, strong password design, and biometric authentication.",
+  },
+  "f5-1.1.4": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.4 Melaksanakan penyulitan (encryption) dan nyahsulit (decryption) data menggunakan Caesar Cipher.",
+    standardPembelajaranEn:
+      "1.1.4 Perform data encryption and decryption using Caesar Cipher (`E_n(x) = (x + n) mod 26`) and distinguish symmetric vs asymmetric encryption.",
+    measuring:
+      "Encrypting plaintext (`+ n mod 26`) and decrypting ciphertext (`- n mod 26`) accurately with wrap-around across A–Z.",
+  },
+  "f5-1.1.5": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.5 Membincangkan implikasi sosial berkaitan penggodaman dan cetak rompak perisian.",
+    standardPembelajaranEn:
+      "1.1.5 Discuss the social and economic implications of hacking and software piracy.",
+    measuring:
+      "Tracing how piracy and hacking harm creative/software industries, reduce authentic R&D output, erode investor confidence, cause unemployment, and reduce tax revenue.",
+  },
+  "f5-1.1.6": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.6 Mengkaji undang-undang siber antara negara.",
+    standardPembelajaranEn:
+      "1.1.6 Examine Malaysian cyber laws (1997–2010 Acts, MSC Bill of Guarantees, SKMM, CSM) and compare cyber-law policies across countries (USA, China, Saudi Arabia, Malaysia).",
+    measuring:
+      "Matching Malaysian Cyber Acts by scope/year and comparing cross-country policies on social media censorship, free speech, obscenity, and online gambling.",
+  },
+  "f5-1.1.7": {
+    standardKandungan: "1.1 Komputer dan Impak",
+    standardPembelajaranMs:
+      "1.1.7 Mengkaji kerjaya yang berkaitan dengan bidang pengkomputeran masa hadapan.",
+    standardPembelajaranEn:
+      "1.1.7 Explore future-oriented computing careers, specialisations, and required competencies.",
+    measuring:
+      "Matching computing career roles (cybersecurity, software engineering, network/cloud architecture, data/database specialists) to responsibilities.",
+  },
+  "f5-1.1": {
+    standardKandungan: "1.1 Komputer dan Impak (Mastery)",
+    standardPembelajaranMs:
+      "1.1.1 – 1.1.7 Penguasaan menyeluruh kesan inovasi, etika pengkomputeran, keselamatan rangkaian, Caesar Cipher, implikasi cetak rompak, undang-undang siber dan kerjaya.",
+    standardPembelajaranEn:
+      "1.1.1 – 1.1.7 Integrated mastery of computing impact, ethics, network security, Caesar Cipher, cyber laws, and computing careers.",
+    measuring:
+      "Synthesising cybersecurity defences, Caesar Cipher math, Malaysian/international cyber laws, and ethical judgement.",
+  },
+
+  // Bab 1.2 Seni Bina Komputer
+  "f5-1.2.1": {
+    standardKandungan: "1.2 Seni Bina Komputer",
+    standardPembelajaranMs:
+      "1.2.1 Menjelaskan kitaran capai-nyahkod-laksana (FDE – Fetch, Decode, Execute Cycle).",
+    standardPembelajaranEn:
+      "1.2.1 Explain the machine Fetch-Decode-Execute (Capai-Nyahkod-Laksana) cycle between main memory and CPU components.",
+    measuring:
+      "Sequencing instruction fetch from RAM, decoding by the Control Unit (CU), execution by the ALU, and storing results.",
+  },
+  "f5-1.2.2": {
+    standardKandungan: "1.2 Seni Bina Komputer",
+    standardPembelajaranMs:
+      "1.2.2 Menerangkan konsep asas seni bina (Von Neumann) – Unit kawalan, ALU (Arithmetic Logic Unit), register, clock, address bus dan data bus.",
+    standardPembelajaranEn:
+      "1.2.2 Explain core Von Neumann architecture components: Control Unit, ALU, Registers, Clock, Address Bus, Data Bus, and Control Bus.",
+    measuring:
+      "Matching CPU internal units (CU, ALU, registers, clock) and system buses (address, data, control) to their exact directional data/signal roles.",
+  },
+  "f5-1.2.3": {
+    standardKandungan: "1.2 Seni Bina Komputer",
+    standardPembelajaranMs:
+      "1.2.3 Mengkaji perbezaan pemproses (processor) linear dan pemproses semasa.",
+    standardPembelajaranEn:
+      "1.2.3 Compare linear single-pipeline processors with modern multi-core/pipelined processors.",
+    measuring:
+      "Distinguishing sequential one-instruction-at-a-time execution from parallel pipelined/multi-core instruction throughput.",
+  },
+  "f5-1.2.4": {
+    standardKandungan: "1.2 Seni Bina Komputer",
+    standardPembelajaranMs:
+      "1.2.4 Membincangkan penterjemah pelbagai aras bahasa pengaturcaraan.",
+    standardPembelajaranEn:
+      "1.2.4 Compare low-level (machine, assembly) and high-level programming languages and their translators (Assembler/Penghimpun, Compiler/Pengkompil, Interpreter/Pentafsir).",
+    measuring:
+      "Classifying language levels (mnemonics like MOVE/DIV vs binary vs structured/OOP) and distinguishing whole-program compilation from line-by-line interpretation.",
+  },
+  "f5-1.2.5": {
+    standardKandungan: "1.2 Seni Bina Komputer",
+    standardPembelajaranMs:
+      "1.2.5 Merumuskan perlaksanaan atur cara dalam sebuah pemproses.",
+    standardPembelajaranEn:
+      "1.2.5 Summarise end-to-end program translation and execution inside a processor.",
+    measuring:
+      "Ordering the complete journey from high-level source code translation into machine code through RAM loading and FDE execution cycles.",
+  },
+  "f5-1.2": {
+    standardKandungan: "1.2 Seni Bina Komputer (Mastery)",
+    standardPembelajaranMs:
+      "1.2.1 – 1.2.5 Penguasaan menyeluruh kitaran FDE, seni bina Von Neumann, pemproses linear vs semasa serta penterjemah bahasa pengaturcaraan.",
+    standardPembelajaranEn:
+      "1.2.1 – 1.2.5 Integrated mastery of the FDE machine cycle, Von Neumann architecture, processor designs, and language translators.",
+    measuring:
+      "Synthesising CPU/bus interactions, linear vs modern processor pipelines, and assembler/compiler/interpreter workflows.",
+  },
+
+  // Bab 1.3 Get Logik
+  "f5-1.3.1": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.1 Menerangkan get logik sebagai binaan asas litar bersepadu.",
+    standardPembelajaranEn:
+      "1.3.1 Explain logic gates as the building blocks of Integrated Circuits (IC components, physical structure, and SSI-to-GSI evolution).",
+    measuring:
+      "Matching IC electronic/physical components (transistor, resistor, diode, capacitor, silicon die, gold wire, pins) and SSI/MSI/LSI/VLSI/ULSI/GSI gate densities.",
+  },
+  "f5-1.3.2": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.2 Menyenaraikan dan melukis simbol get logik berikut: (i) Get logik asas (TAK, DAN, ATAU) (ii) Kombinasi get logik (TAK DAN, TAK ATAU, XATAU, XTAKATAU).",
+    standardPembelajaranEn:
+      "1.3.2 Identify IEEE/ANSI symbols and gate compositions for basic gates (NOT, AND, OR) and combinational gates (NAND, NOR, XOR, XNOR).",
+    measuring:
+      "Distinguishing basic vs combinational IEEE/ANSI gate shapes, inversion bubbles, exclusive input arcs, and single-input NOT rules.",
+  },
+  "f5-1.3.3": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.3 Membina jadual kebenaran dan ungkapan Boolean bagi menerangkan tindakan get logik berikut: (i) Get logik asas (TAK, DAN, ATAU) (ii) Kombinasi get logik (TAK DAN, TAK ATAU, XATAU, XTAKATAU).",
+    standardPembelajaranEn:
+      "1.3.3 Construct truth tables (`2^n` input rows) and Boolean expressions for all 7 basic and combinational logic gates.",
+    measuring:
+      "Computing `2^n` row counts and evaluating exact binary outputs and Boolean expressions across TAK, DAN, ATAU, TAK DAN, TAK ATAU, XATAU, and XTAKATAU.",
+  },
+  "f5-1.3.4": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.4 Membina jadual kebenaran bagi satu litar logik gabungan yang mempunyai dua input.",
+    standardPembelajaranEn:
+      "1.3.4 Construct truth tables for two-input combinational logic circuits by tracing intermediate gate outputs.",
+    measuring:
+      "Tracing intermediate signals (`P`, `Q`) and completing full 4-row truth tables for multi-gate 2-input circuits.",
+  },
+  "f5-1.3.5": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.5 Membina ungkapan Boolean bagi satu litar logik gabungan yang mempunyai dua input.",
+    standardPembelajaranEn:
+      "1.3.5 Derive complete Boolean expressions step-by-step from two-input combinational logic circuits.",
+    measuring:
+      "Writing accurate parenthesised and complemented Boolean expressions (`A.B' + A`, `(A.B)'`, `A'.B'`) from gate diagrams.",
+  },
+  "f5-1.3.6": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.6 Menghasilkan litar get logik dan jadual kebenaran berdasarkan pernyataan logik.",
+    standardPembelajaranEn:
+      "1.3.6 Construct logic gate circuits and truth tables from logical statements or Boolean expressions.",
+    measuring:
+      "Translating verbal logical conditions (including `A = 0 → A'`) into Boolean terms, gate counts, and verified truth tables.",
+  },
+  "f5-1.3.7": {
+    standardKandungan: "1.3 Get Logik",
+    standardPembelajaranMs:
+      "1.3.7 Menghasilkan litar get logik dengan jadual kebenaran dan ungkapan Boolean yang lengkap dalam menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "1.3.7 Design complete logic circuits, Boolean expressions, and truth tables to solve real-world control problems (alarms, traffic lights).",
+    measuring:
+      "Converting 2- and 3-input real-world control scenarios into Boolean expressions, equivalent simplified gates, and truth tables.",
+  },
+  "f5-1.3": {
+    standardKandungan: "1.3 Get Logik (Mastery)",
+    standardPembelajaranMs:
+      "1.3.1 – 1.3.7 Penguasaan menyeluruh litar bersepadu, simbol 7 get logik, jadual kebenaran, ungkapan Boolean dan penyelesaian masalah litar logik.",
+    standardPembelajaranEn:
+      "1.3.1 – 1.3.7 Integrated mastery of IC evolution, logic gate symbols, truth tables, Boolean algebra, and real-world digital circuit design.",
+    measuring:
+      "End-to-end fluency across IC hardware, 7 logic gates, multi-stage circuit tracing, Boolean derivation, and control-system design.",
+  },
+
+  // Bab 2.1 Bahasa Pertanyaan Berstruktur: SQL
+  "f5-2.1.1": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.1 Melakar ERD (Entity Relationship Diagram) bagi permasalahan yang diberikan.",
+    standardPembelajaranEn:
+      "2.1.1 Sketch complete Entity Relationship Diagrams (entities, attributes, primary keys, relationship diamonds, cardinalities) for problem scenarios.",
+    measuring:
+      "Extracting entities, key/non-key attributes, relationships, and `1:1`/`1:M`/`M:N` cardinalities from problem statements.",
+  },
+  "f5-2.1.2": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.2 Menghasilkan skema hubungan yang ternormal (normalize) daripada permasalahan yang diberikan.",
+    standardPembelajaranEn:
+      "2.1.2 Produce `3NF` normalised relational schemas (`0NF → 1NF → 2NF → 3NF`) from unnormalised problem tables.",
+    measuring:
+      "Decomposing unnormalised tables through `1NF`, `2NF` (removing partial dependencies), and `3NF` (removing transitive dependencies).",
+  },
+  "f5-2.1.3": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.3 Membina pangkalan data hubungan menggunakan SQL: Table.",
+    standardPembelajaranEn:
+      "2.1.3 Build relational databases and tables using SQL DDL (`CREATE DATABASE`, `CREATE TABLE`, data types, `PRIMARY KEY`, `FOREIGN KEY`, `ALTER`, `DROP`).",
+    measuring:
+      "Writing valid MySQL/SQL `CREATE DATABASE` and `CREATE TABLE` statements with `VARCHAR`, `INT`, `DECIMAL`, `DATE`, `NOT NULL`, `PRIMARY KEY`, and `FOREIGN KEY REFERENCES`.",
+  },
+  "f5-2.1.4": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.4 Menggunakan SQL untuk memanipulasi data seperti sisip/tambah, padam dan kemas kini.",
+    standardPembelajaranEn:
+      "2.1.4 Use SQL DML statements (`INSERT INTO ... VALUES`, `UPDATE ... SET ... WHERE`, `DELETE FROM ... WHERE`) to manipulate table records.",
+    measuring:
+      "Authoring accurate `INSERT INTO`, `UPDATE`, and `DELETE` SQL commands without omitting critical `WHERE` clauses.",
+  },
+  "f5-2.1.5": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.5 Menggunakan SQL SELECT untuk mendapatkan data semula dengan menggunakan GROUP BY dan ORDER BY.",
+    standardPembelajaranEn:
+      "2.1.5 Retrieve and organise relational data using `SELECT ... FROM ... WHERE ... GROUP BY ... ORDER BY ... ASC/DESC` (including multi-table joins).",
+    measuring:
+      "Ordering SQL clauses (`SELECT` → `FROM` → `WHERE` → `GROUP BY` → `ORDER BY`) and tracing grouped/sorted query results.",
+  },
+  "f5-2.1.6": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.6 Menggunakan fungsi AVG, SUM, MAX, MIN dan COUNT.",
+    standardPembelajaranEn:
+      "2.1.6 Apply SQL aggregate functions (`AVG`, `SUM`, `MAX`, `MIN`, `COUNT`) to summarise relational datasets.",
+    measuring:
+      "Computing exact numerical outputs of `COUNT`, `SUM`, `AVG`, `MAX`, and `MIN` queries (with and without `WHERE` / `GROUP BY`).",
+  },
+  "f5-2.1.7": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL",
+    standardPembelajaranMs:
+      "2.1.7 Membina pangkalan data hubungan dengan menggunakan SQL bagi menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "2.1.7 Build and query a complete relational database in SQL from problem analysis and `3NF` design to DDL, DML, and reporting queries.",
+    measuring:
+      "Sequencing full SQL database solutions (ERD → 3NF → parent-first `CREATE TABLE` & `INSERT` → multi-table/aggregate `SELECT`).",
+  },
+  "f5-2.1": {
+    standardKandungan: "2.1 Bahasa Pertanyaan Berstruktur: SQL (Mastery)",
+    standardPembelajaranMs:
+      "2.1.1 – 2.1.7 Penguasaan menyeluruh ERD, penormalan 3NF, SQL DDL (`CREATE TABLE`), DML (`INSERT`/`UPDATE`/`DELETE`), `GROUP BY`/`ORDER BY` dan fungsi agregat.",
+    standardPembelajaranEn:
+      "2.1.1 – 2.1.7 Integrated mastery of ERD, `3NF` normalisation, SQL table creation, data manipulation, `GROUP BY`/`ORDER BY`, and aggregate functions.",
+    measuring:
+      "End-to-end relational SQL engineering across schema normalisation, DDL constraints, DML safety, joins, grouping, and aggregates.",
+  },
+
+  // Bab 3.1 Bahasa Penskripan Klien (JavaScript)
+  "f5-3.1.1": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.1 Menerangkan keperluan Bahasa Penskripan Klien dalam laman web.",
+    standardPembelajaranEn:
+      "3.1.1 Explain the role and need for client-side scripting (JavaScript `<script>`) alongside HTML structure and CSS presentation.",
+    measuring:
+      "Distinguishing browser-executed JavaScript interactivity and immediate input checks from HTML markup, CSS styling, and server processing.",
+  },
+  "f5-3.1.2": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.2 Menterjemah atur cara mudah yang diberi daripada Bahasa Penskripan Klien kepada carta alir (bubble sort, selection sort, binary search, max/min/mean, count, queue).",
+    standardPembelajaranEn:
+      "3.1.2 Translate client-side JavaScript programs into flowcharts for bubble sort, selection sort, binary search, max/min/mean, count, and queue.",
+    measuring:
+      "Mapping JavaScript loops, swap/comparison blocks, midpoint searches, accumulators, and FIFO queue operations to ordered flowchart steps.",
+  },
+  "f5-3.1.3": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.3 Menggunakan pemalar, pemboleh ubah dan jenis data yang berlainan dalam atur cara untuk melaksanakan bubble sort, selection sort, binary search, max/min/mean, count, queue.",
+    standardPembelajaranEn:
+      "3.1.3 Use constants (`const`), variables (`var`), and data types in JavaScript implementations of sort, search, max/min/mean, count, and queue (`push`/`shift`/`unshift`/`pop`).",
+    measuring:
+      "Tracing variable mutations, pass outputs, and array queue states across JavaScript algorithm implementations.",
+  },
+  "f5-3.1.4": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.4 Menggunakan struktur kawalan (jujukan, pilihan, ulangan) dalam atur cara.",
+    standardPembelajaranEn:
+      "3.1.4 Use sequential, selection (`if-else`, `switch-case`), and repetition (`for`, `while`, `do-while`) control structures in JavaScript.",
+    measuring:
+      "Tracing JavaScript conditional branches, loop counters, and `document.write()` outputs accurately.",
+  },
+  "f5-3.1.5": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.5 Menerangkan kelebihan standard library kepada pengatur cara.",
+    standardPembelajaranEn:
+      "3.1.5 Explain the advantages of using standard libraries (reusability, time savings, tested reliability, shorter/modular code).",
+    measuring:
+      "Identifying authentic software-engineering benefits of JavaScript standard library objects vs misconceptions.",
+  },
+  "f5-3.1.6": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.6 Menggunakan standard library dalam atur cara.",
+    standardPembelajaranEn:
+      "3.1.6 Apply JavaScript standard library objects and methods (`Math`, `Date`, `String`, `Number`, `Array`, `window`) in programs.",
+    measuring:
+      "Writing and tracing `Math.sqrt`/`pow`/`round`/`random`, `Date()`, string/array methods, and browser dialog calls.",
+  },
+  "f5-3.1.7": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.7 Meringkaskan atur cara dengan menggunakan: (i) procedure (ii) function.",
+    standardPembelajaranEn:
+      "3.1.7 Modularise JavaScript programs using `procedure` (`function` without `return`) and `function` (`function` returning a value via `return`).",
+    measuring:
+      "Distinguishing value-returning JavaScript functions from action-performing procedures, parameters, and arguments.",
+  },
+  "f5-3.1.8": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.8 Membina atur cara yang melibatkan penggunaan tatasusunan (array).",
+    standardPembelajaranEn:
+      "3.1.8 Build and trace JavaScript programs declaring, indexing (`0..length-1`), and iterating over arrays.",
+    measuring:
+      "Tracing 0-indexed JavaScript arrays, `.length`, element updates, and loop-based array aggregations.",
+  },
+  "f5-3.1.9": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien",
+    standardPembelajaranMs:
+      "3.1.9 Menghasilkan atur cara interaktif yang mengandungi pengisytiharan data, struktur kawalan, procedure dan function serta tatasusunan.",
+    standardPembelajaranEn:
+      "3.1.9 Build interactive HTML + JavaScript programs combining `<form>` inputs, events (`onclick`), control structures, subprograms, and arrays.",
+    measuring:
+      "Connecting DOM/form reads (`document.getElementById(...).value`), event handlers, functions/procedures, and array processing.",
+  },
+  "f5-3.1": {
+    standardKandungan: "3.1 Bahasa Penskripan Klien (Mastery)",
+    standardPembelajaranMs:
+      "3.1.1 – 3.1.9 Penguasaan menyeluruh JavaScript merangkumi algoritma sort/search/queue, struktur kawalan, standard library, function/procedure dan tatasusunan interaktif.",
+    standardPembelajaranEn:
+      "3.1.1 – 3.1.9 Integrated mastery of client-side JavaScript algorithms, control structures, standard libraries, subprograms, arrays, and interactive forms.",
+    measuring:
+      "Synthesising JavaScript algorithm tracing, `Math`/`Date`/`Array` methods, modular functions, and DOM event interactivity.",
+  },
+
+  // Bab 3.2 Bahasa Penskripan Pelayan (PHP & MySQL)
+  "f5-3.2.1": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.1 Menjelaskan fungsi laman web sebagai penghubung antara pengguna dengan sistem dalam rangkaian.",
+    standardPembelajaranEn:
+      "3.2.1 Explain how web pages connect users to networked server/database systems (static vs dynamic web pages, client-server request/response cycle).",
+    measuring:
+      "Distinguishing static client-rendered pages from dynamic server-side PHP/database request-response workflows.",
+  },
+  "f5-3.2.2": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.2 Menghasilkan dan menyimpan data dalam fail teks (.txt).",
+    standardPembelajaranEn:
+      "3.2.2 Create and write data to `.txt` files in PHP using `fopen()` (`w`/`a`), `fwrite()`/`fputs()`, and `fclose()`.",
+    measuring:
+      "Writing PHP file-output scripts and distinguishing overwrite mode `'w'` from append mode `'a'`.",
+  },
+  "f5-3.2.3": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.3 Menggunakan bahasa penskripan pelayan untuk membina laman web yang unik bagi setiap pengguna.",
+    standardPembelajaranEn:
+      "3.2.3 Use PHP superglobals (`$_POST`, `$_GET`, `$_SESSION` with `session_start()`, `$_COOKIE`) to personalise pages per user.",
+    measuring:
+      "Tracing PHP variables (`$nama`), string concatenation (`.`), `$_POST`/`$_GET` form payloads, and `$_SESSION` state across pages.",
+  },
+  "f5-3.2.4": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.4 Menggunakan data yang diimport daripada fail teks untuk menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "3.2.4 Read and parse imported `.txt` data in PHP using `fopen(..., 'r')`, `fgets()`, `feof()`, `file()`, and `explode()`.",
+    measuring:
+      "Completing PHP file-reading loops (`while (!feof($f))`) and splitting delimited lines with `explode()`.",
+  },
+  "f5-3.2.5": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.5 Menggunakan data yang diimport daripada fail pangkalan data untuk menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "3.2.5 Connect to MySQL (`mysqli_connect`) and process imported database records (`mysqli_query`, `mysqli_fetch_array`/`assoc`, CSV/SQL import).",
+    measuring:
+      "Writing `mysqli_connect(host, user, pass, db)` and iterating over query result sets in PHP.",
+  },
+  "f5-3.2.6": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.6 Melakukan pengesahsahihan (validation) pada data input daripada pengguna.",
+    standardPembelajaranEn:
+      "3.2.6 Validate user input in PHP (`empty()`, `isset()`, `is_numeric()`, `strlen()`, pattern/format checks) before processing or storing.",
+    measuring:
+      "Debugging missing/inverted PHP validation checks that allow blank fields, wrong lengths, or non-numeric data into the database.",
+  },
+  "f5-3.2.7": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.7 Membina (create), mengemas kini (update), membuat sandaran (backup) dan memulihkan (restore) pangkalan data.",
+    standardPembelajaranEn:
+      "3.2.7 Create, update, back up (`Export .sql`), and restore (`Import .sql`) MySQL databases via phpMyAdmin and PHP/SQL.",
+    measuring:
+      "Ordering database creation, record updating, `.sql` backup export, and `.sql` disaster-recovery import procedures.",
+  },
+  "f5-3.2.8": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.8 Melaksanakan beberapa bentuk pertanyaan (query) pangkalan data.",
+    standardPembelajaranEn:
+      "3.2.8 Execute filtered and keyword-search (`SELECT ... WHERE ... LIKE '%...%'`) database queries from PHP.",
+    measuring:
+      "Writing `mysqli_query($con, \"SELECT ...\")` search/filter queries and rendering result rows into HTML tables.",
+  },
+  "f5-3.2.9": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.9 Membina daftar (sign up) dan log masuk (login) pada laman web.",
+    standardPembelajaranEn:
+      "3.2.9 Build user registration (`INSERT INTO`) and login verification (`SELECT` + `mysqli_num_rows`) workflows in PHP & MySQL.",
+    measuring:
+      "Sequencing form submission, database connection, duplicate/credential checking, session creation, and page redirection.",
+  },
+  "f5-3.2.10": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan",
+    standardPembelajaranMs:
+      "3.2.10 Menghasilkan atur cara yang dapat mengesahkan pengguna dan mengemas kini data dalam pangkalan data.",
+    standardPembelajaranEn:
+      "3.2.10 Authenticate logged-in users via PHP sessions and safely execute `UPDATE ... SET ... WHERE` database updates.",
+    measuring:
+      "Catching missing `session_start()`, unguarded unauthorized access, SQL quote/column typos, and missing `WHERE` clauses in PHP update scripts.",
+  },
+  "f5-3.2": {
+    standardKandungan: "3.2 Bahasa Penskripan Pelayan (Mastery)",
+    standardPembelajaranMs:
+      "3.2.1 – 3.2.10 Penguasaan menyeluruh PHP & MySQL merangkumi fail teks, sesi pengguna, pengesahsahihan input, sandaran/pemulihan, pendaftaran/log masuk dan kemas kini data.",
+    standardPembelajaranEn:
+      "3.2.1 – 3.2.10 Integrated mastery of server-side PHP file I/O, sessions, validation, MySQL backup/restore, authentication, and CRUD queries.",
+    measuring:
+      "Synthesising end-to-end PHP + MySQL server scripting, input validation, session security, and database operations.",
+  },
+
+  // Bab 3.3 Laman Web Interaktif
+  "f5-3.3.1": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.1 Mengkaji dan merumus prinsip reka bentuk laman web dari sudut kesesuaian pengguna dan tujuan laman web.",
+    standardPembelajaranEn:
+      "3.3.1 Evaluate and apply web design principles (user suitability, site purpose, navigation, typography, colour contrast, visual balance).",
+    measuring:
+      "Classifying effective vs poor web design choices across target audience, navigation clarity, typography, and colour harmony.",
+  },
+  "f5-3.3.2": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.2 Mereka bentuk kerangka aplikasi yang akan dibangunkan.",
+    standardPembelajaranEn:
+      "3.3.2 Design web application navigation structures (hierarchical, linear, network/web) and wireframe/storyboard layouts.",
+    measuring:
+      "Ordering web framework planning steps and matching site structures to user navigation flows.",
+  },
+  "f5-3.3.3": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.3 Membina laman web mudah dengan menggunakan Hypertext Markup Language (HTML) yang mengandungi frame, header, paragraph dan image.",
+    standardPembelajaranEn:
+      "3.3.3 Build web pages in HTML using `frameset`/`frame`/`iframe`, headings (`<h1>`–`<h6>`), paragraphs (`<p>`), images (`<img src>`), links, and tables.",
+    measuring:
+      "Completing valid HTML tags and attributes (`src`, `href`, `cols`/`rows`, `<h1>`, `<p>`) accurately.",
+  },
+  "f5-3.3.4": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.4 Menggunakan Cascading Style Sheets (CSS) untuk menggayakan text, font, background, tables, borders dan position.",
+    standardPembelajaranEn:
+      "3.3.4 Style web elements using inline, internal/embedded, and external CSS across text, font, background, tables, borders, and positioning.",
+    measuring:
+      "Matching CSS properties (`font-family`, `background-color`, `border`, `text-align`, `position`) and selector/inclusion methods (`<link rel=\"stylesheet\">`, `<style>`, `style=\"...\"`).",
+  },
+  "f5-3.3.5": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.5 Menggunakan bahasa penskripan klien untuk membina laman web pengguna yang interaktif mengandungi fitur berikut: (i) Pengesahan data (ii) Butang pilihan (iii) Kotak popup.",
+    standardPembelajaranEn:
+      "3.3.5 Build interactive client-side web features in HTML/JavaScript: form data validation, choice controls (`radio`, `checkbox`, `select`), and popup boxes (`alert`, `confirm`, `prompt`).",
+    measuring:
+      "Writing JavaScript form validation (`onsubmit`), radio/select handlers, and distinguishing `alert()`, `confirm()`, and `prompt()` return values.",
+  },
+  "f5-3.3.6": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.6 Menggunakan bahasa penskripan pelayan untuk membina laman web yang boleh mencapai dan mengemas kini data dalam pangkalan data.",
+    standardPembelajaranEn:
+      "3.3.6 Build server-side PHP web pages that retrieve, display, edit (`Kemaskini.php`), and delete (`Padam.php`) records in a MySQL database.",
+    measuring:
+      "Assembling multi-page PHP CRUD flows passing record primary keys via URL/form parameters to load and `UPDATE`/`DELETE` target rows.",
+  },
+  "f5-3.3.7": {
+    standardKandungan: "3.3 Laman Web Interaktif",
+    standardPembelajaranMs:
+      "3.3.7 Menghasilkan sebuah laman web interaktif untuk kegunaan pengguna dan pentadbir sistem bagi menyelesaikan masalah.",
+    standardPembelajaranEn:
+      "3.3.7 Produce a complete role-based interactive web application serving both regular users and system administrators.",
+    measuring:
+      "Ordering full-stack web system architecture (role-based login → user vs admin modules → HTML/CSS/JS front-end + PHP/MySQL back-end + logout).",
+  },
+  "f5-3.3": {
+    standardKandungan: "3.3 Laman Web Interaktif (Mastery)",
+    standardPembelajaranMs:
+      "3.3.1 – 3.3.7 Penguasaan menyeluruh reka bentuk laman web, HTML, CSS, interaktiviti JavaScript (pengesahan/butang pilihan/popup) serta sistem web PHP & MySQL pengguna/pentadbir.",
+    standardPembelajaranEn:
+      "3.3.1 – 3.3.7 Integrated mastery of web design principles, wireframing, HTML, CSS, interactive JavaScript widgets/popups, and full-stack PHP/MySQL applications.",
+    measuring:
+      "Synthesising HTML markup, CSS styling, client-side validation/popups, and role-based PHP/MySQL CRUD workflows.",
+  },
+};
+
 export const SKILL_DESCRIPTIONS: Record<Skill, string> = {
   recall: "Recall — Retrieve exact terminology, symbol, or rule from memory",
   understand: "Understand — Classify concepts, compare formats, or explain why a rule holds",
@@ -1785,7 +2336,8 @@ export function standardForCheckpoint(cp: Checkpoint): LearningStandard {
     FORM1_STANDARDS[cp.id] ??
     FORM2_STANDARDS[cp.id] ??
     FORM3_STANDARDS[cp.id] ??
-    FORM4_STANDARDS[cp.id] ?? {
+    FORM4_STANDARDS[cp.id] ??
+    FORM5_STANDARDS[cp.id] ?? {
       standardKandungan: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranMs: `${cp.code} ${cp.titleMs}`,
       standardPembelajaranEn: `${cp.code} ${cp.title}`,

@@ -3,9 +3,16 @@ import { form1 } from "./content/form1";
 import { form2 } from "./content/form2";
 import { form3 } from "./content/form3";
 import { form4 } from "./content/form4";
+import { form5 } from "./content/form5";
 
-/** Forms with authored content. Add form5 here as it is written. */
-const CURRICULA: Partial<Record<FormLevel, Curriculum>> = { 1: form1, 2: form2, 3: form3, 4: form4 };
+/** Authored KSSM Computer Science curricula across Forms 1–5 (ASK Tingkatan 1–3 & SK Tingkatan 4–5). */
+const CURRICULA: Partial<Record<FormLevel, Curriculum>> = {
+  1: form1,
+  2: form2,
+  3: form3,
+  4: form4,
+  5: form5,
+};
 
 /**
  * The student's form comes from their profile's level field ("Form 1",

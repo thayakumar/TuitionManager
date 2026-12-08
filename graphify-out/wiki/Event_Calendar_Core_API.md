@@ -37,9 +37,9 @@
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (30 shared connections)
 - [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (23 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (10 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (7 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (5 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 

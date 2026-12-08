@@ -1,6 +1,6 @@
 # Transactional Admin Server Actions
 
-> 34 nodes
+> 36 nodes
 
 ## Key Concepts
 
@@ -16,6 +16,7 @@
 - **patchClassAtomic()** (14 connections) — `lib/actions.ts`
 - **rejectRescheduleRequest()** (14 connections) — `lib/actions.ts`
 - **cancelClass()** (13 connections) — `lib/actions.ts`
+- **extendRecurrence()** (13 connections) — `lib/actions.ts`
 - **updateClass()** (13 connections) — `lib/actions.ts`
 - **deletePostAction()** (12 connections) — `lib/actions.ts`
 - **deleteTopic()** (12 connections) — `lib/actions.ts`
@@ -28,27 +29,27 @@
 - **stopRecurrence()** (11 connections) — `lib/actions.ts`
 - **updateStudentQuick()** (11 connections) — `lib/actions.ts`
 - **oneOf()** (11 connections) — `lib/domain/validation.ts`
-- **changed()** (9 connections) — `lib/actions.ts`
-- *... and 9 more nodes in this community*
+- *... and 11 more nodes in this community*
 
 ## Relationships
 
-- [Community 23](Community_23.md) (62 shared connections)
-- [Community 37](Community_37.md) (50 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (41 shared connections)
-- [Community 56](Community_56.md) (25 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (21 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (13 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (9 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (7 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
+- [Community 56](Community_56.md) (57 shared connections)
+- [Community 37](Community_37.md) (57 shared connections)
+- [Community 23](Community_23.md) (41 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (23 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (18 shared connections)
+- [Community 2](Community_2.md) (17 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (17 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (8 shared connections)
+- [Community 98](Community_98.md) (6 shared connections)
 - [Community 78](Community_78.md) (6 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Community 46](Community_46.md) (5 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (5 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
 
 ## Source Files
 
 - `components/classroom/topic-manager.tsx`
+- `components/recurrence-manager.tsx`
 - `components/reschedule-actions.tsx`
 - `lib/actions.ts`
 - `lib/db.ts`
@@ -56,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 401 (100%)
+- EXTRACTED: 412 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

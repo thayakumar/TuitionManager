@@ -1,56 +1,55 @@
 # Community 46
 
-> 22 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **document-library.tsx** (29 connections) — `components/document-library.tsx`
-- **topic-manager.tsx** (27 connections) — `components/classroom/topic-manager.tsx`
-- **DocumentLibrary()** (23 connections) — `components/document-library.tsx`
-- **TopicActions()** (17 connections) — `components/classroom/topic-manager.tsx`
-- **dropdown-menu.tsx** (17 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuContent** (7 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuItem** (7 connections) — `components/ui/dropdown-menu.tsx`
-- **actions()** (5 connections) — `components/document-library.tsx`
-- **components_ui_dropdown_menu_dropdownmenu** (3 connections)
-- **components_ui_dropdown_menu_dropdownmenutrigger** (3 connections)
-- **openDialog()** (2 connections) — `components/document-library.tsx`
-- **Student** (1 connections) — `components/document-library.tsx`
-- **start()** (1 connections) — `components/classroom/topic-manager.tsx`
-- **changeView()** (1 connections) — `components/document-library.tsx`
-- **fileIcon()** (1 connections) — `components/document-library.tsx`
-- **submit()** (1 connections) — `components/document-library.tsx`
-- **DropdownMenuShortcut()** (1 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuCheckboxItem** (1 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuRadioItem** (1 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuSeparator** (1 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuSubContent** (1 connections) — `components/ui/dropdown-menu.tsx`
-- **DropdownMenuSubTrigger** (1 connections) — `components/ui/dropdown-menu.tsx`
+- **classroom-tabs.tsx** (59 connections) — `components/classroom/classroom-tabs.tsx`
+- **ClassroomTabs()** (16 connections) — `components/classroom/classroom-tabs.tsx`
+- **ClassworkPanel()** (14 connections) — `components/classroom/classroom-tabs.tsx`
+- **ClassroomActions()** (11 connections) — `components/classroom-post-dialog.tsx`
+- **richTextPlainText()** (9 connections) — `lib/rich-text.ts`
+- **MovePostDialog()** (8 connections) — `components/classroom/classroom-tabs.tsx`
+- **Topic** (6 connections) — `lib/types.ts`
+- **StudentClassroomPage()** (6 connections) — `app/classroom/[studentId]/page.tsx`
+- **MovePostForm()** (5 connections) — `components/classroom/classroom-tabs.tsx`
+- **PostStatus()** (5 connections) — `components/classroom/classroom-tabs.tsx`
+- **move()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **SearchEmpty()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **PostType** (3 connections) — `lib/types.ts`
+- **ordered()** (3 connections) — `components/classroom/classroom-tabs.tsx`
+- **drop()** (2 connections) — `components/classroom/classroom-tabs.tsx`
+- **normalise()** (2 connections) — `components/classroom/classroom-tabs.tsx`
+- **components_ui_tabs_tabs** (2 connections)
+- **SubmissionInfo** (1 connections) — `components/classroom/classroom-tabs.tsx`
+- **POST_TYPE_CONFIG** (1 connections) — `components/classroom/classroom-tabs.tsx`
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (32 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (15 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (8 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (6 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (5 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (5 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
+- [Community 2](Community_2.md) (24 shared connections)
+- [Community 6](Community_6.md) (21 shared connections)
+- [Community 30](Community_30.md) (11 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (11 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (5 shared connections)
+- [Community 37](Community_37.md) (4 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
+- [Community 87](Community_87.md) (3 shared connections)
 - [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
 - [Community 81](Community_81.md) (2 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
 
 ## Source Files
 
-- `components/classroom/topic-manager.tsx`
-- `components/document-library.tsx`
-- `components/ui/dropdown-menu.tsx`
+- `app/classroom/[studentId]/page.tsx`
+- `components/classroom-post-dialog.tsx`
+- `components/classroom/classroom-tabs.tsx`
+- `lib/rich-text.ts`
+- `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 119 (100%)
+- EXTRACTED: 129 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

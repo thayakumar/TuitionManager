@@ -1,10 +1,10 @@
 # Teacher Guide A4 PDF Generator
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
-- **generate-teacher-guide-pdfs.cjs** (29 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **generate-teacher-guide-pdfs.cjs** (30 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **buildChapterHtml()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **esc()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **load()** (4 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
@@ -17,6 +17,7 @@
 - **{ form2 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ form3 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ form4 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
+- **{ form5 }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **formFilterArg** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **fs** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
 - **{ GAMES, PASS_PERCENT }** (1 connections) — `scripts/generate-teacher-guide-pdfs.cjs`
@@ -36,9 +37,9 @@
 
 ## Relationships
 
-- [Audit Regression Test Suite](Audit_Regression_Test_Suite.md) (2 shared connections)
+- [Community 48](Community_48.md) (2 shared connections)
 - [Community 75](Community_75.md) (2 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
 - [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

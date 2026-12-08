@@ -2,7 +2,7 @@
 
 > God node · 73 connections · `components/page-header.tsx`
 
-**Community:** [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md)
+**Community:** [Community 7](Community_7.md)
 
 ## Connections by Relation
 

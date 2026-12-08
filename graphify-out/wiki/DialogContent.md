@@ -2,7 +2,7 @@
 
 > God node · 60 connections · `components/ui/dialog.tsx`
 
-**Community:** [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md)
+**Community:** [Community 2](Community_2.md)
 
 ## Connections by Relation
 

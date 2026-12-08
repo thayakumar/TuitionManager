@@ -49,6 +49,7 @@ const { form1 } = load("lib/review/content/form1/index.ts");
 const { form2 } = load("lib/review/content/form2/index.ts");
 const { form3 } = load("lib/review/content/form3/index.ts");
 const { form4 } = load("lib/review/content/form4/index.ts");
+const { form5 } = load("lib/review/content/form5/index.ts");
 const { GAMES, PASS_PERCENT } = load("lib/review/games.ts");
 const {
   standardForCheckpoint,
@@ -455,7 +456,7 @@ const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
 
 const formFilterArg = process.argv.find((a) => a.startsWith("--form="));
 const formFilter = formFilterArg ? Number(formFilterArg.split("=")[1]) : null;
-const targetCurricula = [form1, form2, form3, form4].filter(
+const targetCurricula = [form1, form2, form3, form4, form5].filter(
   (c) => formFilter === null || c.form === formFilter,
 );
 

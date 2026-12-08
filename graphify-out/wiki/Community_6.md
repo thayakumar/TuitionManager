@@ -1,77 +1,73 @@
 # Community 6
 
-> 84 nodes
+> 55 nodes
 
 ## Key Concepts
 
-- **classroom-tabs.tsx** (59 connections) — `components/classroom/classroom-tabs.tsx`
 - **[studentId]/post/[postId]/page.tsx** (58 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
+- **fmtDateTime()** (55 connections) — `lib/format.ts`
+- **format.ts** (54 connections) — `lib/format.ts`
 - **classroom/post/[postId]/page.tsx** (39 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
 - **RichText()** (28 connections) — `components/rich-text.tsx`
-- **rich-text.ts** (21 connections) — `lib/rich-text.ts`
 - **AssignmentDetail()** (20 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
-- **AttachmentCard()** (19 connections) — `components/attachment-preview.tsx`
-- **classroom/[studentId]/page.tsx** (19 connections) — `app/classroom/[studentId]/page.tsx`
-- **attachment-preview.tsx** (19 connections) — `components/attachment-preview.tsx`
 - **rich-text.tsx** (19 connections) — `components/rich-text.tsx`
 - **submission-history.tsx** (18 connections) — `components/classroom/submission-history.tsx`
 - **StudentPostDetailPage()** (17 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
+- **Separator()** (17 connections) — `components/ui/separator.tsx`
+- **notes/page.tsx** (17 connections) — `app/portal/student/[studentId]/notes/page.tsx`
 - **submitted-work.ts** (17 connections) — `lib/submitted-work.ts`
-- **ClassroomTabs()** (16 connections) — `components/classroom/classroom-tabs.tsx`
-- **PostComments()** (15 connections) — `components/post-comments.tsx`
-- **ClassworkPanel()** (14 connections) — `components/classroom/classroom-tabs.tsx`
-- **[studentId]/classroom/page.tsx** (13 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
-- **ClassroomActions()** (11 connections) — `components/classroom-post-dialog.tsx`
-- **attachmentHref()** (11 connections) — `lib/attachment-url.ts`
 - **fmtShortDate()** (11 connections) — `lib/format.ts`
-- **attachment-url.ts** (11 connections) — `lib/attachment-url.ts`
+- **app/whiteboard/page.tsx** (11 connections) — `app/whiteboard/page.tsx`
+- **separator.tsx** (11 connections) — `components/ui/separator.tsx`
 - **PostContent()** (10 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
 - **AttemptWork()** (10 connections) — `components/classroom/submission-history.tsx`
-- **ImagePreviewDialog()** (9 connections) — `components/attachment-preview.tsx`
 - **AssignmentStatus()** (9 connections) — `components/classroom/assignment-status.tsx`
-- *... and 59 more nodes in this community*
+- **assignment-status.tsx** (9 connections) — `components/classroom/assignment-status.tsx`
+- **tabs.tsx** (9 connections) — `components/ui/tabs.tsx`
+- **PostDetailPage()** (8 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
+- **assignmentState()** (8 connections) — `components/classroom/assignment-status.tsx`
+- **GradesTab()** (8 connections) — `components/classroom/classroom-tabs.tsx`
+- **loadPostWork()** (8 connections) — `lib/submitted-work.ts`
+- **SubmissionHistory()** (7 connections) — `components/classroom/submission-history.tsx`
+- *... and 30 more nodes in this community*
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (50 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (37 shared connections)
-- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (30 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (28 shared connections)
-- [Community 26](Community_26.md) (18 shared connections)
-- [Community 23](Community_23.md) (17 shared connections)
-- [Community 81](Community_81.md) (16 shared connections)
-- [Community 13](Community_13.md) (14 shared connections)
-- [Community 30](Community_30.md) (13 shared connections)
-- [Page Authorization & Schedule Shell](Page_Authorization_&_Schedule_Shell.md) (9 shared connections)
-- [Student Directory & Parent Invoices](Student_Directory_&_Parent_Invoices.md) (7 shared connections)
-- [Community 82](Community_82.md) (7 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (43 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (33 shared connections)
+- [Community 2](Community_2.md) (28 shared connections)
+- [Community 25](Community_25.md) (24 shared connections)
+- [Community 46](Community_46.md) (21 shared connections)
+- [Community 81](Community_81.md) (21 shared connections)
+- [Community 7](Community_7.md) (20 shared connections)
+- [Community 26](Community_26.md) (14 shared connections)
+- [Community 30](Community_30.md) (11 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (9 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (9 shared connections)
+- [Family Chat & Submission Uploader](Family_Chat_&_Submission_Uploader.md) (8 shared connections)
 
 ## Source Files
 
-- `app/classroom/[studentId]/page.tsx`
 - `app/classroom/[studentId]/post/[postId]/page.tsx`
-- `app/portal/student/[studentId]/classroom/page.tsx`
 - `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
-- `components/attachment-preview.tsx`
+- `app/portal/student/[studentId]/notes/page.tsx`
+- `app/whiteboard/page.tsx`
 - `components/classroom-post-dialog.tsx`
 - `components/classroom/assignment-status.tsx`
-- `components/classroom/classroom-banner.tsx`
 - `components/classroom/classroom-tabs.tsx`
 - `components/classroom/grade-submission.tsx`
 - `components/classroom/submission-history.tsx`
-- `components/post-comments.tsx`
-- `components/rich-text-editor.tsx`
 - `components/rich-text.tsx`
+- `components/ui/separator.tsx`
 - `components/ui/tabs.tsx`
 - `docs/ARCHITECTURE-REFACTOR.md`
-- `lib/attachment-url.ts`
 - `lib/format.ts`
-- `lib/rich-text.ts`
 - `lib/submitted-work.ts`
+- `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 502 (100%)
+- EXTRACTED: 430 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

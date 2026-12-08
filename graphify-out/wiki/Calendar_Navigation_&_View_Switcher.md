@@ -34,16 +34,14 @@
 ## Relationships
 
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (32 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (13 shared connections)
 - [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (12 shared connections)
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (10 shared connections)
-- [Community 46](Community_46.md) (8 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (6 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
 - [Community 81](Community_81.md) (4 shared connections)
-- [Community 54](Community_54.md) (2 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (3 shared connections)
 - [Community 63](Community_63.md) (1 shared connections)
-- [Community 119](Community_119.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 97](Community_97.md) (1 shared connections)
 
 ## Source Files

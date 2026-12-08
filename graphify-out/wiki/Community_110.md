@@ -4,13 +4,14 @@
 
 ## Key Concepts
 
-- **tw-animate-css@^1.4.0** (2 connections) — `package.json`
-- **tw-animate-css** (2 connections) — `package.json`
+- **@radix-ui/react-label** (3 connections) — `package.json`
+- **@radix-ui/react-label@^2.1.17** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
+- [Community 97](Community_97.md) (1 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
 
 ## Source Files
 
@@ -18,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 3 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

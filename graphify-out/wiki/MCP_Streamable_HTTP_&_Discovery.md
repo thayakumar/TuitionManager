@@ -1,6 +1,6 @@
 # MCP Streamable HTTP & Discovery
 
-> 19 nodes
+> 20 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **resourceUrl()** (13 connections) — `lib/mcp/auth.ts`
 - **oauth-protected-resource/route.ts** (7 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **POST()** (6 connections) — `app/api/mcp/route.ts`
+- **authenticateAgent()** (6 connections) — `lib/mcp/auth.ts`
 - **oauth-authorization-server/route.ts** (5 connections) — `app/.well-known/oauth-authorization-server/route.ts`
 - **GET()** (4 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **permittedOrigin()** (4 connections) — `lib/mcp/http.ts`
@@ -30,11 +31,9 @@
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (4 shared connections)
 - [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (4 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (3 shared connections)
 - [Community 75](Community_75.md) (2 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [MCP Setup Guide & Stdio Bridge](MCP_Setup_Guide_&_Stdio_Bridge.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
 
 ## Source Files
 
@@ -48,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 60 (100%)
+- EXTRACTED: 63 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

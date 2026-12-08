@@ -1,35 +1,43 @@
 # Community 38
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **command-palette.tsx** (12 connections) — `components/command-palette.tsx`
-- **CommandPalette()** (11 connections) — `components/command-palette.tsx`
+- **[token]/layout.tsx** (10 connections) — `app/share/[token]/layout.tsx`
 - **workspace-header.tsx** (9 connections) — `components/workspace-header.tsx`
-- **handleKeyDown()** (2 connections) — `components/command-palette.tsx`
-- **selectItem()** (2 connections) — `components/command-palette.tsx`
-- **itemsForRole()** (2 connections) — `components/command-palette.tsx`
-- **CommandItem** (1 connections) — `components/command-palette.tsx`
-- **onKeyDown()** (1 connections) — `components/command-palette.tsx`
+- **WorkspaceHeader()** (8 connections) — `components/workspace-header.tsx`
+- **[studentId]/layout.tsx** (8 connections) — `app/portal/student/[studentId]/layout.tsx`
+- **ParentShareLayout()** (5 connections) — `app/share/[token]/layout.tsx`
+- **StudentPortalLayout()** (4 connections) — `app/portal/student/[studentId]/layout.tsx`
+- **PortalNav()** (4 connections) — `components/portal-nav.tsx`
+- **dynamic** (1 connections) — `app/portal/student/[studentId]/layout.tsx`
+- **dynamic** (1 connections) — `app/share/[token]/layout.tsx`
 - **labels** (1 connections) — `components/workspace-header.tsx`
 
 ## Relationships
 
-- [Classroom Tabs & Preview Dialogs](Classroom_Tabs_&_Preview_Dialogs.md) (9 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [Portal Shells & Notification Toasts](Portal_Shells_&_Notification_Toasts.md) (4 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Community 1](Community_1.md) (6 shared connections)
+- [Community 54](Community_54.md) (3 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
-- `components/command-palette.tsx`
+- `app/portal/student/[studentId]/layout.tsx`
+- `app/share/[token]/layout.tsx`
+- `components/portal-nav.tsx`
 - `components/workspace-header.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 37 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

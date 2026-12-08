@@ -38,8 +38,8 @@
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (30 shared connections)
 - [Community 63](Community_63.md) (24 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (17 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (1 shared connections)
+- [Calendar Wrapper & Reschedule Flows](Calendar_Wrapper_&_Reschedule_Flows.md) (3 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 
 ## Source Files
 

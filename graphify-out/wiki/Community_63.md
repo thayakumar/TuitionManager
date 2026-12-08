@@ -36,7 +36,7 @@
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (30 shared connections)
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (24 shared connections)
 - [Icon Stack & Checkbox Primitives](Icon_Stack_&_Checkbox_Primitives.md) (8 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Community 108](Community_108.md) (2 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (1 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 
