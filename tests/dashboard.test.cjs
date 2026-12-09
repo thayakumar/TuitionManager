@@ -69,8 +69,10 @@ test('actionable dashboard counts all tasks, limits glance lists, uses current w
     assert(html.includes('Showing 5 of 7'));
     assert.equal((html.match(/href="\/classes\/\d+\?report=true"/g)||[]).length,5);
     const attention = html.split('id="needs-attention"')[1].split('Today’s lessons')[0];
+    assert(attention.includes('md:grid-cols-2 lg:grid-cols-3'));
     assert.equal((attention.match(/href="\/classes\/\d+"/g)||[]).length,5);
     assert(/Grade student submissions<\/span><div[^>]*>2<\/div>/.test(html));
+    assert(attention.includes('Grade me') && attention.includes('Quiz to grade'));
     assert(/Review reschedule requests<\/span><div[^>]*>2<\/div>/.test(html));
     assert(html.includes('ATTENDANCE_DONUT'));
     const upcoming = html.split('id="upcoming-lessons"')[1];

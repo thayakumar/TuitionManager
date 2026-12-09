@@ -198,9 +198,9 @@
     "semantic_hash": "cb631636788fdc33c3a5aab685b52be2"
   },
   "app/dashboard/page.tsx": {
-    "mtime": 1796827422.600373,
-    "seen": 1796827463.1963325,
-    "ast_hash": "26802438a811e9b7f2c6768c7b2a38ed",
+    "mtime": 1796828619.2489734,
+    "seen": 1796828672.7600307,
+    "ast_hash": "afa34adf9ad312fa924a417ec1f129d7",
     "semantic_hash": ""
   },
   "app/diagnostics/[studentId]/page.tsx": {
@@ -1896,9 +1896,9 @@
     "semantic_hash": "a590a05b3a5b4c82c54bc5081de97588"
   },
   "tests/dashboard.test.cjs": {
-    "mtime": 1796827423.444463,
-    "seen": 1796827463.1971874,
-    "ast_hash": "db398307bf468c08048d8f350b58dc2a",
+    "mtime": 1796828640.530832,
+    "seen": 1796828672.760835,
+    "ast_hash": "be09b234b5d70c6296ffad87c8c3b548",
     "semantic_hash": ""
   },
   "tests/db-serialization.test.cjs": {

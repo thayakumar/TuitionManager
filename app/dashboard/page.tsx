@@ -46,7 +46,9 @@ export default async function DashboardPage() {
     stats,
     attendance,
     pendingRequests,
+    pendingRequestList,
     unmarked,
+    ungradedList,
     attentionCounts,
     lessonPlans,
   ] = await Promise.all([
@@ -79,9 +81,27 @@ export default async function DashboardPage() {
     queryOne<{ count: number }>(
       "SELECT COUNT(*) AS count FROM reschedule_requests WHERE status='pending'",
     ),
+    queryAll<{
+      id: number;
+      student_name: string;
+      preferred_time_1: string;
+      reason: string | null;
+    }>(
+      "SELECT r.id, s.name AS student_name, r.preferred_time_1, r.reason FROM reschedule_requests r JOIN students s ON s.id=r.student_id WHERE r.status='pending' ORDER BY r.created_at DESC, r.id DESC LIMIT 5",
+    ),
     queryAll<ClassWithStudent>(
       "SELECT c.*,s.name AS student_name,s.hourly_rate FROM classes c JOIN students s ON s.id=c.student_id WHERE c.status='scheduled' AND julianday(c.scheduled_at)<julianday(?) ORDER BY julianday(c.scheduled_at) DESC LIMIT 5",
       [iso],
+    ),
+    queryAll<{
+      id: number;
+      post_id: number;
+      student_id: number;
+      submitted_at: string;
+      post_title: string;
+      student_name: string;
+    }>(
+      "SELECT s.id, s.post_id, s.student_id, s.submitted_at, p.title AS post_title, st.name AS student_name FROM submissions s JOIN posts p ON p.id=s.post_id JOIN students st ON st.id=s.student_id WHERE p.type IN ('assignment','quiz') AND s.grade IS NULL AND s.graded_at IS NULL ORDER BY s.submitted_at DESC, s.id DESC LIMIT 5",
     ),
     queryOne<{ reports: number; unmarked: number; ungraded: number }>(
       `SELECT
@@ -122,118 +142,170 @@ export default async function DashboardPage() {
           <CardTitle>Needs Your Attention</CardTitle>
           <CardDescription>Teaching tasks ready for your next step</CardDescription>
         </CardHeader>
-        <CardContent className="space-y-3">
-          {caughtUp && (
+        <CardContent>
+          {caughtUp ? (
             <div className="flex items-center gap-3 rounded-xl border border-emerald-200/70 bg-emerald-50/80 p-5 text-emerald-900">
               <CheckCircle2 size={22} className="shrink-0 text-emerald-700" aria-hidden="true" />
-              <p className="font-medium">You're all caught up!</p>
+              <p className="font-medium">You&apos;re all caught up!</p>
             </div>
-          )}
-          {pendingCount > 0 && (
-            <Link
-              href="/requests"
-              className="group flex items-center gap-3 rounded-xl border border-amber-200 bg-amber-50/90 p-4 text-amber-950 transition-[background-color,border-color] duration-150 hover:border-amber-300 hover:bg-amber-50"
-            >
-              <RefreshCw size={20} className="shrink-0 text-amber-700" aria-hidden="true" />
-              <span className="min-w-0 flex-1 font-medium">Review reschedule requests</span>
-              <Badge className="bg-amber-100 text-amber-900 tabular-nums">{pendingCount}</Badge>
-              <ArrowRight
-                size={18}
-                className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          )}
-          {reportCount > 0 && (
-            <div className="rounded-xl border border-border p-4">
-              <div className="flex items-center gap-3">
-                <FileText size={20} className="shrink-0 text-amber-700" aria-hidden="true" />
-                <p className="flex-1 font-semibold">Reports to write</p>
-                <Badge className="bg-amber-100 text-amber-900 tabular-nums">{reportCount}</Badge>
-              </div>
-              <div className="mt-3 divide-y divide-border/60">
-                {needsReport.map((c) => (
+          ) : (
+            <div className="grid items-start gap-4 md:grid-cols-2 lg:grid-cols-3">
+              {reportCount > 0 && (
+                <div className="flex flex-col rounded-xl border border-border bg-background/40 p-4">
+                  <div className="flex items-center gap-2.5">
+                    <FileText size={19} className="shrink-0 text-amber-700" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 font-semibold">Reports to write</span>
+                    <Badge className="bg-amber-100 text-amber-900 tabular-nums">{reportCount}</Badge>
+                  </div>
+                  <div className="mt-3 divide-y divide-border/60">
+                    {needsReport.map((c) => (
+                      <Link
+                        key={c.id}
+                        href={`/classes/${c.id}?report=true`}
+                        className="group flex items-center justify-between gap-3 py-2.5 text-sm transition-colors duration-150 hover:text-primary"
+                      >
+                        <span className="min-w-0">
+                          <strong className="block truncate">{c.student_name}</strong>
+                          <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
+                            {fmtDateTime(c.scheduled_at)}
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={16}
+                          className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  {reportCount > 5 && (
+                    <Link
+                      href="/schedule"
+                      className="mt-2 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+                    >
+                      Showing 5 of {reportCount} · View schedule →
+                    </Link>
+                  )}
+                </div>
+              )}
+
+              {unmarkedCount > 0 && (
+                <div className="flex flex-col rounded-xl border border-border bg-background/40 p-4">
+                  <div className="flex items-center gap-2.5">
+                    <CircleHelp size={19} className="shrink-0 text-blue-700" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 font-semibold">Unmarked lessons</span>
+                    <Badge className="bg-blue-100 text-blue-900 tabular-nums">{unmarkedCount}</Badge>
+                  </div>
+                  <div className="mt-3 divide-y divide-border/60">
+                    {unmarked.map((c) => (
+                      <Link
+                        key={c.id}
+                        href={`/classes/${c.id}`}
+                        className="group flex items-center justify-between gap-3 py-2.5 text-sm transition-colors duration-150 hover:text-primary"
+                      >
+                        <span className="min-w-0">
+                          <strong className="block truncate">{c.student_name}</strong>
+                          <span className="mt-0.5 block text-xs text-muted-foreground tabular-nums">
+                            {fmtDateTime(c.scheduled_at)}
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={16}
+                          className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  {unmarkedCount > 5 && (
+                    <Link
+                      href="/schedule"
+                      className="mt-2 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+                    >
+                      Showing 5 of {unmarkedCount} · View schedule →
+                    </Link>
+                  )}
+                </div>
+              )}
+
+              {pendingCount > 0 && (
+                <div className="flex flex-col rounded-xl border border-amber-200/90 bg-amber-50/40 p-4">
+                  <div className="flex items-center gap-2.5">
+                    <RefreshCw size={19} className="shrink-0 text-amber-700" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 font-semibold">Review reschedule requests</span>
+                    <Badge className="bg-amber-100 text-amber-900 tabular-nums">{pendingCount}</Badge>
+                  </div>
+                  <div className="mt-3 divide-y divide-amber-200/60">
+                    {pendingRequestList.map((req) => (
+                      <Link
+                        key={req.id}
+                        href="/requests"
+                        className="group flex items-center justify-between gap-3 py-2.5 text-sm transition-colors duration-150 hover:text-primary"
+                      >
+                        <span className="min-w-0">
+                          <strong className="block truncate">{req.student_name}</strong>
+                          <span className="mt-0.5 block truncate text-xs text-muted-foreground tabular-nums">
+                            Requested: {fmtDateTime(req.preferred_time_1)}
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={16}
+                          className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
                   <Link
-                    key={c.id}
-                    href={`/classes/${c.id}?report=true`}
-                    className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-150 hover:text-primary"
+                    href="/requests"
+                    className="mt-2 inline-flex items-center gap-1 border-t border-amber-200/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
                   >
-                    <span className="min-w-0">
-                      <strong className="block">{c.student_name}</strong>
-                      <span className="mt-1 block text-xs text-muted-foreground tabular-nums">
-                        {fmtDateTime(c.scheduled_at)}
-                      </span>
-                    </span>
-                    <ArrowRight
-                      size={17}
-                      className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
+                    {pendingCount > 5
+                      ? `Showing 5 of ${pendingCount} · Open requests →`
+                      : "Open all reschedule requests →"}
                   </Link>
-                ))}
-              </div>
-              {reportCount > 5 && (
-                <Link
-                  href="/schedule"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                >
-                  Showing 5 of {reportCount} · View schedule →
-                </Link>
+                </div>
+              )}
+
+              {ungradedCount > 0 && (
+                <div className="flex flex-col rounded-xl border border-border bg-background/40 p-4">
+                  <div className="flex items-center gap-2.5">
+                    <ClipboardCheck size={19} className="shrink-0 text-primary" aria-hidden="true" />
+                    <span className="min-w-0 flex-1 font-semibold">Grade student submissions</span>
+                    <Badge className="bg-secondary text-primary tabular-nums">{ungradedCount}</Badge>
+                  </div>
+                  <div className="mt-3 divide-y divide-border/60">
+                    {ungradedList.map((sub) => (
+                      <Link
+                        key={sub.id}
+                        href={`/classroom/${sub.student_id}/post/${sub.post_id}`}
+                        className="group flex items-center justify-between gap-3 py-2.5 text-sm transition-colors duration-150 hover:text-primary"
+                      >
+                        <span className="min-w-0">
+                          <strong className="block truncate">{sub.student_name}</strong>
+                          <span className="mt-0.5 block truncate text-xs text-muted-foreground">
+                            {sub.post_title}
+                          </span>
+                        </span>
+                        <ArrowRight
+                          size={16}
+                          className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                  <Link
+                    href="/classroom"
+                    className="mt-2 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+                  >
+                    {ungradedCount > 5
+                      ? `Showing 5 of ${ungradedCount} · Open classroom →`
+                      : "Open classroom grading →"}
+                  </Link>
+                </div>
               )}
             </div>
-          )}
-          {unmarkedCount > 0 && (
-            <div className="rounded-xl border border-border p-4">
-              <div className="flex items-center gap-3">
-                <CircleHelp size={20} className="shrink-0 text-blue-700" aria-hidden="true" />
-                <p className="flex-1 font-semibold">Unmarked lessons</p>
-                <Badge className="bg-blue-100 text-blue-900 tabular-nums">{unmarkedCount}</Badge>
-              </div>
-              <div className="mt-3 divide-y divide-border/60">
-                {unmarked.map((c) => (
-                  <Link
-                    key={c.id}
-                    href={`/classes/${c.id}`}
-                    className="group flex items-center justify-between gap-3 py-3 text-sm transition-colors duration-150 hover:text-primary"
-                  >
-                    <span className="min-w-0">
-                      <strong className="block">{c.student_name}</strong>
-                      <span className="mt-1 block text-xs text-muted-foreground tabular-nums">
-                        {fmtDateTime(c.scheduled_at)}
-                      </span>
-                    </span>
-                    <ArrowRight
-                      size={17}
-                      className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                      aria-hidden="true"
-                    />
-                  </Link>
-                ))}
-              </div>
-              {unmarkedCount > 5 && (
-                <Link
-                  href="/schedule"
-                  className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-primary hover:underline"
-                >
-                  Showing 5 of {unmarkedCount} · View schedule →
-                </Link>
-              )}
-            </div>
-          )}
-          {ungradedCount > 0 && (
-            <Link
-              href="/classroom"
-              className="group flex items-center gap-3 rounded-xl border border-border p-4 transition-[border-color,background-color] duration-150 hover:border-primary/40 hover:bg-secondary/40"
-            >
-              <ClipboardCheck size={20} className="shrink-0 text-amber-700" aria-hidden="true" />
-              <span className="min-w-0 flex-1 font-medium">Grade student submissions</span>
-              <Badge className="bg-amber-100 text-amber-900 tabular-nums">{ungradedCount}</Badge>
-              <ArrowRight
-                size={18}
-                className="shrink-0 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
           )}
         </CardContent>
       </Card>
