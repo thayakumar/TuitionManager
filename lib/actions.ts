@@ -219,26 +219,22 @@ export async function loginAdmin(formData: FormData): Promise<{
   success: boolean;
   error?: string;
 }> {
-  const username = text(formData.get("username"), "Username", 100, true),
-    password = text(formData.get("password"), "Password", 1000, true);
-  if (await isLoginRateLimited("admin", username))
+  const password = text(formData.get("password"), "Password", 1000, true);
+  const rateSubject = "admin";
+  if (await isLoginRateLimited("admin", rateSubject))
     return {
       success: false,
       error: "Too many failed sign-in attempts. Try again in 15 minutes.",
     };
-  const settings = await queryAll<{
-    key: string;
-    value: string;
-  }>(
-    "SELECT key,value FROM settings WHERE key IN ('admin_username','admin_password')",
+  const stored = await queryOne<{ value: string }>(
+    "SELECT value FROM settings WHERE key='admin_password'",
   );
-  const values = Object.fromEntries(settings.map((s) => [s.key, s.value]));
-  const check = verifyPassword(password, values.admin_password || "");
-  if (values.admin_username !== username || !check.valid) {
-    await recordLoginFailure("admin", username);
-    return { success: false, error: "Invalid username or password" };
+  const check = verifyPassword(password, stored?.value || "");
+  if (!check.valid) {
+    await recordLoginFailure("admin", rateSubject);
+    return { success: false, error: "Invalid password" };
   }
-  await clearLoginFailures("admin", username);
+  await clearLoginFailures("admin", rateSubject);
   if (check.needsUpgrade) {
     await execute(
       "INSERT INTO settings(key,value) VALUES('admin_password',?) ON CONFLICT(key) DO UPDATE SET value=excluded.value",

@@ -1,7 +1,7 @@
 # Graph Report - TuitionManager  (2026-12-09)
 
 ## Corpus Check
-- 384 files · ~561,750 words
+- 384 files · ~561,757 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .css 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 30,747 input · 18,341 output
 
 ## Graph Freshness
-- Built from commit: `7492cb5d`
+- Built from commit: `38c4716a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -146,12 +146,12 @@
   GLOSSARY.md → lib/portal-context.ts
 - `Self-Hosted Gridcraft 0.19.1 WASM Spreadsheet Engine` --conceptually_related_to--> `GridcraftEditor()`  [INFERRED]
   docs/DOCUMENTS.md → office-editor/src/sheet.tsx
-- `Server-Side Session and Scoped Bearer Authorization Model` --references--> `requireParent()`  [EXTRACTED]
-  CLAUDE.md → lib/portal-context.ts
-- `Turso-Compatible Schema Version and Serialized Write Strategy` --references--> `getSettings()`  [EXTRACTED]
-  CLAUDE.md → lib/db.ts
+- `create()` --indirect_call--> `classId()`  [INFERRED]
+  components/document-creation.tsx → lib/whiteboards.ts
 - `Turso-Compatible Schema Version and Serialized Write Strategy` --references--> `withTransaction()`  [EXTRACTED]
   CLAUDE.md → lib/db.ts
+- `doPost Resumable Upload and Byte-Range Read Handler` --shares_data_with--> `googleUploadTarget()`  [INFERRED]
+  appscript-upload.txt → lib/attachment-transfer.ts
 
 ## Import Cycles
 - None detected.
@@ -612,17 +612,17 @@ Nodes (3): Switch, @radix-ui/react-switch@^1.4.1, @radix-ui/react-switch
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `Shared UI Button & Routing` to `Nav.tsx`, `DialogContent`, `diagnostics.ts`, `classroom-tabs.tsx`, `actionError`, `Review Quest Progression Engine`, `document-library.tsx`, `Collaborative Document Service & API`, `fmtDateTime`, `PageHeader`, `Question Bank & Teacher Guides`, `Student & Parent Portal Pages`, `Family Chat & Notification Feed`, `Attachment Transfer & Upload Authority`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `db.ts`, `Invoices & Financial History Pages`, `notification-provider.tsx`, `workspace.tsx`, `JaaS Live Meeting & Notes`, `Button`, `MCP Admin Operation Catalog`, `dependencies`, `Lesson Whiteboard Storage Service`, `app/layout.tsx`, `lib/auth.ts`, `package.json`, `whiteboards.test.cjs`, `actions.ts`, `Teacher Learner Intelligence Analytics`, `generateMonthlyDrafts`, `workspace-header.tsx`, `mcp/auth.ts`, `students/[id]/page.tsx`, `[classId]/page.tsx`, `Classroom Scoped Access Guard`, `DiagnosticWorkspace`, `family-chat.tsx`, `notification-bell.tsx`, `overview/page.tsx`, `getStorageSecret`, `Next.js Route Redirect Middleware`, `app/review/page.tsx`, `documents/new/page.tsx`?**
-  _High betweenness centrality (0.167) - this node is a cross-community bridge._
+  _High betweenness centrality (0.161) - this node is a cross-community bridge._
 - **What connects `RFC-5545`, `In-App Notification Popups and Audio Chime Guide`, `Monochrome Palette and Mobile Responsive Layout Checks` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Event Calendar Core API` be split into smaller, more focused modules?**
   _Cohesion score 0.04362591431556949 - nodes in this community are weakly interconnected._
 - **Why does `Button` connect `Button` to `Nav.tsx`, `DialogContent`, `Shared UI Button & Routing`, `classroom-tabs.tsx`, `actionError`, `Calendar Navigation & View Switcher`, `document-library.tsx`, `fmtDateTime`, `PageHeader`, `Question Bank & Teacher Guides`, `Student & Parent Portal Pages`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `Invoices & Financial History Pages`, `workspace.tsx`, `JaaS Live Meeting & Notes`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `WhiteboardCanvas`, `mcp/auth.ts`, `students/[id]/page.tsx`, `DiagnosticWorkspace`, `family-chat.tsx`, `DiagnosticQuestionnaire`, `documents/new/page.tsx`?**
-  _High betweenness centrality (0.052) - this node is a cross-community bridge._
+  _High betweenness centrality (0.063) - this node is a cross-community bridge._
 - **Should `Calendar Grid & Month Views` be split into smaller, more focused modules?**
   _Cohesion score 0.14705882352941177 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `Shared UI Button & Routing` to `Nav.tsx`, `DialogContent`, `Calendar Grid & Month Views`, `classroom-tabs.tsx`, `actionError`, `Calendar Navigation & View Switcher`, `document-library.tsx`, `Collaborative Document Service & API`, `fmtDateTime`, `PageHeader`, `3D Review Quest Game UI`, `Question Bank & Teacher Guides`, `Student & Parent Portal Pages`, `Calendar Drag-and-Drop Gestures`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `db.ts`, `Invoices & Financial History Pages`, `notification-provider.tsx`, `workspace.tsx`, `JaaS Live Meeting & Notes`, `Button`, `dependencies`, `package.json`, `cn`, `Teacher Learner Intelligence Analytics`, `workspace-header.tsx`, `students/[id]/page.tsx`, `rich-text.ts`, `Radix Select UI Primitive`, `family-chat.tsx`, `notification-bell.tsx`, `overview/page.tsx`, `app/review/page.tsx`?**
-  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+  _High betweenness centrality (0.061) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

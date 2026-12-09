@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
 const inputClass =
-  "flex h-12 w-full rounded-xl border border-input bg-transparent px-3 py-2 text-sm shadow-sm transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring";
+  "flex h-12 w-full rounded-lg border border-input bg-transparent px-3.5 py-2.5 text-base shadow-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
 export default function AdminLoginPage() {
   const router = useRouter();
@@ -29,7 +29,7 @@ export default function AdminLoginPage() {
         router.push(next?.startsWith("/oauth/authorize?") ? next : "/overview");
         router.refresh();
       } else {
-        setError(result.error || "Invalid credentials");
+        setError(result.error || "Invalid password");
       }
     } catch {
       setError("Unable to sign in right now. Please try again.");
@@ -47,25 +47,17 @@ export default function AdminLoginPage() {
         }}
         className="space-y-5"
       >
-        <div className="space-y-1.5">
-          <Label htmlFor="admin-username">Username</Label>
-          <input
-            id="admin-username"
-            name="username"
-            required
-            placeholder="Admin username"
-            autoComplete="username"
-            className={inputClass}
-          />
-        </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="admin-password">Password</Label>
+        <div className="space-y-2">
+          <Label htmlFor="admin-password" className="text-sm font-semibold">
+            Password
+          </Label>
           <input
             id="admin-password"
             name="password"
             type="password"
             required
-            placeholder="Admin password"
+            autoFocus
+            placeholder="Enter your admin password"
             autoComplete="current-password"
             className={inputClass}
           />
@@ -74,18 +66,22 @@ export default function AdminLoginPage() {
         {error && (
           <div
             role="alert"
-            className="rounded-xl border border-destructive/20 bg-destructive/5 px-3 py-2 text-sm text-destructive"
+            className="rounded-lg border border-destructive/20 bg-destructive/5 px-3.5 py-2.5 text-sm text-destructive"
           >
             {error}
           </div>
         )}
 
-        <Button type="submit" className="w-full" disabled={isPending}>
+        <Button
+          type="submit"
+          className="h-12 w-full text-base font-semibold"
+          disabled={isPending}
+        >
           {isPending ? (
             "Signing in..."
           ) : (
             <>
-              <LogIn size={16} /> Sign In
+              <LogIn size={18} aria-hidden="true" /> Sign In
             </>
           )}
         </Button>

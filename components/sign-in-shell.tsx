@@ -60,17 +60,17 @@ export function SignInShell({
               : "Your next bright idea starts here. Sign in to keep learning."}
           </p>
           {children}
-          <div className="mt-8 flex items-center justify-between border-t border-border pt-5 text-xs text-muted-foreground">
-            <span>
+          <div className="mt-8 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-base font-medium text-foreground">
               Looking for the {role === "Admin" ? "student" : "admin"} space?
             </span>
             <Link
-              className="group flex items-center gap-1 font-medium text-primary hover:underline"
+              className="group inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-lg border border-primary/35 bg-secondary px-5 py-2.5 text-base font-semibold text-primary shadow-2xs transition-colors duration-150 hover:border-primary hover:bg-primary hover:text-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               href={role === "Admin" ? "/portal/student" : "/portal/admin"}
             >
-              Go there{" "}
+              Go there
               <ArrowUpRight
-                size={13}
+                size={18}
                 className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                 aria-hidden="true"
               />

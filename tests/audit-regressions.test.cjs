@@ -310,9 +310,9 @@ test("[SEC-02] admin login upgrades plaintext to scrypt, stores hashed session t
     );
     assert.equal(oldLogin.success, false);
 
-    // New password succeeds
+    // New password succeeds (including password-only without username)
     const newLogin = await actions.loginAdmin(
-      formData({ username: "tutor", password: "NewStrongPassword99" }),
+      formData({ password: "NewStrongPassword99" }),
     );
     assert.equal(newLogin.success, true);
 

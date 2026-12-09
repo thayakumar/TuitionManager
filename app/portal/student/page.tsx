@@ -79,12 +79,16 @@ export default function StudentLoginPage() {
           </div>
         )}
 
-        <Button type="submit" className="w-full" disabled={isPending}>
+        <Button
+          type="submit"
+          className="h-12 w-full text-base font-semibold"
+          disabled={isPending}
+        >
           {isPending ? (
             "Signing in..."
           ) : (
             <>
-              <LogIn size={16} /> Sign In
+              <LogIn size={18} aria-hidden="true" /> Sign In
             </>
           )}
         </Button>

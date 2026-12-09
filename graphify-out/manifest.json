@@ -330,10 +330,10 @@
     "semantic_hash": "a105f9bacbf6ebc0d9123b21664bbdcf"
   },
   "app/portal/admin/page.tsx": {
-    "mtime": 1795712779.9201448,
-    "seen": 1795788799.9462268,
-    "ast_hash": "5c79473c561dc56ad2512f6bb2009168",
-    "semantic_hash": "5c79473c561dc56ad2512f6bb2009168"
+    "mtime": 1796829953.1382778,
+    "seen": 1796830006.5310128,
+    "ast_hash": "f6c0b71317d8fbd34079e95a12c376ae",
+    "semantic_hash": ""
   },
   "app/portal/page.tsx": {
     "mtime": 1795691293.6697176,
@@ -420,10 +420,10 @@
     "semantic_hash": "35bd30adf89de254f7ba6d28b3a36138"
   },
   "app/portal/student/page.tsx": {
-    "mtime": 1795700976.9956267,
-    "seen": 1795788799.9462612,
-    "ast_hash": "d05ad458ee40c5f0561040e58f43e258",
-    "semantic_hash": "d05ad458ee40c5f0561040e58f43e258"
+    "mtime": 1796829961.1508894,
+    "seen": 1796830006.531056,
+    "ast_hash": "817690b4815664ffe386cb983c5d2192",
+    "semantic_hash": ""
   },
   "app/requests/page.tsx": {
     "mtime": 1795700414.6761873,
@@ -1152,9 +1152,9 @@
     "semantic_hash": "ee1ff6fd22065386e31d977874fba491"
   },
   "components/sign-in-shell.tsx": {
-    "mtime": 1796829478.2096934,
-    "seen": 1796829653.1708033,
-    "ast_hash": "5e97b9b910db1ed1e2ac9798badf712c",
+    "mtime": 1796829950.9661121,
+    "seen": 1796830006.5314023,
+    "ast_hash": "83b46a12f8201c1abff495e8643ddaad",
     "semantic_hash": ""
   },
   "components/storage-setup.tsx": {
@@ -1356,9 +1356,9 @@
     "semantic_hash": "e0cef00200f191a8e6f851f4946a26c7"
   },
   "lib/actions.ts": {
-    "mtime": 1796692447.735968,
-    "seen": 1796693064.7138426,
-    "ast_hash": "af75f2e64384bf8194ec507bedde9f98",
+    "mtime": 1796829961.1548896,
+    "seen": 1796830006.5314918,
+    "ast_hash": "fa1a820b87241a65debdef93f75d27ef",
     "semantic_hash": ""
   },
   "lib/agent-context.ts": {
@@ -1872,10 +1872,10 @@
     "semantic_hash": "71da3abab0cdf43bc7f3d8c0f59e0cb0"
   },
   "tests/audit-regressions.test.cjs": {
-    "mtime": 1795702019.7848837,
-    "seen": 1795788799.9468424,
-    "ast_hash": "9f4dcbe4fbb57f163f5952eb2f88288f",
-    "semantic_hash": "9f4dcbe4fbb57f163f5952eb2f88288f"
+    "mtime": 1796829961.538919,
+    "seen": 1796830006.531833,
+    "ast_hash": "91f543f7f88757f52ac914e451d3f28d",
+    "semantic_hash": ""
   },
   "tests/business.test.cjs": {
     "mtime": 1795691293.8096297,
