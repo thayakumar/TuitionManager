@@ -10,10 +10,10 @@
 - StudentDetailPage() `EXTRACTED`
 - ClassDetailPage() `EXTRACTED`
 - StudentsPage() `EXTRACTED`
-- DashboardPage() `EXTRACTED`
 - InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
+- DashboardPage() `EXTRACTED`
 - SettingsPage() `EXTRACTED`
 - NotificationsPage() `EXTRACTED`
 - StudentHistory() `EXTRACTED`
@@ -38,8 +38,8 @@
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`

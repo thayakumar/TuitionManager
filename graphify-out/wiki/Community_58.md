@@ -22,9 +22,9 @@
 - [Community 2](Community_2.md) (13 shared connections)
 - [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (8 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
 - [Community 103](Community_103.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Review Game Modes & Timing](Review_Game_Modes_&_Timing.md) (1 shared connections)
 - [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (1 shared connections)
 

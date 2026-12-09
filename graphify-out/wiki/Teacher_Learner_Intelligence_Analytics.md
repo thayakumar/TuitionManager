@@ -23,7 +23,7 @@
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (6 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
 - [Community 7](Community_7.md) (3 shared connections)
-- [Community 23](Community_23.md) (2 shared connections)
+- [Community 38](Community_38.md) (2 shared connections)
 - [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (1 shared connections)
 - [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (1 shared connections)
 

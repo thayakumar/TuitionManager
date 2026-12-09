@@ -19,16 +19,16 @@
 
 - [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (5 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
-- [Community 86](Community_86.md) (4 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
+- [Community 86](Community_86.md) (3 shared connections)
 - [Community 6](Community_6.md) (2 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 - [Community 7](Community_7.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Community 107](Community_107.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 

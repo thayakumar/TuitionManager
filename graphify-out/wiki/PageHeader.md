@@ -2,7 +2,7 @@
 
 > God node · 75 connections · `components/page-header.tsx`
 
-**Community:** [Community 7](Community_7.md)
+**Community:** [Community 15](Community_15.md)
 
 ## Connections by Relation
 

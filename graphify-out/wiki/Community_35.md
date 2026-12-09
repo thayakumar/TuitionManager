@@ -35,10 +35,11 @@
 
 - [Community 2](Community_2.md) (24 shared connections)
 - [Community 5](Community_5.md) (14 shared connections)
-- [Community 7](Community_7.md) (10 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
+- [Community 7](Community_7.md) (7 shared connections)
+- [Community 38](Community_38.md) (4 shared connections)
 - [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
 
 ## Source Files
 

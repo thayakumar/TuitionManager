@@ -1,6 +1,6 @@
 # Invoices & Financial History Pages
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
@@ -10,17 +10,14 @@
 - **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
 - **FinancialHistoryPage()** (20 connections) — `app/financial-history/page.tsx`
 - **fmtDate()** (20 connections) — `lib/format.ts`
-- **getSettings()** (18 connections) — `lib/db.ts`
 - **table-explorer.tsx** (17 connections) — `components/table-explorer.tsx`
-- **invoiceCalendarPeriod()** (11 connections) — `lib/portal-context.ts`
-- **ParentInvoiceDetailPage()** (10 connections) — `app/share/[token]/invoices/[invoiceId]/page.tsx`
-- **finance.ts** (10 connections) — `lib/finance.ts`
-- **currentBillingMonth()** (6 connections) — `lib/finance.ts`
+- **finance.ts** (9 connections) — `lib/finance.ts`
 - **financeTotals()** (6 connections) — `lib/finance.ts`
 - **invoiceBillingMonth()** (6 connections) — `lib/finance.ts`
 - **monthlyRevenue()** (5 connections) — `lib/finance.ts`
 - **revenue-chart.tsx** (5 connections) — `components/revenue-chart.tsx`
 - **RevenueChart()** (4 connections) — `components/revenue-chart.tsx`
+- **currentBillingMonth()** (4 connections) — `lib/finance.ts`
 - **FinanceInvoice** (3 connections) — `lib/finance.ts`
 - **MonthlyRevenue** (3 connections) — `lib/finance.ts`
 - **RevenueTrend()** (3 connections) — `components/revenue-chart.tsx`
@@ -32,34 +29,31 @@
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (33 shared connections)
-- [Community 25](Community_25.md) (22 shared connections)
-- [Community 7](Community_7.md) (19 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (30 shared connections)
+- [Community 25](Community_25.md) (15 shared connections)
+- [Community 15](Community_15.md) (13 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (13 shared connections)
-- [Community 26](Community_26.md) (12 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Community 44](Community_44.md) (8 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
-- [Community 81](Community_81.md) (6 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
-- [Community 46](Community_46.md) (3 shared connections)
+- [Community 81](Community_81.md) (10 shared connections)
+- [Community 7](Community_7.md) (7 shared connections)
+- [Community 38](Community_38.md) (7 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
+- [Community 45](Community_45.md) (5 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
+- [Community 35](Community_35.md) (3 shared connections)
 
 ## Source Files
 
 - `app/financial-history/page.tsx`
 - `app/invoices/page.tsx`
-- `app/share/[token]/invoices/[invoiceId]/page.tsx`
 - `components/revenue-chart.tsx`
 - `components/table-explorer.tsx`
-- `lib/db.ts`
 - `lib/finance.ts`
 - `lib/format.ts`
-- `lib/portal-context.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 213 (100%)
+- EXTRACTED: 180 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

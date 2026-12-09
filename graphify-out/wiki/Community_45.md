@@ -1,46 +1,58 @@
 # Community 45
 
-> 14 nodes
+> 22 nodes
 
 ## Key Concepts
 
+- **students/[id]/page.tsx** (75 connections) — `app/students/[id]/page.tsx`
+- **StudentDetailPage()** (39 connections) — `app/students/[id]/page.tsx`
 - **lesson-plans.ts** (26 connections) — `lib/lesson-plans.ts`
-- **lesson-plan-report-checklist.tsx** (9 connections) — `components/lesson-plan-report-checklist.tsx`
-- **LessonPlanReportChecklist()** (7 connections) — `components/lesson-plan-report-checklist.tsx`
+- **avatar.tsx** (9 connections) — `components/ui/avatar.tsx`
+- **getDashboardLessonPlans()** (6 connections) — `lib/lesson-plans.ts`
+- **CopyLoginButton()** (5 connections) — `components/copy-login-button.tsx`
 - **getClassReportLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
 - **getFormLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
 - **getStudentFullLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
-- **ClassReportLessonPlanPayload** (3 connections) — `lib/lesson-plans.ts`
+- **Avatar** (5 connections) — `components/ui/avatar.tsx`
+- **AvatarFallback** (5 connections) — `components/ui/avatar.tsx`
+- **AvatarImage** (3 connections) — `components/ui/avatar.tsx`
+- **CardAction** (3 connections) — `components/ui/card.tsx`
 - **LessonPlanSubchapter** (2 connections) — `lib/lesson-plans.ts`
 - **StudentLessonPlanDetail** (2 connections) — `lib/lesson-plans.ts`
+- **PreviewLink()** (2 connections) — `app/students/[id]/page.tsx`
+- **statusVariant()** (2 connections) — `app/students/[id]/page.tsx`
 - **DashboardStudentLessonPlan** (1 connections) — `lib/lesson-plans.ts`
 - **FormLessonPlan** (1 connections) — `lib/lesson-plans.ts`
 - **LessonPlanChapterGroup** (1 connections) — `lib/lesson-plans.ts`
-- **copyCheckedToTopics()** (1 connections) — `components/lesson-plan-report-checklist.tsx`
-- **toggleSubchapter()** (1 connections) — `components/lesson-plan-report-checklist.tsx`
+- **handleCopy()** (1 connections) — `components/copy-login-button.tsx`
+- **dynamic** (1 connections) — `app/students/[id]/page.tsx`
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (8 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (26 shared connections)
+- [Community 81](Community_81.md) (16 shared connections)
+- [Community 25](Community_25.md) (13 shared connections)
+- [Community 2](Community_2.md) (10 shared connections)
+- [Community 38](Community_38.md) (9 shared connections)
+- [Community 30](Community_30.md) (8 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
 - [Community 98](Community_98.md) (5 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (5 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (2 shared connections)
-- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (2 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 37](Community_37.md) (1 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (5 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (4 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 
 ## Source Files
 
-- `components/lesson-plan-report-checklist.tsx`
+- `app/students/[id]/page.tsx`
+- `components/copy-login-button.tsx`
+- `components/ui/avatar.tsx`
+- `components/ui/card.tsx`
 - `lib/lesson-plans.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
+- EXTRACTED: 168 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

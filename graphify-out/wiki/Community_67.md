@@ -40,7 +40,7 @@
 - [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (2 shared connections)
 - [Business Rules Stress Tests](Business_Rules_Stress_Tests.md) (2 shared connections)
 - [Community 48](Community_48.md) (2 shared connections)
-- [Isolated Office Editor Package](Isolated_Office_Editor_Package.md) (1 shared connections)
+- [Community 107](Community_107.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 - [Core Business Logic Tests](Core_Business_Logic_Tests.md) (1 shared connections)

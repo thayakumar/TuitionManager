@@ -13,8 +13,9 @@
 
 ## Relationships
 
-- [Community 7](Community_7.md) (6 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
 - [Community 58](Community_58.md) (3 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 

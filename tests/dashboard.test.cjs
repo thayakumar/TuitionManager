@@ -63,8 +63,9 @@ test('actionable dashboard counts all tasks, limits glance lists, uses current w
     await db.execute("INSERT INTO submission_versions(submission_id,version,content,grade,graded_at,submitted_at) VALUES(1,1,'Old graded work','80','2000-01-01','2000-01-01'),(3,1,'Old ungraded work',NULL,NULL,'2000-01-01')");
     const html = renderToStaticMarkup(await Dashboard());
     assert(html.includes('lg:grid-cols-3'));
-    assert.equal((html.match(/metric-card/g)||[]).length, 6);
-    assert(html.includes('Reports overdue')); assert(html.includes('Needs Your Attention'));
+    assert.equal((html.match(/metric-card/g)||[]).length, 0);
+    assert(html.includes('Needs Your Attention'));
+    assert(html.includes('id="student-lesson-plans"'));
     assert(html.includes('Showing 5 of 7'));
     assert.equal((html.match(/href="\/classes\/\d+\?report=true"/g)||[]).length,5);
     const attention = html.split('id="needs-attention"')[1].split('Today’s lessons')[0];

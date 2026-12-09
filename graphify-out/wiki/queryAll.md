@@ -2,17 +2,17 @@
 
 > God node · 75 connections · `lib/db.ts`
 
-**Community:** [Community 44](Community_44.md)
+**Community:** [Community 30](Community_30.md)
 
 ## Connections by Relation
 
 ### calls
 - StudentDetailPage() `EXTRACTED`
 - StudentsPage() `EXTRACTED`
-- DashboardPage() `EXTRACTED`
 - InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
+- DashboardPage() `EXTRACTED`
 - getTeacherStudentReviewReport() `EXTRACTED`
 - ParentDashboard() `EXTRACTED`
 - StudentDashboardPage() `EXTRACTED`
@@ -45,8 +45,8 @@
 - family-chat.ts `EXTRACTED`
 - documents.ts `EXTRACTED`
 - bank.ts `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - \[token\]/page.tsx `EXTRACTED`

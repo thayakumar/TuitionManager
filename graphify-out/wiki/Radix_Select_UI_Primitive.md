@@ -17,10 +17,9 @@
 
 ## Relationships
 
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 97](Community_97.md) (1 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 

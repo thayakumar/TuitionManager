@@ -15,10 +15,9 @@
 
 ## Relationships
 
-- [Community 30](Community_30.md) (8 shared connections)
+- [Community 30](Community_30.md) (10 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Community 44](Community_44.md) (2 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (2 shared connections)
 - [Community 86](Community_86.md) (1 shared connections)
 

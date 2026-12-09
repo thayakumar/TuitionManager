@@ -26,9 +26,9 @@
 - family-chat.tsx `EXTRACTED`
 - dialog.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - event-calendar-event.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`

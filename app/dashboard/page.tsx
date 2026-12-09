@@ -2,10 +2,7 @@ import { getInitials } from "@/lib/initials";
 import Link from "next/link";
 import {
   ArrowRight,
-  Users,
   CalendarDays,
-  Clock,
-  BookOpen,
   RefreshCw,
   FileText,
   CircleHelp,
@@ -16,10 +13,8 @@ import {
 import { requireAdminPage } from "@/lib/auth";
 import { queryAll, queryOne } from "@/lib/db";
 import { getDashboardLessonPlans } from "@/lib/lesson-plans";
-import { currentBillingMonth } from "@/lib/finance";
 import {
   businessDateTime,
-  monthBounds,
   nextDate,
 } from "@/lib/domain/business-time";
 import {
@@ -41,8 +36,6 @@ export default async function DashboardPage() {
   const now = new Date(),
     iso = now.toISOString(),
     localDay = new Date(now.getTime() + 8 * 3600000).toISOString().slice(0, 10),
-    month = currentBillingMonth(),
-    [start, end] = monthBounds(month),
     dayStart = businessDateTime(`${localDay}T00:00`),
     dayEnd = businessDateTime(`${nextDate(localDay, 1)}T00:00`);
   const [
@@ -74,12 +67,10 @@ export default async function DashboardPage() {
     ),
     queryOne<{
       today_classes: number;
-      month_classes: number;
-      month_minutes: number;
       upcoming: number;
     }>(
-      "SELECT SUM(CASE WHEN julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<julianday(?) THEN 1 ELSE 0 END) AS today_classes,SUM(CASE WHEN julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<julianday(?) THEN 1 ELSE 0 END) AS month_classes,SUM(CASE WHEN status='completed' AND attendance IN ('present','late') AND julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<julianday(?) THEN duration_minutes ELSE 0 END) AS month_minutes,SUM(CASE WHEN status='scheduled' AND julianday(scheduled_at)>=julianday(?) THEN 1 ELSE 0 END) AS upcoming FROM classes",
-      [dayStart, dayEnd, start, end, start, end, iso],
+      "SELECT SUM(CASE WHEN julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<julianday(?) THEN 1 ELSE 0 END) AS today_classes,SUM(CASE WHEN status='scheduled' AND julianday(scheduled_at)>=julianday(?) THEN 1 ELSE 0 END) AS upcoming FROM classes",
+      [dayStart, dayEnd, iso],
     ),
     queryOne<{ present: number; absent: number }>(
       "SELECT SUM(CASE WHEN attendance IN ('present','late') THEN 1 ELSE 0 END) AS present,SUM(CASE WHEN attendance='absent' THEN 1 ELSE 0 END) AS absent FROM classes WHERE status<>'canceled' AND julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<=julianday(?)",
@@ -126,108 +117,6 @@ export default async function DashboardPage() {
         </div>
         <DashboardQuickActions students={students} />
       </section>
-      <div className="mb-6 grid grid-cols-2 gap-3.5 lg:grid-cols-3">
-        {[
-          {
-            href: "/schedule",
-            label: "Today's lessons",
-            value: Number(stats?.today_classes ?? 0),
-            detail: "Your day at a glance",
-            Icon: BookOpen,
-            hero: true,
-          },
-          {
-            href: "/students",
-            label: "Active students",
-            value: students.length,
-            detail: "Your teaching roster",
-            Icon: Users,
-          },
-          {
-            href: "/schedule",
-            label: "Lessons this month",
-            value: Number(stats?.month_classes ?? 0),
-            detail: month,
-            Icon: CalendarDays,
-          },
-          {
-            href: "/schedule",
-            label: "Teaching hours",
-            value: `${(Number(stats?.month_minutes ?? 0) / 60).toFixed(1)}h`,
-            detail: "Attended lessons this month",
-            Icon: Clock,
-          },
-          {
-            href: "/requests",
-            label: "Pending reschedules",
-            value: pendingCount,
-            detail: "Requests to review",
-            Icon: RefreshCw,
-            warning: pendingCount > 0,
-          },
-          {
-            href: "#needs-attention",
-            label: "Reports overdue",
-            value: reportCount,
-            detail: "Attended lessons without a report",
-            Icon: FileText,
-            warning: reportCount > 0,
-          },
-        ].map(({ label, value, detail, Icon, href, warning, hero }) => (
-          <Link
-            key={label}
-            href={href}
-            className="group block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-          >
-            <Card
-              className={`metric-card interactive-card h-full ${
-                hero
-                  ? "kpi-hero-surface"
-                  : warning
-                    ? "border-amber-300/90 bg-amber-50/70"
-                    : ""
-              }`}
-            >
-              <CardContent className="relative p-5 sm:p-6">
-                <Icon
-                  className={`metric-icon absolute right-5 top-5 size-9 rounded-xl p-2 ${
-                    hero
-                      ? "bg-primary text-primary-foreground shadow-xs"
-                      : warning
-                        ? "bg-amber-100 text-amber-800"
-                        : "bg-primary/5 text-primary"
-                  }`}
-                  aria-hidden="true"
-                />
-                <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-                  {hero && (
-                    <span
-                      className="inline-block size-2 rounded-full bg-primary"
-                      aria-hidden="true"
-                    />
-                  )}
-                  {label}
-                </p>
-                <p
-                  className={`mt-3 break-words font-bold tracking-tight tabular-nums ${
-                    hero ? "text-3xl text-primary" : "text-2xl text-foreground"
-                  }`}
-                >
-                  {value}
-                </p>
-                <p className="mt-1.5 flex items-center gap-1 text-xs text-muted-foreground">
-                  <span className="truncate">{detail}</span>
-                  <ArrowRight
-                    size={12}
-                    className="shrink-0 opacity-0 transition-[opacity,transform] duration-150 ease-out group-hover:translate-x-0.5 group-hover:opacity-100"
-                    aria-hidden="true"
-                  />
-                </p>
-              </CardContent>
-            </Card>
-          </Link>
-        ))}
-      </div>
       <Card id="needs-attention" className="mb-6 scroll-mt-20">
         <CardHeader>
           <CardTitle>Needs Your Attention</CardTitle>

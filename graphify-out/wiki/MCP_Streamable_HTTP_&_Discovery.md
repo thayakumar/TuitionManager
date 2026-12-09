@@ -1,6 +1,6 @@
 # MCP Streamable HTTP & Discovery
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
@@ -11,7 +11,6 @@
 - **oauth-protected-resource/route.ts** (7 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **POST()** (6 connections) — `app/api/mcp/route.ts`
 - **AgentsPage()** (6 connections) — `app/settings/agents/page.tsx`
-- **authenticateAgent()** (6 connections) — `lib/mcp/auth.ts`
 - **oauth-authorization-server/route.ts** (5 connections) — `app/.well-known/oauth-authorization-server/route.ts`
 - **GET()** (4 connections) — `app/.well-known/oauth-protected-resource/route.ts`
 - **listConnections()** (4 connections) — `lib/mcp/auth.ts`
@@ -31,16 +30,17 @@
 
 ## Relationships
 
-- [Community 78](Community_78.md) (12 shared connections)
-- [Community 7](Community_7.md) (6 shared connections)
-- [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (6 shared connections)
+- [Community 78](Community_78.md) (14 shared connections)
 - [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (4 shared connections)
+- [MCP OAuth 2.1 Token Endpoints](MCP_OAuth_2.1_Token_Endpoints.md) (4 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
 - [Community 75](Community_75.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 44](Community_44.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 46](Community_46.md) (2 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
@@ -55,7 +55,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 79 (100%)
+- EXTRACTED: 76 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

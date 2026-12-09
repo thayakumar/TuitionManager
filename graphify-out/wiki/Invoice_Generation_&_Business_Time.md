@@ -8,11 +8,11 @@
 - **businessDateTime()** (21 connections) — `lib/domain/business-time.ts`
 - **business-time.ts** (14 connections) — `lib/domain/business-time.ts`
 - **generateMonthlyDrafts()** (13 connections) — `lib/invoice-generation.ts`
-- **monthBounds()** (11 connections) — `lib/domain/business-time.ts`
 - **generateRangeDrafts()** (11 connections) — `lib/invoice-generation.ts`
 - **generateInvoiceQuick()** (10 connections) — `lib/actions.ts`
 - **businessDate()** (10 connections) — `lib/domain/business-time.ts`
 - **generateRecurrence()** (9 connections) — `lib/actions.ts`
+- **monthBounds()** (9 connections) — `lib/domain/business-time.ts`
 - **monthly-invoices/route.ts** (9 connections) — `app/api/cron/monthly-invoices/route.ts`
 - **nextDate()** (8 connections) — `lib/domain/business-time.ts`
 - **generateMonthlyDraftsAction()** (7 connections) — `lib/actions.ts`
@@ -33,18 +33,18 @@
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (15 shared connections)
-- [Community 37](Community_37.md) (13 shared connections)
-- [Community 56](Community_56.md) (12 shared connections)
-- [Community 44](Community_44.md) (7 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (19 shared connections)
+- [Community 56](Community_56.md) (14 shared connections)
+- [Community 37](Community_37.md) (12 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
-- [Community 84](Community_84.md) (5 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
 - [Community 83](Community_83.md) (5 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Monthly Draft Invoice Tests](Monthly_Draft_Invoice_Tests.md) (1 shared connections)
 
 ## Source Files
 
@@ -60,7 +60,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 135 (97%)
+- EXTRACTED: 133 (97%)
 - INFERRED: 4 (3%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,53 +1,44 @@
 # Community 44
 
-> 15 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **queryAll()** (75 connections) — `lib/db.ts`
-- **dashboard/page.tsx** (38 connections) — `app/dashboard/page.tsx`
-- **DashboardPage()** (21 connections) — `app/dashboard/page.tsx`
-- **app/classroom/page.tsx** (18 connections) — `app/classroom/page.tsx`
-- **getInitials()** (13 connections) — `lib/initials.ts`
-- **ClassroomPage()** (7 connections) — `app/classroom/page.tsx`
-- **initials.ts** (7 connections) — `lib/initials.ts`
-- **getDashboardLessonPlans()** (6 connections) — `lib/lesson-plans.ts`
-- **AttendanceChart()** (3 connections) — `components/attendance-chart.tsx`
-- **paged()** (3 connections) — `lib/mcp/catalog.ts`
-- **attendance-chart.tsx** (3 connections) — `components/attendance-chart.tsx`
-- **StudentClassroom** (1 connections) — `app/classroom/page.tsx`
-- **AttendanceData** (1 connections) — `components/attendance-chart.tsx`
-- **dynamic** (1 connections) — `app/classroom/page.tsx`
-- **dynamic** (1 connections) — `app/dashboard/page.tsx`
+- **[fileId]/route.ts** (24 connections) — `app/api/files/[fileId]/route.ts`
+- **driveFileId()** (16 connections) — `lib/attachment-url.ts`
+- **serveFile()** (9 connections) — `app/api/files/[fileId]/route.ts`
+- **LegacyConnectorError** (2 connections) — `app/api/files/[fileId]/route.ts`
+- **read()** (2 connections) — `app/api/files/[fileId]/route.ts`
+- **open()** (2 connections) — `components/attachment-preview.tsx`
+- **GET** (2 connections) — `app/api/files/[fileId]/route.ts`
+- **dynamic** (1 connections) — `app/api/files/[fileId]/route.ts`
+- **HEAD** (1 connections) — `app/api/files/[fileId]/route.ts`
+- **headers** (1 connections) — `app/api/files/[fileId]/route.ts`
+- **maxDuration** (1 connections) — `app/api/files/[fileId]/route.ts`
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (27 shared connections)
-- [Community 7](Community_7.md) (17 shared connections)
-- [Community 25](Community_25.md) (11 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
-- [Community 13](Community_13.md) (9 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (8 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (7 shared connections)
-- [Community 26](Community_26.md) (6 shared connections)
-- [Community 23](Community_23.md) (5 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (5 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [Community 46](Community_46.md) (4 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (9 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
+- [Community 30](Community_30.md) (4 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (3 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
 
 ## Source Files
 
-- `app/classroom/page.tsx`
-- `app/dashboard/page.tsx`
-- `components/attendance-chart.tsx`
-- `lib/db.ts`
-- `lib/initials.ts`
-- `lib/lesson-plans.ts`
-- `lib/mcp/catalog.ts`
+- `app/api/files/[fileId]/route.ts`
+- `components/attachment-preview.tsx`
+- `lib/attachment-url.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 174 (100%)
+- EXTRACTED: 49 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

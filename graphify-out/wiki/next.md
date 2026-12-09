@@ -26,10 +26,10 @@
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - portal-context.ts `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`

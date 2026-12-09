@@ -1,6 +1,6 @@
 # Community 1
 
-> 81 nodes
+> 77 nodes
 
 ## Key Concepts
 
@@ -17,10 +17,8 @@
 - **UnreadBadge()** (10 connections) — `components/notification-bell.tsx`
 - **NotificationProvider()** (10 connections) — `components/notification-provider.tsx`
 - **SheetContent()** (10 connections) — `components/ui/sheet.tsx`
-- **[token]/layout.tsx** (10 connections) — `app/share/[token]/layout.tsx`
 - **notification-bell.tsx** (10 connections) — `components/notification-bell.tsx`
 - **brand-home-link.tsx** (9 connections) — `components/brand-home-link.tsx`
-- **workspace-header.tsx** (9 connections) — `components/workspace-header.tsx`
 - **useUnreadFamilyChats()** (8 connections) — `components/family-chat-unread.ts`
 - **WorkspaceHeader()** (8 connections) — `components/workspace-header.tsx`
 - **[studentId]/layout.tsx** (8 connections) — `app/portal/student/[studentId]/layout.tsx`
@@ -29,28 +27,29 @@
 - **Sheet()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTitle()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTrigger()** (7 connections) — `components/ui/sheet.tsx`
-- *... and 56 more nodes in this community*
+- **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
+- **RootLayout()** (6 connections) — `app/layout.tsx`
+- *... and 52 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (41 shared connections)
-- [Community 23](Community_23.md) (8 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (37 shared connections)
+- [Community 15](Community_15.md) (8 shared connections)
+- [Community 38](Community_38.md) (8 shared connections)
+- [Community 37](Community_37.md) (8 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
+- [Community 66](Community_66.md) (4 shared connections)
 - [Community 25](Community_25.md) (3 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (2 shared connections)
-- [Community 17](Community_17.md) (2 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (2 shared connections)
+- [Community 98](Community_98.md) (2 shared connections)
+- [Community 11](Community_11.md) (2 shared connections)
 - [Community 57](Community_57.md) (2 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
 - `app/layout.tsx`
 - `app/portal/student/[studentId]/layout.tsx`
-- `app/share/[token]/layout.tsx`
 - `components/Nav.tsx`
 - `components/action-busy.tsx`
 - `components/brand-home-link.tsx`
@@ -67,11 +66,12 @@
 - `components/workspace-header.tsx`
 - `docs/NOTIFICATION-TOASTS.md`
 - `lib/domain/notification-alerts.ts`
+- `lib/notification-feed.ts`
 - `lib/route-shell.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 280 (99%)
+- EXTRACTED: 267 (99%)
 - INFERRED: 4 (1%)
 - AMBIGUOUS: 0 (0%)
 

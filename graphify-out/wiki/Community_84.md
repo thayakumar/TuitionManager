@@ -1,43 +1,35 @@
 # Community 84
 
-> 9 nodes
+> 8 nodes
 
 ## Key Concepts
 
-- **createRecurrenceQuick()** (18 connections) — `lib/actions.ts`
-- **moveClassQuick()** (15 connections) — `lib/actions.ts`
-- **patchClassAtomic()** (14 connections) — `lib/actions.ts`
-- **updateClass()** (13 connections) — `lib/actions.ts`
-- **oneOf()** (11 connections) — `lib/domain/validation.ts`
-- **changed()** (9 connections) — `lib/actions.ts`
-- **duration()** (7 connections) — `lib/actions.ts`
-- **overlap()** (6 connections) — `lib/actions.ts`
-- **saveClassNotes()** (5 connections) — `lib/actions.ts`
+- **src/sheet.tsx** (7 connections) — `office-editor/src/sheet.tsx`
+- **legacy-sheet.tsx** (6 connections) — `office-editor/src/legacy-sheet.tsx`
+- **jszip** (4 connections) — `office-editor/package.json`
+- **Editor()** (3 connections) — `office-editor/src/legacy-sheet.tsx`
+- **GridcraftEditor()** (3 connections) — `office-editor/src/sheet.tsx`
+- **blank()** (2 connections) — `office-editor/src/legacy-sheet.tsx`
+- **Editor()** (2 connections) — `office-editor/src/sheet.tsx`
+- **jszip@3.10.2** (2 connections) — `office-editor/package.json`
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (27 shared connections)
-- [Community 56](Community_56.md) (14 shared connections)
-- [Community 37](Community_37.md) (13 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (5 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 98](Community_98.md) (1 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 29](Community_29.md) (3 shared connections)
+- [Community 107](Community_107.md) (2 shared connections)
+- [Community 31](Community_31.md) (2 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (2 shared connections)
 
 ## Source Files
 
-- `lib/actions.ts`
-- `lib/domain/validation.ts`
+- `office-editor/package.json`
+- `office-editor/src/legacy-sheet.tsx`
+- `office-editor/src/sheet.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 84 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 17 (89%)
+- INFERRED: 2 (11%)
 - AMBIGUOUS: 0 (0%)
 
 ---
