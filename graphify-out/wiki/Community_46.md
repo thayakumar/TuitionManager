@@ -1,46 +1,55 @@
 # Community 46
 
-> 11 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **Hermes and Remote MCP Agent Setup Guide** (7 connections) — `docs/MCP-SETUP.md`
+- **package.json** (51 connections) — `package.json`
 - **@modelcontextprotocol/sdk** (6 connections) — `package.json`
-- **mcp-stdio-bridge.mjs** (5 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **MCP Revocable Bearer Keys and OAuth 2.1 PKCE Authentication** (4 connections) — `docs/MCP-SETUP.md`
-- **Scoped Family Chat with Optimistic Send and Retry Recovery** (3 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- **Compact Three-Tool MCP Discovery Surface (catalog/read/action)** (3 connections) — `docs/MCP-SETUP.md`
-- **Request-ID Deduplicated Agent Mutations** (3 connections) — `docs/MCP-SETUP.md`
+- **zod** (4 connections) — `package.json`
+- **@radix-ui/react-dropdown-menu** (3 connections) — `package.json`
+- **@radix-ui/react-popover** (3 connections) — `package.json`
+- **@radix-ui/react-scroll-area** (3 connections) — `package.json`
+- **@radix-ui/react-slot** (3 connections) — `package.json`
+- **react-day-picker** (3 connections) — `package.json`
 - **@modelcontextprotocol/sdk@^1.32.2** (2 connections) — `package.json`
-- **close()** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **local** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **remote** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
+- **@radix-ui/react-dropdown-menu@^2.2.1** (2 connections) — `package.json`
+- **@radix-ui/react-popover@^1.3.1** (2 connections) — `package.json`
+- **@radix-ui/react-scroll-area@^1.4.0** (2 connections) — `package.json`
+- **@radix-ui/react-slot@^1.5.0** (2 connections) — `package.json`
+- **react-day-picker@^10.0.2** (2 connections) — `package.json`
+- **react-dom@^18.3.1** (2 connections) — `package.json`
+- **zod@^4.6.7** (2 connections) — `package.json`
+- **overrides** (2 connections) — `package.json`
+- **react-dom** (2 connections) — `package.json`
+- **name** (1 connections) — `package.json`
+- **postcss** (1 connections) — `package.json`
+- **private** (1 connections) — `package.json`
+- **version** (1 connections) — `package.json`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
-- [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (2 shared connections)
-- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (2 shared connections)
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Community 41](Community_41.md) (18 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (10 shared connections)
+- [Community 87](Community_87.md) (7 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
+- [Community 78](Community_78.md) (4 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Radix Select UI Primitive](Radix_Select_UI_Primitive.md) (1 shared connections)
+- [Community 110](Community_110.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Event Calendar Core API](Event_Calendar_Core_API.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/MCP-SETUP.md`
-- `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
 - `package.json`
-- `scripts/mcp-stdio-bridge.mjs`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (73%)
-- INFERRED: 7 (27%)
+- EXTRACTED: 79 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

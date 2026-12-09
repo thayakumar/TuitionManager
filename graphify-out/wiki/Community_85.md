@@ -12,8 +12,9 @@
 
 ## Relationships
 
-- [Community 41](Community_41.md) (2 shared connections)
 - [Community 75](Community_75.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 

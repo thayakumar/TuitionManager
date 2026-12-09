@@ -1,6 +1,6 @@
 # Community 86
 
-> 14 nodes
+> 13 nodes
 
 ## Key Concepts
 
@@ -15,22 +15,20 @@
 - **Recurring Lesson Series and Single-Tutor Overlap Guard** (2 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
 - **Student and Parent Reschedule Request Workflow** (2 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
 - **Resumable 2 MiB Attachment Uploads and Byte-Range PDF Viewer** (2 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- **Isolated Local SQLite and Turso Development Workflow** (2 connections) — `README.md`
 - **Optional Apps Script Upload and JaaS Video Integrations** (2 connections) — `README.md`
 - **Monochrome Palette and Mobile Responsive Layout Checks** (1 connections) — `REGRESSION-TESTS.md`
 
 ## Relationships
 
 - [Community 83](Community_83.md) (3 shared connections)
+- [Community 78](Community_78.md) (3 shared connections)
 - [Community 107](Community_107.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
 - [Community 5](Community_5.md) (1 shared connections)
 - [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
-- [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +41,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 23 (74%)
+- EXTRACTED: 22 (73%)
 - INFERRED: 7 (23%)
 - AMBIGUOUS: 1 (3%)
 

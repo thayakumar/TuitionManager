@@ -1,65 +1,75 @@
 # Community 7
 
-> 24 nodes
+> 30 nodes
 
 ## Key Concepts
 
-- **lib/auth.ts** (78 connections) — `lib/auth.ts`
-- **requireAdminPage()** (71 connections) — `lib/auth.ts`
+- **actionError()** (83 connections) — `lib/action-errors.ts`
+- **ScheduleCalendarWrapper()** (29 connections) — `components/schedule-calendar-wrapper.tsx`
+- **app/schedule/page.tsx** (28 connections) — `app/schedule/page.tsx`
+- **recurrence-manager.tsx** (25 connections) — `components/recurrence-manager.tsx`
+- **RecurrenceManager()** (16 connections) — `components/recurrence-manager.tsx`
+- **RecurringScheduleDialog()** (16 connections) — `components/recurring-schedule-dialog.tsx`
+- **fmtDateInput()** (16 connections) — `lib/format.ts`
 - **recurring/page.tsx** (13 connections) — `app/schedule/recurring/page.tsx`
-- **app/whiteboard/page.tsx** (11 connections) — `app/whiteboard/page.tsx`
-- **app/documents/page.tsx** (10 connections) — `app/documents/page.tsx`
-- **chats/[studentId]/page.tsx** (9 connections) — `app/chats/[studentId]/page.tsx`
-- **chats/page.tsx** (8 connections) — `app/chats/page.tsx`
-- **DiagnosticList()** (6 connections) — `components/diagnostics/workspace.tsx`
-- **diagnostics/page.tsx** (6 connections) — `app/diagnostics/page.tsx`
-- **Server-Side Session and Scoped Bearer Authorization Model** (6 connections) — `CLAUDE.md`
+- **StudentProfileForm()** (11 connections) — `components/student-profile-form.tsx`
+- **SchedulePage()** (10 connections) — `app/schedule/page.tsx`
+- **ExportButton()** (10 connections) — `components/export-button.tsx`
 - **RecurringSeriesPage()** (5 connections) — `app/schedule/recurring/page.tsx`
-- **ChatsPage()** (4 connections) — `app/chats/page.tsx`
-- **StudentChatThreadPage()** (4 connections) — `app/chats/[studentId]/page.tsx`
-- **Documents()** (4 connections) — `app/documents/page.tsx`
-- **WhiteboardPage()** (4 connections) — `app/whiteboard/page.tsx`
-- **DiagnosticsPage()** (3 connections) — `app/diagnostics/page.tsx`
-- **requireStudentPage()** (3 connections) — `lib/auth.ts`
-- **dynamic** (1 connections) — `app/chats/page.tsx`
-- **dynamic** (1 connections) — `app/chats/[studentId]/page.tsx`
-- **dynamic** (1 connections) — `app/diagnostics/page.tsx`
-- **dynamic** (1 connections) — `app/documents/page.tsx`
-- **dynamic** (1 connections) — `app/schedule/recurring/page.tsx`
-- **dynamic** (1 connections) — `app/whiteboard/page.tsx`
-- **cookieOptions** (1 connections) — `lib/auth.ts`
+- **error.tsx** (5 connections) — `app/error.tsx`
+- **handleSubmit()** (4 connections) — `components/post-class-report-dialog.tsx`
+- **choose()** (4 connections) — `components/student-profile-form.tsx`
+- **GlobalError()** (3 connections) — `app/error.tsx`
+- **create()** (3 connections) — `components/classroom/topic-manager.tsx`
+- **generate()** (3 connections) — `components/generate-invoice-dialog.tsx`
+- **submit()** (3 connections) — `components/recurring-schedule-dialog.tsx`
+- **handleSubmit()** (3 connections) — `components/schedule-class-dialog.tsx`
+- **submit()** (3 connections) — `components/student-profile-form.tsx`
+- **confirm()** (2 connections) — `components/confirm-action.tsx`
+- **handleSubmit()** (2 connections) — `components/edit-student-dialog.tsx`
+- **confirmDelete()** (2 connections) — `components/notes-table.tsx`
+- **run()** (2 connections) — `components/schedule-calendar-wrapper.tsx`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (18 shared connections)
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 30](Community_30.md) (14 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (9 shared connections)
-- [Community 35](Community_35.md) (7 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (7 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (7 shared connections)
-- [Community 37](Community_37.md) (7 shared connections)
-- [Community 95](Community_95.md) (6 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
+- [Community 2](Community_2.md) (46 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (39 shared connections)
+- [Community 38](Community_38.md) (22 shared connections)
+- [Community 27](Community_27.md) (16 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (14 shared connections)
+- [Community 15](Community_15.md) (12 shared connections)
+- [Community 56](Community_56.md) (10 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (9 shared connections)
+- [Community 6](Community_6.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
 
 ## Source Files
 
-- `CLAUDE.md`
-- `app/chats/[studentId]/page.tsx`
-- `app/chats/page.tsx`
-- `app/diagnostics/page.tsx`
-- `app/documents/page.tsx`
+- `app/error.tsx`
+- `app/schedule/page.tsx`
 - `app/schedule/recurring/page.tsx`
-- `app/whiteboard/page.tsx`
-- `components/diagnostics/workspace.tsx`
-- `lib/auth.ts`
+- `components/classroom/topic-manager.tsx`
+- `components/confirm-action.tsx`
+- `components/edit-student-dialog.tsx`
+- `components/export-button.tsx`
+- `components/generate-invoice-dialog.tsx`
+- `components/notes-table.tsx`
+- `components/post-class-report-dialog.tsx`
+- `components/recurrence-manager.tsx`
+- `components/recurring-schedule-dialog.tsx`
+- `components/schedule-calendar-wrapper.tsx`
+- `components/schedule-class-dialog.tsx`
+- `components/student-profile-form.tsx`
+- `lib/action-errors.ts`
+- `lib/format.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 214 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 263 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

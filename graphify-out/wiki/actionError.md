@@ -2,7 +2,7 @@
 
 > God node · 83 connections · `lib/action-errors.ts`
 
-**Community:** [Community 38](Community_38.md)
+**Community:** [Community 7](Community_7.md)
 
 ## Connections by Relation
 

@@ -1,6 +1,6 @@
 # Calendar Grid & Month Views
 
-> 67 nodes
+> 68 nodes
 
 ## Key Concepts
 
@@ -12,6 +12,7 @@
 - **useEventCalendarSelector()** (32 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **zonedStartOfDay()** (30 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
 - **useEventCalendarSettings()** (30 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **event-calendar-agenda-view.tsx** (29 connections) — `components/reui/event-calendar/event-calendar-agenda-view.tsx`
 - **EventCalendarEvent()** (24 connections) — `components/reui/event-calendar/event-calendar-event.tsx`
 - **useEventCalendar()** (24 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **event-calendar-content.tsx** (22 connections) — `components/reui/event-calendar/event-calendar-content.tsx`
@@ -28,21 +29,20 @@
 - **EventCalendarAgendaView()** (13 connections) — `components/reui/event-calendar/event-calendar-agenda-view.tsx`
 - **EventCalendarAllDayCell()** (13 connections) — `components/reui/event-calendar/event-calendar-time-grid.tsx`
 - **EventCalendarMonthView()** (12 connections) — `components/reui/event-calendar/event-calendar-month-view.tsx`
-- **wasRecentDrag()** (11 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
-- *... and 42 more nodes in this community*
+- *... and 43 more nodes in this community*
 
 ## Relationships
 
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (41 shared connections)
-- [Community 57](Community_57.md) (38 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (35 shared connections)
-- [Community 63](Community_63.md) (25 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (18 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 17](Community_17.md) (3 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Event Calendar Core API](Event_Calendar_Core_API.md) (45 shared connections)
+- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (38 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (36 shared connections)
+- [Community 17](Community_17.md) (22 shared connections)
+- [Community 57](Community_57.md) (13 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
+- [Community 23](Community_23.md) (3 shared connections)
+- [Community 7](Community_7.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 
 ## Source Files
 
@@ -59,7 +59,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 487 (99%)
+- EXTRACTED: 500 (99%)
 - INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 

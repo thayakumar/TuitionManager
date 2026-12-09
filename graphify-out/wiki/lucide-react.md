@@ -28,9 +28,9 @@
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - event-calendar-event.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`
 - reschedule-actions.tsx `EXTRACTED`
 - *…and 90 more `imports_from` connection(s) not listed (lowest-degree first to go)*

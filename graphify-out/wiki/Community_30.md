@@ -1,69 +1,61 @@
 # Community 30
 
-> 42 nodes
+> 32 nodes
 
 ## Key Concepts
 
 - **db.ts** (99 connections) — `lib/db.ts`
 - **queryAll()** (75 connections) — `lib/db.ts`
-- **queryOne()** (54 connections) — `lib/db.ts`
-- **app/notifications/page.tsx** (24 connections) — `app/notifications/page.tsx`
-- **classroom/[studentId]/page.tsx** (19 connections) — `app/classroom/[studentId]/page.tsx`
-- **[studentId]/notifications/page.tsx** (18 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
-- **[studentId]/classroom/page.tsx** (13 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
-- **NotificationsPage()** (12 connections) — `app/notifications/page.tsx`
-- **NotificationReadAction()** (11 connections) — `components/notification-actions.tsx`
-- **StudentNotificationsPage()** (9 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
-- **NotificationReadLink()** (8 connections) — `components/notification-read-link.tsx`
-- **getNotificationSummary()** (7 connections) — `lib/actions.ts`
-- **Topic** (6 connections) — `lib/types.ts`
-- **StudentClassroomPage()** (6 connections) — `app/classroom/[studentId]/page.tsx`
-- **StudentClassroomPage()** (5 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
-- **ClassroomBanner()** (5 connections) — `components/classroom/classroom-banner.tsx`
-- **classroom-banner.tsx** (4 connections) — `components/classroom/classroom-banner.tsx`
+- **dashboard/page.tsx** (33 connections) — `app/dashboard/page.tsx`
+- **lesson-plans.ts** (26 connections) — `lib/lesson-plans.ts`
+- **getDashboardLessonPlans()** (6 connections) — `lib/lesson-plans.ts`
+- **getFormLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
+- **getStudentFullLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
 - **applyMigration()** (3 connections) — `lib/db.ts`
-- **paged()** (3 connections) — `lib/mcp/catalog.ts`
-- **AppNotification** (2 connections) — `lib/types.ts`
-- **iconForType()** (2 connections) — `app/notifications/page.tsx`
+- **queuedWrite()** (3 connections) — `lib/db.ts`
+- **LessonPlanSubchapter** (2 connections) — `lib/lesson-plans.ts`
+- **StudentLessonPlanDetail** (2 connections) — `lib/lesson-plans.ts`
 - **rowToObject()** (2 connections) — `lib/db.ts`
 - **writeSchemaVersion()** (2 connections) — `lib/db.ts`
+- **DashboardStudentLessonPlan** (1 connections) — `lib/lesson-plans.ts`
+- **FormLessonPlan** (1 connections) — `lib/lesson-plans.ts`
+- **LessonPlanChapterGroup** (1 connections) — `lib/lesson-plans.ts`
 - **migrateClassroomConversation()** (1 connections) — `lib/db.ts`
 - **migrateDiagnostics()** (1 connections) — `lib/db.ts`
-- *... and 17 more nodes in this community*
+- **migrateDocuments()** (1 connections) — `lib/db.ts`
+- **migrateFamilyChat()** (1 connections) — `lib/db.ts`
+- **migrateLessonPlans()** (1 connections) — `lib/db.ts`
+- **migrateMcp()** (1 connections) — `lib/db.ts`
+- **migratePostOrder()** (1 connections) — `lib/db.ts`
+- **migrateReviewBankItems()** (1 connections) — `lib/db.ts`
+- **migrateReviewQuest()** (1 connections) — `lib/db.ts`
+- *... and 7 more nodes in this community*
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (32 shared connections)
-- [Community 81](Community_81.md) (25 shared connections)
-- [Community 15](Community_15.md) (25 shared connections)
-- [Community 6](Community_6.md) (18 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (16 shared connections)
-- [Community 37](Community_37.md) (15 shared connections)
-- [Community 7](Community_7.md) (14 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (24 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (15 shared connections)
+- [Community 15](Community_15.md) (14 shared connections)
+- [Community 81](Community_81.md) (14 shared connections)
+- [Community 26](Community_26.md) (13 shared connections)
+- [Community 6](Community_6.md) (11 shared connections)
+- [Community 13](Community_13.md) (11 shared connections)
 - [Community 25](Community_25.md) (11 shared connections)
-- [Community 100](Community_100.md) (10 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (10 shared connections)
-- [Community 26](Community_26.md) (8 shared connections)
-- [Community 45](Community_45.md) (8 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (7 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (7 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (6 shared connections)
 
 ## Source Files
 
-- `app/classroom/[studentId]/page.tsx`
-- `app/notifications/page.tsx`
-- `app/portal/student/[studentId]/classroom/page.tsx`
-- `app/portal/student/[studentId]/notifications/page.tsx`
-- `components/classroom/classroom-banner.tsx`
-- `components/notification-actions.tsx`
-- `components/notification-read-link.tsx`
-- `lib/actions.ts`
+- `app/dashboard/page.tsx`
 - `lib/db.ts`
-- `lib/mcp/catalog.ts`
-- `lib/types.ts`
+- `lib/lesson-plans.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 328 (96%)
-- INFERRED: 12 (4%)
+- EXTRACTED: 230 (95%)
+- INFERRED: 12 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

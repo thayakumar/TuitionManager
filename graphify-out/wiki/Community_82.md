@@ -1,50 +1,42 @@
 # Community 82
 
-> 14 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **verifyAdminSession()** (41 connections) — `lib/auth.ts`
-- **recent/route.ts** (17 connections) — `app/api/upload/recent/route.ts`
-- **export.ts** (12 connections) — `lib/export.ts`
-- **POST()** (7 connections) — `app/api/upload/recent/route.ts`
-- **storageFile()** (6 connections) — `lib/storage-response.ts`
-- **exportClassesCsv()** (5 connections) — `lib/export.ts`
-- **exportInvoicesCsv()** (5 connections) — `lib/export.ts`
-- **exportStudentsCsv()** (5 connections) — `lib/export.ts`
-- **connect()** (4 connections) — `app/api/upload/recent/route.ts`
-- **GET()** (4 connections) — `app/api/upload/recent/route.ts`
-- **toCsv()** (4 connections) — `lib/export.ts`
-- **storage-response.ts** (4 connections) — `lib/storage-response.ts`
-- **dynamic** (1 connections) — `app/api/upload/recent/route.ts`
-- **headers** (1 connections) — `app/api/upload/recent/route.ts`
+- **[classId]/page.tsx** (17 connections) — `app/meeting/[classId]/page.tsx`
+- **MeetingPage()** (7 connections) — `app/meeting/[classId]/page.tsx`
+- **jaas.ts** (7 connections) — `lib/jaas.ts`
+- **generateJaasJwt()** (5 connections) — `lib/jaas.ts`
+- **isAdminRequest()** (4 connections) — `lib/auth.ts`
+- **getJaasAppId()** (3 connections) — `lib/jaas.ts`
+- **jaasRoomName()** (3 connections) — `lib/jaas.ts`
+- **getPrivateKey()** (2 connections) — `lib/jaas.ts`
+- **isJaasConfigured()** (2 connections) — `lib/jaas.ts`
+- **dynamic** (1 connections) — `app/meeting/[classId]/page.tsx`
 
 ## Relationships
 
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (7 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (7 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Community 37](Community_37.md) (4 shared connections)
-- [Community 44](Community_44.md) (4 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (3 shared connections)
-- [Community 7](Community_7.md) (3 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (3 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (1 shared connections)
+- [Community 81](Community_81.md) (1 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 30](Community_30.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `app/api/upload/recent/route.ts`
+- `app/meeting/[classId]/page.tsx`
 - `lib/auth.ts`
-- `lib/export.ts`
-- `lib/storage-response.ts`
+- `lib/jaas.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 88 (97%)
-- INFERRED: 3 (3%)
+- EXTRACTED: 33 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

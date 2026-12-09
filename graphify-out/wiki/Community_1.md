@@ -1,78 +1,66 @@
 # Community 1
 
-> 77 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **Nav.tsx** (27 connections) — `components/Nav.tsx`
-- **notification-provider.tsx** (27 connections) — `components/notification-provider.tsx`
 - **parent-nav.tsx** (25 connections) — `components/parent-nav.tsx`
 - **portal-nav.tsx** (22 connections) — `components/portal-nav.tsx`
-- **app/layout.tsx** (19 connections) — `app/layout.tsx`
 - **ui/sheet.tsx** (19 connections) — `components/ui/sheet.tsx`
 - **BrandHomeLink()** (16 connections) — `components/brand-home-link.tsx`
 - **AdminNavigation()** (13 connections) — `components/Nav.tsx`
 - **StudentNavigation()** (12 connections) — `components/portal-nav.tsx`
 - **ParentNav()** (11 connections) — `components/parent-nav.tsx`
 - **UnreadBadge()** (10 connections) — `components/notification-bell.tsx`
-- **NotificationProvider()** (10 connections) — `components/notification-provider.tsx`
 - **SheetContent()** (10 connections) — `components/ui/sheet.tsx`
-- **notification-bell.tsx** (10 connections) — `components/notification-bell.tsx`
 - **brand-home-link.tsx** (9 connections) — `components/brand-home-link.tsx`
 - **useUnreadFamilyChats()** (8 connections) — `components/family-chat-unread.ts`
-- **WorkspaceHeader()** (8 connections) — `components/workspace-header.tsx`
-- **[studentId]/layout.tsx** (8 connections) — `app/portal/student/[studentId]/layout.tsx`
-- **main-wrapper.tsx** (8 connections) — `components/main-wrapper.tsx`
-- **useUnreadNotifications()** (7 connections) — `components/notification-bell.tsx`
 - **Sheet()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTitle()** (7 connections) — `components/ui/sheet.tsx`
 - **SheetTrigger()** (7 connections) — `components/ui/sheet.tsx`
-- **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
-- **RootLayout()** (6 connections) — `app/layout.tsx`
-- *... and 52 more nodes in this community*
+- **SidebarContent()** (5 connections) — `components/parent-nav.tsx`
+- **content()** (4 connections) — `components/portal-nav.tsx`
+- **contents()** (3 connections) — `components/Nav.tsx`
+- **NavLink()** (3 connections) — `components/parent-nav.tsx`
+- **logoutAdmin()** (3 connections) — `lib/actions.ts`
+- **SheetOverlay()** (2 connections) — `components/ui/sheet.tsx`
+- **SheetPortal()** (2 connections) — `components/ui/sheet.tsx`
+- **SheetClose()** (1 connections) — `components/ui/sheet.tsx`
+- **SheetDescription()** (1 connections) — `components/ui/sheet.tsx`
+- **SheetFooter()** (1 connections) — `components/ui/sheet.tsx`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (37 shared connections)
-- [Community 15](Community_15.md) (8 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (22 shared connections)
+- [Community 98](Community_98.md) (14 shared connections)
 - [Community 38](Community_38.md) (8 shared connections)
-- [Community 37](Community_37.md) (8 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
-- [Community 66](Community_66.md) (4 shared connections)
+- [Community 44](Community_44.md) (6 shared connections)
+- [Community 66](Community_66.md) (5 shared connections)
+- [Community 56](Community_56.md) (4 shared connections)
+- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (3 shared connections)
+- [Community 26](Community_26.md) (3 shared connections)
 - [Community 25](Community_25.md) (3 shared connections)
-- [Community 98](Community_98.md) (2 shared connections)
-- [Community 11](Community_11.md) (2 shared connections)
+- [Community 45](Community_45.md) (2 shared connections)
 - [Community 57](Community_57.md) (2 shared connections)
-- [JaaS Live Meeting & Notes](JaaS_Live_Meeting_&_Notes.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `app/layout.tsx`
-- `app/portal/student/[studentId]/layout.tsx`
 - `components/Nav.tsx`
-- `components/action-busy.tsx`
 - `components/brand-home-link.tsx`
 - `components/family-chat-unread.ts`
-- `components/layout-shell.tsx`
-- `components/main-wrapper.tsx`
 - `components/notification-bell.tsx`
-- `components/notification-context.tsx`
-- `components/notification-provider.tsx`
 - `components/parent-nav.tsx`
 - `components/portal-nav.tsx`
 - `components/ui/sheet.tsx`
-- `components/use-notification-sound.ts`
-- `components/workspace-header.tsx`
-- `docs/NOTIFICATION-TOASTS.md`
-- `lib/domain/notification-alerts.ts`
-- `lib/notification-feed.ts`
-- `lib/route-shell.ts`
+- `lib/actions.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 267 (99%)
-- INFERRED: 4 (1%)
+- EXTRACTED: 152 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

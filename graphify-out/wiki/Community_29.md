@@ -23,7 +23,7 @@
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
 - [Community 107](Community_107.md) (2 shared connections)
 - [Community 31](Community_31.md) (1 shared connections)
-- [Community 23](Community_23.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 - [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)

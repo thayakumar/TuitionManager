@@ -1,6 +1,6 @@
 # 3D Review Quest Game UI
 
-> 39 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -25,18 +25,19 @@
 - **VictoryConfetti()** (3 connections) — `components/review/quest-art.tsx`
 - **readMuted()** (3 connections) — `lib/review/sfx.ts`
 - **questSfx** (3 connections) — `lib/review/sfx.ts`
+- **StudentMapPayload** (2 connections) — `lib/review/service.ts`
 - **SubmitAnswerResult** (2 connections) — `lib/review/service.ts`
 - **FeedbackBanner()** (2 connections) — `components/review/game-player.tsx`
 - **formatDuration()** (2 connections) — `components/review/game-player.tsx`
-- **buildResponse()** (2 connections) — `components/review/game-player.tsx`
-- *... and 14 more nodes in this community*
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (14 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
 - [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (5 shared connections)
-- [Community 15](Community_15.md) (3 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 - [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (1 shared connections)
 
 ## Source Files
@@ -51,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 106 (100%)
+- EXTRACTED: 107 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -25,7 +25,6 @@ import {
   CardDescription,
 } from "@/components/ui/card";
 import { DashboardQuickActions } from "@/components/dashboard-actions";
-import { AttendanceChart } from "@/components/attendance-chart";
 import { LessonStatusBadge } from "@/components/lesson-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { fmtDateTime, fmtTime } from "@/lib/format";
@@ -44,7 +43,6 @@ export default async function DashboardPage() {
     upcoming,
     needsReport,
     stats,
-    attendance,
     pendingRequests,
     pendingRequestList,
     unmarked,
@@ -73,10 +71,6 @@ export default async function DashboardPage() {
     }>(
       "SELECT SUM(CASE WHEN julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<julianday(?) THEN 1 ELSE 0 END) AS today_classes,SUM(CASE WHEN status='scheduled' AND julianday(scheduled_at)>=julianday(?) THEN 1 ELSE 0 END) AS upcoming FROM classes",
       [dayStart, dayEnd, iso],
-    ),
-    queryOne<{ present: number; absent: number }>(
-      "SELECT SUM(CASE WHEN attendance IN ('present','late') THEN 1 ELSE 0 END) AS present,SUM(CASE WHEN attendance='absent' THEN 1 ELSE 0 END) AS absent FROM classes WHERE status<>'canceled' AND julianday(scheduled_at)>=julianday(?) AND julianday(scheduled_at)<=julianday(?)",
-      [new Date(now.getTime() - 30 * 86400000).toISOString(), iso],
     ),
     queryOne<{ count: number }>(
       "SELECT COUNT(*) AS count FROM reschedule_requests WHERE status='pending'",
@@ -309,279 +303,278 @@ export default async function DashboardPage() {
           )}
         </CardContent>
       </Card>
-      <div className="mb-6 grid gap-5 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardHeader>
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <CardTitle>Today’s lessons</CardTitle>
-                <CardDescription className="mt-1.5">
-                  A clear view of your day · Malaysia time
-                </CardDescription>
-              </div>
-              <Badge variant="secondary" className="tabular-nums">
-                {Number(stats?.today_classes ?? classes.length)} lessons
-              </Badge>
-            </div>
-          </CardHeader>
-          <CardContent>
-            {classes.length ? (
-              classes.map((c) => (
-                <Link
-                  href={`/classes/${c.id}`}
-                  key={c.id}
-                  className="lesson-row flex min-w-0 items-center gap-4 border-b border-border/50 py-4 last:border-0"
-                >
-                  <div className="w-16 shrink-0 tabular-nums">
-                    <strong className="text-xs">
-                      {fmtTime(c.scheduled_at)}
-                    </strong>
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      {c.duration_minutes} min
-                    </p>
-                  </div>
-                  <div aria-hidden="true" className="lesson-avatar">
-                    {getInitials(c.student_name)}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-sm font-semibold">
-                      {c.student_name}
-                    </p>
-                    <p className="mt-1 truncate text-xs text-muted-foreground">
-                      {c.subject || "Lesson"}
-                      {c.location ? ` · ${c.location}` : ""}
-                    </p>
-                  </div>
-                  <LessonStatusBadge
-                    status={c.status}
-                    attendance={c.attendance}
-                  />
-                </Link>
-              ))
-            ) : (
-              <div className="rounded-xl border border-dashed border-border bg-muted/40 p-8 text-center">
-                <p className="text-sm font-medium text-foreground">
-                  No lessons today
-                </p>
-                <p className="mt-1 text-xs text-muted-foreground">
-                  A little space to plan ahead.
-                </p>
-                <Link
-                  href="/schedule"
-                  className="mt-3 inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-border bg-card px-3.5 text-sm font-semibold text-foreground shadow-2xs transition-[border-color,background-color] duration-150 hover:border-primary/40 hover:bg-secondary"
-                >
-                  Open schedule <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            )}
-          </CardContent>
-          <div className="border-t border-border px-6 py-4">
-            <Link
-              href="/schedule"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-            >
-              View full schedule
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </Card>
-        <Card>
-          <CardHeader>
-            <CardTitle>Attendance</CardTitle>
-            <CardDescription>
-              Last 30 days · marked lessons only
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <AttendanceChart
-              data={{
-                present: Number(attendance?.present ?? 0),
-                absent: Number(attendance?.absent ?? 0),
-              }}
-            />
-          </CardContent>
-        </Card>
-      </div>
-      <Card id="student-lesson-plans" className="mb-6">
+      <Card id="schedule-to-focus" className="mb-6 scroll-mt-20">
         <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle className="flex items-center gap-2">
-                <BookCheck size={19} className="text-primary" aria-hidden="true" />
-                Student lesson plans
-              </CardTitle>
-              <CardDescription className="mt-1">
-                Next 2 unchecked textbook subchapters per student for your upcoming lessons
-              </CardDescription>
-            </div>
-            <Link
-              href="/students"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
-            >
-              Manage students
-              <ArrowRight
-                size={13}
-                className="transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
+          <CardTitle>Schedule to Focus</CardTitle>
+          <CardDescription>
+            Today’s classes, weekly student lesson plans, and upcoming lessons at a glance
+          </CardDescription>
         </CardHeader>
         <CardContent>
-          {lessonPlans.length === 0 ? (
-            <p className="py-6 text-sm text-muted-foreground">
-              No active students yet. Add a student with Form 1–5 to track their lesson plan.
-            </p>
-          ) : (
-            <div className="divide-y divide-border/60">
-              {lessonPlans.map((plan) => (
-                <div
-                  key={plan.studentId}
-                  className="flex flex-col gap-3 py-4 first:pt-1 last:pb-1 lg:flex-row lg:items-start lg:justify-between"
-                >
-                  <div className="flex min-w-0 items-start gap-3 lg:w-72 lg:shrink-0">
-                    <div aria-hidden="true" className="lesson-avatar mt-0.5">
-                      {getInitials(plan.studentName)}
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <Link
-                        href={`/students/${plan.studentId}`}
-                        className="block truncate text-sm font-semibold text-foreground hover:text-primary hover:underline"
-                      >
-                        {plan.studentName}
-                      </Link>
-                      <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs">
-                        {plan.form ? (
-                          <>
-                            <span className="rounded-sm bg-secondary px-2 py-0.5 font-bold text-primary">
-                              Tingkatan {plan.form}
-                            </span>
-                            <span className="tabular-nums text-muted-foreground">
-                              {plan.completedCount}/{plan.totalCount} ({plan.progressPct}%)
-                            </span>
-                          </>
-                        ) : (
-                          <Link
-                            href={`/students/${plan.studentId}`}
-                            className="rounded-sm bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 hover:underline"
-                          >
-                            Set Form (1–5)
-                          </Link>
-                        )}
-                      </div>
-                      {plan.nextClass && (
-                        <Link
-                          href={`/classes/${plan.nextClass.id}`}
-                          className="mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary"
-                        >
-                          <CalendarDays size={12} aria-hidden="true" />
-                          Next: {fmtDateTime(plan.nextClass.scheduledAt)}
-                        </Link>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="min-w-0 flex-1">
-                    {!plan.form ? (
-                      <div className="rounded-lg border border-dashed border-border bg-muted/30 px-3.5 py-2.5 text-xs text-muted-foreground">
-                        Assign Form 1–5 on{" "}
-                        <Link
-                          href={`/students/${plan.studentId}`}
-                          className="font-semibold text-primary hover:underline"
-                        >
-                          {plan.studentName}&apos;s profile
-                        </Link>{" "}
-                        to auto-populate KSSM textbook subchapters.
-                      </div>
-                    ) : plan.allCompleted ? (
-                      <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3.5 py-2.5 text-xs font-semibold text-emerald-900">
-                        <CheckCircle2 size={15} className="shrink-0 text-emerald-700" aria-hidden="true" />
-                        All {plan.totalCount} Tingkatan {plan.form} subchapters completed!
-                      </div>
-                    ) : (
-                      <div className="grid gap-2 sm:grid-cols-2">
-                        {plan.nextSubchapters.map((sub, idx) => (
-                          <div
-                            key={sub.id}
-                            className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/25 px-3 py-2.5 text-xs"
-                          >
-                            <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary font-bold tabular-nums text-primary">
-                              {idx + 1}
-                            </span>
-                            <div className="min-w-0">
-                              <div className="font-semibold leading-snug text-foreground">
-                                <span className="font-mono text-primary">
-                                  {sub.code}
-                                </span>{" "}
-                                {sub.titleMs}
-                              </div>
-                              <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                                Bab {sub.chapterNumber}: {sub.chapterTitleMs}
-                              </div>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </CardContent>
-      </Card>
-      <Card id="upcoming-lessons" className="mt-6">
-        <CardHeader>
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <CardTitle>Upcoming lessons</CardTitle>
-              <CardDescription className="mt-1 tabular-nums">
-                {Number(stats?.upcoming ?? 0)} scheduled · showing the next 5
-              </CardDescription>
-            </div>
-            <Link
-              href="/schedule"
-              className="group inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+          <div className="grid items-start gap-4 lg:grid-cols-3">
+            {/* Column 1: Today's lessons */}
+            <div
+              id="todays-lessons"
+              className="flex flex-col rounded-xl border border-border bg-background/40 p-4"
             >
-              View full schedule
-              <ArrowRight
-                size={13}
-                className="transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </Link>
-          </div>
-        </CardHeader>
-        <CardContent>
-          {upcoming.length ? (
-            upcoming.map((c) => (
-              <Link
-                className="group flex items-center justify-between gap-3 border-b border-border/50 py-3 last:border-0 transition-colors duration-150 hover:text-primary"
-                key={c.id}
-                href={`/classes/${c.id}`}
-              >
-                <div className="min-w-0">
-                  <p className="break-words text-sm font-semibold">{c.student_name}</p>
-                  <p className="mt-1 text-xs text-muted-foreground tabular-nums">
-                    {fmtDateTime(c.scheduled_at)}
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="font-semibold text-foreground">Today’s lessons</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    A clear view of your day · Malaysia time
                   </p>
                 </div>
+                <Badge variant="secondary" className="shrink-0 tabular-nums">
+                  {Number(stats?.today_classes ?? classes.length)} lessons
+                </Badge>
+              </div>
+
+              <div className="mt-3">
+                {classes.length ? (
+                  <div className="divide-y divide-border/60">
+                    {classes.map((c) => (
+                      <Link
+                        href={`/classes/${c.id}`}
+                        key={c.id}
+                        className="lesson-row flex min-w-0 items-center gap-3 py-3 first:pt-1 last:pb-1"
+                      >
+                        <div className="w-14 shrink-0 tabular-nums">
+                          <strong className="block text-xs">
+                            {fmtTime(c.scheduled_at)}
+                          </strong>
+                          <span className="mt-0.5 block text-[11px] text-muted-foreground">
+                            {c.duration_minutes} min
+                          </span>
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="truncate text-sm font-semibold">
+                            {c.student_name}
+                          </p>
+                          <p className="mt-0.5 truncate text-xs text-muted-foreground">
+                            {c.subject || "Lesson"}
+                            {c.location ? ` · ${c.location}` : ""}
+                          </p>
+                        </div>
+                        <LessonStatusBadge
+                          status={c.status}
+                          attendance={c.attendance}
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <div className="rounded-lg border border-dashed border-border bg-muted/40 p-6 text-center">
+                    <p className="text-sm font-medium text-foreground">
+                      No lessons today
+                    </p>
+                    <p className="mt-1 text-xs text-muted-foreground">
+                      A little space to plan ahead.
+                    </p>
+                    <Link
+                      href="/schedule"
+                      className="mt-3 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-border bg-card px-3 text-xs font-semibold text-foreground shadow-2xs transition-[border-color,background-color] duration-150 hover:border-primary/40 hover:bg-secondary"
+                    >
+                      Open schedule <ArrowRight size={13} aria-hidden="true" />
+                    </Link>
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/schedule"
+                className="group mt-3 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+              >
+                View full schedule
                 <ArrowRight
-                  size={15}
-                  className="shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                  size={13}
+                  className="transition-transform duration-150 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </Link>
-            ))
-          ) : (
-            <p className="py-6 text-sm text-muted-foreground">
-              No upcoming lessons scheduled.
-            </p>
-          )}
+            </div>
+
+            {/* Column 2: Student lesson plans */}
+            <div
+              id="student-lesson-plans"
+              className="flex flex-col rounded-xl border border-border bg-background/40 p-4"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="flex items-center gap-1.5 font-semibold text-foreground">
+                    <BookCheck size={17} className="shrink-0 text-primary" aria-hidden="true" />
+                    Student lesson plans
+                  </h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground">
+                    Next 2 unchecked subchapters per student
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3">
+                {lessonPlans.length === 0 ? (
+                  <p className="py-6 text-xs text-muted-foreground">
+                    No active students yet. Add a student with Form 1–5 to track their lesson plan.
+                  </p>
+                ) : (
+                  <div className="divide-y divide-border/60">
+                    {lessonPlans.map((plan) => (
+                      <div
+                        key={plan.studentId}
+                        className="space-y-2 py-3 first:pt-1 last:pb-1"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <div className="flex min-w-0 items-center gap-2">
+                            <div aria-hidden="true" className="lesson-avatar size-7 text-[11px]">
+                              {getInitials(plan.studentName)}
+                            </div>
+                            <Link
+                              href={`/students/${plan.studentId}`}
+                              className="truncate text-sm font-semibold text-foreground hover:text-primary hover:underline"
+                            >
+                              {plan.studentName}
+                            </Link>
+                          </div>
+                          {plan.form ? (
+                            <span className="shrink-0 rounded-sm bg-secondary px-1.5 py-0.5 text-[11px] font-bold tabular-nums text-primary">
+                              F{plan.form} · {plan.completedCount}/{plan.totalCount}
+                            </span>
+                          ) : (
+                            <Link
+                              href={`/students/${plan.studentId}`}
+                              className="shrink-0 rounded-sm bg-amber-100 px-1.5 py-0.5 text-[11px] font-semibold text-amber-900 hover:underline"
+                            >
+                              Set Form
+                            </Link>
+                          )}
+                        </div>
+
+                        {plan.nextClass && (
+                          <Link
+                            href={`/classes/${plan.nextClass.id}`}
+                            className="inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-primary"
+                          >
+                            <CalendarDays size={11} aria-hidden="true" />
+                            Next: {fmtDateTime(plan.nextClass.scheduledAt)}
+                          </Link>
+                        )}
+
+                        {!plan.form ? (
+                          <p className="rounded-md border border-dashed border-border bg-muted/30 px-2.5 py-2 text-xs text-muted-foreground">
+                            Assign Form 1–5 on{" "}
+                            <Link
+                              href={`/students/${plan.studentId}`}
+                              className="font-semibold text-primary hover:underline"
+                            >
+                              profile
+                            </Link>{" "}
+                            to populate subchapters.
+                          </p>
+                        ) : plan.allCompleted ? (
+                          <div className="flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50/80 px-2.5 py-2 text-xs font-semibold text-emerald-900">
+                            <CheckCircle2 size={14} className="shrink-0 text-emerald-700" aria-hidden="true" />
+                            All {plan.totalCount} subchapters completed!
+                          </div>
+                        ) : (
+                          <div className="space-y-1.5">
+                            {plan.nextSubchapters.map((sub, idx) => (
+                              <div
+                                key={sub.id}
+                                className="flex items-start gap-2 rounded-md border border-border bg-card px-2.5 py-2 text-xs"
+                              >
+                                <span className="inline-flex size-4 shrink-0 items-center justify-center rounded-full bg-secondary text-[10px] font-bold tabular-nums text-primary">
+                                  {idx + 1}
+                                </span>
+                                <div className="min-w-0">
+                                  <div className="font-medium leading-snug text-foreground">
+                                    <span className="font-mono font-bold text-primary">
+                                      {sub.code}
+                                    </span>{" "}
+                                    {sub.titleMs}
+                                  </div>
+                                  <div className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                                    Bab {sub.chapterNumber}: {sub.chapterTitleMs}
+                                  </div>
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <Link
+                href="/students"
+                className="group mt-3 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+              >
+                Manage students
+                <ArrowRight
+                  size={13}
+                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+
+            {/* Column 3: Upcoming lessons */}
+            <div
+              id="upcoming-lessons"
+              className="flex flex-col rounded-xl border border-border bg-background/40 p-4"
+            >
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h3 className="font-semibold text-foreground">Upcoming lessons</h3>
+                  <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                    {Number(stats?.upcoming ?? 0)} scheduled · showing the next 5
+                  </p>
+                </div>
+              </div>
+
+              <div className="mt-3">
+                {upcoming.length ? (
+                  <div className="divide-y divide-border/60">
+                    {upcoming.map((c) => (
+                      <Link
+                        className="group flex items-center justify-between gap-3 py-2.5 first:pt-1 last:pb-1 transition-colors duration-150 hover:text-primary"
+                        key={c.id}
+                        href={`/classes/${c.id}`}
+                      >
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-semibold">{c.student_name}</p>
+                          <p className="mt-0.5 text-xs text-muted-foreground tabular-nums">
+                            {fmtDateTime(c.scheduled_at)}
+                          </p>
+                        </div>
+                        <ArrowRight
+                          size={15}
+                          className="shrink-0 text-primary transition-transform duration-150 group-hover:translate-x-0.5"
+                          aria-hidden="true"
+                        />
+                      </Link>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="py-6 text-xs text-muted-foreground">
+                    No upcoming lessons scheduled.
+                  </p>
+                )}
+              </div>
+
+              <Link
+                href="/schedule"
+                className="group mt-3 inline-flex items-center gap-1 border-t border-border/60 pt-2.5 text-xs font-semibold text-primary hover:underline"
+              >
+                View full schedule
+                <ArrowRight
+                  size={13}
+                  className="transition-transform duration-150 group-hover:translate-x-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
+          </div>
         </CardContent>
       </Card>
     </>

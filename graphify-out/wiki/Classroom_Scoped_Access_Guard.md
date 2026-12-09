@@ -19,18 +19,17 @@
 
 ## Relationships
 
-- [Community 30](Community_30.md) (7 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
+- [Community 78](Community_78.md) (3 shared connections)
+- [Community 45](Community_45.md) (3 shared connections)
 - [Community 5](Community_5.md) (2 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (2 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (2 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
 - [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [MCP Server & Scoped Agent Context](MCP_Server_&_Scoped_Agent_Context.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,31 +1,37 @@
 # Community 90
 
-> 8 nodes
+> 9 nodes
 
 ## Key Concepts
 
-- **use-chat-outbox.ts** (8 connections) — `components/use-chat-outbox.ts`
-- **useChatOutbox()** (6 connections) — `components/use-chat-outbox.ts`
-- **chat-outbox.ts** (6 connections) — `lib/chat-outbox.ts`
-- **privateChatBody()** (4 connections) — `lib/chat-outbox.ts`
-- **restoreOutbox()** (4 connections) — `lib/chat-outbox.ts`
-- **reconcileOutbox()** (3 connections) — `lib/chat-outbox.ts`
-- **OutboxItem** (2 connections) — `lib/chat-outbox.ts`
-- **OutboxAttachment** (1 connections) — `lib/chat-outbox.ts`
+- **DiagnosticWorkspace()** (21 connections) — `components/diagnostics/workspace.tsx`
+- **diagnostics/[studentId]/page.tsx** (7 connections) — `app/diagnostics/[studentId]/page.tsx`
+- **DiagnosticPage()** (3 connections) — `app/diagnostics/[studentId]/page.tsx`
+- **control()** (2 connections) — `components/diagnostics/workspace.tsx`
+- **mutate()** (2 connections) — `components/diagnostics/workspace.tsx`
+- **EmptyState()** (2 connections) — `components/diagnostics/workspace.tsx`
+- **load()** (1 connections) — `components/diagnostics/workspace.tsx`
+- **refresh()** (1 connections) — `components/diagnostics/workspace.tsx`
+- **dynamic** (1 connections) — `app/diagnostics/[studentId]/page.tsx`
 
 ## Relationships
 
-- [Community 95](Community_95.md) (3 shared connections)
+- [Community 35](Community_35.md) (6 shared connections)
+- [Community 2](Community_2.md) (6 shared connections)
+- [Community 15](Community_15.md) (4 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 
 ## Source Files
 
-- `components/use-chat-outbox.ts`
-- `lib/chat-outbox.ts`
+- `app/diagnostics/[studentId]/page.tsx`
+- `components/diagnostics/workspace.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 19 (100%)
+- EXTRACTED: 30 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

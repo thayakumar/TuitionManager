@@ -1,51 +1,51 @@
 # Community 63
 
-> 22 nodes
+> 14 nodes
 
 ## Key Concepts
 
-- **event-calendar-lib.tsx** (49 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **createEventCalendarStore()** (14 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **buildEventIndex()** (11 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **spansMultipleDays()** (5 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **stepDate()** (5 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **EventCalendarStore** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **getViewDateRange()** (4 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **segmentOccurrence()** (4 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **resolveSettings()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **defaultEventOrder()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **eventsOverlap()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **isBarOccurrence()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **packWeekRowLanes()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **priorityEventOrder()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.emitRangeIfChanged()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.notify()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **lastDayOfZonedMonth()** (2 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **rangesIntersect()** (2 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **PackedPosition** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **ViewRangeOptions** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- **.setOptions()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **DEFAULT_WEEKEND_DAYS** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **generateMonthlyDrafts()** (13 connections) — `lib/invoice-generation.ts`
+- **monthly-invoices/route.ts** (9 connections) — `app/api/cron/monthly-invoices/route.ts`
+- **generateMonthlyDraftsAction()** (7 connections) — `lib/actions.ts`
+- **monthly-invoices.ts** (6 connections) — `lib/monthly-invoices.ts`
+- **Automatic Monthly Draft Invoices Guide** (5 connections) — `docs/MONTHLY-DRAFT-INVOICES.md`
+- **Unified Invoice Generation Seam** (5 connections) — `docs/ARCHITECTURE-REFACTOR.md`
+- **dueInvoiceMonth()** (4 connections) — `lib/monthly-invoices.ts`
+- **GET()** (3 connections) — `app/api/cron/monthly-invoices/route.ts`
+- **Malaysia Month-End Cron Window and Atomic Completion Marker** (3 connections) — `docs/MONTHLY-DRAFT-INVOICES.md`
+- **run()** (2 connections) — `components/monthly-drafts-button.tsx`
+- **vercel.json** (2 connections) — `vercel.json`
+- **dynamic** (1 connections) — `app/api/cron/monthly-invoices/route.ts`
+- **maxDuration** (1 connections) — `app/api/cron/monthly-invoices/route.ts`
+- **crons** (1 connections) — `vercel.json`
 
 ## Relationships
 
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (27 shared connections)
-- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (25 shared connections)
-- [Community 17](Community_17.md) (5 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (7 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (3 shared connections)
+- [Community 56](Community_56.md) (2 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
+- [Monthly Draft Invoice Tests](Monthly_Draft_Invoice_Tests.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
-- `components/reui/event-calendar/event-calendar-lib.tsx`
-- `components/reui/event-calendar/event-calendar.tsx`
+- `app/api/cron/monthly-invoices/route.ts`
+- `components/monthly-drafts-button.tsx`
+- `docs/ARCHITECTURE-REFACTOR.md`
+- `docs/MONTHLY-DRAFT-INVOICES.md`
+- `lib/actions.ts`
+- `lib/invoice-generation.ts`
+- `lib/monthly-invoices.ts`
+- `vercel.json`
 
 ## Audit Trail
 
-- EXTRACTED: 95 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 40 (95%)
+- INFERRED: 2 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

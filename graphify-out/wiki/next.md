@@ -29,10 +29,10 @@
 - app/invoices/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - *…and 96 more `imports_from` connection(s) not listed (lowest-degree first to go)*
 
 ---

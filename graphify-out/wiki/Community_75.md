@@ -35,8 +35,8 @@
 
 - [Community 67](Community_67.md) (7 shared connections)
 - [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (5 shared connections)
+- [Community 78](Community_78.md) (4 shared connections)
 - [Community 106](Community_106.md) (4 shared connections)
-- [MCP Streamable HTTP & Discovery](MCP_Streamable_HTTP_&_Discovery.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (2 shared connections)
 - [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (2 shared connections)
 - [Core Business Logic Tests](Core_Business_Logic_Tests.md) (2 shared connections)

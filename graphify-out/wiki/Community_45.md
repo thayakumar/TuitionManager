@@ -1,58 +1,50 @@
 # Community 45
 
-> 22 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **students/[id]/page.tsx** (75 connections) — `app/students/[id]/page.tsx`
-- **StudentDetailPage()** (39 connections) — `app/students/[id]/page.tsx`
-- **lesson-plans.ts** (26 connections) — `lib/lesson-plans.ts`
-- **avatar.tsx** (9 connections) — `components/ui/avatar.tsx`
-- **getDashboardLessonPlans()** (6 connections) — `lib/lesson-plans.ts`
-- **CopyLoginButton()** (5 connections) — `components/copy-login-button.tsx`
-- **getClassReportLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
-- **getFormLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
-- **getStudentFullLessonPlan()** (5 connections) — `lib/lesson-plans.ts`
-- **Avatar** (5 connections) — `components/ui/avatar.tsx`
-- **AvatarFallback** (5 connections) — `components/ui/avatar.tsx`
-- **AvatarImage** (3 connections) — `components/ui/avatar.tsx`
-- **CardAction** (3 connections) — `components/ui/card.tsx`
-- **LessonPlanSubchapter** (2 connections) — `lib/lesson-plans.ts`
-- **StudentLessonPlanDetail** (2 connections) — `lib/lesson-plans.ts`
-- **PreviewLink()** (2 connections) — `app/students/[id]/page.tsx`
-- **statusVariant()** (2 connections) — `app/students/[id]/page.tsx`
-- **DashboardStudentLessonPlan** (1 connections) — `lib/lesson-plans.ts`
-- **FormLessonPlan** (1 connections) — `lib/lesson-plans.ts`
-- **LessonPlanChapterGroup** (1 connections) — `lib/lesson-plans.ts`
-- **handleCopy()** (1 connections) — `components/copy-login-button.tsx`
-- **dynamic** (1 connections) — `app/students/[id]/page.tsx`
+- **lib/auth.ts** (78 connections) — `lib/auth.ts`
+- **getStudentSession()** (34 connections) — `lib/auth.ts`
+- **execute()** (31 connections) — `lib/db.ts`
+- **[classId]/whiteboard/page.tsx** (12 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **hashToken()** (7 connections) — `lib/auth.ts`
+- **LessonWhiteboard()** (5 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **createAdminSession()** (5 connections) — `lib/auth.ts`
+- **createStudentSession()** (5 connections) — `lib/auth.ts`
+- **destroyAdminSession()** (5 connections) — `lib/auth.ts`
+- **destroyStudentSession()** (5 connections) — `lib/auth.ts`
+- **logoutStudent()** (3 connections) — `lib/actions.ts`
+- **requireStudentPage()** (3 connections) — `lib/auth.ts`
+- **requireStudent()** (2 connections) — `lib/auth.ts`
+- **dynamic** (1 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **cookieOptions** (1 connections) — `lib/auth.ts`
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (26 shared connections)
-- [Community 81](Community_81.md) (16 shared connections)
-- [Community 25](Community_25.md) (13 shared connections)
-- [Community 2](Community_2.md) (10 shared connections)
-- [Community 38](Community_38.md) (9 shared connections)
-- [Community 30](Community_30.md) (8 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
-- [Community 98](Community_98.md) (5 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (5 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (4 shared connections)
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
+- [Community 56](Community_56.md) (14 shared connections)
+- [Community 101](Community_101.md) (12 shared connections)
+- [Community 78](Community_78.md) (11 shared connections)
+- [Community 15](Community_15.md) (10 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (9 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (9 shared connections)
+- [Community 37](Community_37.md) (7 shared connections)
+- [Community 13](Community_13.md) (5 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (5 shared connections)
+- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (4 shared connections)
+- [Community 82](Community_82.md) (4 shared connections)
 
 ## Source Files
 
-- `app/students/[id]/page.tsx`
-- `components/copy-login-button.tsx`
-- `components/ui/avatar.tsx`
-- `components/ui/card.tsx`
-- `lib/lesson-plans.ts`
+- `app/meeting/[classId]/whiteboard/page.tsx`
+- `lib/actions.ts`
+- `lib/auth.ts`
+- `lib/db.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 168 (100%)
+- EXTRACTED: 171 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

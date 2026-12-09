@@ -46,9 +46,9 @@
 - documents.ts `EXTRACTED`
 - bank.ts `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - \[token\]/page.tsx `EXTRACTED`
 - \[studentId\]/schedule/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`

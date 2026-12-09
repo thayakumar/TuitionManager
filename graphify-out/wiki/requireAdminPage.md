@@ -2,7 +2,7 @@
 
 > God node · 71 connections · `lib/auth.ts`
 
-**Community:** [Community 7](Community_7.md)
+**Community:** [Community 15](Community_15.md)
 
 ## Connections by Relation
 
@@ -39,9 +39,9 @@
 - students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`
 - schedule/new/page.tsx `EXTRACTED`

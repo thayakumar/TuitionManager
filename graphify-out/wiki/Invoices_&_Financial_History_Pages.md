@@ -9,7 +9,7 @@
 - **TableExplorer()** (25 connections) — `components/table-explorer.tsx`
 - **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
 - **FinancialHistoryPage()** (20 connections) — `app/financial-history/page.tsx`
-- **fmtDate()** (20 connections) — `lib/format.ts`
+- **getSettings()** (18 connections) — `lib/db.ts`
 - **table-explorer.tsx** (17 connections) — `components/table-explorer.tsx`
 - **finance.ts** (9 connections) — `lib/finance.ts`
 - **financeTotals()** (6 connections) — `lib/finance.ts`
@@ -29,18 +29,18 @@
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (30 shared connections)
-- [Community 25](Community_25.md) (15 shared connections)
+- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (26 shared connections)
+- [Community 26](Community_26.md) (13 shared connections)
 - [Community 15](Community_15.md) (13 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (13 shared connections)
-- [Community 81](Community_81.md) (10 shared connections)
-- [Community 7](Community_7.md) (7 shared connections)
+- [Community 25](Community_25.md) (10 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
+- [Community 81](Community_81.md) (9 shared connections)
+- [Community 13](Community_13.md) (8 shared connections)
+- [Community 30](Community_30.md) (7 shared connections)
 - [Community 38](Community_38.md) (7 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Community 45](Community_45.md) (5 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
+- [Community 35](Community_35.md) (6 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 35](Community_35.md) (3 shared connections)
 
 ## Source Files
 
@@ -48,12 +48,12 @@
 - `app/invoices/page.tsx`
 - `components/revenue-chart.tsx`
 - `components/table-explorer.tsx`
+- `lib/db.ts`
 - `lib/finance.ts`
-- `lib/format.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 180 (100%)
+- EXTRACTED: 178 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

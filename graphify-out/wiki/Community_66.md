@@ -1,35 +1,43 @@
 # Community 66
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **command-palette.tsx** (12 connections) — `components/command-palette.tsx`
-- **CommandPalette()** (11 connections) — `components/command-palette.tsx`
 - **workspace-header.tsx** (9 connections) — `components/workspace-header.tsx`
-- **handleKeyDown()** (2 connections) — `components/command-palette.tsx`
-- **selectItem()** (2 connections) — `components/command-palette.tsx`
-- **itemsForRole()** (2 connections) — `components/command-palette.tsx`
-- **CommandItem** (1 connections) — `components/command-palette.tsx`
-- **onKeyDown()** (1 connections) — `components/command-palette.tsx`
+- **WorkspaceHeader()** (8 connections) — `components/workspace-header.tsx`
+- **[studentId]/layout.tsx** (8 connections) — `app/portal/student/[studentId]/layout.tsx`
+- **main-wrapper.tsx** (8 connections) — `components/main-wrapper.tsx`
+- **route-shell.ts** (6 connections) — `lib/route-shell.ts`
+- **MainWrapper()** (5 connections) — `components/main-wrapper.tsx`
+- **isFullscreenRoute()** (5 connections) — `lib/route-shell.ts`
+- **StudentPortalLayout()** (4 connections) — `app/portal/student/[studentId]/layout.tsx`
+- **PortalNav()** (4 connections) — `components/portal-nav.tsx`
+- **dynamic** (1 connections) — `app/portal/student/[studentId]/layout.tsx`
 - **labels** (1 connections) — `components/workspace-header.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (9 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
-- [Community 1](Community_1.md) (4 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
+- [Community 1](Community_1.md) (5 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [Community 26](Community_26.md) (4 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
 
 ## Source Files
 
-- `components/command-palette.tsx`
+- `app/portal/student/[studentId]/layout.tsx`
+- `components/main-wrapper.tsx`
+- `components/portal-nav.tsx`
 - `components/workspace-header.tsx`
+- `lib/route-shell.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 42 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
