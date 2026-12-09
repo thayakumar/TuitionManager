@@ -18,7 +18,7 @@ export function SignInShell({
         />
 
         <div className="my-auto py-16">
-          <p className="mb-6 text-xs font-semibold uppercase tracking-[.2em] text-orange-200">
+          <p className="mb-6 text-xs font-semibold uppercase tracking-[.2em] text-teal-200">
             A little space for big ideas
           </p>
           <h2 className="font-display max-w-lg text-4xl font-semibold leading-[1.12] tracking-tight lg:text-6xl">
@@ -26,7 +26,7 @@ export function SignInShell({
             <br />
             Bright futures.
             <br />
-            <span className="text-[#ffda96]">All together.</span>
+            <span className="text-[#99f6e4]">All together.</span>
           </h2>
           <p className="mt-7 max-w-sm text-sm leading-7 text-white/75">
             A thoughtful home for lessons, learning and the small steps that

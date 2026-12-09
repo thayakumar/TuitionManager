@@ -93,7 +93,7 @@ export default async function OverviewPage() {
     <>
       <section className="directory-hero mb-8" aria-labelledby="directory-title">
         <div className="relative z-10 min-w-0">
-          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-orange-100">
+          <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[.2em] text-teal-100">
             <Sparkles size={14} aria-hidden="true" />
             {date}
           </p>
@@ -101,7 +101,7 @@ export default async function OverviewPage() {
             id="directory-title"
             className="font-display text-3xl font-semibold leading-tight tracking-tight sm:text-4xl"
           >
-            {greeting}. <span className="text-[#ffda96]">Where to first?</span>
+            {greeting}. <span className="text-[#99f6e4]">Where to first?</span>
           </h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-white/80">
             Every teaching, billing and family tool, one tap away.
