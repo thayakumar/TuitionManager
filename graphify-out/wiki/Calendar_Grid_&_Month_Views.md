@@ -38,11 +38,11 @@
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (36 shared connections)
 - [Community 17](Community_17.md) (22 shared connections)
 - [Community 57](Community_57.md) (13 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
 - [Community 81](Community_81.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,11 +1,12 @@
 # Community 34
 
-> 17 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **notification-provider.tsx** (27 connections) — `components/notification-provider.tsx`
 - **NotificationProvider()** (10 connections) — `components/notification-provider.tsx`
+- **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
 - **show()** (5 connections) — `components/notification-provider.tsx`
 - **isKeepOpenWorkspace()** (5 connections) — `lib/route-shell.ts`
 - **targetFor()** (4 connections) — `components/notification-provider.tsx`
@@ -18,21 +19,24 @@
 - **useNotificationSound()** (3 connections) — `components/use-notification-sound.ts`
 - **freshAlerts()** (3 connections) — `lib/domain/notification-alerts.ts`
 - **isAuthEntryRoute()** (3 connections) — `lib/route-shell.ts`
+- **NotificationCounts** (2 connections) — `components/notification-context.tsx`
 - **AlertWatermarks** (2 connections) — `lib/domain/notification-alerts.ts`
+- **NotificationCountContext** (2 connections) — `components/notification-context.tsx`
 - **memory** (1 connections) — `components/notification-provider.tsx`
 - **In-App Notification Popups and Audio Chime Guide** (1 connections) — `docs/NOTIFICATION-TOASTS.md`
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (5 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
 - [Community 56](Community_56.md) (4 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
 - [Community 66](Community_66.md) (3 shared connections)
-- [Community 98](Community_98.md) (3 shared connections)
+- [Community 1](Community_1.md) (3 shared connections)
 
 ## Source Files
 
+- `components/notification-context.tsx`
 - `components/notification-provider.tsx`
 - `components/use-notification-sound.ts`
 - `docs/NOTIFICATION-TOASTS.md`
@@ -41,8 +45,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 51 (94%)
-- INFERRED: 3 (6%)
+- EXTRACTED: 57 (95%)
+- INFERRED: 3 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

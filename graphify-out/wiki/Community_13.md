@@ -1,13 +1,12 @@
 # Community 13
 
-> 29 nodes
+> 28 nodes
 
 ## Key Concepts
 
 - **fmtDateTime()** (55 connections) — `lib/format.ts`
 - **format.ts** (54 connections) — `lib/format.ts`
 - **history/page.tsx** (35 connections) — `app/students/[id]/history/page.tsx`
-- **getSetting()** (14 connections) — `lib/db.ts`
 - **parent-report-table.tsx** (13 connections) — `components/parent-report-table.tsx`
 - **report-row.tsx** (13 connections) — `components/report-row.tsx`
 - **StudentHistory()** (12 connections) — `app/students/[id]/history/page.tsx`
@@ -29,21 +28,22 @@
 - **ReportRecord** (1 connections) — `app/students/[id]/history/page.tsx`
 - **ReportDetailsData** (1 connections) — `components/report-details.tsx`
 - **ReportData** (1 connections) — `components/report-row.tsx`
-- *... and 4 more nodes in this community*
+- **dynamic** (1 connections) — `app/share/[token]/reports/page.tsx`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
 - [Community 15](Community_15.md) (22 shared connections)
-- [Community 26](Community_26.md) (16 shared connections)
-- [Community 25](Community_25.md) (16 shared connections)
+- [Community 81](Community_81.md) (17 shared connections)
 - [Community 6](Community_6.md) (16 shared connections)
-- [Community 81](Community_81.md) (15 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (13 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (12 shared connections)
-- [Community 30](Community_30.md) (11 shared connections)
+- [Community 19](Community_19.md) (15 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (14 shared connections)
+- [Community 27](Community_27.md) (13 shared connections)
+- [Community 25](Community_25.md) (11 shared connections)
+- [Community 26](Community_26.md) (10 shared connections)
 - [Community 2](Community_2.md) (9 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (8 shared connections)
-- [Community 27](Community_27.md) (7 shared connections)
+- [Community 98](Community_98.md) (7 shared connections)
+- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (7 shared connections)
 - [Community 45](Community_45.md) (5 shared connections)
 
 ## Source Files
@@ -55,13 +55,12 @@
 - `components/rating-badge.tsx`
 - `components/report-details.tsx`
 - `components/report-row.tsx`
-- `lib/db.ts`
 - `lib/format.ts`
 - `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 231 (100%)
+- EXTRACTED: 219 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

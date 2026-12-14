@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (110 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (30 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (32 shared connections)
 - [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (28 shared connections)
 - [Community 47](Community_47.md) (24 shared connections)
-- [Community 6](Community_6.md) (22 shared connections)
 - [Community 45](Community_45.md) (14 shared connections)
+- [Community 6](Community_6.md) (12 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (12 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 38](Community_38.md) (11 shared connections)
 - [Community 37](Community_37.md) (11 shared connections)
-- [Community 7](Community_7.md) (10 shared connections)
+- [Community 87](Community_87.md) (9 shared connections)
 - [Community 95](Community_95.md) (8 shared connections)
-- [Community 27](Community_27.md) (8 shared connections)
-- [Community 15](Community_15.md) (7 shared connections)
 
 ## Source Files
 

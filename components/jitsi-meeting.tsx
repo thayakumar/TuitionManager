@@ -150,7 +150,7 @@ export function JitsiMeeting({
       {loading && (
         <div className="absolute inset-0 flex items-center justify-center bg-gray-900 z-10">
           <div className="flex flex-col items-center gap-3">
-            <Monitor size={32} className="text-orange-400 animate-pulse" />
+            <Monitor size={32} className="text-teal-400 animate-pulse" />
             <span className="text-sm text-gray-400 animate-pulse">
               Connecting to meeting...
             </span>
@@ -166,7 +166,7 @@ export function JitsiMeeting({
               href={`https://${domain}/${roomName}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-2 text-sm text-orange-400 underline hover:text-orange-300"
+              className="mt-2 text-sm text-teal-400 underline hover:text-teal-300"
             >
               Open meeting in new tab instead
             </a>

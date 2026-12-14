@@ -71,7 +71,7 @@ export function GradeSubmissionForm({
   }
   return (
     <form onSubmit={handleSubmit} className="space-y-5" aria-busy={busy}>
-      <div className="rounded-2xl border border-orange-200 bg-orange-50/60 p-5">
+      <div className="rounded-2xl border border-primary/25 bg-secondary/70 p-5">
         <p className="flex items-center gap-2 font-semibold">
           <CheckCircle2 size={21} className="text-primary" /> Latest attempt ·{" "}
           {submission.version}

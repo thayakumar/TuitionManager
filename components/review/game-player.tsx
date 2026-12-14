@@ -612,14 +612,14 @@ export function GamePlayer({
                     }}
                     className={`quest-3d-btn flex w-full cursor-pointer items-start gap-3 p-3.5 text-left text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default ${
                       checked
-                        ? "border-[#b82f25] bg-[#fff0e5] font-bold text-stone-900"
+                        ? "border-[#0f766e] bg-[#f0fdfa] font-bold text-stone-900"
                         : "border-[#d4b499] bg-[#fffdf9] text-stone-800"
                     }`}
                   >
                     <span
                       className={`mt-0.5 inline-flex size-6 shrink-0 items-center justify-center rounded-md border-2 text-xs font-extrabold ${
                         checked
-                          ? "border-[#b82f25] bg-[#d93624] text-white"
+                          ? "border-[#0f766e] bg-[#0f766e] text-white"
                           : "border-stone-400 bg-white"
                       }`}
                     >
@@ -646,7 +646,7 @@ export function GamePlayer({
                     key={step.id}
                     className={`quest-3d-btn flex items-center gap-2.5 p-2.5 ${
                       pickedForSwap
-                        ? "border-[#b82f25] bg-[#fff0e5]"
+                        ? "border-[#0f766e] bg-[#f0fdfa]"
                         : "border-[#d4b499] bg-[#fffdf9]"
                     }`}
                   >
@@ -748,7 +748,7 @@ export function GamePlayer({
                         }}
                         className={`quest-3d-btn flex w-full cursor-pointer items-center justify-between gap-2 p-3 text-left text-xs sm:text-sm ${
                           active
-                            ? "border-[#b82f25] bg-[#fff0e5] font-extrabold"
+                            ? "border-[#0f766e] bg-[#f0fdfa] font-extrabold"
                             : pairedRight
                               ? "border-emerald-600 bg-emerald-50 font-semibold"
                               : "border-[#d4b499] bg-[#fffdf9]"
@@ -800,7 +800,7 @@ export function GamePlayer({
                           ownerIdx >= 0
                             ? "border-emerald-600 bg-emerald-50 font-semibold"
                             : matchLeft
-                              ? "border-dashed border-[#b82f25] bg-[#fffdf9]"
+                              ? "border-dashed border-[#0f766e] bg-[#fffdf9]"
                               : "border-[#d4b499] bg-[#fffdf9]"
                         }`}
                       >
@@ -867,7 +867,7 @@ export function GamePlayer({
                       key={b.id}
                       className={`rounded-xl border-2 p-3.5 transition-colors duration-150 ${
                         sortPick
-                          ? "border-[#b82f25] bg-[#fff0e5]/70"
+                          ? "border-[#0f766e] bg-[#f0fdfa]/70"
                           : "border-[#c2783e] bg-[#fffdf9]"
                       }`}
                     >
@@ -899,7 +899,7 @@ export function GamePlayer({
                             }}
                             className={`cursor-pointer rounded-lg border-2 px-2.5 py-1.5 text-left text-xs font-bold ${
                               sortPick === c.id
-                                ? "border-[#b82f25] bg-[#d93624] text-white"
+                                ? "border-[#0f766e] bg-[#0f766e] text-white"
                                 : "border-emerald-500 bg-emerald-50 text-emerald-950"
                             }`}
                           >
@@ -985,7 +985,7 @@ export function GamePlayer({
               <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border-2 border-[#c2783e] bg-[#fff8ea] px-4 py-2.5 text-sm">
                 <span className="font-bold text-stone-800">
                   Sasaran Perpuluhan:{" "}
-                  <strong className="font-mono text-lg text-[#b82f25]">
+                  <strong className="font-mono text-lg text-[#0f766e]">
                     {currentItem.target}₁₀
                   </strong>
                 </span>

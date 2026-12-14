@@ -45,14 +45,14 @@ import { RepeatIcon } from "lucide-react"
 const EVENT_CALENDAR_COLORS: Array<{ name: string; value: string }> = [
   { name: "Blue", value: "var(--color-blue-500)" },
   { name: "Emerald", value: "var(--color-emerald-500)" },
-  { name: "Violet", value: "var(--color-orange-500)" },
+  { name: "Violet", value: "var(--color-teal-600)" },
   { name: "Rose", value: "var(--color-rose-500)" },
   { name: "Amber", value: "var(--color-amber-500)" },
   { name: "Cyan", value: "var(--color-cyan-500)" },
-  { name: "Orange", value: "var(--color-orange-500)" },
+  { name: "Orange", value: "var(--color-amber-600)" },
   { name: "Pink", value: "var(--color-pink-500)" },
-  { name: "Teal", value: "var(--color-orange-500)" },
-  { name: "Indigo", value: "var(--color-orange-500)" },
+  { name: "Teal", value: "var(--color-teal-600)" },
+  { name: "Indigo", value: "var(--color-cyan-600)" },
 ]
 
 /**

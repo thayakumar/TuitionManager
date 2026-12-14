@@ -25,14 +25,14 @@
 
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (13 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (2 shared connections)
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (2 shared connections)
 - [Community 81](Community_81.md) (2 shared connections)
-- [Community 46](Community_46.md) (2 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (2 shared connections)
 - [Alert Dialog UI Primitive](Alert_Dialog_UI_Primitive.md) (2 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
+- [Community 95](Community_95.md) (2 shared connections)
+- [Community 26](Community_26.md) (2 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
 - [Community 41](Community_41.md) (2 shared connections)
 

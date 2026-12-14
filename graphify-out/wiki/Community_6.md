@@ -1,6 +1,6 @@
 # Community 6
 
-> 84 nodes
+> 74 nodes
 
 ## Key Concepts
 
@@ -8,8 +8,6 @@
 - **[studentId]/post/[postId]/page.tsx** (58 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
 - **classroom/post/[postId]/page.tsx** (39 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
 - **RichText()** (28 connections) — `components/rich-text.tsx`
-- **post-comments.tsx** (21 connections) — `components/post-comments.tsx`
-- **rich-text.ts** (21 connections) — `lib/rich-text.ts`
 - **AssignmentDetail()** (20 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
 - **AttachmentCard()** (19 connections) — `components/attachment-preview.tsx`
 - **classroom/[studentId]/page.tsx** (19 connections) — `app/classroom/[studentId]/page.tsx`
@@ -29,22 +27,24 @@
 - **PostContent()** (10 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
 - **AttemptWork()** (10 connections) — `components/classroom/submission-history.tsx`
 - **ImagePreviewDialog()** (9 connections) — `components/attachment-preview.tsx`
-- *... and 59 more nodes in this community*
+- **AssignmentStatus()** (9 connections) — `components/classroom/assignment-status.tsx`
+- **assignment-status.tsx** (9 connections) — `components/classroom/assignment-status.tsx`
+- *... and 49 more nodes in this community*
 
 ## Relationships
 
-- [Community 2](Community_2.md) (51 shared connections)
+- [Community 2](Community_2.md) (49 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (35 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (24 shared connections)
-- [Community 56](Community_56.md) (22 shared connections)
-- [Community 26](Community_26.md) (18 shared connections)
+- [Community 81](Community_81.md) (29 shared connections)
+- [Community 26](Community_26.md) (26 shared connections)
 - [Community 13](Community_13.md) (16 shared connections)
-- [Community 81](Community_81.md) (12 shared connections)
+- [Community 19](Community_19.md) (13 shared connections)
+- [Community 56](Community_56.md) (12 shared connections)
 - [Community 15](Community_15.md) (11 shared connections)
-- [Community 30](Community_30.md) (11 shared connections)
-- [Community 38](Community_38.md) (11 shared connections)
-- [Community 95](Community_95.md) (11 shared connections)
-- [Community 25](Community_25.md) (10 shared connections)
+- [Community 38](Community_38.md) (10 shared connections)
+- [Community 95](Community_95.md) (9 shared connections)
+- [Community 87](Community_87.md) (8 shared connections)
+- [Community 7](Community_7.md) (5 shared connections)
 
 ## Source Files
 
@@ -65,13 +65,12 @@
 - `docs/ARCHITECTURE-REFACTOR.md`
 - `lib/attachment-url.ts`
 - `lib/format.ts`
-- `lib/rich-text.ts`
 - `lib/submitted-work.ts`
 - `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 513 (100%)
+- EXTRACTED: 463 (100%)
 - INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 

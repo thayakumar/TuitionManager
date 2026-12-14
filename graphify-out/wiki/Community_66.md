@@ -20,7 +20,7 @@
 
 - [Community 1](Community_1.md) (5 shared connections)
 - [Community 44](Community_44.md) (4 shared connections)
-- [Community 26](Community_26.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (4 shared connections)
 - [Community 2](Community_2.md) (3 shared connections)
 - [Community 34](Community_34.md) (3 shared connections)

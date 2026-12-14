@@ -31,17 +31,17 @@
 ## Relationships
 
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (29 shared connections)
-- [Community 101](Community_101.md) (13 shared connections)
 - [Community 56](Community_56.md) (12 shared connections)
 - [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (12 shared connections)
-- [Community 78](Community_78.md) (12 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (8 shared connections)
+- [Community 101](Community_101.md) (8 shared connections)
+- [Community 115](Community_115.md) (7 shared connections)
+- [Community 112](Community_112.md) (6 shared connections)
 - [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (6 shared connections)
 - [Community 5](Community_5.md) (5 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
+- [Community 7](Community_7.md) (3 shared connections)
+- [Community 109](Community_109.md) (3 shared connections)
 
 ## Source Files
 

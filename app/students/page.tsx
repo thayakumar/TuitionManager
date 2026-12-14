@@ -196,7 +196,7 @@ export default async function StudentsPage() {
                             </AvatarFallback>
                           </Avatar>
                           <div>
-                            <div className="font-medium group-hover:text-orange-600 transition-colors">
+                            <div className="font-medium group-hover:text-primary transition-colors">
                               {s.name}
                             </div>
                             {s.phone && (

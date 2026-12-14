@@ -21,15 +21,15 @@
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
 - [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (4 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
-- [Community 78](Community_78.md) (3 shared connections)
 - [Community 86](Community_86.md) (3 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
 - [Community 63](Community_63.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Community 15](Community_15.md) (1 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
 - [Community 107](Community_107.md) (1 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
 
 ## Source Files
 

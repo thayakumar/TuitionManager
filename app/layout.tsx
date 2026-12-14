@@ -29,14 +29,14 @@ const lilitaOne = Lilita_One({
 export const metadata: Metadata = {
   title: "TuitionHub",
   description: "Tuition management — schedule, attendance, reports, invoices",
-  manifest: "/manifest.json",
+  manifest: "/manifest.json?v=teal",
   icons: {
     icon: [
-      {url: "/favicon.ico", sizes: "any"},
-      {url: "/favicon.svg", type: "image/svg+xml", sizes: "any"},
+      {url: "/favicon.ico?v=teal", sizes: "any"},
+      {url: "/favicon.svg?v=teal", type: "image/svg+xml", sizes: "any"},
     ],
-    shortcut: "/favicon.ico",
-    apple: [{url: "/apple-touch-icon.png", sizes: "180x180", type: "image/png"}],
+    shortcut: "/favicon.ico?v=teal",
+    apple: [{url: "/apple-touch-icon.png?v=teal", sizes: "180x180", type: "image/png"}],
   },
   appleWebApp: {
     capable: true,

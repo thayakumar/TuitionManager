@@ -197,15 +197,15 @@ export default async function ChapterTeacherGuidePage({
       </div>
 
       {/* Chapter Cover Banner */}
-      <header className="invoice-document-header rounded-lg bg-[#b82f25] p-6 text-white sm:p-8">
-        <p className="text-xs font-bold uppercase tracking-widest text-orange-100">
+      <header className="invoice-document-header rounded-lg bg-[#0f766e] p-6 text-white sm:p-8">
+        <p className="text-xs font-bold uppercase tracking-widest text-teal-100">
           Teacher&apos;s Review & Discussion Guide • Form {curriculum.form}{" "}
           {curriculum.subject}
         </p>
         <h1 className="font-display mt-2 text-2xl font-bold tracking-tight sm:text-4xl">
           Bab {chapter.number}: {chapter.titleMs}
         </h1>
-        <p className="mt-1 text-base font-medium text-amber-200">
+        <p className="mt-1 text-base font-medium text-teal-200">
           {chapter.title} — {chapter.blurb}
         </p>
 

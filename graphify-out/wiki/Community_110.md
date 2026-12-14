@@ -15,7 +15,7 @@
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
 
 ## Source Files
 

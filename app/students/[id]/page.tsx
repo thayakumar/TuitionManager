@@ -338,8 +338,8 @@ export default async function StudentDetailPage({
               </div>
 
               <div className="flex items-center gap-3">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-orange-50">
-                  <UserCircle size={16} className="text-orange-500" />
+                <div className="flex size-9 items-center justify-center rounded-lg bg-secondary">
+                  <UserCircle size={16} className="text-primary" />
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground uppercase tracking-wider">
@@ -362,8 +362,8 @@ export default async function StudentDetailPage({
             <>
               <Separator className="my-4" />
               <div className="flex items-start gap-4 min-w-0">
-                <div className="flex size-9 items-center justify-center rounded-lg bg-orange-50">
-                  <KeyRound size={16} className="text-orange-500" />
+                <div className="flex size-9 items-center justify-center rounded-lg bg-secondary">
+                  <KeyRound size={16} className="text-primary" />
                 </div>
                 <div className="grid min-w-0 flex-1 grid-cols-1 gap-4 sm:flex sm:flex-wrap sm:items-center sm:gap-6">
                   <div>
@@ -715,12 +715,12 @@ export default async function StudentDetailPage({
                     {classNotes.map((cn) => (
                       <tr
                         key={cn.id}
-                        className="border-b border-border/50 hover:bg-amber-50/30 transition-colors"
+                        className="border-b border-border/50 hover:bg-secondary/40 transition-colors"
                       >
                         <td className="py-2.5 px-3 text-muted-foreground whitespace-nowrap">
                           <Link
                             href={`/classes/${cn.id}`}
-                            className="hover:text-orange-600 hover:underline"
+                            className="hover:text-primary hover:underline"
                           >
                             {fmtDateTime(cn.scheduled_at)}
                           </Link>
@@ -759,7 +759,7 @@ export default async function StudentDetailPage({
       <Card className="border shadow-none mb-6">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2">
-            <FileText size={18} className="text-orange-500" />
+            <FileText size={18} className="text-primary" />
             Class Reports
           </CardTitle>
           <CardDescription>Latest 5 class reports</CardDescription>
@@ -812,7 +812,7 @@ export default async function StudentDetailPage({
       <Card className="border shadow-none">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2">
-            <MessageSquare size={18} className="text-orange-500" />
+            <MessageSquare size={18} className="text-primary" />
             Running Notes
           </CardTitle>
           <CardDescription>

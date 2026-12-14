@@ -4,11 +4,11 @@
 
 ## Key Concepts
 
-- **app/layout.tsx** (19 connections) — `app/layout.tsx`
+- **app/layout.tsx** (18 connections) — `app/layout.tsx`
 - **RootLayout()** (6 connections) — `app/layout.tsx`
 - **layout-shell.tsx** (6 connections) — `components/layout-shell.tsx`
-- **Nav()** (5 connections) — `components/Nav.tsx`
 - **BusyProvider()** (4 connections) — `components/action-busy.tsx`
+- **Nav()** (4 connections) — `components/Nav.tsx`
 - **LayoutShell()** (3 connections) — `components/layout-shell.tsx`
 - **useSidebar()** (3 connections) — `components/layout-shell.tsx`
 - **startNavigation()** (1 connections) — `components/action-busy.tsx`
@@ -36,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 35 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

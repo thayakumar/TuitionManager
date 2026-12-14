@@ -158,7 +158,7 @@ export function SubmissionForm({
           </p>
           <label
             htmlFor={`file-${postId}`}
-            className="flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-orange-200 bg-orange-50/30 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-orange-50 focus-within:ring-2 focus-within:ring-ring"
+            className="flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-primary/30 bg-secondary/40 px-4 py-6 text-center transition-colors hover:border-primary hover:bg-secondary focus-within:ring-2 focus-within:ring-ring"
           >
             <Paperclip size={28} className="mb-3 text-primary" />
             <span className="font-medium">

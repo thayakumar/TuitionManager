@@ -34,17 +34,17 @@
 ## Relationships
 
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (36 shared connections)
+- [Community 38](Community_38.md) (10 shared connections)
 - [Event Calendar Core API](Event_Calendar_Core_API.md) (9 shared connections)
-- [Community 38](Community_38.md) (9 shared connections)
-- [Community 11](Community_11.md) (9 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
+- [Community 2](Community_2.md) (6 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
 - [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (5 shared connections)
-- [Community 81](Community_81.md) (4 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
 - [Community 23](Community_23.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 - [Community 57](Community_57.md) (3 shared connections)
-- [Community 7](Community_7.md) (1 shared connections)
-- [Community 17](Community_17.md) (1 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 

@@ -27,7 +27,8 @@
 - [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
 - [Community 45](Community_45.md) (7 shared connections)
 - [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (4 shared connections)
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 

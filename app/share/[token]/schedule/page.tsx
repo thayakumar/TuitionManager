@@ -51,7 +51,7 @@ export default async function ParentSchedulePage({
       <Card className="border shadow-none mb-6">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2">
-            <Calendar size={18} className="text-orange-500" />
+            <Calendar size={18} className="text-primary" />
             Upcoming ({upcoming.length})
           </CardTitle>
         </CardHeader>
@@ -71,8 +71,8 @@ export default async function ParentSchedulePage({
                   key={c.id}
                   className="flex flex-wrap items-center gap-3 rounded-lg border border-border/50 p-3"
                 >
-                  <div className="flex size-9 items-center justify-center rounded-lg bg-orange-50">
-                    <Clock size={16} className="text-orange-500" />
+                  <div className="flex size-9 items-center justify-center rounded-lg bg-secondary">
+                    <Clock size={16} className="text-primary" />
                   </div>
                   <div className="min-w-0 basis-40 flex-1">
                     <div className="text-sm font-medium">

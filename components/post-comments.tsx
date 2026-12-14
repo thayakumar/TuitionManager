@@ -218,7 +218,7 @@ export function PostComments({
               className={
                 "flex size-9 shrink-0 items-center justify-center rounded-full border bg-card " +
                 (c.author_role === "admin"
-                  ? "border-orange-200 text-orange-700"
+                  ? "border-teal-200 text-teal-700"
                   : "border-blue-200 text-blue-700")
               }
             >
@@ -234,7 +234,7 @@ export function PostComments({
               className={
                 "min-w-0 max-w-[calc(100%_-_44px)] rounded-2xl border px-4 py-3 shadow-sm sm:max-w-[80%] " +
                 (c.isOwn
-                  ? "rounded-br-md border-orange-200 bg-orange-50"
+                  ? "rounded-br-md border-teal-200 bg-teal-50"
                   : "rounded-bl-md border-slate-200 bg-white")
               }
             >

@@ -70,8 +70,8 @@ const POST_TYPE_CONFIG: Record<
   quiz: {
     icon: HelpCircle,
     label: "Quiz",
-    bg: "bg-orange-50",
-    textColor: "text-orange-700",
+    bg: "bg-teal-50",
+    textColor: "text-teal-700",
   },
   announcement: {
     icon: Megaphone,

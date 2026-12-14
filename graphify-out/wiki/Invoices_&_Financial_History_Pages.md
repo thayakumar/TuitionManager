@@ -29,18 +29,18 @@
 
 ## Relationships
 
-- [Student & Parent Portal Pages](Student_&_Parent_Portal_Pages.md) (26 shared connections)
-- [Community 26](Community_26.md) (13 shared connections)
+- [Community 81](Community_81.md) (30 shared connections)
+- [Community 25](Community_25.md) (17 shared connections)
 - [Community 15](Community_15.md) (13 shared connections)
-- [Community 25](Community_25.md) (10 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (10 shared connections)
-- [Community 81](Community_81.md) (9 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
+- [Community 19](Community_19.md) (12 shared connections)
+- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (12 shared connections)
 - [Community 38](Community_38.md) (7 shared connections)
+- [Community 13](Community_13.md) (7 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
 - [Community 35](Community_35.md) (6 shared connections)
+- [Community 98](Community_98.md) (3 shared connections)
 - [Community 6](Community_6.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
 
 ## Source Files
 
