@@ -237,6 +237,7 @@ test("per-student Form 1–5 lesson plans filter completed subchapters out of su
     assert.ok(reviewHtml.includes(">Question Bank</a>"));
     assert.ok(reviewHtml.includes("Aiman"));
     assert.ok(!reviewHtml.includes("Scroll Guide"), "/review Students tab no longer stacks curriculum guide cards above students");
+    assert.ok(!reviewHtml.includes("Active Learners") && !reviewHtml.includes("Completed Checkpoint Rounds"), "/review Students tab omits the 3 KPI summary cards");
   } finally {
     f.close();
   }
