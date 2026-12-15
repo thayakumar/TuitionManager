@@ -283,61 +283,16 @@ export function StudentExamTrackerCard({
     <>
       <Card className="mb-6 border shadow-none">
         <CardHeader className="pb-3">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <CardTitle className="flex flex-wrap items-center gap-2 text-base">
-                <Award size={18} className="text-primary" aria-hidden="true" />
-                Actual Exam Marks &amp; Progress
-              </CardTitle>
-              <CardDescription className="mt-1">
-                {stats.count === 0
-                  ? `Track ${currentAcademicYear} Mid-Year & End-of-Year school exams plus any additional tests.`
-                  : `${stats.count} school exam${stats.count === 1 ? "" : "s"} recorded · Mid-Year, End-of-Year & additional assessments`}
-              </CardDescription>
-            </div>
-
-            {!readOnly && (
-              <div className="flex flex-wrap items-center gap-2">
-                {!stats.hasCurrentMidYear && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openNewExam("mid_year", currentAcademicYear)}
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                    {currentAcademicYear} Mid-Year
-                  </Button>
-                )}
-                {!stats.hasCurrentEndYear && (
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => openNewExam("end_year", currentAcademicYear)}
-                  >
-                    <Plus size={14} aria-hidden="true" />
-                    {currentAcademicYear} End-Year
-                  </Button>
-                )}
-                <Button
-                  type="button"
-                  size="sm"
-                  onClick={() =>
-                    openNewExam(
-                      !stats.hasCurrentMidYear
-                        ? "mid_year"
-                        : !stats.hasCurrentEndYear
-                          ? "end_year"
-                          : "other",
-                      currentAcademicYear,
-                    )
-                  }
-                >
-                  <Plus size={14} aria-hidden="true" /> Record exam
-                </Button>
-              </div>
-            )}
+          <div>
+            <CardTitle className="flex flex-wrap items-center gap-2 text-base">
+              <Award size={18} className="text-primary" aria-hidden="true" />
+              Actual Exam Marks &amp; Progress
+            </CardTitle>
+            <CardDescription className="mt-1">
+              {stats.count === 0
+                ? `Track ${currentAcademicYear} Mid-Year & End-of-Year school exams plus any additional tests.`
+                : `${stats.count} school exam${stats.count === 1 ? "" : "s"} recorded · Mid-Year, End-of-Year & additional assessments`}
+            </CardDescription>
           </div>
         </CardHeader>
 
@@ -696,6 +651,39 @@ export function StudentExamTrackerCard({
                   </div>
                 ))}
               </div>
+
+              {!readOnly && (
+                <div className="flex flex-wrap items-center justify-center gap-2 border-t border-border/60 pt-4">
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={stats.hasCurrentMidYear ? "outline" : "default"}
+                    onClick={() => openNewExam("mid_year", currentAcademicYear)}
+                  >
+                    <Plus size={14} aria-hidden="true" /> Record Mid-Year Exam
+                  </Button>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant={
+                      !stats.hasCurrentEndYear && stats.hasCurrentMidYear
+                        ? "default"
+                        : "outline"
+                    }
+                    onClick={() => openNewExam("end_year", currentAcademicYear)}
+                  >
+                    <Plus size={14} aria-hidden="true" /> Record End-of-Year Exam
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => openNewExam("other", currentAcademicYear)}
+                  >
+                    <Plus size={14} aria-hidden="true" /> Additional exam
+                  </Button>
+                </div>
+              )}
             </>
           )}
         </CardContent>

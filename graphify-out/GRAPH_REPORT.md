@@ -1,7 +1,7 @@
 # Graph Report - TuitionManager  (2026-12-15)
 
 ## Corpus Check
-- 387 files · ~566,529 words
+- 387 files · ~566,599 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .css 3, .example 1)
 
@@ -11,7 +11,7 @@
 - Token cost: 30,747 input · 18,341 output
 
 ## Graph Freshness
-- Built from commit: `87486101`
+- Built from commit: `a9f71a5c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -156,8 +156,8 @@
   docs/MCP-SETUP.md → lib/mcp/auth.ts
 - `Self-Hosted Gridcraft 0.19.1 WASM Spreadsheet Engine` --conceptually_related_to--> `GridcraftEditor()`  [INFERRED]
   docs/DOCUMENTS.md → office-editor/src/sheet.tsx
-- `Turso-Compatible Schema Version and Serialized Write Strategy` --references--> `withTransaction()`  [EXTRACTED]
-  CLAUDE.md → lib/db.ts
+- `create()` --indirect_call--> `classId()`  [INFERRED]
+  components/document-creation.tsx → lib/whiteboards.ts
 
 ## Import Cycles
 - None detected.
@@ -630,17 +630,17 @@ Nodes (6): useChatOutbox(), OutboxAttachment, OutboxItem, privateChatBody(), rec
 _Questions this graph is uniquely positioned to answer:_
 
 - **Why does `next` connect `next` to `Nav.tsx`, `Button`, `diagnostics.ts`, `classroom-tabs.tsx`, `FamilyChat`, `Review Quest Progression Engine`, `Collaborative Document Service & API`, `PageHeader`, `Question Bank & Teacher Guides`, `[studentId]/post/[postId]/page.tsx`, `Family Chat & Notification Feed`, `Attachment Transfer & Upload Authority`, `students/[id]/page.tsx`, `Invoice Generation & Business Time`, `Invoices & Financial History Pages`, `notification-provider.tsx`, `workspace.tsx`, `classroom/post/[postId]/page.tsx`, `MCP Admin Operation Catalog`, `dependencies`, `Lesson Whiteboard Storage Service`, `app/layout.tsx`, `lib/auth.ts`, `ActionValidationError`, `actions.ts`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `workspace-header.tsx`, `ref_node_module`, `WhiteboardCanvas`, `queryAll`, `[classId]/page.tsx`, `Classroom Scoped Access Guard`, `lesson-plans.ts`, `overview/page.tsx`, `verifyAdminSession`, `Next.js Route Redirect Middleware`, `documents/new/page.tsx`, `package.json`, `admin-actions.ts`?**
-  _High betweenness centrality (0.145) - this node is a cross-community bridge._
+  _High betweenness centrality (0.153) - this node is a cross-community bridge._
 - **What connects `RFC-5545`, `In-App Notification Popups and Audio Chime Guide`, `Monochrome Palette and Mobile Responsive Layout Checks` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Event Calendar Core API` be split into smaller, more focused modules?**
   _Cohesion score 0.060129509713228495 - nodes in this community are weakly interconnected._
 - **Why does `lucide-react` connect `Button` to `Nav.tsx`, `Calendar Grid & Month Views`, `RichText`, `classroom-tabs.tsx`, `Calendar Navigation & View Switcher`, `Collaborative Document Service & API`, `PageHeader`, `3D Review Quest Game UI`, `Question Bank & Teacher Guides`, `[studentId]/post/[postId]/page.tsx`, `students/[id]/page.tsx`, `next`, `notification-provider.tsx`, `workspace.tsx`, `classroom/post/[postId]/page.tsx`, `dependencies`, `ActionValidationError`, `family-chat.tsx`, `cn`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `workspace-header.tsx`, `WhiteboardCanvas`, `queryAll`, `rich-text.ts`, `Radix Select UI Primitive`, `lesson-plans.ts`, `overview/page.tsx`, `package.json`?**
-  _High betweenness centrality (0.056) - this node is a cross-community bridge._
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 - **Should `Button` be split into smaller, more focused modules?**
   _Cohesion score 0.10044977511244378 - nodes in this community are weakly interconnected._
 - **Why does `Button` connect `Button` to `Nav.tsx`, `RichText`, `classroom-tabs.tsx`, `FamilyChat`, `Calendar Navigation & View Switcher`, `PageHeader`, `Question Bank & Teacher Guides`, `[studentId]/post/[postId]/page.tsx`, `students/[id]/page.tsx`, `next`, `Invoices & Financial History Pages`, `workspace.tsx`, `MeetingRoom`, `classroom/post/[postId]/page.tsx`, `ActionValidationError`, `family-chat.tsx`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `WhiteboardCanvas`, `queryAll`, `DiagnosticQuestionnaire`, `documents/new/page.tsx`, `createTopic`, `admin-actions.ts`?**
-  _High betweenness centrality (0.039) - this node is a cross-community bridge._
+  _High betweenness centrality (0.044) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

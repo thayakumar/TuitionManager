@@ -239,7 +239,7 @@ test("per-student actual exam tracker supports Mid-Year, End-of-Year, and additi
   }
 });
 
-test("students directory page removes redundant All students header wording", () => {
+test("students directory page removes redundant All students header wording and exam card uses centered buttons at bottom of profile", () => {
   const studentsPageSrc = fs.readFileSync(
     path.join(root, "app/students/page.tsx"),
     "utf8",
@@ -249,4 +249,30 @@ test("students directory page removes redundant All students header wording", ()
     false,
   );
   assert.equal(/All students/.test(studentsPageSrc), false);
+
+  const examCardSrc = fs.readFileSync(
+    path.join(root, "components/student-exam-tracker-card.tsx"),
+    "utf8",
+  );
+  const headerMatch = examCardSrc.match(/<CardHeader[\s\S]*?<\/CardHeader>/);
+  assert.ok(headerMatch, "CardHeader exists");
+  assert.equal(
+    headerMatch[0].includes("<Button"),
+    false,
+    "CardHeader contains no top-right buttons",
+  );
+  assert.ok(examCardSrc.includes("Record Mid-Year Exam"));
+  assert.ok(examCardSrc.includes("Record End-of-Year Exam"));
+  assert.ok(examCardSrc.includes("Additional exam"));
+
+  const studentDetailSrc = fs.readFileSync(
+    path.join(root, "app/students/[id]/page.tsx"),
+    "utf8",
+  );
+  const runningNotesIdx = studentDetailSrc.indexOf("Running Notes");
+  const examCardIdx = studentDetailSrc.indexOf("<StudentExamTrackerCard");
+  assert.ok(
+    runningNotesIdx > 0 && examCardIdx > runningNotesIdx,
+    "StudentExamTrackerCard sits at the bottom after Running Notes",
+  );
 });

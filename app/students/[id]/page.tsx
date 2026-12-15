@@ -443,14 +443,6 @@ export default async function StudentDetailPage({
         ))}
       </div>
 
-      {/* Actual School Exam Marks & Progress */}
-      <div id="exams">
-        <StudentExamTrackerCard
-          summary={studentExamSummary}
-          defaultSubject={student.subject}
-        />
-      </div>
-
       {/* Lesson Plan Progress & Checklist */}
       <StudentLessonPlanCard plan={studentLessonPlan} />
 
@@ -819,7 +811,7 @@ export default async function StudentDetailPage({
       </Card>
 
       {/* Running Notes */}
-      <Card className="border shadow-none">
+      <Card className="border shadow-none mb-6">
         <CardHeader className="pb-2">
           <CardTitle className="flex items-center gap-2">
             <MessageSquare size={18} className="text-primary" />
@@ -862,6 +854,14 @@ export default async function StudentDetailPage({
           label="View all running notes"
         />
       </Card>
+
+      {/* Actual School Exam Marks & Progress */}
+      <div id="exams">
+        <StudentExamTrackerCard
+          summary={studentExamSummary}
+          defaultSubject={student.subject}
+        />
+      </div>
     </>
   );
 }
