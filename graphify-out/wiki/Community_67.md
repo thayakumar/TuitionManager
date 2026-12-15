@@ -1,20 +1,20 @@
 # Community 67
 
-> 31 nodes
+> 30 nodes
 
 ## Key Concepts
 
 - **ref_node_module** (28 connections)
-- **whiteboards.test.cjs** (20 connections) — `tests/whiteboards.test.cjs`
 - **audit-regressions.test.cjs** (19 connections) — `tests/audit-regressions.test.cjs`
+- **security.test.cjs** (19 connections) — `tests/security.test.cjs`
 - **build-office.mjs** (7 connections) — `scripts/build-office.mjs`
 - **ref_node_crypto** (6 connections)
 - **load()** (4 connections) — `tests/audit-regressions.test.cjs`
-- **load()** (4 connections) — `tests/whiteboards.test.cjs`
+- **load()** (3 connections) — `tests/security.test.cjs`
 - **createHarness()** (2 connections) — `tests/audit-regressions.test.cjs`
-- **fixture()** (2 connections) — `tests/whiteboards.test.cjs`
+- **fixture()** (2 connections) — `tests/security.test.cjs`
 - **Module** (2 connections) — `tests/audit-regressions.test.cjs`
-- **Module** (2 connections) — `tests/whiteboards.test.cjs`
+- **Module** (2 connections) — `tests/security.test.cjs`
 - **formData()** (1 connections) — `tests/audit-regressions.test.cjs`
 - **require** (1 connections) — `scripts/build-office.mjs`
 - **assert** (1 connections) — `tests/audit-regressions.test.cjs`
@@ -25,11 +25,11 @@
 - **root** (1 connections) — `tests/audit-regressions.test.cjs`
 - **test** (1 connections) — `tests/audit-regressions.test.cjs`
 - **ts** (1 connections) — `tests/audit-regressions.test.cjs`
-- **assert** (1 connections) — `tests/whiteboards.test.cjs`
-- **crypto** (1 connections) — `tests/whiteboards.test.cjs`
-- **fs** (1 connections) — `tests/whiteboards.test.cjs`
-- **{ NextRequest }** (1 connections) — `tests/whiteboards.test.cjs`
-- *... and 6 more nodes in this community*
+- **assert** (1 connections) — `tests/security.test.cjs`
+- **crypto** (1 connections) — `tests/security.test.cjs`
+- **fs** (1 connections) — `tests/security.test.cjs`
+- **os** (1 connections) — `tests/security.test.cjs`
+- *... and 5 more nodes in this community*
 
 ## Relationships
 
@@ -38,23 +38,23 @@
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (3 shared connections)
 - [Community 73](Community_73.md) (3 shared connections)
 - [Business Rules Stress Tests](Business_Rules_Stress_Tests.md) (2 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
+- [Community 36](Community_36.md) (2 shared connections)
 - [Community 86](Community_86.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 - [Community 78](Community_78.md) (1 shared connections)
 - [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (1 shared connections)
 - [Community 90](Community_90.md) (1 shared connections)
+- [Core Business Logic Tests](Core_Business_Logic_Tests.md) (1 shared connections)
 
 ## Source Files
 
 - `scripts/build-office.mjs`
 - `tests/audit-regressions.test.cjs`
-- `tests/whiteboards.test.cjs`
+- `tests/security.test.cjs`
 
 ## Audit Trail
 
-- EXTRACTED: 80 (100%)
+- EXTRACTED: 78 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

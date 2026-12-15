@@ -1,5 +1,4 @@
 {
-  "0": "Event Calendar Core API",
   "3": "Calendar Grid & Month Views",
   "8": "Documents & Portal Regression Tests",
   "9": "Calendar Navigation & View Switcher",
@@ -38,7 +37,6 @@
   "79": "Student Profile Authorization Tests",
   "80": "Signed Upload v2 Transfer Tests",
   "88": "PDF & File Handling Tests",
-  "89": "Classroom Scoped Access Guard",
   "91": "Radix Select UI Primitive",
   "92": "Web App Manifest Metadata",
   "93": "Meeting Note Save Queue Tests",

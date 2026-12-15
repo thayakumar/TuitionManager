@@ -13,10 +13,11 @@
 
 ## Relationships
 
-- [Community 86](Community_86.md) (2 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 29](Community_29.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 - [Community 31](Community_31.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 

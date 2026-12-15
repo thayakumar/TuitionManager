@@ -1,43 +1,35 @@
 # Community 29
 
-> 12 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **main.tsx** (12 connections) — `office-editor/src/main.tsx`
 - **word.tsx** (8 connections) — `office-editor/src/word.tsx`
-- **ref_react_dom** (8 connections)
-- **App()** (4 connections) — `office-editor/src/main.tsx`
-- **api()** (2 connections) — `office-editor/src/main.tsx`
+- **Isolated CasualOffice Docs Full-Page Editor** (6 connections) — `docs/DOCUMENTS.md`
+- **Wordcraft Rust/WASM Word Processor Assessment** (4 connections) — `docs/WORDCRAFT-REVIEW.md`
 - **blank()** (2 connections) — `office-editor/src/word.tsx`
 - **Editor()** (2 connections) — `office-editor/src/word.tsx`
-- **decode()** (1 connections) — `office-editor/src/main.tsx`
-- **encode()** (1 connections) — `office-editor/src/main.tsx`
-- **textPreview()** (1 connections) — `office-editor/src/main.tsx`
-- **clientId** (1 connections) — `office-editor/src/main.tsx`
-- **office_editor_src_style** (1 connections)
+- **Wordcraft Same-Origin Parent Host Bridge (?host=parent)** (2 connections) — `docs/WORDCRAFT-REVIEW.md`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (4 shared connections)
-- [Community 84](Community_84.md) (2 shared connections)
+- [Community 31](Community_31.md) (3 shared connections)
+- [Community 103](Community_103.md) (2 shared connections)
 - [Community 86](Community_86.md) (2 shared connections)
-- [Community 31](Community_31.md) (2 shared connections)
-- [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
-- [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
-- [Community 54](Community_54.md) (1 shared connections)
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (1 shared connections)
-- [Portal UI Page Stress Tests](Portal_UI_Page_Stress_Tests.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 84](Community_84.md) (1 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
 
 ## Source Files
 
-- `office-editor/src/main.tsx`
+- `docs/DOCUMENTS.md`
+- `docs/WORDCRAFT-REVIEW.md`
 - `office-editor/src/word.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 28 (97%)
-- INFERRED: 1 (3%)
+- EXTRACTED: 12 (71%)
+- INFERRED: 5 (29%)
 - AMBIGUOUS: 0 (0%)
 
 ---

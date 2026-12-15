@@ -1,8 +1,8 @@
 # lucide-react
 
-> God node · 113 connections · `package.json`
+> God node · 114 connections · `package.json`
 
-**Community:** [Community 2](Community_2.md)
+**Community:** [Community 76](Community_76.md)
 
 ## Connections by Relation
 
@@ -23,8 +23,8 @@
 - classroom-post-dialog.tsx `EXTRACTED`
 - event-calendar-month-view.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
-- family-chat.tsx `EXTRACTED`
 - dialog.tsx `EXTRACTED`
+- family-chat.tsx `EXTRACTED`
 - students/page.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
@@ -32,8 +32,8 @@
 - \[token\]/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
-- *…and 91 more `imports_from` connection(s) not listed (lowest-degree first to go)*
+- student-profile-contacts-dialog.tsx `EXTRACTED`
+- *…and 92 more `imports_from` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

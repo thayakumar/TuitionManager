@@ -43,6 +43,30 @@ function createFixture() {
           redirect(url) {
             throw new Error(`REDIRECT:${url}`);
           },
+          notFound() {
+            throw new Error("NOT_FOUND");
+          },
+          useRouter: () => ({
+            refresh() {},
+            push() {},
+            replace() {},
+          }),
+          usePathname: () => "/students/1",
+          useSearchParams: () => new URLSearchParams(),
+        };
+      }
+      if (name === "next/link") {
+        const React = require("react");
+        return {
+          __esModule: true,
+          default: ({ children, href, ...props }) =>
+            React.createElement("a", { ...props, href }, children),
+        };
+      }
+      if (name === "@/components/action-busy") {
+        return {
+          FormBusy: () => null,
+          useActionBusy: () => {},
         };
       }
       if (name === "./auth" || name === "../auth" || name === "@/lib/auth") {
@@ -239,7 +263,7 @@ test("per-student actual exam tracker supports Mid-Year, End-of-Year, and additi
   }
 });
 
-test("students directory page removes redundant All students header wording and exam card uses centered buttons at bottom of profile", () => {
+test("students directory removes All students header and student detail workspace implements 6-tab redesign with all linked data points", async () => {
   const studentsPageSrc = fs.readFileSync(
     path.join(root, "app/students/page.tsx"),
     "utf8",
@@ -265,14 +289,111 @@ test("students directory page removes redundant All students header wording and 
   assert.ok(examCardSrc.includes("Record End-of-Year Exam"));
   assert.ok(examCardSrc.includes("Additional exam"));
 
+  const tabsSrc = fs.readFileSync(
+    path.join(root, "components/student-detail-tabs.tsx"),
+    "utf8",
+  );
+  for (const label of [
+    "Overview",
+    "Classes",
+    "Progress",
+    "Notes",
+    "Reports",
+    "Invoices",
+  ]) {
+    assert.ok(tabsSrc.includes(`"${label}"`), `Tab ${label} exists`);
+  }
+
+  const contactsDialogSrc = fs.readFileSync(
+    path.join(root, "components/student-profile-contacts-dialog.tsx"),
+    "utf8",
+  );
+  assert.ok(contactsDialogSrc.includes("Profile &amp; contacts"));
+
   const studentDetailSrc = fs.readFileSync(
     path.join(root, "app/students/[id]/page.tsx"),
     "utf8",
   );
-  const runningNotesIdx = studentDetailSrc.indexOf("Running Notes");
-  const examCardIdx = studentDetailSrc.indexOf("<StudentExamTrackerCard");
-  assert.ok(
-    runningNotesIdx > 0 && examCardIdx > runningNotesIdx,
-    "StudentExamTrackerCard sits at the bottom after Running Notes",
+  assert.ok(studentDetailSrc.includes("<StudentProfileContactsDialog"));
+  assert.ok(studentDetailSrc.includes("<ScheduleClassDialog"));
+  assert.ok(studentDetailSrc.includes("<StudentDetailTabs"));
+
+  // Verify Overview panel does not repeat ReportRow or NotesTable
+  const overviewChunk = studentDetailSrc.slice(
+    studentDetailSrc.indexOf("const overviewPanel ="),
+    studentDetailSrc.indexOf("const classesPanel ="),
   );
+  assert.equal(overviewChunk.includes("<ReportRow"), false);
+  assert.equal(overviewChunk.includes("<NotesTable"), false);
+  assert.ok(overviewChunk.includes("Regular Tuition Slot"));
+  assert.ok(overviewChunk.includes("Connected Workspaces"));
+
+  // Verify Progress panel places StudentExamTrackerCard at the bottom after StudentLessonPlanCard
+  const progressChunk = studentDetailSrc.slice(
+    studentDetailSrc.indexOf("const progressPanel ="),
+    studentDetailSrc.indexOf("const notesPanel ="),
+  );
+  const lessonPlanIdx = progressChunk.indexOf("<StudentLessonPlanCard");
+  const examCardIdx = progressChunk.indexOf("<StudentExamTrackerCard");
+  assert.ok(
+    lessonPlanIdx > 0 && examCardIdx > lessonPlanIdx,
+    "StudentExamTrackerCard sits at the bottom of Progress tab after StudentLessonPlanCard",
+  );
+
+  // Verify all 9 student-linked SQL queries execute cleanly against a migrated SQLite database
+  const f = createFixture();
+  try {
+    await f.db.ensureMigrated();
+    await f.db.execute(
+      "INSERT INTO students(id, name, subject, grade_level, hourly_rate) VALUES (1, 'Alia Rahman', 'Sains Komputer', 'Form 4', 80)",
+    );
+    await f.db.execute(
+      "INSERT INTO recurrences(student_id, day_of_week, time, duration_minutes, frequency, start_date) VALUES (1, 2, '20:00', 60, 'weekly', '2026-01-01')",
+    );
+    await f.db.execute(
+      "INSERT INTO classes(id, student_id, scheduled_at, duration_minutes, status, attendance) VALUES (10, 1, '2026-01-10T12:00:00Z', 60, 'completed', 'present')",
+    );
+    await f.db.execute(
+      "INSERT INTO class_notes(class_id, scope, content) VALUES (10, 'student', 'My own notes from class')",
+    );
+    await f.db.execute(
+      "INSERT INTO posts(id, type, title, student_id) VALUES (5, 'assignment', 'SQL Practice', 1)",
+    );
+    await f.db.execute(
+      "INSERT INTO submissions(post_id, student_id, content) VALUES (5, 1, 'SELECT * FROM students')",
+    );
+
+    const React = require("react");
+    const { renderToStaticMarkup } = require("react-dom/server");
+    const stubPass = ({ children }) => React.createElement("div", null, children);
+    const PageModule = f.load("app/students/[id]/page.tsx");
+    for (const tab of [
+      "overview",
+      "classes",
+      "progress",
+      "notes",
+      "reports",
+      "invoices",
+    ]) {
+      const tree = await PageModule.default({
+        params: Promise.resolve({ id: "1" }),
+        searchParams: Promise.resolve({ tab }),
+      });
+      assert.ok(tree, `StudentDetailPage resolves for tab=${tab}`);
+      const html = renderToStaticMarkup(tree);
+      assert.ok(html.includes("Alia Rahman"), `Renders student header on tab=${tab}`);
+      if (tab === "overview") {
+        assert.ok(html.includes("Every Tuesday · 20:00 MYT (60 min)"));
+        assert.ok(html.includes("1 submission to grade"));
+        assert.ok(html.includes("1 unbilled completed lesson"));
+      }
+      if (tab === "notes") {
+        assert.ok(html.includes("Student note"));
+        assert.ok(html.includes("My own notes from class"));
+      }
+    }
+    void stubPass;
+  } finally {
+    f.close();
+  }
 });

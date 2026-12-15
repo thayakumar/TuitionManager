@@ -17,10 +17,10 @@
 
 ## Relationships
 
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
-- [Community 110](Community_110.md) (1 shared connections)
+- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
 
 ## Source Files
 

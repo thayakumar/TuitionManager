@@ -1,6 +1,6 @@
 # Lesson Whiteboard Storage Service
 
-> 22 nodes
+> 21 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **PUT()** (5 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **GET()** (4 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **sameOrigin()** (4 connections) — `app/api/whiteboards/[boardId]/route.ts`
-- **handleSubmit()** (4 connections) — `components/post-class-report-dialog.tsx`
 - **authorize()** (4 connections) — `lib/whiteboards.ts`
 - **failure()** (3 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **snapshot()** (3 connections) — `lib/whiteboards.ts`
@@ -29,28 +28,27 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 45](Community_45.md) (3 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
-- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
+- [Community 78](Community_78.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 45](Community_45.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 - [Community 11](Community_11.md) (1 shared connections)
 - [Community 107](Community_107.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
 
 - `app/api/whiteboards/[boardId]/route.ts`
-- `components/post-class-report-dialog.tsx`
 - `lib/whiteboards.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 64 (94%)
+- EXTRACTED: 61 (94%)
 - INFERRED: 4 (6%)
 - AMBIGUOUS: 0 (0%)
 

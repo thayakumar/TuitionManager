@@ -558,9 +558,9 @@
     "semantic_hash": "91dba80ee1b02c2cdf8ac1db7d359e4e"
   },
   "app/students/[id]/page.tsx": {
-    "mtime": 1797342749.9717753,
-    "seen": 1797342805.8223357,
-    "ast_hash": "6d34bc0a41ad1aa2af8b13327f749c52",
+    "mtime": 1797345092.9222724,
+    "seen": 1797345358.0404484,
+    "ast_hash": "54a11fd0435129c6f7de8ddf5f8d4540",
     "semantic_hash": ""
   },
   "app/students/new/page.tsx": {
@@ -570,9 +570,9 @@
     "semantic_hash": "963b2666b51824b701766ab5c138e4b8"
   },
   "app/students/page.tsx": {
-    "mtime": 1797300362.656609,
-    "seen": 1797300718.2157545,
-    "ast_hash": "bc1503bcc2043914c848866db36bce5f",
+    "mtime": 1797345094.0703883,
+    "seen": 1797345358.0404546,
+    "ast_hash": "def80d724e67bede0292487b77025b10",
     "semantic_hash": ""
   },
   "app/whiteboard/page.tsx": {
@@ -2328,9 +2328,21 @@
     "semantic_hash": ""
   },
   "tests/student-exams.test.cjs": {
-    "mtime": 1797342777.00206,
-    "seen": 1797342805.8231378,
-    "ast_hash": "e4460542d0729e48e8ba258a2c8fbec7",
+    "mtime": 1797345213.8863652,
+    "seen": 1797345358.0412178,
+    "ast_hash": "6596fc45ca72bd8610b2a600ef4eb943",
+    "semantic_hash": ""
+  },
+  "components/student-detail-tabs.tsx": {
+    "mtime": 1797344874.6840787,
+    "seen": 1797345358.0407207,
+    "ast_hash": "024c7f58dfc996dec17a812d30fc4a18",
+    "semantic_hash": ""
+  },
+  "components/student-profile-contacts-dialog.tsx": {
+    "mtime": 1797344873.7239873,
+    "seen": 1797345358.0407295,
+    "ast_hash": "265b6a62ae1753ddaf5a706186ca1206",
     "semantic_hash": ""
   },
   "office-editor/package-lock.json": {

@@ -29,7 +29,7 @@
 
 - [Community 75](Community_75.md) (6 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
+- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (5 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (3 shared connections)
 - [Community 73](Community_73.md) (3 shared connections)
 - [Core Business Logic Tests](Core_Business_Logic_Tests.md) (2 shared connections)

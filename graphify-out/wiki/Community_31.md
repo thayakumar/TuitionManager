@@ -1,13 +1,12 @@
 # Community 31
 
-> 25 nodes
+> 22 nodes
 
 ## Key Concepts
 
 - **office-editor/package.json** (18 connections) — `office-editor/package.json`
 - **dependencies** (9 connections) — `office-editor/package.json`
 - **jszip** (4 connections) — `office-editor/package.json`
-- **scripts** (3 connections) — `office-editor/package.json`
 - **@casualoffice/docs** (3 connections) — `office-editor/package.json`
 - **@casualoffice/docs@1.4.2** (2 connections) — `office-editor/package.json`
 - **@casualoffice/sheets@0.20.0** (2 connections) — `office-editor/package.json`
@@ -25,16 +24,14 @@
 - **yjs** (2 connections) — `office-editor/package.json`
 - **name** (1 connections) — `office-editor/package.json`
 - **private** (1 connections) — `office-editor/package.json`
-- **build** (1 connections) — `office-editor/package.json`
-- **typecheck** (1 connections) — `office-editor/package.json`
 - **type** (1 connections) — `office-editor/package.json`
 - **version** (1 connections) — `office-editor/package.json`
 
 ## Relationships
 
 - [Community 97](Community_97.md) (3 shared connections)
-- [Community 29](Community_29.md) (2 shared connections)
-- [Community 86](Community_86.md) (1 shared connections)
+- [Community 29](Community_29.md) (3 shared connections)
+- [Community 46](Community_46.md) (1 shared connections)
 - [Community 84](Community_84.md) (1 shared connections)
 
 ## Source Files
@@ -43,7 +40,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 39 (100%)
+- EXTRACTED: 37 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

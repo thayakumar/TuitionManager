@@ -1,6 +1,6 @@
 # DialogContent()
 
-> God node · 62 connections · `components/ui/dialog.tsx`
+> God node · 64 connections · `components/ui/dialog.tsx`
 
 **Community:** [Community 2](Community_2.md)
 
@@ -14,6 +14,7 @@
 - GenerateInvoiceDialog() `EXTRACTED`
 - DocumentLibrary() `EXTRACTED`
 - DiagnosticWorkspace() `EXTRACTED`
+- StudentProfileContactsDialog() `EXTRACTED`
 - PostDialog() `EXTRACTED`
 - RescheduleActions() `EXTRACTED`
 - RescheduleRequestDialog() `EXTRACTED`
@@ -26,8 +27,7 @@
 - PostClassReportDialog() `EXTRACTED`
 - TopicActions() `EXTRACTED`
 - RecurrenceManager() `EXTRACTED`
-- RecurringScheduleDialog() `EXTRACTED`
-- *…and 14 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 15 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - dialog.tsx `EXTRACTED`
@@ -40,6 +40,7 @@
 - family-chat.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
+- student-profile-contacts-dialog.tsx `EXTRACTED`
 - reschedule-actions.tsx `EXTRACTED`
 - post-class-report-dialog.tsx `EXTRACTED`
 - document-library.tsx `EXTRACTED`
@@ -52,8 +53,7 @@
 - edit-student-dialog.tsx `EXTRACTED`
 - recurrence-manager.tsx `EXTRACTED`
 - add-student-dialog.tsx `EXTRACTED`
-- cancel-dialog.tsx `EXTRACTED`
-- *…and 7 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 8 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -1,6 +1,6 @@
 # Calendar Drag-and-Drop Gestures
 
-> 18 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -8,6 +8,7 @@
 - **beginGesture()** (10 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - **EventCalendarInstance** (5 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **BeginGestureConfig** (3 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
+- **markChipPress()** (3 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - **beginBlockedGesture()** (2 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - **cancelActiveEventCalendarGestures()** (2 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - **collectSurface()** (2 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
@@ -26,11 +27,10 @@
 ## Relationships
 
 - [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (17 shared connections)
-- [Community 23](Community_23.md) (4 shared connections)
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (4 shared connections)
-- [Community 57](Community_57.md) (2 shared connections)
+- [Community 57](Community_57.md) (6 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
 - [Community 17](Community_17.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
@@ -39,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 52 (100%)
+- EXTRACTED: 54 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

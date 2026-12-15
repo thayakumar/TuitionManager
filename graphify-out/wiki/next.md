@@ -2,7 +2,7 @@
 
 > God node · 119 connections · `package.json`
 
-**Community:** [Community 27](Community_27.md)
+**Community:** [Community 76](Community_76.md)
 
 ## Connections by Relation
 
@@ -15,8 +15,8 @@
 ### imports_from
 - actions.ts `EXTRACTED`
 - catalog.ts `EXTRACTED`
-- students/\[id\]/page.tsx `EXTRACTED`
 - lib/auth.ts `EXTRACTED`
+- students/\[id\]/page.tsx `EXTRACTED`
 - classroom-tabs.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`

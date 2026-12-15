@@ -226,7 +226,7 @@ export default async function StudentsPage() {
                         <TableCell className="hidden md:table-cell">
                           {examSnap ? (
                             <Link
-                              href={`/students/${s.id}#exams`}
+                              href={`/students/${s.id}?tab=progress#exams`}
                               className="inline-flex flex-wrap items-center gap-1.5 text-xs hover:underline"
                             >
                               <span className="font-bold text-foreground tabular-nums">
@@ -266,7 +266,7 @@ export default async function StudentsPage() {
                             </Link>
                           ) : (
                             <Link
-                              href={`/students/${s.id}#exams`}
+                              href={`/students/${s.id}?tab=progress#exams`}
                               className="text-xs font-medium text-primary hover:underline"
                             >
                               + Record exam

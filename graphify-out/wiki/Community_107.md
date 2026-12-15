@@ -12,11 +12,10 @@
 
 ## Relationships
 
-- [Community 2](Community_2.md) (3 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 - [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
-- [Community 27](Community_27.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
 
 ## Source Files
 

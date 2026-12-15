@@ -1,43 +1,40 @@
 # Community 58
 
-> 15 nodes
+> 12 nodes
 
 ## Key Concepts
 
+- **question-bank-manager.tsx** (28 connections) — `components/review/question-bank-manager.tsx`
 - **QuestionBankManager()** (20 connections) — `components/review/question-bank-manager.tsx`
-- **app/review/page.tsx** (13 connections) — `app/review/page.tsx`
-- **AdminReviewOverviewPage()** (6 connections) — `app/review/page.tsx`
-- **ReviewSubnav()** (5 connections) — `components/review/review-subnav.tsx`
 - **refreshBank()** (4 connections) — `components/review/question-bank-manager.tsx`
-- **review-subnav.tsx** (4 connections) — `components/review/review-subnav.tsx`
 - **blankItemForKind()** (3 connections) — `components/review/question-bank-manager.tsx`
-- **fmtDuration()** (2 connections) — `app/review/page.tsx`
 - **handleDelete()** (2 connections) — `components/review/question-bank-manager.tsx`
 - **handleRestore()** (2 connections) — `components/review/question-bank-manager.tsx`
 - **handleSaveDraft()** (2 connections) — `components/review/question-bank-manager.tsx`
 - **openNewQuestion()** (2 connections) — `components/review/question-bank-manager.tsx`
 - **openEditQuestion()** (1 connections) — `components/review/question-bank-manager.tsx`
 - **switchForm()** (1 connections) — `components/review/question-bank-manager.tsx`
-- **dynamic** (1 connections) — `app/review/page.tsx`
+- **KIND_LABELS** (1 connections) — `components/review/question-bank-manager.tsx`
+- **SKILLS** (1 connections) — `components/review/question-bank-manager.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Community 15](Community_15.md) (6 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (6 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (3 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
+- [Community 2](Community_2.md) (13 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (8 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Review Game Modes & Timing](Review_Game_Modes_&_Timing.md) (1 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (1 shared connections)
 
 ## Source Files
 
-- `app/review/page.tsx`
 - `components/review/question-bank-manager.tsx`
-- `components/review/review-subnav.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 47 (100%)
+- EXTRACTED: 51 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

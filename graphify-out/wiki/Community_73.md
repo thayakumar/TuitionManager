@@ -19,8 +19,8 @@
 
 ## Relationships
 
+- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (5 shared connections)
 - [Community 75](Community_75.md) (4 shared connections)
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
 - [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (3 shared connections)
 - [Community 67](Community_67.md) (3 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (2 shared connections)

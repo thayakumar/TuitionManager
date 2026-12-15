@@ -1,42 +1,31 @@
 # Community 40
 
-> 16 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **mcp.test.cjs** (23 connections) — `tests/mcp.test.cjs`
-- **load()** (4 connections) — `tests/mcp.test.cjs`
-- **fixture()** (2 connections) — `tests/mcp.test.cjs`
-- **Module** (2 connections) — `tests/mcp.test.cjs`
-- **consent()** (1 connections) — `tests/mcp.test.cjs`
-- **registered()** (1 connections) — `tests/mcp.test.cjs`
-- **tokenBody()** (1 connections) — `tests/mcp.test.cjs`
-- **assert** (1 connections) — `tests/mcp.test.cjs`
-- **crypto** (1 connections) — `tests/mcp.test.cjs`
-- **fs** (1 connections) — `tests/mcp.test.cjs`
-- **os** (1 connections) — `tests/mcp.test.cjs`
-- **path** (1 connections) — `tests/mcp.test.cjs`
-- **root** (1 connections) — `tests/mcp.test.cjs`
-- **test** (1 connections) — `tests/mcp.test.cjs`
-- **ts** (1 connections) — `tests/mcp.test.cjs`
-- **ref_node_http** (1 connections)
+- **app/review/page.tsx** (13 connections) — `app/review/page.tsx`
+- **AdminReviewOverviewPage()** (6 connections) — `app/review/page.tsx`
+- **ReviewSubnav()** (5 connections) — `components/review/review-subnav.tsx`
+- **review-subnav.tsx** (4 connections) — `components/review/review-subnav.tsx`
+- **fmtDuration()** (2 connections) — `app/review/page.tsx`
+- **dynamic** (1 connections) — `app/review/page.tsx`
 
 ## Relationships
 
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
-- [Community 46](Community_46.md) (1 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 15](Community_15.md) (6 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (3 shared connections)
+- [Community 58](Community_58.md) (3 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
 
 ## Source Files
 
-- `tests/mcp.test.cjs`
+- `app/review/page.tsx`
+- `components/review/review-subnav.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -2,7 +2,7 @@
 
 > God node · 76 connections · `lib/db.ts`
 
-**Community:** [Community 81](Community_81.md)
+**Community:** [Community 30](Community_30.md)
 
 ## Connections by Relation
 

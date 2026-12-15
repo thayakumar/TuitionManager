@@ -1,6 +1,6 @@
 # Community 32
 
-> 26 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -11,8 +11,6 @@
 - **DiagnosticQuestion** (5 connections) — `lib/diagnostic-types.ts`
 - **DiagnosticStrand** (4 connections) — `lib/diagnostic-types.ts`
 - **normalizeDiagnosticAnswers()** (4 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticBank** (3 connections) — `lib/diagnostic-bank.ts`
-- **DIAGNOSTIC_VERSION** (3 connections) — `lib/diagnostic-bank.ts`
 - **DiagnosticBankQuestion** (2 connections) — `lib/diagnostic-bank.ts`
 - **DiagnosticBand** (2 connections) — `lib/diagnostic-types.ts`
 - **DiagnosticProfile** (2 connections) — `lib/diagnostic-types.ts`
@@ -29,14 +27,14 @@
 - **DiagnosticBilingual** (1 connections) — `lib/diagnostic-types.ts`
 - **DiagnosticRisk** (1 connections) — `lib/diagnostic-types.ts`
 - **PROFILES** (1 connections) — `lib/diagnostic-scoring.ts`
-- *... and 1 more nodes in this community*
+- **TIERS** (1 connections) — `lib/diagnostic-scoring.ts`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (14 shared connections)
+- [Community 5](Community_5.md) (16 shared connections)
 - [Community 35](Community_35.md) (8 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
 
 ## Source Files
@@ -47,7 +45,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 71 (100%)
+- EXTRACTED: 69 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,39 @@
 # Community 36
 
-> 9 nodes
+> 13 nodes
 
 ## Key Concepts
 
-- **MeetingRoom()** (17 connections) — `components/meeting-room.tsx`
-- **JitsiMeeting()** (4 connections) — `components/jitsi-meeting.tsx`
-- **handleHangup()** (2 connections) — `components/meeting-room.tsx`
-- **handleLeave()** (2 connections) — `components/meeting-room.tsx`
-- **initJitsi()** (1 connections) — `components/jitsi-meeting.tsx`
-- **goHome()** (1 connections) — `components/meeting-room.tsx`
-- **handleCopy()** (1 connections) — `components/meeting-room.tsx`
-- **handleManualSave()** (1 connections) — `components/meeting-room.tsx`
-- **handleNotesChange()** (1 connections) — `components/meeting-room.tsx`
+- **whiteboards.test.cjs** (20 connections) — `tests/whiteboards.test.cjs`
+- **load()** (4 connections) — `tests/whiteboards.test.cjs`
+- **fixture()** (2 connections) — `tests/whiteboards.test.cjs`
+- **Module** (2 connections) — `tests/whiteboards.test.cjs`
+- **assert** (1 connections) — `tests/whiteboards.test.cjs`
+- **crypto** (1 connections) — `tests/whiteboards.test.cjs`
+- **fs** (1 connections) — `tests/whiteboards.test.cjs`
+- **{ NextRequest }** (1 connections) — `tests/whiteboards.test.cjs`
+- **os** (1 connections) — `tests/whiteboards.test.cjs`
+- **path** (1 connections) — `tests/whiteboards.test.cjs`
+- **root** (1 connections) — `tests/whiteboards.test.cjs`
+- **test** (1 connections) — `tests/whiteboards.test.cjs`
+- **ts** (1 connections) — `tests/whiteboards.test.cjs`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (5 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 1](Community_1.md) (1 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
-- [Community 95](Community_95.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `components/jitsi-meeting.tsx`
-- `components/meeting-room.tsx`
+- `tests/whiteboards.test.cjs`
 
 ## Audit Trail
 
-- EXTRACTED: 21 (100%)
+- EXTRACTED: 23 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
