@@ -1,8 +1,8 @@
 # next
 
-> God node · 118 connections · `package.json`
+> God node · 119 connections · `package.json`
 
-**Community:** [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md)
+**Community:** [Community 27](Community_27.md)
 
 ## Connections by Relation
 
@@ -15,25 +15,25 @@
 ### imports_from
 - actions.ts `EXTRACTED`
 - catalog.ts `EXTRACTED`
-- lib/auth.ts `EXTRACTED`
 - students/\[id\]/page.tsx `EXTRACTED`
+- lib/auth.ts `EXTRACTED`
 - classroom-tabs.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - schedule-calendar-wrapper.tsx `EXTRACTED`
+- student-exam-tracker-card.tsx `EXTRACTED`
 - classroom-post-dialog.tsx `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
+- students/page.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - portal-context.ts `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
+- \[token\]/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
-- recurring-schedule-dialog.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
-- *…and 96 more `imports_from` connection(s) not listed (lowest-degree first to go)*
+- *…and 97 more `imports_from` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

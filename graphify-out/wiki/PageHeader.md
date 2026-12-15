@@ -14,9 +14,9 @@
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
 - QuestionBankManager() `EXTRACTED`
+- ParentDashboard() `EXTRACTED`
 - SettingsPage() `EXTRACTED`
 - StudentProfilePage() `EXTRACTED`
-- ParentDashboard() `EXTRACTED`
 - ParentAttendancePage() `EXTRACTED`
 - NotificationsPage() `EXTRACTED`
 - StudentSchedulePage() `EXTRACTED`
@@ -35,13 +35,13 @@
 ### imports
 - students/\[id\]/page.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
+- students/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
-- settings/page.tsx `EXTRACTED`
 - \[token\]/page.tsx `EXTRACTED`
+- settings/page.tsx `EXTRACTED`
 - profile/page.tsx `EXTRACTED`
 - \[studentId\]/schedule/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`

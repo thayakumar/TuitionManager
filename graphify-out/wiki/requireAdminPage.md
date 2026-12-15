@@ -36,8 +36,8 @@
 - students/\[id\]/page.tsx `EXTRACTED`
 - classes/\[id\]/page.tsx `EXTRACTED`
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
+- students/page.tsx `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`

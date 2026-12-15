@@ -1,6 +1,6 @@
 # Concurrent State Stress Tests
 
-> 20 nodes
+> 19 nodes
 
 ## Key Concepts
 
@@ -10,7 +10,6 @@
 - **fixture()** (2 connections) — `tests/stress-state.test.cjs`
 - **template()** (2 connections) — `tests/stress-state.test.cjs`
 - **Module** (2 connections) — `tests/stress-state.test.cjs`
-- **ref_node_async_hooks** (2 connections)
 - **correctWork()** (1 connections) — `tests/stress-state.test.cjs`
 - **form()** (1 connections) — `tests/stress-state.test.cjs`
 - **opened()** (1 connections) — `tests/stress-state.test.cjs`
@@ -31,7 +30,7 @@
 - [Community 75](Community_75.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 - [Community 112](Community_112.md) (1 shared connections)
 
 ## Source Files
@@ -40,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 29 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

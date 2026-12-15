@@ -24,8 +24,8 @@
 - [Community 75](Community_75.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 - [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files

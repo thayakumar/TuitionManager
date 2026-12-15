@@ -1,77 +1,61 @@
 # Community 6
 
-> 74 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **classroom-tabs.tsx** (59 connections) — `components/classroom/classroom-tabs.tsx`
-- **[studentId]/post/[postId]/page.tsx** (58 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
-- **classroom/post/[postId]/page.tsx** (39 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
-- **RichText()** (28 connections) — `components/rich-text.tsx`
-- **AssignmentDetail()** (20 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
-- **AttachmentCard()** (19 connections) — `components/attachment-preview.tsx`
 - **classroom/[studentId]/page.tsx** (19 connections) — `app/classroom/[studentId]/page.tsx`
-- **attachment-preview.tsx** (19 connections) — `components/attachment-preview.tsx`
-- **rich-text.tsx** (19 connections) — `components/rich-text.tsx`
-- **submission-history.tsx** (18 connections) — `components/classroom/submission-history.tsx`
-- **StudentPostDetailPage()** (17 connections) — `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
-- **submitted-work.ts** (17 connections) — `lib/submitted-work.ts`
 - **ClassroomTabs()** (16 connections) — `components/classroom/classroom-tabs.tsx`
-- **driveFileId()** (16 connections) — `lib/attachment-url.ts`
-- **PostComments()** (15 connections) — `components/post-comments.tsx`
 - **ClassworkPanel()** (14 connections) — `components/classroom/classroom-tabs.tsx`
 - **[studentId]/classroom/page.tsx** (13 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
-- **attachmentHref()** (11 connections) — `lib/attachment-url.ts`
-- **fmtShortDate()** (11 connections) — `lib/format.ts`
-- **attachment-url.ts** (11 connections) — `lib/attachment-url.ts`
-- **PostContent()** (10 connections) — `app/classroom/[studentId]/post/[postId]/page.tsx`
-- **AttemptWork()** (10 connections) — `components/classroom/submission-history.tsx`
-- **ImagePreviewDialog()** (9 connections) — `components/attachment-preview.tsx`
-- **AssignmentStatus()** (9 connections) — `components/classroom/assignment-status.tsx`
-- **assignment-status.tsx** (9 connections) — `components/classroom/assignment-status.tsx`
-- *... and 49 more nodes in this community*
+- **MovePostDialog()** (8 connections) — `components/classroom/classroom-tabs.tsx`
+- **Post** (7 connections) — `lib/types.ts`
+- **Topic** (6 connections) — `lib/types.ts`
+- **StudentClassroomPage()** (6 connections) — `app/classroom/[studentId]/page.tsx`
+- **StudentClassroomPage()** (5 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
+- **ClassroomBanner()** (5 connections) — `components/classroom/classroom-banner.tsx`
+- **MovePostForm()** (5 connections) — `components/classroom/classroom-tabs.tsx`
+- **move()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **SearchEmpty()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **classroom-banner.tsx** (4 connections) — `components/classroom/classroom-banner.tsx`
+- **PostType** (3 connections) — `lib/types.ts`
+- **ordered()** (3 connections) — `components/classroom/classroom-tabs.tsx`
+- **drop()** (2 connections) — `components/classroom/classroom-tabs.tsx`
+- **normalise()** (2 connections) — `components/classroom/classroom-tabs.tsx`
+- **components_ui_tabs_tabs** (2 connections)
+- **SubmissionInfo** (1 connections) — `components/classroom/classroom-tabs.tsx`
+- **dynamic** (1 connections) — `app/classroom/[studentId]/page.tsx`
+- **dynamic** (1 connections) — `app/portal/student/[studentId]/classroom/page.tsx`
+- **POST_TYPE_CONFIG** (1 connections) — `components/classroom/classroom-tabs.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (49 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (35 shared connections)
-- [Community 81](Community_81.md) (29 shared connections)
-- [Community 26](Community_26.md) (26 shared connections)
-- [Community 13](Community_13.md) (16 shared connections)
-- [Community 19](Community_19.md) (13 shared connections)
-- [Community 56](Community_56.md) (12 shared connections)
-- [Community 15](Community_15.md) (11 shared connections)
-- [Community 38](Community_38.md) (10 shared connections)
-- [Community 95](Community_95.md) (9 shared connections)
-- [Community 87](Community_87.md) (8 shared connections)
-- [Community 7](Community_7.md) (5 shared connections)
+- [Community 2](Community_2.md) (41 shared connections)
+- [Community 81](Community_81.md) (13 shared connections)
+- [Community 38](Community_38.md) (12 shared connections)
+- [Community 19](Community_19.md) (10 shared connections)
+- [Community 26](Community_26.md) (7 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 45](Community_45.md) (3 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
 - `app/classroom/[studentId]/page.tsx`
-- `app/classroom/[studentId]/post/[postId]/page.tsx`
 - `app/portal/student/[studentId]/classroom/page.tsx`
-- `app/portal/student/[studentId]/classroom/post/[postId]/page.tsx`
-- `components/attachment-preview.tsx`
-- `components/classroom-post-dialog.tsx`
-- `components/classroom/assignment-status.tsx`
 - `components/classroom/classroom-banner.tsx`
 - `components/classroom/classroom-tabs.tsx`
-- `components/classroom/grade-submission.tsx`
-- `components/classroom/submission-history.tsx`
-- `components/post-comments.tsx`
-- `components/rich-text.tsx`
-- `components/ui/tabs.tsx`
-- `docs/ARCHITECTURE-REFACTOR.md`
-- `lib/attachment-url.ts`
-- `lib/format.ts`
-- `lib/submitted-work.ts`
 - `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 463 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 146 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

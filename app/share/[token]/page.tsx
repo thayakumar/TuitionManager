@@ -19,6 +19,8 @@ import { LessonStatusBadge } from "@/components/lesson-status-badge";
 import { Button } from "@/components/ui/button";
 import { currency, fmtDateTime } from "@/lib/format";
 import type { ClassRow, Invoice } from "@/lib/types";
+import { getStudentExamSummary } from "@/lib/student-exams";
+import { StudentExamTrackerCard } from "@/components/student-exam-tracker-card";
 export const dynamic = "force-dynamic";
 export default async function ParentDashboard({
   params: paramsPromise,
@@ -29,7 +31,7 @@ export default async function ParentDashboard({
   const student = await requireParent(params.token),
     now = new Date().toISOString(),
     base = `/share/${params.token}`;
-  const [upcoming, stats, invoices, settings] = await Promise.all([
+  const [upcoming, stats, invoices, settings, examSummary] = await Promise.all([
     queryAll<ClassRow>(
       `SELECT ${PUBLIC_LESSON_COLUMNS} FROM classes WHERE student_id=? AND status='scheduled' AND julianday(scheduled_at)>=julianday(?) ORDER BY scheduled_at LIMIT 5`,
       [student.id, now],
@@ -49,6 +51,7 @@ export default async function ParentDashboard({
       [student.id],
     ),
     getSettings(["currency"]),
+    getStudentExamSummary(student.id),
   ]);
   const attendance = attendanceSummary(stats?.present ?? 0, stats?.absent ?? 0);
   return (
@@ -101,6 +104,9 @@ export default async function ParentDashboard({
           </Card>
         ))}
       </div>
+      {examSummary.stats.count > 0 && (
+        <StudentExamTrackerCard summary={examSummary} readOnly />
+      )}
       <div className="grid gap-5 lg:grid-cols-2">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3">

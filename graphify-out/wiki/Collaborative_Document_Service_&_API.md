@@ -1,6 +1,6 @@
 # Collaborative Document Service & API
 
-> 43 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -29,22 +29,22 @@
 - **leaseKey()** (6 connections) — `lib/documents.ts`
 - **saveInTransaction()** (6 connections) — `lib/documents.ts`
 - **DocumentActor** (5 connections) — `lib/documents.ts`
-- *... and 18 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (9 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (8 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (7 shared connections)
-- [Community 2](Community_2.md) (5 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
 - [Community 45](Community_45.md) (4 shared connections)
-- [Community 115](Community_115.md) (3 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 112](Community_112.md) (2 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
+- [Community 27](Community_27.md) (2 shared connections)
+- [Community 25](Community_25.md) (2 shared connections)
 - [Community 30](Community_30.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
 
 ## Source Files
 
@@ -58,7 +58,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 185 (99%)
+- EXTRACTED: 183 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

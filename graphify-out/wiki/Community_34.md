@@ -1,12 +1,14 @@
 # Community 34
 
-> 20 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **notification-provider.tsx** (27 connections) — `components/notification-provider.tsx`
 - **NotificationProvider()** (10 connections) — `components/notification-provider.tsx`
 - **notification-context.tsx** (7 connections) — `components/notification-context.tsx`
+- **family-chat-unread.ts** (6 connections) — `components/family-chat-unread.ts`
+- **route-shell.ts** (6 connections) — `lib/route-shell.ts`
 - **show()** (5 connections) — `components/notification-provider.tsx`
 - **isKeepOpenWorkspace()** (5 connections) — `lib/route-shell.ts`
 - **targetFor()** (4 connections) — `components/notification-provider.tsx`
@@ -21,32 +23,38 @@
 - **isAuthEntryRoute()** (3 connections) — `lib/route-shell.ts`
 - **NotificationCounts** (2 connections) — `components/notification-context.tsx`
 - **AlertWatermarks** (2 connections) — `lib/domain/notification-alerts.ts`
+- **AlertCursor** (2 connections) — `lib/notification-feed.ts`
+- **AlertNotice** (2 connections) — `lib/notification-feed.ts`
 - **NotificationCountContext** (2 connections) — `components/notification-context.tsx`
 - **memory** (1 connections) — `components/notification-provider.tsx`
 - **In-App Notification Popups and Audio Chime Guide** (1 connections) — `docs/NOTIFICATION-TOASTS.md`
 
 ## Relationships
 
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
-- [Community 56](Community_56.md) (4 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
+- [Community 1](Community_1.md) (8 shared connections)
+- [Community 2](Community_2.md) (5 shared connections)
+- [Community 45](Community_45.md) (4 shared connections)
 - [Community 44](Community_44.md) (3 shared connections)
-- [Community 66](Community_66.md) (3 shared connections)
-- [Community 1](Community_1.md) (3 shared connections)
+- [Community 11](Community_11.md) (3 shared connections)
+- [Community 66](Community_66.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
+- `components/family-chat-unread.ts`
 - `components/notification-context.tsx`
 - `components/notification-provider.tsx`
 - `components/use-notification-sound.ts`
 - `docs/NOTIFICATION-TOASTS.md`
 - `lib/domain/notification-alerts.ts`
+- `lib/notification-feed.ts`
 - `lib/route-shell.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (95%)
-- INFERRED: 3 (5%)
+- EXTRACTED: 67 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

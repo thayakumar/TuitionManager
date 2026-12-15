@@ -1040,6 +1040,159 @@ export async function toggleStudentLessonSubchapter(
     };
   }
 }
+
+export async function saveStudentExam(input: {
+  id?: number;
+  studentId: number;
+  academicYear: number;
+  examType: string;
+  title?: string;
+  subject?: string;
+  score: number;
+  maxScore?: number;
+  grade?: string;
+  examDate?: string;
+  notes?: string;
+}): Promise<{ success: boolean; examId?: number; error?: string }> {
+  try {
+    await requireAdmin();
+    const sid = id(input.studentId);
+    const yearNum = Number(input.academicYear);
+    if (!Number.isInteger(yearNum) || yearNum < 2000 || yearNum > 2100) {
+      throw new ActionValidationError("Academic year must be between 2000 and 2100.");
+    }
+    const { EXAM_TYPE_META, isValidExamType } = await import("./student-exams");
+    if (!isValidExamType(input.examType)) {
+      throw new ActionValidationError("Choose a valid exam type.");
+    }
+    const score = Number(input.score);
+    const maxScore = input.maxScore === undefined ? 100 : Number(input.maxScore);
+    if (!Number.isFinite(score) || score < 0) {
+      throw new ActionValidationError("Score must be 0 or higher.");
+    }
+    if (!Number.isFinite(maxScore) || maxScore <= 0 || maxScore > 1000) {
+      throw new ActionValidationError("Maximum marks must be greater than 0.");
+    }
+    if (score > maxScore) {
+      throw new ActionValidationError("Score cannot exceed maximum marks.");
+    }
+    const rawTitle = text(input.title ?? "", "Exam title", 120);
+    const finalTitle = rawTitle || EXAM_TYPE_META[input.examType].label;
+    const subjectVal = text(input.subject ?? "", "Subject", 120) || null;
+    const gradeVal = text(input.grade ?? "", "Grade", 16) || null;
+    const notesVal = text(input.notes ?? "", "Notes", 2000) || null;
+    const rawDate = text(input.examDate ?? "", "Exam date", 20);
+    let examDateVal: string | null = null;
+    if (rawDate) {
+      examDateVal = businessDate(rawDate);
+    }
+
+    const examId = await withTransaction(async (tx) => {
+      const studentRow = await row<{ id: number; subject: string | null }>(
+        tx,
+        "SELECT id, subject FROM students WHERE id=?",
+        [sid],
+      );
+      if (!studentRow) throw new ActionValidationError("Student not found.");
+      const resolvedSubject = subjectVal ?? studentRow.subject ?? null;
+
+      if (input.id !== undefined) {
+        const eid = id(input.id);
+        const existing = await row<{ id: number }>(
+          tx,
+          "SELECT id FROM student_exams WHERE id=? AND student_id=?",
+          [eid, sid],
+        );
+        if (!existing) {
+          throw new ActionValidationError("Exam record not found for this student.");
+        }
+        await tx.execute({
+          sql: `UPDATE student_exams
+                SET academic_year=?, exam_type=?, title=?, subject=?, score=?, max_score=?, grade=?, exam_date=?, notes=?, updated_at=datetime('now')
+                WHERE id=? AND student_id=?`,
+          args: [
+            yearNum,
+            input.examType,
+            finalTitle,
+            resolvedSubject,
+            Math.round(score * 100) / 100,
+            Math.round(maxScore * 100) / 100,
+            gradeVal,
+            examDateVal,
+            notesVal,
+            eid,
+            sid,
+          ],
+        });
+        return eid;
+      }
+
+      const res = await tx.execute({
+        sql: `INSERT INTO student_exams(student_id, academic_year, exam_type, title, subject, score, max_score, grade, exam_date, notes, created_at, updated_at)
+              VALUES(?,?,?,?,?,?,?,?,?,?,datetime('now'),datetime('now'))`,
+        args: [
+          sid,
+          yearNum,
+          input.examType,
+          finalTitle,
+          resolvedSubject,
+          Math.round(score * 100) / 100,
+          Math.round(maxScore * 100) / 100,
+          gradeVal,
+          examDateVal,
+          notesVal,
+        ],
+      });
+      return Number(res.lastInsertRowid);
+    });
+
+    refresh(sid);
+    return { success: true, examId };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof ActionValidationError
+          ? error.message
+          : "Could not save exam result.",
+    };
+  }
+}
+
+export async function deleteStudentExam(
+  studentId: number,
+  examId: number,
+): Promise<{ success: boolean; error?: string }> {
+  try {
+    await requireAdmin();
+    const sid = id(studentId);
+    const eid = id(examId);
+    await withTransaction(async (tx) => {
+      const existing = await row<{ id: number }>(
+        tx,
+        "SELECT id FROM student_exams WHERE id=? AND student_id=?",
+        [eid, sid],
+      );
+      if (!existing) {
+        throw new ActionValidationError("Exam record not found for this student.");
+      }
+      await tx.execute({
+        sql: "DELETE FROM student_exams WHERE id=? AND student_id=?",
+        args: [eid, sid],
+      });
+    });
+    refresh(sid);
+    return { success: true };
+  } catch (error) {
+    return {
+      success: false,
+      error:
+        error instanceof ActionValidationError
+          ? error.message
+          : "Could not delete exam result.",
+    };
+  }
+}
 export async function generateInvoiceQuick(f: FormData): Promise<number> {
   await requireAdmin();
   const sid = id(f.get("student_id")),

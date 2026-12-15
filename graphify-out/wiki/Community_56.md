@@ -1,66 +1,61 @@
 # Community 56
 
-> 49 nodes
+> 39 nodes
 
 ## Key Concepts
 
-- **actions.ts** (185 connections) — `lib/actions.ts`
-- **hasRichTextContent()** (19 connections) — `lib/rich-text.ts`
-- **savePostComment()** (17 connections) — `lib/actions.ts`
-- **sanitizeRichText()** (16 connections) — `lib/rich-text.ts`
-- **markNotificationRead()** (15 connections) — `lib/actions.ts`
-- **submitAssignment()** (15 connections) — `lib/actions.ts`
-- **submitRescheduleRequest()** (15 connections) — `lib/actions.ts`
+- **actions.ts** (189 connections) — `lib/actions.ts`
+- **createRecurrenceQuick()** (18 connections) — `lib/actions.ts`
+- **moveClassQuick()** (15 connections) — `lib/actions.ts`
+- **lesson()** (14 connections) — `lib/actions.ts`
+- **patchClassAtomic()** (14 connections) — `lib/actions.ts`
 - **upsertNote()** (14 connections) — `lib/actions.ts`
-- **student-profile-actions.ts** (14 connections) — `lib/student-profile-actions.ts`
-- **deletePostComment()** (13 connections) — `lib/actions.ts`
+- **cancelClass()** (13 connections) — `lib/actions.ts`
+- **report()** (13 connections) — `lib/actions.ts`
+- **updateClass()** (13 connections) — `lib/actions.ts`
+- **activeStudent()** (12 connections) — `lib/actions.ts`
 - **createStudentQuick()** (12 connections) — `lib/actions.ts`
-- **safeUrl()** (12 connections) — `lib/domain/validation.ts`
-- **addStudentNote()** (11 connections) — `lib/actions.ts`
+- **markAttendance()** (12 connections) — `lib/actions.ts`
+- **patchStudentAtomic()** (11 connections) — `lib/actions.ts`
+- **rescheduleClassQuick()** (11 connections) — `lib/actions.ts`
+- **updateStudentQuick()** (11 connections) — `lib/actions.ts`
 - **numberIn()** (11 connections) — `lib/domain/validation.ts`
 - **oneOf()** (11 connections) — `lib/domain/validation.ts`
-- **validation.ts** (11 connections) — `lib/domain/validation.ts`
-- **post()** (10 connections) — `lib/actions.ts`
-- **studentSession()** (10 connections) — `lib/actions.ts`
-- **updateStudentProfile()** (10 connections) — `lib/student-profile-actions.ts`
-- **notificationScope()** (9 connections) — `lib/actions.ts`
-- **publicMessage()** (9 connections) — `lib/actions.ts`
-- **handleSubmit()** (8 connections) — `components/classroom/submission-form.tsx`
-- **ownPost()** (8 connections) — `lib/actions.ts`
-- **createRescheduleRequest()** (7 connections) — `lib/actions.ts`
-- **deactivateStudent()** (7 connections) — `lib/actions.ts`
-- *... and 24 more nodes in this community*
+- **generateShareToken()** (10 connections) — `lib/actions.ts`
+- **row()** (10 connections) — `lib/actions.ts`
+- **changed()** (9 connections) — `lib/actions.ts`
+- **generateRecurrence()** (9 connections) — `lib/actions.ts`
+- **duration()** (7 connections) — `lib/actions.ts`
+- **insertLesson()** (7 connections) — `lib/actions.ts`
+- **replacement()** (7 connections) — `lib/actions.ts`
+- **overlap()** (6 connections) — `lib/actions.ts`
+- *... and 14 more nodes in this community*
 
 ## Relationships
 
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (110 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (32 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (28 shared connections)
-- [Community 47](Community_47.md) (24 shared connections)
-- [Community 45](Community_45.md) (14 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (12 shared connections)
-- [Community 7](Community_7.md) (11 shared connections)
-- [Community 38](Community_38.md) (11 shared connections)
-- [Community 37](Community_37.md) (11 shared connections)
-- [Community 87](Community_87.md) (9 shared connections)
-- [Community 95](Community_95.md) (8 shared connections)
+- [Community 20](Community_20.md) (88 shared connections)
+- [Community 47](Community_47.md) (53 shared connections)
+- [Community 2](Community_2.md) (39 shared connections)
+- [Community 11](Community_11.md) (31 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (16 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (13 shared connections)
+- [Community 81](Community_81.md) (12 shared connections)
+- [Community 37](Community_37.md) (12 shared connections)
+- [Community 15](Community_15.md) (7 shared connections)
+- [Community 45](Community_45.md) (7 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 25](Community_25.md) (3 shared connections)
 
 ## Source Files
 
-- `components/classroom/submission-form.tsx`
-- `components/notification-actions.tsx`
-- `components/post-comments.tsx`
-- `components/reschedule-request-dialog.tsx`
 - `lib/actions.ts`
 - `lib/domain/validation.ts`
-- `lib/rich-text.ts`
-- `lib/student-profile-actions.ts`
+- `lib/password.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 448 (99%)
-- INFERRED: 5 (1%)
+- EXTRACTED: 402 (100%)
+- INFERRED: 2 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

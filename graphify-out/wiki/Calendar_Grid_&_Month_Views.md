@@ -1,6 +1,6 @@
 # Calendar Grid & Month Views
 
-> 68 nodes
+> 67 nodes
 
 ## Key Concepts
 
@@ -29,20 +29,19 @@
 - **EventCalendarAgendaView()** (13 connections) — `components/reui/event-calendar/event-calendar-agenda-view.tsx`
 - **EventCalendarAllDayCell()** (13 connections) — `components/reui/event-calendar/event-calendar-time-grid.tsx`
 - **EventCalendarMonthView()** (12 connections) — `components/reui/event-calendar/event-calendar-month-view.tsx`
-- *... and 43 more nodes in this community*
+- *... and 42 more nodes in this community*
 
 ## Relationships
 
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (45 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (38 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (36 shared connections)
-- [Community 17](Community_17.md) (22 shared connections)
-- [Community 57](Community_57.md) (13 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (8 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 81](Community_81.md) (1 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
+- [Event Calendar Core API](Event_Calendar_Core_API.md) (34 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (34 shared connections)
+- [Community 57](Community_57.md) (33 shared connections)
+- [Community 23](Community_23.md) (24 shared connections)
+- [Community 17](Community_17.md) (21 shared connections)
+- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (17 shared connections)
+- [Community 2](Community_2.md) (12 shared connections)
+- [Community 27](Community_27.md) (4 shared connections)
+- [Community 41](Community_41.md) (2 shared connections)
 
 ## Source Files
 
@@ -55,11 +54,12 @@
 - `components/reui/event-calendar/event-calendar-resource-view.tsx`
 - `components/reui/event-calendar/event-calendar-time-grid.tsx`
 - `components/reui/event-calendar/event-calendar.tsx`
+- `components/ui/popover.tsx`
 - `components/ui/scroll-area.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 500 (99%)
+- EXTRACTED: 502 (99%)
 - INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 

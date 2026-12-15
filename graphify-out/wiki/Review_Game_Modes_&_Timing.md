@@ -1,13 +1,12 @@
 # Review Game Modes & Timing
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
 - **games.ts** (14 connections) — `lib/review/games.ts`
 - **validate.ts** (12 connections) — `lib/review/validate.ts`
-- **ItemKind** (4 connections) — `lib/review/types.ts`
-- **PASS_PERCENT** (4 connections) — `lib/review/games.ts`
+- **GAMES** (5 connections) — `lib/review/games.ts`
 - **GameId** (3 connections) — `lib/review/types.ts`
 - **itemErrors()** (3 connections) — `lib/review/validate.ts`
 - **validateCheckpoints()** (3 connections) — `lib/review/validate.ts`
@@ -20,10 +19,9 @@
 
 ## Relationships
 
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (8 shared connections)
-- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (5 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (7 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (4 shared connections)
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (4 shared connections)
-- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
@@ -33,7 +31,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 36 (100%)
+- EXTRACTED: 33 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -53,6 +53,8 @@ import { ReportRow } from "@/components/report-row";
 import { NotesTable } from "@/components/notes-table";
 import { StudentLessonPlanCard } from "@/components/student-lesson-plan-card";
 import { getStudentFullLessonPlan } from "@/lib/lesson-plans";
+import { StudentExamTrackerCard } from "@/components/student-exam-tracker-card";
+import { getStudentExamSummary } from "@/lib/student-exams";
 import { currency, fmtDateTime, fmtDate } from "@/lib/format";
 import { StickyNote } from "lucide-react";
 import type { Student, ClassRow, Invoice, StudentNote } from "@/lib/types";
@@ -184,10 +186,10 @@ export default async function StudentDetailPage({
     ),
   ]);
 
-  const studentLessonPlan = await getStudentFullLessonPlan(
-    id,
-    student.grade_level,
-  );
+  const [studentLessonPlan, studentExamSummary] = await Promise.all([
+    getStudentFullLessonPlan(id, student.grade_level),
+    getStudentExamSummary(id),
+  ]);
 
   const stats = statsRow ?? {
     total_classes: 0,
@@ -439,6 +441,14 @@ export default async function StudentDetailPage({
             </CardContent>
           </Card>
         ))}
+      </div>
+
+      {/* Actual School Exam Marks & Progress */}
+      <div id="exams">
+        <StudentExamTrackerCard
+          summary={studentExamSummary}
+          defaultSubject={student.subject}
+        />
       </div>
 
       {/* Lesson Plan Progress & Checklist */}

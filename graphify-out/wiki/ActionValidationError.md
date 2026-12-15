@@ -1,8 +1,8 @@
 # ActionValidationError
 
-> God node · 81 connections · `lib/action-errors.ts`
+> God node · 83 connections · `lib/action-errors.ts`
 
-**Community:** [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md)
+**Community:** [Community 47](Community_47.md)
 
 ## Connections by Relation
 
@@ -27,7 +27,7 @@
 - deletePostComment() `EXTRACTED`
 - extendRecurrence() `EXTRACTED`
 - updateClass() `EXTRACTED`
-- *…and 44 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 46 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - action-errors.ts `EXTRACTED`

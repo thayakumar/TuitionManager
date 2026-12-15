@@ -1,8 +1,8 @@
 # Button
 
-> God node · 167 connections · `components/ui/button.tsx`
+> God node · 168 connections · `components/ui/button.tsx`
 
-**Community:** [Community 38](Community_38.md)
+**Community:** [Community 2](Community_2.md)
 
 ## Connections by Relation
 
@@ -10,6 +10,7 @@
 - [DialogContent()](DialogContent.md) `EXTRACTED`
 - DialogFooter() `EXTRACTED`
 - StudentDetailPage() `EXTRACTED`
+- StudentExamTrackerCard() `EXTRACTED`
 - FamilyChat() `EXTRACTED`
 - ScheduleCalendarWrapper() `EXTRACTED`
 - ClassDetailPage() `EXTRACTED`
@@ -26,8 +27,7 @@
 - ScheduleClassDialog() `EXTRACTED`
 - ConfirmAction() `EXTRACTED`
 - NotesTable() `EXTRACTED`
-- AddStudentDialog() `EXTRACTED`
-- *…and 70 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 71 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - button.tsx `EXTRACTED`
@@ -39,20 +39,20 @@
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - event-calendar-nav.tsx `EXTRACTED`
 - schedule-calendar-wrapper.tsx `EXTRACTED`
+- student-exam-tracker-card.tsx `EXTRACTED`
 - classroom-post-dialog.tsx `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - family-chat.tsx `EXTRACTED`
 - dialog.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
+- \[token\]/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
 - settings/page.tsx `EXTRACTED`
+- student/\[studentId\]/page.tsx `EXTRACTED`
 - reschedule-actions.tsx `EXTRACTED`
-- \[token\]/page.tsx `EXTRACTED`
-- post-class-report-dialog.tsx `EXTRACTED`
 - *…and 56 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---

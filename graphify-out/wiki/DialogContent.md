@@ -1,6 +1,6 @@
 # DialogContent()
 
-> God node · 60 connections · `components/ui/dialog.tsx`
+> God node · 62 connections · `components/ui/dialog.tsx`
 
 **Community:** [Community 2](Community_2.md)
 
@@ -8,6 +8,7 @@
 
 ### calls
 - [Button](Button.md) `EXTRACTED`
+- StudentExamTrackerCard() `EXTRACTED`
 - FamilyChat() `EXTRACTED`
 - ScheduleCalendarWrapper() `EXTRACTED`
 - GenerateInvoiceDialog() `EXTRACTED`
@@ -26,8 +27,7 @@
 - TopicActions() `EXTRACTED`
 - RecurrenceManager() `EXTRACTED`
 - RecurringScheduleDialog() `EXTRACTED`
-- ShareTokenButton() `EXTRACTED`
-- *…and 13 more `calls` connection(s) not listed (lowest-degree first to go)*
+- *…and 14 more `calls` connection(s) not listed (lowest-degree first to go)*
 
 ### contains
 - dialog.tsx `EXTRACTED`
@@ -35,6 +35,7 @@
 ### imports
 - classroom-tabs.tsx `EXTRACTED`
 - schedule-calendar-wrapper.tsx `EXTRACTED`
+- student-exam-tracker-card.tsx `EXTRACTED`
 - classroom-post-dialog.tsx `EXTRACTED`
 - family-chat.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
@@ -52,8 +53,7 @@
 - recurrence-manager.tsx `EXTRACTED`
 - add-student-dialog.tsx `EXTRACTED`
 - cancel-dialog.tsx `EXTRACTED`
-- confirm-action.tsx `EXTRACTED`
-- *…and 6 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 7 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

@@ -19,11 +19,10 @@
 
 ## Relationships
 
-- [Community 84](Community_84.md) (3 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (3 shared connections)
-- [Community 107](Community_107.md) (2 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 114](Community_114.md) (1 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 84](Community_84.md) (2 shared connections)
+- [Community 86](Community_86.md) (2 shared connections)
+- [Community 31](Community_31.md) (2 shared connections)
 - [Classroom View Authorization Tests](Classroom_View_Authorization_Tests.md) (1 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
 - [Community 54](Community_54.md) (1 shared connections)

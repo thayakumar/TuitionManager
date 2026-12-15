@@ -1,6 +1,6 @@
 # Community 78
 
-> 23 nodes
+> 24 nodes
 
 ## Key Concepts
 
@@ -17,6 +17,7 @@
 - **createConsent()** (7 connections) — `lib/mcp/auth.ts`
 - **authenticateAgent()** (6 connections) — `lib/mcp/auth.ts`
 - **random()** (6 connections) — `lib/mcp/auth.ts`
+- **revokeConnection()** (6 connections) — `lib/mcp/auth.ts`
 - **revokeOAuth()** (6 connections) — `lib/mcp/auth.ts`
 - **verifyClient()** (6 connections) — `lib/mcp/auth.ts`
 - **scopes()** (5 connections) — `lib/mcp/auth.ts`
@@ -31,17 +32,17 @@
 ## Relationships
 
 - [Community 113](Community_113.md) (16 shared connections)
-- [Community 114](Community_114.md) (15 shared connections)
+- [Community 114](Community_114.md) (14 shared connections)
 - [Community 109](Community_109.md) (14 shared connections)
-- [Community 112](Community_112.md) (12 shared connections)
-- [Transactional Admin Server Actions](Transactional_Admin_Server_Actions.md) (6 shared connections)
-- [Community 45](Community_45.md) (4 shared connections)
+- [Community 112](Community_112.md) (10 shared connections)
+- [Community 20](Community_20.md) (6 shared connections)
+- [Community 37](Community_37.md) (5 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Classroom Scoped Access Guard](Classroom_Scoped_Access_Guard.md) (2 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (2 shared connections)
-- [Community 7](Community_7.md) (2 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 46](Community_46.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 75](Community_75.md) (1 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 
 ## Source Files
 
@@ -49,7 +50,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 144 (99%)
+- EXTRACTED: 147 (99%)
 - INFERRED: 2 (1%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,37 +1,34 @@
 # Community 90
 
-> 9 nodes
+> 11 nodes
 
 ## Key Concepts
 
-- **DiagnosticWorkspace()** (21 connections) — `components/diagnostics/workspace.tsx`
-- **diagnostics/[studentId]/page.tsx** (7 connections) — `app/diagnostics/[studentId]/page.tsx`
-- **DiagnosticPage()** (3 connections) — `app/diagnostics/[studentId]/page.tsx`
-- **control()** (2 connections) — `components/diagnostics/workspace.tsx`
-- **mutate()** (2 connections) — `components/diagnostics/workspace.tsx`
-- **EmptyState()** (2 connections) — `components/diagnostics/workspace.tsx`
-- **load()** (1 connections) — `components/diagnostics/workspace.tsx`
-- **refresh()** (1 connections) — `components/diagnostics/workspace.tsx`
-- **dynamic** (1 connections) — `app/diagnostics/[studentId]/page.tsx`
+- **validate-review.cjs** (14 connections) — `scripts/validate-review.cjs`
+- **load()** (4 connections) — `scripts/validate-review.cjs`
+- **Module** (2 connections) — `scripts/validate-review.cjs`
+- **cache** (1 connections) — `scripts/validate-review.cjs`
+- **files** (1 connections) — `scripts/validate-review.cjs`
+- **fs** (1 connections) — `scripts/validate-review.cjs`
+- **path** (1 connections) — `scripts/validate-review.cjs`
+- **root** (1 connections) — `scripts/validate-review.cjs`
+- **seen** (1 connections) — `scripts/validate-review.cjs`
+- **ts** (1 connections) — `scripts/validate-review.cjs`
+- **{ validateCheckpoints, estimateSeconds }** (1 connections) — `scripts/validate-review.cjs`
 
 ## Relationships
 
-- [Community 35](Community_35.md) (6 shared connections)
-- [Community 2](Community_2.md) (6 shared connections)
-- [Community 15](Community_15.md) (4 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 100](Community_100.md) (1 shared connections)
-- [Community 45](Community_45.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 75](Community_75.md) (2 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 
-- `app/diagnostics/[studentId]/page.tsx`
-- `components/diagnostics/workspace.tsx`
+- `scripts/validate-review.cjs`
 
 ## Audit Trail
 
-- EXTRACTED: 30 (100%)
+- EXTRACTED: 16 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

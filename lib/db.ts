@@ -8,7 +8,7 @@ import {
 
 // Bump only when a reviewed migration is added. A prepared database needs one
 // version read per process, rather than executing DDL on every cold page request.
-export const SCHEMA_VERSION = 14;
+export const SCHEMA_VERSION = 15;
 let client: Client | null = null;
 let initialization: Promise<void> | undefined;
 let writeQueue: Promise<void> = Promise.resolve();
@@ -616,6 +616,27 @@ async function migrateLessonPlans(tx: Transaction) {
   `);
 }
 
+async function migrateStudentExams(tx: Transaction) {
+  await tx.executeMultiple(`
+    CREATE TABLE IF NOT EXISTS student_exams (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      student_id INTEGER NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+      academic_year INTEGER NOT NULL CHECK(academic_year BETWEEN 2000 AND 2100),
+      exam_type TEXT NOT NULL CHECK(exam_type IN ('mid_year','end_year','monthly','trial','other')),
+      title TEXT NOT NULL,
+      subject TEXT,
+      score REAL NOT NULL CHECK(score >= 0),
+      max_score REAL NOT NULL DEFAULT 100 CHECK(max_score > 0 AND score <= max_score),
+      grade TEXT,
+      exam_date TEXT,
+      notes TEXT,
+      created_at TEXT NOT NULL DEFAULT (datetime('now')),
+      updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+    );
+    CREATE INDEX IF NOT EXISTS idx_student_exams_student ON student_exams(student_id, academic_year DESC, exam_date ASC, id ASC);
+  `);
+}
+
 const INCREMENTAL_MIGRATIONS: ReadonlyArray<{
   version: number;
   up: (tx: Transaction) => Promise<void>;
@@ -632,6 +653,7 @@ const INCREMENTAL_MIGRATIONS: ReadonlyArray<{
   { version: 12, up: migrateReviewQuest },
   { version: 13, up: migrateReviewBankItems },
   { version: 14, up: migrateLessonPlans },
+  { version: 15, up: migrateStudentExams },
 ];
 
 async function applyMigration(tx: Transaction, fromVersion = 0) {

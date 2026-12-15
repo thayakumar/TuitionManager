@@ -26,9 +26,9 @@
 - [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
 - [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
+- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
 
 ## Source Files
 

@@ -1,39 +1,44 @@
 # Community 48
 
-> 13 nodes
+> 12 nodes
 
 ## Key Concepts
 
-- **whiteboards.test.cjs** (20 connections) — `tests/whiteboards.test.cjs`
-- **load()** (4 connections) — `tests/whiteboards.test.cjs`
-- **fixture()** (2 connections) — `tests/whiteboards.test.cjs`
-- **Module** (2 connections) — `tests/whiteboards.test.cjs`
-- **assert** (1 connections) — `tests/whiteboards.test.cjs`
-- **crypto** (1 connections) — `tests/whiteboards.test.cjs`
-- **fs** (1 connections) — `tests/whiteboards.test.cjs`
-- **{ NextRequest }** (1 connections) — `tests/whiteboards.test.cjs`
-- **os** (1 connections) — `tests/whiteboards.test.cjs`
-- **path** (1 connections) — `tests/whiteboards.test.cjs`
-- **root** (1 connections) — `tests/whiteboards.test.cjs`
-- **test** (1 connections) — `tests/whiteboards.test.cjs`
-- **ts** (1 connections) — `tests/whiteboards.test.cjs`
+- **family-chat.tsx** (43 connections) — `components/family-chat.tsx`
+- **Input()** (7 connections) — `components/ui/input.tsx`
+- **input.tsx** (7 connections) — `components/ui/input.tsx`
+- **day()** (2 connections) — `components/family-chat.tsx`
+- **photoUrl()** (2 connections) — `components/family-chat.tsx`
+- **plain()** (2 connections) — `components/family-chat.tsx`
+- **time()** (2 connections) — `components/family-chat.tsx`
+- **ChatMessage** (1 connections) — `components/family-chat.tsx`
+- **ChatRole** (1 connections) — `components/family-chat.tsx`
+- **ChatRoom** (1 connections) — `components/family-chat.tsx`
+- **Draft** (1 connections) — `components/family-chat.tsx`
+- **FileAttachment** (1 connections) — `components/family-chat.tsx`
 
 ## Relationships
 
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 106](Community_106.md) (1 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (1 shared connections)
+- [Community 2](Community_2.md) (15 shared connections)
+- [Community 7](Community_7.md) (11 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 95](Community_95.md) (3 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (2 shared connections)
+- [Community 118](Community_118.md) (2 shared connections)
+- [Community 87](Community_87.md) (2 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 47](Community_47.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 
 ## Source Files
 
-- `tests/whiteboards.test.cjs`
+- `components/family-chat.tsx`
+- `components/ui/input.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 58 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

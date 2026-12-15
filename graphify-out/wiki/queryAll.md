@@ -1,8 +1,8 @@
 # queryAll()
 
-> God node · 75 connections · `lib/db.ts`
+> God node · 76 connections · `lib/db.ts`
 
-**Community:** [Community 19](Community_19.md)
+**Community:** [Community 81](Community_81.md)
 
 ## Connections by Relation
 
@@ -39,21 +39,21 @@
 - service.ts `EXTRACTED`
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - mcp/auth.ts `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - diagnostics.ts `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - family-chat.ts `EXTRACTED`
+- students/page.tsx `EXTRACTED`
 - documents.ts `EXTRACTED`
 - bank.ts `EXTRACTED`
 - app/invoices/page.tsx `EXTRACTED`
 - financial-history/page.tsx `EXTRACTED`
 - history/page.tsx `EXTRACTED`
-- dashboard/page.tsx `EXTRACTED`
 - \[token\]/page.tsx `EXTRACTED`
+- dashboard/page.tsx `EXTRACTED`
+- student/\[studentId\]/page.tsx `EXTRACTED`
 - \[studentId\]/schedule/page.tsx `EXTRACTED`
 - app/schedule/page.tsx `EXTRACTED`
-- student/\[studentId\]/page.tsx `EXTRACTED`
-- *…and 24 more `imports` connection(s) not listed (lowest-degree first to go)*
+- *…and 25 more `imports` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

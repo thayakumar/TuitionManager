@@ -396,10 +396,10 @@
     "semantic_hash": "03de826abc84413cecd15097f605a4df"
   },
   "app/portal/student/[studentId]/page.tsx": {
-    "mtime": 1795744574.2697098,
-    "seen": 1795788799.9462526,
-    "ast_hash": "30c5c2778cb466f701f992234ea2a052",
-    "semantic_hash": "30c5c2778cb466f701f992234ea2a052"
+    "mtime": 1797300520.268525,
+    "seen": 1797300718.215659,
+    "ast_hash": "2e53e886446f6cba0a098f1b8f68480f",
+    "semantic_hash": ""
   },
   "app/portal/student/[studentId]/profile/page.tsx": {
     "mtime": 1795701033.1355848,
@@ -528,10 +528,10 @@
     "semantic_hash": "92ba5f941aa79859b3df3507fa894a21"
   },
   "app/share/[token]/page.tsx": {
-    "mtime": 1795705758.0478764,
-    "seen": 1795788799.9463024,
-    "ast_hash": "19b747bef998abe7dc714b09e69c936d",
-    "semantic_hash": "19b747bef998abe7dc714b09e69c936d"
+    "mtime": 1797300443.8047583,
+    "seen": 1797300718.2157342,
+    "ast_hash": "d089228bfd7177a12effd1b2471142b3",
+    "semantic_hash": ""
   },
   "app/share/[token]/reports/page.tsx": {
     "mtime": 1795691293.6739323,
@@ -558,9 +558,9 @@
     "semantic_hash": "91dba80ee1b02c2cdf8ac1db7d359e4e"
   },
   "app/students/[id]/page.tsx": {
-    "mtime": 1797259143.8959575,
-    "seen": 1797259398.866771,
-    "ast_hash": "fa62413e27c08b33b05a7218033ba2af",
+    "mtime": 1797300485.5450115,
+    "seen": 1797300718.2157488,
+    "ast_hash": "ab22f72c5963aa40960f259789d299de",
     "semantic_hash": ""
   },
   "app/students/new/page.tsx": {
@@ -570,9 +570,9 @@
     "semantic_hash": "963b2666b51824b701766ab5c138e4b8"
   },
   "app/students/page.tsx": {
-    "mtime": 1797259107.129218,
-    "seen": 1797259398.8667774,
-    "ast_hash": "4b0e6ed83e19ff707bf681e8d473f4ac",
+    "mtime": 1797300362.656609,
+    "seen": 1797300718.2157545,
+    "ast_hash": "bc1503bcc2043914c848866db36bce5f",
     "semantic_hash": ""
   },
   "app/whiteboard/page.tsx": {
@@ -1356,9 +1356,9 @@
     "semantic_hash": "e0cef00200f191a8e6f851f4946a26c7"
   },
   "lib/actions.ts": {
-    "mtime": 1796829961.1548896,
-    "seen": 1796830006.5314918,
-    "ast_hash": "fa1a820b87241a65debdef93f75d27ef",
+    "mtime": 1797300117.9480975,
+    "seen": 1797300718.216144,
+    "ast_hash": "889ec8ccbd1838140d3d4e5d69b980b9",
     "semantic_hash": ""
   },
   "lib/agent-context.ts": {
@@ -1398,9 +1398,9 @@
     "semantic_hash": "6b2033049fb3da1f686952a3a6ca3a81"
   },
   "lib/db.ts": {
-    "mtime": 1796692431.0743856,
-    "seen": 1796693064.7138605,
-    "ast_hash": "87f7130609edcbf162570e0e2f53ef2a",
+    "mtime": 1797300115.7718837,
+    "seen": 1797300718.2161646,
+    "ast_hash": "7dce461e67d47747d3f98abdcbd74053",
     "semantic_hash": ""
   },
   "lib/diagnostic-bank.ts": {
@@ -2016,9 +2016,9 @@
     "semantic_hash": "eda741f44b1bb22a16231bd72a3acbb2"
   },
   "tests/student-profile.test.cjs": {
-    "mtime": 1796692743.4040537,
-    "seen": 1796693064.7142062,
-    "ast_hash": "b94558231dd09bf48878c88d53a2e0a9",
+    "mtime": 1797300118.9561963,
+    "seen": 1797300718.2166033,
+    "ast_hash": "b7e4fa672eee3a22acab172e2583604b",
     "semantic_hash": ""
   },
   "tests/submitted-work.test.cjs": {
@@ -2034,9 +2034,9 @@
     "semantic_hash": "7e3101c1367d07069c800b703b553f44"
   },
   "tests/whiteboards.test.cjs": {
-    "mtime": 1796692744.0561156,
-    "seen": 1796693064.7142134,
-    "ast_hash": "35cb65050b62d69d096a6f6236b645db",
+    "mtime": 1797300119.8042796,
+    "seen": 1797300718.2166114,
+    "ast_hash": "48153d38dd8d7a46d37a6a2b7956cfe5",
     "semantic_hash": ""
   },
   "tsconfig.json": {
@@ -2313,6 +2313,24 @@
     "mtime": 1797257175.882254,
     "seen": 1797257232.1252582,
     "ast_hash": "8e9660936a929667f3c0c1fdc6ab1a6a",
+    "semantic_hash": ""
+  },
+  "components/student-exam-tracker-card.tsx": {
+    "mtime": 1797300215.4219415,
+    "seen": 1797300718.2160473,
+    "ast_hash": "fdbe01b674064cc264ef32245017306f",
+    "semantic_hash": ""
+  },
+  "lib/student-exams.ts": {
+    "mtime": 1797300071.2954953,
+    "seen": 1797300718.2164047,
+    "ast_hash": "ddb43fb295af25bb8611ff17f0eac571",
+    "semantic_hash": ""
+  },
+  "tests/student-exams.test.cjs": {
+    "mtime": 1797300502.7347531,
+    "seen": 1797300718.2166002,
+    "ast_hash": "5fab6c87549a4eff86c1e192db9a5f37",
     "semantic_hash": ""
   },
   "office-editor/package-lock.json": {

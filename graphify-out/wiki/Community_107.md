@@ -1,37 +1,32 @@
 # Community 107
 
-> 6 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **Documents and Spreadsheets Subsystem Guide** (8 connections) — `docs/DOCUMENTS.md`
-- **Isolated CasualOffice Docs Full-Page Editor** (6 connections) — `docs/DOCUMENTS.md`
-- **Self-Hosted Gridcraft 0.19.1 WASM Spreadsheet Engine** (4 connections) — `docs/DOCUMENTS.md`
-- **Wordcraft Rust/WASM Word Processor Assessment** (4 connections) — `docs/WORDCRAFT-REVIEW.md`
-- **Isolated Office Editor HTML Shell (office-editor/index.html)** (2 connections) — `office-editor/index.html`
-- **Wordcraft Same-Origin Parent Host Bridge (?host=parent)** (2 connections) — `docs/WORDCRAFT-REVIEW.md`
+- **documents/new/page.tsx** (7 connections) — `app/documents/new/page.tsx`
+- **DocumentCreation()** (5 connections) — `components/document-creation.tsx`
+- **NewDocument()** (3 connections) — `app/documents/new/page.tsx`
+- **create()** (2 connections) — `components/document-creation.tsx`
+- **dynamic** (1 connections) — `app/documents/new/page.tsx`
 
 ## Relationships
 
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 29](Community_29.md) (2 shared connections)
-- [Community 84](Community_84.md) (2 shared connections)
-- [Community 31](Community_31.md) (1 shared connections)
-- [Community 83](Community_83.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 45](Community_45.md) (1 shared connections)
 
 ## Source Files
 
-- `docs/DOCUMENTS.md`
-- `docs/WORDCRAFT-REVIEW.md`
-- `office-editor/index.html`
+- `app/documents/new/page.tsx`
+- `components/document-creation.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 11 (58%)
-- INFERRED: 8 (42%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

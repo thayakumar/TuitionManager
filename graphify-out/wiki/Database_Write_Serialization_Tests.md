@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **ref_node_test** (29 connections)
-- **ref_node_os** (20 connections)
+- **ref_node_assert** (30 connections)
+- **ref_node_os** (21 connections)
 - **files-stress.test.cjs** (16 connections) — `tests/files-stress.test.cjs`
 - **db-serialization.test.cjs** (14 connections) — `tests/db-serialization.test.cjs`
 - **loader()** (2 connections) — `tests/files-stress.test.cjs`
@@ -27,11 +27,11 @@
 
 ## Relationships
 
+- [Community 75](Community_75.md) (6 shared connections)
 - [Community 67](Community_67.md) (6 shared connections)
-- [Community 75](Community_75.md) (5 shared connections)
 - [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (4 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (3 shared connections)
-- [Community 106](Community_106.md) (3 shared connections)
+- [Community 73](Community_73.md) (3 shared connections)
 - [Core Business Logic Tests](Core_Business_Logic_Tests.md) (2 shared connections)
 - [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (2 shared connections)
 - [Student Diagnostics Test Suite](Student_Diagnostics_Test_Suite.md) (2 shared connections)
@@ -47,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 76 (100%)
+- EXTRACTED: 78 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

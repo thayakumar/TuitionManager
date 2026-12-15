@@ -25,6 +25,8 @@ import { LessonStatusBadge } from "@/components/lesson-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { fmtDateTime } from "@/lib/format";
 import type { ClassRow } from "@/lib/types";
+import { getStudentExamSummary } from "@/lib/student-exams";
+import { StudentExamTrackerCard } from "@/components/student-exam-tracker-card";
 
 export const dynamic = "force-dynamic";
 
@@ -58,7 +60,7 @@ export default async function StudentDashboardPage({
         ? "Good afternoon"
         : "Good evening";
 
-  const [upcoming, recentCompleted, stats, diagnostic] = await Promise.all([
+  const [upcoming, recentCompleted, stats, diagnostic, examSummary] = await Promise.all([
     queryAll<ClassRow>(
       `SELECT id, student_id, scheduled_at, duration_minutes, subject, location,
               status, attendance, recurrence_id, is_trial, cancel_reason,
@@ -87,6 +89,7 @@ export default async function StudentDashboardPage({
       [id, id, nowISO, id, nowISO, id, nowISO],
     ),
     queryOne<{status:string}>("SELECT status FROM diagnostics WHERE student_id=?",[id]),
+    getStudentExamSummary(id),
   ]);
 
   const nextClass = upcoming[0];
@@ -387,6 +390,10 @@ export default async function StudentDashboardPage({
           </CardContent>
         </Card>
       </div>
+
+      {examSummary.stats.count > 0 && (
+        <StudentExamTrackerCard summary={examSummary} readOnly />
+      )}
     </div>
   );
 }

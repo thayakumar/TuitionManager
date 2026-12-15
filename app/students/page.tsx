@@ -2,31 +2,24 @@ import { getInitials } from "@/lib/initials";
 import { requireAdminPage } from "@/lib/auth";
 import Link from "next/link";
 import {
-  Plus,
+  Award,
   Users,
   UserCheck,
   UserX,
   Wallet,
   BookOpen,
   GraduationCap,
-  ArrowRight,
   Phone,
+  TrendingDown,
+  TrendingUp,
 } from "lucide-react";
 import { queryAll, getSetting } from "@/lib/db";
 import type { Student } from "@/lib/types";
 import { PageHeader } from "@/components/page-header";
 import { EmptyState } from "@/components/empty-state";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-} from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { Separator } from "@/components/ui/separator";
 import {
   Table,
   TableBody,
@@ -39,17 +32,18 @@ import { currency } from "@/lib/format";
 import { ExportButton } from "@/components/export-button";
 import { exportStudentsCsv } from "@/lib/export";
 import { AddStudentDialog } from "@/components/add-student-dialog";
+import { getLatestExamSnapshotsByStudent } from "@/lib/student-exams";
 
 export const dynamic = "force-dynamic";
 
-
 export default async function StudentsPage() {
   await requireAdminPage();
-  const [students, currencySymbol] = await Promise.all([
+  const [students, currencySymbol, examSnapshots] = await Promise.all([
     queryAll<Pick<Student, "id" | "name" | "subject" | "grade_level" | "phone" | "hourly_rate" | "active">>(
       "SELECT id, name, subject, grade_level, phone, hourly_rate, active FROM students ORDER BY active DESC, name",
     ),
     getSetting("currency"),
+    getLatestExamSnapshotsByStudent(),
   ]);
 
   const activeCount = students.filter((s) => s.active).length;
@@ -135,25 +129,12 @@ export default async function StudentsPage() {
         />
       ) : (
         <Card className="border shadow-none">
-          <CardHeader className="pb-2">
-            <div className="flex items-center justify-between">
-              <div>
-                <CardTitle className="flex items-center gap-2">
-                  <GraduationCap size={18} className="text-primary" aria-hidden="true" />
-                  All students
-                </CardTitle>
-                <CardDescription>
-                  Manage your students and view their details.
-                </CardDescription>
-              </div>
-            </div>
-          </CardHeader>
-          <CardContent>
+          <CardContent className="pt-2">
             <div className="overflow-x-auto -mx-6 px-6">
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="w-[280px]">Student</TableHead>
+                    <TableHead className="w-[260px]">Student</TableHead>
                     <TableHead className="hidden md:table-cell">
                       <span className="flex items-center gap-1.5">
                         <BookOpen size={14} className="text-muted-foreground" aria-hidden="true" />
@@ -170,6 +151,16 @@ export default async function StudentsPage() {
                         Grade
                       </span>
                     </TableHead>
+                    <TableHead className="hidden md:table-cell">
+                      <span className="flex items-center gap-1.5">
+                        <Award
+                          size={14}
+                          className="text-muted-foreground"
+                          aria-hidden="true"
+                        />
+                        Latest Exam
+                      </span>
+                    </TableHead>
                     <TableHead className="text-right">
                       <span className="flex items-center gap-1.5 justify-end">
                         <Wallet size={14} className="text-muted-foreground" aria-hidden="true" />
@@ -180,77 +171,130 @@ export default async function StudentsPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {students.map((s) => (
-                    <TableRow
-                      key={s.id}
-                      className="group transition-colors hover:bg-secondary/60"
-                    >
-                      <TableCell>
-                        <Link
-                          href={`/students/${s.id}`}
-                          className="flex items-center gap-3"
-                        >
-                          <Avatar className="border-2 border-transparent group-hover:border-primary/30 transition-colors">
-                            <AvatarFallback className="bg-secondary text-primary text-xs font-semibold">
-                              {getInitials(s.name)}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div>
-                            <div className="font-medium group-hover:text-primary transition-colors">
-                              {s.name}
-                            </div>
-                            {s.phone && (
-                              <div className="flex items-center gap-1 text-xs text-muted-foreground">
-                                <Phone size={10} />
-                                {s.phone}
+                  {students.map((s) => {
+                    const examSnap = examSnapshots.get(s.id);
+                    return (
+                      <TableRow
+                        key={s.id}
+                        className="group transition-colors hover:bg-secondary/60"
+                      >
+                        <TableCell>
+                          <Link
+                            href={`/students/${s.id}`}
+                            className="flex items-center gap-3"
+                          >
+                            <Avatar className="border-2 border-transparent group-hover:border-primary/30 transition-colors">
+                              <AvatarFallback className="bg-secondary text-primary text-xs font-semibold">
+                                {getInitials(s.name)}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <div className="font-medium group-hover:text-primary transition-colors">
+                                {s.name}
                               </div>
-                            )}
-                          </div>
-                        </Link>
-                      </TableCell>
-                      <TableCell className="hidden md:table-cell">
-                        {s.subject ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
-                            {s.subject}
+                              {s.phone && (
+                                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                                  <Phone size={10} />
+                                  {s.phone}
+                                </div>
+                              )}
+                            </div>
+                          </Link>
+                        </TableCell>
+                        <TableCell className="hidden md:table-cell">
+                          {s.subject ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-medium text-blue-700">
+                              {s.subject}
+                            </span>
+                          ) : (
+                            <span className="text-muted-foreground text-sm">
+                              —
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="hidden lg:table-cell">
+                          {s.grade_level ? (
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
+                              {s.grade_level}
+                            </span>
+                          ) : (
+                            <span className="text-muted-foreground text-sm">
+                              —
+                            </span>
+                          )}
+                        </TableCell>
+                        <TableCell className="hidden md:table-cell">
+                          {examSnap ? (
+                            <Link
+                              href={`/students/${s.id}#exams`}
+                              className="inline-flex flex-wrap items-center gap-1.5 text-xs hover:underline"
+                            >
+                              <span className="font-bold text-foreground tabular-nums">
+                                {examSnap.latestPct}%
+                              </span>
+                              <span className="rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-[11px] font-bold text-teal-800">
+                                {examSnap.latestGrade}
+                              </span>
+                              {examSnap.deltaPct !== null &&
+                                examSnap.deltaPct !== 0 && (
+                                  <span
+                                    className={`inline-flex items-center gap-0.5 font-semibold tabular-nums ${
+                                      examSnap.deltaPct > 0
+                                        ? "text-emerald-700"
+                                        : "text-red-700"
+                                    }`}
+                                  >
+                                    {examSnap.deltaPct > 0 ? (
+                                      <>
+                                        <TrendingUp
+                                          size={12}
+                                          aria-hidden="true"
+                                        />
+                                        +{examSnap.deltaPct}%
+                                      </>
+                                    ) : (
+                                      <>
+                                        <TrendingDown
+                                          size={12}
+                                          aria-hidden="true"
+                                        />
+                                        {examSnap.deltaPct}%
+                                      </>
+                                    )}
+                                  </span>
+                                )}
+                            </Link>
+                          ) : (
+                            <Link
+                              href={`/students/${s.id}#exams`}
+                              className="text-xs font-medium text-primary hover:underline"
+                            >
+                              + Record exam
+                            </Link>
+                          )}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          <span className="font-semibold text-foreground">
+                            {currency(Number(s.hourly_rate), currencySymbol)}
                           </span>
-                        ) : (
-                          <span className="text-muted-foreground text-sm">
-                            —
+                          <span className="text-xs text-muted-foreground">
+                            /hr
                           </span>
-                        )}
-                      </TableCell>
-                      <TableCell className="hidden lg:table-cell">
-                        {s.grade_level ? (
-                          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-0.5 text-xs font-medium text-amber-700">
-                            {s.grade_level}
-                          </span>
-                        ) : (
-                          <span className="text-muted-foreground text-sm">
-                            —
-                          </span>
-                        )}
-                      </TableCell>
-                      <TableCell className="text-right">
-                        <span className="font-semibold text-foreground">
-                          {currency(Number(s.hourly_rate), currencySymbol)}
-                        </span>
-                        <span className="text-xs text-muted-foreground">
-                          /hr
-                        </span>
-                      </TableCell>
-                      <TableCell className="text-right">
-                        {s.active ? (
-                          <Badge className="bg-emerald-100 text-emerald-700 border-0 hover:bg-emerald-100">
-                            Active
-                          </Badge>
-                        ) : (
-                          <Badge className="bg-red-100 text-red-700 border-0 hover:bg-red-100">
-                            Inactive
-                          </Badge>
-                        )}
-                      </TableCell>
-                    </TableRow>
-                  ))}
+                        </TableCell>
+                        <TableCell className="text-right">
+                          {s.active ? (
+                            <Badge className="bg-emerald-100 text-emerald-700 border-0 hover:bg-emerald-100">
+                              Active
+                            </Badge>
+                          ) : (
+                            <Badge className="bg-red-100 text-red-700 border-0 hover:bg-red-100">
+                              Inactive
+                            </Badge>
+                          )}
+                        </TableCell>
+                      </TableRow>
+                    );
+                  })}
                 </TableBody>
               </Table>
             </div>

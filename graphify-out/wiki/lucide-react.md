@@ -1,8 +1,8 @@
 # lucide-react
 
-> God node · 112 connections · `package.json`
+> God node · 113 connections · `package.json`
 
-**Community:** [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md)
+**Community:** [Community 2](Community_2.md)
 
 ## Connections by Relation
 
@@ -19,21 +19,21 @@
 - \[studentId\]/post/\[postId\]/page.tsx `EXTRACTED`
 - event-calendar-nav.tsx `EXTRACTED`
 - schedule-calendar-wrapper.tsx `EXTRACTED`
+- student-exam-tracker-card.tsx `EXTRACTED`
 - classroom-post-dialog.tsx `EXTRACTED`
 - event-calendar-month-view.tsx `EXTRACTED`
-- students/page.tsx `EXTRACTED`
 - invoices/\[id\]/page.tsx `EXTRACTED`
 - family-chat.tsx `EXTRACTED`
 - dialog.tsx `EXTRACTED`
+- students/page.tsx `EXTRACTED`
 - classroom/post/\[postId\]/page.tsx `EXTRACTED`
 - action-busy.tsx `EXTRACTED`
 - event-calendar-event.tsx `EXTRACTED`
+- \[token\]/page.tsx `EXTRACTED`
 - workspace.tsx `EXTRACTED`
 - recurring-schedule-dialog.tsx `EXTRACTED`
 - dashboard/page.tsx `EXTRACTED`
-- settings/page.tsx `EXTRACTED`
-- reschedule-actions.tsx `EXTRACTED`
-- *…and 90 more `imports_from` connection(s) not listed (lowest-degree first to go)*
+- *…and 91 more `imports_from` connection(s) not listed (lowest-degree first to go)*
 
 ---
 

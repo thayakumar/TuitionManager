@@ -1,11 +1,11 @@
 # Calendar Navigation & View Switcher
 
-> 36 nodes
+> 41 nodes
 
 ## Key Concepts
 
 - **event-calendar-nav.tsx** (55 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
-- **utils.ts** (16 connections) — `lib/utils.ts`
+- **dropdown-menu.tsx** (17 connections) — `components/ui/dropdown-menu.tsx`
 - **EventCalendarViewSwitcher()** (14 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
 - **useEventCalendarNavigation()** (14 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **EventCalendarDatePicker()** (11 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
@@ -16,48 +16,45 @@
 - **NavTooltip()** (7 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
 - **useNavButtonProps()** (7 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
 - **useEventCalendarView()** (7 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **popover.tsx** (7 connections) — `components/ui/popover.tsx`
+- **DropdownMenuContent** (7 connections) — `components/ui/dropdown-menu.tsx`
+- **DropdownMenuItem** (7 connections) — `components/ui/dropdown-menu.tsx`
 - **tooltip.tsx** (7 connections) — `components/ui/tooltip.tsx`
 - **TooltipContent** (6 connections) — `components/ui/tooltip.tsx`
+- **actions()** (5 connections) — `components/document-library.tsx`
 - **useNavTooltipConfig()** (5 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
-- **PopoverContent** (5 connections) — `components/ui/popover.tsx`
 - **EventCalendarTitle()** (4 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
 - **useEventCalendarSettingsVersion()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **useTodayKey()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **.setView()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **EventCalendarViewShortcut()** (3 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
 - **DropdownMenuLabel** (3 connections) — `components/ui/dropdown-menu.tsx`
-- **.goTo()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **openDialog()** (2 connections) — `components/document-library.tsx`
 - **EventCalendarToolbar()** (2 connections) — `components/reui/event-calendar/event-calendar-nav.tsx`
-- *... and 11 more nodes in this community*
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (36 shared connections)
-- [Community 38](Community_38.md) (10 shared connections)
-- [Event Calendar Core API](Event_Calendar_Core_API.md) (9 shared connections)
-- [Community 2](Community_2.md) (6 shared connections)
-- [Shared UI Button & Routing](Shared_UI_Button_&_Routing.md) (6 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (5 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
-- [Community 23](Community_23.md) (3 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 57](Community_57.md) (3 shared connections)
-- [Community 11](Community_11.md) (3 shared connections)
-- [Community 41](Community_41.md) (2 shared connections)
+- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (34 shared connections)
+- [Community 2](Community_2.md) (26 shared connections)
+- [Event Calendar Core API](Event_Calendar_Core_API.md) (7 shared connections)
+- [Community 57](Community_57.md) (7 shared connections)
+- [Community 27](Community_27.md) (6 shared connections)
+- [Community 23](Community_23.md) (5 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 17](Community_17.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 110](Community_110.md) (1 shared connections)
 
 ## Source Files
 
+- `components/document-library.tsx`
 - `components/reui/event-calendar/event-calendar-nav.tsx`
 - `components/reui/event-calendar/event-calendar.tsx`
 - `components/ui/dropdown-menu.tsx`
-- `components/ui/popover.tsx`
 - `components/ui/tooltip.tsx`
-- `lib/utils.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 165 (100%)
+- EXTRACTED: 166 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
