@@ -1,6 +1,6 @@
 # Community 23
 
-> 104 nodes
+> 103 nodes
 
 ## Key Concepts
 
@@ -10,6 +10,7 @@
 - **CalendarView** (16 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
 - **EventCalendarDateRange** (16 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
 - **EventCalendarOccurrence** (16 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
+- **date-fns** (16 connections) — `package.json`
 - **CalendarEvent** (15 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
 - **EventCalendarCallbacks** (14 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **UseEventCalendarStateOptions** (13 connections) — `components/reui/event-calendar/event-calendar.tsx`
@@ -28,31 +29,36 @@
 - **EventCalendarSlotDraft** (5 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
 - **EventCalendarViewSettings** (5 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
 - **EventCalendarRenderEventProps** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
-- **BuildIndexOptions** (4 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
-- *... and 79 more nodes in this community*
+- *... and 78 more nodes in this community*
 
 ## Relationships
 
-- [Community 17](Community_17.md) (30 shared connections)
-- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (30 shared connections)
-- [Community 57](Community_57.md) (23 shared connections)
+- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (45 shared connections)
+- [Community 17](Community_17.md) (33 shared connections)
+- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (17 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (10 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (5 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 57](Community_57.md) (2 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 0](Community_0.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
-- `components/reui/event-calendar/event-calendar-event.tsx`
+- `components/reui/event-calendar/event-calendar-content.tsx`
 - `components/reui/event-calendar/event-calendar-i18n.tsx`
 - `components/reui/event-calendar/event-calendar-lib.tsx`
 - `components/reui/event-calendar/event-calendar-time-grid.tsx`
 - `components/reui/event-calendar/event-calendar-types.tsx`
 - `components/reui/event-calendar/event-calendar.tsx`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 306 (100%)
+- EXTRACTED: 317 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

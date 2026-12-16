@@ -1,39 +1,56 @@
 # Community 36
 
-> 13 nodes
+> 21 nodes
 
 ## Key Concepts
 
-- **whiteboards.test.cjs** (20 connections) — `tests/whiteboards.test.cjs`
-- **load()** (4 connections) — `tests/whiteboards.test.cjs`
-- **fixture()** (2 connections) — `tests/whiteboards.test.cjs`
-- **Module** (2 connections) — `tests/whiteboards.test.cjs`
-- **assert** (1 connections) — `tests/whiteboards.test.cjs`
-- **crypto** (1 connections) — `tests/whiteboards.test.cjs`
-- **fs** (1 connections) — `tests/whiteboards.test.cjs`
-- **{ NextRequest }** (1 connections) — `tests/whiteboards.test.cjs`
-- **os** (1 connections) — `tests/whiteboards.test.cjs`
-- **path** (1 connections) — `tests/whiteboards.test.cjs`
-- **root** (1 connections) — `tests/whiteboards.test.cjs`
-- **test** (1 connections) — `tests/whiteboards.test.cjs`
-- **ts** (1 connections) — `tests/whiteboards.test.cjs`
+- **classroom-tabs.tsx** (59 connections) — `components/classroom/classroom-tabs.tsx`
+- **classroom-post-dialog.tsx** (48 connections) — `components/classroom-post-dialog.tsx`
+- **sonner** (23 connections) — `package.json`
+- **PostDialog()** (20 connections) — `components/classroom-post-dialog.tsx`
+- **ClassworkPanel()** (14 connections) — `components/classroom/classroom-tabs.tsx`
+- **ClassroomActions()** (11 connections) — `components/classroom-post-dialog.tsx`
+- **Post** (7 connections) — `lib/types.ts`
+- **Topic** (6 connections) — `lib/types.ts`
+- **MovePostForm()** (5 connections) — `components/classroom/classroom-tabs.tsx`
+- **errorMessage()** (5 connections) — `components/classroom-post-dialog.tsx`
+- **TopicSelector()** (5 connections) — `components/classroom-post-dialog.tsx`
+- **move()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **SearchEmpty()** (4 connections) — `components/classroom/classroom-tabs.tsx`
+- **PostType** (3 connections) — `lib/types.ts`
+- **ordered()** (3 connections) — `components/classroom/classroom-tabs.tsx`
+- **remove()** (3 connections) — `components/classroom-post-dialog.tsx`
+- **RichTextEditor** (3 connections) — `components/classroom-post-dialog.tsx`
+- **drop()** (2 connections) — `components/classroom/classroom-tabs.tsx`
+- **SubmissionInfo** (1 connections) — `components/classroom/classroom-tabs.tsx`
+- **POST_TYPE_CONFIG** (1 connections) — `components/classroom/classroom-tabs.tsx`
+- **POST_TYPES** (1 connections) — `components/classroom-post-dialog.tsx`
 
 ## Relationships
 
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 67](Community_67.md) (2 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 2](Community_2.md) (35 shared connections)
+- [Community 4](Community_4.md) (24 shared connections)
+- [Community 76](Community_76.md) (19 shared connections)
+- [Community 6](Community_6.md) (13 shared connections)
+- [Community 20](Community_20.md) (10 shared connections)
+- [Community 27](Community_27.md) (7 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
+- [Community 32](Community_32.md) (6 shared connections)
+- [Community 26](Community_26.md) (5 shared connections)
+- [Community 95](Community_95.md) (5 shared connections)
+- [Community 7](Community_7.md) (4 shared connections)
+- [Community 81](Community_81.md) (4 shared connections)
 
 ## Source Files
 
-- `tests/whiteboards.test.cjs`
+- `components/classroom-post-dialog.tsx`
+- `components/classroom/classroom-tabs.tsx`
+- `lib/types.ts`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 23 (100%)
+- EXTRACTED: 195 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

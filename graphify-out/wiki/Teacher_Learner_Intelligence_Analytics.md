@@ -21,9 +21,9 @@
 ## Relationships
 
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (6 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
 - [Community 15](Community_15.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
 - [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (1 shared connections)
 - [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (1 shared connections)
 

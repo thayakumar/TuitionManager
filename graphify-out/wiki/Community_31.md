@@ -1,18 +1,16 @@
 # Community 31
 
-> 22 nodes
+> 20 nodes
 
 ## Key Concepts
 
 - **office-editor/package.json** (18 connections) — `office-editor/package.json`
 - **dependencies** (9 connections) — `office-editor/package.json`
-- **jszip** (4 connections) — `office-editor/package.json`
 - **@casualoffice/docs** (3 connections) — `office-editor/package.json`
 - **@casualoffice/docs@1.4.2** (2 connections) — `office-editor/package.json`
 - **@casualoffice/sheets@0.20.0** (2 connections) — `office-editor/package.json`
 - **@fontsource-variable/material-symbols-outlined@5.3.9** (2 connections) — `office-editor/package.json`
 - **@hocuspocus/provider@2.15.3** (2 connections) — `office-editor/package.json`
-- **jszip@3.10.2** (2 connections) — `office-editor/package.json`
 - **react@18.3.1** (2 connections) — `office-editor/package.json`
 - **react-dom@18.3.1** (2 connections) — `office-editor/package.json`
 - **yjs@13.6.31** (2 connections) — `office-editor/package.json`
@@ -29,10 +27,10 @@
 
 ## Relationships
 
+- [Community 109](Community_109.md) (3 shared connections)
 - [Community 97](Community_97.md) (3 shared connections)
-- [Community 29](Community_29.md) (3 shared connections)
 - [Community 46](Community_46.md) (1 shared connections)
-- [Community 84](Community_84.md) (1 shared connections)
+- [Community 29](Community_29.md) (1 shared connections)
 
 ## Source Files
 
@@ -40,7 +38,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 37 (100%)
+- EXTRACTED: 34 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

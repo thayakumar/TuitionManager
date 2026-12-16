@@ -35,16 +35,16 @@
 
 - [Community 20](Community_20.md) (9 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (8 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
+- [Community 19](Community_19.md) (6 shared connections)
 - [Community 7](Community_7.md) (5 shared connections)
 - [Community 30](Community_30.md) (4 shared connections)
-- [Community 45](Community_45.md) (3 shared connections)
-- [Community 19](Community_19.md) (3 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
 - [Community 13](Community_13.md) (3 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [Community 78](Community_78.md) (2 shared connections)
-- [Community 0](Community_0.md) (2 shared connections)
-- [Community 25](Community_25.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
+- [Community 15](Community_15.md) (1 shared connections)
 
 ## Source Files
 

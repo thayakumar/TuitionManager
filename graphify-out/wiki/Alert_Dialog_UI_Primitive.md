@@ -1,6 +1,6 @@
 # Alert Dialog UI Primitive
 
-> 41 nodes
+> 42 nodes
 
 ## Key Concepts
 
@@ -14,6 +14,7 @@
 - **AlertDialogAction()** (4 connections) — `components/ui/alert-dialog.tsx`
 - **AlertDialogCancel()** (4 connections) — `components/ui/alert-dialog.tsx`
 - **buildStudentExamSummary()** (4 connections) — `lib/student-exams.ts`
+- **getLatestExamSnapshotsByStudent()** (4 connections) — `lib/student-exams.ts`
 - **inferMalaysianGrade()** (4 connections) — `lib/student-exams.ts`
 - **roundOneDecimal()** (4 connections) — `lib/student-exams.ts`
 - **ExamType** (3 connections) — `lib/student-exams.ts`
@@ -28,22 +29,21 @@
 - **StudentExamSummary** (2 connections) — `lib/student-exams.ts`
 - **barFillClasses()** (2 connections) — `components/student-exam-tracker-card.tsx`
 - **DeltaPill()** (2 connections) — `components/student-exam-tracker-card.tsx`
-- **gradeBadgeClasses()** (2 connections) — `components/student-exam-tracker-card.tsx`
-- *... and 16 more nodes in this community*
+- *... and 17 more nodes in this community*
 
 ## Relationships
 
-- [Community 81](Community_81.md) (18 shared connections)
+- [Community 81](Community_81.md) (15 shared connections)
+- [Community 13](Community_13.md) (13 shared connections)
 - [Community 2](Community_2.md) (13 shared connections)
+- [Community 6](Community_6.md) (8 shared connections)
 - [Community 20](Community_20.md) (7 shared connections)
-- [Community 76](Community_76.md) (7 shared connections)
-- [Community 98](Community_98.md) (6 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
-- [Community 13](Community_13.md) (4 shared connections)
 - [Community 25](Community_25.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 47](Community_47.md) (2 shared connections)
 - [Community 57](Community_57.md) (2 shared connections)
 - [Community 30](Community_30.md) (2 shared connections)
+- [Community 36](Community_36.md) (1 shared connections)
 
 ## Source Files
 
@@ -53,7 +53,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 147 (99%)
+- EXTRACTED: 149 (99%)
 - INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 

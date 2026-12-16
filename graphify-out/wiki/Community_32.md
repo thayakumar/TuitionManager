@@ -1,51 +1,58 @@
 # Community 32
 
-> 24 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **diagnostic-scoring.ts** (25 connections) — `lib/diagnostic-scoring.ts`
-- **diagnostic-bank.ts** (19 connections) — `lib/diagnostic-bank.ts`
-- **diagnostic-types.ts** (16 connections) — `lib/diagnostic-types.ts`
-- **computeDiagnosticReport()** (8 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticQuestion** (5 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticStrand** (4 connections) — `lib/diagnostic-types.ts`
-- **normalizeDiagnosticAnswers()** (4 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticBankQuestion** (2 connections) — `lib/diagnostic-bank.ts`
-- **DiagnosticBand** (2 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticProfile** (2 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticTier** (2 connections) — `lib/diagnostic-types.ts`
-- **checkDiagnosticAnswer()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **diagnosticBand()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **percent()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **ACTION_TEMPLATES** (2 connections) — `lib/diagnostic-bank.ts`
-- **RISK_RULES** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRAND_ORDER** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRANDS** (2 connections) — `lib/diagnostic-bank.ts`
-- **ref_server_only** (2 connections)
-- **DiagnosticAnswer** (1 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticBilingual** (1 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticRisk** (1 connections) — `lib/diagnostic-types.ts`
-- **PROFILES** (1 connections) — `lib/diagnostic-scoring.ts`
-- **TIERS** (1 connections) — `lib/diagnostic-scoring.ts`
+- **text()** (36 connections) — `lib/domain/validation.ts`
+- **updatePost()** (21 connections) — `lib/actions.ts`
+- **createPostAction()** (20 connections) — `lib/actions.ts`
+- **createRecurrenceQuick()** (18 connections) — `lib/actions.ts`
+- **moveClassQuick()** (15 connections) — `lib/actions.ts`
+- **patchClassAtomic()** (14 connections) — `lib/actions.ts`
+- **student-profile-actions.ts** (14 connections) — `lib/student-profile-actions.ts`
+- **report()** (13 connections) — `lib/actions.ts`
+- **updateClass()** (13 connections) — `lib/actions.ts`
+- **numberIn()** (11 connections) — `lib/domain/validation.ts`
+- **oneOf()** (11 connections) — `lib/domain/validation.ts`
+- **validation.ts** (11 connections) — `lib/domain/validation.ts`
+- **updateStudentProfile()** (10 connections) — `lib/student-profile-actions.ts`
+- **changed()** (9 connections) — `lib/actions.ts`
+- **duration()** (7 connections) — `lib/actions.ts`
+- **overlap()** (6 connections) — `lib/actions.ts`
+- **patchSettingsAtomic()** (6 connections) — `lib/actions.ts`
+- **postFiles()** (6 connections) — `lib/actions.ts`
+- **saveReportQuick()** (6 connections) — `lib/actions.ts`
+- **submit()** (5 connections) — `components/classroom-post-dialog.tsx`
+- **points()** (4 connections) — `lib/actions.ts`
+- **attachFiles()** (3 connections) — `lib/actions.ts`
+- **saveReport()** (3 connections) — `lib/actions.ts`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (16 shared connections)
-- [Community 35](Community_35.md) (8 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 20](Community_20.md) (78 shared connections)
+- [Community 47](Community_47.md) (40 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (8 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (7 shared connections)
+- [Community 36](Community_36.md) (6 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [Community 37](Community_37.md) (3 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
 
 ## Source Files
 
-- `lib/diagnostic-bank.ts`
-- `lib/diagnostic-scoring.ts`
-- `lib/diagnostic-types.ts`
+- `components/classroom-post-dialog.tsx`
+- `lib/actions.ts`
+- `lib/domain/validation.ts`
+- `lib/student-profile-actions.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
+- EXTRACTED: 217 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

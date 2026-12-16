@@ -317,6 +317,11 @@ test("students directory removes All students header and student detail workspac
   assert.ok(studentDetailSrc.includes("<StudentProfileContactsDialog"));
   assert.ok(studentDetailSrc.includes("<ScheduleClassDialog"));
   assert.ok(studentDetailSrc.includes("<StudentDetailTabs"));
+  assert.equal(
+    studentDetailSrc.includes("isStudentTabId"),
+    false,
+    "Server Component must not call a runtime function exported from a 'use client' module",
+  );
 
   // Verify Overview panel does not repeat ReportRow or NotesTable
   const overviewChunk = studentDetailSrc.slice(

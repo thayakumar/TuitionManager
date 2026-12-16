@@ -1,6 +1,6 @@
 # Lesson Whiteboard Storage Service
 
-> 21 nodes
+> 26 nodes
 
 ## Key Concepts
 
@@ -10,13 +10,17 @@
 - **writeWhiteboard()** (10 connections) — `lib/whiteboards.ts`
 - **readWhiteboard()** (8 connections) — `lib/whiteboards.ts`
 - **classId()** (7 connections) — `lib/whiteboards.ts`
+- **documents/new/page.tsx** (7 connections) — `app/documents/new/page.tsx`
 - **caller()** (6 connections) — `lib/whiteboards.ts`
 - **PUT()** (5 connections) — `app/api/whiteboards/[boardId]/route.ts`
+- **DocumentCreation()** (5 connections) — `components/document-creation.tsx`
 - **GET()** (4 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **sameOrigin()** (4 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **authorize()** (4 connections) — `lib/whiteboards.ts`
 - **failure()** (3 connections) — `app/api/whiteboards/[boardId]/route.ts`
+- **NewDocument()** (3 connections) — `app/documents/new/page.tsx`
 - **snapshot()** (3 connections) — `lib/whiteboards.ts`
+- **create()** (2 connections) — `components/document-creation.tsx`
 - **MAX_WHITEBOARD_BYTES** (2 connections) — `lib/whiteboards.ts`
 - **Context** (1 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **Actor** (1 connections) — `lib/whiteboards.ts`
@@ -25,31 +29,34 @@
 - **.constructor()** (1 connections) — `lib/whiteboards.ts`
 - **dynamic** (1 connections) — `app/api/whiteboards/[boardId]/route.ts`
 - **headers** (1 connections) — `app/api/whiteboards/[boardId]/route.ts`
+- *... and 1 more nodes in this community*
 
 ## Relationships
 
+- [Community 15](Community_15.md) (4 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
+- [Community 76](Community_76.md) (4 shared connections)
+- [Community 6](Community_6.md) (3 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
 - [Community 78](Community_78.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 45](Community_45.md) (2 shared connections)
 - [Community 20](Community_20.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
-- [Community 34](Community_34.md) (1 shared connections)
-- [Community 11](Community_11.md) (1 shared connections)
-- [Community 107](Community_107.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
 - [Community 13](Community_13.md) (1 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Community 113](Community_113.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
 - `app/api/whiteboards/[boardId]/route.ts`
+- `app/documents/new/page.tsx`
+- `components/document-creation.tsx`
 - `lib/whiteboards.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 61 (94%)
-- INFERRED: 4 (6%)
+- EXTRACTED: 73 (95%)
+- INFERRED: 4 (5%)
 - AMBIGUOUS: 0 (0%)
 
 ---

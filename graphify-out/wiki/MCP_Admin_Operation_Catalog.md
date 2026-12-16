@@ -5,11 +5,11 @@
 ## Key Concepts
 
 - **catalog.ts** (132 connections) — `lib/mcp/catalog.ts`
-- **deactivateStudent()** (7 connections) — `lib/actions.ts`
-- **saveReportQuick()** (6 connections) — `lib/actions.ts`
+- **revokeShareToken()** (9 connections) — `lib/actions.ts`
+- **deleteStudentNote()** (7 connections) — `lib/actions.ts`
+- **removeDuitNowQR()** (6 connections) — `lib/actions.ts`
 - **invokeOperation()** (6 connections) — `lib/mcp/catalog.ts`
-- **deleteStudent()** (3 connections) — `lib/actions.ts`
-- **saveTeacherNotes()** (3 connections) — `lib/actions.ts`
+- **updateAccess()** (4 connections) — `components/share-token-button.tsx`
 - **checked()** (3 connections) — `lib/mcp/catalog.ts`
 - **needed()** (2 connections) — `lib/mcp/catalog.ts`
 - **responseData()** (2 connections) — `lib/mcp/catalog.ts`
@@ -31,27 +31,28 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (30 shared connections)
-- [Community 78](Community_78.md) (12 shared connections)
-- [Community 47](Community_47.md) (10 shared connections)
-- [Community 37](Community_37.md) (10 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (8 shared connections)
+- [Community 20](Community_20.md) (32 shared connections)
+- [Community 47](Community_47.md) (13 shared connections)
+- [Community 101](Community_101.md) (9 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (8 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 101](Community_101.md) (6 shared connections)
-- [Invoices & Financial History Pages](Invoices_&_Financial_History_Pages.md) (5 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 25](Community_25.md) (7 shared connections)
+- [Community 45](Community_45.md) (6 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (6 shared connections)
 - [Community 5](Community_5.md) (5 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
+- [Community 19](Community_19.md) (4 shared connections)
 - [Community 76](Community_76.md) (3 shared connections)
 
 ## Source Files
 
+- `components/share-token-button.tsx`
 - `lib/actions.ts`
 - `lib/mcp/catalog.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 150 (97%)
+- EXTRACTED: 157 (97%)
 - INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 

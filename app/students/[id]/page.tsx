@@ -42,7 +42,6 @@ import { GenerateInvoiceDialog } from "@/components/generate-invoice-dialog";
 import { StudentProfileContactsDialog } from "@/components/student-profile-contacts-dialog";
 import {
   StudentDetailTabs,
-  isStudentTabId,
   type StudentTabId,
 } from "@/components/student-detail-tabs";
 import { LessonStatusBadge } from "@/components/lesson-status-badge";
@@ -137,6 +136,22 @@ function formatRecurringSlot(rec: {
   return `${prefix} · ${rec.time} MYT (${rec.duration_minutes} min)`;
 }
 
+const VALID_STUDENT_TABS: readonly StudentTabId[] = [
+  "overview",
+  "classes",
+  "progress",
+  "notes",
+  "reports",
+  "invoices",
+];
+
+function parseStudentTab(raw: unknown): StudentTabId {
+  return typeof raw === "string" &&
+    (VALID_STUDENT_TABS as readonly string[]).includes(raw)
+    ? (raw as StudentTabId)
+    : "overview";
+}
+
 export default async function StudentDetailPage({
   params,
   searchParams,
@@ -152,9 +167,7 @@ export default async function StudentDetailPage({
   const id = Number(rawId);
   if (!Number.isSafeInteger(id) || id < 1) notFound();
 
-  const initialTab: StudentTabId = isStudentTabId(resolvedSearch?.tab)
-    ? resolvedSearch.tab
-    : "overview";
+  const initialTab: StudentTabId = parseStudentTab(resolvedSearch?.tab);
 
   const [student, currencySymbol, allStudents] = await Promise.all([
     queryOne<Student>("SELECT * FROM students WHERE id = ?", [id]),

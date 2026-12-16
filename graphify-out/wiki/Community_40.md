@@ -15,8 +15,10 @@
 
 - [Community 15](Community_15.md) (6 shared connections)
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (3 shared connections)
-- [Community 58](Community_58.md) (3 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
+- [Community 2](Community_2.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
+- [Community 6](Community_6.md) (1 shared connections)
 
 ## Source Files
 

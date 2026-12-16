@@ -1,45 +1,52 @@
 # Community 45
 
-> 9 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **getStudentSession()** (34 connections) — `lib/auth.ts`
-- **notification-feed.ts** (19 connections) — `lib/notification-feed.ts`
-- **chatActor()** (11 connections) — `lib/family-chat.ts`
-- **notificationFeed()** (10 connections) — `lib/notification-feed.ts`
-- **live/route.ts** (6 connections) — `app/api/notifications/live/route.ts`
-- **ChatActor** (5 connections) — `lib/family-chat.ts`
-- **GET()** (2 connections) — `app/api/notifications/live/route.ts`
-- **requireStudent()** (2 connections) — `lib/auth.ts`
-- **dynamic** (1 connections) — `app/api/notifications/live/route.ts`
+- **server.ts** (22 connections) — `lib/mcp/server.ts`
+- **createMcpServer()** (11 connections) — `lib/mcp/server.ts`
+- **agent-context.ts** (11 connections) — `lib/agent-context.ts`
+- **validatePrincipal()** (6 connections) — `lib/mcp/auth.ts`
+- **requireScope()** (5 connections) — `lib/mcp/auth.ts`
+- **AgentPrincipal** (4 connections) — `lib/mcp/auth.ts`
+- **agentAdminAuthorized()** (4 connections) — `lib/agent-context.ts`
+- **withAgentAdmin()** (3 connections) — `lib/agent-context.ts`
+- **catalog()** (3 connections) — `lib/mcp/catalog.ts`
+- **failure()** (3 connections) — `lib/mcp/server.ts`
+- **result()** (2 connections) — `lib/mcp/server.ts`
+- **app-html.ts** (2 connections) — `lib/mcp/app-html.ts`
+- **MCP_APP_HTML** (2 connections) — `lib/mcp/app-html.ts`
+- **operations** (2 connections) — `lib/mcp/catalog.ts`
+- **ref_node_async_hooks** (2 connections)
+- **agentPrincipal()** (1 connections) — `lib/agent-context.ts`
+- **context** (1 connections) — `lib/agent-context.ts`
 
 ## Relationships
 
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (14 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 15](Community_15.md) (5 shared connections)
-- [Community 30](Community_30.md) (5 shared connections)
-- [Community 1](Community_1.md) (4 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
-- [Community 87](Community_87.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 82](Community_82.md) (2 shared connections)
-- [Community 0](Community_0.md) (2 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
+- [Community 78](Community_78.md) (11 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
+- [Community 11](Community_11.md) (4 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 63](Community_63.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 89](Community_89.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Concurrent State Stress Tests](Concurrent_State_Stress_Tests.md) (1 shared connections)
 
 ## Source Files
 
-- `app/api/notifications/live/route.ts`
-- `lib/auth.ts`
-- `lib/family-chat.ts`
-- `lib/notification-feed.ts`
+- `lib/agent-context.ts`
+- `lib/mcp/app-html.ts`
+- `lib/mcp/auth.ts`
+- `lib/mcp/catalog.ts`
+- `lib/mcp/server.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 75 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 57 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

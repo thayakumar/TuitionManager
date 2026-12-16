@@ -1,0 +1,38 @@
+# Community 108
+
+> 8 nodes
+
+## Key Concepts
+
+- **ensureMigrated()** (8 connections) — `lib/db.ts`
+- **getClient()** (8 connections) — `lib/db.ts`
+- **initialize()** (5 connections) — `lib/db.ts`
+- **withChatRead()** (5 connections) — `lib/family-chat.ts`
+- **migrate.mjs** (5 connections) — `scripts/migrate.mjs`
+- **migrate()** (3 connections) — `lib/db.ts`
+- **readSchemaVersion()** (2 connections) — `lib/db.ts`
+- **SCHEMA_VERSION** (2 connections) — `lib/db.ts`
+
+## Relationships
+
+- [Community 30](Community_30.md) (10 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
+- [Community 37](Community_37.md) (2 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+
+## Source Files
+
+- `lib/db.ts`
+- `lib/family-chat.ts`
+- `scripts/migrate.mjs`
+
+## Audit Trail
+
+- EXTRACTED: 29 (100%)
+- INFERRED: 0 (0%)
+- AMBIGUOUS: 0 (0%)
+
+---
+
+*Part of the graphify knowledge wiki. See [index](index.md) to navigate.*

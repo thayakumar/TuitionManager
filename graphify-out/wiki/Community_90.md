@@ -4,32 +4,33 @@
 
 ## Key Concepts
 
-- **validate-review.cjs** (14 connections) — `scripts/validate-review.cjs`
-- **load()** (4 connections) — `scripts/validate-review.cjs`
-- **Module** (2 connections) — `scripts/validate-review.cjs`
-- **cache** (1 connections) — `scripts/validate-review.cjs`
-- **files** (1 connections) — `scripts/validate-review.cjs`
-- **fs** (1 connections) — `scripts/validate-review.cjs`
-- **path** (1 connections) — `scripts/validate-review.cjs`
-- **root** (1 connections) — `scripts/validate-review.cjs`
-- **seen** (1 connections) — `scripts/validate-review.cjs`
-- **ts** (1 connections) — `scripts/validate-review.cjs`
-- **{ validateCheckpoints, estimateSeconds }** (1 connections) — `scripts/validate-review.cjs`
+- **WhiteboardCanvas()** (17 connections) — `components/whiteboard-canvas.tsx`
+- **save()** (7 connections) — `components/whiteboard-canvas.tsx`
+- **initialize()** (4 connections) — `components/whiteboard-canvas.tsx`
+- **schedule()** (4 connections) — `components/whiteboard-canvas.tsx`
+- **storeDraft()** (4 connections) — `components/whiteboard-canvas.tsx`
+- **message()** (3 connections) — `components/whiteboard-canvas.tsx`
+- **clearDraft()** (2 connections) — `components/whiteboard-canvas.tsx`
+- **load()** (2 connections) — `components/whiteboard-canvas.tsx`
+- **warn()** (2 connections) — `components/whiteboard-canvas.tsx`
+- **closeDetails()** (1 connections) — `components/whiteboard-canvas.tsx`
+- **get()** (1 connections) — `components/whiteboard-canvas.tsx`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 1](Community_1.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/validate-review.cjs`
+- `components/whiteboard-canvas.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 25 (93%)
+- INFERRED: 2 (7%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -14,8 +14,8 @@
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
-- [Tailwind & Esbuild Build Tooling](Tailwind_&_Esbuild_Build_Tooling.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
 - [Community 75](Community_75.md) (1 shared connections)
 
 ## Source Files

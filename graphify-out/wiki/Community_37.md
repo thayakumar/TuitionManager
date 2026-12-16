@@ -1,56 +1,54 @@
 # Community 37
 
-> 47 nodes
+> 24 nodes
 
 ## Key Concepts
 
-- **actions.ts** (189 connections) — `lib/actions.ts`
 - **execute()** (31 connections) — `lib/db.ts`
-- **markNotificationRead()** (15 connections) — `lib/actions.ts`
 - **password.ts** (14 connections) — `lib/password.ts`
-- **createStudentQuick()** (12 connections) — `lib/actions.ts`
 - **loginAdmin()** (12 connections) — `lib/actions.ts`
 - **loginStudent()** (10 connections) — `lib/actions.ts`
 - **changeAdminPasswordAction()** (9 connections) — `lib/actions.ts`
-- **notificationScope()** (9 connections) — `lib/actions.ts`
-- **publicMessage()** (9 connections) — `lib/actions.ts`
-- **deleteStudentNote()** (7 connections) — `lib/actions.ts`
-- **generateInvoiceResult()** (7 connections) — `lib/actions.ts`
-- **insertLesson()** (7 connections) — `lib/actions.ts`
-- **markAllNotificationsRead()** (7 connections) — `lib/actions.ts`
 - **hashToken()** (7 connections) — `lib/auth.ts`
-- **gradeSubmissionResult()** (6 connections) — `lib/actions.ts`
-- **removeDuitNowQR()** (6 connections) — `lib/actions.ts`
 - **clearLoginFailures()** (6 connections) — `lib/password.ts`
 - **recordLoginFailure()** (6 connections) — `lib/password.ts`
 - **verifyPassword()** (6 connections) — `lib/password.ts`
-- **studentValues()** (5 connections) — `lib/actions.ts`
-- **submitAssignmentResult()** (5 connections) — `lib/actions.ts`
 - **createAdminSession()** (5 connections) — `lib/auth.ts`
 - **createStudentSession()** (5 connections) — `lib/auth.ts`
 - **destroyAdminSession()** (5 connections) — `lib/auth.ts`
-- *... and 22 more nodes in this community*
+- **destroyStudentSession()** (5 connections) — `lib/auth.ts`
+- **isLoginRateLimited()** (5 connections) — `lib/password.ts`
+- **loginLimitKey()** (5 connections) — `lib/password.ts`
+- **hashPassword()** (4 connections) — `lib/password.ts`
+- **logoutAdmin()** (3 connections) — `lib/actions.ts`
+- **logoutStudent()** (3 connections) — `lib/actions.ts`
+- **queuedWrite()** (3 connections) — `lib/db.ts`
+- **handleSubmit()** (2 connections) — `app/portal/admin/page.tsx`
+- **handleSubmit()** (2 connections) — `app/portal/student/page.tsx`
+- **onSubmit()** (2 connections) — `components/change-password-form.tsx`
+- **sha256Hex()** (2 connections) — `lib/password.ts`
+- **timingSafeTextEqual()** (2 connections) — `lib/password.ts`
 
 ## Relationships
 
-- [Community 20](Community_20.md) (75 shared connections)
-- [Community 47](Community_47.md) (39 shared connections)
-- [Community 76](Community_76.md) (21 shared connections)
-- [Community 15](Community_15.md) (14 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (14 shared connections)
-- [Community 6](Community_6.md) (12 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (10 shared connections)
-- [Community 34](Community_34.md) (8 shared connections)
-- [Community 1](Community_1.md) (8 shared connections)
-- [Community 30](Community_30.md) (7 shared connections)
-- [Community 78](Community_78.md) (6 shared connections)
-- [Community 81](Community_81.md) (5 shared connections)
+- [Community 47](Community_47.md) (19 shared connections)
+- [Community 34](Community_34.md) (6 shared connections)
+- [Community 15](Community_15.md) (6 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Community 101](Community_101.md) (4 shared connections)
+- [Community 32](Community_32.md) (3 shared connections)
+- [Community 56](Community_56.md) (3 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
+- [Community 78](Community_78.md) (3 shared connections)
+- [Community 30](Community_30.md) (3 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 
 ## Source Files
 
 - `app/portal/admin/page.tsx`
 - `app/portal/student/page.tsx`
-- `components/notification-actions.tsx`
+- `components/change-password-form.tsx`
 - `lib/actions.ts`
 - `lib/auth.ts`
 - `lib/db.ts`
@@ -58,8 +56,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 362 (99%)
-- INFERRED: 2 (1%)
+- EXTRACTED: 110 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

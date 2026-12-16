@@ -1,27 +1,44 @@
 # Community 44
 
-> 5 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **diagnostics/[studentId]/route.ts** (10 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **POST()** (4 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **failure()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **GET()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
-- **dynamic** (1 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **http.ts** (11 connections) — `lib/mcp/http.ts`
+- **register/route.ts** (10 connections) — `app/api/mcp/oauth/register/route.ts`
+- **token/route.ts** (10 connections) — `app/api/mcp/oauth/token/route.ts`
+- **revoke/route.ts** (9 connections) — `app/api/mcp/oauth/revoke/route.ts`
+- **boundedBody()** (8 connections) — `lib/mcp/http.ts`
+- **oauthFailure()** (7 connections) — `lib/mcp/http.ts`
+- **revokeOAuth()** (6 connections) — `lib/mcp/auth.ts`
+- **POST()** (5 connections) — `app/api/mcp/oauth/register/route.ts`
+- **POST()** (5 connections) — `app/api/mcp/oauth/token/route.ts`
+- **noStore** (5 connections) — `lib/mcp/http.ts`
+- **POST()** (4 connections) — `app/api/mcp/oauth/revoke/route.ts`
+- **dynamic** (1 connections) — `app/api/mcp/oauth/register/route.ts`
+- **runtime** (1 connections) — `app/api/mcp/oauth/register/route.ts`
+- **dynamic** (1 connections) — `app/api/mcp/oauth/revoke/route.ts`
+- **runtime** (1 connections) — `app/api/mcp/oauth/revoke/route.ts`
+- **dynamic** (1 connections) — `app/api/mcp/oauth/token/route.ts`
+- **runtime** (1 connections) — `app/api/mcp/oauth/token/route.ts`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (8 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 78](Community_78.md) (17 shared connections)
+- [Community 11](Community_11.md) (4 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `app/api/diagnostics/[studentId]/route.ts`
+- `app/api/mcp/oauth/register/route.ts`
+- `app/api/mcp/oauth/revoke/route.ts`
+- `app/api/mcp/oauth/token/route.ts`
+- `lib/mcp/auth.ts`
+- `lib/mcp/http.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 15 (100%)
+- EXTRACTED: 54 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
