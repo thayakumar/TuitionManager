@@ -21,6 +21,7 @@
 - **getDayKey()** (18 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
 - **EventCalendarResourceColumn()** (18 connections) — `components/reui/event-calendar/event-calendar-resource-view.tsx`
 - **EventCalendarMonthCell()** (17 connections) — `components/reui/event-calendar/event-calendar-month-view.tsx`
+- **useEventCalendarGestures()** (16 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - **EventCalendarResourceView()** (16 connections) — `components/reui/event-calendar/event-calendar-resource-view.tsx`
 - **useEventCalendarDay()** (15 connections) — `components/reui/event-calendar/event-calendar.tsx`
 - **useEventCalendarViewSettings()** (15 connections) — `components/reui/event-calendar/event-calendar.tsx`
@@ -28,20 +29,20 @@
 - **EventCalendarAgendaView()** (13 connections) — `components/reui/event-calendar/event-calendar-agenda-view.tsx`
 - **EventCalendarAllDayCell()** (13 connections) — `components/reui/event-calendar/event-calendar-time-grid.tsx`
 - **EventCalendarMonthView()** (12 connections) — `components/reui/event-calendar/event-calendar-month-view.tsx`
-- **wasRecentDrag()** (11 connections) — `components/reui/event-calendar/event-calendar-dnd.tsx`
 - *... and 43 more nodes in this community*
 
 ## Relationships
 
 - [Community 23](Community_23.md) (45 shared connections)
-- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (44 shared connections)
+- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (38 shared connections)
 - [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (36 shared connections)
-- [Community 17](Community_17.md) (27 shared connections)
+- [Community 17](Community_17.md) (22 shared connections)
 - [Community 57](Community_57.md) (13 shared connections)
-- [Community 76](Community_76.md) (6 shared connections)
-- [Community 27](Community_27.md) (3 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
+- [Community 76](Community_76.md) (8 shared connections)
+- [Community 2](Community_2.md) (3 shared connections)
+- [Community 44](Community_44.md) (3 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 
 ## Source Files
 
@@ -58,7 +59,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 497 (99%)
+- EXTRACTED: 500 (99%)
 - INFERRED: 6 (1%)
 - AMBIGUOUS: 0 (0%)
 

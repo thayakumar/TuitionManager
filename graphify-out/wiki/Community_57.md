@@ -31,8 +31,8 @@
 - [Community 38](Community_38.md) (2 shared connections)
 - [Alert Dialog UI Primitive](Alert_Dialog_UI_Primitive.md) (2 shared connections)
 - [Community 2](Community_2.md) (2 shared connections)
-- [Community 27](Community_27.md) (2 shared connections)
-- [Community 4](Community_4.md) (2 shared connections)
+- [Community 34](Community_34.md) (2 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
 - [Community 1](Community_1.md) (2 shared connections)
 - [Community 41](Community_41.md) (2 shared connections)
 

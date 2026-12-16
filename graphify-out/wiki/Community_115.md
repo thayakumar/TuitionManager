@@ -4,14 +4,14 @@
 
 ## Key Concepts
 
-- **@radix-ui/react-tabs** (3 connections) — `package.json`
-- **@radix-ui/react-tabs@^1.2.1** (2 connections) — `package.json`
+- **@tiptap/extension-highlight** (3 connections) — `package.json`
+- **@tiptap/extension-highlight@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 38](Community_38.md) (1 shared connections)
-- [Community 4](Community_4.md) (1 shared connections)
+- [Community 87](Community_87.md) (1 shared connections)
 
 ## Source Files
 

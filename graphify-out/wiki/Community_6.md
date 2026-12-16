@@ -1,76 +1,60 @@
 # Community 6
 
-> 38 nodes
+> 17 nodes
 
 ## Key Concepts
 
-- **Button** (170 connections) — `components/ui/button.tsx`
-- **lucide-react** (114 connections) — `package.json`
-- **button.tsx** (85 connections) — `components/ui/button.tsx`
-- **edit/page.tsx** (24 connections) — `app/students/[id]/edit/page.tsx`
-- **recurring/new/page.tsx** (20 connections) — `app/schedule/recurring/new/page.tsx`
-- **ConfirmAction()** (19 connections) — `components/confirm-action.tsx`
-- **TextAreaField()** (19 connections) — `components/form-field.tsx`
-- **change-password-form.tsx** (19 connections) — `components/change-password-form.tsx`
-- **students/new/page.tsx** (16 connections) — `app/students/new/page.tsx`
-- **LessonActionForm()** (15 connections) — `components/lesson-action-form.tsx`
-- **whiteboard-canvas.tsx** (13 connections) — `components/whiteboard-canvas.tsx`
-- **calendar.tsx** (12 connections) — `components/ui/calendar.tsx`
-- **EditStudentPage()** (8 connections) — `app/students/[id]/edit/page.tsx`
-- **storage-setup.tsx** (8 connections) — `components/storage-setup.tsx`
-- **NewRecurringPage()** (7 connections) — `app/schedule/recurring/new/page.tsx`
-- **NewStudentPage()** (7 connections) — `app/students/new/page.tsx`
-- **StorageSetup()** (7 connections) — `components/storage-setup.tsx`
-- **copy-login-button.tsx** (7 connections) — `components/copy-login-button.tsx`
-- **document-creation.tsx** (7 connections) — `components/document-creation.tsx`
-- **print-button.tsx** (7 connections) — `components/print-button.tsx`
-- **empty-state.tsx** (6 connections) — `components/empty-state.tsx`
-- **whatsapp-share.tsx** (6 connections) — `components/whatsapp-share.tsx`
-- **CopyLoginButton()** (5 connections) — `components/copy-login-button.tsx`
-- **Calendar()** (5 connections) — `components/ui/calendar.tsx`
+- **actionError()** (83 connections) — `lib/action-errors.ts`
+- **reschedule-actions.tsx** (31 connections) — `components/reschedule-actions.tsx`
+- **reschedule-request-dialog.tsx** (28 connections) — `components/reschedule-request-dialog.tsx`
+- **RescheduleRequestDialog()** (20 connections) — `components/reschedule-request-dialog.tsx`
+- **StudentProfileForm()** (11 connections) — `components/student-profile-form.tsx`
+- **Textarea()** (9 connections) — `components/ui/textarea.tsx`
+- **textarea.tsx** (7 connections) — `components/ui/textarea.tsx`
+- **handleSubmit()** (5 connections) — `components/reschedule-request-dialog.tsx`
+- **createParentRescheduleRequest()** (5 connections) — `lib/actions.ts`
 - **error.tsx** (5 connections) — `app/error.tsx`
-- *... and 13 more nodes in this community*
+- **choose()** (4 connections) — `components/student-profile-form.tsx`
+- **GlobalError()** (3 connections) — `app/error.tsx`
+- **create()** (3 connections) — `components/classroom/topic-manager.tsx`
+- **handleSubmit()** (3 connections) — `components/schedule-class-dialog.tsx`
+- **submit()** (3 connections) — `components/student-profile-form.tsx`
+- **confirmDelete()** (2 connections) — `components/notes-table.tsx`
+- **run()** (2 connections) — `components/schedule-calendar-wrapper.tsx`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (76 shared connections)
-- [Community 2](Community_2.md) (57 shared connections)
-- [Community 15](Community_15.md) (34 shared connections)
-- [Community 81](Community_81.md) (34 shared connections)
-- [Community 25](Community_25.md) (27 shared connections)
-- [Community 34](Community_34.md) (22 shared connections)
-- [Community 1](Community_1.md) (21 shared connections)
-- [Community 27](Community_27.md) (20 shared connections)
-- [Community 13](Community_13.md) (17 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (15 shared connections)
-- [Community 26](Community_26.md) (14 shared connections)
-- [Community 36](Community_36.md) (13 shared connections)
+- [Community 2](Community_2.md) (45 shared connections)
+- [Community 76](Community_76.md) (41 shared connections)
+- [Community 34](Community_34.md) (13 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 47](Community_47.md) (9 shared connections)
+- [Community 27](Community_27.md) (8 shared connections)
+- [Community 32](Community_32.md) (7 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 81](Community_81.md) (5 shared connections)
+- [Community 95](Community_95.md) (4 shared connections)
+- [Community 78](Community_78.md) (4 shared connections)
+- [Community 4](Community_4.md) (3 shared connections)
 
 ## Source Files
 
 - `app/error.tsx`
-- `app/schedule/recurring/new/page.tsx`
-- `app/students/[id]/edit/page.tsx`
-- `app/students/new/page.tsx`
-- `components/change-password-form.tsx`
-- `components/confirm-action.tsx`
-- `components/copy-login-button.tsx`
-- `components/document-creation.tsx`
-- `components/empty-state.tsx`
-- `components/form-field.tsx`
-- `components/lesson-action-form.tsx`
-- `components/print-button.tsx`
-- `components/storage-setup.tsx`
-- `components/ui/button.tsx`
-- `components/ui/calendar.tsx`
-- `components/whatsapp-share.tsx`
-- `components/whiteboard-canvas.tsx`
-- `package.json`
+- `components/classroom/topic-manager.tsx`
+- `components/notes-table.tsx`
+- `components/reschedule-actions.tsx`
+- `components/reschedule-request-dialog.tsx`
+- `components/schedule-calendar-wrapper.tsx`
+- `components/schedule-class-dialog.tsx`
+- `components/student-profile-form.tsx`
+- `components/ui/textarea.tsx`
+- `lib/action-errors.ts`
+- `lib/actions.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 550 (100%)
-- INFERRED: 1 (0%)
+- EXTRACTED: 196 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -4,8 +4,8 @@
 
 ## Key Concepts
 
-- **@tiptap/extension-image** (3 connections) — `package.json`
-- **@tiptap/extension-image@^3.34.0** (2 connections) — `package.json`
+- **@tiptap/extension-link** (3 connections) — `package.json`
+- **@tiptap/extension-link@^3.34.0** (2 connections) — `package.json`
 
 ## Relationships
 

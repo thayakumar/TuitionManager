@@ -1,6 +1,6 @@
 # 3D Review Quest Game UI
 
-> 41 nodes
+> 40 nodes
 
 ## Key Concepts
 
@@ -14,7 +14,6 @@
 - **StarTrio3D()** (6 connections) — `components/review/quest-art.tsx`
 - **Gem3D()** (5 connections) — `components/review/quest-art.tsx`
 - **TreasureChest3D()** (5 connections) — `components/review/quest-art.tsx`
-- **ClientItem** (4 connections) — `lib/review/types.ts`
 - **Confidence** (4 connections) — `lib/review/types.ts`
 - **ThemeId** (4 connections) — `lib/review/types.ts`
 - **StudentReviewQuestPage()** (4 connections) — `app/portal/student/[studentId]/review/page.tsx`
@@ -29,15 +28,16 @@
 - **StudentMapPayload** (2 connections) — `lib/review/service.ts`
 - **SubmitAnswerResult** (2 connections) — `lib/review/service.ts`
 - **FeedbackBanner()** (2 connections) — `components/review/game-player.tsx`
-- *... and 16 more nodes in this community*
+- **formatDuration()** (2 connections) — `components/review/game-player.tsx`
+- *... and 15 more nodes in this community*
 
 ## Relationships
 
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (15 shared connections)
-- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (6 shared connections)
-- [Community 13](Community_13.md) (3 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (14 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (5 shared connections)
+- [Community 13](Community_13.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 - [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (1 shared connections)
 
 ## Source Files
@@ -52,7 +52,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (100%)
+- EXTRACTED: 107 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -323,14 +323,15 @@ test("students directory removes All students header and student detail workspac
     "Server Component must not call a runtime function exported from a 'use client' module",
   );
 
-  // Verify Overview panel does not repeat ReportRow or NotesTable
+  // Verify Overview panel does not repeat ReportRow, NotesTable, or Schedule & Regular Slot / Next Lesson Plan Focus
   const overviewChunk = studentDetailSrc.slice(
     studentDetailSrc.indexOf("const overviewPanel ="),
     studentDetailSrc.indexOf("const classesPanel ="),
   );
   assert.equal(overviewChunk.includes("<ReportRow"), false);
   assert.equal(overviewChunk.includes("<NotesTable"), false);
-  assert.ok(overviewChunk.includes("Regular Tuition Slot"));
+  assert.equal(overviewChunk.includes("Schedule &amp; Regular Slot"), false);
+  assert.equal(overviewChunk.includes("Next Lesson Plan Focus"), false);
   assert.ok(overviewChunk.includes("Connected Workspaces"));
 
   // Verify Progress panel places StudentExamTrackerCard at the bottom after StudentLessonPlanCard
@@ -345,15 +346,24 @@ test("students directory removes All students header and student detail workspac
     "StudentExamTrackerCard sits at the bottom of Progress tab after StudentLessonPlanCard",
   );
 
-  // Verify all 9 student-linked SQL queries execute cleanly against a migrated SQLite database
+  // Verify Notes panel places Class Notes & Whiteboards above Running Notes
+  const notesChunk = studentDetailSrc.slice(
+    studentDetailSrc.indexOf("const notesPanel ="),
+    studentDetailSrc.indexOf("const reportsPanel ="),
+  );
+  const classNotesIdx = notesChunk.indexOf("Class Notes &amp; Whiteboards");
+  const runningNotesIdx = notesChunk.indexOf("Running Notes");
+  assert.ok(
+    classNotesIdx > 0 && runningNotesIdx > classNotesIdx,
+    "Class Notes & Whiteboards sits at top of Notes tab above Running Notes",
+  );
+
+  // Verify student-linked SQL queries execute cleanly against a migrated SQLite database
   const f = createFixture();
   try {
     await f.db.ensureMigrated();
     await f.db.execute(
       "INSERT INTO students(id, name, subject, grade_level, hourly_rate) VALUES (1, 'Alia Rahman', 'Sains Komputer', 'Form 4', 80)",
-    );
-    await f.db.execute(
-      "INSERT INTO recurrences(student_id, day_of_week, time, duration_minutes, frequency, start_date) VALUES (1, 2, '20:00', 60, 'weekly', '2026-01-01')",
     );
     await f.db.execute(
       "INSERT INTO classes(id, student_id, scheduled_at, duration_minutes, status, attendance) VALUES (10, 1, '2026-01-10T12:00:00Z', 60, 'completed', 'present')",
@@ -368,9 +378,7 @@ test("students directory removes All students header and student detail workspac
       "INSERT INTO submissions(post_id, student_id, content) VALUES (5, 1, 'SELECT * FROM students')",
     );
 
-    const React = require("react");
     const { renderToStaticMarkup } = require("react-dom/server");
-    const stubPass = ({ children }) => React.createElement("div", null, children);
     const PageModule = f.load("app/students/[id]/page.tsx");
     for (const tab of [
       "overview",
@@ -388,16 +396,20 @@ test("students directory removes All students header and student detail workspac
       const html = renderToStaticMarkup(tree);
       assert.ok(html.includes("Alia Rahman"), `Renders student header on tab=${tab}`);
       if (tab === "overview") {
-        assert.ok(html.includes("Every Tuesday · 20:00 MYT (60 min)"));
         assert.ok(html.includes("1 submission to grade"));
         assert.ok(html.includes("1 unbilled completed lesson"));
+        assert.equal(html.includes("Schedule &amp; Regular Slot"), false);
+        assert.equal(html.includes("Next Lesson Plan Focus"), false);
       }
       if (tab === "notes") {
         assert.ok(html.includes("Student note"));
         assert.ok(html.includes("My own notes from class"));
+        assert.ok(
+          html.indexOf("Class Notes &amp; Whiteboards") <
+            html.indexOf("Running Notes"),
+        );
       }
     }
-    void stubPass;
   } finally {
     f.close();
   }

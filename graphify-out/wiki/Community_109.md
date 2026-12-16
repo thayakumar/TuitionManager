@@ -1,18 +1,20 @@
 # Community 109
 
-> 5 nodes
+> 7 nodes
 
 ## Key Concepts
 
 - **word.tsx** (8 connections) — `office-editor/src/word.tsx`
 - **jszip** (4 connections) — `office-editor/package.json`
+- **@casualoffice/docs** (3 connections) — `office-editor/package.json`
 - **blank()** (2 connections) — `office-editor/src/word.tsx`
 - **Editor()** (2 connections) — `office-editor/src/word.tsx`
+- **@casualoffice/docs@1.4.2** (2 connections) — `office-editor/package.json`
 - **jszip@3.10.2** (2 connections) — `office-editor/package.json`
 
 ## Relationships
 
-- [Community 31](Community_31.md) (3 shared connections)
+- [Community 31](Community_31.md) (4 shared connections)
 - [Community 103](Community_103.md) (2 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 29](Community_29.md) (1 shared connections)
@@ -25,8 +27,8 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (92%)
-- INFERRED: 1 (8%)
+- EXTRACTED: 15 (94%)
+- INFERRED: 1 (6%)
 - AMBIGUOUS: 0 (0%)
 
 ---

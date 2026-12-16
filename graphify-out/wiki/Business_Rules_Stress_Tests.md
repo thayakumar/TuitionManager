@@ -1,11 +1,12 @@
 # Business Rules Stress Tests
 
-> 15 nodes
+> 16 nodes
 
 ## Key Concepts
 
 - **stress-business.test.cjs** (21 connections) — `tests/stress-business.test.cjs`
 - **load()** (4 connections) — `tests/stress-business.test.cjs`
+- **ref_node_child_process** (3 connections)
 - **fixture()** (2 connections) — `tests/stress-business.test.cjs`
 - **Module** (2 connections) — `tests/stress-business.test.cjs`
 - **form()** (1 connections) — `tests/stress-business.test.cjs`
@@ -22,12 +23,12 @@
 
 ## Relationships
 
-- [Community 67](Community_67.md) (2 shared connections)
+- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
 - [Community 75](Community_75.md) (2 shared connections)
-- [Community 99](Community_99.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
 - [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
+- [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (1 shared connections)
 
 ## Source Files
 
@@ -35,7 +36,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 24 (100%)
+- EXTRACTED: 26 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

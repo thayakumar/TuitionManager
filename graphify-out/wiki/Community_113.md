@@ -4,22 +4,14 @@
 
 ## Key Concepts
 
-- **@libsql/client** (11 connections) — `package.json`
-- **@libsql/client@^0.18.0** (2 connections) — `package.json`
+- **@radix-ui/react-label** (3 connections) — `package.json`
+- **@radix-ui/react-label@^2.1.17** (2 connections) — `package.json`
 
 ## Relationships
 
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 38](Community_38.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (1 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (1 shared connections)
-- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
 
 ## Source Files
 
@@ -27,7 +19,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 12 (100%)
+- EXTRACTED: 4 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

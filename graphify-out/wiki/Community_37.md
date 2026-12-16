@@ -1,6 +1,6 @@
 # Community 37
 
-> 24 nodes
+> 25 nodes
 
 ## Key Concepts
 
@@ -9,6 +9,7 @@
 - **loginAdmin()** (12 connections) — `lib/actions.ts`
 - **loginStudent()** (10 connections) — `lib/actions.ts`
 - **changeAdminPasswordAction()** (9 connections) — `lib/actions.ts`
+- **deleteStudentNote()** (7 connections) — `lib/actions.ts`
 - **hashToken()** (7 connections) — `lib/auth.ts`
 - **clearLoginFailures()** (6 connections) — `lib/password.ts`
 - **recordLoginFailure()** (6 connections) — `lib/password.ts`
@@ -31,18 +32,18 @@
 
 ## Relationships
 
-- [Community 47](Community_47.md) (19 shared connections)
-- [Community 34](Community_34.md) (6 shared connections)
+- [Community 47](Community_47.md) (20 shared connections)
+- [Community 20](Community_20.md) (9 shared connections)
+- [Community 76](Community_76.md) (7 shared connections)
 - [Community 15](Community_15.md) (6 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 101](Community_101.md) (4 shared connections)
-- [Community 32](Community_32.md) (3 shared connections)
-- [Community 56](Community_56.md) (3 shared connections)
+- [Community 78](Community_78.md) (6 shared connections)
+- [Community 30](Community_30.md) (5 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (3 shared connections)
-- [Community 78](Community_78.md) (3 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
+- [Community 101](Community_101.md) (3 shared connections)
 - [Community 81](Community_81.md) (2 shared connections)
+- [Community 1](Community_1.md) (2 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (2 shared connections)
 
 ## Source Files
 
@@ -56,7 +57,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 110 (100%)
+- EXTRACTED: 116 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

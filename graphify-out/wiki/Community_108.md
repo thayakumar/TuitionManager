@@ -1,35 +1,30 @@
 # Community 108
 
-> 8 nodes
+> 4 nodes
 
 ## Key Concepts
 
-- **ensureMigrated()** (8 connections) — `lib/db.ts`
-- **getClient()** (8 connections) — `lib/db.ts`
-- **initialize()** (5 connections) — `lib/db.ts`
-- **withChatRead()** (5 connections) — `lib/family-chat.ts`
-- **migrate.mjs** (5 connections) — `scripts/migrate.mjs`
-- **migrate()** (3 connections) — `lib/db.ts`
-- **readSchemaVersion()** (2 connections) — `lib/db.ts`
-- **SCHEMA_VERSION** (2 connections) — `lib/db.ts`
+- **switch.tsx** (5 connections) — `components/ui/switch.tsx`
+- **@radix-ui/react-switch** (3 connections) — `package.json`
+- **@radix-ui/react-switch@^1.4.1** (2 connections) — `package.json`
+- **Switch** (1 connections) — `components/ui/switch.tsx`
 
 ## Relationships
 
-- [Community 30](Community_30.md) (10 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 20](Community_20.md) (2 shared connections)
-- [Community 63](Community_63.md) (1 shared connections)
+- [Community 13](Community_13.md) (1 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/db.ts`
-- `lib/family-chat.ts`
-- `scripts/migrate.mjs`
+- `components/ui/switch.tsx`
+- `package.json`
 
 ## Audit Trail
 
-- EXTRACTED: 29 (100%)
+- EXTRACTED: 8 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

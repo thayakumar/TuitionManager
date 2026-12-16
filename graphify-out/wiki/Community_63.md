@@ -4,47 +4,37 @@
 
 ## Key Concepts
 
-- **Hermes and Remote MCP Agent Setup Guide** (7 connections) — `docs/MCP-SETUP.md`
-- **TuitionHub Setup and Workflow Overview (README.md)** (7 connections) — `README.md`
-- **@modelcontextprotocol/sdk** (6 connections) — `package.json`
-- **mcp-stdio-bridge.mjs** (5 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **MCP Revocable Bearer Keys and OAuth 2.1 PKCE Authentication** (4 connections) — `docs/MCP-SETUP.md`
-- **Scoped Family Chat with Optimistic Send and Retry Recovery** (3 connections) — `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- **Compact Three-Tool MCP Discovery Surface (catalog/read/action)** (3 connections) — `docs/MCP-SETUP.md`
-- **Request-ID Deduplicated Agent Mutations** (3 connections) — `docs/MCP-SETUP.md`
-- **@modelcontextprotocol/sdk@^1.32.2** (2 connections) — `package.json`
-- **Isolated Local SQLite and Turso Development Workflow** (2 connections) — `README.md`
-- **close()** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **local** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
-- **remote** (1 connections) — `scripts/mcp-stdio-bridge.mjs`
+- **games.ts** (14 connections) — `lib/review/games.ts`
+- **validate.ts** (12 connections) — `lib/review/validate.ts`
+- **GAMES** (5 connections) — `lib/review/games.ts`
+- **ItemKind** (4 connections) — `lib/review/types.ts`
+- **GameId** (3 connections) — `lib/review/types.ts`
+- **itemErrors()** (3 connections) — `lib/review/validate.ts`
+- **validateCheckpoints()** (3 connections) — `lib/review/validate.ts`
+- **estimateSeconds()** (2 connections) — `lib/review/validate.ts`
+- **uniq()** (2 connections) — `lib/review/validate.ts`
+- **MAX_PLAY_SECONDS** (2 connections) — `lib/review/games.ts`
+- **MIN_PLAY_SECONDS** (2 connections) — `lib/review/games.ts`
+- **SECONDS_PER_KIND** (2 connections) — `lib/review/games.ts`
+- **GameInfo** (1 connections) — `lib/review/games.ts`
 
 ## Relationships
 
-- [Community 11](Community_11.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Community 45](Community_45.md) (2 shared connections)
-- [Community 89](Community_89.md) (2 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 41](Community_41.md) (1 shared connections)
-- [Documents & Portal Regression Tests](Documents_&_Portal_Regression_Tests.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (1 shared connections)
-- [Community 108](Community_108.md) (1 shared connections)
-- [Community 85](Community_85.md) (1 shared connections)
-- [Community 29](Community_29.md) (1 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (7 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (5 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (4 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 
 ## Source Files
 
-- `README.md`
-- `docs/MCP-SETUP.md`
-- `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- `package.json`
-- `scripts/mcp-stdio-bridge.mjs`
+- `lib/review/games.ts`
+- `lib/review/types.ts`
+- `lib/review/validate.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 26 (79%)
-- INFERRED: 7 (21%)
+- EXTRACTED: 36 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

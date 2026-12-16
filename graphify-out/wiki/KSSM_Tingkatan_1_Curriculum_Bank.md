@@ -33,14 +33,15 @@
 
 ## Relationships
 
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (20 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (13 shared connections)
 - [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (13 shared connections)
-- [3D Review Quest Game UI](3D_Review_Quest_Game_UI.md) (6 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 32](Community_32.md) (1 shared connections)
-- [Community 20](Community_20.md) (1 shared connections)
+- [Community 63](Community_63.md) (5 shared connections)
+- [3D Review Quest Game UI](3D_Review_Quest_Game_UI.md) (5 shared connections)
+- [Community 40](Community_40.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 81](Community_81.md) (2 shared connections)
 - [Community 47](Community_47.md) (1 shared connections)
-- [Community 2](Community_2.md) (1 shared connections)
+- [Community 58](Community_58.md) (1 shared connections)
 - [Teacher Learner Intelligence Analytics](Teacher_Learner_Intelligence_Analytics.md) (1 shared connections)
 
 ## Source Files

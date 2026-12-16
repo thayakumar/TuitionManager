@@ -1,44 +1,48 @@
 # Community 44
 
-> 17 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **http.ts** (11 connections) — `lib/mcp/http.ts`
-- **register/route.ts** (10 connections) — `app/api/mcp/oauth/register/route.ts`
-- **token/route.ts** (10 connections) — `app/api/mcp/oauth/token/route.ts`
-- **revoke/route.ts** (9 connections) — `app/api/mcp/oauth/revoke/route.ts`
-- **boundedBody()** (8 connections) — `lib/mcp/http.ts`
-- **oauthFailure()** (7 connections) — `lib/mcp/http.ts`
-- **revokeOAuth()** (6 connections) — `lib/mcp/auth.ts`
-- **POST()** (5 connections) — `app/api/mcp/oauth/register/route.ts`
-- **POST()** (5 connections) — `app/api/mcp/oauth/token/route.ts`
-- **noStore** (5 connections) — `lib/mcp/http.ts`
-- **POST()** (4 connections) — `app/api/mcp/oauth/revoke/route.ts`
-- **dynamic** (1 connections) — `app/api/mcp/oauth/register/route.ts`
-- **runtime** (1 connections) — `app/api/mcp/oauth/register/route.ts`
-- **dynamic** (1 connections) — `app/api/mcp/oauth/revoke/route.ts`
-- **runtime** (1 connections) — `app/api/mcp/oauth/revoke/route.ts`
-- **dynamic** (1 connections) — `app/api/mcp/oauth/token/route.ts`
-- **runtime** (1 connections) — `app/api/mcp/oauth/token/route.ts`
+- **EventCalendarApi** (25 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **CalendarEvent** (15 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
+- **EventCalendarEventId** (6 connections) — `components/reui/event-calendar/event-calendar-types.tsx`
+- **.toZoned()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.getEvent()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.updateEvent()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **midnightTicker** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.addEvent()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.getEvents()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.getOccurrencesForDay()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.removeEvent()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.select()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.setEvents()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.setInteractions()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.setViewSettings()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.clearSelection()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.next()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.prev()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.scrollToTime()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.selectEvent()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.setDayCount()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.today()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (17 shared connections)
-- [Community 11](Community_11.md) (4 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 23](Community_23.md) (19 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (3 shared connections)
+- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (3 shared connections)
+- [Community 17](Community_17.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
 
 ## Source Files
 
-- `app/api/mcp/oauth/register/route.ts`
-- `app/api/mcp/oauth/revoke/route.ts`
-- `app/api/mcp/oauth/token/route.ts`
-- `lib/mcp/auth.ts`
-- `lib/mcp/http.ts`
+- `components/reui/event-calendar/event-calendar-types.tsx`
+- `components/reui/event-calendar/event-calendar.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 54 (100%)
+- EXTRACTED: 55 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

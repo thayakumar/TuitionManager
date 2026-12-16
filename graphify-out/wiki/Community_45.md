@@ -1,52 +1,54 @@
 # Community 45
 
-> 17 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **server.ts** (22 connections) — `lib/mcp/server.ts`
-- **createMcpServer()** (11 connections) — `lib/mcp/server.ts`
-- **agent-context.ts** (11 connections) — `lib/agent-context.ts`
-- **validatePrincipal()** (6 connections) — `lib/mcp/auth.ts`
-- **requireScope()** (5 connections) — `lib/mcp/auth.ts`
-- **AgentPrincipal** (4 connections) — `lib/mcp/auth.ts`
-- **agentAdminAuthorized()** (4 connections) — `lib/agent-context.ts`
-- **withAgentAdmin()** (3 connections) — `lib/agent-context.ts`
-- **catalog()** (3 connections) — `lib/mcp/catalog.ts`
-- **failure()** (3 connections) — `lib/mcp/server.ts`
-- **result()** (2 connections) — `lib/mcp/server.ts`
-- **app-html.ts** (2 connections) — `lib/mcp/app-html.ts`
-- **MCP_APP_HTML** (2 connections) — `lib/mcp/app-html.ts`
-- **operations** (2 connections) — `lib/mcp/catalog.ts`
-- **ref_node_async_hooks** (2 connections)
-- **agentPrincipal()** (1 connections) — `lib/agent-context.ts`
-- **context** (1 connections) — `lib/agent-context.ts`
+- **app/invoices/page.tsx** (38 connections) — `app/invoices/page.tsx`
+- **financial-history/page.tsx** (35 connections) — `app/financial-history/page.tsx`
+- **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
+- **FinancialHistoryPage()** (20 connections) — `app/financial-history/page.tsx`
+- **finance.ts** (9 connections) — `lib/finance.ts`
+- **financeTotals()** (6 connections) — `lib/finance.ts`
+- **invoiceBillingMonth()** (6 connections) — `lib/finance.ts`
+- **monthlyRevenue()** (5 connections) — `lib/finance.ts`
+- **revenue-chart.tsx** (5 connections) — `components/revenue-chart.tsx`
+- **RevenueChart()** (4 connections) — `components/revenue-chart.tsx`
+- **currentBillingMonth()** (4 connections) — `lib/finance.ts`
+- **FinanceInvoice** (3 connections) — `lib/finance.ts`
+- **MonthlyRevenue** (3 connections) — `lib/finance.ts`
+- **RevenueTrend()** (3 connections) — `components/revenue-chart.tsx`
+- **formatMonth()** (2 connections) — `components/revenue-chart.tsx`
+- **Filters** (1 connections) — `app/financial-history/page.tsx`
+- **MonthData** (1 connections) — `components/revenue-chart.tsx`
+- **dynamic** (1 connections) — `app/financial-history/page.tsx`
+- **dynamic** (1 connections) — `app/invoices/page.tsx`
 
 ## Relationships
 
-- [Community 78](Community_78.md) (11 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
-- [Community 11](Community_11.md) (4 shared connections)
-- [Community 76](Community_76.md) (3 shared connections)
-- [Community 15](Community_15.md) (2 shared connections)
-- [Community 63](Community_63.md) (2 shared connections)
-- [Community 19](Community_19.md) (1 shared connections)
-- [Community 89](Community_89.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Concurrent State Stress Tests](Concurrent_State_Stress_Tests.md) (1 shared connections)
+- [Community 81](Community_81.md) (22 shared connections)
+- [Community 25](Community_25.md) (16 shared connections)
+- [Community 15](Community_15.md) (12 shared connections)
+- [Community 76](Community_76.md) (11 shared connections)
+- [Community 0](Community_0.md) (6 shared connections)
+- [Community 13](Community_13.md) (6 shared connections)
+- [Community 30](Community_30.md) (6 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
+- [Community 34](Community_34.md) (3 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
+- [Community 56](Community_56.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/agent-context.ts`
-- `lib/mcp/app-html.ts`
-- `lib/mcp/auth.ts`
-- `lib/mcp/catalog.ts`
-- `lib/mcp/server.ts`
+- `app/financial-history/page.tsx`
+- `app/invoices/page.tsx`
+- `components/revenue-chart.tsx`
+- `lib/finance.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 57 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 129 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

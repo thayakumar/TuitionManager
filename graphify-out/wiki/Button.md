@@ -2,7 +2,7 @@
 
 > God node · 170 connections · `components/ui/button.tsx`
 
-**Community:** [Community 6](Community_6.md)
+**Community:** [Community 76](Community_76.md)
 
 ## Connections by Relation
 

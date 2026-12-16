@@ -4,7 +4,6 @@ import {
   AlertCircle,
   ArrowRight,
   Award,
-  BookCheck,
   BookOpen,
   Calendar,
   CalendarPlus,
@@ -14,11 +13,9 @@ import {
   Compass,
   FileSpreadsheet,
   FileText,
-  GraduationCap,
   MessageCircle,
   MessageSquare,
   Receipt,
-  Repeat2,
   StickyNote,
   TrendingDown,
   TrendingUp,
@@ -62,16 +59,6 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 
 export const dynamic = "force-dynamic";
-
-const WEEKDAYS = [
-  "Sunday",
-  "Monday",
-  "Tuesday",
-  "Wednesday",
-  "Thursday",
-  "Friday",
-  "Saturday",
-] as const;
 
 function statusVariant(status: string) {
   switch (status) {
@@ -117,23 +104,6 @@ function diagnosticStatusMeta(status: string | undefined) {
         badgeClass: "border-border bg-muted text-muted-foreground",
       };
   }
-}
-
-function formatRecurringSlot(rec: {
-  day_of_week: number;
-  time: string;
-  duration_minutes: number;
-  frequency: string;
-  custom_interval_days: number | null;
-}) {
-  const day = WEEKDAYS[rec.day_of_week] ?? "Day";
-  const prefix =
-    rec.frequency === "biweekly"
-      ? `Every 2 weeks · ${day}`
-      : rec.frequency === "custom" && rec.custom_interval_days
-        ? `Every ${rec.custom_interval_days}d · ${day}`
-        : `Every ${day}`;
-  return `${prefix} · ${rec.time} MYT (${rec.duration_minutes} min)`;
 }
 
 const VALID_STUDENT_TABS: readonly StudentTabId[] = [
@@ -196,7 +166,6 @@ export default async function StudentDetailPage({
     missingReports,
     shareTokenRow,
     statsRow,
-    recurrences,
     classroomRow,
     billingRow,
     pendingReschedules,
@@ -319,23 +288,6 @@ export default async function StudentDetailPage({
         id,
         nowIso,
       ],
-    ),
-    queryAll<{
-      id: number;
-      day_of_week: number;
-      time: string;
-      duration_minutes: number;
-      subject: string | null;
-      location: string | null;
-      frequency: string;
-      custom_interval_days: number | null;
-      end_date: string | null;
-    }>(
-      `SELECT id, day_of_week, time, duration_minutes, subject, location, frequency, custom_interval_days, end_date
-       FROM recurrences
-       WHERE student_id = ? AND active = 1 AND (end_date IS NULL OR end_date >= date('now','+8 hours'))
-       ORDER BY day_of_week ASC, time ASC`,
-      [id],
     ),
     queryOne<{
       total_posts: number;
@@ -619,8 +571,6 @@ export default async function StudentDetailPage({
     });
   }
 
-  const nextLesson = visibleUpcoming[0] ?? null;
-
   // Panel 1: Overview (no Class Reports or Running Notes duplicated!)
   const overviewPanel = (
     <div className="space-y-6">
@@ -687,186 +637,6 @@ export default async function StudentDetailPage({
           date for {student.name}.
         </div>
       )}
-
-      {/* Asymmetric 2-Column Schedule & Syllabus Focus */}
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        {/* Regular Weekly Schedule + Next Upcoming Class */}
-        <Card className="border shadow-none lg:col-span-7">
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <Calendar size={18} className="text-primary" aria-hidden="true" />
-                Schedule &amp; Regular Slot
-              </CardTitle>
-              <button
-                type="button"
-                data-student-tab="classes"
-                className="cursor-pointer text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                All classes ({Number(stats.total_classes)}) →
-              </button>
-            </div>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {/* Recurring Weekly Series */}
-            <div className="rounded-lg border border-border bg-muted/25 p-3.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                  <Repeat2 size={13} className="text-primary" aria-hidden="true" />
-                  Regular Tuition Slot
-                </span>
-                <Link
-                  href="/schedule/recurring"
-                  className="text-xs font-medium text-primary hover:underline"
-                >
-                  Manage series
-                </Link>
-              </div>
-              {recurrences.length === 0 ? (
-                <p className="mt-1.5 text-sm text-muted-foreground">
-                  No active weekly recurring schedule set.
-                </p>
-              ) : (
-                <ul className="mt-2 space-y-1">
-                  {recurrences.map((rec) => (
-                    <li
-                      key={rec.id}
-                      className="flex flex-wrap items-center justify-between gap-2 text-sm font-medium text-foreground"
-                    >
-                      <span>{formatRecurringSlot(rec)}</span>
-                      {rec.location && (
-                        <span className="text-xs text-muted-foreground">
-                          {rec.location}
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-
-            {/* Next Upcoming Lesson */}
-            <div>
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                Next Scheduled Lesson
-              </p>
-              {nextLesson ? (
-                <Link
-                  href={`/classes/${nextLesson.id}`}
-                  className="flex items-center justify-between gap-3 rounded-lg border border-primary/25 bg-secondary/45 p-3.5 transition-colors duration-150 hover:bg-secondary/80"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                      <Clock size={16} aria-hidden="true" />
-                    </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-foreground tabular-nums">
-                        {fmtDateTime(nextLesson.scheduled_at)}
-                      </p>
-                      <p className="truncate text-xs text-muted-foreground">
-                        {nextLesson.duration_minutes} min ·{" "}
-                        {nextLesson.subject || student.subject || "Lesson"}
-                        {nextLesson.location ? ` · ${nextLesson.location}` : ""}
-                      </p>
-                    </div>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    {nextLesson.is_trial ? (
-                      <Badge variant="outline" className="text-xs">
-                        TRIAL
-                      </Badge>
-                    ) : null}
-                    <ArrowRight
-                      size={16}
-                      className="text-primary"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              ) : (
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-dashed border-border px-3.5 py-3 text-sm text-muted-foreground">
-                  <span>No upcoming classes scheduled.</span>
-                  <ScheduleClassDialog
-                    students={studentOpts}
-                    defaultStudentId={id}
-                    trigger={
-                      <Button variant="outline" size="sm">
-                        <CalendarPlus size={14} aria-hidden="true" />
-                        Schedule class
-                      </Button>
-                    }
-                  />
-                </div>
-              )}
-            </div>
-          </CardContent>
-        </Card>
-
-        {/* Up Next: Next 2 Lesson Plan Subchapters */}
-        <Card className="border shadow-none lg:col-span-5">
-          <CardHeader className="pb-3">
-            <div className="flex items-center justify-between gap-2">
-              <CardTitle className="flex items-center gap-2 text-base">
-                <BookCheck size={18} className="text-primary" aria-hidden="true" />
-                Next Lesson Plan Focus
-              </CardTitle>
-              <button
-                type="button"
-                data-student-tab="progress"
-                className="cursor-pointer text-xs font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                Full plan →
-              </button>
-            </div>
-            <CardDescription>
-              {studentLessonPlan.form
-                ? `Tingkatan ${studentLessonPlan.form} · ${studentLessonPlan.completedCount}/${studentLessonPlan.totalCount} subchapters covered (${studentLessonPlan.progressPct}%)`
-                : "Set grade level to Form 1–5 to auto-track textbook subchapters"}
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            {!studentLessonPlan.form ? (
-              <p className="rounded-lg border border-dashed border-border px-3.5 py-4 text-xs text-muted-foreground">
-                Open <strong>Profile &amp; contacts → Edit</strong> and set Grade
-                Level to <strong>Form 1–5</strong> to populate KSSM subchapters.
-              </p>
-            ) : studentLessonPlan.nextSubchapters.length === 0 ? (
-              <div className="flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50/80 px-3.5 py-3 text-xs font-semibold text-emerald-900">
-                <CheckCircle2
-                  size={16}
-                  className="shrink-0 text-emerald-700"
-                  aria-hidden="true"
-                />
-                All {studentLessonPlan.totalCount} textbook subchapters covered!
-              </div>
-            ) : (
-              <div className="space-y-2.5">
-                {studentLessonPlan.nextSubchapters.map((sub, idx) => (
-                  <div
-                    key={sub.id}
-                    className="flex items-start gap-2.5 rounded-lg border border-border bg-muted/25 p-3 text-xs"
-                  >
-                    <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-full bg-secondary font-bold text-primary tabular-nums">
-                      {idx + 1}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-semibold text-foreground">
-                        <span className="font-mono text-primary">
-                          {sub.code}
-                        </span>{" "}
-                        {sub.titleMs}
-                      </p>
-                      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-                        Bab {sub.chapterNumber}: {sub.chapterTitleMs}
-                      </p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
 
       {/* 4 Deep Student Data Point Cards */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -1416,56 +1186,9 @@ export default async function StudentDetailPage({
     </div>
   );
 
-  // Panel 4: Notes (Running Notes + Class Notes & Whiteboards including student live notes)
+  // Panel 4: Notes (Class Notes & Whiteboards on top + Running Notes at bottom)
   const notesPanel = (
     <div className="space-y-6">
-      {/* Running Notes */}
-      <Card className="border shadow-none">
-        <CardHeader className="pb-2">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <MessageSquare size={18} className="text-primary" aria-hidden="true" />
-            Running Notes
-          </CardTitle>
-          <CardDescription>
-            Session-by-session observations about this student
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form action={addStudentNote.bind(null, id)} className="mb-4">
-            <FormBusy />
-            <div className="flex items-end gap-2">
-              <div className="flex-1">
-                <label htmlFor="student-running-note" className="sr-only">
-                  Running note
-                </label>
-                <Textarea
-                  id="student-running-note"
-                  name="content"
-                  rows={2}
-                  required
-                  placeholder="Add a note about this student..."
-                  className="resize-none"
-                />
-              </div>
-              <Button type="submit" size="sm" className="mb-0.5">
-                Add note
-              </Button>
-            </div>
-          </form>
-          <NotesTable
-            notes={visibleNotes}
-            studentId={id}
-            deleteAction={deleteStudentNote}
-          />
-        </CardContent>
-        {hasMoreNotes && (
-          <ArchiveLink
-            href={`/students/${id}/history?section=running-notes`}
-            label="View all running notes"
-          />
-        )}
-      </Card>
-
       {/* Class Notes & Whiteboards */}
       <Card className="border shadow-none">
         <CardHeader className="pb-2">
@@ -1563,6 +1286,53 @@ export default async function StudentDetailPage({
           <ArchiveLink
             href={`/students/${id}/history?section=notes`}
             label="View all class notes"
+          />
+        )}
+      </Card>
+
+      {/* Running Notes */}
+      <Card className="border shadow-none">
+        <CardHeader className="pb-2">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <MessageSquare size={18} className="text-primary" aria-hidden="true" />
+            Running Notes
+          </CardTitle>
+          <CardDescription>
+            Session-by-session observations about this student
+          </CardDescription>
+        </CardHeader>
+        <CardContent>
+          <form action={addStudentNote.bind(null, id)} className="mb-4">
+            <FormBusy />
+            <div className="flex items-end gap-2">
+              <div className="flex-1">
+                <label htmlFor="student-running-note" className="sr-only">
+                  Running note
+                </label>
+                <Textarea
+                  id="student-running-note"
+                  name="content"
+                  rows={2}
+                  required
+                  placeholder="Add a note about this student..."
+                  className="resize-none"
+                />
+              </div>
+              <Button type="submit" size="sm" className="mb-0.5">
+                Add note
+              </Button>
+            </div>
+          </form>
+          <NotesTable
+            notes={visibleNotes}
+            studentId={id}
+            deleteAction={deleteStudentNote}
+          />
+        </CardContent>
+        {hasMoreNotes && (
+          <ArchiveLink
+            href={`/students/${id}/history?section=running-notes`}
+            label="View all running notes"
           />
         )}
       </Card>

@@ -1,6 +1,6 @@
 # Question Bank & Teacher Guides
 
-> 55 nodes
+> 41 nodes
 
 ## Key Concepts
 
@@ -8,59 +8,57 @@
 - **[chapterId]/page.tsx** (24 connections) — `app/review/guide/[form]/[chapterId]/page.tsx`
 - **standards.ts** (16 connections) — `lib/review/standards.ts`
 - **bank/route.ts** (15 connections) — `app/api/review/bank/route.ts`
-- **games.ts** (14 connections) — `lib/review/games.ts`
-- **bank/page.tsx** (12 connections) — `app/review/bank/page.tsx`
-- **validate.ts** (12 connections) — `lib/review/validate.ts`
+- **curriculumFor()** (13 connections) — `lib/review/curriculum.ts`
 - **getTeacherQuestionBank()** (11 connections) — `lib/review/bank.ts`
 - **FormLevel** (10 connections) — `lib/review/types.ts`
+- **loadEffectiveCurriculum()** (10 connections) — `lib/review/bank.ts`
 - **BankError** (9 connections) — `lib/review/bank.ts`
 - **ChapterTeacherGuidePage()** (9 connections) — `app/review/guide/[form]/[chapterId]/page.tsx`
 - **deleteTeacherBankItem()** (9 connections) — `lib/review/bank.ts`
 - **saveTeacherBankItem()** (9 connections) — `lib/review/bank.ts`
 - **Item** (8 connections) — `lib/review/types.ts`
-- **findCheckpoint()** (8 connections) — `lib/review/curriculum.ts`
+- **PrintButton()** (8 connections) — `components/print-button.tsx`
 - **requireAdmin()** (7 connections) — `lib/review/bank.ts`
+- **print-button.tsx** (7 connections) — `components/print-button.tsx`
 - **POST()** (6 connections) — `app/api/review/bank/route.ts`
 - **Skill** (5 connections) — `lib/review/types.ts`
-- **ReviewBankStudioPage()** (5 connections) — `app/review/bank/page.tsx`
 - **restoreBuiltinBankItem()** (5 connections) — `lib/review/bank.ts`
 - **extractItemTraps()** (5 connections) — `lib/review/standards.ts`
 - **formatItemAnswerKey()** (5 connections) — `lib/review/standards.ts`
 - **standardForCheckpoint()** (5 connections) — `lib/review/standards.ts`
-- **GAMES** (5 connections) — `lib/review/games.ts`
-- **ItemKind** (4 connections) — `lib/review/types.ts`
-- *... and 30 more nodes in this community*
+- **validateBankItemCandidate()** (4 connections) — `lib/review/bank.ts`
+- **failure()** (3 connections) — `app/api/review/bank/route.ts`
+- **GET()** (3 connections) — `app/api/review/bank/route.ts`
+- *... and 16 more nodes in this community*
 
 ## Relationships
 
-- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (24 shared connections)
-- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (20 shared connections)
-- [Community 2](Community_2.md) (7 shared connections)
-- [Community 15](Community_15.md) (7 shared connections)
-- [Community 6](Community_6.md) (5 shared connections)
+- [Review Quest Progression Engine](Review_Quest_Progression_Engine.md) (18 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (13 shared connections)
+- [Community 76](Community_76.md) (10 shared connections)
+- [Community 63](Community_63.md) (7 shared connections)
+- [Community 25](Community_25.md) (6 shared connections)
+- [Community 58](Community_58.md) (5 shared connections)
+- [Community 40](Community_40.md) (5 shared connections)
+- [Community 15](Community_15.md) (4 shared connections)
 - [Community 20](Community_20.md) (4 shared connections)
-- [Community 58](Community_58.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 76](Community_76.md) (2 shared connections)
+- [Community 81](Community_81.md) (3 shared connections)
+- [Community 83](Community_83.md) (2 shared connections)
 - [Community 30](Community_30.md) (2 shared connections)
-- [Teacher Learner Intelligence Analytics](Teacher_Learner_Intelligence_Analytics.md) (1 shared connections)
 
 ## Source Files
 
 - `app/api/review/bank/route.ts`
-- `app/review/bank/page.tsx`
 - `app/review/guide/[form]/[chapterId]/page.tsx`
+- `components/print-button.tsx`
 - `lib/review/bank.ts`
 - `lib/review/curriculum.ts`
-- `lib/review/games.ts`
 - `lib/review/standards.ts`
 - `lib/review/types.ts`
-- `lib/review/validate.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 198 (100%)
+- EXTRACTED: 175 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

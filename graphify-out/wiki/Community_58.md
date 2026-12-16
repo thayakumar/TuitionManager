@@ -1,9 +1,10 @@
 # Community 58
 
-> 9 nodes
+> 12 nodes
 
 ## Key Concepts
 
+- **question-bank-manager.tsx** (28 connections) — `components/review/question-bank-manager.tsx`
 - **QuestionBankManager()** (20 connections) — `components/review/question-bank-manager.tsx`
 - **refreshBank()** (4 connections) — `components/review/question-bank-manager.tsx`
 - **blankItemForKind()** (3 connections) — `components/review/question-bank-manager.tsx`
@@ -13,14 +14,18 @@
 - **openNewQuestion()** (2 connections) — `components/review/question-bank-manager.tsx`
 - **openEditQuestion()** (1 connections) — `components/review/question-bank-manager.tsx`
 - **switchForm()** (1 connections) — `components/review/question-bank-manager.tsx`
+- **KIND_LABELS** (1 connections) — `components/review/question-bank-manager.tsx`
+- **SKILLS** (1 connections) — `components/review/question-bank-manager.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (8 shared connections)
-- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (2 shared connections)
-- [Community 15](Community_15.md) (1 shared connections)
-- [Community 40](Community_40.md) (1 shared connections)
-- [Community 6](Community_6.md) (1 shared connections)
+- [Community 2](Community_2.md) (13 shared connections)
+- [Community 40](Community_40.md) (6 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (5 shared connections)
+- [Community 15](Community_15.md) (3 shared connections)
+- [Community 63](Community_63.md) (1 shared connections)
+- [KSSM Tingkatan 1 Curriculum Bank](KSSM_Tingkatan_1_Curriculum_Bank.md) (1 shared connections)
 
 ## Source Files
 
@@ -28,7 +33,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 25 (100%)
+- EXTRACTED: 51 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
