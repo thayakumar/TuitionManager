@@ -19,12 +19,12 @@
 - moveClassQuick() `EXTRACTED`
 - submitAssignment() `EXTRACTED`
 - submitRescheduleRequest() `EXTRACTED`
+- startOrResumeCheckpoint() `EXTRACTED`
+- submitCheckpointAnswer() `EXTRACTED`
 - moveClassworkPost() `EXTRACTED`
 - patchClassAtomic() `EXTRACTED`
 - rejectRescheduleRequest() `EXTRACTED`
 - upsertNote() `EXTRACTED`
-- startOrResumeCheckpoint() `EXTRACTED`
-- submitCheckpointAnswer() `EXTRACTED`
 - cancelClass() `EXTRACTED`
 - deletePostComment() `EXTRACTED`
 - *…and 52 more `calls` connection(s) not listed (lowest-degree first to go)*

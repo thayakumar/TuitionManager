@@ -1,13 +1,11 @@
 # MCP Admin Operation Catalog
 
-> 23 nodes
+> 21 nodes
 
 ## Key Concepts
 
 - **catalog.ts** (132 connections) — `lib/mcp/catalog.ts`
-- **saveDuitNowQR()** (7 connections) — `lib/actions.ts`
-- **removeDuitNowQR()** (6 connections) — `lib/actions.ts`
-- **saveReportQuick()** (6 connections) — `lib/actions.ts`
+- **deleteStudentNote()** (7 connections) — `lib/actions.ts`
 - **invokeOperation()** (6 connections) — `lib/mcp/catalog.ts`
 - **checked()** (3 connections) — `lib/mcp/catalog.ts`
 - **needed()** (2 connections) — `lib/mcp/catalog.ts`
@@ -30,18 +28,18 @@
 
 ## Relationships
 
-- [Community 20](Community_20.md) (27 shared connections)
-- [Community 78](Community_78.md) (12 shared connections)
-- [Community 47](Community_47.md) (11 shared connections)
-- [Community 32](Community_32.md) (11 shared connections)
+- [Community 20](Community_20.md) (17 shared connections)
+- [Community 120](Community_120.md) (11 shared connections)
+- [Community 47](Community_47.md) (10 shared connections)
 - [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (8 shared connections)
-- [Community 101](Community_101.md) (8 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (7 shared connections)
-- [Community 83](Community_83.md) (7 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Community 89](Community_89.md) (6 shared connections)
+- [Community 32](Community_32.md) (5 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (5 shared connections)
 - [Community 45](Community_45.md) (5 shared connections)
-- [Community 5](Community_5.md) (5 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (5 shared connections)
-- [Community 37](Community_37.md) (3 shared connections)
+- [Community 115](Community_115.md) (4 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
 
 ## Source Files
 
@@ -50,7 +48,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 151 (97%)
+- EXTRACTED: 141 (97%)
 - INFERRED: 5 (3%)
 - AMBIGUOUS: 0 (0%)
 

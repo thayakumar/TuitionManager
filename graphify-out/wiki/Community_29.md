@@ -22,7 +22,7 @@
 - [Community 31](Community_31.md) (1 shared connections)
 - [Community 109](Community_109.md) (1 shared connections)
 - [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
 - [Community 67](Community_67.md) (1 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
 

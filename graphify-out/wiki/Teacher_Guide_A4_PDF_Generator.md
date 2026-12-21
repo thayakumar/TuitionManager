@@ -37,11 +37,11 @@
 
 ## Relationships
 
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 67](Community_67.md) (2 shared connections)
+- [Community 50](Community_50.md) (1 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Student Profile Authorization Tests](Student_Profile_Authorization_Tests.md) (1 shared connections)
 - [Community 73](Community_73.md) (1 shared connections)
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (1 shared connections)
-- [Business Rules Stress Tests](Business_Rules_Stress_Tests.md) (1 shared connections)
 
 ## Source Files
 

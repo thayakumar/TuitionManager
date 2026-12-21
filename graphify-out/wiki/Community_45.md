@@ -1,12 +1,11 @@
 # Community 45
 
-> 19 nodes
+> 18 nodes
 
 ## Key Concepts
 
 - **app/invoices/page.tsx** (38 connections) — `app/invoices/page.tsx`
 - **financial-history/page.tsx** (35 connections) — `app/financial-history/page.tsx`
-- **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
 - **FinancialHistoryPage()** (20 connections) — `app/financial-history/page.tsx`
 - **finance.ts** (9 connections) — `lib/finance.ts`
 - **financeTotals()** (6 connections) — `lib/finance.ts`
@@ -27,16 +26,17 @@
 ## Relationships
 
 - [Community 81](Community_81.md) (22 shared connections)
-- [Community 25](Community_25.md) (16 shared connections)
-- [Community 15](Community_15.md) (12 shared connections)
-- [Community 76](Community_76.md) (11 shared connections)
-- [Community 0](Community_0.md) (6 shared connections)
-- [Community 13](Community_13.md) (6 shared connections)
-- [Community 30](Community_30.md) (6 shared connections)
+- [Community 34](Community_34.md) (17 shared connections)
+- [Community 15](Community_15.md) (8 shared connections)
+- [Community 0](Community_0.md) (7 shared connections)
+- [Community 76](Community_76.md) (6 shared connections)
 - [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 83](Community_83.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 2](Community_2.md) (4 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 27](Community_27.md) (1 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
@@ -47,7 +47,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 129 (100%)
+- EXTRACTED: 112 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

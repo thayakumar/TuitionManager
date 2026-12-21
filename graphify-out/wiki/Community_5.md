@@ -1,62 +1,50 @@
 # Community 5
 
-> 31 nodes
+> 19 nodes
 
 ## Key Concepts
 
-- **diagnostics.ts** (45 connections) — `lib/diagnostics.ts`
-- **mutateDiagnostic()** (16 connections) — `lib/diagnostics.ts`
 - **DiagnosticError** (15 connections) — `lib/diagnostics.ts`
-- **actorFor()** (9 connections) — `lib/diagnostics.ts`
+- **diagnostics/[studentId]/route.ts** (10 connections) — `app/api/diagnostics/[studentId]/route.ts`
 - **readDiagnostic()** (9 connections) — `lib/diagnostics.ts`
 - **importDiagnosticTemplate()** (8 connections) — `lib/diagnostics.ts`
-- **validateDiagnosticBank()** (7 connections) — `lib/diagnostic-bank.ts`
 - **diagnosticOverview()** (7 connections) — `lib/diagnostics.ts`
-- **scopedView()** (7 connections) — `lib/diagnostics.ts`
 - **diagnostics/route.ts** (7 connections) — `app/api/diagnostics/route.ts`
 - **template/route.ts** (6 connections) — `app/api/diagnostics/template/route.ts`
-- **loadDiagnosticBank()** (4 connections) — `lib/diagnostic-bank.ts`
-- **answersOf()** (4 connections) — `lib/diagnostics.ts`
-- **savedBank()** (4 connections) — `lib/diagnostics.ts`
+- **POST()** (4 connections) — `app/api/diagnostics/[studentId]/route.ts`
 - **studentKey()** (4 connections) — `lib/diagnostics.ts`
-- **DiagnosticBank** (3 connections) — `lib/diagnostic-bank.ts`
 - **DiagnosticContext** (3 connections) — `lib/diagnostics.ts`
+- **failure()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **GET()** (3 connections) — `app/api/diagnostics/[studentId]/route.ts`
 - **POST()** (3 connections) — `app/api/diagnostics/template/route.ts`
-- **publicQuestions()** (3 connections) — `lib/diagnostic-bank.ts`
 - **record()** (3 connections) — `lib/diagnostics.ts`
-- **DIAGNOSTIC_VERSION** (3 connections) — `lib/diagnostic-bank.ts`
 - **GET()** (2 connections) — `app/api/diagnostics/route.ts`
-- **text()** (2 connections) — `lib/diagnostic-bank.ts`
-- **notice()** (2 connections) — `lib/diagnostics.ts`
-- **Actor** (1 connections) — `lib/diagnostics.ts`
-- *... and 6 more nodes in this community*
+- **.constructor()** (1 connections) — `lib/diagnostics.ts`
+- **dynamic** (1 connections) — `app/api/diagnostics/route.ts`
+- **dynamic** (1 connections) — `app/api/diagnostics/[studentId]/route.ts`
+- **dynamic** (1 connections) — `app/api/diagnostics/template/route.ts`
 
 ## Relationships
 
-- [Community 11](Community_11.md) (16 shared connections)
-- [Community 107](Community_107.md) (8 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (5 shared connections)
-- [Community 20](Community_20.md) (3 shared connections)
+- [Community 48](Community_48.md) (17 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
 - [Community 76](Community_76.md) (3 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 83](Community_83.md) (2 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
-- [Community 56](Community_56.md) (2 shared connections)
-- [Community 30](Community_30.md) (2 shared connections)
-- [Community 35](Community_35.md) (2 shared connections)
-- [Community 101](Community_101.md) (1 shared connections)
+- [Community 108](Community_108.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 20](Community_20.md) (1 shared connections)
 
 ## Source Files
 
+- `app/api/diagnostics/[studentId]/route.ts`
 - `app/api/diagnostics/route.ts`
 - `app/api/diagnostics/template/route.ts`
-- `lib/diagnostic-bank.ts`
 - `lib/diagnostics.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 116 (99%)
-- INFERRED: 1 (1%)
+- EXTRACTED: 61 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

@@ -1,51 +1,50 @@
 # Community 11
 
-> 24 nodes
+> 22 nodes
 
 ## Key Concepts
 
-- **diagnostic-scoring.ts** (25 connections) — `lib/diagnostic-scoring.ts`
-- **diagnostic-bank.ts** (19 connections) — `lib/diagnostic-bank.ts`
-- **diagnostic-types.ts** (16 connections) — `lib/diagnostic-types.ts`
-- **computeDiagnosticReport()** (8 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticQuestion** (5 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticStrand** (4 connections) — `lib/diagnostic-types.ts`
-- **normalizeDiagnosticAnswers()** (4 connections) — `lib/diagnostic-scoring.ts`
-- **DiagnosticBankQuestion** (2 connections) — `lib/diagnostic-bank.ts`
-- **DiagnosticBand** (2 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticProfile** (2 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticTier** (2 connections) — `lib/diagnostic-types.ts`
-- **checkDiagnosticAnswer()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **diagnosticBand()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **percent()** (2 connections) — `lib/diagnostic-scoring.ts`
-- **ACTION_TEMPLATES** (2 connections) — `lib/diagnostic-bank.ts`
-- **RISK_RULES** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRAND_ORDER** (2 connections) — `lib/diagnostic-bank.ts`
-- **STRANDS** (2 connections) — `lib/diagnostic-bank.ts`
-- **ref_server_only** (2 connections)
-- **DiagnosticAnswer** (1 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticBilingual** (1 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticRisk** (1 connections) — `lib/diagnostic-types.ts`
-- **PROFILES** (1 connections) — `lib/diagnostic-scoring.ts`
-- **TIERS** (1 connections) — `lib/diagnostic-scoring.ts`
+- **event-calendar-lib.tsx** (49 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **createEventCalendarStore()** (14 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **buildEventIndex()** (11 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **spansMultipleDays()** (5 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **stepDate()** (5 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **EventCalendarStore** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **getViewDateRange()** (4 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **segmentOccurrence()** (4 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **resolveSettings()** (4 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **defaultEventOrder()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **eventsOverlap()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **isBarOccurrence()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **packWeekRowLanes()** (3 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **priorityEventOrder()** (3 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.emitRangeIfChanged()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **.notify()** (2 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **lastDayOfZonedMonth()** (2 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **rangesIntersect()** (2 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **PackedPosition** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **ViewRangeOptions** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
+- **.setOptions()** (1 connections) — `components/reui/event-calendar/event-calendar.tsx`
+- **DEFAULT_WEEKEND_DAYS** (1 connections) — `components/reui/event-calendar/event-calendar-lib.tsx`
 
 ## Relationships
 
-- [Community 5](Community_5.md) (16 shared connections)
-- [Community 35](Community_35.md) (8 shared connections)
-- [Community 2](Community_2.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
-- [Community 30](Community_30.md) (1 shared connections)
+- [Community 23](Community_23.md) (26 shared connections)
+- [Calendar Grid & Month Views](Calendar_Grid_&_Month_Views.md) (23 shared connections)
+- [Calendar Drag-and-Drop Gestures](Calendar_Drag-and-Drop_Gestures.md) (6 shared connections)
+- [Community 57](Community_57.md) (3 shared connections)
+- [Community 17](Community_17.md) (3 shared connections)
+- [Community 122](Community_122.md) (1 shared connections)
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 
 ## Source Files
 
-- `lib/diagnostic-bank.ts`
-- `lib/diagnostic-scoring.ts`
-- `lib/diagnostic-types.ts`
+- `components/reui/event-calendar/event-calendar-lib.tsx`
+- `components/reui/event-calendar/event-calendar.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 69 (100%)
+- EXTRACTED: 95 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

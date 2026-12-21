@@ -1,42 +1,46 @@
 # Community 100
 
-> 9 nodes
+> 10 nodes
 
 ## Key Concepts
 
-- **post-class-report-dialog.tsx** (30 connections) — `components/post-class-report-dialog.tsx`
-- **PostClassReportDialog()** (18 connections) — `components/post-class-report-dialog.tsx`
-- **lesson-plan-report-checklist.tsx** (9 connections) — `components/lesson-plan-report-checklist.tsx`
-- **LessonPlanReportChecklist()** (7 connections) — `components/lesson-plan-report-checklist.tsx`
-- **handleSubmit()** (4 connections) — `components/post-class-report-dialog.tsx`
-- **ClassReportLessonPlanPayload** (3 connections) — `lib/lesson-plans.ts`
-- **copyCheckedToTopics()** (1 connections) — `components/lesson-plan-report-checklist.tsx`
-- **toggleSubchapter()** (1 connections) — `components/lesson-plan-report-checklist.tsx`
-- **handleClose()** (1 connections) — `components/post-class-report-dialog.tsx`
+- **verifyAdminSession()** (41 connections) — `lib/auth.ts`
+- **[classId]/whiteboard/page.tsx** (12 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **export.ts** (12 connections) — `lib/export.ts`
+- **LessonWhiteboard()** (5 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
+- **exportClassesCsv()** (5 connections) — `lib/export.ts`
+- **exportInvoicesCsv()** (5 connections) — `lib/export.ts`
+- **exportStudentsCsv()** (5 connections) — `lib/export.ts`
+- **agentAdminAuthorized()** (4 connections) — `lib/agent-context.ts`
+- **toCsv()** (4 connections) — `lib/export.ts`
+- **dynamic** (1 connections) — `app/meeting/[classId]/whiteboard/page.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (14 shared connections)
-- [Community 81](Community_81.md) (13 shared connections)
-- [Community 76](Community_76.md) (10 shared connections)
-- [Community 34](Community_34.md) (5 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
-- [Community 6](Community_6.md) (3 shared connections)
-- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
-- [Community 0](Community_0.md) (1 shared connections)
-- [Community 47](Community_47.md) (1 shared connections)
-- [Community 26](Community_26.md) (1 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (7 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
+- [Community 47](Community_47.md) (4 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (4 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 83](Community_83.md) (3 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
+- [Community 90](Community_90.md) (2 shared connections)
+- [Community 89](Community_89.md) (2 shared connections)
+- [Community 19](Community_19.md) (2 shared connections)
+- [Question Bank & Teacher Guides](Question_Bank_&_Teacher_Guides.md) (2 shared connections)
 
 ## Source Files
 
-- `components/lesson-plan-report-checklist.tsx`
-- `components/post-class-report-dialog.tsx`
-- `lib/lesson-plans.ts`
+- `app/meeting/[classId]/whiteboard/page.tsx`
+- `lib/agent-context.ts`
+- `lib/auth.ts`
+- `lib/export.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 62 (98%)
-- INFERRED: 1 (2%)
+- EXTRACTED: 75 (96%)
+- INFERRED: 3 (4%)
 - AMBIGUOUS: 0 (0%)
 
 ---

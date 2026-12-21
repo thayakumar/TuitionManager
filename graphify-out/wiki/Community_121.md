@@ -1,26 +1,28 @@
 # Community 121
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **zod** (4 connections) — `package.json`
-- **zod@^4.6.7** (2 connections) — `package.json`
+- **DiagnosticQuestionnaire()** (14 connections) — `components/diagnostics/questionnaire.tsx`
+- **flush()** (5 connections) — `components/diagnostics/questionnaire.tsx`
+- **move()** (3 connections) — `components/diagnostics/questionnaire.tsx`
+- **DiagnosticFlowchart()** (2 connections) — `components/diagnostics/questionnaire.tsx`
+- **choose()** (2 connections) — `components/diagnostics/questionnaire.tsx`
+- **submit()** (2 connections) — `components/diagnostics/questionnaire.tsx`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 2](Community_2.md) (8 shared connections)
+- [Community 35](Community_35.md) (2 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `components/diagnostics/questionnaire.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 5 (100%)
+- EXTRACTED: 19 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

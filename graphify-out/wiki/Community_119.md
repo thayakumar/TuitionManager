@@ -1,26 +1,32 @@
 # Community 119
 
-> 2 nodes
+> 5 nodes
 
 ## Key Concepts
 
-- **sanitize-html** (3 connections) — `package.json`
-- **sanitize-html@^2.18.2** (2 connections) — `package.json`
+- **documents/new/page.tsx** (7 connections) — `app/documents/new/page.tsx`
+- **DocumentCreation()** (5 connections) — `components/document-creation.tsx`
+- **NewDocument()** (3 connections) — `app/documents/new/page.tsx`
+- **create()** (2 connections) — `components/document-creation.tsx`
+- **dynamic** (1 connections) — `app/documents/new/page.tsx`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 87](Community_87.md) (1 shared connections)
+- [Community 76](Community_76.md) (3 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 2](Community_2.md) (1 shared connections)
+- [Lesson Whiteboard Storage Service](Lesson_Whiteboard_Storage_Service.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `app/documents/new/page.tsx`
+- `components/document-creation.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 12 (92%)
+- INFERRED: 1 (8%)
 - AMBIGUOUS: 0 (0%)
 
 ---

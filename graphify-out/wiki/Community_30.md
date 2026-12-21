@@ -5,14 +5,14 @@
 ## Key Concepts
 
 - **db.ts** (101 connections) — `lib/db.ts`
-- **queryAll()** (76 connections) — `lib/db.ts`
+- **@libsql/client** (11 connections) — `package.json`
 - **ensureMigrated()** (8 connections) — `lib/db.ts`
 - **getClient()** (8 connections) — `lib/db.ts`
 - **initialize()** (5 connections) — `lib/db.ts`
 - **migrate.mjs** (5 connections) — `scripts/migrate.mjs`
 - **applyMigration()** (3 connections) — `lib/db.ts`
 - **migrate()** (3 connections) — `lib/db.ts`
-- **paged()** (3 connections) — `lib/mcp/catalog.ts`
+- **queuedWrite()** (3 connections) — `lib/db.ts`
 - **readSchemaVersion()** (2 connections) — `lib/db.ts`
 - **rowToObject()** (2 connections) — `lib/db.ts`
 - **writeSchemaVersion()** (2 connections) — `lib/db.ts`
@@ -33,29 +33,29 @@
 
 ## Relationships
 
-- [Community 81](Community_81.md) (15 shared connections)
-- [Community 25](Community_25.md) (13 shared connections)
-- [Community 15](Community_15.md) (12 shared connections)
-- [Community 56](Community_56.md) (9 shared connections)
-- [Community 13](Community_13.md) (8 shared connections)
+- [Community 34](Community_34.md) (10 shared connections)
 - [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (7 shared connections)
-- [Community 19](Community_19.md) (7 shared connections)
-- [Community 0](Community_0.md) (7 shared connections)
-- [Community 36](Community_36.md) (6 shared connections)
-- [Community 45](Community_45.md) (6 shared connections)
-- [Community 37](Community_37.md) (5 shared connections)
-- [Community 27](Community_27.md) (5 shared connections)
+- [Community 81](Community_81.md) (7 shared connections)
+- [Community 101](Community_101.md) (6 shared connections)
+- [Community 15](Community_15.md) (5 shared connections)
+- [Community 0](Community_0.md) (5 shared connections)
+- [Community 20](Community_20.md) (4 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (4 shared connections)
+- [Community 4](Community_4.md) (4 shared connections)
+- [Community 19](Community_19.md) (3 shared connections)
+- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
+- [Community 27](Community_27.md) (3 shared connections)
 
 ## Source Files
 
 - `lib/db.ts`
-- `lib/mcp/catalog.ts`
+- `package.json`
 - `scripts/migrate.mjs`
 
 ## Audit Trail
 
-- EXTRACTED: 183 (93%)
-- INFERRED: 13 (7%)
+- EXTRACTED: 121 (90%)
+- INFERRED: 13 (10%)
 - AMBIGUOUS: 0 (0%)
 
 ---

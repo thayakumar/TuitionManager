@@ -20,11 +20,12 @@
 
 ## Relationships
 
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
-- [Community 75](Community_75.md) (2 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 33](Community_33.md) (2 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Student Profile Authorization Tests](Student_Profile_Authorization_Tests.md) (1 shared connections)
 - [Community 73](Community_73.md) (1 shared connections)
+- [Community 67](Community_67.md) (1 shared connections)
+- [Community 50](Community_50.md) (1 shared connections)
 
 ## Source Files
 

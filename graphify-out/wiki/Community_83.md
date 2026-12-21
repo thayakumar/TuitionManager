@@ -4,44 +4,44 @@
 
 ## Key Concepts
 
-- **verifyAdminSession()** (41 connections) — `lib/auth.ts`
 - **recent/route.ts** (17 connections) — `app/api/upload/recent/route.ts`
-- **export.ts** (12 connections) — `lib/export.ts`
+- **driveFileId()** (16 connections) — `lib/attachment-url.ts`
+- **student-profile-actions.ts** (14 connections) — `lib/student-profile-actions.ts`
+- **attachment-url.ts** (11 connections) — `lib/attachment-url.ts`
+- **updateStudentProfile()** (10 connections) — `lib/student-profile-actions.ts`
 - **POST()** (7 connections) — `app/api/upload/recent/route.ts`
-- **exportClassesCsv()** (5 connections) — `lib/export.ts`
-- **exportInvoicesCsv()** (5 connections) — `lib/export.ts`
-- **exportStudentsCsv()** (5 connections) — `lib/export.ts`
+- **storageFile()** (6 connections) — `lib/storage-response.ts`
 - **connect()** (4 connections) — `app/api/upload/recent/route.ts`
 - **GET()** (4 connections) — `app/api/upload/recent/route.ts`
-- **toCsv()** (4 connections) — `lib/export.ts`
+- **storage-response.ts** (4 connections) — `lib/storage-response.ts`
 - **dynamic** (1 connections) — `app/api/upload/recent/route.ts`
 - **headers** (1 connections) — `app/api/upload/recent/route.ts`
 
 ## Relationships
 
-- [Community 101](Community_101.md) (8 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (7 shared connections)
-- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (5 shared connections)
-- [Community 19](Community_19.md) (5 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
-- [Community 47](Community_47.md) (4 shared connections)
-- [Collaborative Document Service & API](Collaborative_Document_Service_&_API.md) (3 shared connections)
-- [Community 15](Community_15.md) (3 shared connections)
-- [Community 30](Community_30.md) (3 shared connections)
-- [Community 37](Community_37.md) (2 shared connections)
-- [Community 78](Community_78.md) (2 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (11 shared connections)
+- [Community 4](Community_4.md) (9 shared connections)
+- [Community 101](Community_101.md) (7 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (6 shared connections)
+- [Community 120](Community_120.md) (5 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 6](Community_6.md) (4 shared connections)
+- [Community 100](Community_100.md) (3 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
 
 ## Source Files
 
 - `app/api/upload/recent/route.ts`
-- `lib/auth.ts`
-- `lib/export.ts`
+- `lib/attachment-url.ts`
+- `lib/storage-response.ts`
+- `lib/student-profile-actions.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 82 (96%)
-- INFERRED: 3 (4%)
+- EXTRACTED: 76 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

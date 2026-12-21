@@ -33,11 +33,10 @@
 
 ## Relationships
 
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (5 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (5 shared connections)
-- [Community 73](Community_73.md) (5 shared connections)
-- [Community 101](Community_101.md) (2 shared connections)
-- [Community 78](Community_78.md) (1 shared connections)
+- [Community 33](Community_33.md) (10 shared connections)
+- [Community 50](Community_50.md) (5 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (2 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
 - [Community 76](Community_76.md) (1 shared connections)
 - [Community 103](Community_103.md) (1 shared connections)
 

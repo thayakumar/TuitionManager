@@ -1,17 +1,17 @@
-# Graph Report - TuitionManager  (2026-12-16)
+# Graph Report - TuitionManager  (2026-12-21)
 
 ## Corpus Check
-- 389 files · ~570,770 words
+- 391 files · ~584,828 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 12 file(s) not represented in the graph (top: (none) 7, .css 3, .example 1)
 
 ## Summary
-- 2690 nodes · 9189 edges · 122 communities (109 shown, 13 thin omitted)
-- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 71 edges (avg confidence: 0.88)
+- 2779 nodes · 9381 edges · 133 communities (117 shown, 16 thin omitted)
+- Extraction: 99% EXTRACTED · 1% INFERRED · 0% AMBIGUOUS · INFERRED: 137 edges (avg confidence: 0.91)
 - Token cost: 30,747 input · 18,341 output
 
 ## Graph Freshness
-- Built from commit: `a7385a8d`
+- Built from commit: `62d200bd`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,20 +20,20 @@
 - Nav.tsx
 - DialogContent
 - Calendar Grid & Month Views
-- [studentId]/post/[postId]/page.tsx
-- diagnostics.ts
+- classroom-tabs.tsx
+- DiagnosticError
 - actionError
-- document-library.tsx
+- A. Core Schema, Validation, Grading & Analytics Engine (`lib/review/`)
 - Documents & Portal Regression Tests
 - Calendar Navigation & View Switcher
 - Review Quest Progression Engine
-- diagnostic-scoring.ts
-- Collaborative Document Service & API
-- students/[id]/page.tsx
-- KSSM Tingkatan 1 Curriculum Bank
-- lib/auth.ts
-- 3D Review Quest Game UI
 - event-calendar-lib.tsx
+- Collaborative Document Service & API
+- generate-review-quest-audit.cjs
+- KSSM Tingkatan 1 Curriculum Bank
+- PageHeader
+- 3D Review Quest Game UI
+- event-calendar-recurrence.tsx
 - Question Bank & Teacher Guides
 - verifyAdminSession
 - withTransaction
@@ -41,38 +41,38 @@
 - Calendar Drag-and-Drop Gestures
 - event-calendar-types.tsx
 - Attachment Transfer & Upload Authority
-- students/[id]/page.tsx
+- students/page.tsx
 - lib/types.ts
 - recurring-schedule-dialog.tsx
 - Invoice Generation & Business Time
 - Documents and Spreadsheets Subsystem Guide
 - db.ts
 - office-editor/package.json
-- text
-- classroom/post/[postId]/page.tsx
-- generate-invoice-dialog.tsx
+- id
+- ref_node_assert
+- queryAll
 - workspace.tsx
-- classroom/[studentId]/page.tsx
+- classes/[id]/page.tsx
 - execute
 - package.json
 - MCP Admin Operation Catalog
-- app/review/page.tsx
+- notification-provider.tsx
 - dependencies
 - Lesson Whiteboard Storage Service
 - Shadcn Component Registry Config
-- EventCalendarApi
+- OAuthError
 - app/invoices/page.tsx
 - scripts
 - actions.ts
-- family-chat.tsx
+- diagnostics.ts
 - Tailwind & Esbuild Build Tooling
-- Database Write Serialization Tests
+- ref_typescript
 - Teacher Guide A4 PDF Generator
 - Concurrent State Stress Tests
 - Root TypeScript Compiler Config
 - lesson-plans.test.cjs
 - Student Diagnostics Test Suite
-- queryOne
+- [token]/layout.tsx
 - cn
 - question-bank-manager.tsx
 - Family Chat Integration Tests
@@ -81,7 +81,7 @@
 - Teacher Learner Intelligence Analytics
 - games.ts
 - Alert Dialog UI Primitive
-- whiteboards.test.cjs
+- mcp/auth.ts
 - command-palette.tsx
 - ref_node_module
 - Core Business Logic Tests
@@ -91,51 +91,62 @@
 - Submitted Work Lineage Tests
 - http-input-stress.test.cjs
 - Office Editor TypeScript Config
-- ref_node_fs
+- validate-review.cjs
 - next
 - Admin Dashboard Metrics Tests
-- mcp/auth.ts
+- app/api/mcp/route.ts
 - Student Profile Authorization Tests
 - Signed Upload v2 Transfer Tests
 - students/[id]/page.tsx
 - meeting-room.tsx
 - verifyAdminSession
 - src/sheet.tsx
-- admin.ts
+- Hermes and Remote MCP Agent Setup Guide
 - Current User Capabilities and Business Test Guide
-- rich-text-editor.tsx
+- @tiptap/extension-highlight
 - PDF & File Handling Tests
-- validate-review.cjs
+- server.ts
 - WhiteboardCanvas
 - Radix Select UI Primitive
 - Web App Manifest Metadata
-- Meeting Note Save Queue Tests
+- ref_node_fs
 - Portal Loading Workspace Skeletons
-- uploadFile
+- family-chat.tsx
 - NPM Workspace Lifecycle Scripts
 - devDependencies
 - student-detail-tabs.tsx
-- app/notifications/page.tsx
-- post-class-report-dialog.tsx
+- diagnostic-types.ts
+- verifyAdminSession
 - getStorageSecret
 - Next.js Route Redirect Middleware
 - student-exams.test.cjs
 - Next.js Framework Configuration
-- DiagnosticQuestionnaire
-- diagnostics/[studentId]/route.ts
-- switch.tsx
+- admin-actions.ts
+- app/layout.tsx
+- diagnostic-scoring.ts
 - word.tsx
-- @radix-ui/react-avatar
+- [classId]/page.tsx
 - attendance-chart.tsx
-- jose
-- @radix-ui/react-label
-- @radix-ui/react-slot
-- @tiptap/extension-highlight
-- react-day-picker
+- queryOne
+- whiteboards.test.cjs
+- TuitionHub Project Architecture & Policy Guide (CLAUDE.md)
+- businessDateTime
+- overview/page.tsx
 - use-chat-outbox.ts
-- sanitize-html
+- documents/new/page.tsx
+- ActionValidationError
+- DiagnosticQuestionnaire
+- @date-fns/tz
+- jose
+- @tiptap/extension-underline
+- @radix-ui/react-scroll-area
+- @radix-ui/react-tabs
+- @radix-ui/react-tooltip
+- react@^18.3.1
+- react-day-picker
 - @tiptap/extension-link
-- zod
+- @tiptap/extension-text-align
+- @tiptap/starter-kit
 
 ## God Nodes (most connected - your core abstractions)
 1. `Button` - 170 edges
@@ -150,16 +161,16 @@
 10. `DialogContent()` - 64 edges
 
 ## Surprising Connections (you probably didn't know these)
-- `Revocable Guardian Parent Link` --conceptually_related_to--> `requireParent()`  [INFERRED]
-  GLOSSARY.md → lib/portal-context.ts
-- `Self-Hosted Gridcraft 0.19.1 WASM Spreadsheet Engine` --conceptually_related_to--> `GridcraftEditor()`  [INFERRED]
-  docs/DOCUMENTS.md → office-editor/src/sheet.tsx
-- `Server-Side Session and Scoped Bearer Authorization Model` --references--> `ownStudentContext()`  [EXTRACTED]
-  CLAUDE.md → lib/portal-context.ts
-- `Server-Side Session and Scoped Bearer Authorization Model` --references--> `requireParent()`  [EXTRACTED]
-  CLAUDE.md → lib/portal-context.ts
-- `Turso-Compatible Schema Version and Serialized Write Strategy` --references--> `withTransaction()`  [EXTRACTED]
-  CLAUDE.md → lib/db.ts
+- `Verified Corpus Totals (Static Authored Baseline)` --references--> `Item`  [INFERRED]
+  docs/REVIEW-QUEST-AUDIT-GUIDE.md → lib/review/types.ts
+- `Distribution by Cognitive Demand (`Skill`)` --references--> `Skill`  [INFERRED]
+  docs/REVIEW-QUEST-AUDIT-GUIDE.md → lib/review/types.ts
+- `Anatomy of Every Per-Question Audit Card` --references--> `formatItemAnswerKey()`  [INFERRED]
+  docs/REVIEW-QUEST-AUDIT-GUIDE.md → lib/review/standards.ts
+- `Mapping Cognitive `Skill` Tags to Bloom's Taxonomy & Indicative DSKP *Tahap Penguasaan*` --references--> `Skill`  [INFERRED]
+  docs/REVIEW-QUEST-AUDIT-GUIDE.md → lib/review/types.ts
+- `Q6. "If my student gets a question wrong, what should I do next?"` --references--> `selectAttemptItems()`  [INFERRED]
+  docs/REVIEW-QUEST-AUDIT-GUIDE.md → lib/review/engine.ts
 
 ## Import Cycles
 - None detected.
@@ -169,191 +180,191 @@
 - **Authenticated Resumable Attachment Transfer and Private Drive Connector** — docs_architecture_refactor_attachment_seam, appscript_upload_connector_v2, appscript_upload_dopost, docs_user_capabilities_and_test_guide_storage_connector, lib_attachment_transfer, lib_upload_authority [EXTRACTED 1.00]
 - **Unified Manual and Scheduled Monthly Invoice Generation Pipeline** — claude_attendance_billing_rules, docs_architecture_refactor_invoice_seam, docs_monthly_draft_invoices_scheduler_window, lib_invoice_generation, lib_monthly_invoices, app_api_cron_monthly_invoices_route [EXTRACTED 1.00]
 
-## Communities (122 total, 13 thin omitted)
+## Communities (133 total, 16 thin omitted)
 
 ### Community 0 - "fmtDateTime"
-Cohesion: 0.14
-Nodes (20): dynamic, StudentNoteRow, StudentNotesPage(), dynamic, ParentReportsPage(), dynamic, ReportRecord, sections (+12 more)
+Cohesion: 0.11
+Nodes (25): dynamic, StudentNoteRow, StudentNotesPage(), dynamic, RescheduleRequestsPage(), dynamic, ParentReportsPage(), dynamic (+17 more)
 
 ### Community 1 - "Nav.tsx"
-Cohesion: 0.06
-Nodes (57): bricolage, inter, lilitaOne, metadata, RootLayout(), viewport, dynamic, StudentPortalLayout() (+49 more)
+Cohesion: 0.18
+Nodes (21): BrandHomeLink(), useUnreadFamilyChats(), AdminNavigation(), contents(), NotificationBell(), UnreadBadge(), useUnreadNotifications(), useNotificationCounts() (+13 more)
 
 ### Community 2 - "DialogContent"
-Cohesion: 0.15
-Nodes (40): CancelClassDialog(), MovePostDialog(), MovePostForm(), ClassroomActions(), DeletePostButton(), POST_TYPES, PostDialog(), RichTextEditor (+32 more)
+Cohesion: 0.14
+Nodes (47): AddStudentDialog(), CancelClassDialog(), ClassroomActions(), DeletePostButton(), PostDialog(), TopicSelector(), CreateTopicButton(), TopicActions() (+39 more)
 
 ### Community 3 - "Calendar Grid & Month Views"
-Cohesion: 0.15
-Nodes (61): EventCalendarAgendaItem(), EventCalendarAgendaView(), EventCalendarAgendaViewProps, DEFAULT_VIEW_COMPONENTS, EventCalendarContent(), useEventCalendarGestures(), wasRecentChipPress(), wasRecentDrag() (+53 more)
+Cohesion: 0.16
+Nodes (56): EventCalendarContent(), useEventCalendarGestures(), wasRecentChipPress(), wasRecentDrag(), EVENT_CALENDAR_GHOST, EVENT_CALENDAR_SLOT_DRAFT, EventCalendarEvent(), EventCalendarViewContext (+48 more)
 
-### Community 4 - "[studentId]/post/[postId]/page.tsx"
+### Community 4 - "classroom-tabs.tsx"
+Cohesion: 0.06
+Nodes (73): dynamic, StudentClassroomPage(), AssignmentDetail(), AttachmentsList(), dynamic, POST_TYPE_CONFIG, PostContent(), PostDetailPage() (+65 more)
+
+### Community 5 - "DiagnosticError"
 Cohesion: 0.18
-Nodes (21): AssignmentDetail(), AssignmentState, assignmentState(), AssignmentStatus(), colors, ClassroomTabs(), ClassworkPanel(), drop() (+13 more)
-
-### Community 5 - "diagnostics.ts"
-Cohesion: 0.14
-Nodes (27): dynamic, GET(), dynamic, POST(), DIAGNOSTIC_VERSION, DiagnosticBank, loadDiagnosticBank(), publicQuestions() (+19 more)
+Nodes (15): dynamic, GET(), dynamic, failure(), GET(), POST(), dynamic, POST() (+7 more)
 
 ### Community 6 - "actionError"
-Cohesion: 0.20
-Nodes (13): GlobalError(), create(), confirmDelete(), RescheduleRequestDialog(), handleSubmit(), run(), handleSubmit(), StudentProfileForm() (+5 more)
+Cohesion: 0.12
+Nodes (18): GlobalError(), handleSubmit(), create(), confirm(), handleSubmit(), generate(), confirmDelete(), handleSubmit() (+10 more)
 
-### Community 7 - "document-library.tsx"
-Cohesion: 0.14
-Nodes (12): TopicActions(), DocumentLibrary(), actions(), openDialog(), Student, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuItem (+4 more)
+### Community 7 - "A. Core Schema, Validation, Grading & Analytics Engine (`lib/review/`)"
+Cohesion: 0.05
+Nodes (42): 10. Research & Pedagogy Traceability: Toolkit Lines → All 12 Game Modes, 11. Teacher's Pedagogical Q&A (Answering Every Classroom Review Question), 12. Direct Navigation Index to All 17 Chapter Dossiers & 36 Section Audits, 1. Executive Summary & Corpus Inventory, 2. Exact Repository File Map (Where Everything Lives), 3. Source Material & Language Fidelity Policy, 4. Why Each Question Format (`ItemKind`) & Game Mode (`GameId`) Was Chosen, 5. Pedagogical Shift: Form 1–3 (*ASK*) vs. Form 4–5 (*Sains Komputer*) (+34 more)
 
 ### Community 8 - "Documents & Portal Regression Tests"
 Cohesion: 0.04
 Nodes (51): assert, crypto, fixture(), load(), fs, Module, os, path (+43 more)
 
 ### Community 9 - "Calendar Navigation & View Switcher"
-Cohesion: 0.11
-Nodes (26): EventCalendarDatePicker(), EventCalendarDatePickerProps, EventCalendarNav(), EventCalendarNavNext(), EventCalendarNavPrev(), EventCalendarNavProps, EventCalendarNavToday(), EventCalendarTitle() (+18 more)
+Cohesion: 0.09
+Nodes (32): EventCalendarDatePicker(), EventCalendarDatePickerProps, EventCalendarNav(), EventCalendarNavNext(), EventCalendarNavPrev(), EventCalendarNavProps, EventCalendarNavToday(), EventCalendarTitle() (+24 more)
 
 ### Community 10 - "Review Quest Progression Engine"
-Cohesion: 0.11
-Nodes (44): dynamic, failure(), GET(), NO_STORE, POST(), findChapter(), findCheckpoint(), itemIndex() (+36 more)
+Cohesion: 0.09
+Nodes (57): dynamic, failure(), GET(), NO_STORE, POST(), A. Core Schema, Validation, Grading & Analytics Engine (`lib/review/`), A. Structured Misconception Taxonomy (338 Chapter-Scoped Tags), B. Exact Server-Side Grading Formulas (`lib/review/engine.ts` → `gradeItem`) (+49 more)
 
-### Community 11 - "diagnostic-scoring.ts"
-Cohesion: 0.15
-Nodes (20): ACTION_TEMPLATES, DiagnosticBankQuestion, RISK_RULES, STRAND_ORDER, STRANDS, checkDiagnosticAnswer(), computeDiagnosticReport(), diagnosticBand() (+12 more)
+### Community 11 - "event-calendar-lib.tsx"
+Cohesion: 0.14
+Nodes (18): createEventCalendarStore(), EventCalendarStore, buildEventIndex(), DEFAULT_WEEKEND_DAYS, defaultEventOrder(), eventsOverlap(), getViewDateRange(), isBarOccurrence() (+10 more)
 
 ### Community 12 - "Collaborative Document Service & API"
 Cohesion: 0.15
 Nodes (35): C, dynamic, GET(), POST(), dynamic, GET(), POST(), dynamic (+27 more)
 
-### Community 13 - "students/[id]/page.tsx"
-Cohesion: 0.17
-Nodes (24): dynamic, StudentDashboardPage(), dynamic, statusIcon(), StudentSchedulePage(), RescheduleRequestsPage(), ArchiveLink(), diagnosticStatusMeta() (+16 more)
+### Community 13 - "generate-review-quest-audit.cjs"
+Cohesion: 0.08
+Nodes (41): answerText(), block(), BOOKS, cache, checkpointSection(), contentFiles(), contextOf(), corroborate() (+33 more)
 
 ### Community 14 - "KSSM Tingkatan 1 Curriculum Bank"
 Cohesion: 0.03
-Nodes (83): checkpoints, misconceptions, checkpoints, misconceptions, checkpoints, misconceptions, checkpoints, misconceptions (+75 more)
+Nodes (77): checkpoints, misconceptions, checkpoints, misconceptions, checkpoints, misconceptions, checkpoints, misconceptions (+69 more)
 
-### Community 15 - "lib/auth.ts"
-Cohesion: 0.09
-Nodes (29): ChatsPage(), dynamic, dynamic, StudentChatThreadPage(), Documents(), dynamic, dynamic, groups (+21 more)
+### Community 15 - "PageHeader"
+Cohesion: 0.10
+Nodes (27): ChatsPage(), dynamic, dynamic, StudentChatThreadPage(), ClassroomPage(), dynamic, StudentClassroom, Documents() (+19 more)
 
 ### Community 16 - "3D Review Quest Game UI"
 Cohesion: 0.10
 Nodes (31): dynamic, StudentReviewQuestPage(), FeedbackBanner(), formatDuration(), GamePlayer(), buildResponse(), handleCheck(), SKILL_LABELS_BM (+23 more)
 
-### Community 17 - "event-calendar-lib.tsx"
-Cohesion: 0.11
-Nodes (23): buildEventIndex(), DEFAULT_WEEKEND_DAYS, isBarOccurrence(), lastDayOfZonedMonth(), PackedPosition, packWeekRowLanes(), rangesIntersect(), segmentOccurrence() (+15 more)
+### Community 17 - "event-calendar-recurrence.tsx"
+Cohesion: 0.23
+Nodes (10): EventCalendarRecurrenceError, expandRecurrence(), parseRRuleDate(), parseRRuleString(), PERIOD_MS, resolveRule(), WEEKDAYS, EventCalendarRecurrenceRule (+2 more)
 
 ### Community 18 - "Question Bank & Teacher Guides"
 Cohesion: 0.11
-Nodes (35): dynamic, failure(), GET(), NO_STORE, POST(), ChapterTeacherGuidePage(), dynamic, renderItemBody() (+27 more)
+Nodes (35): dynamic, failure(), GET(), NO_STORE, POST(), dynamic, ReviewBankStudioPage(), ChapterTeacherGuidePage() (+27 more)
 
 ### Community 19 - "verifyAdminSession"
-Cohesion: 0.20
-Nodes (11): dynamic, GET(), dynamic, GET(), dynamic, LessonWhiteboard(), getStudentSession(), requireStudent() (+3 more)
+Cohesion: 0.29
+Nodes (7): dynamic, GET(), dynamic, GET(), DomainError, classroomAccess(), ClassroomAccessError
 
 ### Community 20 - "withTransaction"
-Cohesion: 0.17
-Nodes (46): save(), save(), resolve(), updateAccess(), handleToggle(), addPostAttachment(), approveRescheduleRequest(), cancelClass() (+38 more)
+Cohesion: 0.18
+Nodes (31): save(), run(), updateAccess(), handleToggle(), cancelClassQuick(), createClassQuick(), createTopic(), deactivateStudent() (+23 more)
 
 ### Community 21 - "Family Chat & Notification Feed"
-Cohesion: 0.13
-Nodes (29): dynamic, dynamic, fail(), GET(), POST(), dynamic, GET(), open() (+21 more)
+Cohesion: 0.12
+Nodes (32): dynamic, dynamic, fail(), GET(), POST(), dynamic, GET(), getStudentSession() (+24 more)
 
 ### Community 22 - "Calendar Drag-and-Drop Gestures"
-Cohesion: 0.09
-Nodes (24): activeGestureCancels, beginBlockedGesture(), beginGesture(), BeginGestureConfig, cancelActiveEventCalendarGestures(), collectSurface(), DayCellRect, EVENT_CALENDAR_ACTIVATION (+16 more)
+Cohesion: 0.08
+Nodes (25): activeGestureCancels, beginBlockedGesture(), beginGesture(), BeginGestureConfig, cancelActiveEventCalendarGestures(), collectSurface(), DayCellRect, EVENT_CALENDAR_ACTIVATION (+17 more)
 
 ### Community 23 - "event-calendar-types.tsx"
 Cohesion: 0.04
-Nodes (67): ALL_VIEWS, BASE_VIEWS, EventCalendarContentProps, createEventCalendarStore(), DEFAULT_INTERACTIONS, DEFAULT_VIEW_CONFIG, DEFAULT_WEEKEND_DAYS, EMPTY_BARS (+59 more)
+Nodes (65): ALL_VIEWS, BASE_VIEWS, EventCalendarContentProps, DEFAULT_INTERACTIONS, DEFAULT_VIEW_CONFIG, DEFAULT_WEEKEND_DAYS, EMPTY_BARS, EMPTY_BUCKET (+57 more)
 
 ### Community 24 - "Attachment Transfer & Upload Authority"
-Cohesion: 0.17
-Nodes (22): matchesType(), POST(), doPost Resumable Upload and Byte-Range Read Handler, attachmentTransfer(), currentUploadActor(), currentUploadSession(), googleUploadTarget(), uploadOrigin() (+14 more)
+Cohesion: 0.13
+Nodes (28): dynamic, GET, HEAD, headers, LegacyConnectorError, maxDuration, serveFile(), read() (+20 more)
 
-### Community 25 - "students/[id]/page.tsx"
-Cohesion: 0.14
-Nodes (31): ACTIVE_STATUSES, dynamic, InvoiceDetailPage(), dynamic, ParentInvoiceDetailPage(), dynamic, ParentInvoicesPage(), dynamic (+23 more)
+### Community 25 - "students/page.tsx"
+Cohesion: 0.28
+Nodes (13): dynamic, StudentsPage(), InvoiceDocument(), invoiceStatusBadgeClass(), Avatar, AvatarFallback, Table(), TableBody() (+5 more)
 
 ### Community 26 - "lib/types.ts"
-Cohesion: 0.07
-Nodes (37): AttachmentsList(), dynamic, POST_TYPE_CONFIG, PostContent(), PostDetailPage(), PostType, EditPostButton(), Submitted Work and Gradable Current Submission (+29 more)
+Cohesion: 0.08
+Nodes (27): dynamic, ParentAttendancePage(), normalizedAttendance(), PortalStudent, PUBLIC_INVOICE_COLUMNS, PUBLIC_LESSON_COLUMNS, Attendance, ClassNote (+19 more)
 
 ### Community 27 - "recurring-schedule-dialog.tsx"
-Cohesion: 0.14
-Nodes (23): dynamic, SchedulePage(), dynamic, NewRecurringPage(), DAYS, RecurringScheduleDialog(), submit(), RecurringScheduleFields() (+15 more)
+Cohesion: 0.11
+Nodes (34): dynamic, SchedulePage(), dynamic, NewRecurringPage(), dynamic, EditStudentPage(), NewStudentPage(), ExportButton() (+26 more)
 
 ### Community 28 - "Invoice Generation & Business Time"
-Cohesion: 0.11
-Nodes (28): dynamic, GET(), maxDuration, TuitionHub Project Architecture & Policy Guide (CLAUDE.md), run(), 23 Nov 2026 Deep-Module Architecture Refactor, Automatic Monthly Draft Invoices Guide, Managed Attachment Transfer (+20 more)
+Cohesion: 0.16
+Nodes (19): dynamic, GET(), maxDuration, Automatic Monthly Draft Invoices Guide, generateInvoiceQuick(), generateInvoiceResult(), billingMonth(), businessDate() (+11 more)
 
 ### Community 29 - "Documents and Spreadsheets Subsystem Guide"
 Cohesion: 0.32
 Nodes (7): Isolated CasualOffice Docs Full-Page Editor, Self-Hosted Gridcraft 0.19.1 WASM Spreadsheet Engine, Documents and Spreadsheets Subsystem Guide, Excaliflow Personal and Lesson Whiteboards, Wordcraft Rust/WASM Word Processor Assessment, Wordcraft Same-Origin Parent Host Bridge (?host=parent), Isolated Office Editor HTML Shell (office-editor/index.html)
 
 ### Community 30 - "db.ts"
-Cohesion: 0.10
-Nodes (14): ADDED_COLUMNS, applyMigration(), ensureMigrated(), getClient(), INCREMENTAL_MIGRATIONS, initialize(), migrate(), queryAll() (+6 more)
+Cohesion: 0.09
+Nodes (14): ADDED_COLUMNS, applyMigration(), ensureMigrated(), getClient(), INCREMENTAL_MIGRATIONS, initialize(), migrate(), queuedWrite() (+6 more)
 
 ### Community 31 - "office-editor/package.json"
 Cohesion: 0.15
 Nodes (17): dependencies, @casualoffice/sheets@0.20.0, @fontsource-variable/material-symbols-outlined@5.3.9, @hocuspocus/provider@2.15.3, react@18.3.1, react-dom@18.3.1, yjs@13.6.31, react (+9 more)
 
-### Community 32 - "text"
-Cohesion: 0.14
-Nodes (29): handleSubmit(), remove(), errorMessage(), submit(), create(), ActionValidationError, activeStudent(), attachFiles() (+21 more)
+### Community 32 - "id"
+Cohesion: 0.19
+Nodes (19): save(), resolve(), activeStudent(), approveRescheduleRequest(), createRescheduleRequest(), extendRecurrence(), generateRecurrence(), gradeSubmissionResult() (+11 more)
 
-### Community 33 - "classroom/post/[postId]/page.tsx"
-Cohesion: 0.23
-Nodes (17): dynamic, POST_TYPE_CONFIG, StudentPostDetailPage(), SubmissionStatus(), AttachmentCard(), imageAttachment(), ImagePreviewDialog(), AttemptWork() (+9 more)
+### Community 33 - "ref_node_assert"
+Cohesion: 0.07
+Nodes (23): assert, file, fs, m, Module, path, sample, test (+15 more)
 
-### Community 34 - "generate-invoice-dialog.tsx"
-Cohesion: 0.18
-Nodes (18): dynamic, EditStudentPage(), NewStudentPage(), AddStudentDialog(), handleSubmit(), DashboardQuickActions(), StudentOption, Field() (+10 more)
+### Community 34 - "queryAll"
+Cohesion: 0.20
+Nodes (23): ACTIVE_STATUSES, dynamic, InvoiceDetailPage(), InvoicesPage(), dynamic, ParentInvoiceDetailPage(), dynamic, ParentInvoicesPage() (+15 more)
 
 ### Community 35 - "workspace.tsx"
-Cohesion: 0.10
-Nodes (23): DiagnosticsPage(), dynamic, DiagnosticPage(), dynamic, dynamic, StudentDiagnosticPage(), DiagnosticReportView(), strandNames (+15 more)
+Cohesion: 0.13
+Nodes (18): DiagnosticsPage(), dynamic, DiagnosticPage(), dynamic, dynamic, StudentDiagnosticPage(), date(), DiagnosticList() (+10 more)
 
-### Community 36 - "classroom/[studentId]/page.tsx"
-Cohesion: 0.36
-Nodes (6): dynamic, StudentClassroomPage(), dynamic, StudentClassroomPage(), ClassroomBanner(), Topic
+### Community 36 - "classes/[id]/page.tsx"
+Cohesion: 0.15
+Nodes (15): ClassDetailPage(), dynamic, LessonPlanReportChecklist(), Separator(), WhatsAppShare(), ClassReportLessonPlanPayload, DashboardStudentLessonPlan, FormLessonPlan (+7 more)
 
 ### Community 37 - "execute"
-Cohesion: 0.15
-Nodes (24): handleSubmit(), handleSubmit(), onSubmit(), changeAdminPasswordAction(), deleteStudentNote(), loginAdmin(), loginStudent(), logoutAdmin() (+16 more)
+Cohesion: 0.26
+Nodes (14): handleSubmit(), handleSubmit(), onSubmit(), changeAdminPasswordAction(), loginAdmin(), loginStudent(), clearLoginFailures(), hashPassword() (+6 more)
 
 ### Community 38 - "package.json"
 Cohesion: 0.10
-Nodes (19): @radix-ui/react-dropdown-menu@^2.2.1, @radix-ui/react-popover@^1.3.1, @radix-ui/react-tooltip@^1.4.1, @tiptap/extension-image@^3.34.0, @tiptap/extension-underline@^3.34.0, @tiptap/react@^3.34.0, @tiptap/starter-kit@^3.34.0, name (+11 more)
+Nodes (19): @radix-ui/react-dropdown-menu@^2.2.1, @radix-ui/react-label@^2.1.17, @radix-ui/react-popover@^1.3.1, @radix-ui/react-slot@^1.5.0, @radix-ui/react-switch@^1.4.1, tw-animate-css@^1.4.0, zod@^4.6.7, name (+11 more)
 
 ### Community 39 - "MCP Admin Operation Catalog"
-Cohesion: 0.09
-Nodes (19): removeDuitNowQR(), saveDuitNowQR(), saveReportQuick(), checked(), Context, date, empty, fields (+11 more)
+Cohesion: 0.10
+Nodes (17): deleteStudentNote(), checked(), Context, date, empty, fields, file, id (+9 more)
 
-### Community 40 - "app/review/page.tsx"
-Cohesion: 0.27
-Nodes (8): dynamic, ReviewBankStudioPage(), AdminReviewOverviewPage(), dynamic, fmtDuration(), ReviewSubnav(), availableForms(), getTeacherReviewOverview()
+### Community 40 - "notification-provider.tsx"
+Cohesion: 0.17
+Nodes (17): NotificationCountContext, NotificationCounts, claim(), memory, NotificationProvider(), refresh(), show(), targetFor() (+9 more)
 
 ### Community 41 - "dependencies"
-Cohesion: 0.08
-Nodes (24): dependencies, @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, date-fns@^4.4.0, @date-fns/tz@^1.5.0, @libsql/client@^0.18.0, lucide-react@^0.417.0 (+16 more)
+Cohesion: 0.09
+Nodes (23): dependencies, @base-ui/react@^1.9.0, class-variance-authority@^0.7.1, cn@^0.5.2, date-fns@^4.4.0, @libsql/client@^0.18.0, lucide-react@^0.417.0, @modelcontextprotocol/ext-apps@^2.0.4 (+15 more)
 
 ### Community 42 - "Lesson Whiteboard Storage Service"
-Cohesion: 0.15
-Nodes (22): Context, dynamic, failure(), GET(), headers, PUT(), sameOrigin(), dynamic (+14 more)
+Cohesion: 0.21
+Nodes (18): Context, dynamic, failure(), GET(), headers, PUT(), sameOrigin(), Actor (+10 more)
 
 ### Community 43 - "Shadcn Component Registry Config"
 Cohesion: 0.10
 Nodes (20): aliases, components, hooks, lib, ui, utils, iconLibrary, registries (+12 more)
 
-### Community 44 - "EventCalendarApi"
-Cohesion: 0.12
-Nodes (4): EventCalendarApi, midnightTicker, CalendarEvent, EventCalendarEventId
+### Community 44 - "OAuthError"
+Cohesion: 0.20
+Nodes (16): dynamic, POST(), runtime, dynamic, POST(), runtime, dynamic, POST() (+8 more)
 
 ### Community 45 - "app/invoices/page.tsx"
 Cohesion: 0.23
-Nodes (15): dynamic, Filters, FinancialHistoryPage(), dynamic, InvoicesPage(), formatMonth(), MonthData, RevenueChart() (+7 more)
+Nodes (14): dynamic, Filters, FinancialHistoryPage(), dynamic, formatMonth(), MonthData, RevenueChart(), RevenueTrend() (+6 more)
 
 ### Community 46 - "scripts"
 Cohesion: 0.67
@@ -361,19 +372,19 @@ Nodes (3): scripts, build, typecheck
 
 ### Community 47 - "actions.ts"
 Cohesion: 0.12
-Nodes (35): handleSubmit(), markRead(), submit(), addStudentNote(), ClassroomPost, createRescheduleRequest(), createStudent(), createStudentQuick() (+27 more)
+Nodes (34): handleSubmit(), markRead(), submit(), addStudentNote(), ClassroomPost, createStudent(), createStudentQuick(), deleteInvoice() (+26 more)
 
-### Community 48 - "family-chat.tsx"
-Cohesion: 0.13
-Nodes (18): ChatPage(), dynamic, ChatMessage, ChatRole, ChatRoom, day(), Draft, FamilyChat() (+10 more)
+### Community 48 - "diagnostics.ts"
+Cohesion: 0.22
+Nodes (15): publicQuestions(), checkDiagnosticAnswer(), computeDiagnosticReport(), diagnosticBand(), normalizeDiagnosticAnswers(), percent(), Actor, answersOf() (+7 more)
 
 ### Community 49 - "Tailwind & Esbuild Build Tooling"
 Cohesion: 0.11
 Nodes (19): devDependencies, esbuild@^0.28.2, postcss@^8.5.32, tailwindcss@^4.3.5, @tailwindcss/postcss@^4.3.5, @types/node@^20.14.0, @types/react@^18.3.3, @types/react-dom@^18.3.0 (+11 more)
 
-### Community 50 - "Database Write Serialization Tests"
-Cohesion: 0.11
-Nodes (16): assert, fs, Module, os, path, test, ts, assert (+8 more)
+### Community 50 - "ref_typescript"
+Cohesion: 0.20
+Nodes (9): assert, fs, loader(), Module, os, path, root, test (+1 more)
 
 ### Community 51 - "Teacher Guide A4 PDF Generator"
 Cohesion: 0.10
@@ -395,24 +406,24 @@ Nodes (12): assert, createFixture(), load(), fs, Module, os, path, React (+4 mor
 Cohesion: 0.12
 Nodes (14): admin, assert, configure(), fixture(), load(), fs, Module, os (+6 more)
 
-### Community 56 - "queryOne"
-Cohesion: 0.25
-Nodes (14): dynamic, ParentAttendancePage(), ParentShareLayout(), dynamic, ParentDashboard(), queryOne(), attendanceSummary(), normalizedAttendance() (+6 more)
+### Community 56 - "[token]/layout.tsx"
+Cohesion: 0.31
+Nodes (7): dynamic, StudentPortalLayout(), dynamic, ParentShareLayout(), PortalNav(), labels, WorkspaceHeader()
 
 ### Community 57 - "cn"
-Cohesion: 0.16
-Nodes (8): IconStack(), IconStackLayer(), IconStackProps, Progress(), ProgressIndicator(), ProgressTrack(), @base-ui/react, cn
+Cohesion: 0.14
+Nodes (13): EventCalendarAgendaItem(), EventCalendarAgendaView(), EventCalendarAgendaViewProps, DEFAULT_VIEW_COMPONENTS, getRangeKey(), IconStack(), IconStackLayer(), IconStackProps (+5 more)
 
 ### Community 58 - "question-bank-manager.tsx"
-Cohesion: 0.24
-Nodes (9): blankItemForKind(), KIND_LABELS, QuestionBankManager(), handleDelete(), handleRestore(), handleSaveDraft(), openNewQuestion(), refreshBank() (+1 more)
+Cohesion: 0.19
+Nodes (12): AdminReviewOverviewPage(), dynamic, fmtDuration(), blankItemForKind(), QuestionBankManager(), handleDelete(), handleRestore(), handleSaveDraft() (+4 more)
 
 ### Community 59 - "Family Chat Integration Tests"
 Cohesion: 0.13
 Nodes (13): admin, assert, fixture(), load(), fs, Module, os, parent (+5 more)
 
 ### Community 60 - "Business Rules Stress Tests"
-Cohesion: 0.13
+Cohesion: 0.14
 Nodes (10): assert, fixture(), load(), fs, Module, os, path, root (+2 more)
 
 ### Community 61 - "Review Quest Engine Tests"
@@ -424,16 +435,16 @@ Cohesion: 0.24
 Nodes (11): AdminStudentReviewDetailPage(), dynamic, fmtDate(), fmtDuration(), ItemFilter, TeacherStudentAnalytics(), handleSaveStudentForm(), handleSwitchViewingForm() (+3 more)
 
 ### Community 63 - "games.ts"
-Cohesion: 0.24
-Nodes (11): GameInfo, GAMES, MAX_PLAY_SECONDS, MIN_PLAY_SECONDS, SECONDS_PER_KIND, GameId, ItemKind, estimateSeconds() (+3 more)
+Cohesion: 0.31
+Nodes (9): GameInfo, GAMES, MAX_PLAY_SECONDS, MIN_PLAY_SECONDS, SECONDS_PER_KIND, estimateSeconds(), itemErrors(), uniq() (+1 more)
 
 ### Community 64 - "Alert Dialog UI Primitive"
 Cohesion: 0.10
 Nodes (31): barFillClasses(), DeltaPill(), ExamFormState, gradeBadgeClasses(), StudentExamTrackerCard(), handleConfirmDelete(), handleSave(), AlertDialog() (+23 more)
 
-### Community 65 - "whiteboards.test.cjs"
-Cohesion: 0.17
-Nodes (12): assert, crypto, fixture(), load(), fs, Module, { NextRequest }, os (+4 more)
+### Community 65 - "mcp/auth.ts"
+Cohesion: 0.21
+Nodes (20): Authorize(), dynamic, AgentConsentButtons(), audit(), Authorization, authorization(), Client, client() (+12 more)
 
 ### Community 66 - "command-palette.tsx"
 Cohesion: 0.38
@@ -471,24 +482,24 @@ Nodes (9): assert, fs, InputError, load(), Module, path, root, test (+1 more)
 Cohesion: 0.17
 Nodes (11): compilerOptions, esModuleInterop, jsx, lib, module, moduleResolution, noEmit, skipLibCheck (+3 more)
 
-### Community 75 - "ref_node_fs"
-Cohesion: 0.08
-Nodes (20): dynamic, GET(), script, assert, file, fs, m, Module (+12 more)
+### Community 75 - "validate-review.cjs"
+Cohesion: 0.20
+Nodes (10): cache, files, fs, load(), Module, path, root, seen (+2 more)
 
 ### Community 76 - "next"
-Cohesion: 0.10
-Nodes (29): AdminLoginPage(), StudentLoginPage(), RecurringSeriesPage(), BusyContext, useActionBusy(), AgentConnections(), Connection, GradeSubmissionForm() (+21 more)
+Cohesion: 0.09
+Nodes (26): AdminLoginPage(), StudentLoginPage(), BusyContext, useActionBusy(), GradeSubmissionForm(), JitsiMeeting(), Window, MonthlyDraftsButton() (+18 more)
 
 ### Community 77 - "Admin Dashboard Metrics Tests"
 Cohesion: 0.17
 Nodes (12): assert, cache, fs, load(), Module, os, path, React (+4 more)
 
-### Community 78 - "mcp/auth.ts"
-Cohesion: 0.05
-Nodes (76): dynamic, POST(), runtime, dynamic, POST(), runtime, dynamic, POST() (+68 more)
+### Community 78 - "app/api/mcp/route.ts"
+Cohesion: 0.15
+Nodes (17): dynamic, GET(), DELETE, dynamic, maxDuration, POST(), runtime, dynamic (+9 more)
 
 ### Community 79 - "Student Profile Authorization Tests"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (10): assert, fixture(), load(), fs, Module, os, path, root (+2 more)
 
 ### Community 80 - "Signed Upload v2 Transfer Tests"
@@ -496,40 +507,36 @@ Cohesion: 0.18
 Nodes (9): assert, fs, loader(), Module, os, path, root, test (+1 more)
 
 ### Community 81 - "students/[id]/page.tsx"
-Cohesion: 0.15
-Nodes (33): ClassDetailPage(), dynamic, ClassroomPage(), dynamic, StudentClassroom, DashboardPage(), dynamic, dynamic (+25 more)
+Cohesion: 0.17
+Nodes (38): DashboardPage(), dynamic, dynamic, NewInvoicePage(), dynamic, StudentDashboardPage(), StudentProfilePage(), dynamic (+30 more)
 
 ### Community 82 - "meeting-room.tsx"
-Cohesion: 0.13
-Nodes (12): dynamic, MeetingPage(), MeetingRoom(), handleHangup(), handleLeave(), NoteSaveQueue, isAdminRequest(), generateJaasJwt() (+4 more)
+Cohesion: 0.17
+Nodes (4): MeetingRoom(), handleHangup(), handleLeave(), NoteSaveQueue
 
 ### Community 83 - "verifyAdminSession"
-Cohesion: 0.32
-Nodes (10): connect(), dynamic, GET(), headers, POST(), verifyAdminSession(), exportClassesCsv(), exportInvoicesCsv() (+2 more)
+Cohesion: 0.29
+Nodes (8): connect(), dynamic, GET(), headers, POST(), driveFileId(), storageFile(), updateStudentProfile()
 
 ### Community 84 - "src/sheet.tsx"
 Cohesion: 0.53
 Nodes (4): blank(), Editor(), Editor(), GridcraftEditor()
 
-### Community 85 - "admin.ts"
-Cohesion: 0.33
-Nodes (4): Embedded MCP Apps Read Result Panel, app, @modelcontextprotocol/ext-apps@^2.0.4, @modelcontextprotocol/ext-apps
+### Community 85 - "Hermes and Remote MCP Agent Setup Guide"
+Cohesion: 0.15
+Nodes (6): Hermes and Remote MCP Agent Setup Guide, Embedded MCP Apps Read Result Panel, Scoped Family Chat with Optimistic Send and Retry Recovery, app, local, remote
 
 ### Community 86 - "Current User Capabilities and Business Test Guide"
 Cohesion: 0.18
 Nodes (12): authorizeConnector Drive & UrlFetch Scope Initializer, Google Apps Script Private Drive Connector v2, Current User Capabilities and Business Test Guide, One-Time 35-Question Bilingual Readiness Diagnostic, Recurring Lesson Series and Single-Tutor Overlap Guard, Student and Parent Reschedule Request Workflow, Resumable 2 MiB Attachment Uploads and Byte-Range PDF Viewer, Isolated Local SQLite and Turso Development Workflow (+4 more)
 
-### Community 87 - "rich-text-editor.tsx"
-Cohesion: 0.31
-Nodes (10): Comment, editorHtml(), autoLinkHtml(), autoLinkText(), escapeRichText(), isRichText(), richTextHtml(), richTextPlainText() (+2 more)
-
 ### Community 88 - "PDF & File Handling Tests"
 Cohesion: 0.20
 Nodes (9): assert, fs, loader(), Module, os, path, root, test (+1 more)
 
-### Community 89 - "validate-review.cjs"
+### Community 89 - "server.ts"
 Cohesion: 0.20
-Nodes (10): cache, files, fs, load(), Module, path, root, seen (+2 more)
+Nodes (11): context, withAgentAdmin(), MCP_APP_HTML, AgentPrincipal, requireScope(), validatePrincipal(), catalog(), operations (+3 more)
 
 ### Community 90 - "WhiteboardCanvas"
 Cohesion: 0.35
@@ -543,17 +550,17 @@ Nodes (9): SelectContent, SelectItem, SelectLabel, SelectScrollDownButton, Selec
 Cohesion: 0.20
 Nodes (9): background_color, description, display, icons, name, orientation, short_name, start_url (+1 more)
 
-### Community 93 - "Meeting Note Save Queue Tests"
-Cohesion: 0.20
-Nodes (7): assert, filename, fs, m, Module, test, ts
+### Community 93 - "ref_node_fs"
+Cohesion: 0.15
+Nodes (9): script, assert, filename, fs, mod, Module, path, test (+1 more)
 
 ### Community 94 - "Portal Loading Workspace Skeletons"
 Cohesion: 0.46
 Nodes (4): Loading(), StudentPortalLoading(), ParentPortalLoading(), WorkspaceSkeleton()
 
-### Community 95 - "uploadFile"
-Cohesion: 0.22
-Nodes (14): SubmissionForm(), selectFile(), upload(), RichTextEditor(), insertImages(), UploadedFile, UploadFailure, uploadFile() (+6 more)
+### Community 95 - "family-chat.tsx"
+Cohesion: 0.08
+Nodes (34): SubmissionForm(), selectFile(), ChatMessage, ChatRole, ChatRoom, day(), Draft, FamilyChat() (+26 more)
 
 ### Community 96 - "NPM Workspace Lifecycle Scripts"
 Cohesion: 0.25
@@ -567,17 +574,17 @@ Nodes (5): devDependencies, typescript@5.9.3, vite@6.4.1, typescript, vite
 Cohesion: 0.31
 Nodes (8): isStudentTabId(), STUDENT_TAB_IDS, StudentDetailTabs(), handleKeyDown(), handlePanelClick(), selectTab(), StudentTabId, TAB_LABELS
 
-### Community 99 - "app/notifications/page.tsx"
-Cohesion: 0.36
-Nodes (8): dynamic, iconForType(), NotificationsPage(), dynamic, StudentNotificationsPage(), NotificationReadAction(), NotificationReadLink(), getNotificationSummary()
+### Community 99 - "diagnostic-types.ts"
+Cohesion: 0.15
+Nodes (13): DiagnosticReportView(), strandNames, strands, strandStyles, DiagnosticAnswer, DiagnosticAnswers, DiagnosticBand, DiagnosticBilingual (+5 more)
 
-### Community 100 - "post-class-report-dialog.tsx"
-Cohesion: 0.31
-Nodes (4): LessonPlanReportChecklist(), PostClassReportDialog(), handleSubmit(), ClassReportLessonPlanPayload
+### Community 100 - "verifyAdminSession"
+Cohesion: 0.36
+Nodes (8): dynamic, LessonWhiteboard(), agentAdminAuthorized(), verifyAdminSession(), exportClassesCsv(), exportInvoicesCsv(), exportStudentsCsv(), toCsv()
 
 ### Community 101 - "getStorageSecret"
-Cohesion: 0.12
-Nodes (18): dynamic, GET, HEAD, headers, LegacyConnectorError, maxDuration, serveFile(), read() (+10 more)
+Cohesion: 0.15
+Nodes (18): dynamic, GET(), dynamic, failure(), headers, maxDuration, PUT(), cookieOptions (+10 more)
 
 ### Community 102 - "Next.js Route Redirect Middleware"
 Cohesion: 0.50
@@ -587,25 +594,61 @@ Nodes (4): config, middleware(), PUBLIC_PATHS, publicDestination()
 Cohesion: 0.11
 Nodes (13): api(), App(), clientId, assert, createFixture(), load(), fs, Module (+5 more)
 
-### Community 106 - "DiagnosticQuestionnaire"
-Cohesion: 0.53
-Nodes (6): DiagnosticFlowchart(), DiagnosticQuestionnaire(), choose(), flush(), move(), submit()
+### Community 106 - "admin-actions.ts"
+Cohesion: 0.29
+Nodes (10): AgentsPage(), dynamic, AgentConnections(), Connection, browser(), createAgentKey(), decideAgentConsent(), revokeAgentConnection() (+2 more)
 
-### Community 107 - "diagnostics/[studentId]/route.ts"
-Cohesion: 0.60
-Nodes (4): dynamic, failure(), GET(), POST()
+### Community 107 - "app/layout.tsx"
+Cohesion: 0.15
+Nodes (15): bricolage, inter, lilitaOne, metadata, RootLayout(), viewport, BusyProvider(), LayoutShell() (+7 more)
 
-### Community 108 - "switch.tsx"
-Cohesion: 0.50
-Nodes (3): Switch, @radix-ui/react-switch@^1.4.1, @radix-ui/react-switch
+### Community 108 - "diagnostic-scoring.ts"
+Cohesion: 0.23
+Nodes (12): ACTION_TEMPLATES, DIAGNOSTIC_VERSION, DiagnosticBank, DiagnosticBankQuestion, loadDiagnosticBank(), RISK_RULES, STRAND_ORDER, STRANDS (+4 more)
 
 ### Community 109 - "word.tsx"
 Cohesion: 0.33
 Nodes (6): @casualoffice/docs@1.4.2, jszip@3.10.2, blank(), Editor(), @casualoffice/docs, jszip
 
+### Community 110 - "[classId]/page.tsx"
+Cohesion: 0.40
+Nodes (8): dynamic, MeetingPage(), isAdminRequest(), generateJaasJwt(), getJaasAppId(), getPrivateKey(), isJaasConfigured(), jaasRoomName()
+
+### Community 112 - "queryOne"
+Cohesion: 0.27
+Nodes (11): dynamic, iconForType(), NotificationsPage(), dynamic, StudentNotificationsPage(), NotificationReadAction(), NotificationReadLink(), getNotificationSummary() (+3 more)
+
+### Community 113 - "whiteboards.test.cjs"
+Cohesion: 0.17
+Nodes (12): assert, crypto, fixture(), load(), fs, Module, { NextRequest }, os (+4 more)
+
+### Community 114 - "TuitionHub Project Architecture & Policy Guide (CLAUDE.md)"
+Cohesion: 0.22
+Nodes (8): TuitionHub Project Architecture & Policy Guide (CLAUDE.md), 23 Nov 2026 Deep-Module Architecture Refactor, Managed Attachment Transfer, Malaysia-Time Billing Month, TuitionHub Business Domain Glossary, Invoice-Eligible and Billable Lesson, Revocable Guardian Parent Link, Submitted Work and Gradable Current Submission
+
+### Community 115 - "businessDateTime"
+Cohesion: 0.50
+Nodes (9): cancelClass(), changed(), duration(), lesson(), moveClassQuick(), overlap(), patchClassAtomic(), updateClass() (+1 more)
+
+### Community 116 - "overview/page.tsx"
+Cohesion: 0.40
+Nodes (5): dynamic, groups, klGreeting(), OverviewPage(), quickActions
+
 ### Community 118 - "use-chat-outbox.ts"
 Cohesion: 0.54
 Nodes (6): useChatOutbox(), OutboxAttachment, OutboxItem, privateChatBody(), reconcileOutbox(), restoreOutbox()
+
+### Community 119 - "documents/new/page.tsx"
+Cohesion: 0.50
+Nodes (4): dynamic, NewDocument(), DocumentCreation(), create()
+
+### Community 120 - "ActionValidationError"
+Cohesion: 0.21
+Nodes (20): handleSubmit(), remove(), errorMessage(), submit(), create(), ActionValidationError, addPostAttachment(), attachFiles() (+12 more)
+
+### Community 121 - "DiagnosticQuestionnaire"
+Cohesion: 0.53
+Nodes (6): DiagnosticFlowchart(), DiagnosticQuestionnaire(), choose(), flush(), move(), submit()
 
 ## Ambiguous Edges - Review These
 - `UI Overhaul Manual Regression Test Cases` → `Attendance States and Lesson-Month Billing Rules`  [AMBIGUOUS]
@@ -613,24 +656,24 @@ Nodes (6): useChatOutbox(), OutboxAttachment, OutboxItem, privateChatBody(), rec
 
 ## Knowledge Gaps
 - **3 isolated node(s):** `RFC-5545`, `In-App Notification Popups and Audio Chime Guide`, `Monochrome Palette and Mobile Responsive Layout Checks`
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 896 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **13 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 925 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **16 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `next` connect `next` to `fmtDateTime`, `Nav.tsx`, `DialogContent`, `[studentId]/post/[postId]/page.tsx`, `diagnostics.ts`, `actionError`, `document-library.tsx`, `Review Quest Progression Engine`, `Collaborative Document Service & API`, `students/[id]/page.tsx`, `lib/auth.ts`, `Question Bank & Teacher Guides`, `verifyAdminSession`, `Family Chat & Notification Feed`, `Attachment Transfer & Upload Authority`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `Invoice Generation & Business Time`, `text`, `classroom/post/[postId]/page.tsx`, `generate-invoice-dialog.tsx`, `workspace.tsx`, `classroom/[studentId]/page.tsx`, `package.json`, `MCP Admin Operation Catalog`, `app/review/page.tsx`, `dependencies`, `Lesson Whiteboard Storage Service`, `app/invoices/page.tsx`, `actions.ts`, `queryOne`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `whiteboards.test.cjs`, `command-palette.tsx`, `mcp/auth.ts`, `students/[id]/page.tsx`, `meeting-room.tsx`, `verifyAdminSession`, `uploadFile`, `post-class-report-dialog.tsx`, `getStorageSecret`, `Next.js Route Redirect Middleware`, `diagnostics/[studentId]/route.ts`?**
-  _High betweenness centrality (0.118) - this node is a cross-community bridge._
+- **Why does `next` connect `next` to `fmtDateTime`, `Nav.tsx`, `DialogContent`, `classroom-tabs.tsx`, `DiagnosticError`, `Review Quest Progression Engine`, `Collaborative Document Service & API`, `PageHeader`, `Question Bank & Teacher Guides`, `verifyAdminSession`, `Family Chat & Notification Feed`, `Attachment Transfer & Upload Authority`, `students/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `Invoice Generation & Business Time`, `queryAll`, `workspace.tsx`, `classes/[id]/page.tsx`, `package.json`, `MCP Admin Operation Catalog`, `notification-provider.tsx`, `dependencies`, `Lesson Whiteboard Storage Service`, `app/invoices/page.tsx`, `actions.ts`, `[token]/layout.tsx`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `mcp/auth.ts`, `command-palette.tsx`, `students/[id]/page.tsx`, `verifyAdminSession`, `family-chat.tsx`, `verifyAdminSession`, `getStorageSecret`, `Next.js Route Redirect Middleware`, `admin-actions.ts`, `app/layout.tsx`, `[classId]/page.tsx`, `whiteboards.test.cjs`, `overview/page.tsx`, `documents/new/page.tsx`?**
+  _High betweenness centrality (0.102) - this node is a cross-community bridge._
 - **What connects `RFC-5545`, `In-App Notification Popups and Audio Chime Guide`, `Monochrome Palette and Mobile Responsive Layout Checks` to the rest of the system?**
   _3 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `fmtDateTime` be split into smaller, more focused modules?**
-  _Cohesion score 0.14285714285714285 - nodes in this community are weakly interconnected._
-- **Why does `Button` connect `next` to `fmtDateTime`, `Nav.tsx`, `DialogContent`, `[studentId]/post/[postId]/page.tsx`, `actionError`, `document-library.tsx`, `Calendar Navigation & View Switcher`, `students/[id]/page.tsx`, `lib/auth.ts`, `Question Bank & Teacher Guides`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `classroom/post/[postId]/page.tsx`, `generate-invoice-dialog.tsx`, `workspace.tsx`, `classroom/[studentId]/page.tsx`, `Lesson Whiteboard Storage Service`, `app/invoices/page.tsx`, `family-chat.tsx`, `queryOne`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `mcp/auth.ts`, `students/[id]/page.tsx`, `meeting-room.tsx`, `rich-text-editor.tsx`, `WhiteboardCanvas`, `uploadFile`, `app/notifications/page.tsx`, `post-class-report-dialog.tsx`, `DiagnosticQuestionnaire`?**
-  _High betweenness centrality (0.059) - this node is a cross-community bridge._
-- **Should `Nav.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.05965324713488099 - nodes in this community are weakly interconnected._
-- **Why does `lucide-react` connect `next` to `fmtDateTime`, `Nav.tsx`, `DialogContent`, `Calendar Grid & Month Views`, `[studentId]/post/[postId]/page.tsx`, `actionError`, `document-library.tsx`, `Calendar Navigation & View Switcher`, `Collaborative Document Service & API`, `students/[id]/page.tsx`, `lib/auth.ts`, `3D Review Quest Game UI`, `Question Bank & Teacher Guides`, `Calendar Drag-and-Drop Gestures`, `students/[id]/page.tsx`, `lib/types.ts`, `recurring-schedule-dialog.tsx`, `classroom/post/[postId]/page.tsx`, `generate-invoice-dialog.tsx`, `workspace.tsx`, `classroom/[studentId]/page.tsx`, `package.json`, `app/review/page.tsx`, `dependencies`, `family-chat.tsx`, `queryOne`, `cn`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `command-palette.tsx`, `students/[id]/page.tsx`, `rich-text-editor.tsx`, `Radix Select UI Primitive`, `uploadFile`, `app/notifications/page.tsx`, `post-class-report-dialog.tsx`?**
-  _High betweenness centrality (0.054) - this node is a cross-community bridge._
+  _Cohesion score 0.1111111111111111 - nodes in this community are weakly interconnected._
+- **Why does `lucide-react` connect `next` to `fmtDateTime`, `Nav.tsx`, `DialogContent`, `Calendar Grid & Month Views`, `classroom-tabs.tsx`, `Calendar Navigation & View Switcher`, `Collaborative Document Service & API`, `PageHeader`, `3D Review Quest Game UI`, `Question Bank & Teacher Guides`, `Calendar Drag-and-Drop Gestures`, `students/page.tsx`, `recurring-schedule-dialog.tsx`, `queryAll`, `workspace.tsx`, `classes/[id]/page.tsx`, `package.json`, `notification-provider.tsx`, `dependencies`, `[token]/layout.tsx`, `cn`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `command-palette.tsx`, `students/[id]/page.tsx`, `Radix Select UI Primitive`, `family-chat.tsx`, `diagnostic-types.ts`, `app/layout.tsx`, `queryOne`, `overview/page.tsx`?**
+  _High betweenness centrality (0.051) - this node is a cross-community bridge._
+- **Should `DialogContent` be split into smaller, more focused modules?**
+  _Cohesion score 0.13513513513513514 - nodes in this community are weakly interconnected._
+- **Why does `Button` connect `DialogContent` to `fmtDateTime`, `Nav.tsx`, `classroom-tabs.tsx`, `actionError`, `Calendar Navigation & View Switcher`, `PageHeader`, `Question Bank & Teacher Guides`, `recurring-schedule-dialog.tsx`, `queryAll`, `workspace.tsx`, `classes/[id]/page.tsx`, `app/invoices/page.tsx`, `question-bank-manager.tsx`, `Teacher Learner Intelligence Analytics`, `Alert Dialog UI Primitive`, `mcp/auth.ts`, `next`, `students/[id]/page.tsx`, `meeting-room.tsx`, `WhiteboardCanvas`, `family-chat.tsx`, `admin-actions.ts`, `app/layout.tsx`, `queryOne`, `documents/new/page.tsx`, `DiagnosticQuestionnaire`?**
+  _High betweenness centrality (0.046) - this node is a cross-community bridge._
 
 ### Low-confidence Hints
 _AMBIGUOUS edges — the extractor was unsure. Verify before acting on these._

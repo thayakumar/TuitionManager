@@ -2,7 +2,7 @@
 
 > God node · 76 connections · `lib/db.ts`
 
-**Community:** [Community 30](Community_30.md)
+**Community:** [Community 34](Community_34.md)
 
 ## Connections by Relation
 
@@ -12,8 +12,8 @@
 - InvoicesPage() `EXTRACTED`
 - FinancialHistoryPage() `EXTRACTED`
 - InvoiceDetailPage() `EXTRACTED`
-- DashboardPage() `EXTRACTED`
 - getTeacherStudentReviewReport() `EXTRACTED`
+- DashboardPage() `EXTRACTED`
 - ParentDashboard() `EXTRACTED`
 - StudentDashboardPage() `EXTRACTED`
 - ParentAttendancePage() `EXTRACTED`

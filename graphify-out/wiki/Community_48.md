@@ -1,56 +1,51 @@
 # Community 48
 
-> 24 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **family-chat.tsx** (43 connections) — `components/family-chat.tsx`
-- **FamilyChat()** (37 connections) — `components/family-chat.tsx`
-- **[token]/chat/page.tsx** (8 connections) — `app/share/[token]/chat/page.tsx`
-- **merge()** (5 connections) — `components/family-chat.tsx`
-- **ChatPage()** (4 connections) — `app/share/[token]/chat/page.tsx`
-- **query()** (4 connections) — `components/family-chat.tsx`
-- **older()** (3 connections) — `components/family-chat.tsx`
-- **send()** (3 connections) — `components/family-chat.tsx`
-- **update()** (3 connections) — `components/family-chat.tsx`
-- **day()** (2 connections) — `components/family-chat.tsx`
-- **attach()** (2 connections) — `components/family-chat.tsx`
-- **photoUrl()** (2 connections) — `components/family-chat.tsx`
-- **plain()** (2 connections) — `components/family-chat.tsx`
-- **time()** (2 connections) — `components/family-chat.tsx`
-- **ChatMessage** (1 connections) — `components/family-chat.tsx`
-- **ChatRole** (1 connections) — `components/family-chat.tsx`
-- **ChatRoom** (1 connections) — `components/family-chat.tsx`
-- **Draft** (1 connections) — `components/family-chat.tsx`
-- **FileAttachment** (1 connections) — `components/family-chat.tsx`
-- **cancelEdit()** (1 connections) — `components/family-chat.tsx`
-- **chooseRoom()** (1 connections) — `components/family-chat.tsx`
-- **edit()** (1 connections) — `components/family-chat.tsx`
-- **remove()** (1 connections) — `components/family-chat.tsx`
-- **dynamic** (1 connections) — `app/share/[token]/chat/page.tsx`
+- **diagnostics.ts** (45 connections) — `lib/diagnostics.ts`
+- **mutateDiagnostic()** (16 connections) — `lib/diagnostics.ts`
+- **computeDiagnosticReport()** (8 connections) — `lib/diagnostic-scoring.ts`
+- **scopedView()** (7 connections) — `lib/diagnostics.ts`
+- **normalizeDiagnosticAnswers()** (4 connections) — `lib/diagnostic-scoring.ts`
+- **answersOf()** (4 connections) — `lib/diagnostics.ts`
+- **savedBank()** (4 connections) — `lib/diagnostics.ts`
+- **publicQuestions()** (3 connections) — `lib/diagnostic-bank.ts`
+- **checkDiagnosticAnswer()** (2 connections) — `lib/diagnostic-scoring.ts`
+- **diagnosticBand()** (2 connections) — `lib/diagnostic-scoring.ts`
+- **percent()** (2 connections) — `lib/diagnostic-scoring.ts`
+- **notice()** (2 connections) — `lib/diagnostics.ts`
+- **Actor** (1 connections) — `lib/diagnostics.ts`
+- **DiagnosticMutation** (1 connections) — `lib/diagnostics.ts`
+- **DiagnosticRow** (1 connections) — `lib/diagnostics.ts`
+- **DiagnosticStatus** (1 connections) — `lib/diagnostics.ts`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (13 shared connections)
-- [Community 15](Community_15.md) (12 shared connections)
-- [Community 95](Community_95.md) (8 shared connections)
-- [Community 33](Community_33.md) (6 shared connections)
-- [Community 76](Community_76.md) (5 shared connections)
-- [Community 56](Community_56.md) (3 shared connections)
-- [Community 47](Community_47.md) (3 shared connections)
-- [Community 34](Community_34.md) (3 shared connections)
-- [Community 118](Community_118.md) (3 shared connections)
-- [Community 87](Community_87.md) (2 shared connections)
+- [Community 5](Community_5.md) (17 shared connections)
+- [Community 108](Community_108.md) (14 shared connections)
+- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (3 shared connections)
+- [Community 99](Community_99.md) (3 shared connections)
+- [Community 20](Community_20.md) (2 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (2 shared connections)
+- [Community 30](Community_30.md) (2 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 100](Community_100.md) (1 shared connections)
+- [Community 34](Community_34.md) (1 shared connections)
+- [Community 112](Community_112.md) (1 shared connections)
+- [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
 
 ## Source Files
 
-- `app/share/[token]/chat/page.tsx`
-- `components/family-chat.tsx`
+- `lib/diagnostic-bank.ts`
+- `lib/diagnostic-scoring.ts`
+- `lib/diagnostics.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 94 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 76 (99%)
+- INFERRED: 1 (1%)
 - AMBIGUOUS: 0 (0%)
 
 ---

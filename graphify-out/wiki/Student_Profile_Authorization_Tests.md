@@ -1,9 +1,10 @@
 # Student Profile Authorization Tests
 
-> 12 nodes
+> 13 nodes
 
 ## Key Concepts
 
+- **ref_node_os** (21 connections)
 - **student-profile.test.cjs** (17 connections) — `tests/student-profile.test.cjs`
 - **load()** (4 connections) — `tests/student-profile.test.cjs`
 - **fixture()** (2 connections) — `tests/student-profile.test.cjs`
@@ -19,11 +20,18 @@
 
 ## Relationships
 
-- [Database Write Serialization Tests](Database_Write_Serialization_Tests.md) (2 shared connections)
-- [Community 75](Community_75.md) (2 shared connections)
-- [Meeting Note Save Queue Tests](Meeting_Note_Save_Queue_Tests.md) (1 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
+- [Community 33](Community_33.md) (3 shared connections)
+- [Community 67](Community_67.md) (3 shared connections)
+- [Community 50](Community_50.md) (2 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
 - [Community 73](Community_73.md) (1 shared connections)
+- [Teacher Guide A4 PDF Generator](Teacher_Guide_A4_PDF_Generator.md) (1 shared connections)
+- [Core Business Logic Tests](Core_Business_Logic_Tests.md) (1 shared connections)
+- [Admin Dashboard Metrics Tests](Admin_Dashboard_Metrics_Tests.md) (1 shared connections)
+- [Student Diagnostics Test Suite](Student_Diagnostics_Test_Suite.md) (1 shared connections)
+- [Family Chat Integration Tests](Family_Chat_Integration_Tests.md) (1 shared connections)
+- [Community 54](Community_54.md) (1 shared connections)
+- [Monthly Draft Invoice Tests](Monthly_Draft_Invoice_Tests.md) (1 shared connections)
 
 ## Source Files
 
@@ -31,7 +39,7 @@
 
 ## Audit Trail
 
-- EXTRACTED: 20 (100%)
+- EXTRACTED: 40 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

@@ -1,68 +1,70 @@
 # Community 34
 
-> 26 nodes
+> 28 nodes
 
 ## Key Concepts
 
-- **generate-invoice-dialog.tsx** (29 connections) — `components/generate-invoice-dialog.tsx`
-- **form-field.tsx** (25 connections) — `components/form-field.tsx`
-- **Field()** (24 connections) — `components/form-field.tsx`
-- **GenerateInvoiceDialog()** (24 connections) — `components/generate-invoice-dialog.tsx`
-- **edit/page.tsx** (24 connections) — `app/students/[id]/edit/page.tsx`
-- **add-student-dialog.tsx** (24 connections) — `components/add-student-dialog.tsx`
-- **TextAreaField()** (19 connections) — `components/form-field.tsx`
-- **AddStudentDialog()** (18 connections) — `components/add-student-dialog.tsx`
-- **students/new/page.tsx** (16 connections) — `app/students/new/page.tsx`
-- **Label** (16 connections) — `components/ui/label.tsx`
-- **LessonActionForm()** (15 connections) — `components/lesson-action-form.tsx`
-- **dashboard-actions.tsx** (13 connections) — `components/dashboard-actions.tsx`
-- **label.tsx** (13 connections) — `components/ui/label.tsx`
-- **EditStudentPage()** (8 connections) — `app/students/[id]/edit/page.tsx`
-- **NewStudentPage()** (7 connections) — `app/students/new/page.tsx`
-- **DashboardQuickActions()** (7 connections) — `components/dashboard-actions.tsx`
-- **Input()** (7 connections) — `components/ui/input.tsx`
-- **input.tsx** (7 connections) — `components/ui/input.tsx`
-- **SelectField()** (6 connections) — `components/form-field.tsx`
-- **class-variance-authority** (5 connections) — `package.json`
-- **handleSubmit()** (3 connections) — `components/add-student-dialog.tsx`
-- **generate()** (3 connections) — `components/generate-invoice-dialog.tsx`
-- **monthRange()** (2 connections) — `components/generate-invoice-dialog.tsx`
-- **labelVariants** (2 connections) — `components/ui/label.tsx`
-- **StudentOption** (1 connections) — `components/dashboard-actions.tsx`
-- *... and 1 more nodes in this community*
+- **queryAll()** (76 connections) — `lib/db.ts`
+- **invoices/[id]/page.tsx** (44 connections) — `app/invoices/[id]/page.tsx`
+- **[token]/page.tsx** (34 connections) — `app/share/[token]/page.tsx`
+- **[token]/invoices/page.tsx** (25 connections) — `app/share/[token]/invoices/page.tsx`
+- **[invoiceId]/page.tsx** (24 connections) — `app/share/[token]/invoices/[invoiceId]/page.tsx`
+- **currency()** (22 connections) — `lib/format.ts`
+- **fmtDate()** (22 connections) — `lib/format.ts`
+- **InvoicesPage()** (21 connections) — `app/invoices/page.tsx`
+- **InvoiceDetailPage()** (20 connections) — `app/invoices/[id]/page.tsx`
+- **requireParent()** (19 connections) — `lib/portal-context.ts`
+- **getSettings()** (18 connections) — `lib/db.ts`
+- **ParentDashboard()** (17 connections) — `app/share/[token]/page.tsx`
+- **getSetting()** (14 connections) — `lib/db.ts`
+- **StudentHistory()** (12 connections) — `app/students/[id]/history/page.tsx`
+- **ParentInvoicesPage()** (11 connections) — `app/share/[token]/invoices/page.tsx`
+- **invoiceCalendarPeriod()** (11 connections) — `lib/portal-context.ts`
+- **ParentInvoiceDetailPage()** (10 connections) — `app/share/[token]/invoices/[invoiceId]/page.tsx`
+- **Invoice** (8 connections) — `lib/types.ts`
+- **PrintButton()** (8 connections) — `components/print-button.tsx`
+- **getStudentExamSummary()** (8 connections) — `lib/student-exams.ts`
+- **print-button.tsx** (7 connections) — `components/print-button.tsx`
+- **attendanceSummary()** (5 connections) — `lib/portal-context.ts`
+- **InvoiceItem** (4 connections) — `lib/types.ts`
+- **ACTIVE_STATUSES** (1 connections) — `app/invoices/[id]/page.tsx`
+- **dynamic** (1 connections) — `app/invoices/[id]/page.tsx`
+- *... and 3 more nodes in this community*
 
 ## Relationships
 
-- [Community 76](Community_76.md) (50 shared connections)
-- [Community 2](Community_2.md) (46 shared connections)
-- [Community 81](Community_81.md) (20 shared connections)
-- [Community 15](Community_15.md) (15 shared connections)
-- [Community 27](Community_27.md) (14 shared connections)
-- [Community 6](Community_6.md) (13 shared connections)
-- [Community 47](Community_47.md) (9 shared connections)
-- [Community 100](Community_100.md) (5 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 20](Community_20.md) (4 shared connections)
-- [Community 25](Community_25.md) (3 shared connections)
-- [Community 45](Community_45.md) (3 shared connections)
+- [Community 81](Community_81.md) (66 shared connections)
+- [Community 15](Community_15.md) (26 shared connections)
+- [Community 0](Community_0.md) (23 shared connections)
+- [Community 25](Community_25.md) (23 shared connections)
+- [Community 26](Community_26.md) (23 shared connections)
+- [Community 2](Community_2.md) (17 shared connections)
+- [Community 45](Community_45.md) (17 shared connections)
+- [Community 76](Community_76.md) (16 shared connections)
+- [Community 30](Community_30.md) (10 shared connections)
+- [Community 36](Community_36.md) (9 shared connections)
+- [Community 112](Community_112.md) (9 shared connections)
+- [Community 4](Community_4.md) (8 shared connections)
 
 ## Source Files
 
-- `app/students/[id]/edit/page.tsx`
-- `app/students/new/page.tsx`
-- `components/add-student-dialog.tsx`
-- `components/dashboard-actions.tsx`
-- `components/form-field.tsx`
-- `components/generate-invoice-dialog.tsx`
-- `components/lesson-action-form.tsx`
-- `components/ui/input.tsx`
-- `components/ui/label.tsx`
-- `package.json`
+- `app/invoices/[id]/page.tsx`
+- `app/invoices/page.tsx`
+- `app/share/[token]/invoices/[invoiceId]/page.tsx`
+- `app/share/[token]/invoices/page.tsx`
+- `app/share/[token]/page.tsx`
+- `app/students/[id]/history/page.tsx`
+- `components/print-button.tsx`
+- `lib/db.ts`
+- `lib/format.ts`
+- `lib/portal-context.ts`
+- `lib/student-exams.ts`
+- `lib/types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 259 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 370 (100%)
+- INFERRED: 1 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---

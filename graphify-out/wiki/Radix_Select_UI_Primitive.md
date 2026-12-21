@@ -17,9 +17,8 @@
 
 ## Relationships
 
+- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (2 shared connections)
 - [Community 76](Community_76.md) (2 shared connections)
-- [Community 13](Community_13.md) (1 shared connections)
-- [Calendar Navigation & View Switcher](Calendar_Navigation_&_View_Switcher.md) (1 shared connections)
 - [Community 41](Community_41.md) (1 shared connections)
 - [Community 38](Community_38.md) (1 shared connections)
 

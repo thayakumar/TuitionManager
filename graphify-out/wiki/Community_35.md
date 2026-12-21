@@ -1,19 +1,16 @@
 # Community 35
 
-> 30 nodes
+> 24 nodes
 
 ## Key Concepts
 
 - **workspace.tsx** (34 connections) — `components/diagnostics/workspace.tsx`
 - **DiagnosticWorkspace()** (21 connections) — `components/diagnostics/workspace.tsx`
-- **report.tsx** (12 connections) — `components/diagnostics/report.tsx`
 - **diagnostics/[studentId]/page.tsx** (7 connections) — `app/diagnostics/[studentId]/page.tsx`
 - **DiagnosticList()** (6 connections) — `components/diagnostics/workspace.tsx`
 - **diagnostics/page.tsx** (6 connections) — `app/diagnostics/page.tsx`
 - **diagnostic/page.tsx** (6 connections) — `app/portal/student/[studentId]/diagnostic/page.tsx`
-- **DiagnosticAnswers** (5 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticReport** (5 connections) — `lib/diagnostic-types.ts`
-- **DiagnosticReportView()** (4 connections) — `components/diagnostics/report.tsx`
+- **DiagnosticQuestion** (5 connections) — `lib/diagnostic-types.ts`
 - **DiagnosticsPage()** (3 connections) — `app/diagnostics/page.tsx`
 - **DiagnosticPage()** (3 connections) — `app/diagnostics/[studentId]/page.tsx`
 - **StudentDiagnosticPage()** (3 connections) — `app/portal/student/[studentId]/diagnostic/page.tsx`
@@ -22,39 +19,39 @@
 - **control()** (2 connections) — `components/diagnostics/workspace.tsx`
 - **mutate()** (2 connections) — `components/diagnostics/workspace.tsx`
 - **EmptyState()** (2 connections) — `components/diagnostics/workspace.tsx`
-- **strandNames** (2 connections) — `components/diagnostics/report.tsx`
-- **strandStyles** (2 connections) — `components/diagnostics/report.tsx`
 - **Payload** (1 connections) — `components/diagnostics/workspace.tsx`
 - **RecordView** (1 connections) — `components/diagnostics/workspace.tsx`
 - **Status** (1 connections) — `components/diagnostics/workspace.tsx`
 - **load()** (1 connections) — `components/diagnostics/workspace.tsx`
 - **refresh()** (1 connections) — `components/diagnostics/workspace.tsx`
-- *... and 5 more nodes in this community*
+- **dynamic** (1 connections) — `app/diagnostics/page.tsx`
+- **dynamic** (1 connections) — `app/diagnostics/[studentId]/page.tsx`
+- **dynamic** (1 connections) — `app/portal/student/[studentId]/diagnostic/page.tsx`
+- **statusNames** (1 connections) — `components/diagnostics/workspace.tsx`
 
 ## Relationships
 
-- [Community 2](Community_2.md) (18 shared connections)
-- [Community 11](Community_11.md) (8 shared connections)
-- [Community 76](Community_76.md) (8 shared connections)
+- [Community 2](Community_2.md) (17 shared connections)
+- [Community 99](Community_99.md) (7 shared connections)
 - [Community 15](Community_15.md) (6 shared connections)
-- [Community 0](Community_0.md) (6 shared connections)
-- [Community 5](Community_5.md) (2 shared connections)
-- [Community 13](Community_13.md) (2 shared connections)
-- [Community 106](Community_106.md) (2 shared connections)
-- [Community 56](Community_56.md) (1 shared connections)
+- [Community 76](Community_76.md) (5 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 108](Community_108.md) (2 shared connections)
+- [Community 121](Community_121.md) (2 shared connections)
+- [Community 101](Community_101.md) (2 shared connections)
+- [Community 26](Community_26.md) (1 shared connections)
 
 ## Source Files
 
 - `app/diagnostics/[studentId]/page.tsx`
 - `app/diagnostics/page.tsx`
 - `app/portal/student/[studentId]/diagnostic/page.tsx`
-- `components/diagnostics/report.tsx`
 - `components/diagnostics/workspace.tsx`
 - `lib/diagnostic-types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 97 (100%)
+- EXTRACTED: 80 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

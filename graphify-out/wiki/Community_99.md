@@ -1,46 +1,42 @@
 # Community 99
 
-> 10 nodes
+> 15 nodes
 
 ## Key Concepts
 
-- **app/notifications/page.tsx** (24 connections) — `app/notifications/page.tsx`
-- **[studentId]/notifications/page.tsx** (18 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
-- **NotificationsPage()** (12 connections) — `app/notifications/page.tsx`
-- **NotificationReadAction()** (11 connections) — `components/notification-actions.tsx`
-- **StudentNotificationsPage()** (9 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
-- **NotificationReadLink()** (8 connections) — `components/notification-read-link.tsx`
-- **getNotificationSummary()** (7 connections) — `lib/actions.ts`
-- **iconForType()** (2 connections) — `app/notifications/page.tsx`
-- **dynamic** (1 connections) — `app/notifications/page.tsx`
-- **dynamic** (1 connections) — `app/portal/student/[studentId]/notifications/page.tsx`
+- **diagnostic-types.ts** (16 connections) — `lib/diagnostic-types.ts`
+- **report.tsx** (12 connections) — `components/diagnostics/report.tsx`
+- **DiagnosticAnswers** (5 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticReport** (5 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticStrand** (4 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticReportView()** (4 connections) — `components/diagnostics/report.tsx`
+- **DiagnosticBand** (2 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticProfile** (2 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticTier** (2 connections) — `lib/diagnostic-types.ts`
+- **strandNames** (2 connections) — `components/diagnostics/report.tsx`
+- **strandStyles** (2 connections) — `components/diagnostics/report.tsx`
+- **DiagnosticAnswer** (1 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticBilingual** (1 connections) — `lib/diagnostic-types.ts`
+- **DiagnosticRisk** (1 connections) — `lib/diagnostic-types.ts`
+- **strands** (1 connections) — `components/diagnostics/report.tsx`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (11 shared connections)
-- [Community 81](Community_81.md) (10 shared connections)
-- [Community 15](Community_15.md) (9 shared connections)
-- [Community 47](Community_47.md) (7 shared connections)
-- [Community 13](Community_13.md) (5 shared connections)
-- [Community 0](Community_0.md) (4 shared connections)
-- [Community 30](Community_30.md) (4 shared connections)
-- [Community 56](Community_56.md) (4 shared connections)
-- [Community 6](Community_6.md) (2 shared connections)
-- [Community 26](Community_26.md) (2 shared connections)
-- [Community 25](Community_25.md) (2 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (1 shared connections)
+- [Community 108](Community_108.md) (9 shared connections)
+- [Community 35](Community_35.md) (7 shared connections)
+- [Community 2](Community_2.md) (5 shared connections)
+- [Community 48](Community_48.md) (3 shared connections)
+- [Community 0](Community_0.md) (3 shared connections)
+- [Community 76](Community_76.md) (1 shared connections)
 
 ## Source Files
 
-- `app/notifications/page.tsx`
-- `app/portal/student/[studentId]/notifications/page.tsx`
-- `components/notification-actions.tsx`
-- `components/notification-read-link.tsx`
-- `lib/actions.ts`
+- `components/diagnostics/report.tsx`
+- `lib/diagnostic-types.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 77 (100%)
+- EXTRACTED: 44 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

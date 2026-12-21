@@ -2345,6 +2345,18 @@
     "ast_hash": "265b6a62ae1753ddaf5a706186ca1206",
     "semantic_hash": ""
   },
+  "docs/REVIEW-QUEST-AUDIT-GUIDE.md": {
+    "mtime": 1797839212.6242487,
+    "seen": 1797839349.995918,
+    "ast_hash": "7580bb4be9b9ecc948e91eee8a5071bd",
+    "semantic_hash": ""
+  },
+  "scripts/generate-review-quest-audit.cjs": {
+    "mtime": 1797839300.1881003,
+    "seen": 1797839349.995786,
+    "ast_hash": "293c7c5709144e13f0cabefdc58ed6da",
+    "semantic_hash": ""
+  },
   "office-editor/package-lock.json": {
     "mtime": 1795691293.7110424,
     "seen": 1796137028.295094,

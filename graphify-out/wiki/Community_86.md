@@ -19,13 +19,15 @@
 
 ## Relationships
 
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (4 shared connections)
+- [Community 114](Community_114.md) (3 shared connections)
 - [Community 29](Community_29.md) (3 shared connections)
-- [Community 78](Community_78.md) (3 shared connections)
 - [Community 47](Community_47.md) (2 shared connections)
+- [Community 85](Community_85.md) (2 shared connections)
 - [Attachment Transfer & Upload Authority](Attachment_Transfer_&_Upload_Authority.md) (1 shared connections)
-- [Community 5](Community_5.md) (1 shared connections)
+- [Community 48](Community_48.md) (1 shared connections)
 - [Community 30](Community_30.md) (1 shared connections)
+- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (1 shared connections)
+- [Community 78](Community_78.md) (1 shared connections)
 
 ## Source Files
 

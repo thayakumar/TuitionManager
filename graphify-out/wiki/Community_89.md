@@ -1,35 +1,53 @@
 # Community 89
 
-> 11 nodes
+> 16 nodes
 
 ## Key Concepts
 
-- **validate-review.cjs** (14 connections) — `scripts/validate-review.cjs`
-- **load()** (4 connections) — `scripts/validate-review.cjs`
-- **Module** (2 connections) — `scripts/validate-review.cjs`
-- **cache** (1 connections) — `scripts/validate-review.cjs`
-- **files** (1 connections) — `scripts/validate-review.cjs`
-- **fs** (1 connections) — `scripts/validate-review.cjs`
-- **path** (1 connections) — `scripts/validate-review.cjs`
-- **root** (1 connections) — `scripts/validate-review.cjs`
-- **seen** (1 connections) — `scripts/validate-review.cjs`
-- **ts** (1 connections) — `scripts/validate-review.cjs`
-- **{ validateCheckpoints, estimateSeconds }** (1 connections) — `scripts/validate-review.cjs`
+- **server.ts** (22 connections) — `lib/mcp/server.ts`
+- **createMcpServer()** (11 connections) — `lib/mcp/server.ts`
+- **agent-context.ts** (11 connections) — `lib/agent-context.ts`
+- **validatePrincipal()** (6 connections) — `lib/mcp/auth.ts`
+- **requireScope()** (5 connections) — `lib/mcp/auth.ts`
+- **AgentPrincipal** (4 connections) — `lib/mcp/auth.ts`
+- **withAgentAdmin()** (3 connections) — `lib/agent-context.ts`
+- **catalog()** (3 connections) — `lib/mcp/catalog.ts`
+- **failure()** (3 connections) — `lib/mcp/server.ts`
+- **result()** (2 connections) — `lib/mcp/server.ts`
+- **app-html.ts** (2 connections) — `lib/mcp/app-html.ts`
+- **MCP_APP_HTML** (2 connections) — `lib/mcp/app-html.ts`
+- **operations** (2 connections) — `lib/mcp/catalog.ts`
+- **ref_node_async_hooks** (2 connections)
+- **agentPrincipal()** (1 connections) — `lib/agent-context.ts`
+- **context** (1 connections) — `lib/agent-context.ts`
 
 ## Relationships
 
-- [Community 75](Community_75.md) (2 shared connections)
-- [Community 67](Community_67.md) (1 shared connections)
-- [Community 73](Community_73.md) (1 shared connections)
+- [Community 65](Community_65.md) (8 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (6 shared connections)
+- [Community 78](Community_78.md) (4 shared connections)
+- [Community 44](Community_44.md) (2 shared connections)
+- [Community 100](Community_100.md) (2 shared connections)
+- [Community 6](Community_6.md) (2 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
+- [Community 114](Community_114.md) (1 shared connections)
+- [Community 19](Community_19.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 38](Community_38.md) (1 shared connections)
 
 ## Source Files
 
-- `scripts/validate-review.cjs`
+- `lib/agent-context.ts`
+- `lib/mcp/app-html.ts`
+- `lib/mcp/auth.ts`
+- `lib/mcp/catalog.ts`
+- `lib/mcp/server.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 16 (100%)
-- INFERRED: 0 (0%)
+- EXTRACTED: 55 (98%)
+- INFERRED: 1 (2%)
 - AMBIGUOUS: 0 (0%)
 
 ---

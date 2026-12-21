@@ -1,25 +1,29 @@
 # Community 116
 
-> 2 nodes
+> 6 nodes
 
 ## Key Concepts
 
-- **react-day-picker** (3 connections) — `package.json`
-- **react-day-picker@^10.0.2** (2 connections) — `package.json`
+- **overview/page.tsx** (9 connections) — `app/overview/page.tsx`
+- **OverviewPage()** (3 connections) — `app/overview/page.tsx`
+- **klGreeting()** (2 connections) — `app/overview/page.tsx`
+- **dynamic** (1 connections) — `app/overview/page.tsx`
+- **groups** (1 connections) — `app/overview/page.tsx`
+- **quickActions** (1 connections) — `app/overview/page.tsx`
 
 ## Relationships
 
-- [Community 41](Community_41.md) (1 shared connections)
-- [Community 38](Community_38.md) (1 shared connections)
-- [Community 76](Community_76.md) (1 shared connections)
+- [Community 15](Community_15.md) (2 shared connections)
+- [Community 76](Community_76.md) (2 shared connections)
+- [Community 101](Community_101.md) (1 shared connections)
 
 ## Source Files
 
-- `package.json`
+- `app/overview/page.tsx`
 
 ## Audit Trail
 
-- EXTRACTED: 4 (100%)
+- EXTRACTED: 11 (100%)
 - INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 

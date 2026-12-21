@@ -1,78 +1,61 @@
 # Community 78
 
-> 101 nodes
+> 23 nodes
 
 ## Key Concepts
 
-- **mcp/auth.ts** (57 connections) — `lib/mcp/auth.ts`
-- **server.ts** (22 connections) — `lib/mcp/server.ts`
-- **OAuthError** (20 connections) — `lib/mcp/auth.ts`
 - **app/api/mcp/route.ts** (18 connections) — `app/api/mcp/route.ts`
-- **DomainError** (16 connections) — `lib/action-errors.ts`
-- **admin-actions.ts** (16 connections) — `lib/mcp/admin-actions.ts`
 - **publicOrigin()** (15 connections) — `lib/mcp/auth.ts`
-- **authorize/page.tsx** (14 connections) — `app/oauth/authorize/page.tsx`
 - **resourceUrl()** (13 connections) — `lib/mcp/auth.ts`
-- **now()** (12 connections) — `lib/mcp/auth.ts`
-- **exchangeToken()** (11 connections) — `lib/mcp/auth.ts`
-- **runMutation()** (11 connections) — `lib/mcp/auth.ts`
-- **createMcpServer()** (11 connections) — `lib/mcp/server.ts`
-- **agent-context.ts** (11 connections) — `lib/agent-context.ts`
-- **http.ts** (11 connections) — `lib/mcp/http.ts`
-- **verifyBrowserAdminSession()** (10 connections) — `lib/auth.ts`
-- **digest()** (10 connections) — `lib/mcp/auth.ts`
-- **registerClient()** (10 connections) — `lib/mcp/auth.ts`
-- **register/route.ts** (10 connections) — `app/api/mcp/oauth/register/route.ts`
-- **token/route.ts** (10 connections) — `app/api/mcp/oauth/token/route.ts`
-- **createApiKey()** (9 connections) — `lib/mcp/auth.ts`
-- **revoke/route.ts** (9 connections) — `app/api/mcp/oauth/revoke/route.ts`
-- **decideConsent()** (8 connections) — `lib/mcp/auth.ts`
-- **boundedBody()** (8 connections) — `lib/mcp/http.ts`
-- **authorization()** (7 connections) — `lib/mcp/auth.ts`
-- *... and 76 more nodes in this community*
+- **oauth-protected-resource/route.ts** (7 connections) — `app/.well-known/oauth-protected-resource/route.ts`
+- **POST()** (6 connections) — `app/api/mcp/route.ts`
+- **authenticateAgent()** (6 connections) — `lib/mcp/auth.ts`
+- **instructions/route.ts** (6 connections) — `app/api/mcp/instructions/route.ts`
+- **oauth-authorization-server/route.ts** (5 connections) — `app/.well-known/oauth-authorization-server/route.ts`
+- **GET()** (4 connections) — `app/.well-known/oauth-protected-resource/route.ts`
+- **permittedOrigin()** (4 connections) — `lib/mcp/http.ts`
+- **oauth-protected-resource/api/mcp/route.ts** (3 connections) — `app/.well-known/oauth-protected-resource/api/mcp/route.ts`
+- **ALL_SCOPES** (3 connections) — `lib/mcp/auth.ts`
+- **GET()** (2 connections) — `app/api/mcp/instructions/route.ts`
+- **GET()** (2 connections) — `app/.well-known/oauth-authorization-server/route.ts`
+- **request()** (2 connections) — `lib/mcp/catalog.ts`
+- **dynamic** (2 connections) — `app/.well-known/oauth-protected-resource/route.ts`
+- **GET()** (1 connections) — `app/api/mcp/route.ts`
+- **dynamic** (1 connections) — `app/api/mcp/instructions/route.ts`
+- **DELETE** (1 connections) — `app/api/mcp/route.ts`
+- **dynamic** (1 connections) — `app/api/mcp/route.ts`
+- **maxDuration** (1 connections) — `app/api/mcp/route.ts`
+- **runtime** (1 connections) — `app/api/mcp/route.ts`
+- **dynamic** (1 connections) — `app/.well-known/oauth-authorization-server/route.ts`
 
 ## Relationships
 
-- [Community 76](Community_76.md) (15 shared connections)
-- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (12 shared connections)
-- [Community 15](Community_15.md) (10 shared connections)
-- [Community 32](Community_32.md) (7 shared connections)
-- [Community 37](Community_37.md) (6 shared connections)
-- [Community 20](Community_20.md) (6 shared connections)
-- [Family Chat & Notification Feed](Family_Chat_&_Notification_Feed.md) (4 shared connections)
-- [Community 6](Community_6.md) (4 shared connections)
-- [Community 75](Community_75.md) (3 shared connections)
-- [Community 86](Community_86.md) (3 shared connections)
-- [Invoice Generation & Business Time](Invoice_Generation_&_Business_Time.md) (3 shared connections)
-- [Community 19](Community_19.md) (2 shared connections)
+- [Community 65](Community_65.md) (13 shared connections)
+- [Community 89](Community_89.md) (4 shared connections)
+- [Community 44](Community_44.md) (4 shared connections)
+- [MCP Admin Operation Catalog](MCP_Admin_Operation_Catalog.md) (3 shared connections)
+- [Community 106](Community_106.md) (2 shared connections)
+- [Community 93](Community_93.md) (1 shared connections)
+- [Community 73](Community_73.md) (1 shared connections)
+- [Community 41](Community_41.md) (1 shared connections)
+- [Community 85](Community_85.md) (1 shared connections)
+- [Community 86](Community_86.md) (1 shared connections)
 
 ## Source Files
 
 - `app/.well-known/oauth-authorization-server/route.ts`
 - `app/.well-known/oauth-protected-resource/api/mcp/route.ts`
 - `app/.well-known/oauth-protected-resource/route.ts`
-- `app/api/mcp/oauth/register/route.ts`
-- `app/api/mcp/oauth/revoke/route.ts`
-- `app/api/mcp/oauth/token/route.ts`
+- `app/api/mcp/instructions/route.ts`
 - `app/api/mcp/route.ts`
-- `app/oauth/authorize/page.tsx`
-- `components/agent-consent-buttons.tsx`
-- `docs/MCP-SETUP.md`
-- `docs/USER-CAPABILITIES-AND-TEST-GUIDE.md`
-- `lib/action-errors.ts`
-- `lib/agent-context.ts`
-- `lib/auth.ts`
-- `lib/mcp/admin-actions.ts`
-- `lib/mcp/app-html.ts`
 - `lib/mcp/auth.ts`
 - `lib/mcp/catalog.ts`
 - `lib/mcp/http.ts`
-- `lib/mcp/server.ts`
 
 ## Audit Trail
 
-- EXTRACTED: 344 (98%)
-- INFERRED: 7 (2%)
+- EXTRACTED: 68 (100%)
+- INFERRED: 0 (0%)
 - AMBIGUOUS: 0 (0%)
 
 ---
