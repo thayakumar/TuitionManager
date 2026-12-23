@@ -2268,7 +2268,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Rujuk jadual ujian dokumentasi API aplikasi gaji staf: jika pengguna memasukkan `bilJam = 20` dan `kadarsj = 25.0` ke dalam atur cara di bawah, apakah nilai berangka `gajistaf` yang dipaparkan selepas perkataan `RM`?",
         code: "int bilJam = 20;\ndouble kadarsj = 25.0;\ndouble gajistaf = kadarsj * bilJam;\nSystem.out.println(\"Gaji anda ialah RM\" + gajistaf);",
-        placeholder: "Contoh: 500.0",
+        placeholder: "Taip nilai berangka...",
         accept: ["500.0", "500", "500.00"],
         traps: [
           { answer: "45.0", misconception: "mc-f4-1c-sdlc-testing-types" },

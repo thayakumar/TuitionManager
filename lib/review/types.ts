@@ -84,11 +84,22 @@ export type SortItem = ItemBase & {
   cards: { id: string; text: string; bucket: string; misconception?: string }[];
 };
 
-/** Typed answer. Matching is case-insensitive and whitespace-insensitive. */
+/**
+ * Typed answer. Matching ignores whitespace and treats curly quotes as straight
+ * quotes. It is case-insensitive unless `caseSensitive` is set.
+ */
 export type InputItem = ItemBase & {
   kind: "input";
   accept: string[];
+  /** Numeric items get a decimal keypad, so their accepted answers must not be negative. */
   inputMode?: "numeric" | "text";
+  /**
+   * Compare letter case exactly. Set this when case is part of the answer,
+   * such as Java identifiers (`String`, `Scanner`), literals (`true`) or an
+   * ASCII letter. Wrong-case traps can then catch the misconception.
+   */
+  caseSensitive?: boolean;
+  /** Format hint shown in the empty box. It must not equal an accepted answer. */
   placeholder?: string;
   /** Known wrong answers that reveal a misconception. */
   traps?: { answer: string; misconception: string }[];

@@ -488,9 +488,9 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berdasarkan Latihan Pengayaan 1 Soalan 8 (hlm. 56), nyatakan urutan 4 bit output `w, x, y, z` (tanpa ruang atau dipisahkan koma seperti `1,0,0,1`) bagi jadual kebenaran get **XTAKATAU** untuk input `(0,0)`, `(0,1)`, `(1,0)`, dan `(1,1)`.",
+          "Berdasarkan Latihan Pengayaan 1 Soalan 8 (hlm. 56), nyatakan urutan 4 bit output `w, x, y, z` (dipisahkan koma, atau tanpa pemisah) bagi jadual kebenaran get **XTAKATAU** untuk input `(0,0)`, `(0,1)`, `(1,0)`, dan `(1,1)`.",
         accept: ["1,0,0,1", "1, 0, 0, 1", "1001"],
-        placeholder: "Contoh: 1,0,0,1",
+        placeholder: "4 bit dipisahkan koma...",
         traps: [
           { answer: "0,1,1,0", misconception: "mc-f5-1b-xor-vs-xnor" },
           { answer: "0110", misconception: "mc-f5-1b-xor-vs-xnor" },
@@ -643,10 +643,10 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Masih pada litar Contoh 5 (`P = (A · B)'`, `Q = A'`, `F = P + Q`), apakah nilai perantaraan `P` dan output akhir `F` (tulis dalam format `P,F` seperti `1,1`) apabila `A = 0` dan `B = 1`?",
+          "Masih pada litar Contoh 5 (`P = (A · B)'`, `Q = A'`, `F = P + Q`), apakah nilai perantaraan `P` dan output akhir `F` (tulis dalam format `P,F`, iaitu dua bit dipisahkan koma) apabila `A = 0` dan `B = 1`?",
         code: "P = (A . B)'\nQ = A'\nF = P + Q\n// Uji bagi A = 0, B = 1",
         accept: ["1,1", "1, 1"],
-        placeholder: "Contoh: 1,1",
+        placeholder: "P,F",
         traps: [
           { answer: "0,1", misconception: "mc-f5-1b-nand-nor-invert" },
           { answer: "1,0", misconception: "mc-f5-1b-and-vs-or-boolean" },
@@ -688,7 +688,7 @@ export const checkpoints: Checkpoint[] = [
           "Jejak litar berikut: Get 1 ialah `ATAU` (`P = A + B`), Get 2 ialah `TAK DAN` (`Q = (A · B)'`), dan Get 3 ialah `DAN` (`F = P · Q`). Nyatakan jujukan 4 nilai output `F` bagi `(0,0), (0,1), (1,0), (1,1)` dipisahkan koma.",
         code: "P = A + B\nQ = (A . B)'\nF = P . Q",
         accept: ["0,1,1,0", "0, 1, 1, 0", "0110"],
-        placeholder: "Contoh: 0,1,1,0",
+        placeholder: "4 bit dipisahkan koma...",
         traps: [
           { answer: "1,0,0,1", misconception: "mc-f5-1b-xor-vs-xnor" },
           { answer: "0,1,1,1", misconception: "mc-f5-1b-nand-nor-invert" },
@@ -873,7 +873,7 @@ export const checkpoints: Checkpoint[] = [
           "Input `A` melalui Get TAK menghasilkan `P`, manakala input `B` melalui Get TAK menghasilkan `Q`. Kedua-dua `P` dan `Q` kemudiannya memasuki sebuah Get DAN menghasilkan `F`. Tulis ungkapan Boolean bagi `F` (gunakan `'` sebagai tanda bar).",
         code: "P = A'\nQ = B'\nF = ______",
         accept: ["A'.B'", "A' . B'", "A'B'"],
-        placeholder: "Contoh: A'.B'",
+        placeholder: "Ungkapan Boolean, guna ' sebagai bar...",
         traps: [
           { answer: "(A.B)'", misconception: "mc-f5-1b-nand-nor-invert" },
           { answer: "A'+B'", misconception: "mc-f5-1b-and-vs-or-boolean" },
@@ -996,9 +996,9 @@ export const checkpoints: Checkpoint[] = [
           "Susun langkah-langkah menerbitkan ungkapan Boolean bagi litar Rajah 1.3.3 (hlm. 48) mengikut tertib daripada input ke output akhir.",
         steps: [
           { id: "s1", text: "Kenal pasti dua pemboleh ubah input litar iaitu A dan B serta pecahkan litar mengikut bahagian get" },
-          { id: "s2", text: "Bahagian 1: Tentukan keluaran Get TAK yang menerima input B sebagai P = B'" },
-          { id: "s3", text: "Bahagian 2: Gabungkan input A dan P melalui Get DAN untuk memperoleh Q = A . B'" },
-          { id: "s4", text: "Bahagian 3: Gabungkan keluaran Q dan talian input A melalui Get ATAU menjadi F = A . B' + A" },
+          { id: "s2", text: "Tentukan keluaran Get TAK yang menerima input B sebagai P = B'" },
+          { id: "s3", text: "Gabungkan input A dan P melalui Get DAN untuk memperoleh Q = A . B'" },
+          { id: "s4", text: "Gabungkan keluaran Q dan talian input A melalui Get ATAU menjadi F = A . B' + A" },
         ],
         misconception: "mc-f5-1b-circuit-trace-order",
         explanation:
@@ -1458,7 +1458,7 @@ export const checkpoints: Checkpoint[] = [
           "Jejak litar logik gabungan berikut: `P = (A + B)'`, `Q = A ⊕ B` (get XATAU), dan `F = P + Q`. Nyatakan jujukan 4 bit output `F` bagi `(0,0), (0,1), (1,0), (1,1)` dipisahkan koma.",
         code: "P = (A + B)'\nQ = A XATAU B\nF = P + Q",
         accept: ["1,1,1,0", "1, 1, 1, 0", "1110"],
-        placeholder: "Contoh: 1,1,1,0",
+        placeholder: "4 bit dipisahkan koma...",
         traps: [
           { answer: "0,1,1,0", misconception: "mc-f5-1b-nand-nor-invert" },
           { answer: "1,0,0,0", misconception: "mc-f5-1b-xor-vs-xnor" },
@@ -1530,10 +1530,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun empat langkah penyelesaian masalah pembinaan litar sistem penggera dalam Contoh 6 buku teks (hlm. 51–52) mengikut urutan yang betul.",
         steps: [
-          { id: "s1", text: "Langkah 1: Tulis pernyataan/ungkapan logik bagi mewakili situasi masalah yang diberikan" },
-          { id: "s2", text: "Langkah 2: Tukar dan tulis semula pernyataan logik dalam bentuk ungkapan Boolean" },
-          { id: "s3", text: "Langkah 3: Lukis rajah litar get logik lengkap bagi mewakili ungkapan Boolean tersebut" },
-          { id: "s4", text: "Langkah 4: Bina jadual kebenaran bagi mengesahkan output litar terhadap semua gabungan input" },
+          { id: "s1", text: "Tulis pernyataan/ungkapan logik bagi mewakili situasi masalah yang diberikan" },
+          { id: "s2", text: "Tukar dan tulis semula pernyataan logik dalam bentuk ungkapan Boolean" },
+          { id: "s3", text: "Lukis rajah litar get logik lengkap bagi mewakili ungkapan Boolean tersebut" },
+          { id: "s4", text: "Bina jadual kebenaran bagi mengesahkan output litar terhadap semua gabungan input" },
         ],
         misconception: "mc-f5-1b-circuit-trace-order",
         explanation:

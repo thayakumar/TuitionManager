@@ -487,7 +487,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Jadual 2.1 buku teks, sulitkan mesej `SAYA BIJAK` menggunakan **Reverse cipher berdasarkan perkataan** (kedudukan setiap perkataan kekal, huruf dalam setiap perkataan disongsangkan).",
         accept: ["AYAS KAJIB"],
-        placeholder: "Contoh: AYAS KAJIB",
+        placeholder: "Taip teks sifer...",
         traps: [
           { answer: "KAJIB AYAS", misconception: "mc-f3-21-reverse" },
           { answer: "HZBZ YRQZP", misconception: "mc-f3-21-reverse" },
@@ -502,7 +502,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sulitkan mesej `SAYA BIJAK` menggunakan **Reverse cipher berdasarkan seluruh mesej** (baca dari abjad paling akhir ke paling awal).",
         accept: ["KAJIB AYAS"],
-        placeholder: "Contoh: KAJIB AYAS",
+        placeholder: "Taip teks sifer...",
         traps: [
           { answer: "AYAS KAJIB", misconception: "mc-f3-21-reverse" },
         ],
@@ -864,7 +864,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam **Columnar Transposition**, jika perkataan `TIKAR` dipilih sebagai kunci (Contoh 2.6 buku teks), apakah urutan nombor lajur berdasarkan susunan abjad A–Z? (Pisahkan dengan koma, contoh: `2,4,3,1`)",
         accept: ["5,2,3,1,4", "5, 2, 3, 1, 4"],
-        placeholder: "Contoh: 5,2,3,1,4",
+        placeholder: "Nombor lajur dipisahkan koma...",
         traps: [
           { answer: "1,2,3,4,5", misconception: "mc-f3-21-transposition" },
           { answer: "4,1,2,5,3", misconception: "mc-f3-21-transposition" },
@@ -938,14 +938,14 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Nyahsulitkan teks sifer `BMIAUJC` yang menggunakan **Rail Fence Cipher** dengan `kunci = 2` (7 abjad: 4 di baris atas `B M I A`, 3 di baris bawah `U J C`).",
-        accept: ["BUMIJAC"],
+          "Nyahsulitkan teks sifer `MREAEDK` yang menggunakan **Rail Fence Cipher** dengan `kunci = 2` (7 abjad: 4 di baris atas `M R E A`, 3 di baris bawah `E D K`).",
+        accept: ["MERDEKA"],
         placeholder: "Taip 7 huruf...",
         traps: [
-          { answer: "BMIAUJC", misconception: "mc-f3-21-transposition" },
+          { answer: "MREAEDK", misconception: "mc-f3-21-transposition" },
         ],
         explanation:
-          "Baris 1: `B . M . I . A`, Baris 2: `. U . J . C .`. Dibaca secara zig-zag menghasilkan `BUMIJAC`.",
+          "Baris 1: `M . R . E . A`, Baris 2: `. E . D . K .`. Dibaca secara zig-zag menghasilkan `MERDEKA`.",
       },
       {
         id: "f3-2.1.3-iii-q07",
@@ -954,7 +954,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam **Columnar Transposition**, apakah urutan nombor lajur bagi kata kunci `PINTU` (Contoh 2.4 buku teks)? (Pisahkan dengan koma)",
         accept: ["3,1,2,4,5", "3, 1, 2, 4, 5"],
-        placeholder: "Contoh: 3,1,2,4,5",
+        placeholder: "Nombor lajur dipisahkan koma...",
         traps: [
           { answer: "1,2,3,4,5", misconception: "mc-f3-21-transposition" },
         ],
@@ -1464,7 +1464,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Contoh 2.10 buku teks (kaedah sifer baharu Safri menggunakan kunci `1` hingga `6`), jika `kunci (k) = 5` dipilih (Uji Minda 2.7 halaman 52), apakah urutan 6 nombor kunci dalam jadual asas? (Pisahkan dengan koma, contoh: `2,3,4,5,6,1`)",
         accept: ["5,6,1,2,3,4", "5, 6, 1, 2, 3, 4"],
-        placeholder: "Contoh: 5,6,1,2,3,4",
+        placeholder: "6 nombor dipisahkan koma...",
         traps: [
           { answer: "5,4,3,2,1,6", misconception: "mc-f3-21-substitution" },
           { answer: "1,2,3,4,5,6", misconception: "mc-f3-21-substitution" },
@@ -1495,7 +1495,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Anda mencipta satu kaedah sifer nombor mudah: setiap huruf ditukar kepada kedudukannya dalam abjad (`A=1, B=2, ..., Z=26`) kemudian ditambah kunci `K = 10`. Apakah kod sifer bagi perkataan `AKU`? (Pisahkan setiap nombor dengan tanda sengkang `-`)",
         accept: ["11-21-31"],
-        placeholder: "Contoh: 11-21-31",
+        placeholder: "Nombor dipisahkan tanda -...",
         traps: [
           { answer: "1-11-21", misconception: "mc-f3-21-substitution" },
         ],

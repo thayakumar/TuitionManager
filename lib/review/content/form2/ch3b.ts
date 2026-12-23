@@ -983,11 +983,11 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.1-iv-q02",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Merujuk Cabar Diri Anda halaman 146: apakah nombor PERTAMA dan nombor TERAKHIR yang dijana oleh `range(5, 16)`? (Pisahkan dengan satu ruang kosong, contoh: `5 16`)",
+        "prompt": "Merujuk Cabar Diri Anda halaman 146: apakah nombor PERTAMA dan nombor TERAKHIR yang dijana oleh `range(5, 16)`? (Pisahkan dengan satu ruang kosong, contoh: `1 9`)",
         "accept": [
           "5 15"
         ],
-        "placeholder": "Contoh: 5 15",
+        "placeholder": "Dua nombor dipisahkan satu ruang...",
         "traps": [
           {
             "answer": "5 16",

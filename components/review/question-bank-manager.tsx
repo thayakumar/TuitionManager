@@ -897,6 +897,20 @@ export function QuestionBankManager({
                       <option value="numeric">Numeric</option>
                     </select>
                   </div>
+                  <label htmlFor="qb-case" className="flex items-center gap-2 text-xs font-bold sm:col-span-2">
+                    <input
+                      id="qb-case"
+                      type="checkbox"
+                      checked={draft.caseSensitive === true}
+                      onChange={(e) =>
+                        setDraft({
+                          ...draft,
+                          caseSensitive: e.target.checked || undefined,
+                        })
+                      }
+                    />
+                    Match case (for Java keywords and names such as String, Scanner or true)
+                  </label>
                 </div>
               )}
 

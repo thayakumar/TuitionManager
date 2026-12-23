@@ -1962,6 +1962,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2.6-q01",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan tempat kosong `____` untuk menterjemah penyataan algoritma `PAPAR \"Hello \" + nama` kepada kod paparan Java dengan baris baharu.",
@@ -1980,6 +1981,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2.6-q02",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Dalam Contoh 20 buku teks, baris algoritma `Mula` diterjemahkan kepada kepala kaedah utama Java. Isi kata kunci yang tertinggal pada `____`.",
@@ -1998,6 +2000,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2.6-q03",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Terjemahkan baris algoritma `INPUT nama` (sebaris teks penuh) kepada panggilan kaedah `Scanner` Java dengan mengisi tempat kosong `____`.",
@@ -2034,6 +2037,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2.6-q05",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Terjemahkan struktur kawalan pilihan algoritma `JIKA umur >= 17 MULA_JIKA` kepada kata kunci syarat dalam Java pada ruangan `____`.",
@@ -2052,6 +2056,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2.6-q06",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Terjemahkan kata kunci pengulangan pseudokod `SELAGI pembilang < 5 MULA_SELAGI` kepada kata kunci gelung Java pada ruangan `____`.",
@@ -2336,6 +2341,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.2-b09",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan kod Java pada ruangan `____` untuk menterjemah penyataan `PAPAR \"Jumlah: \" + jumlah` tanpa menukar baris selepas cetakan.",
@@ -3010,6 +3016,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.4-q01",
         kind: "input",
+        caseSensitive: true,
         skill: "recall",
         prompt:
           "Lengkapkan kata kunci Java bagi mengisytiharkan pemalar `BILANGAN_HARI_DALAM_SEMINGGU` supaya nilainya kekal `7` sepanjang pelaksanaan atur cara (hlm. 67 buku teks).",
@@ -3027,6 +3034,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.4-q02",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan jenis data Java yang tepat bagi mengisytiharkan dan menetapkan nilai rentetan teks `\"hardeep\"` kepada pemboleh ubah `nama`.",
@@ -3036,6 +3044,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "char", misconception: "mc-f4-1a-datatype-mismatch" },
           { answer: "int", misconception: "mc-f4-1a-datatype-mismatch" },
+          { answer: "string", misconception: "mc-f4-1a-java-syntax-literal" },
         ],
         explanation:
           "Rentetan berbilang aksara dalam tanda petik berkembar `\"hardeep\"` menggunakan jenis data `String` (huruf besar `S`).",
@@ -3075,6 +3084,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.4-q05",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan nilai Boolean Java bagi menetapkan keadaan benar pada pemboleh ubah `boolean v`.",
@@ -3083,6 +3093,7 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Literal boolean...",
         traps: [
           { answer: "1", misconception: "mc-f4-1a-datatype-mismatch" },
+          { answer: "True", misconception: "mc-f4-1a-java-syntax-literal" },
           { answer: "\"true\"", misconception: "mc-f4-1a-datatype-mismatch" },
         ],
         explanation:
@@ -3459,6 +3470,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.6-q01",
         kind: "input",
+        caseSensitive: true,
         skill: "recall",
         prompt:
           "Lengkapkan baris pertama atur cara Java (Contoh 21 buku teks, hlm. 70) bagi memanggil pustaka `Scanner` sebelum membaca input daripada papan kekunci.",
@@ -3469,6 +3481,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "Reader", misconception: "mc-f4-1a-scanner-io" },
           { answer: "System", misconception: "mc-f4-1a-scanner-io" },
           { answer: "Input", misconception: "mc-f4-1a-scanner-io" },
+          { answer: "scanner", misconception: "mc-f4-1a-java-syntax-literal" },
         ],
         explanation:
           "Kelas `Scanner` dalam pakej `java.util` wajib diimport dengan huruf besar `S`: `import java.util.Scanner;`.",
@@ -3476,6 +3489,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.6-q02",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan kaedah objek `Scanner input` bagi membaca nilai integer `tapak` yang ditaip pengguna melalui papan kekunci.",
@@ -3493,6 +3507,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.6-q03",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Berdasarkan Contoh 22 buku teks (`infoAnda`, hlm. 71), lengkapkan kaedah `Scanner` untuk membaca satu perkataan rentetan seperti `\"Haziq\"` ke dalam `String nama`.",
@@ -3509,6 +3524,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.6-q04",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Apakah kaedah `Scanner` yang sesuai digunakan untuk membaca nombor perpuluhan bertipe `double` seperti berat `54.5` kg?",
@@ -3525,6 +3541,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.6-q05",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan objek aliran input piawai di dalam kurungan pembina `new Scanner(...)` untuk membaca input daripada papan kekunci.",
@@ -3534,6 +3551,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "System.out", misconception: "mc-f4-1a-scanner-io" },
           { answer: "Scanner.in", misconception: "mc-f4-1a-scanner-io" },
+          { answer: "system.in", misconception: "mc-f4-1a-java-syntax-literal" },
         ],
         explanation:
           "`System.in` merujuk aliran input piawai (papan kekunci), manakala `System.out` merujuk aliran output piawai (paparan skrin).",

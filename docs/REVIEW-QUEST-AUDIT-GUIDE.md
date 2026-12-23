@@ -17,7 +17,7 @@
 
 | Metric | Form 1 (ASK) | Form 2 (ASK) | Form 3 (ASK) | Form 4 (SK) | Form 5 (SK) | **Grand Total** |
 |---|---:|---:|---:|---:|---:|---:|
-| **Curriculum Version** | `f1-v2-bm` | `f2-v1-bm` | `f3-v1-bm` | `f4-v1-bm` | `f5-v1-bm` | **5 Curricula** |
+| **Curriculum Version** | `f1-v3-bm` | `f2-v2-bm` | `f3-v2-bm` | `f4-v2-bm` | `f5-v2-bm` | **5 Curricula** |
 | **Chapters (*Bab*)** | 4 | 3 | 4 | 3 | 3 | **17** |
 | **Leaf Subchapter Checkpoints** | 36 | 31 | 40 | 52 | 52 | **211** |
 | **Section Boss Mastery Gates** | 6 | 5 | 5 | 13 | 7 | **36** |
@@ -72,7 +72,7 @@ An auditing agent should inspect the repository in the following order:
 Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and assembled in each form's `index.ts` (which also holds the chapter metadata and `misconceptions: Record<string, string>` dictionary).
 
 #### Form 1 — *Asas Sains Komputer Tingkatan 1* (`lib/review/content/form1/`)
-- `lib/review/content/form1/index.ts` — Assembles `form1` (`f1-v2-bm`), chapter metadata & 57 misconception definitions.
+- `lib/review/content/form1/index.ts` — Assembles `form1` (`f1-v3-bm`), chapter metadata & 57 misconception definitions.
 - `lib/review/content/form1/ch1.ts` — **6 checkpoints, 66 items**: `1.1.1`, `1.1.2`, `1.1.3`, `1.1.4`, `1.1.5`, `1.1 (boss)` (*Pemikiran Komputasional: Leraian, Pengecaman Corak, Peniskalaan, Pengitlakan*).
 - `lib/review/content/form1/ch2a.ts` — **7 checkpoints, 83 items**: `2.1.1`, `2.1.2`, `2.1.3`, `2.1.4`, `2.1.5`, `2.1.6`, `2.1 (boss)` (*Sistem Nombor Perduaan: penukaran asas 2 ↔ asas 10, tambah & tolak perduaan, perwakilan ASCII*).
 - `lib/review/content/form1/ch2b.ts` — **7 checkpoints, 77 items**: `2.2.1`, `2.2.2`, `2.2.3`, `2.2.4`, `2.2.5`, `2.2.6`, `2.2 (boss)` (*Ukuran Data: resolusi, kedalaman bit warna, kadar sampel audio, pengiraan saiz fail imej/audio & penukaran unit bit/bait/KB/MB/GB*).
@@ -82,7 +82,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form1/ch4c.ts` — **6 checkpoints, 67 items**: `4.2.6`, `4.2.7`, `4.2.8`, `4.2.9`, `4.2.10`, `4.2 (boss)` (*Kod Arahan HTML bahagian 2: pautan hiperteks* `<a>`*, imej* `<img>`*, senarai* `<ol>`/`<ul>`*, ruang komen/borang, laman web interaktif*).
 
 #### Form 2 — *Asas Sains Komputer Tingkatan 2* (`lib/review/content/form2/`)
-- `lib/review/content/form2/index.ts` — Assembles `form2` (`f2-v1-bm`), chapter metadata & 37 misconception definitions.
+- `lib/review/content/form2/index.ts` — Assembles `form2` (`f2-v2-bm`), chapter metadata & 37 misconception definitions.
 - `lib/review/content/form2/ch1a.ts` — **8 checkpoints, 90 items**: `1.1.1`, `1.1.2(i)`, `1.1.2(ii)`, `1.1.2(iii)`, `1.1.2(iv)`, `1.1.3`, `1.1.4`, `1.1 (boss)` (*Sistem Nombor Perlapanan — Asas 8 ↔ Asas 10 ↔ Asas 2 & pengekodan ASCII*).
 - `lib/review/content/form2/ch1b.ts` — **8 checkpoints, 92 items**: `1.2.1`, `1.2.2(i)`, `1.2.2(ii)`, `1.2.2(iii)`, `1.2.2(iv)`, `1.2.3`, `1.2.4`, `1.2 (boss)` (*Sistem Nombor Perenambelasan — Asas 16 ↔ Asas 10 ↔ Asas 2 & perwakilan ASCII*).
 - `lib/review/content/form2/ch2.ts` — **5 checkpoints, 54 items**: `2.1.1(i)`, `2.1.1(ii)`, `2.1.2`, `2.1.3`, `2.1 (boss)` (*Pembangunan Algoritma: struktur kawalan ulangan `UNTUK`/`for` dan `SELAGI`/`while`, semakan meja & pembetulan ralat*).
@@ -90,7 +90,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form2/ch3b.ts` — **7 checkpoints, 77 items**: `3.2.1(i)`, `3.2.1(ii)`, `3.2.1(iii)`, `3.2.1(iv)`, `3.2.2`, `3.2.3`, `3.2 (boss)` (*Struktur Kod Arahan Python: urutan, pilihan `if`/`elif`/`else`, pilihan bersarang, ulangan `for`/`range()` & `while`, penyahpepijatan*).
 
 #### Form 3 — *Asas Sains Komputer Tingkatan 3* (`lib/review/content/form3/`)
-- `lib/review/content/form3/index.ts` — Assembles `form3` (`f3-v1-bm`), chapter metadata & 41 misconception definitions.
+- `lib/review/content/form3/index.ts` — Assembles `form3` (`f3-v2-bm`), chapter metadata & 41 misconception definitions.
 - `lib/review/content/form3/ch1.ts` — **8 checkpoints, 83 items**: `1.1.1(i)`, `1.1.1(ii)`, `1.1.1(iii)`, `1.1.1(iv)`, `1.1.1(v)`, `1.1.2`, `1.1.3`, `1.1 (boss)` (*Pembangunan Atur Cara: 5 fasa SDLC dengan teknik pemikiran komputasional*).
 - `lib/review/content/form3/ch2.ts` — **9 checkpoints, 100 items**: `2.1.1`, `2.1.2`, `2.1.3(i)`, `2.1.3(ii)`, `2.1.3(iii)`, `2.1.4`, `2.1.5`, `2.1.6`, `2.1 (boss)` (*Kriptografi dalam Keselamatan Data: sifer kunci simetri/tidak simetri, Reverse Cipher, Substitution Cipher — Caesar & Pigpen, Transposition Cipher — Rail Fence & Columnar*).
 - `lib/review/content/form3/ch3.ts` — **11 checkpoints, 115 items**: `3.1.1`, `3.1.2(i)`, `3.1.2(ii)`, `3.1.3(i)`, `3.1.3(ii)`, `3.1.4(i)`, `3.1.4(ii)`, `3.1.5`, `3.1.6`, `3.1.7`, `3.1 (boss)` (*Algoritma Carian & Isihan: Linear Search, Binary Search, Bubble Sort, Bucket Sort serta gabungan carian + isihan*).
@@ -98,7 +98,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form3/ch4b.ts` — **7 checkpoints, 76 items**: `4.2.1`, `4.2.2`, `4.2.3`, `4.2.4`, `4.2.5`, `4.2.6`, `4.2 (boss)` (*Struktur Kod Arahan Python: fungsi terbina dalam vs fungsi takrifan pengguna `def`, prosedur vs fungsi `return`, struktur tatasusunan/senarai*).
 
 #### Form 4 — *Sains Komputer Tingkatan 4* (`lib/review/content/form4/`)
-- `lib/review/content/form4/index.ts` — Assembles `form4` (`f4-v1-bm`), chapter metadata & 111 misconception definitions.
+- `lib/review/content/form4/index.ts` — Assembles `form4` (`f4-v2-bm`), chapter metadata & 111 misconception definitions.
 - `lib/review/content/form4/ch1a.ts` — **18 checkpoints, 195 items**: `1.1.1`–`1.1.3` + `1.1 (boss)`, `1.2.1`–`1.2.6` + `1.2 (boss)`, `1.3.1`–`1.3.6` + `1.3 (boss)` (*Strategi Penyelesaian Masalah, Algoritma, Pemboleh Ubah, Pemalar & Jenis Data Java*).
 - `lib/review/content/form4/ch1b.ts` — **11 checkpoints, 123 items**: `1.4.1(i)`, `1.4.1(ii)`, `1.4.2`–`1.4.4` + `1.4 (boss)`, `1.5.1`–`1.5.4` + `1.5 (boss)` (*Struktur Kawalan Java `if-else`, `switch-case`, `for`, `while`, `do-while`, serta Amalan Terbaik & Ralat Sintaks/Masa Larian/Logik*).
 - `lib/review/content/form4/ch1c.ts` — **8 checkpoints, 85 items**: `1.6.1`–`1.6.4` + `1.6 (boss)`, `1.7.1`–`1.7.2` + `1.7 (boss)` (*Struktur Data Tatasusunan 1D Java & Subatur Cara Modular `void` vs `return` serta Pembangunan Aplikasi*).
@@ -107,7 +107,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form4/ch3.ts` — **7 checkpoints, 74 items**: `3.1.1`–`3.1.2` + `3.1 (boss)`, `3.2.1`–`3.2.3` + `3.2 (boss)` (*Interaksi Manusia dengan Komputer: prinsip reka bentuk HCI, penilaian kuantitatif/kualitatif & prototaip skrin*).
 
 #### Form 5 — *Sains Komputer Tingkatan 5* (`lib/review/content/form5/`)
-- `lib/review/content/form5/index.ts` — Assembles `form5` (`f5-v1-bm`), chapter metadata & 92 misconception definitions.
+- `lib/review/content/form5/index.ts` — Assembles `form5` (`f5-v2-bm`), chapter metadata & 92 misconception definitions.
 - `lib/review/content/form5/ch1a.ts` — **14 checkpoints, 146 items**: `1.1.1`–`1.1.7` + `1.1 (boss)`, `1.2.1`–`1.2.5` + `1.2 (boss)` (*Komputer & Impak: etika, harta intelek, jenayah siber, Akta Jenayah Komputer 1997, keselamatan data/penyulitan; Seni Bina Komputer Von Neumann & kitaran FDE*).
 - `lib/review/content/form5/ch1b.ts` — **8 checkpoints, 89 items**: `1.3.1`–`1.3.7` + `1.3 (boss)` (*Get Logik Asas & Gabungan: DAN, ATAU, TAK, TAK-DAN, TAK-ATAU, XATAU, XTAK-ATAU, ungkapan Boole, jadual kebenaran & litar logik aplikasi*).
 - `lib/review/content/form5/ch2.ts` — **8 checkpoints, 86 items**: `2.1.1`–`2.1.7` + `2.1 (boss)` (*Pangkalan Data Lanjutan: SQL DDL `CREATE`/`DROP`/`ALTER` & DML `INSERT`/`SELECT`/`UPDATE`/`DELETE`, cantuman jadual, fungsi agregat `COUNT`/`SUM`/`AVG`/`MAX`/`MIN` & `GROUP BY`*).
@@ -217,7 +217,7 @@ Every chapter defines `misconceptions: Record<string, string>` mapping short keb
    - `order`: `1` if `order` array matches `steps.map(s => s.id)` in exact sequence, else `0`.
    - `match`: $\text{score} = \frac{\text{correctPairs}}{|\text{pairs}|}$ rounded to 2 decimal places.
    - `sort`: $\text{score} = \frac{\text{correctlyPlacedCards}}{|\text{cards}|}$ rounded to 2 decimal places.
-   - `input`: `normInput()` trims, lowercases, strips internal whitespace (and strips `,`, `₂`, `₁₀` when `inputMode === "numeric"`), then checks exact match against any string in `item.accept[]`.
+   - `input`: `normInput()` trims, strips internal whitespace, maps curly quotes (`‘ ’ “ ”`) to straight ones and lowercases unless `caseSensitive: true` (and strips `,`, `₂`, `₁₀` and reads `−` as `-` when `inputMode === "numeric"`), then checks exact match against any string in `item.accept[]`. Numeric items use the decimal keypad, so negative keys must use `inputMode: "text"`. The validator rejects a `placeholder` or a prompt format example (`contoh:`/`seperti` followed by a code span) that equals an accepted answer, and `order` steps that start with a position label (`1.`, `Fasa 2:`, `Langkah 3:`).
    - `bug`: `1` if `response.line === item.answer` (`0`-based line index), else `0`.
    - `binary`: `1` if cleaned bit string has length `bits` and equals `target.toString(2).padStart(bits, "0")`, else `0`.
 3. **Confidence Calibration (`Confidence = "sure" | "unsure"`)**:
@@ -261,7 +261,7 @@ When auditing individual questions across `lib/review/content/form{1..5}/`, veri
 
 1. **DSKP Alignment**: Does every item in checkpoint `f{X}-{code}` genuinely test the competency defined in `lib/review/standards.ts` (`FORM{X}_STANDARDS["f{X}-{code}"]`) rather than drifting into a later chapter's prerequisites?
 2. **Unambiguous Single Truth (`mcq`, `bug`)**: For `mcq`, is `answer` indisputably true AND are all other options indisputably false under KSSM textbook definitions (no "two arguably right answers")? For `bug`, is `lines[answer]` the *only* defective line in the listing?
-3. **Complete Accepted Answer Set (`input`)**: Does `accept: string[]` include reasonable equivalent surface forms after `normInput()` (which already strips spaces and lowercases — e.g., both `"01000001"` and `"01000001₂"` or with/without optional trailing semicolons where appropriate), and do none of `traps[].answer` collide with `accept[]`?
+3. **Complete Accepted Answer Set (`input`)**: Does `accept: string[]` include reasonable equivalent surface forms after `normInput()` (which already strips spaces and, unless the item sets `caseSensitive`, lowercases — e.g., both `"01000001"` and `"01000001₂"` or with/without optional trailing semicolons where appropriate), and do none of `traps[].answer` collide with `accept[]`?
 4. **Dry-Run Execution Verification (`code` / `trace` / `bug`)**: Execute or trace every Scratch, Pseudocode, Python 3, Java, SQL, HTML/CSS, JavaScript, and PHP snippet line-by-line to confirm the stated output, loop iteration count, array index state, or faulty line index (`0`-based!) matches actual language semantics.
 5. **Unambiguous Sequence (`order`)**: In `OrderItem`, is `steps[]` authored in the **strictly unique valid order** (no two independent variable declarations whose order could validly be swapped without changing correctness, unless constrained by the prompt or data dependency)?
 6. **Mutually Exclusive Buckets (`sort`) & Bijective Pairs (`match`)**: Could any `SortItem` card legitimately belong to more than one bucket? Could any `MatchItem` left prompt legitimately match more than one right card?
