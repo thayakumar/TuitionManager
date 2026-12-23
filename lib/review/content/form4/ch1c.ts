@@ -25,6 +25,10 @@ export const misconceptions: Record<string, string> = {
     "Keliru antara jenis pengujian dalam SDLC (Ujian Sendiri/Unit, Ujian Sistem, Ujian Integrasi dan Ujian Penerimaan) atau antara peringkat semakan kod (Sendiri, Rakan Sebaya dan Pasukan Projek).",
   "mc-f4-1c-gui-component-role":
     "Keliru fungsi komponen Swing Controls dalam Java NetBeans antara JLabel (melabel dan memaparkan output), JTextField (menerima input teks pengguna), dan JButton (mencetuskan tindakan Kira, Reset atau Keluar).",
+  "mc-f4-1c-length-vs-method":
+    "Keliru antara atribut `.length` bagi tatasusunan dengan kaedah `.length()` bagi `String` atau `.size()` bagi senarai, lalu menambah tanda kurung atau menggunakan nama yang salah.",
+  "mc-f4-1a-wrong-operator":
+    "Tersilap membaca operator aritmetik dalam ungkapan semasa menjejak, contohnya menolak atau menambah apabila ungkapan sebenarnya menambah atau mendarab.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -118,9 +122,9 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Taip nama atribut",
         accept: ["length"],
         traps: [
-          { answer: "length()", misconception: "mc-f4-1c-array-init-syntax" },
-          { answer: "size", misconception: "mc-f4-1c-array-init-syntax" },
-          { answer: "size()", misconception: "mc-f4-1c-array-init-syntax" },
+          { answer: "length()", misconception: "mc-f4-1c-length-vs-method" },
+          { answer: "size", misconception: "mc-f4-1c-length-vs-method" },
+          { answer: "size()", misconception: "mc-f4-1c-length-vs-method" },
         ],
         explanation:
           "Dalam Java, saiz tatasusunan diperoleh melalui atribut `.length` (tanpa tanda kurung `()`), contohnya `senaraiMarkah.length` menghasilkan `4`.",
@@ -180,16 +184,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Berlaku ralat masa larian kerana indeks 7 berada di luar batasan tatasusunan (indeks sah ialah 0 hingga 6)",
+            text: "Ralat masa larian kerana indeks 7 di luar batasan tatasusunan",
           },
           {
             id: "b",
-            text: 'Mencetak elemen terakhir iaitu "Ahad"',
+            text: 'Mencetak elemen terakhir iaitu "Ahad" kerana indeks dikira bermula dari 1',
             misconception: "mc-f4-1c-array-index-one",
           },
           {
             id: "c",
-            text: 'Mencetak semula elemen pertama iaitu "Isnin"',
+            text: 'Mencetak semula elemen pertama iaitu "Isnin" kerana indeks berpusing semula',
             misconception: "mc-f4-1c-array-out-of-bounds",
           },
           {
@@ -210,7 +214,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Elemen tatasusunan daripada jenis data yang sama disimpan bersebelahan secara berjujukan dalam satu blok memori berindeks menggunakan satu nama pemboleh ubah",
+            text: "Elemen jenis data yang sama disimpan bersebelahan dalam satu blok memori berindeks di bawah satu nama",
           },
           {
             id: "b",
@@ -434,7 +438,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menjadikan subatur cara kepunyaan class supaya boleh dipanggil secara langsung tanpa perlu menghasilkan objek terlebih dahulu",
+            text: "Subatur cara menjadi kepunyaan class, jadi boleh dipanggil terus tanpa menghasilkan objek",
           },
           {
             id: "b",
@@ -464,7 +468,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Parameter rasmi diisytiharkan pada pengepala definisi subatur cara, manakala parameter sebenar ialah nilai atau pemboleh ubah yang dihantar oleh subatur cara pemanggil",
+            text: "Parameter rasmi diisytiharkan pada pengepala subatur cara, manakala parameter sebenar ialah nilai yang dihantar oleh pemanggil",
           },
           {
             id: "b",
@@ -511,7 +515,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Jenis data yang dipulangkan (String) tidak sepadan dengan jenis data pulangan yang diisytiharkan pada pengepala (int)",
+            text: "Nilai pulangan String tidak sepadan dengan jenis pulangan int pada pengepala",
           },
           {
             id: "b",
@@ -801,7 +805,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kedua-duanya mengembalikan kawalan pelaksanaan kepada subatur cara pemanggil selepas selesai dijalankan",
+            text: "Kedua-duanya mengembalikan kawalan kepada subatur cara pemanggil selepas selesai",
           },
           {
             id: "b",
@@ -857,7 +861,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Atur Cara A menghasilkan ralat kompilasi (kerana void tiada nilai pulangan), manakala Atur Cara B mencetak 10",
+            text: "Atur Cara A menghasilkan ralat kompilasi, manakala Atur Cara B mencetak 10",
           },
           {
             id: "b",
@@ -871,7 +875,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Atur Cara A mencetak 10, manakala Atur Cara B menghasilkan ralat sintaks",
+            text: "Atur Cara A mencetak 10, manakala Atur Cara B menghasilkan ralat kompilasi",
             misconception: "mc-f4-1c-void-vs-return",
           },
         ],
@@ -884,7 +888,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Antara definisi fungsi Java berikut, yang manakah betul untuk mengira dan memulangkan panjang hipotenus sebuah segi tiga bersudut tegak $\\sqrt{x^2 + y^2}$?",
+          "Antara definisi fungsi Java berikut, yang manakah betul untuk mengira dan memulangkan panjang hipotenus sebuah segi tiga bersudut tegak, iaitu √(x² + y²)?",
         options: [
           {
             id: "a",
@@ -902,13 +906,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "static int kiraHipotenus(double x, double y) { return Math.max(x, y); }",
+            text: "static double kiraHipotenus(double x, double y) { return Math.pow(x * x + y * y, 2); }",
             misconception: "mc-f4-1c-math-util-confusion",
           },
         ],
         answer: "a",
         explanation:
-          "`Math.sqrt(double n)` memulangkan nilai bertitik perpuluhan (`double`), maka fungsi perlu mempunyai jenis data pulangan `double` dan diakhiri penyataan `return Math.sqrt(x * x + y * y);`.",
+          "`Math.sqrt(double n)` memulangkan nilai bertitik perpuluhan (`double`), maka fungsi perlu mempunyai jenis data pulangan `double` dan diakhiri penyataan `return Math.sqrt(x * x + y * y);`. Fungsi `void` tidak boleh memulangkan nilai, fungsi tanpa `return` gagal dikompil, manakala `Math.pow(..., 2)` mengkuasaduakan nilai dan bukannya mencari punca kuasa dua.",
       },
       {
         id: "f4-1.6.3-q10",
@@ -920,7 +924,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Gagal menyambut nilai pulangan fungsi; sepatutnya ditulis x = mintaNombor(); supaya x menyimpan 100",
+            text: "Nilai pulangan tidak disambut; sepatutnya ditulis x = mintaNombor();",
           },
           {
             id: "b",
@@ -965,15 +969,14 @@ export const checkpoints: Checkpoint[] = [
           "Susun subatur cara di dalam `main()` mengikut urutan logik yang betul untuk membaca nama serta markah murid, menentukan gred, dan akhirnya memaparkan maklumat lengkap murid.",
         steps: [
           { id: "s1", text: "public static void main(String[] args) {" },
-          { id: "s2", text: "    getNama();" },
-          { id: "s3", text: "    getMarkah();" },
+          { id: "s2", text: "    getNama();\n    getMarkah();" },
           { id: "s4", text: "    setGred();" },
           { id: "s5", text: "    paparInfo();" },
           { id: "s6", text: "} // tamat main" },
         ],
         misconception: "mc-f4-1c-subprogram-param-order",
         explanation:
-          "Data input (`getNama()` dan `getMarkah()`) mesti diperoleh terlebih dahulu sebelum gred dapat diproses oleh `setGred()`, dan akhir sekali kesemua maklumat dipaparkan oleh `paparInfo()`.",
+          "Data input (`getNama()` dan `getMarkah()`) mesti diperoleh terlebih dahulu sebelum gred dapat diproses oleh `setGred()`, dan akhir sekali kesemua maklumat dipaparkan oleh `paparInfo()`. Kedua-dua prosedur input diletakkan dalam satu langkah kerana ia tidak bergantung antara satu sama lain.",
       },
       {
         id: "f4-1.6.4-q02",
@@ -1105,7 +1108,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Contoh 64 buku teks, apakah julat nombor integer rawak yang dijanakan oleh ungkapan `(int)(Math.random() * 10) + 1`?",
         options: [
-          { id: "a", text: "1 hingga 10 (termasuk 1 dan 10)" },
+          { id: "a", text: "1 hingga 10" },
           {
             id: "b",
             text: "0 hingga 9",
@@ -1325,7 +1328,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "Pilihan `d` salah kerana meletakkan saiz `[4]` semasa pengumpukan nilai awal `{}`, manakala pilihan `e` salah kerana mencampurkan `String` ke dalam tatasusunan `int[]`.",
+          "`new int[6]`, senarai nilai awal `{\"Misbun\", ...}` dan pengisytiharan `double[] tinggi;` yang kemudiannya diperuntukkan `new double[4]` semuanya sah. `int[4] umur = {...}` salah kerana saiz tidak boleh ditulis dalam `[]` apabila nilai awal diberi dalam `{}`, manakala `int[] campur = {10, \"Sepuluh\", 20}` salah kerana mencampurkan `String` ke dalam tatasusunan `int[]`.",
       },
       {
         id: "f4-1.6-b07",
@@ -1418,7 +1421,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Algoritma ialah kaedah melakukan proses terhadap data (seperti menyusun dan mencari), manakala struktur data ialah kaedah menyimpan data secara tersusun dalam ingatan supaya senang dicapai",
+            text: "Algoritma memproses data, manakala struktur data menyimpan data secara tersusun dalam ingatan",
           },
           {
             id: "b",
@@ -1556,7 +1559,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "understand",
         prompt:
-          "Susun empat **jenis pengujian** perisian berikut daripada pengujian unit terkecil sehingga pengesahan akhir oleh pengguna sistem.",
+          "Berdasarkan huraian setiap jenis pengujian dalam buku teks, susun empat **jenis pengujian** perisian berikut daripada pengujian unit terkecil sehingga pengesahan akhir oleh pengguna sistem.",
         steps: [
           { id: "s1", text: "Ujian Sendiri (Unit) — memastikan setiap unit dalam sistem berfungsi" },
           {
@@ -1574,7 +1577,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f4-1c-sdlc-testing-types",
         explanation:
-          "Pengujian berkembang daripada unit individu (Ujian Sendiri), keseluruhan sistem (Ujian Sistem), gabungan dengan sistem sedia ada (Ujian Integrasi), sehinggalah pengesahan oleh pengguna sebenar (Ujian Penerimaan).",
+          "Pengujian berkembang daripada unit individu (Ujian Sendiri), keseluruhan sistem (Ujian Sistem), gabungan dengan sistem sedia ada (Ujian Integrasi), sehinggalah pengesahan oleh pengguna sebenar (Ujian Penerimaan). Dalam buku teks, Ujian Integrasi bermaksud menguji sistem baharu bersama sistem sedia ada, maka ia dijalankan selepas sistem baharu diuji secara keseluruhan.",
       },
       {
         id: "f4-1.7.1-q05",
@@ -1633,7 +1636,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Spesifikasi abstrak yang menerangkan perkara yang akan dilakukan oleh sistem merangkumi input, output, proses dan kawalan keselamatan",
+            text: "Spesifikasi abstrak tentang apa yang dilakukan sistem: input, output, proses dan kawalan keselamatan",
           },
           {
             id: "b",
@@ -1687,7 +1690,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Carta Gantt menetapkan jadual serta tarikh akhir setiap aktiviti pembangunan, manakala API menyediakan rutin dan protokol interaksi antara komponen aplikasi",
+            text: "Carta Gantt menjadualkan aktiviti pembangunan, manakala API menetapkan cara komponen berinteraksi",
           },
           {
             id: "b",
@@ -1716,7 +1719,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Setiap fasa perlu diselesaikan sepenuhnya terlebih dahulu dan hasilnya menjadi input kepada fasa seterusnya tanpa berpatah balik",
+            text: "Setiap fasa disiapkan dahulu dan hasilnya menjadi input kepada fasa seterusnya",
           },
           {
             id: "b",
@@ -1922,7 +1925,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membolehkan pengguna berinteraksi secara visual menggunakan penunjuk, ikon grafik, butang dan kotak teks",
+            text: "Pengguna berinteraksi secara visual menggunakan penunjuk, ikon, butang dan kotak teks",
           },
           {
             id: "b",
@@ -1951,7 +1954,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kaedah getText() memulangkan data jenis String, maka ia perlu ditukar terlebih dahulu menggunakan Double.parseDouble(txtJejari.getText())",
+            text: "getText() memulangkan String, jadi ia perlu ditukar dengan Double.parseDouble() dahulu",
           },
           {
             id: "b",
@@ -1970,7 +1973,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Semua teks yang diambil daripada `JTextField` menggunakan `.getText()` berjenis `String`. Untuk melakukan operasi aritmetik perpuluhan, ia mesti ditukar dengan `Double.parseDouble(...)` atau `Float.parseFloat(...)`.",
+          "Semua teks yang diambil daripada `JTextField` menggunakan `.getText()` berjenis `String`. Untuk melakukan operasi aritmetik perpuluhan, ia mesti ditukar dahulu, contohnya `Double.parseDouble(txtJejari.getText())`.",
       },
       {
         id: "f4-1.7.2-q08",
@@ -2025,11 +2028,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "debug",
         prompt:
-          "Seorang murid membina aplet mengira luas segi tiga dengan formula $\\text{luas} = \\frac{1}{2} \\times \\text{lebar} \\times \\text{tinggi}$, tetapi menulis kod `double luas = (1 / 2) * lebar * tinggi;` sehingga output sentiasa memaparkan `0.0`. Mengapakah ralat logik ini berlaku?",
+          "Seorang murid membina aplet mengira luas segi tiga dengan formula luas = ½ × lebar × tinggi, tetapi menulis kod `double luas = (1 / 2) * lebar * tinggi;` sehingga output sentiasa memaparkan `0.0`. Mengapakah ralat logik ini berlaku?",
         options: [
           {
             id: "a",
-            text: "Pembahagian integer (1 / 2) dalam Java menghasilkan 0; ia patut ditulis 0.5 * lebar * tinggi atau (1.0 / 2) * lebar * tinggi",
+            text: "Pembahagian integer 1 / 2 menghasilkan 0; ia patut ditulis 1.0 / 2 atau 0.5",
           },
           {
             id: "b",
@@ -2048,7 +2051,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Apabila kedua-dua pengangka `1` dan penyebut `2` ditulis sebagai integer, `1 / 2` dinilai sebagai `0` sebelum didarabkan dengan `lebar * tinggi`, menjadikan hasil akhir sentiasa `0.0` (ralat logik).",
+          "Apabila kedua-dua pengangka `1` dan penyebut `2` ditulis sebagai integer, `1 / 2` dinilai sebagai `0` sebelum didarabkan dengan `lebar * tinggi`, menjadikan hasil akhir sentiasa `0.0` (ralat logik). Tulis `(1.0 / 2) * lebar * tinggi` atau `0.5 * lebar * tinggi`.",
       },
     ],
   },
@@ -2092,8 +2095,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun baris kod di dalam acara klik butang **Kira** (`btnKiraActionPerformed`) untuk membaca lebar dan tinggi daripada `JTextField`, mengira luas segi empat tepat, dan memaparkan jawapan pada `lblLuas`.",
         steps: [
-          { id: "s1", text: "double lebar = Double.parseDouble(txtLebar.getText());" },
-          { id: "s2", text: "double tinggi = Double.parseDouble(txtTinggi.getText());" },
+          { id: "s1", text: "double lebar = Double.parseDouble(txtLebar.getText());\ndouble tinggi = Double.parseDouble(txtTinggi.getText());" },
           { id: "s3", text: "double luas = lebar * tinggi;" },
           { id: "s4", text: 'lblLuas.setText("Luas: " + luas);' },
         ],
@@ -2271,11 +2273,11 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Taip nilai berangka...",
         accept: ["500.0", "500", "500.00"],
         traps: [
-          { answer: "45.0", misconception: "mc-f4-1c-sdlc-testing-types" },
-          { answer: "45", misconception: "mc-f4-1c-sdlc-testing-types" },
+          { answer: "45.0", misconception: "mc-f4-1a-wrong-operator" },
+          { answer: "45", misconception: "mc-f4-1a-wrong-operator" },
         ],
         explanation:
-          "Kerana `kadarsj` dan `gajistaf` berjenis `double`, pendaraban `25.0 * 20` menghasilkan nilai perpuluhan `500.0`.",
+          "Kerana `kadarsj` dan `gajistaf` berjenis `double`, pendaraban `25.0 * 20` menghasilkan nilai perpuluhan `500.0`, lalu dipaparkan sebagai `Gaji anda ialah RM500.0`. Jawapan `45` diperoleh jika kedua-dua nilai ditambah dan bukannya didarab.",
       },
       {
         id: "f4-1.7-b10",
@@ -2286,7 +2288,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Proses menukarkan kod sumber bahasa pengaturcaraan kepada kod boleh laksana (executable)",
+            text: "Proses menukarkan kod sumber kepada kod boleh laksana (executable)",
           },
           {
             id: "b",

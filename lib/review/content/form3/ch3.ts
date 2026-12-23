@@ -8,11 +8,13 @@ export const misconceptions: Record<string, string> = {
   "mc-f3-31-binary-arah":
     "Tersilap mengabaikan separuh senarai dalam binary search (mengemas kini j = m - 1 apabila nilai carian lebih besar atau i = m + 1 apabila nilai carian lebih kecil).",
   "mc-f3-31-bubble-tukar":
-    "Keliru syarat pertukaran urutan menaik (Lj > Lj+1) dengan urutan menurun (Lj < Lj+1) atau menimpa nilai tanpa menggunakan pemboleh ubah sementara temp.",
+    "Keliru syarat pertukaran urutan menaik (L[j] > L[j+1]) dengan urutan menurun (L[j] < L[j+1]) atau menimpa nilai tanpa menggunakan pemboleh ubah sementara temp.",
   "mc-f3-31-bucket":
     "Mengabaikan isihan kedua di dalam setiap baldi sebelum mencantumkan item semula ke dalam senaraiBaharu[], atau salah mengira bilangan baldi had atas punca kuasa dua n.",
   "mc-f3-31-ralat-alg":
-    "Gagal mengesan ralat gelung carian tanpa i = i + 1, ketiadaan input nilai carian T, tersalah guna '=' berbanding '==', atau ketiadaan langkah memaparkan senarai terisih.",
+    "Gagal mengesan ralat algoritma seperti gelung tanpa i = i + 1 atau j = j + 1, ketiadaan input nilai carian T, tersalah guna '=' berbanding '==', atau tidak memaparkan senarai yang telah diisih.",
+  "mc-f3-31-pemboleh-ubah":
+    "Keliru peranan pemboleh ubah dalam algoritma search dan sort seperti L (senarai), T (nilai carian), i dan j (indeks), n (bilangan item) dan temp (simpanan sementara).",
   "mc-f3-31-gabungan":
     "Tersilap memilih gabungan search dan/atau sort mengikut saiz dan keadaan susunan data (contohnya melakukan binary search sebelum mengisih senarai rawak).",
 };
@@ -152,30 +154,30 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam binary search, jika pengiraan titik pertengahan menghasilkan nombor perpuluhan seperti `2.5` (contohnya `(0 + 5) / 2`), indeks manakah yang dibaca oleh komputer?",
         options: [
-          { id: "a", text: "Indeks 2 (nombor bulat terkecil bagi hasil bahagi tersebut)" },
+          { id: "a", text: "Indeks 2" },
           { id: "b", text: "Indeks 3", misconception: "mc-f3-31-indeks-sifar" },
           { id: "c", text: "Indeks 5", misconception: "mc-f3-31-indeks-sifar" },
           { id: "d", text: "Komputer berhenti dengan ralat", misconception: "mc-f3-31-indeks-sifar" },
         ],
         answer: "a",
         explanation:
-          "Nota fakta halaman 66 menyatakan titik pertengahan berperpuluhan dibaca oleh komputer sebagai nombor bulat terkecil bagi indeks tersebut (iaitu `2`).",
+          "Nota fakta halaman 66 menyatakan titik pertengahan berperpuluhan dibaca oleh komputer sebagai nombor bulat terkecil bagi indeks tersebut. Jadi `2.5` dibaca sebagai indeks `2`, bukan dibundarkan ke atas kepada `3`, dan tiada ralat berlaku.",
       },
       {
         id: "f3-3.1.1-q08",
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Merujuk Contoh 3.5 buku teks, diberi senarai `[4, 1, 9, 5, 3]`. Selepas langkah perbandingan pertama dan kedua menggunakan **bubble sort urutan menurun**, apakah kedudukan antara `4, 1, 9`?",
+          "Merujuk Contoh 3.5 buku teks, diberi senarai `[4, 1, 9, 5, 3]`. Apakah susunan senarai selepas perbandingan pertama dan kedua menggunakan **bubble sort urutan menurun**?",
         options: [
-          { id: "a", text: "4 dan 1 kekal (4 > 1), kemudian 1 dan 9 bertukar tempat (1 < 9) menjadi 4, 9, 1, 5, 3" },
-          { id: "b", text: "4 dan 1 bertukar tempat dahulu menjadi 1, 4, 9, 5, 3", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Tiada sebarang pertukaran berlaku pada keseluruhan senarai", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "d", text: "9 terus melompat ke indeks 0 dalam satu langkah tunggal", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "a", text: "4, 9, 1, 5, 3" },
+          { id: "b", text: "1, 4, 9, 5, 3", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "c", text: "4, 1, 9, 5, 3", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "d", text: "9, 4, 1, 5, 3", misconception: "mc-f3-31-bubble-tukar" },
         ],
         answer: "a",
         explanation:
-          "Bagi urutan menurun: `4 > 1` tidak perlu tukar; seterusnya `1 < 9` bertukar tempat menghasilkan `4, 9, 1, 5, 3`.",
+          "Bagi urutan menurun, pasangan ditukar jika item kiri lebih kecil. Perbandingan pertama: `4 > 1`, tiada pertukaran. Perbandingan kedua: `1 < 9`, maka 1 dan 9 bertukar tempat menghasilkan `4, 9, 1, 5, 3`. Menukar 4 dan 1 ialah syarat urutan menaik, dan 9 tidak boleh melompat ke hadapan dalam dua perbandingan sahaja.",
       },
       {
         id: "f3-3.1.1-q09",
@@ -184,14 +186,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah dua ciri **persamaan** utama antara algoritma *search* dan algoritma *sort* mengikut Rajah 3.1 buku teks?",
         options: [
-          { id: "a", text: "Kedua-duanya memerlukan suatu senarai dan memerlukan algoritma" },
+          { id: "a", text: "Kedua-duanya memerlukan senarai dan algoritma" },
           { id: "b", text: "Kedua-duanya wajib mengisih item mengikut urutan menurun", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Kedua-duanya hanya berfungsi pada senarai dua item sahaja", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Kedua-duanya memerlukan kata kunci penyulitan", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Kedua-duanya memerlukan senarai yang telah diisih", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Kedua-duanya memerlukan satu nilai sasaran carian T", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Rajah 3.1 menyatakan persamaan antara search dan sort ialah kedua-duanya memerlukan suatu senarai data dan memerlukan langkah algoritma.",
+          "Rajah 3.1 menyatakan persamaan antara search dan sort ialah kedua-duanya memerlukan suatu senarai data dan memerlukan langkah algoritma. Nilai sasaran T hanya diperlukan oleh search, senarai terisih hanya wajib bagi binary search, dan sort boleh menyusun secara menaik atau menurun.",
       },
       {
         id: "f3-3.1.1-q10",
@@ -200,14 +202,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Cikgu Indra perlu menyusun senarai nama 150 orang murid Tingkatan 3 mengikut peratus markah peperiksaan (Uji Kendiri 3.1 Soalan 3). Teknik isihan manakah paling sesuai?",
         options: [
-          { id: "a", text: "Bucket sort, kerana bilangan item dalam senarai adalah banyak (150 orang)" },
-          { id: "b", text: "Linear search, kerana ia menyusun markah", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Binary search, kerana ia mengisih senarai rawak", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Reverse cipher", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Bucket sort" },
+          { id: "b", text: "Bubble sort", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Linear search", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Binary search", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Untuk mengisih (sort) senarai bersaiz besar seperti 150 rekod markah mengikut julat gred/puluhan, bucket sort jauh lebih efisien.",
+          "Tugas ini ialah isihan (sort), jadi linear search dan binary search tidak sesuai. Antara teknik sort, bubble sort sesuai untuk senarai kecil, manakala bucket sort lebih efisien untuk senarai yang banyak item seperti 150 rekod markah (diagihkan mengikut julat gred/puluhan).",
       },
     ],
   },
@@ -256,16 +258,17 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "Jika tidak sama, ulang perbandingan dengan item berikutnya dalam senarai" },
           { id: "s5", text: "Tamatkan carian apabila item diperoleh atau semua item telah selesai disemak" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5"]],
         misconception: "mc-f3-31-ciri-umum",
         explanation:
-          "Algoritma linear search menyemak item demi item secara berjujukan sehingga padanan ditemui atau senarai tamat.",
+          "Algoritma linear search menyemak item demi item secara berjujukan sehingga padanan ditemui atau senarai tamat. Langkah 'jika sama' dan 'jika tidak sama' ialah dua cabang bagi perbandingan yang sama, jadi kedua-dua cabang boleh ditulis dalam mana-mana urutan.",
       },
       {
         id: "f3-3.1.2-i-q03",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun aliran keputusan carta alir linear search (Rajah 3.4) bermula daripada kemasukan nilai carian `T`.",
+          "Susun aliran carta alir linear search (Rajah 3.4) **mengikut urutan pelaksanaan bagi carian yang gagal** (nilai `T` tiada dalam senarai), bermula daripada kemasukan nilai carian `T`.",
         steps: [
           { id: "s1", text: "Input: Masukkan nilai carian T" },
           { id: "s2", text: "Syarat gelung: Adakah i < n?" },
@@ -275,7 +278,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f3-31-ralat-alg",
         explanation:
-          "Selagi `i < n` dan `Li != T`, indeks `i` ditambah 1 dan berpatah balik ke syarat `i < n?`.",
+          "Selagi `i < n` dan `Li != T`, indeks `i` ditambah 1 dan aliran berpatah balik ke syarat `i < n?`. Dalam carian yang gagal, keluar melalui cabang Tidak bagi `i < n?` berlaku paling akhir, iaitu selepas semua item disemak dan `i` mencapai `n`.",
       },
       {
         id: "f3-3.1.2-i-q04",
@@ -284,10 +287,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Aktiviti 3.3 buku teks (`L = [1.3, 3.7, 4.8, 1.5, 2.5]`, item carian `T = 1.5`), susun jejak semakan meja linear search sehingga item ditemui.",
         steps: [
-          { id: "s1", text: "i = 0: Banding L0 (1.3) dengan 1.5 → Tidak sama, kira i = 1" },
-          { id: "s2", text: "i = 1: Banding L1 (3.7) dengan 1.5 → Tidak sama, kira i = 2" },
-          { id: "s3", text: "i = 2: Banding L2 (4.8) dengan 1.5 → Tidak sama, kira i = 3" },
-          { id: "s4", text: "i = 3: Banding L3 (1.5) dengan 1.5 → Sama! Papar 'Item ada dalam senarai' & berhenti" },
+          { id: "s1", text: "Banding 1.3 dengan T → tidak sama, kira i = i + 1" },
+          { id: "s2", text: "Banding 3.7 dengan T → tidak sama, kira i = i + 1" },
+          { id: "s3", text: "Banding 4.8 dengan T → tidak sama, kira i = i + 1" },
+          { id: "s4", text: "Banding 1.5 dengan T → sama, papar 'Item ada dalam senarai' dan berhenti" },
         ],
         misconception: "mc-f3-31-indeks-sifar",
         explanation:
@@ -306,9 +309,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "for i < n: Jika Pi == namaCari, papar 'Jumpa' dan keluar gelung; Jika tidak, kira i = i + 1" },
           { id: "s5", text: "Jika i >= n, papar 'Nama tiada' dan Tamat" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"]],
         misconception: "mc-f3-31-indeks-sifar",
         explanation:
-          "Struktur linear search yang sama digunakan sama ada item dalam senarai berupa nombor mahupun teks nama.",
+          "Struktur linear search yang sama digunakan sama ada item dalam senarai berupa nombor mahupun teks nama. Menetapkan `n` dan `i` serta memasukkan `namaCari` tidak bergantung antara satu sama lain, jadi kedua-dua langkah itu boleh bertukar urutan asalkan berlaku sebelum gelung.",
       },
       {
         id: "f3-3.1.2-i-q06",
@@ -317,10 +321,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pseudokod linear search Contoh 3.7 (halaman 74 buku teks), apakah yang diwakili oleh empat pemboleh ubah `L`, `T`, `i` dan `n`?",
         options: [
-          { id: "a", text: "L = senarai (List), T = nilai item carian (Target), i = indeks kedudukan item, n = bilangan item dalam senarai" },
-          { id: "b", text: "L = lebar, T = tinggi, i = isi padu, n = nilai sementara", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "L = gelung, T = tamat, i = isihan, n = nombor baldi", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "L = lajur, T = teks sifer, i = integriti, n = nyahsulit", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "L = senarai, T = nilai carian, i = indeks, n = bilangan item" },
+          { id: "b", text: "L = senarai, T = bilangan item, i = item semasa, n = nilai carian", misconception: "mc-f3-31-pemboleh-ubah" },
+          { id: "c", text: "L = lajur, T = nilai carian, i = isihan, n = nombor indeks", misconception: "mc-f3-31-pemboleh-ubah" },
+          { id: "d", text: "L = senarai, T = indeks terakhir, i = input, n = nilai tengah", misconception: "mc-f3-31-pemboleh-ubah" },
         ],
         answer: "a",
         explanation:
@@ -336,7 +340,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "Item tiada dalam senarai" },
           { id: "b", text: "Item ada dalam senarai", misconception: "mc-f3-31-ralat-alg" },
           { id: "c", text: "99", misconception: "mc-f3-31-ralat-alg" },
-          { id: "d", text: "Tiada sebarang output", misconception: "mc-f3-31-ralat-alg" },
+          { id: "d", text: "Tiada sebarang output dipaparkan", misconception: "mc-f3-31-ralat-alg" },
         ],
         answer: "a",
         explanation:
@@ -349,7 +353,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan senarai `L = [10, 82, 5, 18, 27, 15, 44, 100, 42, 99]` (Uji Minda 3.6 Soalan 2), berapakah bilangan semakan perbandingan `Li == T` yang berlaku apabila mencari `T = 44`?",
         options: [
-          { id: "a", text: "7 kali (daripada indeks i = 0 hingga indeks i = 6)" },
+          { id: "a", text: "7 kali" },
           { id: "b", text: "6 kali", misconception: "mc-f3-31-indeks-sifar" },
           { id: "c", text: "10 kali", misconception: "mc-f3-31-ciri-umum" },
           { id: "d", text: "1 kali", misconception: "mc-f3-31-ciri-umum" },
@@ -365,14 +369,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah fungsi pernyataan `i = i + 1` di dalam carta alir linear search?",
         options: [
-          { id: "a", text: "Menganjakkan indeks ke kedudukan item berikutnya dalam senarai sekiranya item semasa belum sepadan" },
-          { id: "b", text: "Menambah nilai item carian T sebanyak 1", misconception: "mc-f3-31-ralat-alg" },
-          { id: "c", text: "Menukarkan kedudukan dua item bersebelahan", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "d", text: "Membahagikan senarai kepada dua bahagian", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Menggerakkan indeks ke item berikutnya dalam senarai" },
+          { id: "b", text: "Menambah 1 kepada nilai carian T sebelum dibandingkan semula", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Menukarkan kedudukan dua item bersebelahan dalam senarai", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "d", text: "Mengira indeks tengah bagi separuh senarai yang berikutnya", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Pernyataan `i = i + 1` mencerminkan ciri linear di mana carian bergerak selangkah demi selangkah ke indeks seterusnya.",
+          "Pernyataan `i = i + 1` dilaksanakan apabila item semasa belum sepadan, lalu carian bergerak selangkah ke indeks seterusnya. Nilai `T` tidak berubah, menukar item bersebelahan ialah bubble sort, dan indeks tengah ialah binary search.",
       },
       {
         id: "f3-3.1.2-i-q10",
@@ -381,10 +385,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bilakah kes terburuk (bilangan semakan paling maksimum) berlaku dalam algoritma **linear search**?",
         options: [
-          { id: "a", text: "Apabila item yang dicari berada di kedudukan paling akhir atau tiada langsung dalam senarai" },
-          { id: "b", text: "Apabila item yang dicari berada pada indeks 0", misconception: "mc-f3-31-indeks-sifar" },
-          { id: "c", text: "Apabila item yang dicari berada tepat di tengah senarai", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Apabila senarai telah diisih menaik", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Item berada di hujung senarai atau tiada dalam senarai" },
+          { id: "b", text: "Item berada pada indeks 0, iaitu item pertama senarai", misconception: "mc-f3-31-indeks-sifar" },
+          { id: "c", text: "Item berada tepat di tengah-tengah senarai yang telah diisih menaik", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Senarai telah diisih menaik sebelum carian dimulakan", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
@@ -523,14 +527,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah syarat WAJIB ke atas sesuatu senarai sebelum algoritma **binary search** boleh dilaksanakan?",
         options: [
-          { id: "a", text: "Item-item dalam senarai mesti telah diisih mengikut urutan (contohnya urutan menaik)" },
+          { id: "a", text: "Item dalam senarai mesti telah diisih" },
           { id: "b", text: "Item-item mesti disusun secara rawak sepenuhnya", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Senarai mesti mengandungi nombor genap sahaja", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Bilangan item tidak boleh melebihi 5 item", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Bilangan item dalam senarai mesti nombor genap", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Senarai mesti mengandungi kurang daripada 100 item", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Langkah 1 algoritma binary search (Rajah 3.5) menetapkan item-item dalam senarai wajib diisih terlebih dahulu.",
+          "Langkah 1 algoritma binary search (Rajah 3.5) menetapkan item-item dalam senarai wajib diisih terlebih dahulu (contohnya urutan menaik). Bilangan item boleh ganjil atau genap kerana indeks tengah dibundarkan ke bawah, dan binary search paling berguna bagi senarai yang besar.",
       },
       {
         id: "f3-3.1.2-ii-q09",
@@ -539,14 +543,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pseudokod binary search (Rajah 3.6), struktur kawalan apakah yang terdapat di dalam gelung `while`?",
         options: [
-          { id: "a", text: "Struktur kawalan pilihan bersarang (`Jika b == Lm`, dan di dalam `Jika tidak` terdapat `Jika b < Lm`)" },
-          { id: "b", text: "Struktur kawalan jujukan semata-mata tanpa syarat", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Pemboleh ubah `temp` untuk menukar dua item bersebelahan", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "d", text: " penciptaan beberapa buah baldi kosong".trim(), misconception: "mc-f3-31-bucket" },
+          { id: "a", text: "Struktur kawalan pilihan bersarang" },
+          { id: "b", text: "Struktur kawalan jujukan sahaja", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Struktur kawalan ulangan bersarang (gelung di dalam gelung)", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Struktur kawalan pilihan tunggal (satu `Jika` sahaja)", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Binary search menggunakan pilihan bersarang untuk menyemak sama ada `b == Lm`, dan jika tidak, memilih antara `b < Lm` (`j = m - 1`) atau `b > Lm` (`i = m + 1`).",
+          "Di dalam gelung `while`, binary search menggunakan pilihan bersarang: `Jika b == Lm`, dan di dalam `Jika tidak` terdapat `Jika b < Lm` (`j = m - 1`) atau `b > Lm` (`i = m + 1`). Gelung bersarang ialah ciri bubble sort, bukan binary search.",
       },
       {
         id: "f3-3.1.2-ii-q10",
@@ -555,9 +559,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara situasi harian berikut, yang manakah mengaplikasikan prinsip **binary search** (halaman 77 buku teks)?",
         options: [
-          { id: "a", text: "Membuka bahagian tengah kamus untuk mencari makna perkataan tertentu kerana perkataan telah tersusun mengikut abjad" },
+          { id: "a", text: "Membuka bahagian tengah kamus untuk mencari satu perkataan" },
           { id: "b", text: "Memeriksa setiap baju yang bersepah di dalam bakul satu demi satu", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Membaca setiap baris resit dari atas ke bawah", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Membaca setiap baris resit dari atas ke bawah untuk mencari harga", misconception: "mc-f3-31-ciri-umum" },
           { id: "d", text: "Menyusun pinggan mengikut saiz dari kecil ke besar", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
@@ -571,10 +575,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah binary search jauh lebih pantas berbanding linear search apabila mencari satu rekod dalam senarai **1,000 item yang telah diisih**?",
         options: [
-          { id: "a", text: "Kerana setiap perbandingan membuang separuh daripada baki senarai tanpa perlu menyemak setiap item" },
-          { id: "b", text: "Kerana binary search melangkau terus ke indeks terakhir sahaja", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Kerana binary search menyemak dua item bersebelahan serentak dari kiri", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "d", text: "Kerana binary search tidak menggunakan sebarang pemboleh ubah", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Setiap perbandingan membuang separuh daripada baki senarai" },
+          { id: "b", text: "Binary search melangkau terus ke indeks terakhir senarai", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Binary search menyemak dua item bersebelahan serentak dari kiri", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "d", text: "Binary search tidak memerlukan gelung atau pemboleh ubah indeks", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
@@ -587,9 +591,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang berlaku jika syarat `b == Lm` bernilai **Ya** di dalam carta alir binary search (Rajah 3.7)?",
         options: [
-          { id: "a", text: "Mesej 'Item ada dalam senarai' dipaparkan dan gelung carian terus ditamatkan" },
-          { id: "b", text: "Nilai `j` ditolak 1 dan gelung diteruskan", misconception: "mc-f3-31-binary-arah" },
-          { id: "c", text: "Nilai `i` ditambah 1 dan gelung diteruskan", misconception: "mc-f3-31-binary-arah" },
+          { id: "a", text: "Mesej 'Item ada dalam senarai' dipaparkan dan carian tamat" },
+          { id: "b", text: "Nilai `j` dikemas kini kepada `m - 1` dan gelung diteruskan", misconception: "mc-f3-31-binary-arah" },
+          { id: "c", text: "Nilai `i` dikemas kini kepada `m + 1` dan gelung diteruskan", misconception: "mc-f3-31-binary-arah" },
           { id: "d", text: "Kesemua item diisih semula menggunakan bubble sort", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
@@ -617,15 +621,15 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Merujuk Rajah 3.10 buku teks, susun tiga langkah pertukaran kedudukan (`swap`) antara `Lj` dan `Lj+1` menggunakan pemboleh ubah sementara `temp`.",
+          "Merujuk Rajah 3.10 buku teks, susun tiga langkah pertukaran kedudukan (`swap`) antara `L[j]` dan `L[j+1]` menggunakan pemboleh ubah sementara `temp`. (`L[j+1]` ialah item pada indeks `j + 1`, iaitu item di sebelah kanan `L[j]`.)",
         steps: [
-          { id: "s1", text: "temp = Lj" },
-          { id: "s2", text: "Lj = Lj + 1" },
-          { id: "s3", text: "Lj + 1 = temp" },
+          { id: "s1", text: "temp = L[j]" },
+          { id: "s2", text: "L[j] = L[j+1]" },
+          { id: "s3", text: "L[j+1] = temp" },
         ],
         misconception: "mc-f3-31-bubble-tukar",
         explanation:
-          "Nilai asal `Lj` disimpan dahulu di dalam `temp`, kemudian `Lj` diisi dengan nilai `Lj+1`, dan akhirnya `Lj+1` mengambil nilai asal daripada `temp`.",
+          "Nilai asal `L[j]` disimpan dahulu di dalam `temp`, kemudian `L[j]` diisi dengan nilai `L[j+1]`, dan akhirnya `L[j+1]` mengambil nilai asal daripada `temp`.",
       },
       {
         id: "f3-3.1.3-i-q02",
@@ -636,14 +640,14 @@ export const checkpoints: Checkpoint[] = [
         steps: [
           { id: "s1", text: "Mula & Setkan senarai L, n = bilangan item, i = 0, temp = 0" },
           { id: "s2", text: "for i < n - 1: Setkan j = 0" },
-          { id: "s3", text: "    for j < n - i - 1: Jika Lj > Lj+1, tukar kedudukan guna temp" },
+          { id: "s3", text: "    for j < n - i - 1: Jika L[j] > L[j+1], tukar kedudukan guna temp" },
           { id: "s4", text: "        Kira j = j + 1" },
           { id: "s5", text: "    Kira i = i + 1" },
           { id: "s6", text: "Papar senarai dan Tamat" },
         ],
         misconception: "mc-f3-31-bubble-tukar",
         explanation:
-          "Gelung luar `for i < n - 1` mengawal bilangan pusingan lelaran, manakala gelung dalam `for j < n - i - 1` membandingkan pasangan bersebelahan `Lj` dan `Lj+1`.",
+          "Gelung luar `for i < n - 1` mengawal bilangan pusingan lelaran, manakala gelung dalam `for j < n - i - 1` membandingkan pasangan bersebelahan `L[j]` dan `L[j+1]`.",
       },
       {
         id: "f3-3.1.3-i-q03",
@@ -668,13 +672,13 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jejak perubahan senarai `[7, 2, 5, 4]` semasa **pusingan pertama (`i = 0`) bubble sort urutan menaik**.",
         steps: [
-          { id: "s1", text: "j = 0: Banding 7 dan 2 (7 > 2, tukar) → [2, 7, 5, 4]" },
-          { id: "s2", text: "j = 1: Banding 7 dan 5 (7 > 5, tukar) → [2, 5, 7, 4]" },
-          { id: "s3", text: "j = 2: Banding 7 dan 4 (7 > 4, tukar) → [2, 5, 4, 7]" },
+          { id: "s1", text: "Banding 7 dan 2 (7 > 2, tukar) → [2, 7, 5, 4]" },
+          { id: "s2", text: "Banding 7 dan 5 (7 > 5, tukar) → [2, 5, 7, 4]" },
+          { id: "s3", text: "Banding 7 dan 4 (7 > 4, tukar) → [2, 5, 4, 7]" },
         ],
         misconception: "mc-f3-31-bubble-tukar",
         explanation:
-          "Pada penghujung pusingan pertama (`i = 0`), nombor terbesar `7` telah terapung ke kedudukan paling kanan `[2, 5, 4, 7]`.",
+          "Pusingan pertama membandingkan pasangan pada `j = 0`, `j = 1` dan `j = 2` mengikut urutan. Setiap kali `7` lebih besar daripada jirannya, ia ditukar ke kanan, jadi pada penghujung pusingan pertama (`i = 0`) nombor terbesar `7` telah terapung ke kedudukan paling kanan `[2, 5, 4, 7]`.",
       },
       {
         id: "f3-3.1.3-i-q05",
@@ -698,14 +702,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pseudokod bubble sort, apakah peranan pemboleh ubah `temp`?",
         options: [
-          { id: "a", text: "Menyimpan satu nilai item secara sementara semasa menukar kedudukan dua item bersebelahan supaya nilainya tidak hilang" },
-          { id: "b", text: "Mengira jumlah keseluruhan semua nombor dalam senarai", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Menentukan bilangan baldi yang diperlukan", misconception: "mc-f3-31-bucket" },
-          { id: "d", text: "Menyimpan indeks titik pertengahan senarai", misconception: "mc-f3-31-indeks-sifar" },
+          { id: "a", text: "Menyimpan satu nilai buat sementara semasa dua item ditukar" },
+          { id: "b", text: "Mengira jumlah keseluruhan semua nombor dalam senarai", misconception: "mc-f3-31-pemboleh-ubah" },
+          { id: "c", text: "Menyimpan bilangan baldi yang diperlukan dalam bucket sort", misconception: "mc-f3-31-bucket" },
+          { id: "d", text: "Menyimpan indeks titik pertengahan senarai dalam binary search", misconception: "mc-f3-31-pemboleh-ubah" },
         ],
         answer: "a",
         explanation:
-          "`temp` (singkatan *temporary*) memegang nilai `Lj` buat sementara waktu agar kedua-dua item tidak menjadi nilai yang sama apabila diumpukkan.",
+          "`temp` (singkatan *temporary*) memegang nilai `L[j]` buat sementara waktu semasa dua item bersebelahan ditukar, supaya nilai itu tidak hilang dan kedua-dua item tidak menjadi nilai yang sama.",
       },
       {
         id: "f3-3.1.3-i-q07",
@@ -714,14 +718,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Syarat perbandingan manakah digunakan dalam bubble sort untuk mengisih nombor dalam **urutan menaik** berbanding **urutan menurun**?",
         options: [
-          { id: "a", text: "Urutan menaik menukar jika `Lj > Lj+1`; urutan menurun menukar jika `Lj < Lj+1`" },
-          { id: "b", text: "Urutan menaik menukar jika `Lj < Lj+1`; urutan menurun menukar jika `Lj > Lj+1`", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Kedua-duanya menggunakan `Lj == Lj+1`", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "a", text: "Urutan menaik menukar jika `L[j] > L[j+1]`; urutan menurun menukar jika `L[j] < L[j+1]`" },
+          { id: "b", text: "Urutan menaik menukar jika `L[j] < L[j+1]`; urutan menurun menukar jika `L[j] > L[j+1]`", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "c", text: "Kedua-duanya menggunakan `L[j] == L[j+1]`", misconception: "mc-f3-31-bubble-tukar" },
           { id: "d", text: "Urutan menaik tidak menggunakan sebarang syarat perbandingan", misconception: "mc-f3-31-bubble-tukar" },
         ],
         answer: "a",
         explanation:
-          "Untuk urutan menaik (kecil ke besar), nilai lebih besar di kiri (`Lj > Lj+1`) ditolak ke kanan; untuk urutan menurun, nilai lebih kecil di kiri (`Lj < Lj+1`) ditukar.",
+          "Untuk urutan menaik (kecil ke besar), nilai lebih besar di kiri (`L[j] > L[j+1]`) ditolak ke kanan; untuk urutan menurun, nilai lebih kecil di kiri (`L[j] < L[j+1]`) ditukar.",
       },
       {
         id: "f3-3.1.3-i-q08",
@@ -730,14 +734,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Uji Minda 3.9 (halaman 82 buku teks): apakah yang berlaku dalam bubble sort jika terdapat **dua item bersebelahan yang mempunyai nilai yang sama** (contohnya `27.2` dan `27.2`)?",
         options: [
-          { id: "a", text: "Tiada pertukaran kedudukan dilakukan kerana syarat `>` atau `<` bernilai Palsu" },
+          { id: "a", text: "Kedua-dua item kekal di kedudukan asal" },
           { id: "b", text: "Salah satu nilai dipadamkan daripada senarai", misconception: "mc-f3-31-bubble-tukar" },
           { id: "c", text: "Algoritma terhenti dengan ralat masa larian", misconception: "mc-f3-31-ralat-alg" },
           { id: "d", text: "Kedua-dua nilai dijumlahkan menjadi satu item", misconception: "mc-f3-31-bubble-tukar" },
         ],
         answer: "a",
         explanation:
-          "`27.2 > 27.2` adalah Palsu, maka kedua-dua item kekal pada kedudukan masing-masing dan perbandingan beralih ke pasangan seterusnya.",
+          "Syarat pertukaran `>` (atau `<`) bernilai Palsu kerana `27.2 > 27.2` adalah Palsu, maka tiada pertukaran berlaku. Kedua-dua item kekal pada kedudukan masing-masing dan perbandingan beralih ke pasangan seterusnya tanpa sebarang ralat.",
       },
       {
         id: "f3-3.1.3-i-q09",
@@ -746,14 +750,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berapakah bilangan gelung `for` yang digunakan dalam carta alir bubble sort (Rajah 3.11 buku teks)?",
         options: [
-          { id: "a", text: "Dua gelung `for` bersarang (`i < n - 1` di luar dan `j < n - i - 1` di dalam)" },
-          { id: "b", text: "Tiada gelung digunakan langsung", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Satu gelung untuk mewujudkan baldi sahaja", misconception: "mc-f3-31-bucket" },
-          { id: "d", text: "Tiga gelung carian titik tengah", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Dua gelung `for` bersarang" },
+          { id: "b", text: "Satu gelung `for` sahaja", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Dua gelung `for` berasingan, satu selepas yang lain", misconception: "mc-f3-31-bucket" },
+          { id: "d", text: "Tiga gelung `for` bersarang", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Bubble sort menggunakan dua gelung bersarang: satu untuk pusingan lelaran (`i`) dan satu lagi untuk perbandingan pasangan bersebelahan (`j`).",
+          "Bubble sort menggunakan dua gelung bersarang: gelung luar `i < n - 1` untuk pusingan lelaran dan gelung dalam `j < n - i - 1` untuk perbandingan pasangan bersebelahan. Dua gelung berasingan (agih, kemudian isih setiap baldi) ialah corak bucket sort.",
       },
       {
         id: "f3-3.1.3-i-q10",
@@ -762,7 +766,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bagi senarai `L` yang mempunyai `n = 6` item, berapakah bilangan maksimum pusingan gelung luar `for i < n - 1`?",
         options: [
-          { id: "a", text: "5 pusingan (i = 0, 1, 2, 3, 4)" },
+          { id: "a", text: "5 pusingan" },
           { id: "b", text: "6 pusingan", misconception: "mc-f3-31-indeks-sifar" },
           { id: "c", text: "3 pusingan", misconception: "mc-f3-31-indeks-sifar" },
           { id: "d", text: "12 pusingan", misconception: "mc-f3-31-bubble-tukar" },
@@ -826,32 +830,32 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "trace",
         prompt:
-          "Merujuk Aktiviti 3.7: isihkan senarai `[2, 9, 4, 6, 7, 1, 10, 5, 3, 8]` dalam **urutan menurun** menggunakan 2 baldi (Baldi 1: julat `6–10`, Baldi 2: julat `1–5`). Susun langkah pelaksanaannya.",
+          "Berdasarkan Aktiviti 3.7 (diubah suai): isihkan senarai `[2, 9, 4, 6, 7, 1, 5, 3, 8]` dalam **urutan menurun** menggunakan bucket sort. Bagi 9 item, bilangan baldi ialah nB = ⌈√9⌉ = 3 (Baldi 1: julat `7–9`, Baldi 2: julat `4–6`, Baldi 3: julat `1–3`). Susun langkah pelaksanaannya.",
         steps: [
-          { id: "s1", text: "Sediakan Baldi 1 (julat 6–10) dan Baldi 2 (julat 1–5)" },
-          { id: "s2", text: "Agihkan item: Baldi 1 menerima [9, 6, 7, 10, 8]; Baldi 2 menerima [2, 4, 1, 5, 3]" },
-          { id: "s3", text: "Isih menurun dalam setiap baldi: Baldi 1 → [10, 9, 8, 7, 6]; Baldi 2 → [5, 4, 3, 2, 1]" },
-          { id: "s4", text: "Cantumkan Baldi 1 diikuti Baldi 2 menjadi [10, 9, 8, 7, 6, 5, 4, 3, 2, 1]" },
+          { id: "s1", text: "Sediakan Baldi 1 (julat 7–9), Baldi 2 (julat 4–6) dan Baldi 3 (julat 1–3)" },
+          { id: "s2", text: "Agihkan item: Baldi 1 menerima [9, 7, 8]; Baldi 2 menerima [4, 6, 5]; Baldi 3 menerima [2, 1, 3]" },
+          { id: "s3", text: "Isih menurun dalam setiap baldi: [9, 8, 7], [6, 5, 4] dan [3, 2, 1]" },
+          { id: "s4", text: "Cantumkan Baldi 1, Baldi 2 dan Baldi 3 menjadi [9, 8, 7, 6, 5, 4, 3, 2, 1]" },
         ],
         misconception: "mc-f3-31-bucket",
         explanation:
-          "Untuk urutan menurun keseluruhan, baldi berjulat nilai lebih tinggi diletakkan dahulu dan setiap baldi diisih menurun sebelum dicantumkan.",
+          "Tiga baldi digunakan kerana ⌈√9⌉ = 3. Untuk urutan menurun keseluruhan, baldi berjulat nilai paling tinggi dicantumkan dahulu, dan setiap baldi diisih menurun sebelum dicantumkan.",
       },
       {
         id: "f3-3.1.3-ii-q04",
         kind: "order",
         skill: "trace",
         prompt:
-          "Merujuk Contoh 3.6 buku teks (`[H, C, D, A, F, G, B, E, I, J]` dalam urutan menaik), susun proses yang berlaku.",
+          "Berdasarkan Contoh 3.6 buku teks (diubah suai kepada 9 huruf): isihkan `[H, C, D, A, F, G, B, E, I]` dalam urutan menaik menggunakan bucket sort. Bagi 9 item, bilangan baldi ialah nB = ⌈√9⌉ = 3. Susun proses yang berlaku.",
         steps: [
-          { id: "s1", text: "Tetapkan 3 baldi: Baldi 1 (A–C), Baldi 2 (D–F) dan Baldi 3 (G–J)" },
-          { id: "s2", text: "Masukkan item mengikut julat: [C, A, B], [D, F, E] dan [H, G, I, J]" },
-          { id: "s3", text: "Isih setiap baldi dengan bubble sort: [A, B, C], [D, E, F] dan [G, H, I, J]" },
-          { id: "s4", text: "Cantumkan semula semua baldi menjadi [A, B, C, D, E, F, G, H, I, J]" },
+          { id: "s1", text: "Tetapkan 3 baldi: Baldi 1 (A–C), Baldi 2 (D–F) dan Baldi 3 (G–I)" },
+          { id: "s2", text: "Masukkan item mengikut julat: [C, A, B], [D, F, E] dan [H, G, I]" },
+          { id: "s3", text: "Isih setiap baldi dengan bubble sort: [A, B, C], [D, E, F] dan [G, H, I]" },
+          { id: "s4", text: "Cantumkan semula semua baldi menjadi [A, B, C, D, E, F, G, H, I]" },
         ],
         misconception: "mc-f3-31-bucket",
         explanation:
-          "Contoh 3.6 menunjukkan pembahagian kepada 3 julat huruf memudahkan isihan dalaman yang jauh lebih pendek.",
+          "Pembahagian 9 huruf kepada ⌈√9⌉ = 3 julat huruf menjadikan isihan dalaman setiap baldi jauh lebih pendek sebelum semua baldi dicantumkan semula.",
       },
       {
         id: "f3-3.1.3-ii-q05",
@@ -875,32 +879,32 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Merujuk formula halaman 87 buku teks ($n_B = \\lceil \\sqrt{n} \\rceil$, iaitu had atas punca kuasa dua $n$), berapakah bilangan baldi $n_B$ yang diperlukan bagi senarai yang mengandungi **15 item** (Contoh 3.10)?",
+          "Merujuk formula halaman 87 buku teks, nB = ⌈√n⌉ (iaitu had atas bagi punca kuasa dua n), berapakah bilangan baldi nB yang diperlukan bagi senarai yang mengandungi **15 item** (Contoh 3.10)?",
         options: [
-          { id: "a", text: "4 buah baldi (kerana √15 ≈ 3.87, had atasnya ialah 4)" },
+          { id: "a", text: "4 buah baldi" },
           { id: "b", text: "3 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "c", text: "15 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "d", text: "8 buah baldi", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
         explanation:
-          "$\\sqrt{15} \\approx 3.873$. Mengambil had atas (bundar ke atas kepada integer terdekat) memberikan $n_B = 4$ buah baldi.",
+          "√15 ≈ 3.873. Had atasnya (dibundarkan ke atas kepada integer) ialah 4, maka nB = 4 buah baldi. Membundarkan ke bawah memberi 3, manakala 15 dan 8 tidak menggunakan punca kuasa dua langsung.",
       },
       {
         id: "f3-3.1.3-ii-q07",
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Menggunakan formula $n_B = \\lceil \\sqrt{n} \\rceil$ yang sama (halaman 87 buku teks), berapakah bilangan baldi bagi senarai yang mengandungi **20 item**?",
+          "Menggunakan formula nB = ⌈√n⌉ (had atas bagi punca kuasa dua n, halaman 87 buku teks), berapakah bilangan baldi bagi senarai yang mengandungi **20 item**?",
         options: [
-          { id: "a", text: "5 buah baldi (kerana √20 ≈ 4.472, had atasnya ialah 5)" },
+          { id: "a", text: "5 buah baldi" },
           { id: "b", text: "4 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "c", text: "10 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "d", text: "20 buah baldi", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
         explanation:
-          "Contoh halaman 87 menunjukkan had atas bagi $\\sqrt{20} = 4.472$ ialah `5` buah baldi.",
+          "√20 ≈ 4.472, dan had atasnya (dibundarkan ke atas) ialah `5` buah baldi, seperti contoh halaman 87. Membundarkan ke bawah memberi 4, manakala 10 dan 20 tidak menggunakan punca kuasa dua.",
       },
       {
         id: "f3-3.1.3-ii-q08",
@@ -909,14 +913,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berapa kalikah proses pengisihan berlaku dalam algoritma **bucket sort** mengikut halaman 86 buku teks?",
         options: [
-          { id: "a", text: "Dua kali: pertama mengikut julat kategori baldi, kedua mengisih urutan item di dalam setiap baldi" },
-          { id: "b", text: "Sekali sahaja tanpa menyusun isi di dalam baldi", misconception: "mc-f3-31-bucket" },
-          { id: "c", text: "Tiada pengisihan berlaku kerana ia algoritma carian", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Sepuluh kali bagi setiap satu item", misconception: "mc-f3-31-bucket" },
+          { id: "a", text: "Dua kali (julat baldi, kemudian di dalam setiap baldi)" },
+          { id: "b", text: "Sekali sahaja, semasa item diagihkan ke dalam baldi", misconception: "mc-f3-31-bucket" },
+          { id: "c", text: "Tiada, kerana bucket sort ialah algoritma carian", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Tiga kali (julat baldi, di dalam baldi, dan semasa dicantum)", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
         explanation:
-          "Isihan pertama mengagihkan item ke dalam julat baldi; isihan kedua menyusun item di dalam setiap baldi (contohnya menggunakan bubble sort).",
+          "Isihan pertama mengagihkan item ke dalam julat baldi; isihan kedua menyusun item di dalam setiap baldi (contohnya menggunakan bubble sort). Langkah cantum hanya menggabungkan baldi yang sudah tersusun, jadi ia bukan isihan ketiga.",
       },
       {
         id: "f3-3.1.3-ii-q09",
@@ -925,10 +929,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah nota halaman 86 menyatakan **bucket sort perlu digunakan bersama-sama dengan isihan lain** (seperti bubble sort)?",
         options: [
-          { id: "a", text: "Kerana item-item yang masuk ke dalam satu baldi yang sama masih belum tersusun dan perlu diisih di dalam baldi tersebut" },
-          { id: "b", text: "Kerana bucket sort tidak boleh menerima nombor bulat", misconception: "mc-f3-31-bucket" },
-          { id: "c", text: "Kerana baldi hanya boleh menampung satu item sahaja", misconception: "mc-f3-31-bucket" },
-          { id: "d", text: "Untuk memadamkan baldi yang tidak kosong", misconception: "mc-f3-31-bucket" },
+          { id: "a", text: "Item dalam satu baldi yang sama masih belum tersusun" },
+          { id: "b", text: "Bucket sort tidak boleh menerima nombor bulat", misconception: "mc-f3-31-bucket" },
+          { id: "c", text: "Setiap baldi hanya boleh menampung satu item sahaja", misconception: "mc-f3-31-bucket" },
+          { id: "d", text: "Baldi kosong perlu diisi dengan item daripada baldi lain", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
         explanation:
@@ -941,9 +945,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pseudokod bucket sort (Rajah 3.13), apakah yang dilakukan apabila `Baldi[j]` didapati **kosong**?",
         options: [
-          { id: "a", text: "Tiada isihan dilakukan pada baldi itu dan algoritma terus menambah `j = j + 1` ke baldi seterusnya" },
-          { id: "b", text: "Algoritma terhenti dengan ralat masa larian", misconception: "mc-f3-31-ralat-alg" },
-          { id: "c", text: "Semua baldi lain turut dikosongkan", misconception: "mc-f3-31-bucket" },
+          { id: "a", text: "Baldi itu tidak diisih; `j = j + 1` terus dilaksanakan" },
+          { id: "b", text: "Algoritma terhenti kerana baldi kosong ialah ralat masa larian", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Semua baldi lain turut dikosongkan sebelum dicantum", misconception: "mc-f3-31-bucket" },
           { id: "d", text: "Nilai 0 dimasukkan secara paksa ke dalam baldi itu", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
@@ -976,7 +980,7 @@ export const checkpoints: Checkpoint[] = [
           "Setkan i = 0, n = 12, T = 8",
           "for i < n",
           "    Jika Li == T: Papar T dan Keluar gelung",
-          "    Jika tidak: Ulang Langkah for tanpa menukar i",
+          "    Jika tidak: Kira n = n + 1",
           "Tamat",
         ],
         answer: 3,
@@ -984,7 +988,7 @@ export const checkpoints: Checkpoint[] = [
           "1": "mc-f3-31-ralat-alg",
         },
         explanation:
-          "Tanpa pernyataan `Kira i = i + 1` pada cabang `Jika tidak`, indeks `i` kekal `0` selama-lamanya dan hanya menyemak item pertama tanpa henti.",
+          "Cabang `Jika tidak` menambah `n`, bukannya `i`. Oleh itu `i` kekal `0`, item pertama `L0` disemak berulang kali, dan syarat `i < n` sentiasa benar kerana `n` terus bertambah (gelung tanpa henti). Baris itu sepatutnya `Jika tidak: Kira i = i + 1`.",
       },
       {
         id: "f3-3.1.4-i-q02",
@@ -1012,39 +1016,45 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Dalam Contoh 3.11, Melanie mengisytiharkan `i, n, T` tetapi terus memulakan gelung `for i < n` tanpa memberi nilai kepada `T`. Klik baris tempat ralat ketiadaan input `T` berlaku.",
+          "Merujuk Contoh 3.11 buku teks: Melanie mahu pengguna memberi nilai carian `T` sebelum carian bermula, tetapi semakan `Li == T` dalam gelung dibuat dengan `T` yang belum mempunyai nilai. Klik baris yang menyebabkan ralat ini.",
         lines: [
           "Isytihar pemboleh ubah i, n, T",
           "Setkan i = 0, n = 12",
-          "# Tiada arahan Masukkan nilai carian T di sini",
-          "for i < n: Jika Li == T, Papar T",
+          "Papar T",
+          "for i < n",
+          "    Jika Li == T: Papar T dan Keluar gelung",
+          "    Jika tidak: Kira i = i + 1",
         ],
         answer: 2,
         lineTraps: {
           "1": "mc-f3-31-indeks-sifar",
         },
         explanation:
-          "Sebelum gelung carian bermula, arahan `Masukkan satu nilai carian T` (atau `Setkan T = 8`) wajib dinyatakan supaya `Li == T` mempunyai nilai sasaran.",
+          "Baris `Papar T` ialah arahan output, jadi `T` hanya dipaparkan dan tidak pernah menerima nilai. Baris itu sepatutnya `Masukkan satu nilai carian T` (input) supaya `Li == T` mempunyai nilai sasaran sebelum gelung bermula.",
       },
       {
         id: "f3-3.1.4-i-q04",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Merujuk Aktiviti 3.8 buku teks (pseudokod binary search Dayang Arni), klik baris yang tersilap menggunakan operator umpukan `=` dan bukannya operator perbandingan `==`.",
+          "Pseudokod binary search Dayang Arni (Aktiviti 3.8 buku teks) telah dibaiki sebahagiannya: input `nilaiCari` dan baris `nilaiTengah = L[indeksTengah]` telah ditambah. Klik baris yang masih tersilap menggunakan operator umpukan `=` dan bukannya operator perbandingan `==`.",
         lines: [
+          "Masukkan nilaiCari",
+          "Setkan indeksAwal = 0, indeksAkhir = n - 1",
           "while indeksAwal <= indeksAkhir",
           "    indeksTengah = (indeksAwal + indeksAkhir) // 2",
           "    nilaiTengah = L[indeksTengah]",
           "    Jika nilaiTengah = nilaiCari",
           "        Papar nilaiCari & Keluar gelung",
+          "    Jika nilaiCari < nilaiTengah: indeksAkhir = indeksTengah - 1",
+          "    Jika nilaiCari > nilaiTengah: indeksAwal = indeksTengah + 1",
         ],
-        answer: 3,
+        answer: 5,
         lineTraps: {
-          "1": "mc-f3-31-indeks-sifar",
+          "3": "mc-f3-31-indeks-sifar",
         },
         explanation:
-          "Dalam syarat pilihan `Jika`, perbandingan kesamaan wajib ditulis `Jika nilaiTengah == nilaiCari` dan bukannya `=`.",
+          "Dalam syarat pilihan `Jika`, perbandingan kesamaan wajib ditulis `Jika nilaiTengah == nilaiCari` dan bukannya `=`. Tanda `=` pada baris lain ialah umpukan nilai yang betul.",
       },
       {
         id: "f3-3.1.4-i-q05",
@@ -1057,14 +1067,15 @@ export const checkpoints: Checkpoint[] = [
           "    Setkan m = (i + j) // 2",
           "    Jika b == Lm: Papar 'Ada' & Keluar gelung",
           "    Jika b < Lm: Kira i = m + 1",
-          "    Jika b > Lm: Kira j = m - 1",
+          "    Jika b > Lm: Kira i = m + 1",
         ],
         answer: 3,
         lineTraps: {
           "1": "mc-f3-31-indeks-sifar",
+          "4": "mc-f3-31-binary-arah",
         },
         explanation:
-          "Apabila `b < Lm`, carian sepatutnya bergerak ke separuh KIRI (`j = m - 1`), bukannya menggerakkan `i = m + 1` ke kanan.",
+          "Apabila `b < Lm`, carian sepatutnya bergerak ke separuh KIRI dengan `Kira j = m - 1`, bukannya menggerakkan `i = m + 1` ke kanan. Baris terakhir (`b > Lm`: `i = m + 1`) sudah betul kerana separuh kiri diabaikan apabila nilai carian lebih besar.",
       },
       {
         id: "f3-3.1.4-i-q06",
@@ -1077,7 +1088,8 @@ export const checkpoints: Checkpoint[] = [
           "Setkan i = 0, n = 12",
           "Masukkan satu nilai carian T",
           "for i <= n",
-          "    Jika Li == T: Papar T",
+          "    Jika Li == T: Papar T dan Keluar gelung",
+          "    Jika tidak: Kira i = i + 1",
         ],
         answer: 3,
         lineTraps: {
@@ -1096,7 +1108,10 @@ export const checkpoints: Checkpoint[] = [
           "Setkan senarai L = [15, 22, 38, 41, 59]",
           "Setkan n = 5",
           "Setkan i = 1",
-          "for i < n: Jika Li == T, Papar 'Jumpa'",
+          "Masukkan nilai carian T",
+          "for i < n",
+          "    Jika Li == T: Papar 'Jumpa' dan Keluar gelung",
+          "    Jika tidak: Kira i = i + 1",
         ],
         answer: 2,
         lineTraps: {
@@ -1112,14 +1127,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah dua teknik semakan utama yang dinyatakan pada halaman 90 buku teks untuk mengesan ralat pada pseudokod dan carta alir?",
         options: [
-          { id: "a", text: "Teknik semakan meja (desk checking) dan teknik langkah demi langkah (stepping through)" },
-          { id: "b", text: "Teknik penyulitan dan teknik nyahsulit", misconception: "mc-f3-31-ralat-alg" },
-          { id: "c", text: "Teknik borang dan teknik laporan SQL", misconception: "mc-f3-31-ralat-alg" },
-          { id: "d", text: "Teknik isihan baldi dan isihan buih", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Semakan meja dan semakan langkah demi langkah" },
+          { id: "b", text: "Semakan sintaks dan semakan ejaan automatik", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Pengujian alfa oleh pengatur cara dan pengujian beta oleh pengguna", misconception: "mc-f3-31-ralat-alg" },
+          { id: "d", text: "Teknik leraian dan teknik pengecaman corak", misconception: "mc-f3-31-ralat-alg" },
         ],
         answer: "a",
         explanation:
-          "Sebelum atur cara dikodkan dan diuji, pseudokod serta carta alir disemak menggunakan semakan meja dan semakan langkah demi langkah.",
+          "Halaman 90 menyenaraikan semakan meja (*desk checking*) dan semakan langkah demi langkah (*stepping through*). Kedua-duanya digunakan pada pseudokod dan carta alir sebelum atur cara dikodkan; leraian dan pengecaman corak ialah teknik pemikiran komputasional, bukan teknik mengesan ralat.",
       },
       {
         id: "f3-3.1.4-i-q09",
@@ -1144,9 +1159,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 3.8 (pseudokod binary search Dayang Arni), selain tiada input `nilaiCari` dan penggunaan `=`, apakah satu lagi ralat penting di dalam gelung `while` beliau?",
         options: [
-          { id: "a", text: "`indeksTengah` dikira, tetapi `nilaiTengah` tidak pernah diumpukkan dengan nilai `L[indeksTengah]` sebelum dibandingkan" },
+          { id: "a", text: "`nilaiTengah` tidak pernah diumpukkan dengan `L[indeksTengah]`" },
           { id: "b", text: "Senarai nombor `[1, 6, 10, 18, ...]` belum diisih", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "`indeksAwal` sepatutnya bermula pada 10", misconception: "mc-f3-31-indeks-sifar" },
+          { id: "c", text: "`indeksAwal` sepatutnya bermula pada 1, bukan 0", misconception: "mc-f3-31-indeks-sifar" },
           { id: "d", text: "Formula titik tengah sepatutnya mendarab `indeksAwal * indeksAkhir`", misconception: "mc-f3-31-indeks-sifar" },
         ],
         answer: "a",
@@ -1160,14 +1175,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah ralat logik dianggap paling sukar dikesan dan dibaiki berbanding ralat sintaks (Uji Minda 3.11)?",
         options: [
-          { id: "a", text: "Kerana tiada sebarang mesej ralat dipaparkan, maka pengatur cara perlu menjejak aliran nilai secara teliti menggunakan sampel data" },
-          { id: "b", text: "Kerana penterjemah terus menandakan baris merah sebaik fail dibuka", misconception: "mc-f3-31-ralat-alg" },
-          { id: "c", text: "Kerana papan kekunci terkunci apabila ralat logik berlaku", misconception: "mc-f3-31-ralat-alg" },
-          { id: "d", text: "Kerana ralat logik hanya berlaku pada komputer lama", misconception: "mc-f3-31-ralat-alg" },
+          { id: "a", text: "Tiada mesej ralat dipaparkan, jadi aliran nilai perlu dijejak sendiri" },
+          { id: "b", text: "Penterjemah menandakan baris ralat logik dengan warna merah", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Atur cara terus terhenti sebelum sempat memaparkan sebarang output", misconception: "mc-f3-31-ralat-alg" },
+          { id: "d", text: "Ralat logik hanya muncul selepas atur cara dipasang pada komputer lain", misconception: "mc-f3-31-ralat-alg" },
         ],
         answer: "a",
         explanation:
-          "Tanpa petunjuk mesej ralat automatik, ralat logik hanya terbongkar melalui pengujian teliti dan semakan meja langkah demi langkah.",
+          "Atur cara yang mempunyai ralat logik masih berjalan tanpa mesej ralat, tetapi outputnya salah. Tanpa petunjuk automatik, pengatur cara perlu menjejak aliran nilai menggunakan sampel data melalui semakan meja langkah demi langkah.",
       },
     ],
   },
@@ -1192,57 +1207,61 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Contoh 3.12 buku teks: Soon Huat ingin mengisih `[11, 5, 77, 8, 44, 7]` dalam **urutan menaik**, tetapi output yang diperoleh ialah `77, 44, 11, 8, 7, 5` (menurun). Klik baris yang mempunyai ralat.",
         lines: [
+          "Setkan i = 0, temp = 0",
           "for i < n - 1",
           "    Setkan j = 0",
           "    for j < n - i - 1",
-          "        Jika Lj < Lj + 1",
-          "            temp = Lj; Lj = Lj + 1; Lj + 1 = temp",
+          "        Jika L[j] < L[j+1]",
+          "            temp = L[j]; L[j] = L[j+1]; L[j+1] = temp",
+          "        Kira j = j + 1",
+          "    Kira i = i + 1",
         ],
-        answer: 3,
+        answer: 4,
         lineTraps: {
-          "2": "mc-f3-31-bubble-tukar",
+          "3": "mc-f3-31-bubble-tukar",
         },
         explanation:
-          "Syarat `Jika Lj < Lj + 1` mengisih secara menurun. Untuk urutan menaik, syarat yang betul ialah `Jika Lj > Lj + 1` (Rajah 3.23 buku teks).",
+          "Syarat `Jika L[j] < L[j+1]` menukar pasangan apabila item kiri lebih kecil, jadi senarai tersusun menurun (`77, 44, 11, 8, 7, 5`). Untuk urutan menaik, syarat yang betul ialah `Jika L[j] > L[j+1]` (Rajah 3.23 buku teks).",
       },
       {
         id: "f3-3.1.4-ii-q02",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Merujuk Aktiviti 3.9 buku teks (carta alir bucket sort wang syiling Nurul tidak memaparkan senarai yang telah diisih), klik bahagian akhir yang tertinggal langkah output.",
+          "Berdasarkan Aktiviti 3.9 buku teks: atur cara bucket sort wang syiling Nurul berjalan hingga tamat, tetapi syiling yang dipaparkan masih dalam susunan asal yang belum diisih. Klik baris yang menyebabkan masalah ini.",
         lines: [
+          "Setkan j = 0",
           "for j < nB: Jika Baldi[j] tidak kosong, Isih item; j = j + 1",
           "Cantumkan dan masukkan item-item ke dalam senaraiBaharu[]",
-          "# Terus ke TAMAT tanpa memaparkan senaraiBaharu[]",
+          "Papar senarai[]",
           "TAMAT",
         ],
-        answer: 2,
+        answer: 3,
         lineTraps: {
-          "1": "mc-f3-31-bucket",
+          "2": "mc-f3-31-bucket",
         },
         explanation:
-          "Dalam carta alir Nurul (halaman 100 buku teks), simbol output `Papar senaraiBaharu[]` tertinggal sebelum `TAMAT`.",
+          "Item yang telah diisih dicantumkan ke dalam `senaraiBaharu[]`, tetapi baris output memaparkan `senarai[]` asal yang belum diisih. Baris itu sepatutnya `Papar senaraiBaharu[]`. (Dalam carta alir asal Nurul di halaman 100 buku teks, langkah output ini tertinggal terus sebelum `TAMAT`.)",
       },
       {
         id: "f3-3.1.4-ii-q03",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Klik baris pertukaran (`swap`) dalam bubble sort yang mempunyai **ralat logik** sehingga kedua-dua `Lj` dan `Lj+1` memegang nilai yang sama.",
+          "Klik baris pertukaran (`swap`) dalam bubble sort yang mempunyai **ralat logik** sehingga kedua-dua `L[j]` dan `L[j+1]` memegang nilai yang sama.",
         lines: [
-          "Jika Lj > Lj + 1",
-          "    Lj = Lj + 1",
-          "    temp = Lj",
-          "    Lj + 1 = temp",
+          "Jika L[j] > L[j+1]",
+          "    temp = L[j]",
+          "    L[j] = L[j+1]",
+          "    L[j+1] = L[j]",
           "Tamat jika",
         ],
-        answer: 1,
+        answer: 3,
         lineTraps: {
           "0": "mc-f3-31-bubble-tukar",
         },
         explanation:
-          "Menulis `Lj = Lj + 1` pada baris ke-2 SEBELUM menyimpan `temp = Lj` memusnahkan nilai asal `Lj`!",
+          "Selepas `L[j] = L[j+1]`, `L[j]` sudah memegang nilai asal `L[j+1]`. Baris `L[j+1] = L[j]` menyalin nilai itu semula, jadi kedua-dua item bernilai sama dan nilai asal `L[j]` yang disimpan dalam `temp` tidak digunakan. Baris itu sepatutnya `L[j+1] = temp`.",
       },
       {
         id: "f3-3.1.4-ii-q04",
@@ -1254,15 +1273,16 @@ export const checkpoints: Checkpoint[] = [
           "for i < n - 1",
           "    Setkan j = 0",
           "    for j < n - i - 1",
-          "        Jika Lj > Lj + 1: tukar Lj dan Lj + 1",
+          "        Jika L[j] > L[j+1]: tukar L[j] dan L[j+1]",
+          "        Setkan j = 0",
           "    Kira i = i + 1",
         ],
         answer: 4,
         lineTraps: {
-          "1": "mc-f3-31-bubble-tukar",
+          "1": "mc-f3-31-ralat-alg",
         },
         explanation:
-          "Langkah `Kira j = j + 1` tertinggal di penghujung gelung dalaman sebelum `Kira i = i + 1`, menyebabkan `j` kekal `0` tanpa henti.",
+          "`Setkan j = 0` di dalam gelung dalaman mengembalikan `j` kepada `0` pada setiap ulangan, jadi syarat `j < n - i - 1` sentiasa benar dan gelung tidak pernah tamat. Baris itu sepatutnya `Kira j = j + 1`. `Setkan j = 0` sebelum gelung dalaman pula betul kerana ia hanya dilaksanakan sekali pada awal setiap pusingan `i`.",
       },
       {
         id: "f3-3.1.4-ii-q05",
@@ -1273,28 +1293,30 @@ export const checkpoints: Checkpoint[] = [
         lines: [
           "Setkan j = 0",
           "for j < nB",
-          "    Jika Baldi[j] kosong: Isih item dalam Baldi[j]",
-          "    Jika tidak: Kira j = j + 1",
+          "    Jika Baldi[j] kosong",
+          "        Isih item dalam Baldi[j]",
+          "    Kira j = j + 1",
           "Cantum item ke dalam senaraiBaharu[]",
         ],
         answer: 2,
         lineTraps: {
-          "4": "mc-f3-31-bucket",
+          "3": "mc-f3-31-bucket",
+          "5": "mc-f3-31-bucket",
         },
         explanation:
-          "Cabang Ya/Tidak pada `Baldi[j] kosong?` telah terbalik: `Isih item` hanya patut dilaksanakan apabila `Baldi[j]` TIDAK kosong.",
+          "Syarat `Jika Baldi[j] kosong` terbalik: isihan hanya patut dilaksanakan apabila `Baldi[j]` TIDAK kosong, jadi baris itu sepatutnya `Jika Baldi[j] tidak kosong`. Arahan `Isih item dalam Baldi[j]` sendiri betul, dan `Kira j = j + 1` di luar `Jika` memastikan setiap baldi dilawati.",
       },
       {
         id: "f3-3.1.4-ii-q06",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Klik baris dalam pseudokod bubble sort yang lupa menetapkan semula `j = 0` pada permulaan setiap pusingan gelung luar `i`.",
+          "Dalam pseudokod bubble sort berikut, pusingan pertama (`i = 0`) berjalan dengan betul, tetapi pusingan seterusnya tidak membuat sebarang perbandingan. Klik baris yang menyebabkan masalah ini.",
         lines: [
           "Setkan i = 0, j = 0, temp = 0",
           "for i < n - 1",
-          "    # Tiada Setkan j = 0 di awal pusingan i",
-          "    for j < n - i - 1: Jika Lj > Lj+1, tukar; Kira j = j + 1",
+          "    Setkan temp = 0",
+          "    for j < n - i - 1: Jika L[j] > L[j+1], tukar; Kira j = j + 1",
           "    Kira i = i + 1",
         ],
         answer: 2,
@@ -1302,18 +1324,18 @@ export const checkpoints: Checkpoint[] = [
           "0": "mc-f3-31-bubble-tukar",
         },
         explanation:
-          "Jika `Setkan j = 0` tidak diletakkan di dalam gelung `for i < n - 1`, pada pusingan kedua (`i = 1`) nilai `j` kekal besar daripada pusingan pertama dan perbandingan tidak bermula semula dari awal senarai.",
+          "Baris `Setkan temp = 0` di awal setiap pusingan sepatutnya `Setkan j = 0`. Selepas pusingan pertama, `j` kekal `n - 1`, jadi syarat `j < n - i - 1` terus palsu pada pusingan `i = 1` dan seterusnya, dan perbandingan tidak bermula semula dari awal senarai.",
       },
       {
         id: "f3-3.1.4-ii-q07",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Klik baris dalam pseudokod bucket sort yang terus mencantumkan semua baldi TANPA mengisih item di dalam setiap baldi terlebih dahulu.",
+          "Output pseudokod bucket sort berikut tersusun mengikut julat baldi, tetapi item di dalam julat yang sama masih tidak tersusun. Klik baris yang menyebabkan masalah ini.",
         lines: [
-          "Wujudkan baldi kosong mengikut julat",
+          "Wujudkan baldi kosong mengikut julat; setkan i = 0, j = 0",
           "for i < n: Masukkan senarai[i] ke dalam Baldi; i = i + 1",
-          "# Langkah mengisih setiap Baldi[j] dilangkau terus",
+          "for j < nB: Kira j = j + 1",
           "Cantumkan semua Baldi ke dalam senaraiBaharu[]",
           "Papar senaraiBaharu[]",
         ],
@@ -1322,7 +1344,7 @@ export const checkpoints: Checkpoint[] = [
           "0": "mc-f3-31-bucket",
         },
         explanation:
-          "Tanpa mengisih item di dalam setiap baldi sebelum dicantumkan, item dalam julat yang sama kekal rawak dan senarai akhir tidak tersusun sepenuhnya.",
+          "Gelung `for j < nB` melawat setiap baldi tetapi hanya menambah `j`; arahan `Jika Baldi[j] tidak kosong, isih item dalam Baldi[j]` tertinggal di dalamnya. Tanpa isihan kedua ini, item dalam julat yang sama kekal rawak dan senarai akhir tidak tersusun sepenuhnya.",
       },
       {
         id: "f3-3.1.4-ii-q08",
@@ -1331,14 +1353,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Contoh 3.12 (Soon Huat mendapat `77, 44, 11, 8, 7, 5` sedangkan beliau mahukan `5, 7, 8, 11, 44, 77`), apakah satu-satunya perubahan yang membaiki ralat tersebut?",
         options: [
-          { id: "a", text: "Menukar simbol operator perbandingan daripada `Jika Lj < Lj + 1` kepada `Jika Lj > Lj + 1`" },
-          { id: "b", text: "Memadamkan pemboleh ubah `temp`", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Menukar `n = 6` kepada `n = 0`", misconception: "mc-f3-31-indeks-sifar" },
-          { id: "d", text: "Menukar `i = i + 1` kepada `i = i - 1`", misconception: "mc-f3-31-ralat-alg" },
+          { id: "a", text: "Tukar `Jika L[j] < L[j+1]` kepada `Jika L[j] > L[j+1]`" },
+          { id: "b", text: "Tukar susunan baris `temp = L[j]` dan `L[j] = L[j+1]`", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "c", text: "Tukar `Setkan j = 0` kepada `Setkan j = 1`", misconception: "mc-f3-31-indeks-sifar" },
+          { id: "d", text: "Tukar `Kira i = i + 1` kepada `Kira i = i - 1`", misconception: "mc-f3-31-ralat-alg" },
         ],
         answer: "a",
         explanation:
-          "Menukar `<` kepada `>` memastikan nilai lebih besar ditolak ke kanan supaya senarai tersusun secara menaik.",
+          "Menukar `<` kepada `>` memastikan nilai lebih besar ditolak ke kanan supaya senarai tersusun secara menaik. Mengubah langkah swap, indeks permulaan `j` atau arah `i` tidak membetulkan arah isihan dan boleh merosakkan algoritma.",
       },
       {
         id: "f3-3.1.4-ii-q09",
@@ -1347,14 +1369,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 3.9, Nurul mengisih 30 keping wang syiling yang terdiri daripada nilai **5 sen, 10 sen, 20 sen dan 50 sen** menggunakan bucket sort. Berapakah bilangan baldi paling semula jadi berdasarkan jenis nilai syiling tersebut?",
         options: [
-          { id: "a", text: "4 buah baldi (satu baldi bagi setiap nilai 5 sen, 10 sen, 20 sen dan 50 sen)" },
-          { id: "b", text: "1 buah baldi sahaja", misconception: "mc-f3-31-bucket" },
+          { id: "a", text: "4 buah baldi" },
+          { id: "b", text: "1 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "c", text: "30 buah baldi", misconception: "mc-f3-31-bucket" },
           { id: "d", text: "100 buah baldi", misconception: "mc-f3-31-bucket" },
         ],
         answer: "a",
         explanation:
-          "Terdapat 4 kategori nilai syiling berbeza (5, 10, 20 dan 50 sen), bersesuaian dengan 4 buah baldi kategori.",
+          "Terdapat 4 kategori nilai syiling berbeza (5, 10, 20 dan 50 sen), jadi satu baldi bagi setiap nilai memberikan 4 buah baldi. Formula nB = ⌈√n⌉ (30 item → 6 baldi) ialah panduan apabila julat baldi perlu ditentukan sendiri; di sini jenis syiling sudah menetapkan kategori baldi.",
       },
       {
         id: "f3-3.1.4-ii-q10",
@@ -1363,14 +1385,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang berlaku jika syarat gelung dalaman bubble sort ditulis `for j < n` dan bukannya `for j < n - i - 1`?",
         options: [
-          { id: "a", text: "Apabila `j = n - 1`, semakan `Lj > Lj + 1` cuba mengakses `Ln` yang berada di luar batas indeks senarai" },
-          { id: "b", text: "Senarai terus terisih dalam masa sifar saat", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c", text: "Item pertama dipadamkan", misconception: "mc-f3-31-indeks-sifar" },
-          { id: "d", text: "Algoritma bertukar menjadi binary search", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Apabila `j = n - 1`, `L[j+1]` ialah `L[n]` yang di luar batas senarai" },
+          { id: "b", text: "Gelung membuat perbandingan tambahan tetapi hasil isihan tetap betul", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Item pertama `L[0]` tidak lagi dibandingkan dengan `L[1]`", misconception: "mc-f3-31-indeks-sifar" },
+          { id: "d", text: "Senarai akan diisih secara menurun dan bukannya menaik", misconception: "mc-f3-31-bubble-tukar" },
         ],
         answer: "a",
         explanation:
-          "Oleh sebab kita membandingkan `Lj` dengan `Lj + 1`, nilai maksimum `j` mestilah tidak mencapai `n - 1` supaya `Lj + 1` tidak terkeluar daripada batas senarai.",
+          "Oleh sebab kita membandingkan `L[j]` dengan `L[j+1]`, nilai maksimum `j` mestilah tidak mencapai `n - 1`. Dengan `for j < n`, `j` mencapai `n - 1` dan semakan `L[j] > L[j+1]` cuba mengakses `L[n]`, sedangkan indeks terakhir ialah `n - 1`. Syarat gelung tidak mengubah arah isihan dan tidak melangkau `L[0]`.",
       },
       {
         id: "f3-3.1.4-ii-q11",
@@ -1511,14 +1533,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah **pengecaman corak** amat penting kepada seorang pengatur cara semasa membangunkan algoritma search dan sort (halaman 101 buku teks)?",
         options: [
-          { id: "a", text: "Membolehkan pengatur cara mengenal pasti masalah serupa yang pernah diselesaikan dan mengguna semula atau menambah baik algoritma sedia ada dengan cekap" },
+          { id: "a", text: "Mengguna semula algoritma bagi masalah yang serupa" },
           { id: "b", text: "Membolehkan pengatur cara memadamkan semua gelung daripada algoritma", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Mengelakkan penggunaan sebarang senarai data", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Menukarkan carta alir kepada pangkalan data Access", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Memastikan setiap masalah baharu ditulis semula dari awal tanpa rujukan", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Menukar pseudokod kepada kod atur cara secara automatik", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Apabila corak masalah baharu didapati sama dengan masalah terdahulu, penyelesaian sedia ada boleh diadaptasi sebagai asas yang cekap.",
+          "Pengecaman corak membolehkan pengatur cara mengenal pasti masalah serupa yang pernah diselesaikan. Penyelesaian sedia ada boleh diguna semula atau ditambah baik, jadi masalah baharu tidak perlu ditulis dari awal. Gelung dan senarai tetap diperlukan.",
       },
       {
         id: "f3-3.1.5-q07",
@@ -1530,7 +1552,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "Menggunakan gelung (struktur kawalan ulangan)" },
           { id: "b", text: "Menggunakan pemboleh ubah `temp`", misconception: "mc-f3-31-bubble-tukar" },
           { id: "c", text: "Mewajibkan senarai diisih sebelum bermula", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Berhenti sebaik sahaja item pertama disemak", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Berhenti sebaik sahaja item pertama dalam senarai disemak", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
@@ -1557,7 +1579,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Sekiranya satu pseudokod mempunyai corak `temp = Lj`, `Lj = Lj + 1`, `Lj + 1 = temp` di dalam dua gelung bersarang, algoritma apakah itu?",
+          "Sekiranya satu pseudokod mempunyai corak `temp = L[j]`, `L[j] = L[j+1]`, `L[j+1] = temp` di dalam dua gelung bersarang, algoritma apakah itu?",
         options: [
           { id: "a", text: "Bubble sort" },
           { id: "b", text: "Binary search", misconception: "mc-f3-31-ciri-umum" },
@@ -1575,10 +1597,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah Rajah 3.27 menyatakan algoritma *search* 'boleh digunakan untuk senarai yang telah diisih atau belum diisih', manakala algoritma *sort* 'digunakan untuk senarai yang belum diisih'?",
         options: [
-          { id: "a", text: "Kerana linear search boleh mencari pada senarai belum diisih dan binary search pada senarai terisih, manakala tujuan sort sememangnya menyusun senarai yang belum terisih" },
-          { id: "b", text: "Kerana binary search hanya berfungsi pada senarai belum diisih", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Kerana bubble sort akan memadamkan senarai yang telah diisih", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "d", text: "Kerana search menukar susunan item menjadi rawak", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Linear search boleh digunakan pada senarai rawak dan binary search pada senarai terisih, manakala sort bertujuan menyusun senarai rawak" },
+          { id: "b", text: "Binary search hanya berfungsi pada senarai belum diisih, manakala sort hanya menyusun semula senarai yang sudah terisih", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Linear search dan binary search kedua-duanya memerlukan senarai terisih, jadi sort mesti sentiasa dibuat dahulu", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Bubble sort memadamkan senarai yang telah diisih, jadi sort hanya boleh digunakan pada senarai rawak", misconception: "mc-f3-31-bubble-tukar" },
         ],
         answer: "a",
         explanation:
@@ -1612,9 +1634,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Jika ikan tidak berkualiti, lepaskan semula ke laut" },
           { id: "s4", text: "Isih (sort) ikan-ikan berkualiti di dalam bakul mengikut jenisnya" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f3-31-gabungan",
         explanation:
-          "Nelayan melakukan carian (linear search) untuk menapis ikan berkualiti terlebih dahulu supaya tidak membazir masa mengisih ikan yang akan dilepaskan semula.",
+          "Nelayan melakukan carian (linear search) untuk menapis ikan berkualiti terlebih dahulu supaya tidak membazir masa mengisih ikan yang akan dilepaskan semula. Menyimpan ikan berkualiti dan melepaskan ikan tidak berkualiti ialah dua hasil semakan yang sama, jadi kedua-dua langkah itu boleh ditulis dalam mana-mana urutan sebelum isihan.",
       },
       {
         id: "f3-3.1.6-q02",
@@ -1687,8 +1710,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Uji Minda 3.15 (halaman 103 buku teks) mengenai nelayan Contoh 3.13: adakah wajar nelayan mengisih kesemua hasil tangkapan mengikut jenis dahulu SEBELUM mencari dan membuang ikan tidak berkualiti?",
         options: [
-          { id: "a", text: "Kurang efisien, kerana nelayan akan membazir masa mengisih ikan-ikan tidak berkualiti yang akhirnya dilepaskan semula ke laut" },
-          { id: "b", text: "Lebih cepat kerana jumlah ikan bertambah dua kali ganda", misconception: "mc-f3-31-gabungan" },
+          { id: "a", text: "Kurang efisien, kerana ikan yang akan dilepaskan turut diisih" },
+          { id: "b", text: "Lebih efisien, kerana ikan yang telah diisih lebih mudah dicari", misconception: "mc-f3-31-gabungan" },
           { id: "c", text: "Mustahil dilakukan kerana ikan tidak boleh dicari sebelum diisih", misconception: "mc-f3-31-gabungan" },
           { id: "d", text: "Wajib dilakukan kerana linear search memerlukan senarai terisih", misconception: "mc-f3-31-ciri-umum" },
         ],
@@ -1703,14 +1726,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 3.11 (`[16, 5, 27, 13, 9, 1, 6]`, mencari `13` selepas diisih), gabungan teknik manakah paling sesuai dipilih?",
         options: [
-          { id: "a", text: "Bubble sort (kerana hanya 7 item) diikuti binary search (kerana senarai kini telah diisih menaik)" },
+          { id: "a", text: "Bubble sort diikuti binary search" },
           { id: "b", text: "Binary search dahulu diikuti bucket sort", misconception: "mc-f3-31-gabungan" },
-          { id: "c", text: "Bucket sort untuk 2 item sahaja diikuti Caesar Cipher", misconception: "mc-f3-31-gabungan" },
+          { id: "c", text: "Bucket sort diikuti linear search", misconception: "mc-f3-31-gabungan" },
           { id: "d", text: "Binary search terus pada `[16, 5, 27, 13, 9, 1, 6]` tanpa mengisih", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "Senarai 7 item adalah kecil maka bubble sort sesuai digunakan; sebaik sahaja tersusun menaik, binary search dapat mencari `13` dengan cekap.",
+          "Senarai 7 item adalah kecil maka bubble sort sesuai digunakan (bucket sort lebih sesuai untuk senarai besar). Sebaik sahaja senarai tersusun menaik, binary search dapat mencari `13` dengan cekap; binary search tidak boleh dijalankan pada senarai rawak.",
       },
       {
         id: "f3-3.1.6-q08",
@@ -1735,10 +1758,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah manfaat utama menggabungkan algoritma *search* dan *sort* dalam penyelesaian masalah dunia sebenar?",
         options: [
-          { id: "a", text: "Mempercepat dan memudahkan pemprosesan data supaya output yang dikehendaki diperoleh dengan lebih teratur dan efisien" },
+          { id: "a", text: "Data diproses dengan lebih cepat, teratur dan efisien" },
           { id: "b", text: "Menghapuskan keperluan menyimpan data di dalam senarai", misconception: "mc-f3-31-gabungan" },
           { id: "c", text: "Menjadikan kod atur cara bebas daripada keperluan pengujian", misconception: "mc-f3-31-ralat-alg" },
-          { id: "d", text: "Menggantikan sistem pengendalian komputer", misconception: "mc-f3-31-gabungan" },
+          { id: "d", text: "Setiap item hanya perlu disemak sekali tanpa sebarang gelung", misconception: "mc-f3-31-gabungan" },
         ],
         answer: "a",
         explanation:
@@ -1751,10 +1774,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam masalah Jessica (100 kad rawak 1–100, cari kad mengandungi digit `5` dan susun menurun), mengapakah **binary search** TIDAK sesuai digunakan pada langkah pertama?",
         options: [
-          { id: "a", text: "Kerana kad-kad berada dalam keadaan rawak DAN kita mencari semua kad yang mengandungi digit 5 (seperti 5, 15, 25, 50..59), bukannya satu nilai tunggal" },
-          { id: "b", text: "Kerana binary search tidak boleh membaca nombor dua digit", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Kerana 100 kad terlalu sedikit untuk komputer", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Kerana digit 5 ialah nombor ganjil", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Kad belum diisih dan banyak kad berbeza perlu dicari, bukan satu nilai" },
+          { id: "b", text: "Binary search tidak boleh membandingkan nombor dua digit", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "100 kad terlalu sedikit, kerana binary search hanya sesuai untuk lebih 1,000 item", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Binary search mesti bermula dari kad terakhir, bukan kad tengah", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
@@ -1834,9 +1857,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Isih surat di dalam beg ganjil mengikut urutan nombor menaik menggunakan bubble sort" },
           { id: "s4", text: "Isih surat di dalam beg genap mengikut urutan nombor menaik menggunakan bubble sort" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3"]],
         misconception: "mc-f3-31-gabungan",
         explanation:
-          "Matthew menggabungkan bucket sort (pengasingan ganjil/genap) dengan bubble sort (menyusun nombor rumah menaik dalam setiap beg).",
+          "Matthew menggabungkan bucket sort (pengasingan ganjil/genap) dengan bubble sort (menyusun nombor rumah menaik dalam setiap beg). Beg ganjil dan beg genap boleh diisih dalam mana-mana urutan selepas surat diagihkan. Bilangan beg (2) ditetapkan oleh kategori ganjil dan genap, bukan oleh formula nB = ⌈√n⌉.",
       },
       {
         id: "f3-3.1.7-q05",
@@ -1851,7 +1875,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f3-31-gabungan",
         explanation:
-          "Gabungan bucket sort + bubble sort memecahkan longgokan besar kepada kumpulan kecil sebelum disusun mengikut abjad.",
+          "Gabungan bucket sort + bubble sort memecahkan longgokan besar kepada kumpulan kecil sebelum disusun mengikut abjad. Bilangan rak (5) ditetapkan oleh lima Tingkatan, bukan oleh formula nB = ⌈√n⌉ yang digunakan apabila julat baldi perlu ditentukan sendiri.",
       },
       {
         id: "f3-3.1.7-q06",
@@ -1860,10 +1884,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud **gabungan teknik search atau sort** dalam Subtopik 3.1.7 berbanding Subtopik 3.1.6?",
         options: [
-          { id: "a", text: "Menggabungkan satu teknik carian dengan teknik carian lain (linear + binary), ATAU menggabungkan satu teknik isihan dengan teknik isihan lain (bucket + bubble)" },
-          { id: "b", text: "Menggabungkan penyulitan Caesar dengan pangkalan data SQL", misconception: "mc-f3-31-gabungan" },
-          { id: "c", text: "Melakukan carian tanpa sebarang senarai", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Menghapuskan kesemua langkah isihan", misconception: "mc-f3-31-gabungan" },
+          { id: "a", text: "Dua teknik search (linear + binary) atau dua teknik sort (bucket + bubble)" },
+          { id: "b", text: "Satu teknik search diikuti satu teknik sort (contohnya bubble sort + binary search)", misconception: "mc-f3-31-gabungan" },
+          { id: "c", text: "Satu teknik search atau satu teknik sort sahaja, dipilih mengikut saiz data", misconception: "mc-f3-31-gabungan" },
+          { id: "d", text: "Teknik yang sama dijalankan dua kali (contohnya bubble sort berulang)", misconception: "mc-f3-31-gabungan" },
         ],
         answer: "a",
         explanation:
@@ -1876,14 +1900,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Contoh 3.14, mengapakah Naresh menggunakan **binary search** terlebih dahulu apabila melihat carta Sistem Perpuluhan Dewey (DDC)?",
         options: [
-          { id: "a", text: "Kerana carta DDC mempunyai lebih 900 label bernombor dalam urutan menaik dan label 500 berada di bahagian pertengahan" },
-          { id: "b", text: "Kerana carta DDC disusun secara rawak tanpa nombor", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Kerana perpustakaan hanya mempunyai 3 buah buku", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Kerana binary search boleh mengisih buku yang bersepah", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Label DDC yang banyak telah tersusun menaik mengikut nombor" },
+          { id: "b", text: "Carta DDC disusun secara rawak, jadi label perlu dibahagi dua dahulu", misconception: "mc-f3-31-ciri-umum" },
+          { id: "c", text: "Label 500 berada pada kedudukan pertama dalam carta DDC", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Binary search boleh mengisih buku yang bersepah di rak", misconception: "mc-f3-31-ciri-umum" },
         ],
         answer: "a",
         explanation:
-          "DDC ialah sistem klasifikasi berhierarki bernombor menaik (000–900) dengan jumlah kategori yang besar, menjadikannya ideal untuk binary search.",
+          "Carta DDC mempunyai lebih 900 label bernombor dalam urutan menaik (000–900), dan label 500 berada di bahagian pertengahan. Senarai yang besar dan terisih menjadikannya ideal untuk binary search; binary search tidak mengisih apa-apa.",
       },
       {
         id: "f3-3.1.7-q08",
@@ -1892,10 +1916,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Contoh 3.15 (menyusun fail pesakit di klinik), mengapakah Adila menggunakan **bucket sort** diikuti **bubble sort**?",
         options: [
-          { id: "a", text: "Bucket sort mengasingkan fail yang banyak mengikut kotak tahun kelahiran, manakala bubble sort mengisih bilangan fail yang lebih sedikit di dalam setiap kotak mengikut abjad nama" },
-          { id: "b", text: "Bubble sort mencipta kotak, manakala bucket sort menukar dua fail bersebelahan", misconception: "mc-f3-31-gabungan" },
-          { id: "c", text: "Kerana bubble sort tidak boleh menyusun abjad nama", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Kerana fail pesakit tidak mempunyai nama", misconception: "mc-f3-31-gabungan" },
+          { id: "a", text: "Bucket sort mengasingkan fail ikut tahun lahir; bubble sort menyusun nama dalam setiap kotak" },
+          { id: "b", text: "Bubble sort mencipta kotak tahun lahir, manakala bucket sort menukar dua fail bersebelahan", misconception: "mc-f3-31-gabungan" },
+          { id: "c", text: "Bubble sort tidak boleh menyusun abjad, jadi bucket sort perlu menyusun nama dahulu", misconception: "mc-f3-31-ciri-umum" },
+          { id: "d", text: "Kedua-duanya mengisih fail mengikut abjad nama; tahun kelahiran tidak digunakan", misconception: "mc-f3-31-gabungan" },
         ],
         answer: "a",
         explanation:
@@ -1908,10 +1932,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud singkatan **DDC** yang digunakan secara meluas oleh perpustakaan di lebih 138 buah negara (nota fakta halaman 104 buku teks)?",
         options: [
-          { id: "a", text: "Dewey Decimal Classification (Sistem Perpuluhan Dewey)" },
-          { id: "b", text: "Digital Data Cipher", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c", text: "Database Design Control", misconception: "mc-f3-31-ciri-umum" },
-          { id: "d", text: "Dynamic Debugging Code", misconception: "mc-f3-31-ciri-umum" },
+          { id: "a", text: "Dewey Decimal Classification" },
+          { id: "b", text: "Digital Data Catalogue" },
+          { id: "c", text: "Dewey Data Collection" },
+          { id: "d", text: "Decimal Directory Classification" },
         ],
         answer: "a",
         explanation:
@@ -1924,10 +1948,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 3.13 (posmen Matthew Lucas), apakah kriteria **baldi** pada peringkat pertama dan apakah kriteria **urutan** pada peringkat kedua?",
         options: [
-          { id: "a", text: "Peringkat pertama: kategori nombor rumah ganjil dan genap; Peringkat kedua: urutan nombor rumah menaik" },
-          { id: "b", text: "Peringkat pertama: warna sampul surat; Peringkat kedua: berat surat menurun", misconception: "mc-f3-31-gabungan" },
-          { id: "c", text: "Peringkat pertama: harga setem; Peringkat kedua: tarikh lahir pengirim", misconception: "mc-f3-31-gabungan" },
-          { id: "d", text: "Tiada kriteria digunakan", misconception: "mc-f3-31-gabungan" },
+          { id: "a", text: "Baldi: nombor rumah ganjil atau genap; urutan: nombor rumah menaik" },
+          { id: "b", text: "Baldi: nama jalan; urutan: nama penerima mengikut abjad", misconception: "mc-f3-31-gabungan" },
+          { id: "c", text: "Baldi: nombor rumah menaik; urutan: ganjil atau genap", misconception: "mc-f3-31-gabungan" },
+          { id: "d", text: "Baldi: julat nombor rumah 1–50 dan 51–100; urutan: nombor rumah menurun", misconception: "mc-f3-31-gabungan" },
         ],
         answer: "a",
         explanation:
@@ -1965,8 +1989,8 @@ export const checkpoints: Checkpoint[] = [
         cards: [
           { id: "c1", text: "Menyemak dari indeks 0 satu demi satu pada senarai rawak", bucket: "ls", misconception: "mc-f3-31-ciri-umum" },
           { id: "c2", text: "Mengira indeks tengah m = (i + j) // 2 pada senarai terisih", bucket: "bs", misconception: "mc-f3-31-ciri-umum" },
-          { id: "c3", text: "Menukar Lj dan Lj+1 menggunakan pemboleh ubah temp", bucket: "bbs", misconception: "mc-f3-31-bubble-tukar" },
-          { id: "c4", text: "Mengagihkan item mengikut julat nB = had atas √n baldi", bucket: "bks", misconception: "mc-f3-31-bucket" },
+          { id: "c3", text: "Menukar L[j] dan L[j+1] menggunakan pemboleh ubah temp", bucket: "bbs", misconception: "mc-f3-31-bubble-tukar" },
+          { id: "c4", text: "Mengagihkan item mengikut julat ke dalam nB = ⌈√n⌉ baldi", bucket: "bks", misconception: "mc-f3-31-bucket" },
         ],
         explanation:
           "Setiap satu daripada empat algoritma Bab 3 mempunyai mekanisme teras yang tersendiri.",
@@ -1996,15 +2020,17 @@ export const checkpoints: Checkpoint[] = [
           "for i < n - 1",
           "    Setkan j = 0",
           "    for j < n - i - 1",
-          "        Jika Lj > Lj + 1",
-          "            temp = Lj; Lj + 1 = Lj; Lj = temp",
+          "        Jika L[j] > L[j+1]",
+          "            temp = L[j]; L[j+1] = L[j]; L[j] = temp",
+          "        Kira j = j + 1",
+          "    Kira i = i + 1",
         ],
         answer: 4,
         lineTraps: {
           "3": "mc-f3-31-bubble-tukar",
         },
         explanation:
-          "`temp = Lj; Lj + 1 = Lj; Lj = temp` menjadikan kedua-dua `Lj` dan `Lj+1` bernilai asal `Lj`! Urutan betul ialah `temp = Lj; Lj = Lj + 1; Lj + 1 = temp`.",
+          "`temp = L[j]; L[j+1] = L[j]; L[j] = temp` menjadikan kedua-dua `L[j]` dan `L[j+1]` bernilai asal `L[j]`, dan nilai asal `L[j+1]` hilang. Urutan betul ialah `temp = L[j]; L[j] = L[j+1]; L[j+1] = temp`.",
       },
       {
         id: "f3-3.1-b04",
@@ -2047,7 +2073,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 6 — Menggunakan formula $n_B = \\lceil \\sqrt{n} \\rceil$, berapakah bilangan baldi $n_B$ yang diperlukan bagi mengisih **30 item** menggunakan bucket sort?",
+          "Pintu 6 — Menggunakan formula nB = ⌈√n⌉ (had atas bagi punca kuasa dua n), berapakah bilangan baldi nB yang diperlukan bagi mengisih **30 item** menggunakan bucket sort?",
         accept: ["6"],
         inputMode: "numeric",
         placeholder: "Taip bilangan baldi...",
@@ -2056,7 +2082,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "15", misconception: "mc-f3-31-bucket" },
         ],
         explanation:
-          "$\\sqrt{30} \\approx 5.477$. Had atasnya (dibundarkan ke atas) ialah `6` buah baldi.",
+          "√30 ≈ 5.477. Had atasnya (dibundarkan ke atas) ialah `6` buah baldi.",
       },
       {
         id: "f3-3.1-b07",
@@ -2104,7 +2130,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Mengagihkan 800 buku kepada 10 troli julat ialah bucket sort, dan menyusun urutan buku di dalam setiap troli ialah bubble sort.",
+          "Mengagihkan 800 buku kepada 10 troli julat ialah bucket sort, dan menyusun urutan buku di dalam setiap troli ialah bubble sort. Bilangan troli (10) ditetapkan oleh kelas ratus DDC, bukan oleh formula nB = ⌈√n⌉.",
       },
       {
         id: "f3-3.1-b10",
@@ -2129,9 +2155,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 11 — Dalam carta alir linear search (Rajah 3.4), bilakah mesej `'Item tiada dalam senarai'` dipaparkan?",
         options: [
-          { id: "a", text: "Apabila gelung tamat dan syarat `i >= n` bernilai Ya (semua item telah disemak tanpa padanan)" },
+          { id: "a", text: "Apabila `i >= n`, iaitu semua item telah disemak tanpa padanan" },
           { id: "b", text: "Sebaik sahaja item pertama `L0` tidak sama dengan `T`", misconception: "mc-f3-31-ralat-alg" },
-          { id: "c", text: "Sebelum pengguna memasukkan nilai carian `T`", misconception: "mc-f3-31-ralat-alg" },
+          { id: "c", text: "Setiap kali `Li == T` bernilai Tidak, sebelum `i` ditambah 1 dan gelung diulang", misconception: "mc-f3-31-ralat-alg" },
           { id: "d", text: "Apabila `Li == T` bernilai Ya", misconception: "mc-f3-31-ralat-alg" },
         ],
         answer: "a",

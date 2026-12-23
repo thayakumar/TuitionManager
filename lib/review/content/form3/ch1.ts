@@ -13,6 +13,8 @@ export const misconceptions: Record<string, string> = {
     "Mengelirukan dokumentasi dalaman (komen kod untuk pengatur cara baharu/penyenggaraan) dengan dokumentasi luaran (dokumen pustaka dan panduan pengguna untuk pengguna akhir).",
   "mc-f3-11-komen-python":
     "Tersalah guna simbol komen tunggal (#) dan komen berbilang baris (\"\"\"...\"\"\") dalam bahasa pengaturcaraan Python.",
+  "mc-f3-11-tokoh":
+    "Mengelirukan tokoh pengkomputeran dengan sumbangan masing-masing, seperti Ada Lovelace (pengatur cara pertama), Seymour Papert (pemikiran komputasional) dan Guido van Rossum (pencipta Python).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -170,10 +172,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Siapakah tokoh pada tahun 1843 yang menerangkan cara menulis atur cara bagi mesin *Analytical Engine* sehingga digelar pengatur cara komputer yang pertama?",
         options: [
-          { id: "a", text: "Augusta Ada Lovelace" },
-          { id: "b", text: "Guido van Rossum", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-teknik-pk" },
-          { id: "d", text: "Julius Caesar", misconception: "mc-f3-11-teknik-pk" },
+          { id: "a", text: "Ada Lovelace" },
+          { id: "b", text: "Guido van Rossum", misconception: "mc-f3-11-tokoh" },
+          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-tokoh" },
+          { id: "d", text: "Julius Caesar", misconception: "mc-f3-11-tokoh" },
         ],
         answer: "a",
         explanation:
@@ -241,24 +243,25 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "Papar luas padang bola, perimeter padang bola" },
           { id: "s6", text: "Tamat" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5", "s6"]],
         misconception: "mc-f3-11-ipo-formula",
         explanation:
-          "Pseudokod bermula dengan Mula, diikuti input panjang dan lebar, pengiraan luas dan perimeter, paparan kedua-dua hasil, dan diakhiri dengan Tamat.",
+          "Pseudokod bermula dengan Mula, diikuti input panjang dan lebar, pengiraan luas dan perimeter (dalam mana-mana urutan kerana kedua-duanya hanya bergantung pada input), paparan kedua-dua hasil, dan diakhiri dengan Tamat.",
       },
       {
         id: "f3-1.1.1-ii-q02",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun urutan penggunaan teknik pemikiran komputasional dalam Fasa Reka Bentuk Atur Cara (halaman 4–5 buku teks).",
+          "Susun urutan penggunaan teknik pemikiran komputasional dalam Fasa Reka Bentuk Atur Cara seperti yang dibentangkan pada halaman 4–5 buku teks.",
         steps: [
-          { id: "s1", text: "Pengecaman corak: kenal pasti persamaan pemboleh ubah input (panjang dan lebar)" },
-          { id: "s2", text: "Peniskalaan: tekankan aspek penting iaitu pemboleh ubah dan formula matematik luas serta perimeter" },
-          { id: "s3", text: "Pengitlakan: bina algoritma lengkap dalam bentuk pseudokod dan carta alir" },
+          { id: "s1", text: "Pengecaman corak: kenal pasti persamaan pemboleh ubah input (panjang dan lebar) bagi kedua-dua masalah kecil" },
+          { id: "s2", text: "Peniskalaan: daripada corak yang dicamkan, kekalkan aspek penting sahaja iaitu pemboleh ubah dan formula luas serta perimeter" },
+          { id: "s3", text: "Pengitlakan: gabungkan aspek penting itu menjadi algoritma lengkap dalam bentuk pseudokod dan carta alir" },
         ],
         misconception: "mc-f3-11-teknik-pk",
         explanation:
-          "Selepas masalah dileraikan pada fasa analisis, fasa reka bentuk mengecam corak pemboleh ubah, meniskalakan aspek penting formula, dan mengitlakkan model algoritma.",
+          "Selepas masalah dileraikan pada fasa analisis, fasa reka bentuk mengecam corak pemboleh ubah dahulu. Peniskalaan kemudian menapis aspek penting daripada corak itu, dan pengitlakan menggabungkan aspek penting tersebut menjadi algoritma (pseudokod dan carta alir).",
       },
       {
         id: "f3-1.1.1-ii-q03",
@@ -298,7 +301,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun langkah pseudokod bagi mengira isi padu sebuah tangki air berbentuk silinder ($V = \\pi j^2 t$).",
+          "Susun langkah pseudokod bagi mengira isi padu sebuah tangki air berbentuk silinder (V = π × j² × t).",
         steps: [
           { id: "s1", text: "Mula dan tetapkan nilai pemalar pi = 3.142" },
           { id: "s2", text: "Masukkan ukuran jejari (j) dan tinggi (t) tangki" },
@@ -332,7 +335,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa fasa reka bentuk bagi masalah luas dan perimeter padang bola, apakah **corak persamaan** yang dicamkan melalui teknik pengecaman corak (Rajah 1.4)?",
         options: [
-          { id: "a", text: "Kedua-dua pengiraan luas dan perimeter memerlukan input pemboleh ubah yang sama iaitu panjang dan lebar" },
+          { id: "a", text: "Kedua-dua pengiraan memerlukan input yang sama iaitu panjang dan lebar" },
           { id: "b", text: "Kedua-dua pengiraan menggunakan formula darab dua yang sama", misconception: "mc-f3-11-ipo-formula" },
           { id: "c", text: "Kedua-dua luas dan perimeter sentiasa menghasilkan nilai output yang sama", misconception: "mc-f3-11-ipo-formula" },
           { id: "d", text: "Kedua-duanya tidak memerlukan sebarang input pengguna", misconception: "mc-f3-11-ipo-formula" },
@@ -348,14 +351,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bagaimanakah **teknik peniskalaan** diaplikasikan dalam fasa reka bentuk atur cara mengira luas dan perimeter padang bola?",
         options: [
-          { id: "a", text: "Memberikan penekanan kepada aspek penting seperti panjang, lebar serta formula matematik, dan meninggalkan butiran kurang penting seperti jenis rumput padang" },
-          { id: "b", text: "Memecahkan masalah besar kepada empat bahagian pengekodan", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c", text: "Menyemak paparan mesej ralat `SyntaxError` dalam Python Shell", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "a", text: "Mengekalkan panjang, lebar dan formula, serta mengabaikan jenis rumput" },
+          { id: "b", text: "Memecahkan masalah besar kepada masalah kecil iaitu luas dan perimeter", misconception: "mc-f3-11-teknik-pk" },
+          { id: "c", text: "Mengenal pasti bahawa luas dan perimeter berkongsi input panjang dan lebar", misconception: "mc-f3-11-teknik-pk" },
           { id: "d", text: "Menulis komen `#` pada setiap baris kod arahan", misconception: "mc-f3-11-dokumentasi" },
         ],
         answer: "a",
         explanation:
-          "Peniskalaan menapis keluar ciri tidak berkaitan dan memfokuskan aspek penting sahaja iaitu pemboleh ubah panjang, lebar dan formula matematik.",
+          "Peniskalaan menapis keluar ciri tidak berkaitan (seperti jenis rumput padang) dan memfokuskan aspek penting sahaja iaitu pemboleh ubah panjang, lebar dan formula matematik. Memecahkan masalah ialah leraian, manakala mengenal pasti input yang dikongsi ialah pengecaman corak.",
       },
       {
         id: "f3-1.1.1-ii-q09",
@@ -380,14 +383,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah penggunaan simbol piawai yang betul amat ditekankan semasa melukis carta alir?",
         options: [
-          { id: "a", text: "Kerana setiap bentuk simbol merujuk kepada suatu fungsi tindakan tertentu seperti terminal, input/output, proses atau syarat" },
+          { id: "a", text: "Kerana setiap bentuk simbol mewakili jenis tindakan tertentu" },
           { id: "b", text: "Kerana penterjemah Python mengimbas lukisan carta alir secara terus", misconception: "mc-f3-11-tertib-fasa" },
           { id: "c", text: "Supaya saiz fail dokumen pustaka menjadi lebih kecil", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Untuk mengelakkan keperluan menulis sebarang kod arahan", misconception: "mc-f3-11-tertib-fasa" },
         ],
         answer: "a",
         explanation:
-          "Setiap simbol geometri dalam carta alir mempunyai makna khusus yang sejagat supaya aliran logik difahami dengan tepat sebelum pengekodan.",
+          "Setiap simbol geometri dalam carta alir mempunyai makna khusus yang sejagat (terminal, input/output, proses atau syarat) supaya aliran logik difahami dengan tepat sebelum pengekodan.",
       },
     ],
   },
@@ -491,7 +494,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["Seymour Papert", "Papert"],
         placeholder: "Taip nama tokoh...",
         traps: [
-          { answer: "Guido van Rossum", misconception: "mc-f3-11-teknik-pk" },
+          { answer: "Guido van Rossum", misconception: "mc-f3-11-tokoh" },
         ],
         explanation:
           "Seymour Papert merupakan individu pertama yang memperkenalkan istilah dan konsep pemikiran komputasional untuk pembelajaran.",
@@ -503,7 +506,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Rajah 1.7 buku teks, apabila **teknik leraian** digunakan semasa Fasa Pengekodan, penulisan kod arahan dipecahkan kepada empat bahagian kecil iaitu:",
         options: [
-          { id: "a", text: "Pengisytiharan pemboleh ubah dan pemalar, menulis kod input, menulis kod proses, dan menulis kod output" },
+          { id: "a", text: "Pengisytiharan pemboleh ubah, input, proses dan output" },
           { id: "b", text: "Temu bual, soal selidik, pemerhatian, dan pembentangan", misconception: "mc-f3-11-tertib-fasa" },
           { id: "c", text: "Ralat sintaks, ralat masa larian, ralat logik, dan senarai semak", misconception: "mc-f3-11-tertib-fasa" },
           { id: "d", text: "Dokumen pustaka, panduan pengguna, jadual, dan borang", misconception: "mc-f3-11-dokumentasi" },
@@ -519,7 +522,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah tugasan utama pengatur cara dalam **Fasa Pengekodan**?",
         options: [
-          { id: "a", text: "Memilih bahasa serta perisian pengaturcaraan dan mengekod atur cara berdasarkan pseudokod serta carta alir" },
+          { id: "a", text: "Mengekod atur cara berdasarkan pseudokod dan carta alir" },
           { id: "b", text: "Menentukan sasaran pengguna melalui pemerhatian lapangan", misconception: "mc-f3-11-tertib-fasa" },
           { id: "c", text: "Melukis carta alir sebelum memahami pernyataan masalah", misconception: "mc-f3-11-tertib-fasa" },
           { id: "d", text: "Menyediakan manual pemasangan untuk pengguna akhir sahaja", misconception: "mc-f3-11-dokumentasi" },
@@ -535,14 +538,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk laporan Fasa Pengekodan (halaman 20 buku teks), apakah corak persamaan yang dikenal pasti pada semua pemboleh ubah (`panjang`, `lebar`, `luas`, `perimeter`)?",
         options: [
-          { id: "a", text: "Kesemua pemboleh ubah menggunakan jenis data `float` untuk menyimpan nilai numerik berperpuluhan" },
+          { id: "a", text: "Kesemua pemboleh ubah menggunakan jenis data `float`" },
           { id: "b", text: "Kesemua pemboleh ubah merupakan jenis data `boolean`", misconception: "mc-f3-11-ralat-python" },
           { id: "c", text: "Kesemua pemboleh ubah menyimpan teks aksara sahaja", misconception: "mc-f3-11-ralat-python" },
           { id: "d", text: "Kesemua pemboleh ubah adalah pemalar yang tidak berubah", misconception: "mc-f3-11-ralat-python" },
         ],
         answer: "a",
         explanation:
-          "Corak yang dicamkan pada fasa pengekodan ialah penggunaan jenis data `float` merentasi pemboleh ubah ukuran dan hasil kiraan.",
+          "Corak yang dicamkan pada fasa pengekodan ialah penggunaan jenis data `float` (nilai numerik berperpuluhan) merentasi pemboleh ubah ukuran dan hasil kiraan.",
       },
       {
         id: "f3-1.1.1-iii-q10",
@@ -557,16 +560,17 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "perimeter = (panjang + lebar) * 2" },
           { id: "s5", text: 'print("Luas:", luas, "Perimeter:", perimeter)' },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5"], ["s1", "s2", "s4", "s3", "s5"], ["s2", "s1", "s4", "s3", "s5"]],
         misconception: "mc-f3-11-ipo-formula",
         explanation:
-          "Kod arahan terbahagi kepada bahagian input (`panjang`, `lebar`), bahagian proses (`luas`, `perimeter`) dan bahagian output (`print`).",
+          "Kod arahan terbahagi kepada bahagian input (`panjang`, `lebar`), bahagian proses (`luas`, `perimeter`) dan bahagian output (`print`). Dalam bahagian input dan bahagian proses, dua baris itu boleh ditukar tempat.",
       },
       {
         id: "f3-1.1.1-iii-q11",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod Python untuk mengira jumlah luas permukaan silinder tertutup ($L = 2\\pi j^2 + 2\\pi jt$) mengikut fasa pengekodan.",
+          "Susun baris kod Python untuk mengira jumlah luas permukaan silinder tertutup (L = 2πj² + 2πjt) mengikut fasa pengekodan.",
         steps: [
           { id: "s1", text: "pi = 3.142" },
           { id: "s2", text: 'j = float(input("Masukkan jejari: "))' },
@@ -574,9 +578,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "luas_permukaan = (2 * pi * j * j) + (2 * pi * j * t)" },
           { id: "s5", text: 'print("Jumlah luas permukaan ialah", round(luas_permukaan, 2))' },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"], ["s2", "s1", "s3", "s4", "s5"], ["s2", "s3", "s1", "s4", "s5"], ["s3", "s1", "s2", "s4", "s5"], ["s3", "s2", "s1", "s4", "s5"]],
         misconception: "mc-f3-11-ipo-formula",
         explanation:
-          "Pengisytiharan pemalar `pi` dilakukan dahulu, diikuti input `j` dan `t`, pengiraan formula luas permukaan, dan cetakan output.",
+          "Pemalar `pi` serta input `j` dan `t` mesti tersedia (dalam mana-mana urutan, walaupun lazimnya pemalar diisytiharkan dahulu) sebelum formula luas permukaan dikira, dan cetakan output dilakukan paling akhir.",
       },
     ],
   },
@@ -737,7 +742,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Jadual 1.2 buku teks, bagaimanakah **teknik pengecaman corak** membantu pengatur cara membezakan jenis ralat semasa pengujian?",
         options: [
-          { id: "a", text: "Ralat sintaks memaparkan `invalid syntax`, ralat masa larian menyatakan nombor baris yang terhenti (cth. `line 13`), manakala ralat logik memaparkan output yang salah tanpa mesej ralat" },
+          { id: "a", text: "Setiap jenis ralat mempunyai corak mesej atau output yang berbeza" },
           { id: "b", text: "Ketiga-tiga ralat memaparkan mesej `SyntaxError` yang serupa", misconception: "mc-f3-11-ralat-python" },
           { id: "c", text: "Ralat logik sentiasa menghentikan komputer pada baris pertama", misconception: "mc-f3-11-ralat-python" },
           { id: "d", text: "Ralat masa larian tidak pernah memaparkan sebarang mesej `Traceback`", misconception: "mc-f3-11-ralat-python" },
@@ -769,7 +774,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Selain empat teknik pemikiran komputasional yang dipelajari semasa Tingkatan 1, apakah **dua lagi teknik** yang dinyatakan pada halaman 7 buku teks?",
         options: [
-          { id: "a", text: "Penaakulan logik (logical reasoning) dan penilaian (evaluation)" },
+          { id: "a", text: "Penaakulan logik (logical reasoning) dan penilaian" },
           { id: "b", text: "Penyulitan (encryption) dan nyahsulit (decryption)", misconception: "mc-f3-11-teknik-pk" },
           { id: "c", text: "Isihan buih (bubble sort) dan isihan baldi (bucket sort)", misconception: "mc-f3-11-teknik-pk" },
           { id: "d", text: "Pangkalan data dan pertanyaan SQL", misconception: "mc-f3-11-teknik-pk" },
@@ -786,9 +791,9 @@ export const checkpoints: Checkpoint[] = [
           "Siapakah pencipta bahasa pengaturcaraan Python seperti yang dinyatakan pada halaman 8 buku teks?",
         options: [
           { id: "a", text: "Guido van Rossum" },
-          { id: "b", text: "Augusta Ada Lovelace", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-teknik-pk" },
-          { id: "d", text: "George Boole", misconception: "mc-f3-11-teknik-pk" },
+          { id: "b", text: "Augusta Ada Lovelace", misconception: "mc-f3-11-tokoh" },
+          { id: "c", text: "Seymour Papert", misconception: "mc-f3-11-tokoh" },
+          { id: "d", text: "George Boole", misconception: "mc-f3-11-tokoh" },
         ],
         answer: "a",
         explanation:
@@ -815,7 +820,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Padankan setiap jenis dokumentasi dalam Fasa Dokumentasi (Jadual 1.6 buku teks) dengan tujuan atau sasarannya.",
+          "Padankan setiap jenis dokumentasi dalam Fasa Dokumentasi (Jadual 1.6 buku teks) dengan tujuan, sasaran atau penerangannya.",
         pairs: [
           {
             id: "p1",
@@ -834,12 +839,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p4",
-            left: "Komen dalam Kod Python (#)",
-            right: "Penerangan fungsi baris atau segmen kod tanpa dilaksanakan oleh penterjemah",
+            left: "Dokumentasi Luaran",
+            right: "Dokumentasi di luar kod sumber yang terbahagi kepada dokumen pustaka dan panduan pengguna",
           },
         ],
         explanation:
-          "Dokumentasi terbahagi kepada dokumentasi dalaman (untuk pengatur cara) dan dokumentasi luaran yang merangkumi dokumen pustaka serta panduan pengguna.",
+          "Dokumentasi dalaman (komen dalam kod) menjadi rujukan pengatur cara baharu dan memudahkan penyenggaraan. Dokumentasi luaran terbahagi kepada Dokumen Pustaka, yang memberikan maklumat perisian, perkakasan, algoritma dan kod arahan, serta Panduan Pengguna, yang memberikan langkah memuat turun, memasang dan melaksanakan atur cara kepada pengguna akhir.",
       },
       {
         id: "f3-1.1.1-v-q02",
@@ -850,7 +855,7 @@ export const checkpoints: Checkpoint[] = [
         pairs: [
           {
             id: "p1",
-            left: "Pseudokod, carta alir dan kod sumber atur cara",
+            left: "Keperluan sistem, pseudokod, carta alir dan kod sumber atur cara",
             right: "Dokumen Pustaka",
           },
           {
@@ -863,14 +868,9 @@ export const checkpoints: Checkpoint[] = [
             left: "Baris `# Proses mengira luas` di dalam fail `.py`",
             right: "Dokumentasi Dalaman",
           },
-          {
-            id: "p4",
-            left: "Keperluan ingatan minimum 2GB dan sistem pengendalian",
-            right: "Keperluan Perkakasan & Sistem",
-          },
         ],
         explanation:
-          "Rajah 1.18 menunjukkan Dokumen Pustaka mengandungi keperluan sistem, pseudokod, carta alir dan kod arahan, manakala Rajah 1.19 menunjukkan langkah pemasangan dalam Panduan Pengguna.",
+          "Rajah 1.18 menunjukkan Dokumen Pustaka mengandungi keperluan sistem, pseudokod, carta alir dan kod arahan. Rajah 1.19 menunjukkan langkah memuat turun dan memasang dalam Panduan Pengguna. Baris komen `#` di dalam fail `.py` ialah dokumentasi dalaman.",
       },
       {
         id: "f3-1.1.1-v-q03",
@@ -967,14 +967,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dokumentasi luaran terbahagi kepada dua jenis dokumen iaitu:",
         options: [
-          { id: "a", text: "Dokumen pustaka (library documentation) dan panduan pengguna (user guide)" },
+          { id: "a", text: "Dokumen pustaka dan panduan pengguna" },
           { id: "b", text: "Pseudokod dan carta alir", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Ralat sintaks dan ralat logik", misconception: "mc-f3-11-ralat-python" },
           { id: "d", text: "Borang soal selidik dan transkrip temu bual", misconception: "mc-f3-11-tertib-fasa" },
         ],
         answer: "a",
         explanation:
-          "Merujuk Rajah 1.16 buku teks, dokumentasi luaran dipecahkan kepada dokumen pustaka dan panduan pengguna.",
+          "Merujuk Rajah 1.16 buku teks, dokumentasi luaran dipecahkan kepada dokumen pustaka (library documentation) dan panduan pengguna (user guide).",
       },
       {
         id: "f3-1.1.1-v-q07",
@@ -983,7 +983,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kepentingan utama menyediakan **dokumentasi dalaman** (seperti penulisan komen pada kod arahan)?",
         options: [
-          { id: "a", text: "Membantu pengatur cara baharu memahami kod arahan dan memudahkan kerja penyenggaraan kelak" },
+          { id: "a", text: "Membantu pengatur cara baharu memahami dan menyenggara kod" },
           { id: "b", text: "Mempercepat masa kiraan matematik oleh pemproses komputer", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Menghalang pengguna akhir daripada memasukkan nombor negatif", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Menggantikan keperluan menguji atur cara", misconception: "mc-f3-11-tertib-fasa" },
@@ -999,14 +999,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bagaimanakah cara menulis komen yang melibatkan **lebih daripada satu baris** dalam bahasa pengaturcaraan Python (halaman 14 buku teks)?",
         options: [
-          { id: "a", text: 'Mengapit teks komen dengan tiga tanda petik berganda `""" ... """`' },
+          { id: "a", text: 'Mengapit teks komen dengan `""" ... """`' },
           { id: "b", text: "Mengapit teks komen dengan simbol `<!-- ... -->`", misconception: "mc-f3-11-komen-python" },
           { id: "c", text: "Mengapit teks komen dengan simbol `// ... //`", misconception: "mc-f3-11-komen-python" },
           { id: "d", text: "Meletakkan tanda titik bertindih `:` pada awal baris", misconception: "mc-f3-11-komen-python" },
         ],
         answer: "a",
         explanation:
-          'Dalam Python, komen sebaris menggunakan `#`, manakala komen berbilang baris diapit dengan `""" ... """`.',
+          'Dalam Python, komen sebaris menggunakan `#`, manakala komen berbilang baris diapit dengan tiga tanda petik berganda `""" ... """`.',
       },
       {
         id: "f3-1.1.1-v-q09",
@@ -1015,14 +1015,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Siapakah sasaran pembaca utama bagi **Panduan Pengguna**?",
         options: [
-          { id: "a", text: "Pengguna akhir (end user) yang akan memasang dan menggunakan atur cara tersebut" },
+          { id: "a", text: "Pengguna akhir atur cara (end user)" },
           { id: "b", text: "Penterjemah bahasa mesin di dalam cip CPU", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Penggodam sistem rangkaian", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Juruaudit perkakasan elektrik sahaja", misconception: "mc-f3-11-dokumentasi" },
         ],
         answer: "a",
         explanation:
-          "Jadual 1.6 menyatakan dokumentasi luaran (khususnya panduan pengguna) disediakan untuk kegunaan pengguna akhir sesuatu atur cara.",
+          "Jadual 1.6 menyatakan dokumentasi luaran (khususnya panduan pengguna) disediakan untuk pengguna akhir yang akan memasang dan menggunakan atur cara tersebut.",
       },
       {
         id: "f3-1.1.1-v-q10",
@@ -1031,10 +1031,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara maklumat berikut, yang manakah terkandung di dalam **Dokumen Pustaka** tetapi lazimnya TIDAK diperlukan oleh pengguna biasa di dalam Panduan Pengguna?",
         options: [
-          { id: "a", text: "Pseudokod, carta alir dan kod arahan sumber (source code)" },
-          { id: "b", text: "Nama dan tujuan atur cara", misconception: "mc-f3-11-dokumentasi" },
+          { id: "a", text: "Pseudokod, carta alir dan kod sumber" },
+          { id: "b", text: "Nama dan tujuan atur cara yang dibangunkan", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Keperluan sistem pengendalian", misconception: "mc-f3-11-dokumentasi" },
-          { id: "d", text: "Langkah melancarkan perisian", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Langkah memasang dan melancarkan perisian", misconception: "mc-f3-11-dokumentasi" },
         ],
         answer: "a",
         explanation:
@@ -1166,14 +1166,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud dan tujuan utama **pelaporan** dalam pembangunan atur cara mengikut halaman 18 buku teks?",
         options: [
-          { id: "a", text: "Melaporkan penggunaan teknik pemikiran komputasional secara terurus dan terancang mengikut format tertentu supaya jelas dan sistematik" },
+          { id: "a", text: "Melaporkan penggunaan teknik pemikiran komputasional secara sistematik" },
           { id: "b", text: "Menyembunyikan algoritma supaya tiada ahli kumpulan lain dapat membacanya", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Menggantikan fasa pengujian supaya kod tidak perlu diuji", misconception: "mc-f3-11-tertib-fasa" },
           { id: "d", text: "Menukarkan fail Python kepada pangkalan data SQL secara automatik", misconception: "mc-f3-11-tertib-fasa" },
         ],
         answer: "a",
         explanation:
-          "Pelaporan bertujuan mengurus maklumat secara sistematik dan menunjukkan dengan jelas bagaimana setiap teknik pemikiran komputasional diaplikasikan pada setiap fasa.",
+          "Pelaporan bermaksud melaporkan penggunaan teknik pemikiran komputasional secara terurus dan terancang mengikut format tertentu, supaya jelas bagaimana setiap teknik diaplikasikan pada setiap fasa.",
       },
       {
         id: "f3-1.1.2-q07",
@@ -1198,14 +1198,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pelaporan Fasa 2 (Reka Bentuk Atur Cara), apakah yang dinyatakan di bawah bahagian **Perbezaan** semasa melakukan pengecaman corak?",
         options: [
-          { id: "a", text: "Formula pengiraan yang berbeza iaitu `Luas = panjang × lebar` berbanding `Perimeter = (panjang + lebar) × 2`" },
+          { id: "a", text: "Formula pengiraan luas dan perimeter yang berbeza" },
           { id: "b", text: "Nama pemboleh ubah input yang digunakan", misconception: "mc-f3-11-ipo-formula" },
           { id: "c", text: "Bahasa pengaturcaraan yang berbeza bagi setiap baris", misconception: "mc-f3-11-tertib-fasa" },
           { id: "d", text: "Sistem pengendalian komputer yang berlainan", misconception: "mc-f3-11-dokumentasi" },
         ],
         answer: "a",
         explanation:
-          "Persamaannya ialah pemboleh ubah input (`panjang` dan `lebar`), manakala perbezaannya ialah formula matematik untuk mengira luas dan perimeter.",
+          "Persamaannya ialah pemboleh ubah input (`panjang` dan `lebar`), manakala perbezaannya ialah formula matematik: `Luas = panjang × lebar` berbanding `Perimeter = (panjang + lebar) × 2`.",
       },
       {
         id: "f3-1.1.2-q09",
@@ -1214,7 +1214,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa melengkapkan pelaporan Fasa 4 bagi pengujian pengisytiharan pemboleh ubah (halaman 21), apakah tiga perkara penting yang perlu disemak di bawah teknik peniskalaan?",
         options: [
-          { id: "a", text: "Jenis data betul, kesesuaian serta ejaan nama betul, dan diberikan nilai permulaan (initialised)" },
+          { id: "a", text: "Jenis data, ejaan nama dan nilai permulaan pemboleh ubah" },
           { id: "b", text: "Saiz fon skrin, warna latar belakang editor, dan jenama tetikus", misconception: "mc-f3-11-teknik-pk" },
           { id: "c", text: "Harga komputer, kelajuan Internet, dan tarikh pemasangan", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Bilangan halaman panduan pengguna dan kulit laporan", misconception: "mc-f3-11-dokumentasi" },
@@ -1230,7 +1230,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Perisian aplikasi manakah paling sesuai digunakan untuk menaip dan memformat dokumen pelaporan, Dokumen Pustaka serta Panduan Pengguna (Praktis Komputer 1.1)?",
         options: [
-          { id: "a", text: "Perisian pemprosesan perkataan (word processing)" },
+          { id: "a", text: "Perisian pemprosesan perkataan" },
           { id: "b", text: "Perisian penyunting audio digital", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Perisian imbasan antivirus", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Perisian pemampat fail sahaja", misconception: "mc-f3-11-dokumentasi" },
@@ -1362,7 +1362,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Praktis Komputer 1.1 (halaman 24 buku teks), apakah **tiga laporan bertulis** yang perlu dicetak oleh kumpulan selepas membina atur cara projek mini?",
         options: [
-          { id: "a", text: "Dokumen Pustaka, Panduan Pengguna dan Pelaporan penggunaan teknik pemikiran komputasional" },
+          { id: "a", text: "Dokumen Pustaka, Panduan Pengguna dan Pelaporan" },
           { id: "b", text: "Resit jualan, sijil penyertaan dan jadual waktu kelas", misconception: "mc-f3-11-dokumentasi" },
           { id: "c", text: "Hanya cetakan mesej ralat `SyntaxError` sahaja", misconception: "mc-f3-11-ralat-python" },
           { id: "d", text: "Kertas soalan peperiksaan dan skema pemarkahan", misconception: "mc-f3-11-dokumentasi" },
@@ -1378,14 +1378,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah tujuan kempen **Hour of Code** yang dianjurkan oleh KPM dan MDEC seperti dinyatakan pada halaman 23 buku teks?",
         options: [
-          { id: "a", text: "Mendedahkan dan meningkatkan kesedaran murid terhadap pengekodan, pengaturcaraan serta kemahiran penyelesaian masalah ekonomi digital" },
-          { id: "b", text: "Mengehadkan penggunaan komputer kepada satu jam seminggu sahaja", misconception: "mc-f3-11-tertib-fasa" },
-          { id: "c", text: "Menghapuskan penggunaan pseudokod dalam reka bentuk atur cara", misconception: "mc-f3-11-tertib-fasa" },
-          { id: "d", text: "Menggantikan bahasa Python dengan bahasa mesin perduaan", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "a", text: "Meningkatkan kesedaran murid terhadap pengekodan dan pengaturcaraan" },
+          { id: "b", text: "Mengehadkan penggunaan komputer murid kepada satu jam seminggu sahaja" },
+          { id: "c", text: "Menghapuskan penggunaan pseudokod dalam reka bentuk atur cara" },
+          { id: "d", text: "Menggantikan bahasa Python dengan bahasa mesin perduaan" },
         ],
         answer: "a",
         explanation:
-          "Kempen Hour of Code mendedahkan murid kepada pengekodan, pengaturcaraan dan sains komputer bagi meningkatkan kemahiran penyelesaian masalah.",
+          "Kempen Hour of Code mendedahkan murid kepada pengekodan dan pengaturcaraan serta meningkatkan kemahiran penyelesaian masalah dalam ekonomi digital.",
       },
       {
         id: "f3-1.1.3-q09",
@@ -1394,30 +1394,30 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa membangunkan projek mini secara berkumpulan, apakah kesan sekiranya kumpulan terus menaip kod Python tanpa melalui Fasa Analisis Masalah dan Fasa Reka Bentuk?",
         options: [
-          { id: "a", text: "Aliran logik mudah tersasar daripada kehendak pengguna, pemboleh ubah tidak terancang dan banyak masa terbuang membaiki ralat logik" },
+          { id: "a", text: "Kod mudah tersasar daripada keperluan dan sukar dinyahpepijat" },
           { id: "b", text: "Atur cara dijamin bebas daripada sebarang ralat sintaks dan logik", misconception: "mc-f3-11-tertib-fasa" },
           { id: "c", text: "Dokumentasi luaran akan terjana secara automatik oleh IDLE", misconception: "mc-f3-11-dokumentasi" },
           { id: "d", text: "Perisian berjalan dua kali lebih pantas", misconception: "mc-f3-11-tertib-fasa" },
         ],
         answer: "a",
         explanation:
-          "Tanpa analisis IPO dan reka bentuk algoritma terlebih dahulu, kod yang dibina cenderung tidak menepati keperluan sebenar serta sukar dinyahpepijat.",
+          "Tanpa analisis IPO dan reka bentuk algoritma terlebih dahulu, aliran logik mudah tersasar daripada kehendak pengguna, pemboleh ubah tidak terancang dan banyak masa terbuang membaiki ralat logik.",
       },
       {
         id: "f3-1.1.3-q10",
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Bagi projek mini mengira jumlah luas permukaan silinder tertutup ($2\\pi j^2 + 2\\pi jt$) dan isi padunya ($\\pi j^2 t$), apakah persamaan corak input kedua-dua formula tersebut?",
+          "Bagi projek mini mengira jumlah luas permukaan silinder tertutup (2πj² + 2πjt) dan isi padunya (πj²t), apakah persamaan corak input kedua-dua formula tersebut?",
         options: [
-          { id: "a", text: "Kedua-duanya menggunakan nilai pemalar $\\pi$ serta input jejari ($j$) dan tinggi ($t$) yang sama" },
-          { id: "b", text: "Kedua-duanya hanya memerlukan ukuran panjang dan lebar sahaja", misconception: "mc-f3-11-ipo-formula" },
+          { id: "a", text: "Kedua-duanya menggunakan pemalar π serta input jejari dan tinggi" },
+          { id: "b", text: "Kedua-duanya hanya memerlukan input panjang dan lebar, tanpa jejari", misconception: "mc-f3-11-ipo-formula" },
           { id: "c", text: "Kedua-duanya menghasilkan nilai output yang sentiasa sama", misconception: "mc-f3-11-ipo-formula" },
           { id: "d", text: "Kedua-duanya tidak melibatkan operasi darab", misconception: "mc-f3-11-ipo-formula" },
         ],
         answer: "a",
         explanation:
-          "Melalui pengecaman corak, kedua-dua pengiraan silinder berkongsi pemalar `pi` dan pemboleh ubah input `jejari` serta `tinggi`.",
+          "Melalui pengecaman corak, kedua-dua pengiraan silinder berkongsi pemalar `pi` dan pemboleh ubah input `jejari` (j) serta `tinggi` (t).",
       },
     ],
   },
@@ -1577,7 +1577,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "d"],
         explanation:
-          "Komen diabaikan oleh penterjemah Python (tidak melajukan CPU), manakala pernyataan A, B dan D tepat menggambarkan dokumentasi dalaman dan luaran.",
+          "Komen diabaikan oleh penterjemah Python, jadi ia tidak melajukan CPU. Pernyataan lain tepat: dokumentasi dalaman membantu pengatur cara baharu memahami dan menyenggara atur cara, dokumentasi luaran terbahagi kepada Dokumen Pustaka dan Panduan Pengguna, dan Panduan Pengguna menerangkan cara pemasangan serta pelaksanaan atur cara kepada pengguna akhir.",
       },
       {
         id: "f3-1.1-b09",
@@ -1602,7 +1602,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 10 — Dalam pelaporan penggunaan teknik pemikiran komputasional, mengapakah format yang terurus mengikut fasa amat penting?",
         options: [
-          { id: "a", text: "Supaya peranan setiap teknik dalam menyelesaikan masalah pada setiap fasa dapat ditunjukkan dengan jelas dan sistematik" },
+          { id: "a", text: "Supaya peranan setiap teknik pada setiap fasa jelas" },
           { id: "b", text: "Supaya pengatur cara tidak perlu menulis sebarang kod Python", misconception: "mc-f3-11-tertib-fasa" },
           { id: "c", text: "Supaya semua ralat masa larian hilang dengan sendiri", misconception: "mc-f3-11-ralat-python" },
           { id: "d", text: "Supaya pengguna akhir terpaksa membaca kod sumber", misconception: "mc-f3-11-dokumentasi" },

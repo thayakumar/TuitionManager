@@ -17,6 +17,8 @@ export const misconceptions: Record<string, string> = {
     "Memadankan masalah berdasarkan cerita luaran (objek yang sama) dan bukannya ciri-ciri kesamaan pada struktur matematik atau logik.",
   "ct-formula-offset":
     "Membina formula umum yang hanya betul bagi n = 1 tanpa menyemak kes n = 2 dan n = 3 (ralat pemalar dalam pengitlakan).",
+  "ct-technique-confusion":
+    "Memilih teknik pemikiran komputasional yang salah (contohnya leraian atau peniskalaan) bagi tindakan yang sebenarnya mengesan corak atau membina model umum (pengitlakan).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -199,8 +201,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "Masukkan nasi sejuk serta perencah, kemudian gaul sehingga sekata" },
           { id: "s5", text: "Padamkan api dapur dan hidangkan nasi goreng di atas pinggan" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5"]],
         misconception: "ct-step-order",
-        explanation: "Bahan mesti disediakan dahulu sebelum menumis, diikuti telur dan nasi, dan akhir sekali memadamkan api serta menghidang.",
+        explanation: "Bahan mesti disediakan dahulu sebelum menumis. Selepas menumis, telur dan nasi boleh dimasukkan dalam mana-mana urutan (kedua-dua urutan diterima). Akhir sekali, api dipadamkan dan nasi goreng dihidang.",
       },
       {
         id: "f1-1.1.2-q02",
@@ -250,7 +253,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f1-1.1.2-q05",
         kind: "order",
-        skill: "analyse",
+        skill: "recall",
         prompt: "Susun empat proses pemikiran komputasional mengikut urutan dalam Rajah 1.1 buku teks.",
         steps: [
           { id: "s1", text: "Masalah dipecahkan kepada bahagian-bahagian yang lebih kecil (Leraian)" },
@@ -268,10 +271,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Raju hendak mengira luas lantai dewan badminton yang berbentuk huruf L. Cara leraian manakah paling memudahkan pengiraan?",
         options: [
-          { id: "a", text: "Memecahkan bentuk L kepada dua segi empat tepat yang tidak bertindih, kemudian menjumlahkan luas kedua-duanya" },
+          { id: "a", text: "Memecahkan bentuk L kepada dua segi empat tepat, kemudian menjumlahkan luasnya" },
           { id: "b", text: "Mengagak purata lebar lantai dan mendarabkannya dengan dinding paling panjang", misconception: "ct-drops-essential" },
           { id: "c", text: "Mencatat warna cat lantai dan jenama mop terlebih dahulu", misconception: "ct-keeps-irrelevant" },
-          { id: "d", text: "Memotong pelan lantai kepada 1,000 segi tiga kecil secara rawak" },
+          { id: "d", text: "Memotong pelan lantai kepada 1,000 segi tiga kecil secara rawak dan mengukur setiap satu" },
         ],
         answer: "a",
         explanation:
@@ -328,13 +331,13 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Langkah Siti membancuh air Milo panas: (1) Tuang air panas ke dalam cawan, (2) Minum air Milo, (3) Masukkan 2 sudu serbuk Milo, (4) Kacau sehingga larut. Apakah kesilapan Siti?",
         options: [
-          { id: "a", text: "Langkah (2) tidak mengikut tertib kerana diminum sebelum serbuk Milo dimasukkan dan dikacau" },
+          { id: "a", text: "Langkah (2) diletakkan sebelum serbuk Milo dimasukkan dan dikacau" },
           { id: "b", text: "Siti terlupa menyatakan warna cawan yang digunakan", misconception: "ct-keeps-irrelevant" },
           { id: "c", text: "Tiada sebarang kesilapan kerana keempat-empat langkah kecil sudah ada", misconception: "ct-step-order" },
           { id: "d", text: "Siti tidak menulis persamaan algebra" },
         ],
         answer: "a",
-        explanation: "Menyenaraikan semua bahagian kecil belum mencukupi — langkah (2) mesti diletakkan paling akhir selepas serbuk Milo dimasukkan dan dikacau.",
+        explanation: "Menyenaraikan semua bahagian kecil belum mencukupi: langkah (2) tidak mengikut tertib kerana air diminum sebelum serbuk Milo dimasukkan dan dikacau. Langkah (2) mesti diletakkan paling akhir.",
       },
     ],
   },
@@ -428,11 +431,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "11" },
           { id: "b", text: "15", misconception: "ct-formula-offset" },
-          { id: "c", text: "9", misconception: "ct-linear-vs-diff" },
-          { id: "d", text: "10" },
+          { id: "c", text: "9" },
+          { id: "d", text: "10", misconception: "ct-formula-offset" },
         ],
         answer: "a",
-        explanation: "Segi tiga pertama memerlukan 3 batang dan setiap segi tiga baharu berkongsi satu sisi (+2 batang): 3, 5, 7, 9, 11.",
+        explanation: "Segi tiga pertama memerlukan 3 batang dan setiap segi tiga baharu berkongsi satu sisi (+2 batang): 3, 5, 7, 9, 11. Formula umumnya ialah 2n + 1; 9 ialah bilangan bagi 4 segi tiga sahaja, manakala 2n (10) tertinggal pemalar + 1.",
       },
       {
         id: "f1-1.1.3-q07",
@@ -441,13 +444,13 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Kenal pasti kata laluan yang BERBEZA berdasarkan corak pembentukan aksaranya:",
         code: "A) Kucing42!\nB) Harimau19!\nC) Pelangi88!\nD) burung77?",
         options: [
-          { id: "a", text: "D — bermula dengan huruf kecil dan berakhir dengan '?' bukannya Huruf Besar + 2 digit + '!'" },
-          { id: "b", text: "A — perkataan 'Kucing' mempunyai 6 huruf", misconception: "ct-keeps-irrelevant" },
-          { id: "c", text: "C — menggunakan digit berulang '88'" },
-          { id: "d", text: "B — nombor '19' ialah nombor ganjil" },
+          { id: "a", text: "D: huruf awal kecil dan simbol akhir '?'" },
+          { id: "b", text: "A: perkataan 'Kucing' mempunyai 6 huruf sahaja", misconception: "ct-keeps-irrelevant" },
+          { id: "c", text: "C: menggunakan digit berulang '88' pada hujungnya" },
+          { id: "d", text: "B: nombor '19' ialah nombor ganjil" },
         ],
         answer: "a",
-        explanation: "Pilihan A, B dan C mengikut pola PerkataanHurufBesar + 2 digit + '!'; pilihan D melanggar huruf besar awal dan simbol penutup.",
+        explanation: "Kata laluan A, B dan C mengikut pola Huruf Besar + perkataan + 2 digit + '!'. Kata laluan D bermula dengan huruf kecil dan berakhir dengan '?', maka ia melanggar corak tersebut.",
       },
       {
         id: "f1-1.1.3-q08",
@@ -469,13 +472,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Satu nombor dalam senarai ini tersasar daripada corak sebenar: 1, 4, 9, 16, 24, 36, 49. Nombor manakah yang salah?",
         options: [
-          { id: "a", text: "24 (sepatutnya 25 kerana coraknya ialah nombor kuasa dua sempurna n²)" },
+          { id: "a", text: "24 (sepatutnya 25)" },
           { id: "b", text: "9 (kerana nombor lain kelihatan genap)", misconception: "ct-surface-similarity" },
           { id: "c", text: "1 (kerana mempunyai satu digit sahaja)" },
           { id: "d", text: "49 (sepatutnya 48)", misconception: "ct-linear-vs-diff" },
         ],
         answer: "a",
-        explanation: "1², 2², 3², 4², 5², 6², 7² menghasilkan 1, 4, 9, 16, 25, 36, 49 — maka 24 tidak mengikut pola nombor kuasa dua.",
+        explanation: "Coraknya ialah nombor kuasa dua sempurna n²: 1², 2², 3², 4², 5², 6², 7² menghasilkan 1, 4, 9, 16, 25, 36, 49. Maka 24 tidak mengikut pola dan sepatutnya 25.",
       },
       {
         id: "f1-1.1.3-q10",
@@ -484,7 +487,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jualan nasi lemak kantin selama dua minggu:\nIsnin 80, Selasa 55, Rabu 50, Khamis 55, Jumaat 90 | Isnin 82, Selasa 53, Rabu 52, Khamis 54, Jumaat ?\nApakah anggaran paling munasabah bagi hari Jumaat minggu kedua?",
         options: [
-          { id: "a", text: "Sekitar 90 bungkus (jualan memuncak setiap hari Isnin dan Jumaat)" },
+          { id: "a", text: "Sekitar 90 bungkus" },
           { id: "b", text: "Sekitar 54 bungkus (sama seperti hari Khamis)", misconception: "ct-linear-vs-diff" },
           { id: "c", text: "Sekitar 20 bungkus" },
           { id: "d", text: "Tidak boleh diramal langsung daripada data lepas" },
@@ -504,7 +507,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Kos fotostat = bilangan muka surat × RM0.10 semuka" },
         ],
         answer: "a",
-        explanation: "Pilihan B, C dan D mempunyai struktur pendaraban Kuantiti × Kadar Seunit, manakala meneka warna tidak mempunyai pola kadar tetap.",
+        explanation: "Caj elektrik, bayaran parkir dan kos fotostat mempunyai struktur pendaraban Kuantiti × Kadar Seunit, manakala meneka warna tidak mempunyai pola kadar tetap.",
       },
       {
         id: "f1-1.1.3-q12",
@@ -633,14 +636,14 @@ export const checkpoints: Checkpoint[] = [
           "Cikgu Tan perlu memilih SATU dewan untuk kem pengaturcaraan Tingkatan 1 (45 orang murid, perlukan Wi-Fi dan soket kuasa, bajet RM900). Dewan manakah keputusan terbaik?",
         code: "Dewan P: RM850, muat 50 orang, Wi-Fi laju & soket lengkap, langsir warna krim biasa\nDewan Q: RM1,200, muat 60 orang, Wi-Fi laju, lampu candelier mewah\nDewan R: RM700, muat 25 orang, Wi-Fi laju, lukisan dinding berwarna-warni\nDewan S: RM800, muat 50 orang, TIADA Wi-Fi, percuma belon hiasan",
         options: [
-          { id: "a", text: "Dewan P — menepati kapasiti, Wi-Fi, soket kuasa dan bajet (warna langsir tidak penting)" },
-          { id: "b", text: "Dewan Q — mempunyai lampu candelier mewah", misconception: "ct-keeps-irrelevant" },
-          { id: "c", text: "Dewan R — paling murah iaitu RM700", misconception: "ct-drops-essential" },
-          { id: "d", text: "Dewan S — mendapat belon hiasan percuma", misconception: "ct-keeps-irrelevant" },
+          { id: "a", text: "Dewan P: RM850, muat 50 orang, Wi-Fi dan soket lengkap" },
+          { id: "b", text: "Dewan Q: Wi-Fi laju dan lampu candelier mewah untuk majlis", misconception: "ct-keeps-irrelevant" },
+          { id: "c", text: "Dewan R: paling murah (RM700) dengan Wi-Fi laju", misconception: "ct-drops-essential" },
+          { id: "d", text: "Dewan S: muat 50 orang dan dapat belon hiasan percuma", misconception: "ct-keeps-irrelevant" },
         ],
         answer: "a",
         explanation:
-          "Dewan Q melebihi bajet, Dewan R tidak muat 45 orang murid, dan Dewan S tiada Wi-Fi. Hanya Dewan P memenuhi kesemua aspek penting.",
+          "Dewan Q melebihi bajet, Dewan R tidak muat 45 orang murid, dan Dewan S tiada Wi-Fi. Hanya Dewan P memenuhi kesemua aspek penting (kapasiti, Wi-Fi, soket kuasa dan bajet); warna langsir tidak penting.",
       },
       {
         id: "f1-1.1.4-q06",
@@ -666,7 +669,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah kesannya jika seseorang murid menggugurkan TERLALU BANYAK maklumat semasa melakukan teknik peniskalaan?",
         options: [
-          { id: "a", text: "Aspek penting turut tercicir sehingga keputusan atau penyelesaian gagal digunakan dalam situasi sebenar" },
+          { id: "a", text: "Aspek penting turut tercicir lalu penyelesaian gagal digunakan dalam situasi sebenar" },
           { id: "b", text: "Model penyelesaian sentiasa menjadi lebih tepat", misconception: "ct-drops-essential" },
           { id: "c", text: "Teknik tersebut bertukar menjadi teknik leraian secara automatik", misconception: "ct-decomp-vs-abs" },
           { id: "d", text: "Tiada kesan negatif kerana semakin sedikit maklumat sentiasa lebih baik", misconception: "ct-drops-essential" },
@@ -789,10 +792,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Anda telah membina kaedah untuk mencari markah paling tinggi dalam senarai kelas. Masalah baharu manakah mempunyai CIRI KESAMAAN STRUKTUR paling tinggi supaya kaedah yang sama boleh diguna semula?",
         options: [
-          { id: "a", text: "Mencari bacaan suhu harian paling panas yang direkodkan di Ipoh pada bulan ini" },
+          { id: "a", text: "Mencari suhu harian paling tinggi di Ipoh bulan ini" },
           { id: "b", text: "Menyusun kertas peperiksaan mengikut abjad nama murid" },
-          { id: "c", text: "Mencetak poster jadual waktu kelas", misconception: "ct-surface-similarity" },
-          { id: "d", text: "Menghias papan kenyataan bilik darjah", misconception: "ct-surface-similarity" },
+          { id: "c", text: "Mencetak senarai markah kelas pada poster papan kenyataan", misconception: "ct-surface-similarity" },
+          { id: "d", text: "Menghias papan kenyataan dengan gambar murid cemerlang", misconception: "ct-surface-similarity" },
         ],
         answer: "a",
         explanation:
@@ -815,9 +818,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Dalam pemikiran komputasional, apakah hasil akhir daripada teknik pengitlakan?",
         options: [
-          { id: "a", text: "Satu model, peraturan atau formula umum yang boleh menyelesaikan pelbagai masalah yang mempunyai corak serupa" },
-          { id: "b", text: "Senarai perkara tidak penting yang perlu dipadamkan", misconception: "ct-decomp-vs-abs" },
-          { id: "c", text: "Pembahagian satu tugasan kepada empat orang ahli kumpulan", misconception: "ct-decomp-vs-abs" },
+          { id: "a", text: "Model, peraturan atau formula umum bagi masalah yang sepola" },
+          { id: "b", text: "Senarai perkara tidak penting yang perlu dipadamkan", misconception: "ct-technique-confusion" },
+          { id: "c", text: "Pembahagian satu tugasan kepada empat orang ahli kumpulan", misconception: "ct-technique-confusion" },
           { id: "d", text: "Menghafal satu jawapan tunggal yang hanya sesuai untuk satu nombor sahaja", misconception: "ct-formula-offset" },
         ],
         answer: "a",
@@ -830,13 +833,13 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Danial mendakwa formula `Jubin = 4n` sepadan dengan corak berikut: n = 1 → 4 jubin, n = 2 → 7 jubin, n = 3 → 10 jubin. Mengapakah formula Danial salah?",
         options: [
-          { id: "a", text: "Dia hanya menyemak kes n = 1; bagi n = 2 formulanya memberi 8 dan bukannya 7 (formula sebenar ialah 3n + 1)" },
-          { id: "b", text: "Formula tidak boleh mengandungi operasi darab" },
-          { id: "c", text: "Formulanya salah sejak n = 1 lagi" },
-          { id: "d", text: "Susunan jubin tidak boleh diwakilkan dengan nombor" },
+          { id: "a", text: "Formula itu memberi 8 bagi n = 2, bukannya 7" },
+          { id: "b", text: "Formula pengitlakan tidak boleh mengandungi operasi darab" },
+          { id: "c", text: "Formula itu sudah salah pada n = 1 (memberi 5, bukannya 4)" },
+          { id: "d", text: "Susunan jubin tidak boleh diwakilkan dengan formula nombor" },
         ],
         answer: "a",
-        explanation: "Setiap formula pengitlakan mesti diuji sekurang-kurangnya pada 2 hingga 3 kes! Oleh sebab pertambahan tetap ialah +3 bermula daripada 4, model yang betul ialah 3n + 1.",
+        explanation: "4n memberi 4 bagi n = 1 (betul) tetapi 8 bagi n = 2 (sepatutnya 7), kerana Danial hanya menyemak kes n = 1. Setiap formula pengitlakan mesti diuji pada sekurang-kurangnya 2 hingga 3 kes. Oleh sebab pertambahan tetap ialah +3 bermula daripada 4, model yang betul ialah 3n + 1.",
       },
       {
         id: "f1-1.1.5-q08",
@@ -889,8 +892,8 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Apakah istilah rasmi dalam KSSM ASK bagi proses membina peraturan, model atau formula umum berdasarkan corak persamaan?",
         options: [
           { id: "a", text: "Pengitlakan" },
-          { id: "b", text: "Peniskalaan", misconception: "ct-decomp-vs-abs" },
-          { id: "c", text: "Leraian", misconception: "ct-decomp-vs-abs" },
+          { id: "b", text: "Peniskalaan", misconception: "ct-technique-confusion" },
+          { id: "c", text: "Leraian", misconception: "ct-technique-confusion" },
           { id: "d", text: "Pengecaman corak", misconception: "ct-pattern-vs-gen" },
         ],
         answer: "a",
@@ -975,7 +978,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Kunci 4 — Seramai 170 orang murid + 10 orang guru pengiring = 180 penumpang. Setiap bas memuatkan 44 penumpang. Berapakah bilangan MINIMUM bas penuh yang diperlukan supaya tiada sesiapa tertinggal?",
+          "Kunci 4 — Seramai 170 orang murid + 10 orang guru pengiring = 180 penumpang. Setiap bas memuatkan 44 penumpang. Berapakah bilangan MINIMUM bas yang perlu disewa supaya tiada sesiapa tertinggal?",
         accept: ["5"],
         traps: [{ answer: "4", misconception: "ct-drops-essential" }],
         explanation: "180 ÷ 44 = 4 berbaki 4 orang. Empat buah bas hanya memuatkan 176 orang, maka perlu dibundarkan ke atas kepada 5 buah bas.",
@@ -1012,10 +1015,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 7 — Aisha mendapati bateri telefonnya menyusut 12% setiap jam semasa panggilan video: 100%, 88%, 76%, 64%… Apakah DUA teknik yang digunakannya apabila dia menulis rumus `Bateri = 100 − 12j`?",
         options: [
-          { id: "a", text: "Pengecaman corak (mengesan penyusutan −12% sejam) diikuti Pengitlakan (menulis formula 100 − 12j)" },
-          { id: "b", text: "Teknik leraian sahaja", misconception: "ct-decomp-vs-abs" },
-          { id: "c", text: "Teknik peniskalaan sahaja", misconception: "ct-decomp-vs-abs" },
-          { id: "d", text: "Tiada sebarang teknik pemikiran komputasional terlibat" },
+          { id: "a", text: "Pengecaman corak dan pengitlakan" },
+          { id: "b", text: "Leraian dan peniskalaan", misconception: "ct-technique-confusion" },
+          { id: "c", text: "Peniskalaan dan pengitlakan", misconception: "ct-technique-confusion" },
+          { id: "d", text: "Tiada teknik pemikiran komputasional terlibat" },
         ],
         answer: "a",
         explanation: "Mengesan pola penurunan tetap −12% ialah pengecaman corak; menterjemahkannya kepada formula umum `100 − 12j` ialah pengitlakan.",
@@ -1027,13 +1030,13 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 8 — Masalah manakah mempunyai ciri kesamaan struktur yang SAMA dengan mengira bilangan bas 44 tempat duduk bagi 180 penumpang?",
         options: [
-          { id: "a", text: "Mengira bilangan papan telur (12 biji sepapan) yang diperlukan untuk mengisi 100 biji telur tanpa baki tertinggal" },
-          { id: "b", text: "Mengecat badan bas sekolah dengan warna kuning", misconception: "ct-surface-similarity" },
-          { id: "c", text: "Menyenaraikan nama 44 buah perhentian bas", misconception: "ct-surface-similarity" },
-          { id: "d", text: "Mengira purata tinggi bagi 5 orang pemain bola jaring" },
+          { id: "a", text: "Mengira papan telur (12 biji sepapan) untuk 100 biji telur" },
+          { id: "b", text: "Mengira kos minyak bas sekolah bagi perjalanan sejauh 180 km", misconception: "ct-surface-similarity" },
+          { id: "c", text: "Menyenaraikan nama 44 buah perhentian bas di sepanjang laluan", misconception: "ct-surface-similarity" },
+          { id: "d", text: "Mengira purata tinggi 5 orang pemain bola jaring (jumlah ÷ 5)" },
         ],
         answer: "a",
-        explanation: "Kedua-dua masalah membahagikan jumlah item dengan kapasiti bekas dan membundarkan sebarang baki ke atas kepada bilangan bekas penuh.",
+        explanation: "Kedua-dua masalah membahagikan jumlah item dengan kapasiti bekas dan membundarkan sebarang baki ke atas (100 ÷ 12 = 8 berbaki 4, maka 9 papan), sama seperti 180 ÷ 44 dibundarkan ke atas kepada 5 bas. Purata tinggi tidak dibundarkan ke atas, manakala kos minyak dan nama perhentian hanya berkongsi cerita luaran (bas).",
       },
       {
         id: "f1-1.1-q09",
@@ -1041,13 +1044,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Kunci 9 — Semak jujukan nombor berikut: 3, 7, 15, 31, ? Apakah sebutan seterusnya?",
         options: [
-          { id: "a", text: "63 (setiap sebutan didarab 2 kemudian ditambah 1: 31 × 2 + 1)" },
-          { id: "b", text: "47 (menambah 16 sekali lagi)", misconception: "ct-linear-vs-diff" },
-          { id: "c", text: "62 (terlupa tambah 1)", misconception: "ct-formula-offset" },
+          { id: "a", text: "63" },
+          { id: "b", text: "47", misconception: "ct-linear-vs-diff" },
+          { id: "c", text: "62", misconception: "ct-formula-offset" },
           { id: "d", text: "39" },
         ],
         answer: "a",
-        explanation: "Beza antara sebutan berganda dua (+4, +8, +16, +32), atau secara setara 2 × 31 + 1 = 63.",
+        explanation: "Setiap sebutan didarab 2 kemudian ditambah 1: 31 × 2 + 1 = 63. Secara setara, beza antara sebutan berganda dua (+4, +8, +16, +32). 47 terhasil jika +16 diulang, dan 62 jika terlupa menambah 1.",
       },
       {
         id: "f1-1.1-q10",

@@ -86,10 +86,10 @@ export function toClientItem(item: Item, seed: number): ClientItem {
       };
     case "order": {
       let steps = shuffleWith(item.steps, rand);
-      if (
-        steps.length > 1 &&
-        steps.every((s, idx) => s.id === item.steps[idx].id)
-      ) {
+      // Never hand out an order that is already correct.
+      const accepted = acceptedOrders(item).map((o) => o.join("\u0000"));
+      for (let turn = 0; turn < steps.length && steps.length > 1; turn++) {
+        if (!accepted.includes(steps.map((s) => s.id).join("\u0000"))) break;
         steps = [...steps.slice(1), steps[0]];
       }
       return {
@@ -169,6 +169,11 @@ export function toClientItem(item: Item, seed: number): ClientItem {
   }
 }
 
+/** Every order that grades as correct: the authored sequence first, then `altOrders`. */
+export function acceptedOrders(item: Extract<Item, { kind: "order" }>): string[][] {
+  return [item.steps.map((s) => s.id), ...(item.altOrders ?? [])];
+}
+
 export type InputMatchOptions = { numeric?: boolean; caseSensitive?: boolean };
 
 /** Matching options for a typed-answer item, shared by grading and validation. */
@@ -192,6 +197,12 @@ export function normInput(raw: string, opts: InputMatchOptions = {}): string {
     .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
     .replace(/\s+/g, "");
   if (!opts.caseSensitive) s = s.toLowerCase();
+  // A number base written as a trailing subscript ("1011₂", "(1011)₂", "a5₁₆") is
+  // notation, not part of the answer. Keys go through the same step.
+  if (/[\u2080-\u2089]+$/.test(s)) {
+    s = s.replace(/[\u2080-\u2089]+$/, "");
+    if (/^\([^()]*\)$/.test(s)) s = s.slice(1, -1);
+  }
   if (opts.numeric) {
     s = s.replace(/,/g, "").replace(/₂|₁₀/g, "").replace(/\u2212/g, "-");
   }
@@ -300,10 +311,12 @@ export function gradeItem(
     }
     case "order": {
       const r = response as Extract<ItemResponse, { kind: "order" }>;
-      const expected = item.steps.map((s) => s.id);
-      const correct =
-        r.order.length === expected.length &&
-        r.order.every((id, idx) => id === expected[idx]);
+      const given = Array.isArray(r.order) ? r.order : [];
+      const correct = acceptedOrders(item).some(
+        (expected) =>
+          given.length === expected.length &&
+          given.every((id, idx) => id === expected[idx]),
+      );
       return {
         score: correct ? 1 : 0,
         correct,
@@ -315,14 +328,16 @@ export function gradeItem(
     case "match": {
       const r = response as Extract<ItemResponse, { kind: "match" }>;
       let hits = 0;
+      let misconception: string | null = null;
       for (const p of item.pairs) {
         if (r.pairs?.[p.id] === p.id) hits++;
+        else if (!misconception && p.misconception) misconception = p.misconception;
       }
       const correct = hits === item.pairs.length;
       return {
         score: Math.round((hits / item.pairs.length) * 100) / 100,
         correct,
-        misconception: null,
+        misconception: correct ? null : misconception,
         solution: item.pairs.map((p) => `${p.left} → ${p.right}`).join(" • "),
         explanation: item.explanation,
       };

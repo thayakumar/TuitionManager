@@ -14,9 +14,11 @@ export const misconceptions: Record<string, string> = {
   "data-compression-confusion":
     "Keliru antara format tidak dimampatkan (BMP, WAV) dengan format dimampatkan (JPEG, MP3) atau format berasaskan arahan nota muzik (MIDI).",
   "data-stereo-channels":
-    "Terlupa mendarab 2 saluran bagi audio stereo (atau mendarab 2 bagi mono) dalam rumus Kadar bit = Kadar sampel × Kedalaman bit × Saluran.",
+    "Terlupa mendarab 2 saluran bagi audio stereo (atau mendarab 2 bagi mono) dalam rumus Kadar kedalaman bit = Kadar sampel × Kedalaman bit × Saluran.",
   "data-unit-mismatch":
     "Mencampuradukkan atribut imej digital (piksel, dpi, kedalaman warna) dengan atribut audio digital (Hz, kadar sampel, saluran).",
+  "data-dpi-once":
+    "Mendarab resolusi (dpi) sekali sahaja dengan luas dalam inci persegi dan bukannya mendarab dpi dengan lebar DAN tinggi secara berasingan.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -188,12 +190,12 @@ export const checkpoints: Checkpoint[] = [
           { id: "uncomp", label: "Tidak Dimampatkan (Saiz Fail Besar)" },
         ],
         cards: [
-          { id: "c1", text: "JPEG (.jpg) — foto dimampatkan", bucket: "comp", misconception: "data-compression-confusion" },
-          { id: "c2", text: "GIF (.gif) — mampatan sehingga 256 warna", bucket: "comp", misconception: "data-compression-confusion" },
-          { id: "c3", text: "TIFF (.tif) — mampatan tanpa menjejaskan kualiti bagi percetakan", bucket: "comp", misconception: "data-compression-confusion" },
-          { id: "c4", text: "BMP (Bitmap) — piksel asal tidak dimampatkan", bucket: "uncomp", misconception: "data-compression-confusion" },
+          { id: "c1", text: "JPEG (.jpg)", bucket: "comp", misconception: "data-compression-confusion" },
+          { id: "c2", text: "GIF (.gif)", bucket: "comp", misconception: "data-compression-confusion" },
+          { id: "c3", text: "TIFF (.tif)", bucket: "comp", misconception: "data-compression-confusion" },
+          { id: "c4", text: "BMP (.bmp)", bucket: "uncomp", misconception: "data-compression-confusion" },
         ],
-        explanation: "Mengikut Jadual 2.14: BMP tidak memampatkan data imej menyebabkan saiz failnya sangat besar, manakala JPEG, GIF dan TIFF menyokong mampatan.",
+        explanation: "Mengikut Jadual 2.14: BMP tidak memampatkan data imej menyebabkan saiz failnya sangat besar. JPEG memampatkan foto (kualiti berkurang sedikit), GIF memampatkan imej sehingga 256 warna, dan TIFF boleh dimampatkan tanpa menjejaskan kualiti bagi percetakan.",
       },
       {
         id: "f1-2.2.2-q02",
@@ -220,7 +222,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Gambar kamera yang SAMA disimpan sebagai `gambar.bmp` dan `gambar.jpg`. Fail manakah lebih kecil saiznya dan apakah kesannya?",
         options: [
-          { id: "a", text: "gambar.jpg jauh lebih kecil supaya cepat dimuat turun, tetapi proses mampatannya mengurangkan sedikit kualiti imej" },
+          { id: "a", text: "gambar.jpg lebih kecil, tetapi mampatannya mengurangkan sedikit kualiti" },
           { id: "b", text: "gambar.bmp lebih kecil kerana fail tidak dimampatkan menggunakan ruang lebih sedikit", misconception: "data-compression-confusion" },
           { id: "c", text: "Kedua-dua fail mempunyai saiz bait yang tepat sama kerana dimensinya serupa", misconception: "data-compression-confusion" },
           { id: "d", text: "gambar.jpg hanya menyokong 2 warna sahaja" },
@@ -251,13 +253,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah format TIFF lebih diutamakan berbanding JPEG dalam industri percetakan profesional?",
         options: [
-          { id: "a", text: "TIFF menyokong sehingga 16 juta warna dan boleh dimampatkan TANPA menjejaskan kualiti imej" },
+          { id: "a", text: "TIFF boleh dimampatkan TANPA menjejaskan kualiti imej" },
           { id: "b", text: "TIFF hanya menggunakan 256 warna supaya mesin pencetak bergerak lebih laju", misconception: "data-compression-confusion" },
           { id: "c", text: "TIFF ialah format fail audio", misconception: "data-unit-mismatch" },
           { id: "d", text: "JPEG tidak mampu memaparkan lebih daripada 16 warna" },
         ],
         answer: "a",
-        explanation: "Jadual 2.14 menyatakan bahawa format TIFF boleh dimampatkan tanpa kehilangan kualiti imej (lossless), amat sesuai untuk percetakan.",
+        explanation: "Jadual 2.14 menyatakan bahawa format TIFF menyokong sehingga 16 juta warna dan boleh dimampatkan tanpa kehilangan kualiti imej (lossless), amat sesuai untuk percetakan.",
       },
       {
         id: "f1-2.2.2-q06",
@@ -265,13 +267,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Mengapakah gambar pemandangan matahari terbenam yang disimpan sebagai `.gif` kelihatan bertompok-tompok pada bahagian langit?",
         options: [
-          { id: "a", text: "Format GIF hanya menyokong sehingga 256 warna sedangkan perubahan warna langit memerlukan ribuan atau jutaan warna" },
+          { id: "a", text: "Format GIF hanya menyokong sehingga 256 warna" },
           { id: "b", text: "Format GIF tidak dimampatkan sehingga warnanya melimpah", misconception: "data-compression-confusion" },
           { id: "c", text: "Format GIF memotong separuh lebar imej secara automatik" },
           { id: "d", text: "Format GIF hanya menyokong imej 1-bit hitam putih" },
         ],
         answer: "a",
-        explanation: "Foto sebenar mempunyai peralihan warna halus sehingga 16.7 juta warna; apabila dihadkan kepada 256 warna dalam GIF, jalur warna ketara akan kelihatan.",
+        explanation: "Peralihan warna langit memerlukan ribuan atau jutaan warna (foto sebenar sehingga 16.7 juta warna). Apabila dihadkan kepada 256 warna dalam GIF, jalur warna ketara akan kelihatan.",
       },
       {
         id: "f1-2.2.2-q07",
@@ -395,8 +397,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan Contoh 2.14 buku teks: sekeping foto berukuran `2 inci × 3 inci` diimbas pada resolusi `100 dpi`. Berapakah jumlah piksel dalam foto tersebut?",
         accept: ["60000", "60,000"],
-        traps: [{ answer: "600", misconception: "data-bit-vs-byte" }],
-        explanation: "Lebar = 2 × 100 = 200 piksel; Tinggi = 3 × 100 = 300 piksel → Jumlah piksel = 200 × 300 = 60,000 piksel.",
+        traps: [{ answer: "600", misconception: "data-dpi-once" }],
+        explanation: "Lebar = 2 × 100 = 200 piksel; Tinggi = 3 × 100 = 300 piksel → Jumlah piksel = 200 × 300 = 60,000 piksel. Nilai dpi mesti didarab dengan lebar DAN tinggi (bukan 2 × 3 × 100 = 600).",
       },
       {
         id: "f1-2.2.3-q05",
@@ -430,13 +432,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Menukar imej tidak dimampatkan daripada skala kelabu `8-bit` kepada warna RGB `24-bit` (pada dimensi yang sama) akan mendarabkan saiz data piksel sebanyak:",
         options: [
-          { id: "a", text: "3 kali ganda (daripada 1 bait/piksel kepada 3 bait/piksel)" },
+          { id: "a", text: "3 kali ganda" },
           { id: "b", text: "16 kali ganda" },
           { id: "c", text: "24 kali ganda", misconception: "data-bit-vs-byte" },
-          { id: "d", text: "Saiz fail berkurang sebanyak 3 kali", misconception: "data-inverse-size" },
+          { id: "d", text: "Berkurang kepada satu pertiga", misconception: "data-inverse-size" },
         ],
         answer: "a",
-        explanation: "24 bit ÷ 8 bit = 3 kali ganda bilangan bit bagi setiap piksel (3 bait berbanding 1 bait).",
+        explanation: "24 bit ÷ 8 bit = 3 kali ganda bilangan bit bagi setiap piksel (daripada 1 bait/piksel kepada 3 bait/piksel).",
       },
       {
         id: "f1-2.2.3-q08",
@@ -454,13 +456,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah pengurangan kedalaman warna imej daripada 24-bit kepada 4-bit menurunkan kualiti paparan imej?",
         options: [
-          { id: "a", text: "Hanya tinggal 16 pilihan warna sahaja sehingga tona warna halus berubah menjadi tompokan warna kasar" },
+          { id: "a", text: "Hanya 16 warna tinggal, maka tona halus menjadi tompok kasar" },
           { id: "b", text: "Lebar dan tinggi imej mengecut sebanyak 20 piksel" },
           { id: "c", text: "Imej 4-bit tidak boleh dipaparkan pada skrin komputer" },
           { id: "d", text: "Pengurangan kedalaman warna menyebabkan saiz fail bertambah besar", misconception: "data-inverse-size" },
         ],
         answer: "a",
-        explanation: "Pengurangan daripada 16.7 juta warna kepada 16 warna memaksa tona berdekatan digabungkan menjadi warna rata yang kurang realistik.",
+        explanation: "4-bit hanya mewakili 2⁴ = 16 warna. Pengurangan daripada 16.7 juta warna kepada 16 warna memaksa tona berdekatan digabungkan menjadi warna rata yang kurang realistik.",
       },
       {
         id: "f1-2.2.3-q10",
@@ -479,13 +481,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Bandingkan Imej X (`400 × 300`, 8-bit) dengan Imej Y (`200 × 300`, 16-bit) yang kedua-duanya tidak dimampatkan. Bagaimanakah perbandingan saiz data pikselnya?",
         options: [
-          { id: "a", text: "SAMA BESAR (kedua-duanya menggunakan 960,000 bit = 120,000 bait)" },
+          { id: "a", text: "Kedua-duanya sama besar" },
           { id: "b", text: "Imej X lebih besar kerana mempunyai lebih banyak piksel" },
           { id: "c", text: "Imej Y lebih besar kerana 16-bit melebihi 8-bit" },
           { id: "d", text: "Tidak dapat dibandingkan tanpa mengetahui nilai dpi" },
         ],
         answer: "a",
-        explanation: "X: 120,000 piksel × 1 bait = 120,000 bait. Y: 60,000 piksel × 2 bait = 120,000 bait. Separuh bilangan piksel digandakan dengan dua kali kedalaman bit menghasilkan saiz yang sama!",
+        explanation: "X: 120,000 piksel × 1 bait = 120,000 bait. Y: 60,000 piksel × 2 bait = 120,000 bait (kedua-duanya 960,000 bit). Separuh bilangan piksel digandakan dengan dua kali kedalaman bit menghasilkan saiz yang sama!",
       },
       {
         id: "f1-2.2.3-q12",
@@ -503,17 +505,17 @@ export const checkpoints: Checkpoint[] = [
     id: "f1-2.2.4",
     code: "2.2.4",
     title: "Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit",
-    titleMs: "Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit depth)",
+    titleMs: "Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate)",
     game: "trace-predict",
     objective:
-      "Mengira kadar bit audio (`Kadar sampel × Kedalaman bit × Saluran`) serta saiz fail audio tidak dimampatkan dan meramal kesan perubahan atributnya.",
+      "Mengira kadar kedalaman bit audio (`Kadar sampel × Kedalaman bit × Saluran`) serta saiz fail audio tidak dimampatkan dan meramal kesan perubahan atributnya.",
     draw: 10,
     items: [
       {
         id: "f1-2.2.4-q01",
         kind: "mcq",
         skill: "recall",
-        prompt: "Rumus manakah dalam buku teks yang digunakan untuk mengira kadar bit (bps) sesuatu fail audio digital?",
+        prompt: "Rumus manakah dalam buku teks yang digunakan untuk mengira kadar kedalaman bit (bit rate, dalam bps) sesuatu fail audio digital?",
         options: [
           { id: "a", text: "Kadar sampel (Hz) × Kedalaman bit (bit) × Saluran" },
           { id: "b", text: "Kadar sampel (Hz) + Kedalaman bit (bit) + Saluran" },
@@ -521,7 +523,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Kadar sampel (Hz) ÷ Kedalaman bit (bit)", misconception: "data-direction-inverted" },
         ],
         answer: "a",
-        explanation: "Bab 2.2.4 (halaman 53): Kadar bit = Kadar sampel (Hz) × Kedalaman bit (bit) × Saluran.",
+        explanation: "Bab 2.2.4 (halaman 53): Kadar kedalaman bit = Kadar sampel (Hz) × Kedalaman bit (bit) × Saluran, diukur dalam bit sesaat (bps).",
       },
       {
         id: "f1-2.2.4-q02",
@@ -529,10 +531,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Satu rakaman suara mono (`1 saluran`) dirakam pada kadar sampel `8,000 Hz` dengan kedalaman bit `8-bit`. Berapakah kadar bitnya dalam unit **bps**?",
+          "Satu rakaman suara mono (`1 saluran`) dirakam pada kadar sampel `8,000 Hz` dengan kedalaman bit `8-bit`. Berapakah kadar kedalaman bitnya (bit rate) dalam unit **bps**?",
         accept: ["64000", "64,000"],
         traps: [{ answer: "128000", misconception: "data-stereo-channels" }],
-        explanation: "Kadar bit = 8,000 × 8 × 1 (mono) = 64,000 bps.",
+        explanation: "Kadar kedalaman bit = 8,000 × 8 × 1 (mono) = 64,000 bps.",
       },
       {
         id: "f1-2.2.4-q03",
@@ -540,10 +542,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Satu kesan bunyi stereo (`2 saluran`) menggunakan kadar sampel `10,000 Hz` dan kedalaman bit `16-bit`. Berapakah kadar bitnya dalam unit **bps**?",
+          "Satu kesan bunyi stereo (`2 saluran`) menggunakan kadar sampel `10,000 Hz` dan kedalaman bit `16-bit`. Berapakah kadar kedalaman bitnya (bit rate) dalam unit **bps**?",
         accept: ["320000", "320,000"],
         traps: [{ answer: "160000", misconception: "data-stereo-channels" }],
-        explanation: "Kadar bit = 10,000 × 16 × 2 (stereo) = 320,000 bps.",
+        explanation: "Kadar kedalaman bit = 10,000 × 16 × 2 (stereo) = 320,000 bps.",
       },
       {
         id: "f1-2.2.4-q04",
@@ -551,13 +553,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "trace",
         prompt: "Ramalkan apa yang berlaku apabila rakaman audio dalam Audacity ditukar daripada **Mono** kepada **Stereo** (kadar sampel, kedalaman bit dan durasi dikekalkan):",
         options: [
-          { id: "a", text: "Bilangan saluran berganda daripada 1 kepada 2, maka saiz fail tidak dimampatkan menjadi DUA KALI GANDA lebih besar" },
+          { id: "a", text: "Saiz fail menjadi dua kali ganda" },
           { id: "b", text: "Saiz fail kekal sama seperti asal", misconception: "data-stereo-channels" },
           { id: "c", text: "Saiz fail mengecil kepada separuh", misconception: "data-inverse-size" },
           { id: "d", text: "Durasi lagu menjadi dua kali lebih panjang" },
         ],
         answer: "a",
-        explanation: "Audio stereo merakam dua saluran berasingan (Kiri dan Kanan), sekali gus menggandakan kadar bit dan saiz fail sebanyak 2 kali.",
+        explanation: "Bilangan saluran berganda daripada 1 kepada 2. Audio stereo merakam dua saluran berasingan (Kiri dan Kanan), sekali gus menggandakan kadar kedalaman bit dan saiz fail tidak dimampatkan sebanyak 2 kali, manakala durasinya kekal.",
       },
       {
         id: "f1-2.2.4-q05",
@@ -565,7 +567,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Satu aliran audio mempunyai kadar bit `80,000 bps` dan berdurasi `5 saat`. Berapakah saiz fail tidak dimampatkannya dalam unit **bait**? (`1 bait = 8 bit`)",
+          "Satu aliran audio mempunyai kadar kedalaman bit (bit rate) `80,000 bps` dan berdurasi `5 saat`. Berapakah saiz fail tidak dimampatkannya dalam unit **bait**? (`1 bait = 8 bit`)",
         accept: ["50000", "50,000"],
         traps: [{ answer: "400000", misconception: "data-bit-vs-byte" }],
         explanation: "Jumlah bit = 80,000 × 5 = 400,000 bit. Bahagi 8 → 50,000 bait.",
@@ -575,7 +577,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Contoh 2.13 buku teks: Audio stereo (`2 saluran`) berkualiti CD mempunyai kadar sampel `44,100 Hz` dan kedalaman bit `16-bit`. Berapakah kadar bitnya?",
+          "Contoh 2.13 buku teks: Audio stereo (`2 saluran`) berkualiti CD mempunyai kadar sampel `44,100 Hz` dan kedalaman bit `16-bit`. Berapakah kadar kedalaman bitnya (bit rate)?",
         options: [
           { id: "a", text: "1,411,200 bps" },
           { id: "b", text: "705,600 bps", misconception: "data-stereo-channels" },
@@ -591,13 +593,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Rakaman A (`22,050 Hz, 16-bit, stereo`) berbanding Rakaman B (`44,100 Hz, 8-bit, stereo`), kedua-duanya berdurasi 10 saat dalam format WAV. Bagaimanakah perbandingan saiz failnya?",
         options: [
-          { id: "a", text: "Sama saiz — separuh kadar sampel dan dua kali ganda kedalaman bit menghasilkan kadar bit yang tepat sama" },
+          { id: "a", text: "Kedua-dua rakaman sama saiz" },
           { id: "b", text: "Rakaman A dua kali ganda lebih besar" },
           { id: "c", text: "Rakaman B empat kali ganda lebih besar" },
           { id: "d", text: "Rakaman B lebih kecil kerana 8-bit kurang daripada 16-bit" },
         ],
         answer: "a",
-        explanation: "A: 22,050 × 16 × 2 = 705,600 bps. B: 44,100 × 8 × 2 = 705,600 bps. Kadar bit yang sama didarab 10 saat menghasilkan saiz yang sama!",
+        explanation: "Rakaman A: 22,050 × 16 × 2 = 705,600 bps. Rakaman B: 44,100 × 8 × 2 = 705,600 bps. Separuh kadar sampel dan dua kali ganda kedalaman bit menghasilkan kadar kedalaman bit yang sama, maka selepas didarab 10 saat saiz failnya juga sama!",
       },
       {
         id: "f1-2.2.4-q08",
@@ -605,13 +607,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah peningkatan kedalaman bit audio daripada 8-bit kepada 16-bit menghasilkan kualiti bunyi yang lebih baik?",
         options: [
-          { id: "a", text: "Setiap sampel amplitud bunyi diwakili dengan kejituan lebih halus (65,536 aras berbanding 256 aras) lalu mengurangkan hingar" },
-          { id: "b", text: "Suara penyanyi menjadi dua kali lebih laju" },
-          { id: "c", text: "Saiz fail menjadi lebih kecil dan ringan", misconception: "data-inverse-size" },
-          { id: "d", text: "Bilangan piksel warna bertambah", misconception: "data-unit-mismatch" },
+          { id: "a", text: "Setiap sampel direkod dengan 65,536 aras berbanding 256 aras" },
+          { id: "b", text: "Kadar sampel turut berganda, maka lebih banyak sampel dirakam sesaat" },
+          { id: "c", text: "Saiz fail menjadi lebih kecil, maka bunyi dimainkan dengan lebih lancar", misconception: "data-inverse-size" },
+          { id: "d", text: "Bilangan piksel warna dalam gelombang bunyi bertambah", misconception: "data-unit-mismatch" },
         ],
         answer: "a",
-        explanation: "Lebih banyak bit setiap sampel membolehkan perbezaan gelombang bunyi dirakam dengan lebih tepat mendekati gelombang audio asal.",
+        explanation: "16-bit memberi 2¹⁶ = 65,536 aras amplitud berbanding 2⁸ = 256 aras bagi 8-bit. Lebih banyak bit setiap sampel membolehkan gelombang bunyi dirakam dengan kejituan lebih halus mendekati gelombang asal, lalu mengurangkan hingar. Kadar sampel tidak berubah, manakala saiz fail menjadi lebih besar.",
       },
       {
         id: "f1-2.2.4-q09",
@@ -648,9 +650,9 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Apakah maksud huruf `L` dan `R` pada paparan gelombang audio stereo dalam perisian Audacity (Rajah 2.14)?",
         options: [
           { id: "a", text: "Saluran audio Left (Kiri) dan Right (Kanan)" },
-          { id: "b", text: "Aras bunyi Kuat dan Perlahan" },
-          { id: "c", text: "Format Mampat dan Mentah", misconception: "data-compression-confusion" },
-          { id: "d", text: "Lebar dan Resolusi", misconception: "data-unit-mismatch" },
+          { id: "b", text: "Aras bunyi Loud (Kuat) dan Rendah (Perlahan)" },
+          { id: "c", text: "Format Lossy (Mampat) dan Raw (Mentah)", misconception: "data-compression-confusion" },
+          { id: "d", text: "Panjang (Length) dan Resolusi (Resolution)", misconception: "data-unit-mismatch" },
         ],
         answer: "a",
         explanation: "Rajah 2.14 dalam buku teks melabelkan saluran stereo sebagai L: Kiri (Left) dan R: Kanan (Right).",
@@ -683,13 +685,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Tiga daripada pilihan berikut ialah format fail imej digital. Manakah satu yang BERBEZA (merupakan format fail audio)?",
         options: [
-          { id: "a", text: "WAV (Waveform Audio File Format)" },
+          { id: "a", text: "WAV" },
           { id: "b", text: "TIFF" },
           { id: "c", text: "BMP" },
           { id: "d", text: "GIF" },
         ],
         answer: "a",
-        explanation: "WAV ialah format fail audio digital, manakala TIFF, BMP dan GIF ialah format fail imej digital.",
+        explanation: "WAV (Waveform Audio File Format) ialah format fail audio digital, manakala TIFF, BMP dan GIF ialah format fail imej digital.",
       },
       {
         id: "f1-2.2.5-q02",
@@ -697,13 +699,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Antara `WAV`, `MP3` dan `MIDI`, mengapakah saiz fail `MIDI (.mid)` SANGAT KECIL (hanya beberapa kilobait) dan TIDAK BOLEH merakam nyanyian suara manusia?",
         options: [
-          { id: "a", text: "MIDI hanya menyimpan arahan nota muzik (pic, durasi, jenis alat muzik) dan bukannya rakaman gelombang bunyi sebenar" },
+          { id: "a", text: "MIDI menyimpan arahan nota muzik, bukan gelombang bunyi sebenar" },
           { id: "b", text: "MIDI memampatkan suara vokal 1,000 kali lebih kuat daripada MP3", misconception: "data-compression-confusion" },
           { id: "c", text: "MIDI hanya merakam saluran sebelah kiri sahaja", misconception: "data-stereo-channels" },
           { id: "d", text: "MIDI ialah format rakaman vokal studio tidak dimampatkan", misconception: "data-compression-confusion" },
         ],
         answer: "a",
-        explanation: "MIDI menyimpan kod arahan nota muzik untuk dimainkan oleh kad bunyi atau alat muzik elektronik, bukannya sampel gelombang suara manusia.",
+        explanation: "MIDI menyimpan kod arahan nota muzik (pic, durasi, jenis alat muzik) untuk dimainkan oleh kad bunyi atau alat muzik elektronik, bukannya sampel gelombang suara manusia.",
       },
       {
         id: "f1-2.2.5-q03",
@@ -711,13 +713,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Sebuah muzik instrumental piano berdurasi 3 minit disimpan dalam format `.wav`, `.mp3` dan `.mid`. Susun saiz failnya daripada PALING BESAR kepada PALING KECIL.",
         options: [
-          { id: "a", text: "WAV (paling besar, ~30 MB) → MP3 (~3 MB) → MIDI (paling kecil, beberapa KB)" },
-          { id: "b", text: "MP3 (paling besar) → WAV → MIDI (paling kecil)", misconception: "data-compression-confusion" },
-          { id: "c", text: "MIDI (paling besar) → WAV → MP3 (paling kecil)", misconception: "data-compression-confusion" },
+          { id: "a", text: "WAV → MP3 → MIDI" },
+          { id: "b", text: "MP3 → WAV → MIDI", misconception: "data-compression-confusion" },
+          { id: "c", text: "MIDI → WAV → MP3", misconception: "data-compression-confusion" },
           { id: "d", text: "WAV → MIDI → MP3" },
         ],
         answer: "a",
-        explanation: "WAV yang tidak dimampatkan paling besar (~10 MB seminit), MP3 yang dimampatkan sekitar ~1 MB seminit, manakala MIDI hanya bersaiz beberapa kilobait.",
+        explanation: "WAV yang tidak dimampatkan paling besar (~10 MB seminit, ~30 MB bagi 3 minit), MP3 yang dimampatkan sekitar ~1 MB seminit (~3 MB), manakala MIDI paling kecil, hanya beberapa kilobait.",
       },
       {
         id: "f1-2.2.5-q04",
@@ -781,13 +783,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Mengikut Jadual 2.15 buku teks, sebuah lagu MP3 berdurasi 3 minit bersaiz kira-kira `3 MB`. Anggaran berapakah bilangan lagu MP3 tersebut yang dapat dimuatkan dalam storan `1 GB`?",
         options: [
-          { id: "a", text: "Hampir 300–340 buah lagu (1,024 MB ÷ 3 MB)" },
-          { id: "b", text: "Kira-kira 3 buah lagu sahaja", misconception: "data-direction-inverted" },
-          { id: "c", text: "Kira-kira 30,000 buah lagu", misconception: "data-1000-vs-1024" },
+          { id: "a", text: "Hampir 300–340 buah lagu" },
+          { id: "b", text: "Kira-kira 3,072 buah lagu", misconception: "data-direction-inverted" },
+          { id: "c", text: "Kira-kira 42 buah lagu", misconception: "data-bit-vs-byte" },
           { id: "d", text: "Hanya 1 buah lagu" },
         ],
         answer: "a",
-        explanation: "Jadual 2.15 dalam buku teks menyatakan bahawa storan 1 GB (1,024 MB) boleh memuatkan hampir 300 buah lagu MP3 bersaiz 3 MB.",
+        explanation: "1 GB = 1,024 MB, maka 1,024 MB ÷ 3 MB ≈ 341 buah lagu. Jadual 2.15 dalam buku teks menyatakan bahawa storan 1 GB boleh memuatkan hampir 300 buah lagu MP3 bersaiz 3 MB. Mendarab (1,024 × 3 = 3,072) menterbalikkan arah penukaran, manakala membahagi dengan 8 lagi (≈ 42) mencampuradukkan bit dengan bait.",
       },
       {
         id: "f1-2.2.5-q09",
@@ -809,13 +811,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah penukaran semula fail `.mp3` kepada format `.wav` TIDAK mengembalikan kualiti asal studio yang telah hilang?",
         options: [
-          { id: "a", text: "Data bunyi yang telah dibuang semasa pemampatan MP3 kekal hilang; menukarnya kepada WAV hanya membesarkan saiz fail tanpa memulihkan butiran asal" },
+          { id: "a", text: "Data bunyi yang dibuang semasa mampatan MP3 telah hilang kekal" },
           { id: "b", text: "Kualiti asal format WAV lebih rendah daripada MP3", misconception: "data-compression-confusion" },
           { id: "c", text: "Perisian Audacity memadamkan satu saluran stereo semasa mengeksport WAV" },
           { id: "d", text: "Penukaran tersebut SEBENARNYA memulihkan 100% kualiti studio asal", misconception: "data-compression-confusion" },
         ],
         answer: "a",
-        explanation: "Pemampatan MP3 bersifat sehala: sebaik sahaja sebahagian frekuensi bunyi dibuang, penyimpanan semula ke dalam WAV tidak dapat mencipta semula data yang hilang.",
+        explanation: "Pemampatan MP3 bersifat sehala: sebaik sahaja sebahagian frekuensi bunyi dibuang, penyimpanan semula ke dalam WAV tidak dapat mencipta semula data yang hilang. Penukaran itu hanya membesarkan saiz fail tanpa memulihkan butiran asal.",
       },
       {
         id: "f1-2.2.5-q11",
@@ -878,7 +880,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Susun lima saiz fail berikut daripada PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "400 bit (50 bait)" },
+          { id: "s1", text: "400 bit" },
           { id: "s2", text: "500 bait" },
           { id: "s3", text: "100 KB" },
           { id: "s4", text: "50 MB" },
@@ -892,13 +894,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Perhatikan nilai angka DAN unitnya! Susun saiz storan berikut daripada PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "2,048 bait (= 2 KB)" },
-          { id: "s2", text: "512 KB (= 0.5 MB)" },
+          { id: "s1", text: "2,048 bait" },
+          { id: "s2", text: "512 KB" },
           { id: "s3", text: "3 MB" },
-          { id: "s4", text: "1,500 MB (~1.46 GB)" },
-          { id: "s5", text: "1 TB (= 1,024 GB)" },
+          { id: "s4", text: "1,500 MB" },
+          { id: "s5", text: "1 TB" },
         ],
-        explanation: "Tukarkan kepada unit setara sebelum membandingkan angka: 2 KB < 512 KB < 3 MB < 1,500 MB < 1 TB.",
+        explanation: "Tukarkan kepada unit setara sebelum membandingkan angka: 2,048 bait = 2 KB < 512 KB (0.5 MB) < 3 MB < 1,500 MB (~1.46 GB) < 1 TB (1,024 GB).",
       },
       {
         id: "f1-2.2.6-q04",
@@ -948,7 +950,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Susun langkah penukaran bagi menukar jumlah saiz audio daripada unit `bit` kepada unit `megabait (MB)`.",
         steps: [
-          { id: "s1", text: "Mulakan dengan jumlah saiz audio dalam unit bit (Kadar bit × Masa)" },
+          { id: "s1", text: "Mulakan dengan jumlah saiz audio dalam unit bit (Kadar kedalaman bit × Masa)" },
           { id: "s2", text: "Bahagikan dengan 8 untuk menukar bit → bait" },
           { id: "s3", text: "Bahagikan dengan 1,024 untuk menukar bait → kilobait (KB)" },
           { id: "s4", text: "Bahagikan sekali lagi dengan 1,024 untuk menukar kilobait → megabait (MB)" },
@@ -975,12 +977,12 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Susun empat fail media berikut daripada PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "Nota teks 16,384 bit (= 2 KB)" },
-          { id: "s2", text: "Nada dering MIDI 45 KB" },
-          { id: "s3", text: "Lagu MP3 4 MB" },
-          { id: "s4", text: "Rakaman studio WAV 40,960 KB (= 40 MB)" },
+          { id: "s1", text: "Nada dering MIDI 16,384 bit" },
+          { id: "s2", text: "Nota teks 45 KB" },
+          { id: "s3", text: "Klip WAV pendek 4 MB" },
+          { id: "s4", text: "Audio siar MP3 40,960 KB" },
         ],
-        explanation: "16,384 bit = 2,048 bait = 2 KB < 45 KB < 4 MB < 40,960 KB (40 MB).",
+        explanation: "Tukarkan dahulu: 16,384 bit ÷ 8 = 2,048 bait = 2 KB < 45 KB < 4 MB < 40,960 KB ÷ 1,024 = 40 MB. Bandingkan saiz sebenar, bukan jenis fail.",
       },
       {
         id: "f1-2.2.6-q10",
@@ -988,7 +990,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Sebuah folder mengandungi empat klip video yang setiap satunya bersaiz `512 MB`. Berapakah jumlah saiz folder tersebut dalam unit `gigabait (GB)`?",
         options: [
-          { id: "a", text: "2 GB (4 × 512 MB = 2,048 MB = 2 GB)" },
+          { id: "a", text: "2 GB" },
           { id: "b", text: "2.048 GB", misconception: "data-1000-vs-1024" },
           { id: "c", text: "4 GB" },
           { id: "d", text: "0.5 GB", misconception: "data-direction-inverted" },
@@ -1063,12 +1065,12 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt: "Pintu Studio 4 — Susun saiz storan berikut daripada PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "8,192 bit (= 1 KB)" },
+          { id: "s1", text: "8,192 bit" },
           { id: "s2", text: "500 KB" },
-          { id: "s3", text: "2,048 KB (= 2 MB)" },
-          { id: "s4", text: "1 GB (= 1,024 MB)" },
+          { id: "s3", text: "2,048 KB" },
+          { id: "s4", text: "1 GB" },
         ],
-        explanation: "8,192 bit = 1,024 bait = 1 KB < 500 KB < 2,048 KB (2 MB) < 1 GB.",
+        explanation: "8,192 bit = 1,024 bait = 1 KB < 500 KB < 2,048 KB (2 MB) < 1 GB (1,024 MB).",
       },
       {
         id: "f1-2.2-q05",
@@ -1089,13 +1091,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Pintu Studio 6 — Seorang murid mempunyai baki ruang `16 MB` pada pemacu pena. Berapakah keping gambar bersaiz `512 KB` setiap satu yang dapat disimpan?",
         options: [
-          { id: "a", text: "32 keping gambar (16 × 1,024 KB ÷ 512 KB)" },
-          { id: "b", text: "31 keping gambar (mengira 16,000 ÷ 512)", misconception: "data-1000-vs-1024" },
+          { id: "a", text: "32 keping gambar" },
+          { id: "b", text: "31 keping gambar", misconception: "data-1000-vs-1024" },
           { id: "c", text: "3 keping gambar", misconception: "data-direction-inverted" },
           { id: "d", text: "256 keping gambar", misconception: "data-bit-vs-byte" },
         ],
         answer: "a",
-        explanation: "16 MB = 16 × 1,024 = 16,384 KB. 16,384 ÷ 512 = tepat 32 keping gambar.",
+        explanation: "16 MB = 16 × 1,024 = 16,384 KB. 16,384 ÷ 512 = tepat 32 keping gambar. Jawapan 31 terhasil jika 16 MB dianggap 16,000 KB (16,000 ÷ 512 ≈ 31).",
       },
       {
         id: "f1-2.2-q07",
@@ -1117,7 +1119,7 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Pintu Studio 8 — Tekan baris yang mengandungi kesilapan dalam pengiraan saiz fail audio murid ini:",
         lines: [
           "Diberi: 20,000 Hz, 16-bit, stereo (2 saluran), durasi 8 saat",
-          "Langkah 1: Kadar bit = 20,000 × 16 × 2 = 640,000 bps",
+          "Langkah 1: Kadar kedalaman bit = 20,000 × 16 × 2 = 640,000 bps",
           "Langkah 2: Jumlah bit = 640,000 × 8 saat = 5,120,000 bit",
           "Langkah 3: Tukar bit kepada bait = 5,120,000 × 8 = 40,960,000 bait",
         ],

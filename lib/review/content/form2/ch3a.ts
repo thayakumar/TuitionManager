@@ -7,7 +7,8 @@ export const misconceptions: Record<string, string> = {
   "mc-f2-31-perbandingan": "Mengelirukan operator perbandingan (==, !=, >=, <=) dengan operator umpukan (=) — Murid menggunakan '=' untuk membandingkan dua nilai, atau terkeliru antara '<' dengan '<=' serta '>' dengan '>=' apabila kedua-dua operan mempunyai nilai yang sama.",
   "mc-f2-31-logik": "Tersalah menilai jadual kebenaran operator logik and, or dan not — Murid menyangka 'and' bernilai True apabila salah satu operan True, menyangka 'or' memerlukan kedua-dua operan True, atau gagal menyongsangkan keputusan dengan 'not'.",
   "mc-f2-31-ralat-kod": "Mengelirukan ralat sintaks, ralat masa larian dan ralat logik pada segmen kod — Murid gagal membezakan kesalahan ejaan sintaks (seperti printf atau tertinggal koma), ralat masa larian (pembahagian sifar atau gabung str + int), dan ralat logik (rumus salah tetapi kod berjaya dilaksanakan).",
-  "mc-f2-31-operator-math": "Keliru fungsi operator modulus (%), eksponen (**) dan floor division (//) — Murid mengelirukan baki pembahagian (%) dengan hasil bahagi bulat (//), atau mendarab dengan 2 apabila melihat operator kuasa (** 2)."
+  "mc-f2-31-operator-math": "Keliru fungsi operator modulus (%), eksponen (**) dan floor division (//) — Murid mengelirukan baki pembahagian (%) dengan hasil bahagi bulat (//), atau mendarab dengan 2 apabila melihat operator kuasa (** 2).",
+  "mc-f2-31-nilai-perantaraan": "Melaporkan nilai perantaraan sebagai output akhir: murid berhenti pada langkah pengiraan pertengahan (seperti amaun diskaun) dan tidak menjejak pernyataan seterusnya sehingga nilai yang benar-benar dicetak."
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -460,7 +461,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "b",
-            "text": "Double / Float (float)"
+            "text": "Double / Float"
           },
           {
             "id": "c",
@@ -469,7 +470,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "d",
-            "text": "Char",
+            "text": "Char (aksara)",
             "misconception": "mc-f2-31-jenis-data"
           }
         ],
@@ -681,7 +682,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Jenis data",
+            "text": "Jenis data bagi nilai Daniel",
             "misconception": "mc-f2-31-pengecam"
           },
           {
@@ -690,12 +691,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "c",
-            "text": "Nilai pemalar",
+            "text": "Nilai pemalar yang disimpan",
             "misconception": "mc-f2-31-pengecam"
           },
           {
             "id": "d",
-            "text": "Fungsi output",
+            "text": "Fungsi penukaran rentetan",
             "misconception": "mc-f2-31-pengecam"
           }
         ],
@@ -869,10 +870,6 @@ export const checkpoints: Checkpoint[] = [
         "placeholder": "Taip nama fungsi...",
         "traps": [
           {
-            "answer": "input()",
-            "misconception": "mc-f2-31-io-jenis"
-          },
-          {
             "answer": "print",
             "misconception": "mc-f2-31-io-jenis"
           },
@@ -881,7 +878,7 @@ export const checkpoints: Checkpoint[] = [
             "misconception": "mc-f2-31-ralat-kod"
           }
         ],
-        "explanation": "Fungsi input() digunakan dalam Python untuk membaca input pengguna melalui papan kekunci."
+        "explanation": "Fungsi `input` digunakan dalam Python untuk membaca input pengguna melalui papan kekunci. Tanda kurung sudah tersedia dalam kod, maka taip nama fungsinya sahaja."
       },
       {
         "id": "f2-3.1.3-i-q02",
@@ -1008,7 +1005,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Menjadi perantaraan komunikasi supaya mesej yang diterima dan dipaparkan dapat difahami oleh pengguna dan komputer"
+            "text": "Menjadi perantara komunikasi antara pengguna dengan komputer"
           },
           {
             "id": "b",
@@ -1099,7 +1096,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "s2",
-            "text": "tahun_lahir = int(input(\"Masukkan tahun lahir: \"))"
+            "text": "tahun_lahir = int(input(nama + \", masukkan tahun lahir: \"))"
           },
           {
             "id": "s3",
@@ -1111,7 +1108,7 @@ export const checkpoints: Checkpoint[] = [
           }
         ],
         "misconception": "mc-f2-31-io-jenis",
-        "explanation": "Atur cara membaca input nama dan tahun_lahir (ditukar kepada int), mengira umur, dan akhirnya memaparkan output menggunakan print()."
+        "explanation": "`nama` mesti dibaca dahulu kerana gesaan tahun lahir menggunakan pemboleh ubah `nama`. Seterusnya `tahun_lahir` dibaca dan ditukar kepada int, umur dikira, dan akhirnya output dipaparkan menggunakan print()."
       },
       {
         "id": "f2-3.1.3-i-q11",
@@ -1136,8 +1133,9 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(\"Luas segi empat tepat ialah\", luas, \"cm persegi\")"
           }
         ],
+        "altOrders": [["s2", "s1", "s3", "s4"]],
         "misconception": "mc-f2-31-io-jenis",
-        "explanation": "Kedua-dua input panjang dan lebar perlu diterima dan ditukar kepada float sebelum pendaraban luas dan cetakan output dilakukan."
+        "explanation": "Kedua-dua input panjang dan lebar (dalam mana-mana urutan) perlu diterima dan ditukar kepada float sebelum pendaraban luas dan cetakan output dilakukan."
       }
     ]
   },
@@ -1246,7 +1244,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.1.3-ii-q06",
         "kind": "input",
-        "skill": "trace",
+        "skill": "apply",
         "prompt": "Lengkapkan operator perbandingan untuk menyemak sama ada pemboleh ubah `baki` sama dengan sifar:\n\n`baki ____ 0`",
         "accept": [
           "=="
@@ -1323,7 +1321,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "b",
-            "text": "Boolean (nilai logik True atau False)"
+            "text": "Boolean"
           },
           {
             "id": "c",
@@ -1376,7 +1374,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Beliau menggunakan operator umpukan `=` dan bukannya operator perbandingan `==`"
+            "text": "Beliau menulis operator umpukan `=`, bukannya `==`"
           },
           {
             "id": "b",
@@ -1395,7 +1393,7 @@ export const checkpoints: Checkpoint[] = [
           }
         ],
         "answer": "a",
-        "explanation": "Untuk menyemak kesamaan dalam pernyataan bersyarat, simbol `==` wajib digunakan dan bukannya `=`."
+        "explanation": "`=` ialah operator umpukan. Untuk menyemak kesamaan dalam pernyataan bersyarat, operator perbandingan `==` wajib digunakan: `if markah == 100:`."
       },
       {
         "id": "f2-3.1.3-ii-q12",
@@ -1646,7 +1644,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.1.3-iii-q11",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Tiket diskaun diberikan pada hari Sabtu ATAU Ahad. Jika `hari = \"Ahad\"`, apakah nilai bagi `hari == \"Sabtu\" or hari == \"Ahad\"`?",
         "options": [
           {
@@ -1675,7 +1673,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.1.3-iii-q12",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Apakah output bagi `print((10 > 7) and not (4 == 9))`?",
         "options": [
           {
@@ -1733,7 +1731,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1.4-q02",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Klik baris yang mengandungi **ralat sintaks** kerana tersilap menggunakan kata kunci daripada bahasa pengaturcaraan lain (bukan Python).",
+        "prompt": "Klik baris yang mengandungi **ralat sintaks** kerana tersilap menggunakan nama fungsi output daripada bahasa pengaturcaraan lain (bukan Python).",
         "lines": [
           "harga = 12.50",
           "kuantiti = 3",
@@ -1744,7 +1742,7 @@ export const checkpoints: Checkpoint[] = [
         "lineTraps": {
           "0": "mc-f2-31-jenis-data"
         },
-        "explanation": "`printf` ialah sintaks bahasa C, bukannya Python. Dalam Python, fungsi output yang sah ialah `print(...)`."
+        "explanation": "`printf` ialah nama fungsi output bahasa C, bukannya Python. Mengikut pengelasan buku teks, nama fungsi atau kata kunci yang salah eja atau dipinjam daripada bahasa lain ialah ralat sintaks. Fungsi output Python yang sah ialah `print(...)`."
       },
       {
         "id": "f2-3.1.4-q03",
@@ -1845,7 +1843,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "b",
-            "text": "Melaksanakan operasi pembahagian dengan sifar atau menggunakan pemboleh ubah yang belum ditakrifkan"
+            "text": "Membahagikan jumlah dengan pemboleh ubah yang bernilai sifar"
           },
           {
             "id": "c",
@@ -1854,12 +1852,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "d",
-            "text": "Mengeja kata kunci `print` sebagai `prnt` pada sintaks",
+            "text": "Tertinggal tanda titik bertindih `:` selepas syarat `if`",
             "misconception": "mc-f2-31-ralat-kod"
           }
         ],
         "answer": "b",
-        "explanation": "Pembahagian dengan sifar, operasi antara jenis data tidak serasi, dan pemboleh ubah belum ditakrifkan menyebabkan pelaksanaan terhenti secara tiba-tiba (ralat masa larian)."
+        "explanation": "Pembahagian dengan sifar, operasi antara jenis data tidak serasi dan pemboleh ubah yang belum ditakrifkan menghentikan pelaksanaan secara tiba-tiba (ralat masa larian). Tertinggal kurungan penutup atau titik bertindih ialah ralat sintaks, manakala formula yang salah ialah ralat logik."
       },
       {
         "id": "f2-3.1.4-q09",
@@ -1898,21 +1896,21 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Teknik semakan meja dan teknik langkah demi langkah (step through)"
+            "text": "Teknik semakan meja dan teknik langkah demi langkah"
           },
           {
             "id": "b",
-            "text": "Teknik mampatan fail dan teknik penyulitan",
+            "text": "Teknik mampatan fail dan teknik penyulitan data",
             "misconception": "mc-f2-31-ralat-kod"
           },
           {
             "id": "c",
-            "text": "Teknik penukaran asas 8 dan asas 16",
+            "text": "Teknik penukaran asas 8 dan teknik penukaran asas 16",
             "misconception": "mc-f2-31-ralat-kod"
           },
           {
             "id": "d",
-            "text": "Teknik cantuman rentetan dan bundaran",
+            "text": "Teknik cantuman rentetan dan teknik bundaran nombor",
             "misconception": "mc-f2-31-jenis-data"
           }
         ],
@@ -2088,7 +2086,7 @@ export const checkpoints: Checkpoint[] = [
         "traps": [
           {
             "answer": "20",
-            "misconception": "mc-f2-31-ralat-kod"
+            "misconception": "mc-f2-31-nilai-perantaraan"
           },
           {
             "answer": "60.0",
@@ -2213,7 +2211,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1.5-q11",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Formula Indeks Jisim Badan (BMI) ialah $\\text{berat} \\div \\text{tinggi}^2$. Baris kod Python manakah yang menulis formula ini dengan betul?",
+        "prompt": "Formula Indeks Jisim Badan (BMI) ialah berat ÷ tinggi². Baris kod Python manakah yang menulis formula ini dengan betul?",
         "options": [
           {
             "id": "a",
@@ -2241,7 +2239,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.1.5-q12",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Apakah hasil bagi ungkapan `17 // 5 + 17 % 5`?",
         "options": [
           {
@@ -2377,14 +2375,15 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(\"Luas bulatan ialah\", round(luas, 2), \"m persegi\")"
           }
         ],
+        "altOrders": [["s2", "s1", "s3", "s4"]],
         "misconception": "mc-f2-31-io-jenis",
-        "explanation": "Tetapkan pemalar `pi`, baca dan tukar `jejari` kepada `float`, kira `luas = pi * (jejari ** 2)`, kemudian paparkan hasil bundaran `round(luas, 2)`."
+        "explanation": "Tetapkan pemalar `pi` dan baca `jejari` sebagai `float` (kedua-dua baris ini boleh ditukar tempat), kira `luas = pi * (jejari ** 2)`, kemudian paparkan hasil bundaran `round(luas, 2)`."
       },
       {
         "id": "f2-3.1-b03",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Pintu 3 — Klik baris yang menyebabkan **ralat masa larian** apabila pengguna menaip `25.00`.",
+        "prompt": "Pintu 3 — Klik baris yang menyebabkan **ralat masa larian** sebaik sahaja atur cara dilaksanakan.",
         "lines": [
           "DISKAUN_TETAP = 5.00",
           "harga_barang = input(float(\"Masukkan harga: RM \"))",
@@ -2395,7 +2394,7 @@ export const checkpoints: Checkpoint[] = [
         "lineTraps": {
           "2": "mc-f2-31-ralat-kod"
         },
-        "explanation": "`float(\"Masukkan harga: RM \")` cuba menukar teks gesaan kepada nombor perpuluhan dan mencetuskan `ValueError`. Susunan yang betul ialah `float(input(\"Masukkan harga: RM \"))`."
+        "explanation": "`float(\"Masukkan harga: RM \")` cuba menukar teks gesaan kepada nombor perpuluhan dan mencetuskan `ValueError` sebelum pengguna sempat menaip apa-apa. Susunan yang betul ialah `float(input(\"Masukkan harga: RM \"))`."
       },
       {
         "id": "f2-3.1-b04",

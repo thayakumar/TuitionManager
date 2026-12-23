@@ -37,6 +37,16 @@ export const misconceptions: Record<string, string> = {
     "Menganggap indeks tatasusunan JavaScript bermula daripada 1 dan bukannya 0, atau mengakses indeks yang sama dengan nilai .length (di luar julat 0 hingga length - 1).",
   "mc-f5-3a-onclick-syntax":
     "Terlupa menyertakan tanda kurungan () apabila memanggil subatur cara dalam peristiwa onclick atau menggunakan nama atribut HTML yang salah.",
+  "mc-f5-3a-index-vs-value":
+    "Keliru antara indeks (kedudukan) unsur tatasusunan dengan nilai yang disimpan pada indeks tersebut.",
+  "mc-f5-3a-mean-no-divide":
+    "Terlupa membahagikan jumlah dengan bilangan unsur semasa mengira nilai purata (mean), lalu memaparkan jumlah sebagai purata.",
+  "mc-f5-3a-discount-calc":
+    "Tersilap mengira harga selepas diskaun peratus, contohnya memaparkan nilai diskaun sahaja atau menolak nombor peratus terus daripada harga.",
+  "mc-f5-3a-modulus-even-odd":
+    "Tersilap mentafsir syarat modulus n % 2 == 0, contohnya mengira nombor ganjil dan bukannya nombor genap atau mengira setiap ulangan gelung.",
+  "mc-f5-3c-popup-boxes":
+    "Menukar fungsi tiga kotak popup JavaScript: window.alert() (peringatan sahaja), window.confirm() (memulangkan true/false bagi OK/Cancel) dan window.prompt() (meminta input teks).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -141,7 +151,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c5",
-            text: "Memeriksa sama ada medan borang dalam talian dibiarkan kosong oleh pengguna",
+            text: "Memeriksa medan borang yang dibiarkan kosong serta-merta pada pelayar sebelum borang dihantar",
             bucket: "klien",
           },
           {
@@ -242,7 +252,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Dalam elemen HTML `<a href=\"www.google.com\">Pautan</a>`, serta komponen seni bina pelanggan/pelayan, asingkan item berikut kepada kategorinya.",
+          "Asingkan komponen seni bina pelanggan/pelayan berikut kepada kategorinya.",
         buckets: [
           { id: "klien", label: "Komponen / Konsep Sebelah Klien" },
           { id: "pelayan", label: "Komponen Sebelah Pelayan & Pangkalan Data" },
@@ -299,11 +309,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana kod diproses terus oleh pelayar web pada komputer klien tanpa melibatkan komputer pelayan",
+            text: "Kerana kod diproses terus oleh pelayar pada komputer klien tanpa menunggu pelayan",
           },
           {
             id: "b",
-            text: "Kerana pelayan web mempunyai sambungan terus ke pangkalan data tempatan pengguna",
+            text: "Kerana pelayan web mempunyai sambungan terus ke pangkalan data tempatan di komputer pengguna",
             misconception: "mc-f5-3a-client-vs-server",
           },
           {
@@ -468,9 +478,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "Uji syarat ulang == true? Jika BENAR, kembali meminta input nombor seterusnya" },
           { id: "s6", text: "Jika PALSU, kira purata = jumlah / pembilang, paparkan purata & Tamat" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5", "s6"]],
         misconception: "mc-f5-3a-while-vs-dowhile",
         explanation:
-          "Bagi pengiraan mean secara interaktif dengan `do...while`, pemboleh ubah `pembilang` dan `jumlah` diinisialisasi kepada `0`, dikemas kini bagi setiap input, dan `purata = jumlah / pembilang` dikira selepas pengguna memilih Cancel (`ulang == false`).",
+          "Bagi pengiraan mean secara interaktif dengan `do...while`, pemboleh ubah `pembilang` dan `jumlah` diinisialisasi kepada `0`, dikemas kini bagi setiap input, dan `purata = jumlah / pembilang` dikira selepas pengguna memilih Cancel (`ulang == false`). Kemas kini `pembilang` dan `jumlah` boleh dibuat sebelum atau selepas kotak confirm kerana kedua-duanya berlaku sebelum syarat `ulang` diuji.",
       },
       {
         id: "f5-3.1.2-q05",
@@ -561,7 +572,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana jika diberi nilai awal 0, tiada berat positif yang lebih kecil daripada 0 maka nilai minimum kekal 0 secara salah",
+            text: "Kerana tiada berat positif yang kurang daripada 0, jadi nilai minimum akan kekal 0",
           },
           {
             id: "b",
@@ -570,7 +581,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Kerana 999 ialah bilangan maksimum unsur yang dibenarkan dalam gelung for",
+            text: "Kerana 999 menetapkan bilangan maksimum ulangan yang dibenarkan bagi gelung for dalam carta alir",
           },
           {
             id: "d",
@@ -580,7 +591,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Untuk mencari nilai minimum dengan syarat `berat[i] < beratPalingRingan`, nilai awal mestilah nombor yang tinggi (seperti `999`) supaya unsur pertama (`3`) terus menggantikan nilai awal tersebut.",
+          "Untuk mencari nilai minimum dengan syarat `berat[i] < beratPalingRingan`, nilai awal mestilah nombor yang tinggi (seperti `999`) supaya unsur pertama (`3`) terus menggantikan nilai awal tersebut. Jika nilai awal ialah `0`, tiada berat positif yang kurang daripada `0`, jadi jawapan kekal `0` secara salah. Nilai `999` bukan had gelung dan bukan syarat JavaScript.",
       },
       {
         id: "f5-3.1.2-q10",
@@ -591,11 +602,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Tidak sesuai bagi queue yang panjang/besar kerana kedudukan semua baki nilai dalam tatasusunan perlu digerakkan setiap kali shift() dipanggil",
+            text: "Kurang cekap bagi queue yang besar kerana semua baki unsur perlu dianjak setiap kali shift() dipanggil",
           },
           {
             id: "b",
-            text: "Fungsi shift() hanya boleh menyimpan data berjenis Boolean dan tidak menyokong String",
+            text: "Fungsi shift() hanya boleh membuang unsur berjenis Boolean dan tidak menyokong unsur berjenis String atau nombor",
           },
           {
             id: "c",
@@ -604,13 +615,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Tatasusunan perlu diisih dengan bubble sort terlebih dahulu sebelum shift() berfungsi",
+            text: "Tatasusunan perlu diisih dengan bubble sort terlebih dahulu sebelum shift() dapat membuang unsur hadapan",
             misconception: "mc-f5-3a-binary-unsorted",
           },
         ],
         answer: "a",
         explanation:
-          "Kerana queue dilaksanakan di atas tatasusunan (array), membuang unsur di hadapan dengan `shift()` memaksa semua unsur lain menganjak indeks masing-masing, yang kurang cekap bagi giliran bersaiz besar.",
+          "Kerana queue dilaksanakan di atas tatasusunan (array), membuang unsur di hadapan dengan `shift()` memaksa semua unsur lain menganjak indeks masing-masing, yang kurang cekap bagi giliran bersaiz besar. `shift()` boleh membuang unsur apa-apa jenis data, berjalan di pelayar tanpa pangkalan data, dan tidak memerlukan tatasusunan diisih.",
       },
     ],
   },
@@ -686,7 +697,7 @@ queueNama.unshift("Siti Maimunah");
 queueNama.unshift("Ramasamy");
 queueNama.unshift("Ah Chong");
 namaKeluar = queueNama.pop();`,
-        accept: ["Siti Maimunah"],
+        accept: ["Siti Maimunah", "\"Siti Maimunah\"", "'Siti Maimunah'"],
         traps: [
           { answer: "Ah Chong", misconception: "mc-f5-3a-queue-lifo" },
           { answer: "Ramasamy", misconception: "mc-f5-3a-array-one-indexed" },
@@ -709,7 +720,7 @@ var indeksTengah = Math.floor((indeksAkhir + indeksAwal) / 2);`,
         traps: [
           { answer: "3.5", misconception: "mc-f5-3a-array-one-indexed" },
           { answer: "4", misconception: "mc-f5-3a-array-one-indexed" },
-          { answer: "48", misconception: "mc-f5-3a-array-one-indexed" },
+          { answer: "48", misconception: "mc-f5-3a-index-vs-value" },
         ],
         explanation:
           "Tatasusunan `no` mempunyai 7 unsur (`no.length = 7`), maka `indeksAkhir = 7 - 1 = 6`. Nilai `Math.floor((6 + 0) / 2)` ialah `Math.floor(3)` iaitu `3` (merujuk nilai `48`).",
@@ -736,7 +747,7 @@ for (i = 0; i < bil - 1; i++) {
     namaPesakit[min] = sementara;
   }
 }`,
-        accept: ["Ah Chong"],
+        accept: ["Ah Chong", "\"Ah Chong\"", "'Ah Chong'"],
         traps: [
           { answer: "Siti Aminah", misconception: "mc-f5-3a-sort-direction" },
           { answer: "Ramasamy", misconception: "mc-f5-3a-array-one-indexed" },
@@ -761,8 +772,7 @@ var purata = jumlah / BIL_NEGERI;
 document.write(purata);`,
         accept: ["200"],
         traps: [
-          { answer: "800", misconception: "mc-f5-3a-stdlib-reinvent" },
-          { answer: "4", misconception: "mc-f5-3a-const-reassign" },
+          { answer: "800", misconception: "mc-f5-3a-mean-no-divide" },
         ],
         explanation:
           "Jumlah kes ialah `100 + 200 + 150 + 350 = 800`. Dibahagikan dengan pemalar `BIL_NEGERI` (`4`), nilai `purata` ialah `800 / 4 = 200`.",
@@ -813,26 +823,26 @@ document.write(queueNo[0]);`,
         options: [
           {
             id: "a",
-            text: "Menukarkan input rentetan (String) daripada kotak prompt kepada nilai integer supaya operasi jumlah = jumlah + no melakukan penambahan nombor",
+            text: "Menukar rentetan daripada kotak prompt kepada integer supaya jumlah + no menambah nombor",
           },
           {
             id: "b",
-            text: "Membuka tetingkap pengesahan OK dan Cancel untuk mengawal ulangan gelung",
-            misconception: "mc-f5-3a-string-concat",
+            text: "Membuka tetingkap pengesahan OK dan Cancel untuk menentukan sama ada gelung do...while diulang",
+            misconception: "mc-f5-3c-popup-boxes",
           },
           {
             id: "c",
-            text: "Menjadikan pemboleh ubah no sebagai pemalar yang tidak boleh diubah",
+            text: "Menjadikan pemboleh ubah no sebagai pemalar supaya nilainya tidak boleh diubah dalam gelung",
             misconception: "mc-f5-3a-const-reassign",
           },
           {
             id: "d",
-            text: "Mengisih nombor yang dimasukkan secara menaik secara automatik",
+            text: "Mengisih nombor yang dimasukkan secara menaik sebelum disimpan dalam no",
           },
         ],
         answer: "a",
         explanation:
-          "Kotak `prompt()` sentiasa memulangkan data berjenis `String`. Tanpa `parseInt()`, ungkapan `jumlah + no` akan menyambung teks dan bukannya menjumlahkan nilai integer.",
+          "Kotak `prompt()` sentiasa memulangkan data berjenis `String`. Tanpa `parseInt()`, ungkapan `jumlah + no` akan menyambung teks dan bukannya menjumlahkan nilai integer. Kotak OK dan Cancel ialah tugas `confirm()`, pemalar diisytiharkan dengan `const`, dan `parseInt()` tidak mengisih apa-apa.",
       },
       {
         id: "f5-3.1.3-q10",
@@ -921,11 +931,11 @@ var bayaranAkhir = hargaAsal - diskaun;
 document.write(bayaranAkhir);`,
         accept: ["60"],
         traps: [
-          { answer: "20", misconception: "mc-f5-3a-assign-vs-equal" },
-          { answer: "55", misconception: "mc-f5-3a-assign-vs-equal" },
+          { answer: "20", misconception: "mc-f5-3a-discount-calc" },
+          { answer: "55", misconception: "mc-f5-3a-discount-calc" },
         ],
         explanation:
-          "Secara jujukan baris demi baris: `diskaun = 0.25 * 80 = 20`, diikuti `bayaranAkhir = 80 - 20 = 60`.",
+          "Secara jujukan baris demi baris: `diskaun = 0.25 * 80 = 20`, diikuti `bayaranAkhir = 80 - 20 = 60`. Nilai `20` ialah diskaun sahaja, manakala `55` terhasil jika `25` ditolak terus daripada `80` dan bukannya 25% daripadanya.",
       },
       {
         id: "f5-3.1.4-q02",
@@ -1055,11 +1065,11 @@ for (var n = 1; n <= 9; n++) {
 document.write(bilGenap);`,
         accept: ["4"],
         traps: [
-          { answer: "5", misconception: "mc-f5-3a-assign-vs-equal" },
-          { answer: "9", misconception: "mc-f5-3a-assign-vs-equal" },
+          { answer: "5", misconception: "mc-f5-3a-modulus-even-odd" },
+          { answer: "9", misconception: "mc-f5-3a-modulus-even-odd" },
         ],
         explanation:
-          "Antara `1` hingga `9`, nombor yang memberikan baki `0` apabila dibahagi `2` (`n % 2 == 0`) ialah `2, 4, 6, 8` — sebanyak `4` nombor genap.",
+          "Antara `1` hingga `9`, nombor yang memberikan baki `0` apabila dibahagi `2` (`n % 2 == 0`) ialah `2, 4, 6, 8`, iaitu sebanyak `4` nombor genap. Jawapan `5` mengira nombor ganjil (`1, 3, 5, 7, 9`), manakala `9` mengira setiap ulangan gelung tanpa menguji syarat.",
       },
       {
         id: "f5-3.1.4-q08",
@@ -1132,7 +1142,7 @@ document.write(hidangan);`,
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Antara ungkapan JavaScript berikut, yang manakah menggunakan **operator hubungan** dan **operator logikal** yang betul untuk menyemak sama ada `noPelajar` **tidak sama dengan** `123`?",
+          "Antara ungkapan JavaScript berikut, yang manakah menggunakan **operator hubungan** yang betul untuk menyemak sama ada `noPelajar` **tidak sama dengan** `123`?",
         options: [
           { id: "a", text: "if (noPelajar != 123)" },
           { id: "b", text: "if (noPelajar =! 123)", misconception: "mc-f5-3a-assign-vs-equal" },
@@ -1152,7 +1162,7 @@ document.write(hidangan);`,
         options: [
           {
             id: "a",
-            text: "Membenarkan pelanggan mencuba semula kemasukan nombor PIN sehingga tiga kali jika nombor PIN yang dimasukkan tidak sah",
+            text: "Membenarkan pelanggan mencuba semula nombor PIN sehingga tiga kali jika PIN tidak sah",
           },
           {
             id: "b",
@@ -1169,7 +1179,7 @@ document.write(hidangan);`,
         ],
         answer: "a",
         explanation:
-          "Menyemak sama ada nombor PIN sah atau tidak menggunakan struktur kawalan pilihan, manakala membenarkan percubaan semula sehingga 3 kali menggunakan struktur kawalan ulangan.",
+          "Menyemak sama ada nombor PIN sah atau tidak menggunakan struktur kawalan pilihan, manakala membenarkan percubaan semula sehingga 3 kali menggunakan struktur kawalan ulangan. Memasukkan kad lalu PIN mengikut urutan tetap ialah jujukan sahaja, manakala mencetak tarikh tetap dan menolak amaun dengan satu formula tidak melibatkan pilihan atau ulangan.",
       },
     ],
   },
@@ -1270,7 +1280,7 @@ document.write(hidangan);`,
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Tiga daripada komponen berikut terkandung dalam skop takrifan *standard library* sesuatu bahasa pengaturcaraan mengikut buku teks (m/s 193). Pilih **SATU** yang **TIDAK** berkaitan.",
+          "Tiga daripada komponen berikut terkandung dalam skop takrifan *standard library* sesuatu bahasa pengaturcaraan mengikut buku teks. Pilih **SATU** yang **TIDAK** berkaitan.",
         options: [
           {
             id: "a",
@@ -1376,7 +1386,7 @@ document.write(hidangan);`,
         options: [
           {
             id: "a",
-            text: "Pengatur cara terus memperoleh hasil 12 tanpa perlu mengetahui langkah pengiraan punca kuasa dua di sebalik tabir",
+            text: "Pengatur cara memperoleh 12 tanpa perlu mengetahui langkah pengiraan punca kuasa dua",
           },
           {
             id: "b",
@@ -1396,7 +1406,7 @@ document.write(hidangan);`,
         ],
         answer: "a",
         explanation:
-          "Standard library menyembunyikan kerumitan pelaksanaan dalaman; pengatur cara hanya perlu tahu nama fungsi, input parameter, dan hasil yang dipulangkan.",
+          "Standard library menyembunyikan kerumitan pelaksanaan dalaman; pengatur cara hanya perlu tahu nama fungsi, input parameter, dan hasil yang dipulangkan. Fungsi `math.sqrt()` tidak menukar kod kepada SQL, tidak menggantikan tag `<script>`, dan tidak menjadikan pemboleh ubah sebagai pemalar.",
       },
       {
         id: "f5-3.1.5-q10",
@@ -1435,7 +1445,7 @@ document.write(hidangan);`,
           { id: "c", text: "math.pow(x, y)" },
           { id: "d", text: "math.sort(x)" },
           { id: "e", text: "Date.parse('today')", misconception: "mc-f5-3a-stdlib-reinvent" },
-          { id: "f", text: "window.open()", misconception: "mc-f5-3a-onclick-syntax" },
+          { id: "f", text: "window.open()" },
         ],
         answer: ["a", "b", "c", "d"],
         explanation:
@@ -1498,7 +1508,7 @@ document.write(hasil);`,
           { answer: "14", misconception: "mc-f5-3a-stdlib-reinvent" },
         ],
         explanation:
-          "`math.sqrt(16)` menghasilkan `4` dan `math.pow(3, 2)` menghasilkan $3^2 = 9$. Kemudian `math.add(4, 9)` memulangkan `13`.",
+          "`math.sqrt(16)` menghasilkan `4` dan `math.pow(3, 2)` menghasilkan `3² = 9`. Kemudian `math.add(4, 9)` memulangkan `13`.",
       },
       {
         id: "f5-3.1.6-q02",
@@ -1523,7 +1533,7 @@ document.write(isiPadu);`,
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Dalam Aktiviti 10 (Teorem Pythagoras $c = \\sqrt{a^2 + b^2}$), diberi `a = 120` dan `b = 160`. Apakah nilai hipotenus `c` yang dipaparkan?",
+          "Dalam Aktiviti 10 (Teorem Pythagoras `c = √(a² + b²)`), diberi `a = 120` dan `b = 160`. Apakah nilai hipotenus `c` yang dipaparkan?",
         code: `var a = 120, b = 160;
 var c = math.sqrt(math.add(math.pow(a, 2), math.pow(b, 2)));
 document.write(c);`,
@@ -1597,7 +1607,7 @@ document.write(y);`,
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Berdasarkan Soalan 4 Latihan Pengukuhan 3.1, ungkapan JavaScript manakah yang menggunakan fungsi dalam `math.js` dengan betul untuk mengira tenaga $E = M C^2$?",
+          "Berdasarkan Soalan 4 Latihan Pengukuhan 3.1, ungkapan JavaScript manakah yang menggunakan fungsi dalam `math.js` dengan betul untuk mengira tenaga `E = MC²`?",
         options: [
           { id: "a", text: "E = M * math.pow(C, 2);" },
           { id: "b", text: "E = M * math.sqrt(C, 2);", misconception: "mc-f5-3a-stdlib-reinvent" },
@@ -1606,7 +1616,7 @@ document.write(y);`,
         ],
         answer: "a",
         explanation:
-          "Dalam formula $E = MC^2$, hanya pemboleh ubah $C$ dikuasaduakan menggunakan `math.pow(C, 2)`, kemudian didarabkan dengan $M$.",
+          "Dalam formula `E = MC²`, hanya pemboleh ubah `C` dikuasaduakan menggunakan `math.pow(C, 2)`, kemudian didarabkan dengan `M`.",
       },
       {
         id: "f5-3.1.6-q08",
@@ -1616,13 +1626,13 @@ document.write(y);`,
           "Apakah fungsi `window.alert(\"Selamat Datang!\")` apabila dipanggil dalam atur cara JavaScript klien?",
         options: [
           { id: "a", text: "Memaparkan kotak mesej pop-up pemberitahuan pada tetingkap pelayar web" },
-          { id: "b", text: "Meminta pengguna menaip teks input ke dalam medan dan memulangkan rentetan", misconception: "mc-f5-3a-string-concat" },
+          { id: "b", text: "Meminta pengguna menaip teks input ke dalam medan dan memulangkan rentetan", misconception: "mc-f5-3c-popup-boxes" },
           { id: "c", text: "Menyimpan teks secara terus ke dalam fail teks di komputer pelayan", misconception: "mc-f5-3a-client-vs-server" },
           { id: "d", text: "Menukar tajuk dokumen di dalam tag <title> secara kekal" },
         ],
         answer: "a",
         explanation:
-          "`window.alert()` memaparkan kotak dialog pop-up dengan mesej pemberitahuan dan butang OK kepada pengguna pelayar.",
+          "`window.alert()` memaparkan kotak dialog pop-up dengan mesej pemberitahuan dan butang OK kepada pengguna pelayar. Meminta input teks ialah tugas `window.prompt()`, manakala JavaScript klien tidak menulis fail di pelayan dan `alert()` tidak mengubah tag `<title>`.",
       },
       {
         id: "f5-3.1.6-q09",
@@ -2139,7 +2149,7 @@ for (var i = 0; i < no.length; i++) {
         accept: ["3"],
         traps: [
           { answer: "4", misconception: "mc-f5-3a-array-one-indexed" },
-          { answer: "12", misconception: "mc-f5-3a-array-one-indexed" },
+          { answer: "12", misconception: "mc-f5-3a-index-vs-value" },
         ],
         explanation:
           "Unsur `12` merupakan unsur ke-4 dalam senarai tetapi berada pada indeks `3` kerana indeks tatasusunan bermula daripada `0` (`0:5, 1:-1, 2:4, 3:12`).",
@@ -2154,7 +2164,7 @@ for (var i = 0; i < no.length; i++) {
         accept: ["6"],
         traps: [
           { answer: "7", misconception: "mc-f5-3a-array-one-indexed" },
-          { answer: "162", misconception: "mc-f5-3a-array-one-indexed" },
+          { answer: "162", misconception: "mc-f5-3a-index-vs-value" },
         ],
         explanation:
           "Bagi tatasusunan yang mempunyai `7` unsur (`tinggi.length == 7`), indeks bermula daripada `0` hingga `length - 1`, maka indeks terakhir ialah `6`.",
@@ -2200,7 +2210,7 @@ for (var i = 0; i < no.length; i++) {
         options: [
           {
             id: "a",
-            text: "Menggunakan <= menyebabkan gelung mencapai no[3] yang bernilai undefined kerana indeks sah hanyalah 0 hingga 2",
+            text: "Syarat <= menyebabkan gelung mencapai no[3] yang bernilai undefined",
           },
           {
             id: "b",
@@ -2229,7 +2239,7 @@ for (var i = 0; i < no.length; i++) {
         options: [
           {
             id: "a",
-            text: "Supaya setiap nama negara kekal sepadan pada indeks yang sama dengan nilai suhunya selepas suhu disusun",
+            text: "Supaya setiap nama negara kekal sepadan dengan nilai suhunya selepas suhu disusun",
           },
           {
             id: "b",
@@ -2242,12 +2252,12 @@ for (var i = 0; i < no.length; i++) {
           },
           {
             id: "d",
-            text: "Untuk menggabungkan kedua-dua tatasusunan menjadi satu rentetan panjang",
+            text: "Untuk menggabungkan tatasusunan negara dan suhu menjadi satu rentetan panjang yang dipaparkan",
           },
         ],
         answer: "a",
         explanation:
-          "`negara[]` dan `suhu[]` ialah tatasusunan selari; jika kedudukan `suhu` ditukar tanpa menukar `negara` pada indeks yang sama, nilai suhu akan berpasangan dengan negara yang salah.",
+          "`negara[]` dan `suhu[]` ialah tatasusunan selari; jika kedudukan `suhu` ditukar tanpa menukar `negara` pada indeks yang sama, nilai suhu akan berpasangan dengan negara yang salah. Susunan negara mengikut suhu, bukan abjad, dan kedua-dua tatasusunan tidak digabungkan.",
       },
       {
         id: "f5-3.1.8-q12",
@@ -2262,7 +2272,7 @@ document.write(no[0] + no[1]);`,
         options: [
           {
             id: "a",
-            text: "46, kerana nilai daripada prompt() berjenis String lalu operator + menyambungkan kedua-dua rentetan",
+            text: "46, kerana prompt() memulangkan String dan + menyambung rentetan",
           },
           {
             id: "b",
@@ -2271,7 +2281,7 @@ document.write(no[0] + no[1]);`,
           },
           {
             id: "c",
-            text: "4,6 kerana operator + mencetak keseluruhan tatasusunan",
+            text: "4,6 kerana operator + mencetak semua unsur tatasusunan dipisahkan koma",
           },
           {
             id: "d",
@@ -2280,7 +2290,7 @@ document.write(no[0] + no[1]);`,
         ],
         answer: "a",
         explanation:
-          "Tanpa `parseInt()` atau `parseFloat()`, `no[0]` menyimpan `\"4\"` dan `no[1]` menyimpan `\"6\"`, maka `\"4\" + \"6\"` menghasilkan penyambungan rentetan `\"46\"`.",
+          "Tanpa `parseInt()` atau `parseFloat()`, `no[0]` menyimpan `\"4\"` dan `no[1]` menyimpan `\"6\"`, maka `\"4\" + \"6\"` menghasilkan penyambungan rentetan `\"46\"`. Tatasusunan tidak menukar input kepada integer, dan rentetan boleh disimpan dalam tatasusunan, jadi output bukan `10`, `4,6` atau `NaN`.",
       },
     ],
   },
@@ -2405,7 +2415,7 @@ function FungsiMath() {
         skill: "trace",
         inputMode: "text",
         prompt:
-          "Berdasarkan Contoh 46 (subatur cara memanggil subatur cara lain), apabila pengguna mengklik butang **Selepas Isih**, apakah urutan nombor yang dipaparkan (dipisahkan dengan koma tanpa ruang, contoh `9,8,7`)?",
+          "Berdasarkan atur cara yang diubah suai daripada Contoh 46 (subatur cara memanggil subatur cara lain), apabila pengguna mengklik butang **Selepas Isih**, apakah urutan nombor yang dipaparkan (dipisahkan dengan koma tanpa ruang, contoh `9,8,7`)?",
         code: `<button onclick="selepasIsih()">Selepas Isih</button>
 <script>
 function selepasIsih() {
@@ -2465,17 +2475,17 @@ function tukarKedudukan(no, a, b) {
           },
           {
             id: "b",
-            text: "<a src=\"lamanWeb\"><img href=\"logo.png\"></a>",
+            text: "<a onclick=\"lamanWeb\"><img src=\"logo.png\" border=\"0\"></a>",
             misconception: "mc-f5-3a-onclick-syntax",
           },
           {
             id: "c",
-            text: "<img action=\"javascript:lamanWeb\" href=\"logo.png\">",
+            text: "<img action=\"javascript:lamanWeb()\" href=\"logo.png\" border=\"0\">",
             misconception: "mc-f5-3a-onclick-syntax",
           },
           {
             id: "d",
-            text: "<a style=\"lamanWeb()\"><img src=\"logo.png\"></a>",
+            text: "<a style=\"javascript:lamanWeb()\"><img src=\"logo.png\" border=\"0\"></a>",
             misconception: "mc-f5-3a-html-css-vs-js",
           },
         ],
@@ -2492,7 +2502,7 @@ function tukarKedudukan(no, a, b) {
         options: [
           {
             id: "a",
-            text: "Setiap subatur cara mempunyai tugas khusus yang ringkas, mudah dibaca, diuji, dan boleh dipanggil oleh subatur cara lain",
+            text: "Setiap subatur cara mempunyai tugas khusus, mudah diuji dan boleh dipanggil semula",
           },
           {
             id: "b",
@@ -2510,7 +2520,7 @@ function tukarKedudukan(no, a, b) {
         ],
         answer: "a",
         explanation:
-          "Memecahkan tugas kepada subatur cara yang memanggil subatur cara lain menjadikan kod modular, mengelakkan pengulangan kod, dan memudahkan penyelenggaraan.",
+          "Memecahkan tugas kepada subatur cara yang memanggil subatur cara lain menjadikan kod modular, mengelakkan pengulangan kod, dan memudahkan penyelenggaraan. Subatur cara tidak memberi capaian pangkalan data pelayan, masih menggunakan pemboleh ubah dan tatasusunan, dan gelung `for` boleh berjalan dalam satu tag `<script>`.",
       },
       {
         id: "f5-3.1.9-q10",
@@ -2539,7 +2549,7 @@ function tukarKedudukan(no, a, b) {
         steps: [
           { id: "s1", text: "Pengguna mengklik butang HTML <button onclick=\"selepasIsih()\">Selepas Isih</button>" },
           { id: "s2", text: "Peristiwa onclick mencetuskan panggilan kepada subatur cara selepasIsih()" },
-          { id: "s3", text: "selepasIsih() mengisytiharkan tatasusunan no = [5, 1, 4, 3, 2] lalu memanggil isihanBuih()" },
+          { id: "s3", text: "selepasIsih() mengisytiharkan tatasusunan no lalu memanggil isihanBuih()" },
           { id: "s4", text: "isihanBuih() membandingkan pasangan unsur dan memanggil tukarKedudukan() apabila no[j] > no[j + 1]" },
           { id: "s5", text: "Setelah semua gelung selesai, isihanBuih() memaparkan tatasusunan terisih melalui document.write(no)" },
         ],
@@ -2650,28 +2660,27 @@ function tukarKedudukan(no, a, b) {
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 3: Atur cara **isihan pilih (*selection sort*)** di bawah sepatutnya mengisih senarai `pensil` secara menaik, tetapi syarat pertukaran kedudukannya mengandungi ralat logik (perhatikan kod Aktiviti 3 buku teks). Tekan baris yang mempunyai ralat tersebut.",
+          "Kunci 3: Atur cara **isihan pilih (*selection sort*)** di bawah sepatutnya mengisih senarai `pensil` secara menaik menjadi `[1, 1, 2, 3, 3]`, tetapi memaparkan `[1, 1, 1, 1, 1]`. Tekan baris yang mempunyai ralat logik.",
         lines: [
-          "var pensil = [2, 1, 3, 3, 1], i, j, min, sementara;",
+          "var pensil = [2, 1, 3, 3, 1], i, j, min;",
           "var bilPensil = pensil.length;",
           "for (i = 0; i < bilPensil - 1; i++) {",
           "  min = i;",
           "  for (j = i + 1; j < bilPensil; j++) {",
           "    if (pensil[j] < pensil[min]) { min = j; }",
           "  }",
-          "  if (min != j) {",
-          "    sementara = pensil[i]; pensil[i] = pensil[min]; pensil[min] = sementara;",
+          "  if (min != i) {",
+          "    pensil[i] = pensil[min]; pensil[min] = pensil[i];",
           "  }",
           "}",
         ],
-        answer: 7,
+        answer: 8,
         lineTraps: {
           "3": "mc-f5-3a-max-min-init",
           "5": "mc-f5-3a-sort-direction",
-          "8": "mc-f5-3a-swap-overwrite",
         },
         explanation:
-          "Pada baris ke-8 (indeks 7), syarat sepatutnya `if (min != i)` untuk menyemak sama ada indeks nilai terkecil berubah daripada kedudukan asal `i`, bukannya membandingkan `min` dengan `j` (yang sudah bernilai `bilPensil`).",
+          "Pada baris ke-9, `pensil[i] = pensil[min]` menindih nilai asal `pensil[i]` sebelum nilai itu sempat disalin ke `pensil[min]`, jadi kedua-dua kedudukan menerima nilai terkecil dan senarai menjadi `[1, 1, 1, 1, 1]`. Pertukaran yang betul memerlukan pemboleh ubah sementara: `sementara = pensil[i]; pensil[i] = pensil[min]; pensil[min] = sementara;`.",
       },
       {
         id: "f5-3.1-b04",
@@ -2688,21 +2697,21 @@ function tukarKedudukan(no, a, b) {
           "    jumlah = jumlah + senaraiHarga[i];",
           "  }",
           "  var purata = jumlah / bil;",
+          "  return;",
           "}",
           "function papar() {",
-          "  var harga = [10, 20, 30];",
-          "  document.write(KiraPurata(harga));",
+          "  document.write(KiraPurata([10, 20, 30]));",
           "}",
           "</script>",
         ],
-        answer: 7,
+        answer: 8,
         lineTraps: {
           "0": "mc-f5-3a-onclick-syntax",
           "4": "mc-f5-3a-array-one-indexed",
           "11": "mc-f5-3a-proc-vs-func",
         },
         explanation:
-          "Fungsi `KiraPurata()` mengira `purata` pada baris ke-8 tetapi tidak memulangkannya; ia memerlukan `return purata;` sebelum penutup fungsi supaya `document.write(KiraPurata(harga))` menerima nilai `20`.",
+          "Fungsi `KiraPurata()` mengira `purata` dengan betul pada baris ke-8, tetapi baris ke-9 `return;` tidak memulangkan sebarang nilai, jadi fungsi memulangkan `undefined`. Baris ke-9 sepatutnya `return purata;` supaya `document.write(KiraPurata([10, 20, 30]))` memaparkan nilai `20`.",
       },
       {
         id: "f5-3.1-b05",
@@ -2784,7 +2793,7 @@ document.write(math.pow(math.sqrt(pertama), kedua));`,
           { answer: "16", misconception: "mc-f5-3a-queue-lifo" },
         ],
         explanation:
-          "Mengikut prinsip FIFO `push` + `shift`, `pertama = 9` dan `kedua = 4`. Nilai `math.sqrt(9)` ialah `3`, dan `math.pow(3, 4)` ialah $3^4 = 81$.",
+          "Mengikut prinsip FIFO `push` + `shift`, `pertama = 9` dan `kedua = 4`. Nilai `math.sqrt(9)` ialah `3`, dan `math.pow(3, 4)` ialah `3⁴ = 81`.",
       },
       {
         id: "f5-3.1-b08",
@@ -2846,13 +2855,13 @@ document.write(math.pow(math.sqrt(pertama), kedua));`,
 }`,
         options: [
           { id: "a", text: "4400" },
-          { id: "b", text: "3300", misconception: "mc-f5-3a-assign-vs-equal" },
+          { id: "b", text: "3300" },
           { id: "c", text: "440", misconception: "mc-f5-3a-param-formal-actual" },
           { id: "d", text: "undefined", misconception: "mc-f5-3a-proc-vs-func" },
         ],
         answer: "a",
         explanation:
-          "Parameter `menu` bernilai `2` (Ayam), menetapkan `kos = 20.00`. Dengan `bilTetamu = 220`, nilai `jumlahKos = 20.00 * 220 = 4400` dicetak terus oleh `document.write()` di dalam prosedur.",
+          "Parameter `menu` bernilai `2` (Ayam), menetapkan `kos = 20.00`. Dengan `bilTetamu = 220`, nilai `jumlahKos = 20.00 * 220 = 4400` dicetak terus oleh `document.write()` di dalam prosedur. Nilai `3300` terhasil jika harga menu 1 (`15.00`) digunakan.",
       },
       {
         id: "f5-3.1-b11",
@@ -2863,27 +2872,27 @@ document.write(math.pow(math.sqrt(pertama), kedua));`,
         options: [
           {
             id: "a",
-            text: "Memanggil fungsi JavaScript klien melalui peristiwa onclick yang menyemak sifat .length pada input teks dan memaparkan window.alert() jika tidak sama dengan 12",
+            text: "Fungsi JavaScript klien dipanggil melalui onclick untuk menyemak .length input dan memaparkan window.alert() jika bukan 12",
           },
           {
             id: "b",
-            text: "Menggunakan CSS <style> sahaja untuk mengira bilangan digit dan memaparkan kotak dialog ralat",
+            text: "Menggunakan CSS <style> sahaja untuk mengira bilangan digit dalam medan dan memaparkan kotak dialog ralat kepada murid",
             misconception: "mc-f5-3a-html-css-vs-js",
           },
           {
             id: "c",
-            text: "Menulis kod HTML statik tanpa sebarang bahasa penskripan kerana tag <p> boleh mengesahkan panjang teks",
+            text: "Menulis kod HTML statik tanpa sebarang bahasa penskripan kerana tag <p> boleh mengesahkan panjang teks yang dimasukkan",
             misconception: "mc-f5-3a-html-css-vs-js",
           },
           {
             id: "d",
-            text: "Menyimpan fail pangkalan data pelayan terus ke dalam komputer setiap murid menggunakan implicit embedding",
+            text: "Menghantar borang ke pelayan dahulu, kemudian skrip pelayan menyemak panjang nombor kad pengenalan dan memulangkan halaman ralat",
             misconception: "mc-f5-3a-client-vs-server",
           },
         ],
         answer: "a",
         explanation:
-          "Pengesahan input borang secara segera pada pelayar web menggunakan fungsi JavaScript klien dan peristiwa `onclick` memberikan maklum balas pantas tanpa membebankan komputer pelayan.",
+          "Pengesahan input borang secara segera pada pelayar web menggunakan fungsi JavaScript klien dan peristiwa `onclick` memberikan maklum balas pantas tanpa membebankan komputer pelayan. Semakan oleh skrip pelayan hanya berlaku selepas data dihantar, jadi ia tidak memenuhi syarat soalan, manakala CSS dan HTML statik tidak boleh mengira panjang input.",
       },
     ],
   },

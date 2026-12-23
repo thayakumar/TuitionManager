@@ -55,8 +55,10 @@ const {
   standardForCheckpoint,
   SKILL_DESCRIPTIONS,
   formatItemAnswerKey,
+  orderAlternativesLabel,
   extractItemTraps,
 } = load("lib/review/standards.ts");
+const { parseQuestText } = load("lib/review/quest-text.ts");
 
 function esc(s) {
   return String(s ?? "")
@@ -66,8 +68,21 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
+/** Question-bank text as HTML: **bold**, `code`, fenced code blocks, line breaks and indentation kept. */
 function fmtInline(s) {
-  return esc(s).replace(/`([^`]+)`/g, '<code class="inline-code">$1</code>');
+  return parseQuestText(s)
+    .map((b) =>
+      b.kind === "code"
+        ? `<span class="qt-code">${esc(b.text)}</span>`
+        : `<span class="qt">${b.spans
+            .map((sp) => {
+              let h = sp.code ? `<code class="inline-code">${esc(sp.text)}</code>` : esc(sp.text);
+              if (sp.bold) h = `<strong>${h}</strong>`;
+              return h;
+            })
+            .join("")}</span>`,
+    )
+    .join("");
 }
 
 function renderItemStructureHtml(item) {
@@ -80,17 +95,19 @@ function renderItemStructureHtml(item) {
           const ok = ansSet.has(o.id);
           return `<div class="opt ${ok ? "opt-ok" : ""}"><strong>${String.fromCharCode(
             65 + idx,
-          )}.</strong> ${esc(o.text)}${ok ? ' <span class="ok-tag">✓ Answer</span>' : ""}</div>`;
+          )}.</strong> ${fmtInline(o.text)}${ok ? ' <span class="ok-tag">✓ Answer</span>' : ""}</div>`;
         })
         .join("")}</div>`;
     }
     case "order":
       return `<div class="sub-box"><div class="sub-label">Correct Sequence (shuffled for students):</div><ol class="mono-list">${item.steps
-        .map((s) => `<li>${esc(s.text)}</li>`)
-        .join("")}</ol></div>`;
+        .map((s) => `<li>${fmtInline(s.text)}</li>`)
+        .join("")}</ol>${
+        orderAlternativesLabel(item) ? `<div class="sub-label">Also correct (authored step numbers): ${esc(orderAlternativesLabel(item))}</div>` : ""
+      }</div>`;
     case "match":
       return `<div class="sub-box"><div class="sub-label">Matched Pairs:</div><ul class="pair-list">${item.pairs
-        .map((p) => `<li><strong>${esc(p.left)}</strong> &nbsp;↔&nbsp; ${esc(p.right)}</li>`)
+        .map((p) => `<li><strong>${fmtInline(p.left)}</strong> &nbsp;↔&nbsp; ${fmtInline(p.right)}</li>`)
         .join("")}</ul></div>`;
     case "sort":
       return `<div class="options-grid">${item.buckets
@@ -98,7 +115,7 @@ function renderItemStructureHtml(item) {
           (b) =>
             `<div class="sub-box"><div class="sub-label">${esc(b.label)}</div><ul class="pair-list">${item.cards
               .filter((c) => c.bucket === b.id)
-              .map((c) => `<li>${esc(c.text)}</li>`)
+              .map((c) => `<li>${fmtInline(c.text)}</li>`)
               .join("")}</ul></div>`,
         )
         .join("")}</div>`;
@@ -270,7 +287,22 @@ function buildChapterHtml(formLevel, subject, chapter) {
     margin-left: 6px;
   }
   .q-skill { font-weight: 700; color: #443630; }
-  .q-prompt { font-weight: 600; font-size: 10pt; white-space: pre-line; margin: 6px 0; }
+  .q-prompt { font-weight: 600; font-size: 10pt; margin: 6px 0; }
+  .qt { white-space: pre-wrap; }
+  .qt + .qt, .qt-code + .qt { display: block; margin-top: 4px; }
+  .qt-code {
+    display: block;
+    white-space: pre;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 8.5pt;
+    font-weight: 400;
+    background: #1c1917;
+    color: #fef3c7;
+    padding: 6px 8px;
+    border-radius: 4px;
+    margin: 4px 0;
+    overflow-wrap: anywhere;
+  }
   .code-block {
     background: #1e1916;
     color: #fde68a;

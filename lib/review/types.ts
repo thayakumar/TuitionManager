@@ -42,7 +42,11 @@ type ItemBase = {
   /** Globally unique and stable, e.g. "f1-2.1.3-q04". Never reuse an id for different content. */
   id: string;
   skill: Skill;
-  /** Question text. Plain text; use \n for line breaks. */
+  /**
+   * Question text. Light markdown is rendered (see lib/review/quest-text.ts):
+   * **bold**, `inline code`, ```fenced code``` and \n line breaks, with leading
+   * spaces kept. LaTeX is not rendered; write maths in Unicode (⌈√n⌉, ×, ≤).
+   */
   prompt: string;
   /** Optional monospace block (pseudocode, Scratch blocks as text, HTML). */
   code?: string;
@@ -67,6 +71,12 @@ export type MultiItem = ItemBase & { kind: "multi"; options: Choice[]; answer: s
 export type OrderItem = ItemBase & {
   kind: "order";
   steps: { id: string; text: string }[];
+  /**
+   * Other complete orders that are also correct, as lists of step ids. Use it
+   * when independent lines may swap (two input reads, sibling tags, two
+   * independent table splits), so a working order is never marked wrong.
+   */
+  altOrders?: string[][];
   /** Misconception when the student's order is wrong (optional). */
   misconception?: string;
 };
@@ -74,7 +84,8 @@ export type OrderItem = ItemBase & {
 /** Pair left with right. Partial credit = correct pairs / pairs. */
 export type MatchItem = ItemBase & {
   kind: "match";
-  pairs: { id: string; left: string; right: string }[];
+  /** `misconception` is recorded when the student gives this left side the wrong partner. */
+  pairs: { id: string; left: string; right: string; misconception?: string }[];
 };
 
 /** Drop cards into buckets. Partial credit = correctly placed / cards. */
@@ -182,7 +193,7 @@ export type ClientItem =
       options: { id: string; text: string }[];
       pick: number;
     })
-  | (Omit<OrderItem, "explanation" | "misconception">)
+  | (Omit<OrderItem, "explanation" | "misconception" | "altOrders">)
   | { id: string; kind: "match"; skill: Skill; prompt: string; code?: string; left: { id: string; text: string }[]; right: { id: string; text: string }[] }
   | { id: string; kind: "sort"; skill: Skill; prompt: string; code?: string; buckets: { id: string; label: string }[]; cards: { id: string; text: string }[] }
   | (Omit<InputItem, "accept" | "explanation" | "traps">)

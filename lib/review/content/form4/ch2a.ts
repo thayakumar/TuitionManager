@@ -33,6 +33,8 @@ export const misconceptions: Record<string, string> = {
     "Menganggap kebergantungan antara dua atribut biasa (bukan kunci) sebagai kebergantungan fungsi separa, sedangkan keadaan itu ialah kebergantungan fungsi transitif.",
   "mc-f4-2a-nf-stage-order":
     "Tersilap urutan atau objektif peringkat penormalan: 1NF memastikan lajur atomik dan kunci primer, 2NF menghapuskan kebergantungan fungsi separa, manakala 3NF menghapuskan kebergantungan fungsi transitif.",
+  "mc-f4-2a-erd-vs-normalisation":
+    "Mencampurkan istilah penormalan (seperti kebergantungan separa dan transitif) dengan jenis atau peringkat ERD (konseptual, logikal dan fizikal).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -321,7 +323,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Proses kemas kini memakan banyak masa, membazir ruang simpanan dan boleh menyebabkan data tidak konsisten",
+            text: "Kemas kini lambat, ruang storan dibazirkan dan data boleh menjadi tidak konsisten",
           },
           {
             id: "b",
@@ -352,7 +354,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Data kehilangan ketekalan kerana wujud percanggahan nama guru tingkatan bagi kelas yang sama",
+            text: "Ketekalan data terjejas kerana nama guru tingkatan bagi kelas yang sama bercanggah",
           },
           {
             id: "b",
@@ -383,7 +385,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Format piawai yang membolehkan perkongsian data secara efisien merentasi sistem berbeza",
+            text: "Format piawai yang membolehkan data dikongsi merentasi sistem berbeza",
           },
           {
             id: "b",
@@ -412,7 +414,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Data dalam memori utama boleh hilang apabila bekalan elektrik diputuskan, manakala cakera keras menyimpan data secara kekal",
+            text: "Data dalam memori utama hilang apabila bekalan elektrik terputus, tetapi cakera keras menyimpannya kekal",
           },
           {
             id: "b",
@@ -487,7 +489,7 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "p1",
             left: "Model Hierarki",
-            right: "Model terawal sejak 1950-an dengan konsep mudah bagi hubungan satu induk ke banyak anak",
+            right: "Model terawal dengan konsep mudah bagi hubungan satu induk ke banyak anak",
           },
           {
             id: "p2",
@@ -567,7 +569,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Model hierarki tidak mampu mewakili M:N dan menanda kunci primer dengan `#`; model rangkaian sukar diubah suai apabila menambah hubungan baharu; Edgar F. Codd pula mempelopori model hubungan pada tahun 1960-an.",
+          "Model hierarki tidak mampu mewakili M:N dan menanda kunci primer dengan `#`; model rangkaian sukar diubah suai apabila menambah hubungan baharu; Edgar F. Codd pula mengemukakan model hubungan pada tahun 1970 semasa bekerja di IBM.",
       },
       {
         id: "f4-2.1.2-q05",
@@ -607,7 +609,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Model hierarki tidak menyokong hubungan banyak induk kepada banyak anak (banyak murid mengambil subjek yang sama)",
+            text: "Model hierarki tidak menyokong hubungan M:N, iaitu ramai murid mengambil subjek yang sama",
           },
           {
             id: "b",
@@ -635,7 +637,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membenarkan satu entiti anak mempunyai lebih daripada satu entiti induk melalui penunjuk bagi menyokong hubungan banyak ke banyak",
+            text: "Satu entiti anak boleh mempunyai lebih daripada satu induk melalui penunjuk, menyokong M:N",
           },
           {
             id: "b",
@@ -663,11 +665,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mudah dibina, digunakan dan diuruskan dalam bentuk jadual lajur dan baris serta struktur tidak perlu dinyatakan terlebih dahulu",
+            text: "Mudah dibina, digunakan dan diuruskan dalam bentuk jadual baris dan lajur",
           },
           {
             id: "b",
-            text: "Merupakan model pangkalan data terawal yang dicipta pada tahun 1950 untuk komputer kerangka utama",
+            text: "Merupakan model pangkalan data terawal yang direka untuk komputer kerangka utama",
             misconception: "mc-f4-2a-hierarchy-vs-network",
           },
           {
@@ -733,16 +735,17 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Sistem Pemprosesan Manual",
+            text: "Model Pangkalan Data Rangkaian",
           },
           {
             id: "d",
-            text: "Sistem Pemprosesan Fail",
+            text: "Model Pangkalan Data Hubungan",
+            misconception: "mc-f4-2a-relational-vs-oop",
           },
         ],
         answer: "a",
         explanation:
-          "Berdasarkan perbandingan model pangkalan data dalam buku teks KSSM, Model Pangkalan Data Berorientasikan Objek sesuai untuk hubungan kompleks antara objek dan mempunyai prestasi pencarian terbaik.",
+          "Berdasarkan perbandingan model pangkalan data dalam buku teks KSSM, Model Pangkalan Data Berorientasikan Objek sesuai untuk hubungan kompleks antara objek dan mempunyai prestasi pencarian terbaik. Model hierarki terhad kepada hubungan induk-anak, model rangkaian menyokong M:N tetapi strukturnya sukar diubah, manakala model hubungan paling popular kerana mudah dibina dan diurus.",
       },
     ],
   },
@@ -1011,7 +1014,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Suatu objek unik dan boleh dikenal pasti dalam persekitaran seperti orang, tempat atau benda yang mempunyai data deskriptif untuk disimpan",
+            text: "Objek unik seperti orang, tempat atau benda yang datanya perlu disimpan",
           },
           {
             id: "b",
@@ -1104,7 +1107,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Satu baris rekod dalam Jadual A boleh dihubungkan kepada satu atau lebih baris rekod dalam Jadual B, tetapi setiap rekod dalam Jadual B hanya berhubung dengan satu rekod dalam Jadual A",
+            text: "Satu rekod Jadual A berhubung dengan banyak rekod Jadual B, tetapi setiap rekod Jadual B hanya merujuk satu rekod Jadual A",
           },
           {
             id: "b",
@@ -1133,7 +1136,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Jika tiada data deskriptif dapat dikaitkan atau tiada keperluan sistem untuk menyimpan data berkenaan objek tersebut",
+            text: "Jika tiada data deskriptif tentang objek itu yang perlu disimpan oleh sistem",
           },
           {
             id: "b",
@@ -1282,7 +1285,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Seorang murid menyediakan jadual pendaftaran peserta Kem Kepimpinan Pengawas di bawah. Ketik baris rekod yang melanggar peraturan **integriti entiti**.",
+          "Rekod di bawah dimasukkan satu demi satu, mengikut urutan dari atas ke bawah, ke dalam jadual pendaftaran peserta Kem Kepimpinan Pengawas. Ketik rekod yang sepatutnya **DITOLAK** oleh DBMS kerana melanggar peraturan **integriti entiti** apabila dimasukkan.",
         lines: [
           "No_Pendaftaran | Nama_Peserta       | Tingkatan",
           "123/16         | Adam bin Ali       | 4 Amanah",
@@ -1296,7 +1299,7 @@ export const checkpoints: Checkpoint[] = [
           "3": "mc-f4-2a-pk-non-unique-or-null",
         },
         explanation:
-          "Baris ke-5 mendaftarkan `Fatihah bt Roslan` menggunakan `No_Pendaftaran` `123/16` yang telah pun digunakan oleh `Adam bin Ali`. Integriti entiti menuntut pengecam setiap rekod adalah unik.",
+          "Rekod `Adam bin Ali` sah kerana `123/16` belum wujud ketika ia dimasukkan. Baris ke-5 cuba mendaftarkan `Fatihah bt Roslan` menggunakan `No_Pendaftaran` `123/16` yang telah pun digunakan, jadi DBMS menolaknya. Integriti entiti menuntut kunci primer setiap rekod adalah unik dan tidak kosong.",
       },
       {
         id: "f4-2.1-b06",
@@ -1399,7 +1402,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "understand",
         prompt:
-          "Susun peringkat evolusi pengurusan data dan transformasi data kepada maklumat mengikut urutan kronologi daripada yang paling asas kepada yang paling maju.",
+          "Susun tiga peringkat evolusi pengurusan data dalam buku teks mengikut urutan kronologi, diikuti langkah terakhir apabila data yang tersimpan digunakan untuk menghasilkan maklumat.",
         steps: [
           {
             id: "s1",
@@ -1415,12 +1418,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s4",
-            text: "Sistem maklumat memproses dan menganalisis data tersimpan untuk menghasilkan maklumat bagi membuat keputusan",
+            text: "Data yang tersimpan dalam pangkalan data diproses dan dianalisis menjadi maklumat bagi membuat keputusan",
           },
         ],
         misconception: "mc-f4-2a-data-vs-info",
         explanation:
-          "Pengurusan data berkembang daripada pemprosesan manual kepada pemprosesan fail digital, kemudian sistem pangkalan data melalui DBMS, sebelum diproses menjadi maklumat bermakna untuk keputusan.",
+          "Buku teks menghuraikan tiga peringkat evolusi: pemprosesan manual, pemprosesan fail digital, dan sistem pangkalan data melalui DBMS. Langkah terakhir bukan peringkat evolusi keempat; ia menunjukkan data yang tersimpan diproses menjadi maklumat bermakna untuk membuat keputusan.",
       },
       {
         id: "f4-2.1-b10",
@@ -1508,7 +1511,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Boleh dibiarkan kosong (null) sekiranya data belum diperoleh semasa pendaftaran",
+            text: "Boleh dibiarkan kosong (null) jika data belum diperoleh",
           },
           {
             id: "b",
@@ -1681,7 +1684,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Nama boleh serupa, tarikh lahir boleh berkongsi hari yang sama, dan pasangan adik-beradik berkongsi alamat rumah yang sama",
+            text: "Nama dan tarikh lahir boleh sama bagi murid berbeza, dan adik-beradik berkongsi alamat",
           },
           {
             id: "b",
@@ -1739,7 +1742,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana jadual PEMINJAM ialah jadual sasaran (induk) yang tidak merujuk kunci primer mana-mana jadual lain",
+            text: "Kerana PEMINJAM ialah jadual induk yang tidak merujuk kunci primer jadual lain",
           },
           {
             id: "b",
@@ -1930,7 +1933,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p4",
-            left: "Peristiwa",
+            left: "Kejadian (peristiwa)",
             right: "Pendaftaran, Permohonan, Rayuan, Transaksi",
           },
           {
@@ -1940,7 +1943,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Entiti boleh terdiri daripada elemen fizikal (Orang, Tempat, Objek) mahupun elemen berbentuk abstrak (Peristiwa seperti Transaksi/Pendaftaran dan Konsep seperti Akaun/Kursus).",
+          "Entiti boleh terdiri daripada elemen fizikal (Orang, Tempat, Objek) mahupun elemen berbentuk abstrak (Kejadian seperti Transaksi/Pendaftaran dan Konsep seperti Akaun/Kursus).",
       },
       {
         id: "f4-2.2.2-q03",
@@ -2036,7 +2039,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Teknik grafik untuk memodelkan data pada tahap konsep tanpa terikat kepada mana-mana perisian DBMS tertentu",
+            text: "Teknik grafik memodelkan data secara konseptual tanpa terikat kepada DBMS tertentu",
           },
           {
             id: "b",
@@ -2063,7 +2066,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kenal pasti data diperlukan → Kumpulkan data berkaitan sebagai entiti → Kenal pasti hubungan dan kekardinalan antara entiti",
+            text: "Kenal pasti data → Kelompokkan data sebagai entiti → Kenal pasti hubungan dan kekardinalan",
           },
           {
             id: "b",
@@ -2093,7 +2096,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Simbol entiti dan hubungan telah tertukar; `Murid` dan `Kursus` sepatutnya di dalam segi empat tepat manakala `mendaftar` di dalam rombus",
+            text: "Simbol tertukar: `Murid` dan `Kursus` sepatutnya dalam segi empat tepat, `mendaftar` dalam rombus",
           },
           {
             id: "b",
@@ -2162,7 +2165,7 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "c",
             text: "ERD separa dan ERD transitif",
-            misconception: "mc-f4-2a-fd-partial-vs-transitive",
+            misconception: "mc-f4-2a-erd-vs-normalisation",
           },
           {
             id: "d",
@@ -2197,8 +2200,9 @@ export const checkpoints: Checkpoint[] = [
           "Lengkapkan penanda kunci primer pada penyataan teks skema hubungan di bawah mengikut format piawai buku teks KSSM (termasuk kurungan sudut):",
         code: "MURID(IDMurid ____, Nama, Jantina, Tingkatan)",
         placeholder: "Taip penanda dengan kurungan sudut...",
-        accept: ["<KP>", "KP"],
+        accept: ["<KP>"],
         traps: [
+          { answer: "KP", misconception: "mc-f4-2a-schema-syntax" },
           { answer: "<KA>", misconception: "mc-f4-2a-pk-vs-fk" },
           { answer: "KA", misconception: "mc-f4-2a-pk-vs-fk" },
           { answer: "#", misconception: "mc-f4-2a-schema-syntax" },
@@ -2212,11 +2216,12 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Lengkapkan penanda kunci asing bagi atribut `KodVendor` dalam skema hubungan `PRODUK` di bawah mengikut format piawai KSSM:",
+          "Lengkapkan penanda kunci asing bagi atribut `KodVendor` dalam skema hubungan `PRODUK` di bawah mengikut format piawai KSSM (termasuk kurungan sudut):",
         code: "VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor)\nPRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor ____)",
         placeholder: "Taip penanda dengan kurungan sudut...",
-        accept: ["<KA>", "KA"],
+        accept: ["<KA>"],
         traps: [
+          { answer: "KA", misconception: "mc-f4-2a-schema-syntax" },
           { answer: "<KP>", misconception: "mc-f4-2a-pk-vs-fk" },
           { answer: "KP", misconception: "mc-f4-2a-pk-vs-fk" },
           { answer: "<FK>", misconception: "mc-f4-2a-schema-syntax" },
@@ -2298,7 +2303,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Skema hubungan lebih sesuai disunting berulang kali untuk analisis struktur, manakala ERD sesuai untuk melakar gambaran konsep awal",
+            text: "Skema hubungan mudah disunting berulang kali, manakala ERD sesuai untuk lakaran awal",
           },
           {
             id: "b",
@@ -2357,7 +2362,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Data lengkap yang diperlukan sahaja, menggunakan model yang sesuai, serta memudahkan penyimpanan, pencarian dan pengemaskinian",
+            text: "Data lengkap yang diperlukan sahaja, model yang sesuai, serta mudah disimpan, dicari dan dikemas kini",
           },
           {
             id: "b",
@@ -2489,13 +2494,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c5",
-            text: "NamaMurid turut bergantung kepada atribut biasa NoTelefonBimbit (bukan kunci primer)",
+            text: "NamaMurid ditentukan oleh NoTelefonBimbit, iaitu atribut bukan kunci bergantung kepada atribut bukan kunci yang lain",
             bucket: "transitif",
             misconception: "mc-f4-2a-fd-partial-vs-transitive",
           },
         ],
         explanation:
-          "`TarikhPinjam` dan `TarikhHantar` memerlukan kedua-dua kunci primer (sepenuh); `NamaBuku` dan `Pengarang` hanya bergantung pada `KodBuku` (separa); kebergantungan antara `NamaMurid` dan `NoTelefonBimbit` tidak melibatkan kunci primer (transitif).",
+          "`TarikhPinjam` dan `TarikhHantar` memerlukan kedua-dua kunci primer (sepenuh); `NamaBuku` dan `Pengarang` hanya bergantung pada `KodBuku` (separa); kebergantungan `NamaMurid` pada `NoTelefonBimbit` ialah kebergantungan atribut bukan kunci kepada atribut bukan kunci yang lain, maka ia dikelaskan sebagai transitif mengikut contoh buku teks.",
       },
       {
         id: "f4-2.2.4-q02",
@@ -2677,7 +2682,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Apabila atribut bukan kunci bergantung sepenuhnya kepada kesemua atribut kunci primer dalam jadual",
+            text: "Apabila atribut bukan kunci bergantung kepada kesemua atribut kunci primer",
           },
           {
             id: "b",
@@ -2707,7 +2712,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membolehkan jadual dipecahkan kepada jadual hubungan lebih kecil melalui penormalan bagi mengurangkan kelewahan tanpa menjejaskan integriti rujukan",
+            text: "Jadual dapat dipecahkan melalui penormalan bagi mengurangkan kelewahan tanpa menjejaskan integriti rujukan",
           },
           {
             id: "b",
@@ -2767,7 +2772,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana sekiranya salah satu antara `KodBuku` atau `IDMurid` tiada, `TarikhHantar` bagi pinjaman tersebut tidak dapat ditentukan",
+            text: "Kerana jika `KodBuku` atau `IDMurid` tiada, `TarikhHantar` pinjaman itu tidak dapat ditentukan",
           },
           {
             id: "b",
@@ -2842,19 +2847,19 @@ export const checkpoints: Checkpoint[] = [
         steps: [
           {
             id: "s1",
-            text: "0NF: Jadual asal mempunyai lajur tidak atomik (gabungan atribut) serta banyak duplikasi nilai atribut",
+            text: "Kenal pasti jadual yang mempunyai lajur tidak atomik (gabungan atribut) serta banyak duplikasi nilai atribut",
           },
           {
             id: "s2",
-            text: "1NF: Pastikan semua lajur jadual adalah atomik dan kenal pasti atribut kunci primer (<KP>) dalam skema hubungan",
+            text: "Pastikan semua lajur jadual adalah atomik dan kenal pasti atribut kunci primer (<KP>) dalam skema hubungan",
           },
           {
             id: "s3",
-            text: "2NF: Hapuskan kebergantungan fungsi separa dengan mengasingkan atribut berkenaan ke jadual baharu yang dihubungkan melalui <KA>",
+            text: "Hapuskan kebergantungan fungsi separa dengan mengasingkan atribut berkenaan ke jadual baharu yang dihubungkan melalui <KA>",
           },
           {
             id: "s4",
-            text: "3NF: Hapuskan kebergantungan fungsi transitif antara atribut biasa supaya semua jadual bebas kebergantungan separa dan transitif",
+            text: "Hapuskan kebergantungan fungsi transitif antara atribut biasa supaya semua jadual bebas kebergantungan separa dan transitif",
           },
         ],
         misconception: "mc-f4-2a-nf-stage-order",
@@ -2870,31 +2875,32 @@ export const checkpoints: Checkpoint[] = [
         steps: [
           {
             id: "s1",
-            text: "1NF: BUKU_PINJAMAN(KodBuku <KP>, NamaBuku, Pengarang, IDMurid <KP>, NamaMurid, NoTelefonBimbit, TarikhPinjam, TarikhHantar)",
+            text: "Skema BUKU_PINJAMAN yang semua nilainya atomik: BUKU_PINJAMAN(KodBuku <KP>, NamaBuku, Pengarang, IDMurid <KP>, NamaMurid, NoTelefonBimbit, TarikhPinjam, TarikhHantar)",
           },
           {
             id: "s2",
-            text: "Pecahan awal: Asingkan kumpulan berulang murid kepada MURID(IDMurid <KP>, NamaMurid, NoTelefonBimbit) dengan IDMurid <KP> <KA> dalam PINJAMAN",
+            text: "Asingkan kebergantungan separa pada IDMurid kepada MURID(IDMurid <KP>, NamaMurid, NoTelefonBimbit)",
           },
           {
             id: "s3",
-            text: "2NF: Asingkan kebergantungan separa buku kepada BUKU(KodBuku <KP>, NamaBuku, Pengarang) dan PINJAMAN(KodBuku <KP> <KA>, IDMurid <KP> <KA>, TarikhPinjam, TarikhHantar)",
+            text: "Asingkan kebergantungan separa pada KodBuku kepada BUKU(KodBuku <KP>, NamaBuku, Pengarang)",
           },
           {
             id: "s4",
-            text: "3NF: Asingkan kebergantungan transitif dalam MURID kepada MURID(IDMurid <KP>, NoTelefonBimbit <KA>) dan TELEFON(NoTelefonBimbit <KP>, NamaMurid)",
+            text: "Mengikut contoh buku teks, NamaMurid dianggap bergantung pada atribut bukan kunci NoTelefonBimbit, lalu MURID dipecahkan kepada MURID(IDMurid <KP>, NoTelefonBimbit <KA>) dan TELEFON(NoTelefonBimbit <KP>, NamaMurid)",
           },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f4-2a-nf-stage-order",
         explanation:
-          "Daripada skema `1NF` `BUKU_PINJAMAN`, kebergantungan separa dipecahkan kepada `MURID`, `BUKU` dan `PINJAMAN` (`2NF`), kemudian kebergantungan transitif antara `NamaMurid` dan `NoTelefonBimbit` diasingkan kepada jadual `TELEFON` (`3NF`).",
+          "Daripada skema `1NF` `BUKU_PINJAMAN`, dua kebergantungan separa diasingkan untuk mencapai `2NF`: atribut murid kepada `MURID` dan atribut buku kepada `BUKU`. Kedua-dua pemisahan ini boleh dibuat dalam mana-mana urutan, dan bakinya menjadi `PINJAMAN(KodBuku <KP> <KA>, IDMurid <KP> <KA>, TarikhPinjam, TarikhHantar)`. Akhir sekali, mengikut contoh buku teks, kebergantungan `NamaMurid` pada `NoTelefonBimbit` diasingkan kepada jadual `TELEFON` (`3NF`).",
       },
       {
         id: "f4-2.2.5-q03",
         kind: "order",
         skill: "apply",
         prompt:
-          "Diberikan jadual tidak ternormal `PEPERIKSAAN` (Aktiviti 39 buku teks) dengan lajur gabungan `Kertas(KodUjian, Subjek)` dan `Murid(IDMurid, NamaMurid, Tingkatan)` serta `Markah` dan `Gred`. Susun langkah penormalannya sehingga `3NF`.",
+          "Diberikan jadual tidak ternormal `PEPERIKSAAN` (Aktiviti 39 buku teks) dengan lajur gabungan `Kertas(KodUjian, Subjek)` dan `Murid(IDMurid, NamaMurid, Tingkatan)` serta `TarikhUjian`, `Markah` dan `Gred`. Susun langkah penormalannya sehingga `3NF`.",
         steps: [
           {
             id: "s1",
@@ -2930,20 +2936,20 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s2",
-            text: "Wujudkan skema hubungan baharu VENDOR yang mengandungi atribut KodVendor, NamaVendor dan TelefonVendor",
-          },
-          {
-            id: "s3",
-            text: "Tetapkan KodVendor <KP> sebagai kunci primer dalam skema VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor)",
+            text: "Wujudkan skema hubungan baharu VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor) untuk menyimpan atribut vendor",
           },
           {
             id: "s4",
             text: "Kemas kini skema asal kepada PRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor <KA>) sebagai penghubung ke VENDOR",
           },
+          {
+            id: "s5",
+            text: "Sahkan bahawa PRODUK dan VENDOR tidak lagi mempunyai kebergantungan transitif",
+          },
         ],
         misconception: "mc-f4-2a-fd-partial-vs-transitive",
         explanation:
-          "Untuk menghapuskan kebergantungan transitif (`KodProduk → KodVendor → NamaVendor, TelefonVendor`), atribut transitif diasingkan ke jadual `VENDOR` dengan `KodVendor <KP>`, manakala `KodVendor <KA>` dikekalkan dalam `PRODUK`.",
+          "Untuk menghapuskan kebergantungan transitif (`KodProduk → KodVendor → NamaVendor, TelefonVendor`), atribut transitif diasingkan ke jadual `VENDOR` dengan `KodVendor <KP>` dahulu, supaya `KodVendor <KA>` dalam `PRODUK` dapat merujuk kunci primer tersebut. Akhir sekali, kedua-dua skema disemak untuk memastikan tiada lagi kebergantungan transitif.",
       },
       {
         id: "f4-2.2.5-q05",
@@ -2981,7 +2987,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kaedah menganalisis jadual berasaskan atribut kunci dan kebergantungan fungsi untuk mengurangkan duplikasi data dalam pangkalan data",
+            text: "Kaedah menganalisis kunci dan kebergantungan fungsi jadual untuk mengurangkan duplikasi data",
           },
           {
             id: "b",
@@ -3011,7 +3017,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Lajurnya tidak atomik kerana lajur `Buku` menggabungkan `KodBuku`, `NamaBuku` dan `Pengarang`, serta mengandungi banyak duplikasi nilai atribut",
+            text: "Lajur `Buku` tidak atomik kerana menggabungkan `KodBuku`, `NamaBuku` dan `Pengarang`",
           },
           {
             id: "b",
@@ -3041,7 +3047,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana tiada kebergantungan fungsi transitif wujud antara `NamaBuku` dengan `Pengarang`; kedua-duanya bergantung terus kepada `KodBuku <KP>` sahaja",
+            text: "Kerana `NamaBuku` dan `Pengarang` bergantung terus pada `KodBuku <KP>` sahaja",
           },
           {
             id: "b",
@@ -3070,7 +3076,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Semua lajur adalah atomik, setiap jadual mempunyai kunci primer, dan tiada lagi kebergantungan fungsi separa mahupun transitif",
+            text: "Lajur atomik, setiap jadual ada kunci primer, dan tiada kebergantungan separa mahupun transitif",
           },
           {
             id: "b",
@@ -3389,7 +3395,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kelewahan nilai `Bandar` bagi poskod yang sama serta risiko anomali hapus dan kemas kini kerana jadual baru berada pada tahap 2NF",
+            text: "Nilai `Bandar` berulang bagi poskod yang sama dan berisiko anomali kemas kini serta hapus",
           },
           {
             id: "b",
@@ -3424,7 +3430,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "MURID(IDMurid <KP>, NamaMurid, KodKelab1, KodKelab2, KodKelab3) sahaja tanpa jadual KELAB",
+            text: "MURID(IDMurid <KP>, NamaMurid, KodKelab1, KodKelab2, KodKelab3) dan KELAB(KodKelab <KP>, NamaKelab)",
             misconception: "mc-f4-2a-nf-stage-order",
           },
           {
@@ -3440,7 +3446,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Hubungan banyak ke banyak (`M:N`) antara `MURID` dan `KELAB` diselesaikan dengan jadual penghubung `KEAHLIAN` yang menggunakan gabungan `IDMurid <KP> <KA>` dan `KodKelab <KP> <KA>` sebagai kunci primer komposit merangkap kunci asing.",
+          "Hubungan banyak ke banyak (`M:N`) antara `MURID` dan `KELAB` diselesaikan dengan jadual penghubung `KEAHLIAN` yang menggunakan gabungan `IDMurid <KP> <KA>` dan `KodKelab <KP> <KA>` sebagai kunci primer komposit merangkap kunci asing. Lajur `KodKelab1`, `KodKelab2`, `KodKelab3` ialah kumpulan berulang yang mengehadkan bilangan kelab, manakala `IDMurid <KA>` dalam `KELAB` hanya membenarkan satu murid bagi setiap kelab.",
       },
     ],
   },

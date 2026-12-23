@@ -60,7 +60,7 @@ function load(file) {
 const { curriculumFor, availableForms } = load("lib/review/curriculum.ts");
 const { GAMES } = load("lib/review/games.ts");
 const { estimateSeconds } = load("lib/review/validate.ts");
-const { standardForCheckpoint, formatItemAnswerKey, SKILL_DESCRIPTIONS } = load("lib/review/standards.ts");
+const { standardForCheckpoint, formatItemAnswerKey, orderAlternativesLabel, SKILL_DESCRIPTIONS } = load("lib/review/standards.ts");
 
 // ---------- textbooks ----------
 // offset = PDF page index − printed page number (verified against the Kandungan of each book).
@@ -409,7 +409,7 @@ const GAME_SOURCES = {
 const KIND_WHY = {
   mcq: "Single-best-answer MCQ. Each wrong option is written as a believable wrong idea, so a wrong choice tells the teacher *which* idea the student holds rather than being random noise. MCQ practice testing: g = 0.70 (Adesope 2017, toolkit L79). Validator: 3–5 options, the keyed option may not carry a misconception tag.",
   multi: "Select-all-that-apply. Removes the one-answer elimination shortcut: every option must be judged on its own against the concept boundary. Partial credit = (hits − false picks) / answers, floored at 0, so guessing everything is penalised.",
-  order: "Sequencing (Parsons / rank-order). Tests relational, procedural understanding: the student must know not only the steps but why each must come before the next. Same learning as writing from scratch in less time (Ericson 2017, toolkit L231–L272). Validator: 3–9 steps, authored in the correct order and shuffled on the client.",
+  order: "Sequencing (Parsons / rank-order). Tests relational, procedural understanding: the student must know not only the steps but why each must come before the next. Same learning as writing from scratch in less time (Ericson 2017, toolkit L231–L272). Validator: 3–9 steps, authored in the correct order and shuffled on the client. Independent steps that may swap are listed in `altOrders`, and every listed order grades as correct.",
   match: "Paired-associate matching. Low-load retrieval of term ↔ meaning or example ↔ concept links; all pairs are discriminated at once, so confusing two neighbouring concepts costs two pairs. Partial credit = correct pairs / pairs (toolkit #3, L1322–L1335).",
   sort: "Classification into buckets. Every card is an independent boundary judgement, which exposes fuzzy category boundaries better than a single MCQ. Partial credit = cards placed correctly / cards (toolkit #22, L1567–L1576).",
   input: "Constructed response (typed). There are no options to eliminate, so the student has to produce the value or term. Matching ignores case and whitespace. Known wrong answers are trapped so the error can be named.",
@@ -547,6 +547,7 @@ function responseTable(item, misc) {
     case "order": {
       rows.push("| # | Step (correct position) |", "|---|---|");
       item.steps.forEach((s, i) => rows.push(`| ${i + 1} | ${md(s.text)} |`));
+      if (item.altOrders?.length) rows.push("", `Also graded correct (authored step numbers): ${orderAlternativesLabel(item)}`);
       if (item.misconception) rows.push("", `Any wrong order is attributed to ${tag(item.misconception)}`);
       break;
     }

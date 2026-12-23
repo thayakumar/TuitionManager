@@ -23,7 +23,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.1-i-q01",
         "kind": "order",
         "skill": "apply",
-        "prompt": "Susun baris kod Python berikut mengikut struktur kawalan jujukan untuk mengira luas permukaan bulatan ($\\text{Luas} = \\pi j^2$) seperti aktiviti halaman 127 buku teks.",
+        "prompt": "Susun baris kod Python berikut mengikut struktur kawalan jujukan untuk mengira luas permukaan bulatan (Luas = π × j²) seperti aktiviti halaman 127 buku teks.",
         "steps": [
           {
             "id": "s1",
@@ -42,14 +42,15 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(\"Luas permukaan bulatan ialah\", round(luas, 2), \"m persegi\")"
           }
         ],
+        "altOrders": [["s2", "s1", "s3", "s4"]],
         "misconception": "mc-f2-32-jujukan",
-        "explanation": "Secara jujukan: tetapkan pemalar `pi`, terima input jejari `j`, kira `luas`, dan akhirnya cetak hasil yang dibundarkan."
+        "explanation": "Secara jujukan: tetapkan pemalar `pi` dan terima input jejari `j` (kedua-dua baris ini boleh ditukar tempat), kira `luas`, dan akhirnya cetak hasil yang dibundarkan."
       },
       {
         "id": "f2-3.2.1-i-q02",
         "kind": "order",
         "skill": "apply",
-        "prompt": "Susun baris kod Python untuk menukar suhu darjah Celsius kepada Fahrenheit menggunakan rumus $F = (C \\times 1.8) + 32$.",
+        "prompt": "Susun baris kod Python untuk menukar suhu darjah Celsius kepada Fahrenheit menggunakan rumus F = (C × 1.8) + 32.",
         "steps": [
           {
             "id": "s1",
@@ -98,8 +99,9 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(\"Jumlah:\", jumlah, \"Purata:\", purata)"
           }
         ],
+        "altOrders": [["s2", "s1", "s3", "s4", "s5"]],
         "misconception": "mc-f2-32-jujukan",
-        "explanation": "Kedua-dua markah perlu dibaca terlebih dahulu, diikuti pengiraan `jumlah`, pengiraan `purata`, dan paparan output."
+        "explanation": "Kedua-dua markah perlu dibaca terlebih dahulu (dalam mana-mana urutan), diikuti pengiraan `jumlah`, pengiraan `purata`, dan paparan output."
       },
       {
         "id": "f2-3.2.1-i-q04",
@@ -128,8 +130,9 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(\"Baki wang anda: RM\", round(baki, 2))"
           }
         ],
+        "altOrders": [["s1", "s3", "s2", "s4", "s5"], ["s2", "s1", "s3", "s4", "s5"], ["s2", "s3", "s1", "s4", "s5"], ["s3", "s1", "s2", "s4", "s5"], ["s3", "s2", "s1", "s4", "s5"]],
         "misconception": "mc-f2-32-jujukan",
-        "explanation": "Harga seunit, kuantiti dan wang tunai mesti diperoleh sebelum formula baki dikira dan dicetak."
+        "explanation": "Harga seunit, kuantiti dan wang tunai mesti diperoleh (dalam mana-mana urutan) sebelum formula baki dikira dan dicetak."
       },
       {
         "id": "f2-3.2.1-i-q05",
@@ -154,8 +157,9 @@ export const checkpoints: Checkpoint[] = [
             "text": "print(jam, \"jam dan\", baki_minit, \"minit\")"
           }
         ],
+        "altOrders": [["s1", "s3", "s2", "s4"]],
         "misconception": "mc-f2-32-jujukan",
-        "explanation": "Input `jumlah_minit` diterima dahulu, kemudian `// 60` mendapatkan jam penuh dan `% 60` mendapatkan baki minit sebelum dicetak."
+        "explanation": "Input `jumlah_minit` diterima dahulu, kemudian `// 60` mendapatkan jam penuh dan `% 60` mendapatkan baki minit (kedua-dua pengiraan ini boleh ditukar tempat) sebelum dicetak."
       },
       {
         "id": "f2-3.2.1-i-q06",
@@ -165,7 +169,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Melaksanakan arahan baris demi baris secara linear dari atas ke bawah mengikut urutan"
+            "text": "Melaksanakan arahan baris demi baris dari atas ke bawah"
           },
           {
             "id": "b",
@@ -194,21 +198,21 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Atur cara terhenti dengan ralat masa larian (`NameError`) kerana pemboleh ubah belum ditakrifkan"
+            "text": "Ralat masa larian (`NameError`) kerana `panjang` belum ditakrifkan"
           },
           {
             "id": "b",
-            "text": "Python menunggu sehingga baris bawah selesai secara automatik",
+            "text": "Python melangkau baris itu dan mengira `luas` selepas input dibaca",
             "misconception": "mc-f2-32-jujukan"
           },
           {
             "id": "c",
-            "text": "Nilai `luas` ditetapkan kepada 1 secara lalai",
+            "text": "Nilai `luas` ditetapkan kepada 0 secara lalai lalu output menjadi 0",
             "misconception": "mc-f2-32-jujukan"
           },
           {
             "id": "d",
-            "text": "Tiada sebarang kesan terhadap output",
+            "text": "Tiada kesan kerana Python menyusun semula baris secara automatik",
             "misconception": "mc-f2-32-jujukan"
           }
         ],
@@ -337,7 +341,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.1-ii-q02",
         "kind": "input",
-        "skill": "trace",
+        "skill": "apply",
         "prompt": "Lengkapkan kata kunci Python bagi cabang kedua struktur kawalan pelbagai pilihan:\n\n```python\nif skor >= 85:\n    gred = 'A'\n____ skor >= 70:\n    gred = 'B'\nelse:\n    gred = 'C'\n```",
         "accept": [
           "elif"
@@ -429,10 +433,13 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.1-ii-q06",
         "kind": "input",
-        "skill": "trace",
+        "skill": "recall",
         "prompt": "Simbol tanda baca apakah yang WAJIB ditaip pada penghujung baris `if syarat`, `elif syarat` dan `else` dalam Python?",
         "accept": [
-          ":"
+          ":",
+          "titik bertindih",
+          "titik bertindih (:)",
+          "colon"
         ],
         "placeholder": "Taip simbol...",
         "traps": [
@@ -445,7 +452,7 @@ export const checkpoints: Checkpoint[] = [
             "misconception": "mc-f2-32-pilihan"
           }
         ],
-        "explanation": "Setiap kepala penyataan blok kawalan (`if`, `elif`, `else`, `for`, `while`) dalam Python mesti diakhiri dengan tanda titik bertindih (`:`)."
+        "explanation": "Setiap kepala pernyataan blok kawalan (`if`, `elif`, `else`, `for`, `while`) dalam Python mesti diakhiri dengan tanda titik bertindih (`:`)."
       },
       {
         "id": "f2-3.2.1-ii-q07",
@@ -509,7 +516,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Kenyataan `else` ialah cabang lalai terakhir dan TIDAK boleh menerima sebarang ungkapan syarat"
+            "text": "Kenyataan `else` tidak boleh menerima ungkapan syarat"
           },
           {
             "id": "b",
@@ -562,7 +569,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.1-ii-q11",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Apakah nilai `yuran` selepas kod ini dilaksanakan dengan `ahli = False`?\n\n```python\nyuran = 50\nif ahli == True:\n    yuran = yuran - 15\n```",
         "options": [
           {
@@ -864,7 +871,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.1-iii-q08",
         "kind": "mcq",
         "skill": "trace",
-        "prompt": "Berdasarkan kod pada soalan sebelumnya, apakah output apabila `markah = 68` dan `hadir = 98`?",
+        "prompt": "Apakah output bagi kod berikut apabila `markah = 68` dan `hadir = 98`?\n\n```python\nif markah >= 80:\n    if hadir >= 90:\n        print(\"Anugerah Pengetua\")\n    else:\n        print(\"Cemerlang Akademik\")\nelse:\n    print(\"Cuba Lagi\")\n```",
         "options": [
           {
             "id": "a",
@@ -1121,7 +1128,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Gelung `for` dikawal dengan bilangan lelaran yang diketahui, manakala gelung `while` dikawal dengan keadaan yang bilangan lelarannya tidak diketahui"
+            "text": "Gelung `for` untuk bilangan lelaran tetap, manakala `while` dikawal oleh syarat"
           },
           {
             "id": "b",
@@ -1232,12 +1239,12 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.1-iv-q12",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Berapa kalikah badan gelung `while` dilaksanakan bagi kod berikut?\n\n```python\nbil = 10\nwhile bil < 5:\n    print(bil)\n    bil = bil + 1\n```",
         "options": [
           {
             "id": "a",
-            "text": "0 kali (tidak dilaksanakan langsung)"
+            "text": "0 kali"
           },
           {
             "id": "b",
@@ -1290,7 +1297,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.2-q02",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Merujuk Contoh 3.28 (komisen 8% untuk jualan > RM800, komisen 5% untuk jualan > RM500), jualan RM900 tersilap mendapat 5% (**ralat logik**). Klik baris syarat yang tersalah susun.",
+        "prompt": "Merujuk Contoh 3.28 (komisen 8% untuk jualan > RM800, komisen 5% untuk jualan > RM500), jualan RM900 tersilap mendapat 5% (**ralat logik**). Klik baris syarat yang disemak terlalu awal sehingga menyebabkan ralat ini.",
         "lines": [
           "jum_jualan = 900",
           "if jum_jualan > 500:",
@@ -1304,7 +1311,7 @@ export const checkpoints: Checkpoint[] = [
         "lineTraps": {
           "5": "mc-f2-32-pilihan"
         },
-        "explanation": "Oleh sebab `900 > 500` disemak dahulu pada baris ke-2 dan bernilai `True`, syarat `> 800` tidak pernah dicapai. Syarat `jum_jualan > 800` mesti disemak terlebih dahulu."
+        "explanation": "Syarat `jum_jualan > 500` pada baris ke-2 disemak dahulu dan `900 > 500` bernilai `True`, maka syarat `> 800` tidak pernah dicapai. Pembetulannya ialah menyemak `jum_jualan > 800` dahulu, diikuti `elif jum_jualan > 500:`."
       },
       {
         "id": "f2-3.2.2-q03",
@@ -1401,26 +1408,26 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Ralat dirujuk sebagai pepijat (bug), dan proses membaikinya dipanggil penyahpepijat (debugging)"
+            "text": "Pepijat (bug); proses membaikinya ialah penyahpepijatan (debugging)"
           },
           {
             "id": "b",
-            "text": "Ralat dirujuk sebagai lelaran, dan proses membaikinya dipanggil pengitlakan",
+            "text": "Lelaran (iteration); proses membaikinya ialah pengitlakan (generalisation)",
             "misconception": "mc-f2-32-nyahpepijat"
           },
           {
             "id": "c",
-            "text": "Ralat dirujuk sebagai pemalar, dan proses membaikinya dipanggil umpukan",
+            "text": "Pemalar (constant); proses membaikinya ialah umpukan (assignment)",
             "misconception": "mc-f2-32-nyahpepijat"
           },
           {
             "id": "d",
-            "text": "Ralat dirujuk sebagai pengecam, dan proses membaikinya dipanggil kompilasi",
+            "text": "Pengecam (identifier); proses membaikinya ialah kompilasi (compilation)",
             "misconception": "mc-f2-32-nyahpepijat"
           }
         ],
         "answer": "a",
-        "explanation": "Kesilapan dalam kod atur cara digelar pepijat (bug), manakala proses mengesan dan membaikinya dipanggil penyahpepijat (debugging)."
+        "explanation": "Kesilapan dalam kod atur cara digelar pepijat (bug), manakala proses mengesan dan membaikinya dipanggil penyahpepijatan (debugging)."
       },
       {
         "id": "f2-3.2.2-q09",
@@ -1430,7 +1437,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Jumlah ahli pasukan termasuk ketua ialah 6 orang, maka jumlah komisen sepatutnya dibahagi dengan 6"
+            "text": "Pasukan ada 6 orang termasuk ketua, maka perlu dibahagi dengan 6"
           },
           {
             "id": "b",
@@ -1439,7 +1446,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "c",
-            "text": "Pembahagian dengan 5 mencetuskan `ZeroDivisionError`",
+            "text": "Pembahagian dengan 5 mencetuskan `ZeroDivisionError` semasa larian",
             "misconception": "mc-f2-32-nyahpepijat"
           },
           {
@@ -1459,26 +1466,26 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Menambah pernyataan kemas kini pemboleh ubah kawalan di dalam gelung supaya syarat `while` akhirnya menjadi `False`"
+            "text": "Menambah kemas kini pemboleh ubah kawalan di dalam badan gelung"
           },
           {
             "id": "b",
-            "text": "Menukar semua fungsi `print()` kepada `input()`",
+            "text": "Menukar fungsi `print()` di dalam gelung kepada `input()` supaya gelung menunggu",
             "misconception": "mc-f2-32-nyahpepijat"
           },
           {
             "id": "c",
-            "text": "Memadamkan tanda titik bertindih `:` pada baris `while`",
+            "text": "Memadamkan tanda titik bertindih `:` pada hujung baris `while`",
             "misconception": "mc-f2-32-pilihan"
           },
           {
             "id": "d",
-            "text": "Menukarkan syarat `while` kepada `while True:`",
+            "text": "Menukarkan syarat gelung kepada `while True:` supaya gelung sentiasa diuji",
             "misconception": "mc-f2-32-nyahpepijat"
           }
         ],
         "answer": "a",
-        "explanation": "Gelung `while` memerlukan kemas kini syarat/pembilang di dalam badan gelung agar ia berhenti apabila mencapai syarat penamatan."
+        "explanation": "Gelung `while` memerlukan kemas kini syarat/pembilang di dalam badan gelung supaya syarat `while` akhirnya menjadi `False` dan gelung berhenti."
       },
       {
         "id": "f2-3.2.2-q11",
@@ -1488,7 +1495,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Bagi memastikan atur cara bebas daripada pepijat dan masih bertindak tepat sebagaimana yang diharapkan"
+            "text": "Untuk memastikan perubahan tidak memperkenalkan pepijat baharu"
           },
           {
             "id": "b",
@@ -1507,7 +1514,7 @@ export const checkpoints: Checkpoint[] = [
           }
         ],
         "answer": "a",
-        "explanation": "Setiap pengubahsuaian kod berisiko memperkenalkan ralat sintaks, masa larian atau logik baharu, maka pengujian berterusan memastikan kualiti output."
+        "explanation": "Setiap pengubahsuaian kod berisiko memperkenalkan ralat sintaks, masa larian atau logik baharu, maka pengujian berterusan memastikan atur cara masih bebas pepijat dan bertindak seperti yang diharapkan."
       }
     ]
   },
@@ -1565,7 +1572,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.3-q03",
         "kind": "input",
-        "skill": "apply",
+        "skill": "trace",
         "prompt": "Jejak output akhir `bil_genap` bagi gabungan gelung `for` dan pilihan `if` berikut:\n\n```python\nbil_genap = 0\nfor n in range(1, 8):\n    if n % 2 == 0:\n        bil_genap = bil_genap + 1\nprint(bil_genap)\n```",
         "accept": [
           "3"
@@ -1590,7 +1597,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.3-q04",
         "kind": "input",
-        "skill": "apply",
+        "skill": "trace",
         "prompt": "Jejak nilai `jumlah` yang dicetak oleh kod gabungan berikut:\n\n```python\njumlah = 0\nfor x in [10, -5, 20, -3, 15]:\n    if x > 0:\n        jumlah = jumlah + x\nprint(jumlah)\n```",
         "accept": [
           "45"
@@ -1611,8 +1618,8 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2.3-q05",
         "kind": "input",
-        "skill": "apply",
-        "prompt": "Dalam atur cara kuiz matematik 5 soalan (halaman 165 buku teks), setiap jawapan betul menambah 20 markah:\n\n```python\nskor = 0\nfor s in range(1, 6):\n    # pengguna menjawab betul bagi 4 daripada 5 soalan\n``` \nBerapakah nilai akhir `skor` jika murid menjawab **4 soalan betul** dan **1 salah**?",
+        "skill": "trace",
+        "prompt": "Dalam atur cara kuiz matematik 5 soalan (halaman 165 buku teks), setiap jawapan betul menambah 20 markah:\n\n```python\nskor = 0\nfor s in range(1, 6):\n    jawapan = int(input(\"Berapakah \" + str(s) + \" x 2? \"))\n    if jawapan == s * 2:\n        skor = skor + 20\nprint(skor)\n```\n\nBerapakah nilai `skor` yang dicetak jika murid menjawab **4 soalan betul** dan **1 salah**?",
         "accept": [
           "80"
         ],
@@ -1627,12 +1634,12 @@ export const checkpoints: Checkpoint[] = [
             "misconception": "mc-f2-32-gabungan"
           }
         ],
-        "explanation": "Cawangan `if jawapan == betul:` menambah 20 markah sebanyak 4 kali (`4 × 20 = 80`)."
+        "explanation": "Gelung `for` bertanya 5 soalan (`s` = 1 hingga 5). Cabang `if jawapan == s * 2:` menambah 20 markah setiap kali jawapan betul, iaitu sebanyak 4 kali (`4 × 20 = 80`)."
       },
       {
         "id": "f2-3.2.3-q06",
         "kind": "input",
-        "skill": "apply",
+        "skill": "trace",
         "prompt": "Apakah output yang dicetak oleh segmen kod berikut?\n\n```python\nkira_a = 0\nfor huruf in \"MALAYSIA\":\n    if huruf == \"A\":\n        kira_a = kira_a + 1\nprint(kira_a)\n```",
         "accept": [
           "3"
@@ -1658,7 +1665,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Menghasilkan atur cara yang lebih dinamik, kompleks, interaktif dan berupaya melakukan pelbagai fungsi"
+            "text": "Menghasilkan atur cara yang dinamik dan boleh melakukan pelbagai fungsi"
           },
           {
             "id": "b",
@@ -1687,7 +1694,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Jujukan, gelung `while` (ulangan meneka), pilihan `if-elif` (banding tekaan) dan gelung `for` (papar 'Syabas!' 5 kali)"
+            "text": "Jujukan, gelung `while`, pilihan `if-elif` dan gelung `for`"
           },
           {
             "id": "b",
@@ -1696,12 +1703,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "c",
-            "text": "Hanya satu penyataan `if` tunggal tanpa gelung",
+            "text": "Jujukan dan satu pernyataan `if` tunggal tanpa sebarang gelung",
             "misconception": "mc-f2-32-pilihan"
           },
           {
             "id": "d",
-            "text": "Hanya operator penukaran nombor perlapanan",
+            "text": "Jujukan dan gelung `for` sahaja tanpa struktur pilihan",
             "misconception": "mc-f2-32-gabungan"
           }
         ],
@@ -1716,26 +1723,26 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Supaya permainan berhenti sama ada apabila tekaan betul ATAU apabila bilangan cubaan pemain telah habis"
+            "text": "Supaya permainan tamat apabila tekaan betul atau peluang habis"
           },
           {
             "id": "b",
-            "text": "Supaya pemain terperangkap dalam gelung tak terhingga",
+            "text": "Supaya pemain terus meneka tanpa had sehingga tekaan betul",
             "misconception": "mc-f2-32-ulangan"
           },
           {
             "id": "c",
-            "text": "Supaya jawapan rahsia berubah menjadi ralat masa larian",
-            "misconception": "mc-f2-32-nyahpepijat"
+            "text": "Supaya gelung berhenti selepas tekaan pertama walaupun tekaan salah",
+            "misconception": "mc-f2-32-gabungan"
           },
           {
             "id": "d",
-            "text": "Supaya fungsi `input()` tidak diperlukan langsung",
+            "text": "Supaya fungsi `input()` tidak perlu dipanggil di dalam gelung",
             "misconception": "mc-f2-32-gabungan"
           }
         ],
         "answer": "a",
-        "explanation": "Menggabungkan syarat peluang cubaan dengan `if-else` di dalam `while` mengawal aliran permainan secara adil dan terhingga."
+        "explanation": "Menggabungkan syarat peluang cubaan dengan `if-else` di dalam `while` membolehkan permainan tamat sama ada apabila tekaan betul atau apabila bilangan cubaan pemain habis, jadi aliran permainan adil dan terhingga."
       },
       {
         "id": "f2-3.2.3-q10",
@@ -1780,8 +1787,9 @@ export const checkpoints: Checkpoint[] = [
             "text": "        print(\"Cuba lagi!\")"
           }
         ],
+        "altOrders": [["s2", "s1", "s3", "s4", "s5", "s6", "s7", "s8", "s9"], ["s1", "s2", "s3", "s4", "s5", "s7", "s6", "s8", "s9"], ["s2", "s1", "s3", "s4", "s5", "s7", "s6", "s8", "s9"]],
         "misconception": "mc-f2-32-gabungan",
-        "explanation": "Pemalar `rahsia` dan bendera `teka = True` ditetapkan di luar gelung; di dalam `while`, input dibaca dan disemak menggunakan `if-else` untuk mengemas kini `teka = False` apabila tepat."
+        "explanation": "Pemalar `rahsia` dan bendera `teka = True` ditetapkan di luar gelung (dalam mana-mana urutan); di dalam `while`, input dibaca dan disemak menggunakan `if-else`. Apabila tekaan tepat, mesej tahniah dicetak dan `teka = False` dikemas kini (kedua-dua baris ini boleh ditukar tempat) supaya gelung berhenti."
       },
       {
         "id": "f2-3.2.3-q11",
@@ -2004,7 +2012,11 @@ export const checkpoints: Checkpoint[] = [
         "prompt": "Pintu 8 — Dalam Contoh 3.28 yang telah dibaiki, jika `jum_jualan = 900` (`komisen = 0.08`) dibahagikan sama rata kepada `6` orang ahli pasukan, berapakah komisen individu (RM) bagi setiap ahli?",
         "accept": [
           "12",
-          "12.0"
+          "12.0",
+          "12.00",
+          "RM12",
+          "RM12.0",
+          "RM12.00"
         ],
         "placeholder": "Taip nilai RM...",
         "traps": [
@@ -2026,7 +2038,7 @@ export const checkpoints: Checkpoint[] = [
       {
         "id": "f2-3.2-b09",
         "kind": "mcq",
-        "skill": "understand",
+        "skill": "trace",
         "prompt": "Pintu 9 — Senarai nombor manakah yang dijana oleh `range(10, 0, -3)`?",
         "options": [
           {
@@ -2069,13 +2081,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             "id": "c",
-            "text": "Satu pernyataan `print()` tunggal",
+            "text": "Struktur pilihan `if-else` tunggal tanpa sebarang gelung",
             "misconception": "mc-f2-32-gabungan"
           },
           {
             "id": "d",
-            "text": "Pengisytiharan pemalar sahaja",
-            "misconception": "mc-f2-32-gabungan"
+            "text": "Gelung `for` dengan `range(3)` tanpa struktur pilihan",
+            "misconception": "mc-f2-32-ulangan"
           }
         ],
         "answer": "a",

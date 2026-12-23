@@ -27,6 +27,10 @@ export const misconceptions: Record<string, string> = {
     "Menukar fungsi tiga kotak popup JavaScript: window.alert() (peringatan sahaja), window.confirm() (memulangkan true/false bagi OK/Cancel) dan window.prompt() (meminta input teks).",
   "mc-f5-3c-php-update-flow":
     "Tersilap urutan parameter sambungan mysqli_connect/mysqli_select_db, menggunakan kata kunci SQL yang salah seperti CHANGE bukannya SET dalam UPDATE, atau tertinggal simbol $ pada pemboleh ubah PHP.",
+  "mc-f5-3b-post-vs-get":
+    "Keliru antara pemboleh ubah superglobal $_POST (mencapai data borang method='POST' yang tersembunyi daripada URL) dengan $_GET (mencapai parameter pada rentetan pertanyaan URL seperti ?nomurid=CL001).",
+  "mc-f5-3b-sql-missing-where":
+    "Menulis pernyataan SQL UPDATE tanpa klausa WHERE sehingga semua rekod dalam jadual dikemas kini serentak, atau tersilap sintaks pasangan medan dan nilai dalam INSERT INTO.",
   "mc-f5-3c-auth-role-redirect":
     "Gagal mengasingkan hak capaian antara Pentadbir (Admin.php yang boleh mendaftar dan memadam rekod pengguna) dengan Pengguna biasa (Pengguna.php) dalam JenisPengguna.php.",
 };
@@ -102,7 +106,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Asingkan ciri reka bentuk berikut kepada prinsip **Typography (Tipografi)** atau **Navigasi** berdasarkan buku teks hlm. 280–284.",
+          "Asingkan ciri reka bentuk berikut kepada prinsip **Typography (Tipografi)** atau **Navigasi** berdasarkan buku teks.",
         buckets: [
           { id: "typo", label: "Typography (Tipografi)" },
           { id: "nav", label: "Navigasi" },
@@ -204,7 +208,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Asingkan teknik reka bentuk berikut kepada prinsip **Perbezaan Elemen** atau **Keseimbangan Visual & Sasaran Pengguna** (hlm. 279–285).",
+          "Asingkan teknik reka bentuk berikut kepada prinsip **Perbezaan Elemen** atau **Keseimbangan Visual & Sasaran Pengguna**.",
         buckets: [
           { id: "diff", label: "Perbezaan Elemen" },
           { id: "bal", label: "Keseimbangan Visual & Sasaran Pengguna" },
@@ -286,7 +290,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Semakin tinggi resolusi skrin, semakin banyak bilangan piksel yang dipaparkan menjadikan imej dan ruang kandungan lebih terperinci.",
+            text: "Semakin tinggi resolusi skrin, semakin banyak piksel dipaparkan, maka imej dan ruang kandungan lebih terperinci.",
           },
           {
             id: "b",
@@ -317,7 +321,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Keserasian teks sebenar dengan perisian pembaca skrin (*text-to-speech*) dan papan kekunci *Braille Keyboards*.",
+            text: "Teks sebenar yang serasi dengan pembaca skrin (*text-to-speech*) dan *Braille Keyboards*.",
           },
           {
             id: "b",
@@ -326,13 +330,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Menggunakan warna teks kelabu cair di atas latar belakang putih supaya tidak silau.",
+            text: "Menggunakan warna teks kelabu cair di atas latar belakang putih supaya mata pengguna tidak silau.",
             misconception: "mc-f5-3c-emphasis-contrast",
           },
           {
             id: "d",
-            text: "Memasang animasi Flash berkelip pantas pada setiap tajuk utama.",
-            misconception: "mc-f5-3c-web-env-resolution",
+            text: "Memasang animasi berkelip pantas pada setiap tajuk utama untuk menarik perhatian.",
           },
         ],
         answer: "a",
@@ -348,17 +351,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Supaya teks dipaparkan dengan konsisten dan mudah dibaca merentasi pelbagai pelayar web serta sistem pengoperasian pengguna.",
+            text: "Supaya teks dipaparkan secara konsisten dan mudah dibaca dalam pelbagai pelayar dan sistem pengoperasian.",
           },
           {
             id: "b",
-            text: "Kerana HTML menghalang penggunaan lebih daripada satu elemen `<p>` jika fon tidak seragam.",
-            misconception: "mc-f5-3c-html-tags-empty",
+            text: "Supaya pereka bebas memilih fon hiasan yang unik kerana setiap pelayar akan memuat turun fon tersebut secara automatik.",
+            misconception: "mc-f5-3c-typography-pattern",
           },
           {
             id: "c",
-            text: "Supaya pelayan pangkalan data MySQL tidak perlu menyulitkan kata laluan pengguna.",
-            misconception: "mc-f5-3c-auth-role-redirect",
+            text: "Supaya saiz fail HTML menjadi lebih kecil kerana setiap jenis fon yang digunakan disimpan di dalam fail itu.",
           },
           {
             id: "d",
@@ -379,7 +381,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mengutamakan grafik berwarna ceria, ikon pautan bergambar yang besar dan teks yang minimum.",
+            text: "Grafik berwarna ceria, ikon pautan bergambar yang besar dan teks yang minimum.",
           },
           {
             id: "b",
@@ -410,22 +412,20 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memberi **penekanan maklumat** supaya perhatian pengguna tertumpu kepada kandungan atau tajuk yang paling penting.",
+            text: "Memberi **penekanan** supaya perhatian pengguna tertumpu pada maklumat yang paling penting.",
           },
           {
             id: "b",
-            text: "Mengurangkan saiz fail pangkalan data di dalam pelayan web.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Menjimatkan ruang supaya lebih banyak kandungan dapat dimuatkan ke dalam satu halaman web.",
           },
           {
             id: "c",
-            text: "Menyembunyikan bar navigasi daripada pengguna telefon pintar.",
-            misconception: "mc-f5-3c-page-structure-type",
+            text: "Menghias setiap bahagian halaman secara sama rata supaya tiada elemen yang lebih menonjol daripada elemen lain.",
+            misconception: "mc-f5-3c-emphasis-contrast",
           },
           {
             id: "d",
-            text: "Menggantikan keperluan pengesahan borang JavaScript pada sisi klien.",
-            misconception: "mc-f5-3c-form-validation-js",
+            text: "Mempercepat masa memuatkan halaman kerana teks tebal dan bayang memerlukan lebih sedikit data.",
           },
         ],
         answer: "a",
@@ -526,7 +526,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun aliran halaman berstruktur **Jujukan** (Rajah 3.3.16, hlm. 289) bagi modul tutorial dalam talian yang wajib diikuti langkah demi langkah.",
+          "Susun aliran halaman berstruktur **Jujukan** bagi modul tutorial dalam talian yang wajib diikuti langkah demi langkah.",
         steps: [
           { id: "s1", text: "Halaman 1: Pengenalan & Objektif Modul" },
           { id: "s2", text: "Halaman 2: Nota Konsep & Contoh Kod" },
@@ -573,7 +573,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Merujuk Rajah 3.3.16 (hlm. 289), apakah jenis penstrukturan halaman yang bermula daripada satu halaman utama (induk) di puncak lalu bercabang kepada kategori dan subhalaman di bawahnya?",
+          "Apakah jenis penstrukturan halaman yang bermula daripada satu halaman utama (induk) di puncak lalu bercabang kepada kategori dan subhalaman di bawahnya?",
         options: [
           {
             id: "a",
@@ -608,22 +608,19 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Melakar rangka susun atur kedudukan elemen seperti tajuk, navigasi, imej dan kandungan sebelum pengekodan sebenar dijalankan.",
+            text: "Melakar susun atur kedudukan tajuk, navigasi, imej dan kandungan halaman sebelum pengekodan sebenar dimulakan.",
           },
           {
             id: "b",
-            text: "Menyimpan rekod kata laluan pengguna di dalam pelayan pangkalan data MySQL.",
-            misconception: "mc-f5-3c-auth-role-redirect",
+            text: "Menguji kelajuan paparan halaman web yang telah siap dibangunkan pada pelayan Apache.",
           },
           {
             id: "c",
-            text: "Menyulitkan trafik rangkaian menggunakan algoritma Caesar Cipher.",
-            misconception: "mc-f5-3c-framework-order",
+            text: "Menghasilkan reka bentuk akhir lengkap dengan warna, fon dan imej sebenar yang terus dijadikan kod CSS.",
           },
           {
             id: "d",
-            text: "Menguji kelajuan pemprosesan skrip PHP pada pelayan Apache.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Menyenaraikan semua pautan halaman dalam tapak web supaya pengguna dapat mencarinya dengan cepat.",
           },
         ],
         answer: "a",
@@ -639,22 +636,20 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "*Breadcrumbs* memaparkan jejak laluan lokasi halaman semasa pengguna, manakala *sitemap* menyenaraikan gambaran keseluruhan semua pautan halaman dalam tapak web.",
+            text: "*Breadcrumbs* menunjukkan laluan ke halaman semasa, manakala *sitemap* menyenaraikan semua halaman dalam tapak web.",
           },
           {
             id: "b",
             text: "*Breadcrumbs* hanya berfungsi pada pelayan PHP, manakala *sitemap* hanya berfungsi dalam JavaScript.",
-            misconception: "mc-f5-3c-page-structure-type",
           },
           {
             id: "c",
-            text: "*Breadcrumbs* memadam sejarah pelayar, manakala *sitemap* menukar warna CSS.",
+            text: "*Breadcrumbs* menyenaraikan semua halaman dalam tapak web, manakala *sitemap* menunjukkan laluan pengguna ke halaman semasa.",
             misconception: "mc-f5-3c-page-structure-type",
           },
           {
             id: "d",
-            text: "Kedua-duanya mempunyai fungsi yang sama iaitu memuat naik imej ke pangkalan data.",
-            misconception: "mc-f5-3c-page-structure-type",
+            text: "Kedua-duanya berfungsi sama, iaitu menyenaraikan pautan menu utama di bahagian atas setiap halaman.",
           },
         ],
         answer: "a",
@@ -717,7 +712,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Lengkapkan tag elemen kosong (*empty element*) untuk membuat **pemisah baris baharu** (*line break*) di dalam perenggan HTML tanpa memulakan elemen `<p>` baharu.",
         code: "<p>Sekolah Menengah Kebangsaan Seri Indah,<__>43000 Kajang, Selangor.</p>",
-        accept: ["br", "BR"],
+        accept: ["br", "BR", "br/"],
         placeholder: "Tag baris baharu...",
         traps: [
           { answer: "/br", misconception: "mc-f5-3c-html-tags-empty" },
@@ -763,7 +758,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan contoh bingkai dalaman buku teks (hlm. 301), lengkapkan nama tag HTML yang memaparkan dokumen `pertama.html` di dalam bingkai halaman semasa.",
+          "Berdasarkan contoh bingkai dalaman dalam buku teks, lengkapkan nama tag HTML yang memaparkan dokumen `pertama.html` di dalam bingkai halaman semasa.",
         code: '<______ height="40%" width="100%" src="pertama.html"></iframe>',
         accept: ["iframe", "IFRAME"],
         placeholder: "Nama tag bingkai...",
@@ -815,27 +810,24 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Pada bar tajuk atau tab tetingkap pelayar web, bukannya di dalam ruang kandungan `<body>`.",
+            text: "Pada bar tajuk atau tab tetingkap pelayar web.",
           },
           {
             id: "b",
-            text: "Sebagai tajuk besar di bahagian paling bawah halaman web.",
-            misconception: "mc-f5-3c-html-tags-empty",
+            text: "Sebagai tajuk besar pada bahagian atas ruang kandungan `<body>` halaman.",
           },
           {
             id: "c",
-            text: "Di dalam kotak popup `window.alert()` secara automatik.",
-            misconception: "mc-f5-3c-popup-boxes",
+            text: "Di dalam kotak popup `window.alert()` sebaik sahaja halaman dibuka.",
           },
           {
             id: "d",
-            text: "Sebagai kapsyen di bawah setiap gambar `<img>`.",
-            misconception: "mc-f5-3c-html-iframe-link",
+            text: "Sebagai kapsyen di bawah setiap gambar `<img>` dalam halaman.",
           },
         ],
         answer: "a",
         explanation:
-          "Tag `<title>` diletakkan di dalam `<head>` dan menentukan tajuk dokumen yang tertera pada tab pelayar web serta tajuk penanda buku (*bookmark*).",
+          "Tag `<title>` diletakkan di dalam `<head>` dan menentukan tajuk dokumen yang tertera pada bar tajuk atau tab pelayar web serta tajuk penanda buku (*bookmark*). Ia tidak dipaparkan di dalam ruang kandungan `<body>`; tajuk besar dalam kandungan ditulis dengan tag seperti `<h1>`.",
       },
       {
         id: "f5-3.3.3-q09",
@@ -846,11 +838,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memaparkan kandungan fail `jadual.html` dalam sebuah bingkai berkeluasan lebar 100% dan tinggi 40% di dalam halaman semasa.",
+            text: "Memaparkan kandungan `jadual.html` dalam bingkai selebar 100% dan setinggi 40% di dalam halaman semasa.",
           },
           {
             id: "b",
-            text: "Menukar keseluruhan tab pelayar kepada `jadual.html` hanya selepas pengguna menekan butang.",
+            text: "Menukar keseluruhan tab pelayar kepada halaman `jadual.html` hanya selepas pengguna mengklik pada bingkai itu.",
             misconception: "mc-f5-3c-html-iframe-link",
           },
           {
@@ -861,7 +853,6 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "Menyembunyikan fail `jadual.html` di dalam ruangan metadata `<head>`.",
-            misconception: "mc-f5-3c-html-tags-empty",
           },
         ],
         answer: "a",
@@ -950,7 +941,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Padankan nilai sifat CSS `position` (hlm. 316–319) dengan kelakuan kedudukan elemen pada halaman web.",
+          "Padankan nilai sifat CSS `position` dengan kelakuan kedudukan elemen pada halaman web.",
         pairs: [
           {
             id: "p1",
@@ -1073,7 +1064,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Biru (`blue`), kerana *Inline Style* mempunyai keutamaan paling tinggi apabila ketiga-tiga gaya wujud serentak.",
+            text: "Biru (`blue`), kerana *Inline Style* mempunyai keutamaan paling tinggi berbanding gaya lain.",
           },
           {
             id: "b",
@@ -1093,7 +1084,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Mengikut aturan *cascading* CSS dalam buku teks (hlm. 306), **Inline Style** mempunyai keutamaan tertinggi berbanding Internal Style Sheet dan External Style Sheet.",
+          "Mengikut aturan *cascading* CSS dalam buku teks (hlm. 306), **Inline Style** mempunyai keutamaan tertinggi berbanding Internal Style Sheet dan External Style Sheet. Apabila ketiga-tiga gaya menetapkan warna `<h1>` serentak, gaya *inline* `blue` yang digunakan.",
       },
       {
         id: "f5-3.3.4-q07",
@@ -1118,7 +1109,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: '`<script rel="stylesheet" src="gaya.css"></script>`',
+            text: "`<script type=\"text/css\" rel=\"stylesheet\" src=\"gaya.css\"></script>`",
             misconception: "mc-f5-3c-css-cascade-priority",
           },
         ],
@@ -1136,7 +1127,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "`position: fixed;`" },
           { id: "b", text: "`position: static;`", misconception: "mc-f5-3c-css-position-modes" },
           { id: "c", text: "`position: relative;`", misconception: "mc-f5-3c-css-position-modes" },
-          { id: "d", text: "`border-collapse: collapse;`", misconception: "mc-f5-3c-css-position-modes" },
+          { id: "d", text: "`border-collapse: collapse;`" },
         ],
         answer: "a",
         explanation:
@@ -1151,12 +1142,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Perubahan reka bentuk dan warna keseluruhan 30 halaman dapat dilakukan dengan mengubah satu fail `.css` sahaja.",
+            text: "Rupa kesemua 30 halaman dapat diubah dengan menyunting satu fail `.css` sahaja.",
           },
           {
             id: "b",
-            text: "Ia membolehkan pelayar web melaksanakan pertanyaan SQL `UPDATE` tanpa pelayan PHP.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Setiap halaman dimuatkan tanpa pelayar perlu membaca sebarang fail lain selain fail HTML itu sendiri.",
           },
           {
             id: "c",
@@ -1166,12 +1156,11 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "Ia menghapuskan keperluan menulis tag HTML seperti `<body>` dan `<p>`.",
-            misconception: "mc-f5-3c-html-tags-empty",
           },
         ],
         answer: "a",
         explanation:
-          "Dengan *External Style Sheet*, satu fail `.css` dikongsi oleh banyak halaman HTML, maka penyelarasan gaya seluruh laman web menjadi seragam dan mudah diselenggara.",
+          "Dengan *External Style Sheet*, satu fail `.css` dikongsi oleh banyak halaman HTML, maka perubahan reka bentuk dan warna bagi kesemua 30 halaman dibuat sekali sahaja dalam fail itu, dan gaya seluruh laman web kekal seragam serta mudah diselenggara.",
       },
       {
         id: "f5-3.3.4-q10",
@@ -1182,27 +1171,24 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana nilai lalai `border-style` ialah tiada garisan (`none`), maka jenis garisan seperti `solid` atau `dashed` wajib dinyatakan.",
+            text: "Nilai lalai `border-style` ialah `none`, jadi jenis garisan seperti `solid` mesti dinyatakan.",
           },
           {
             id: "b",
-            text: "Kerana CSS tidak membenarkan warna `red` digunakan pada sempadan.",
-            misconception: "mc-f5-3c-css-cascade-priority",
+            text: "Kerana `border-color` hanya menerima kod heksadesimal seperti `#FF0000`, bukan nama warna `red`.",
           },
           {
             id: "c",
-            text: "Kerana `border-width` mesti melebihi `100px` sebelum dipaparkan oleh pelayar.",
-            misconception: "mc-f5-3c-css-cascade-priority",
+            text: "Kerana `border-width` mesti ditulis dalam unit `%`, bukan `px`, sebelum dipaparkan.",
           },
           {
             id: "d",
-            text: "Kerana sifat sempadan hanya boleh ditulis menggunakan JavaScript.",
-            misconception: "mc-f5-3c-form-validation-js",
+            text: "Kerana sifat sempadan hanya dipaparkan pada elemen `<table>`, bukan pada elemen lain.",
           },
         ],
         answer: "a",
         explanation:
-          "Dalam CSS *Borders* (hlm. 315), sifat `border-style` (seperti `solid` atau `dashed`) mesti ditetapkan terlebih dahulu supaya `border-width` dan `border-color` dapat dilukis.",
+          "Dalam CSS *Borders* (hlm. 315), sifat `border-style` (seperti `solid` atau `dashed`) mesti dinyatakan kerana nilai lalainya ialah `none`; tanpanya, `border-width` dan `border-color` tidak dilukis. Tertib penulisan sifat-sifat ini di dalam peraturan CSS tidak penting.",
       },
     ],
   },
@@ -1226,7 +1212,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan contoh pengesahan data JavaScript (hlm. 320–322), lengkapkan fungsi terbina dalam yang menyemak sama ada nilai `teksnombor` **bukan sebuah nombor** (*Not-a-Number*).",
+          "Berdasarkan contoh pengesahan data JavaScript dalam buku teks, lengkapkan fungsi terbina dalam yang menyemak sama ada nilai `teksnombor` **bukan sebuah nombor** (*Not-a-Number*).",
         code: 'if (_____(teksnombor)) {\n  window.alert("Sila masukkan nombor sahaja!");\n}',
         accept: ["isNaN"],
         placeholder: "Fungsi semakan bukan nombor...",
@@ -1258,7 +1244,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Lengkapkan nilai atribut `type` pada elemen `<input>` supaya pengguna **hanya boleh memilih satu** mod pengajian dalam kumpulan `name=\"mod\"` yang sama (hlm. 323).",
+          "Lengkapkan nilai atribut `type` pada elemen `<input>` supaya pengguna **hanya boleh memilih satu** mod pengajian dalam kumpulan `name=\"mod\"` yang sama.",
         code: '<input type="_____" name="mod" id="sepenuh"> Sepenuh Masa\n<input type="radio" name="mod" id="separuh"> Separuh Masa',
         accept: ["radio", "RADIO"],
         placeholder: "Jenis butang pilihan tunggal...",
@@ -1274,7 +1260,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Lengkapkan sifat Boolean JavaScript yang digunakan untuk menguji sama ada butang radio atau kotak semak telah **ditandakan** oleh pengguna (hlm. 324–326).",
+          "Lengkapkan sifat Boolean JavaScript yang digunakan untuk menguji sama ada butang radio atau kotak semak telah **ditandakan** oleh pengguna.",
         code: 'if (document.getElementById("sepenuh")._______ == true) {\n  window.alert("Mod Sepenuh Masa dipilih");\n}',
         accept: ["checked"],
         placeholder: "Sifat status tandaan...",
@@ -1290,7 +1276,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Berdasarkan bahagian Kotak Popup (hlm. 328–329), lengkapkan kaedah `window` yang memaparkan kotak pengesahan dengan dua butang pilihan **OK** (`true`) dan **Cancel** (`false`).",
+          "Berdasarkan bahagian Kotak Popup dalam buku teks, lengkapkan kaedah `window` yang memaparkan kotak pengesahan dengan dua butang pilihan **OK** (`true`) dan **Cancel** (`false`).",
         code: 'var pasti = window._______("Adakah anda pasti mahu menghantar borang?");',
         accept: ["confirm"],
         placeholder: "Kaedah kotak pengesahan...",
@@ -1306,7 +1292,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Lengkapkan kaedah kotak popup JavaScript (hlm. 330) yang menyediakan satu medan teks untuk meminta pengguna menaip nama mereka sebelum dipaparkan melalui `.innerHTML`.",
+          "Lengkapkan kaedah kotak popup JavaScript yang menyediakan satu medan teks untuk meminta pengguna menaip nama mereka sebelum dipaparkan melalui `.innerHTML`.",
         code: 'var nama = window.______("Sila masukkan nama anda:", "");',
         accept: ["prompt"],
         placeholder: "Kaedah kotak input popup...",
@@ -1326,11 +1312,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Butang `radio` (dengan `name` yang sama) membenarkan **satu** pilihan sahaja, manakala `checkbox` membenarkan pengguna memilih **lebih daripada satu** pilihan serentak.",
+            text: "`radio` (dengan `name` yang sama) membenarkan satu pilihan sahaja, manakala `checkbox` membenarkan beberapa pilihan serentak.",
           },
           {
             id: "b",
-            text: "Butang `radio` membenarkan banyak pilihan serentak, manakala `checkbox` menghadkan kepada satu pilihan sahaja.",
+            text: "Butang `radio` membenarkan beberapa pilihan serentak, manakala `checkbox` menghadkan pengguna kepada satu pilihan sahaja.",
             misconception: "mc-f5-3c-radio-vs-checkbox",
           },
           {
@@ -1341,7 +1327,6 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "`radio` menghantar data terus ke MySQL tanpa memerlukan elemen `<form>`.",
-            misconception: "mc-f5-3c-php-update-flow",
           },
         ],
         answer: "a",
@@ -1373,27 +1358,25 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana kedua-dua butang mempunyai nilai atribut `name` yang berbeza (`pilihan1` dan `pilihan2`), jadi pelayar menganggapnya dua kumpulan berasingan.",
+            text: "Atribut `name` kedua-dua butang berbeza, jadi pelayar menganggapnya dua kumpulan berasingan.",
           },
           {
             id: "b",
-            text: "Kerana HTML5 telah memansuhkan fungsi pilihan tunggal pada butang `radio`.",
+            text: "Kerana butang `radio` hanya menjadi pilihan tunggal jika setiap butang diberikan atribut `id` yang sama.",
             misconception: "mc-f5-3c-radio-vs-checkbox",
           },
           {
             id: "c",
-            text: "Kerana fail CSS luaran belum dipautkan ke halaman tersebut.",
-            misconception: "mc-f5-3c-css-cascade-priority",
+            text: "Kerana atribut `checked` belum ditetapkan pada salah satu butang tersebut.",
           },
           {
             id: "d",
-            text: "Kerana atribut `value` wajib bernilai nombor bulat.",
-            misconception: "mc-f5-3c-form-validation-js",
+            text: "Kerana atribut `value` belum diberikan kepada setiap butang radio.",
           },
         ],
         answer: "a",
         explanation:
-          "Semua butang `radio` dalam satu kumpulan pilihan tunggal wajib berkongsi nilai atribut `name` yang sama (contohnya `name=\"pilihan\"`).",
+          "Semua butang `radio` dalam satu kumpulan pilihan tunggal wajib berkongsi nilai atribut `name` yang sama (contohnya `name=\"pilihan\"`). Di sini `pilihan1` dan `pilihan2` berbeza, maka setiap butang menjadi kumpulannya sendiri. Atribut `id`, `checked` dan `value` tidak menentukan kumpulan.",
       },
       {
         id: "f5-3.3.5-q10",
@@ -1409,16 +1392,17 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: '  else if (isNaN(teksnombor)) { window.alert("Umur mestilah nombor!"); }' },
           { id: "s6", text: "}" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5", "s6"]],
         misconception: "mc-f5-3c-form-validation-js",
         explanation:
-          "Fungsi pengesahan membaca `.value` daripada elemen DOM terlebih dahulu, menyemak medan kosong (`== \"\"`), kemudian menyemak sama ada input angka sah menggunakan `isNaN(...)`.",
+          "Fungsi pengesahan membaca `.value` daripada elemen DOM terlebih dahulu, menyemak medan kosong (`== \"\"`), kemudian menyemak sama ada input angka sah menggunakan `isNaN(...)`. Dua baris bacaan `.value` boleh ditulis dalam sebarang tertib asalkan kedua-duanya sebelum semakan `if`.",
       },
       {
         id: "f5-3.3.5-q11",
         kind: "order",
         skill: "apply",
         prompt:
-          "Berdasarkan contoh `window.prompt()` buku teks (hlm. 330), susun langkah fungsi JavaScript untuk meminta nama pengguna dan memaparkan ucapan pada elemen `<p id=\"papar\"></p>`.",
+          "Berdasarkan contoh `window.prompt()` dalam buku teks, susun langkah fungsi JavaScript untuk meminta nama pengguna dan memaparkan ucapan pada elemen `<p id=\"papar\"></p>`.",
         steps: [
           { id: "s1", text: 'var nama = window.prompt("Sila masukkan nama anda:", "");' },
           { id: "s2", text: 'if (nama != null && nama != "") {' },
@@ -1451,7 +1435,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Berdasarkan aliran kemas kini data buku teks (hlm. 332–342), susun perjalanan interaksi antara tiga fail PHP (`Senarai.php`, `Kemaskini.php`, `ProsesKemaskini.php`) dari awal hingga akhir.",
+          "Berdasarkan aliran kemas kini data dalam buku teks, susun perjalanan interaksi antara tiga fail PHP (`Senarai.php`, `Kemaskini.php`, `ProsesKemaskini.php`) dari awal hingga akhir.",
         steps: [
           {
             id: "s1",
@@ -1479,7 +1463,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod PHP di dalam `Kemaskini.php` (hlm. 336–337) untuk menyambung ke pangkalan data `dbPelajar` dan mencapai rekod murid yang dipilih.",
+          "Susun baris kod PHP di dalam `Kemaskini.php` untuk menyambung ke pangkalan data `dbPelajar` dan mencapai rekod murid yang dipilih.",
         steps: [
           { id: "s1", text: "$noP = $_GET['nomurid'];" },
           { id: "s2", text: '$con = mysqli_connect("localhost", "root", "");' },
@@ -1487,16 +1471,20 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: '$hasil = mysqli_query($con, "SELECT * FROM MURID WHERE NOMURID = \'$noP\'");' },
           { id: "s5", text: "$row = mysqli_fetch_array($hasil);" },
         ],
+        altOrders: [
+          ["s2", "s1", "s3", "s4", "s5"],
+          ["s2", "s3", "s1", "s4", "s5"],
+        ],
         misconception: "mc-f5-3c-php-update-flow",
         explanation:
-          "`Kemaskini.php` mengambil parameter `$_GET['nomurid']`, membuka sambungan `mysqli_connect(\"localhost\", \"root\", \"\")`, memilih pangkalan data `mysqli_select_db($con, \"dbPelajar\")`, menjalankan pertanyaan `SELECT`, dan mengekstrak baris melalui `mysqli_fetch_array($hasil)`.",
+          "`Kemaskini.php` mengambil parameter `$_GET['nomurid']`, membuka sambungan `mysqli_connect(\"localhost\", \"root\", \"\")`, memilih pangkalan data `mysqli_select_db($con, \"dbPelajar\")`, menjalankan pertanyaan `SELECT`, dan mengekstrak baris melalui `mysqli_fetch_array($hasil)`. Bacaan `$_GET['nomurid']` boleh dibuat sebelum, di antara atau selepas dua langkah sambungan, asalkan sebelum pertanyaan `SELECT` yang menggunakan `$noP`.",
       },
       {
         id: "f5-3.3.6-q03",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod PHP di dalam `ProsesKemaskini.php` (hlm. 340–341) untuk menyimpan perubahan maklumat murid dan kembali ke halaman senarai.",
+          "Susun baris kod PHP di dalam `ProsesKemaskini.php` untuk menyimpan perubahan maklumat murid dan kembali ke halaman senarai.",
         steps: [
           { id: "s1", text: '$con = mysqli_connect("localhost", "root", "");' },
           { id: "s2", text: 'mysqli_select_db($con, "dbPelajar");' },
@@ -1508,9 +1496,16 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "mysqli_query($con, $q);" },
           { id: "s6", text: "header('location:Senarai.php');" },
         ],
+        altOrders: [
+          ["s1", "s3", "s2", "s4", "s5", "s6"],
+          ["s1", "s3", "s4", "s2", "s5", "s6"],
+          ["s3", "s1", "s2", "s4", "s5", "s6"],
+          ["s3", "s1", "s4", "s2", "s5", "s6"],
+          ["s3", "s4", "s1", "s2", "s5", "s6"],
+        ],
         misconception: "mc-f5-3c-php-update-flow",
         explanation:
-          "Selepas menyambung ke pangkalan data dan membaca nilai `$_POST`, skrip membina pernyataan `UPDATE ... SET ... WHERE ...`, melaksanakannya dengan `mysqli_query($con, $q)`, dan melencongkan pelayar melalui `header('location:Senarai.php');`.",
+          "Selepas menyambung ke pangkalan data dan membaca nilai `$_POST`, skrip membina pernyataan `UPDATE ... SET ... WHERE ...`, melaksanakannya dengan `mysqli_query($con, $q)`, dan melencongkan pelayar melalui `header('location:Senarai.php');`. Bacaan `$_POST` dan pembinaan `$q` boleh dibuat sebelum atau di antara langkah sambungan, asalkan `$q` dibina selepas data dibaca dan sebelum `mysqli_query()`.",
       },
       {
         id: "f5-3.3.6-q04",
@@ -1528,9 +1523,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: '  <input type="submit" value="Simpan Kemas Kini">' },
           { id: "s5", text: "</form>" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"]],
         misconception: "mc-f5-3c-php-update-flow",
         explanation:
-          "Medan `<input type=\"hidden\" name=\"nomurid\" ...>` memastikan kunci primer rekod dihantar bersama data `POST` ke `ProsesKemaskini.php` tanpa boleh diubah secara tidak sengaja oleh pengguna.",
+          "Medan `<input type=\"hidden\" name=\"nomurid\" ...>` memastikan kunci primer rekod dihantar bersama data `POST` ke `ProsesKemaskini.php` tanpa boleh diubah secara tidak sengaja oleh pengguna. Medan tersembunyi dan kotak teks `nama` boleh disusun dalam sebarang tertib di dalam `<form>`.",
       },
       {
         id: "f5-3.3.6-q05",
@@ -1557,31 +1553,28 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Mengapakah buku teks (hlm. 338) menggunakan fungsi `htmlspecialchars($row['NAMA'], ENT_QUOTES)` apabila memaparkan nilai asal di dalam atribut `value=\"...\"` pada borang kemas kini?",
+          "Mengapakah buku teks menggunakan fungsi `htmlspecialchars($row['NAMA'], ENT_QUOTES)` apabila memaparkan nilai asal di dalam atribut `value=\"...\"` pada borang kemas kini?",
         options: [
           {
             id: "a",
-            text: "Supaya aksara khas seperti tanda petikan tunggal (`'`) pada nama seperti `Dato' Ali` atau `Mu'az` tidak memecahkan sintaks atribut HTML.",
+            text: "Supaya tanda petikan dalam nama murid tidak menamatkan nilai atribut `value` lebih awal.",
           },
           {
             id: "b",
-            text: "Untuk menukar semua huruf kecil nama murid kepada huruf besar di dalam MySQL.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Untuk menukar semua huruf nama murid kepada huruf besar sebelum dipaparkan dalam kotak teks.",
           },
           {
             id: "c",
-            text: "Untuk memadamkan rekod murid secara automatik selepas borang dibuka.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Untuk menyulitkan nama murid supaya tidak dapat dibaca oleh pengguna lain.",
           },
           {
             id: "d",
-            text: "Kerana PHP mengharamkan penggunaan `echo` tanpa `htmlspecialchars`.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Kerana PHP tidak membenarkan `echo` digunakan di dalam atribut HTML tanpa fungsi ini.",
           },
         ],
         answer: "a",
         explanation:
-          "`htmlspecialchars(..., ENT_QUOTES)` menukar tanda petikan `\"` dan `'` kepada entiti HTML selamat supaya nama yang mengandungi apostrof dipaparkan penuh tanpa memotong atribut `value`.",
+          "`htmlspecialchars(..., ENT_QUOTES)` menukar `\"` kepada `&quot;` dan `'` kepada `&#039;`. Oleh itu, nama yang mengandungi tanda petikan tidak menamatkan nilai atribut `value` lebih awal, sama ada atribut itu ditulis dengan petikan berganda atau tunggal, dan nama dipaparkan penuh dalam kotak teks.",
       },
       {
         id: "f5-3.3.6-q07",
@@ -1592,7 +1585,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Urutan argumen pertama dan kedua tertukar; nama pelayan `\"localhost\"` mestilah diletakkan sebelum nama pengguna `\"root\"`.",
+            text: "Argumen pertama dan kedua tertukar; `\"localhost\"` mesti ditulis sebelum `\"root\"`.",
           },
           {
             id: "b",
@@ -1601,7 +1594,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Fungsi `mysqli_connect` hanya menerima satu argumen sahaja.",
+            text: "Fungsi `mysqli_connect` memerlukan nama pangkalan data sebagai argumen pertama, bukan nama pelayan.",
             misconception: "mc-f5-3c-php-update-flow",
           },
           {
@@ -1623,7 +1616,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menggunakan kata kunci `CHANGE` bukannya `SET`, serta tertinggal simbol `$` pada pemboleh ubah `'$kelas'`.",
+            text: "Kata kunci `CHANGE` digunakan bukannya `SET`, dan simbol `$` tertinggal pada `'$kelas'`.",
           },
           {
             id: "b",
@@ -1637,7 +1630,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Menggunakan tanda petikan tunggal di sekeliling pemboleh ubah rentetan `'$nama'`.",
+            text: "Tanda petikan tunggal di sekeliling `'$nama'` menghalang nilai pemboleh ubah daripada dimasukkan ke dalam rentetan SQL.",
             misconception: "mc-f5-3c-php-update-flow",
           },
         ],
@@ -1654,22 +1647,21 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kesemua rekod murid di dalam jadual `murid` akan bertukar kelas kepada `'5 Sains'`.",
+            text: "Semua rekod dalam jadual `murid` akan bertukar kelas kepada `'5 Sains'`.",
           },
           {
             id: "b",
-            text: "Tiada sebarang rekod yang akan dikemas kini oleh MySQL.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Tiada rekod dikemas kini kerana MySQL menolak pernyataan `UPDATE` yang tidak mempunyai klausa `WHERE`.",
+            misconception: "mc-f5-3b-sql-missing-where",
           },
           {
             id: "c",
             text: "Hanya rekod baris terakhir sahaja yang akan dikemas kini.",
-            misconception: "mc-f5-3c-php-update-flow",
+            misconception: "mc-f5-3b-sql-missing-where",
           },
           {
             id: "d",
             text: "Jadual `murid` akan dipadamkan terus daripada pangkalan data.",
-            misconception: "mc-f5-3c-php-update-flow",
           },
         ],
         answer: "a",
@@ -1685,22 +1677,19 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Melencongkan (*redirect*) pelayar pengguna secara automatik kembali ke halaman `Senarai.php` bagi melihat data terkini.",
+            text: "Melencongkan pelayar kembali ke `Senarai.php` supaya pengguna dapat melihat data terkini.",
           },
           {
             id: "b",
             text: "Memasukkan elemen HTML `<header>` ke bahagian atas fail `Senarai.php`.",
-            misconception: "mc-f5-3c-html-tags-empty",
           },
           {
             id: "c",
-            text: "Menutup sambungan pelayan pangkalan data MySQL dan memadam sesi pengguna.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Memaparkan kandungan `Senarai.php` di bawah mesej kejayaan tanpa meninggalkan halaman `ProsesKemaskini.php`.",
           },
           {
             id: "d",
             text: "Memuatkan fail CSS luaran bernama `Senarai.php`.",
-            misconception: "mc-f5-3c-css-cascade-priority",
           },
         ],
         answer: "a",
@@ -1792,9 +1781,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: '  <input type="submit" value="Log Masuk">' },
           { id: "s5", text: "</form>" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"]],
         misconception: "mc-f5-3c-auth-role-redirect",
         explanation:
-          "Borang log masuk menggunakan `method=\"POST\"` supaya kata laluan tidak terdedah pada URL, serta `<input type=\"password\">` supaya aksara yang ditaip disembunyikan sebagai titik/bintang.",
+          "Borang log masuk menggunakan `method=\"POST\"` supaya kata laluan tidak terdedah pada URL, serta `<input type=\"password\">` supaya aksara yang ditaip disembunyikan sebagai titik/bintang. Kotak nama pengguna dan kata laluan boleh disusun dalam sebarang tertib.",
       },
       {
         id: "f5-3.3.7-q04",
@@ -1812,9 +1802,13 @@ export const checkpoints: Checkpoint[] = [
           },
           { id: "s5", text: "header('location:Admin.php');" },
         ],
+        altOrders: [
+          ["s2", "s1", "s3", "s4", "s5"],
+          ["s2", "s3", "s1", "s4", "s5"],
+        ],
         misconception: "mc-f5-3c-auth-role-redirect",
         explanation:
-          "Apabila pentadbir menekan pautan *Hapus Rekod* (`Padam.php?namapengguna=...`), skrip membaca `$_GET['namapengguna']`, melaksanakan `DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = '$namaP'`, dan kembali ke `Admin.php`.",
+          "Apabila pentadbir menekan pautan *Hapus Rekod* (`Padam.php?namapengguna=...`), skrip membaca `$_GET['namapengguna']`, melaksanakan `DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = '$namaP'`, dan kembali ke `Admin.php`. Bacaan `$_GET['namapengguna']` boleh dibuat sebelum, di antara atau selepas dua langkah sambungan, asalkan sebelum pertanyaan `DELETE`.",
       },
       {
         id: "f5-3.3.7-q05",
@@ -1832,9 +1826,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "$row = mysqli_fetch_array($hasil);" },
           { id: "s5", text: 'echo "Selamat Datang, " . $row["NAMA"];' },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5"]],
         misconception: "mc-f5-3c-auth-role-redirect",
         explanation:
-          "`Pengguna.php` menerima parameter `namapengguna` daripada lencongan `JenisPengguna.php`, membuat pertanyaan `SELECT` khusus untuk pengguna tersebut sahaja, dan memaparkan maklumat yang dibenarkan.",
+          "`Pengguna.php` menerima parameter `namapengguna` daripada lencongan `JenisPengguna.php`, membuat pertanyaan `SELECT` khusus untuk pengguna tersebut sahaja, dan memaparkan maklumat yang dibenarkan. Bacaan `$_GET` dan sambungan boleh ditulis dalam sebarang tertib kerana kedua-duanya hanya diperlukan semasa pertanyaan `SELECT`.",
       },
       {
         id: "f5-3.3.7-q06",
@@ -1845,7 +1840,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`Admin.php` membenarkan pentadbir mendaftar pengguna baharu (`Daftar.php`), melihat senarai semua pengguna dan menghapus rekod (`Padam.php`), manakala `Pengguna.php` hanya memaparkan maklumat yang ditetapkan untuk pengguna tersebut sahaja.",
+            text: "`Admin.php` boleh mendaftar dan memadam akaun pengguna, manakala `Pengguna.php` hanya memaparkan maklumat pengguna itu.",
           },
           {
             id: "b",
@@ -1854,18 +1849,17 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Kedua-dua `Admin.php` dan `Pengguna.php` memberikan akses penuh kepada jadual `PENGGUNA` tanpa sebarang sekatan.",
+            text: "Kedua-dua `Admin.php` dan `Pengguna.php` memberikan akses penuh kepada jadual `PENGGUNA` tanpa sebarang sekatan peranan.",
             misconception: "mc-f5-3c-auth-role-redirect",
           },
           {
             id: "d",
             text: "`Admin.php` hanya mengandungi kod CSS, manakala `Pengguna.php` mengandungi pangkalan data MySQL.",
-            misconception: "mc-f5-3c-css-cascade-priority",
           },
         ],
         answer: "a",
         explanation:
-          "Pentadbir sistem bertanggungjawab mengurus akaun pengguna (daftar, senarai penuh, padam rekod) di `Admin.php`, manakala pengguna biasa dihadkan kepada paparan maklumat peribadi/tertentu di `Pengguna.php`.",
+          "Pentadbir sistem mengurus akaun pengguna di `Admin.php`: mendaftar pengguna baharu (`Daftar.php`), melihat senarai semua pengguna dan memadam rekod (`Padam.php`). Pengguna biasa pula dihadkan kepada paparan maklumat yang ditetapkan untuknya sahaja di `Pengguna.php`.",
       },
       {
         id: "f5-3.3.7-q07",
@@ -1892,27 +1886,24 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`type=\"password\"` menyembunyikan aksara kata laluan di skrin daripada dilihat orang sekeliling, manakala `method=\"POST\"` menghalang kata laluan daripada terpapar secara terbuka pada bar alamat URL pelayar.",
+            text: "`password` menyembunyikan aksara yang ditaip, manakala `POST` tidak memaparkan data borang pada URL.",
           },
           {
             id: "b",
             text: "Kerana `method=\"GET\"` tidak disokong oleh mana-mana pelayar web moden.",
-            misconception: "mc-f5-3c-php-update-flow",
           },
           {
             id: "c",
-            text: "Kerana `type=\"password\"` menyulitkan pangkalan data MySQL secara automatik tanpa PHP.",
-            misconception: "mc-f5-3c-auth-role-redirect",
+            text: "`type=\"password\"` menyulitkan kata laluan sebelum disimpan dalam MySQL, manakala `method=\"POST\"` memadam kata laluan selepas dihantar.",
           },
           {
             id: "d",
             text: "Supaya pengguna tidak perlu menaip nama pengguna semasa log masuk.",
-            misconception: "mc-f5-3c-auth-role-redirect",
           },
         ],
         answer: "a",
         explanation:
-          "Gabungan `type=\"password\"` dan kaedah penghantaran HTTP `POST` melindungi kerahsiaan kata laluan pada paparan skrin dan mengelakkannya direkodkan dalam rentetan pertanyaan URL.",
+          "`type=\"password\"` menyembunyikan aksara kata laluan di skrin daripada dilihat orang sekeliling, manakala kaedah `POST` menghantar data borang tanpa memaparkannya dalam rentetan pertanyaan pada bar alamat URL. Kedua-duanya tidak menyulitkan kata laluan.",
       },
       {
         id: "f5-3.3.7-q09",
@@ -1923,16 +1914,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`$bil_baris` bernilai `1`, syarat `$row['JENISPENGGUNA'] == 'Pentadbir'` bernilai `false`, lalu pelayar dilencongkan ke `Pengguna.php?namapengguna=farah`.",
+            text: "Dilencongkan ke `Pengguna.php?namapengguna=farah` kerana jenisnya bukan `'Pentadbir'`.",
           },
           {
             id: "b",
-            text: "Pelayar dilencongkan ke `Admin.php` kerana `$bil_baris > 0`.",
+            text: "Pelayar dilencongkan ke `Admin.php` kerana `$bil_baris > 0` dan rekod Farah wujud dalam jadual.",
             misconception: "mc-f5-3c-auth-role-redirect",
           },
           {
             id: "c",
-            text: "Mesej `\"Nama Pengguna atau Katalaluan Salah\"` dipaparkan.",
+            text: "Mesej `\"Nama Pengguna atau Katalaluan Salah\"` dipaparkan kerana Farah bukan pentadbir.",
             misconception: "mc-f5-3c-auth-role-redirect",
           },
           {
@@ -1954,12 +1945,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Supaya log masuk hanya dibenarkan apabila **kedua-dua** nama pengguna dan kata laluan sepadan pada rekod yang sama.",
+            text: "Supaya log masuk hanya berjaya jika nama pengguna **dan** kata laluan sepadan pada rekod yang sama.",
           },
           {
             id: "b",
-            text: "Kerana MySQL tidak menyokong kata kunci `OR` di dalam pernyataan `SELECT`.",
-            misconception: "mc-f5-3c-php-update-flow",
+            text: "Kerana MySQL tidak menyokong kata kunci `OR` dalam klausa `WHERE` bagi pernyataan `SELECT`.",
           },
           {
             id: "c",
@@ -1969,7 +1959,6 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "Untuk mengisih senarai pengguna mengikut urutan abjad.",
-            misconception: "mc-f5-3c-php-update-flow",
           },
         ],
         answer: "a",
@@ -2231,7 +2220,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "Pernyataan A, B dan C benar mengikut buku teks Bab 3.3. Tag `<br>` dan `<img>` ialah *empty elements* (tiada tag penutup), manakala elemen yang kekal pada *viewport* semasa ditatal ialah `position: fixed;`.",
+          "Pernyataan tentang resolusi skrin yang lebih tinggi, kotak semak `checkbox` dan `Admin.php` bagi pentadbir adalah benar mengikut buku teks Bab 3.3. Tag `<br>` dan `<img>` ialah *empty elements* (tiada tag penutup), manakala elemen yang kekal pada *viewport* semasa ditatal ialah `position: fixed;`, bukan `static`.",
       },
       {
         id: "f5-3.3-q10",
@@ -2257,9 +2246,9 @@ export const checkpoints: Checkpoint[] = [
           "Dalam `Senarai.php`, pautan ditulis sebagai `<a href=\"Kemaskini.php?nomurid=M105\">Kemaskini</a>`. Bagaimanakah fail `Kemaskini.php` mencapai nilai `'M105'` tersebut?",
         options: [
           { id: "a", text: "Melalui pemboleh ubah superglobal `$_GET['nomurid']`" },
-          { id: "b", text: "Melalui pemboleh ubah superglobal `$_POST['M105']`", misconception: "mc-f5-3c-php-update-flow" },
-          { id: "c", text: "Melalui fungsi JavaScript `window.prompt('nomurid')`", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "d", text: "Melalui tag CSS `<link href=\"nomurid\">`", misconception: "mc-f5-3c-css-cascade-priority" },
+          { id: "b", text: "Melalui pemboleh ubah superglobal `$_POST['M105']`", misconception: "mc-f5-3b-post-vs-get" },
+          { id: "c", text: "Melalui fungsi JavaScript `window.prompt('nomurid')`" },
+          { id: "d", text: "Melalui tag CSS `<link href=\"nomurid\">`" },
         ],
         answer: "a",
         explanation:

@@ -13,6 +13,7 @@ import {
 import type { FormLevel, Item } from "@/lib/review/types";
 import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/components/print-button";
+import { QuestText } from "@/components/review/quest-text";
 
 export const dynamic = "force-dynamic";
 
@@ -39,7 +40,7 @@ function renderItemBody(item: Item) {
                 <span className="font-mono font-bold">
                   {String.fromCharCode(65 + idx)}.
                 </span>{" "}
-                {o.text}
+                <QuestText text={o.text} />
                 {correct ? "  [✓ Correct]" : ""}
               </li>
             );
@@ -56,7 +57,7 @@ function renderItemBody(item: Item) {
           <ol className="space-y-1 font-mono">
             {item.steps.map((s, idx) => (
               <li key={s.id}>
-                <strong>{idx + 1}.</strong> {s.text}
+                <strong>{idx + 1}.</strong> <QuestText text={s.text} />
               </li>
             ))}
           </ol>
@@ -71,7 +72,7 @@ function renderItemBody(item: Item) {
           <ul className="space-y-1">
             {item.pairs.map((p) => (
               <li key={p.id}>
-                <strong>{p.left}</strong> ↔ {p.right}
+                <strong><QuestText text={p.left} /></strong> ↔ <QuestText text={p.right} />
               </li>
             ))}
           </ul>
@@ -91,7 +92,7 @@ function renderItemBody(item: Item) {
                   .filter((c) => c.bucket === b.id)
                   .map((c) => (
                     <li key={c.id} className="text-foreground">
-                      {c.text}
+                      <QuestText text={c.text} />
                     </li>
                   ))}
               </ul>
@@ -372,8 +373,8 @@ export default async function ChapterTeacherGuidePage({
                       </span>
                     </div>
 
-                    <p className="mt-3 whitespace-pre-line text-sm font-semibold leading-relaxed text-foreground">
-                      {item.prompt}
+                    <p className="mt-3 text-sm font-semibold leading-relaxed text-foreground">
+                      <QuestText text={item.prompt} />
                     </p>
 
                     {item.code && (
@@ -396,7 +397,7 @@ export default async function ChapterTeacherGuidePage({
                           Discussion & Teaching Explanation:{" "}
                         </strong>
                         <span className="leading-relaxed text-stone-800">
-                          {item.explanation}
+                          <QuestText text={item.explanation} />
                         </span>
                       </div>
                       {traps.length > 0 && (

@@ -96,13 +96,13 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Padankan generasi skala litar bersepadu dengan contoh kegunaan utamanya mengikut Jadual 1.3.1 buku teks.",
         pairs: [
-          { id: "p1", left: "MSI (1967–1971)", right: "Litar Flip-flop, Adder/Counter dan Multiplexer" },
+          { id: "p1", left: "MSI (1967–1971)", right: "Litar Adder/Counter dan Multiplexer" },
           { id: "p2", left: "LSI (1972–1980)", right: "Ingatan komputer dan pemproses mikro 8 bit" },
           { id: "p3", left: "ULSI (1991–1999)", right: "Pemproses mikro untuk pemprosesan grafik" },
           { id: "p4", left: "GSI (2000–kini)", right: "Pemproses moden melebihi 1,000,000 get seperti Pentium IV" },
         ],
         explanation:
-          "Pertambahan kepadatan get logik daripada MSI ke GSI membolehkan cip beralih daripada pengira asas kepada pemproses grafik dan pemproses moden berskala giga.",
+          "MSI digunakan untuk litar asas seperti adder, counter dan multiplexer; LSI untuk ingatan dan pemproses mikro 8 bit; ULSI untuk pemproses grafik; GSI untuk pemproses moden seperti Pentium IV. Kepadatan get yang semakin tinggi membolehkan fungsi cip menjadi semakin kompleks.",
       },
       {
         id: "f5-1.3.1-q04",
@@ -159,7 +159,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana IC bersaiz kecil, murah, berfungsi pada voltan rendah serta mampu mengawal kuasa yang terhad.",
+            text: "Kerana IC bersaiz kecil, murah dan berfungsi pada voltan yang rendah.",
           },
           {
             id: "b",
@@ -220,7 +220,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah hubungan antara bilangan pin pada sesebuah litar bersepadu (IC) dengan keupayaannya?",
         options: [
-          { id: "a", text: "Semakin banyak pin pada litar bersepadu, semakin banyak fungsi yang dapat dilaksanakan oleh cip tersebut" },
+          { id: "a", text: "Semakin banyak pin, semakin banyak fungsi yang dapat dilaksanakan oleh cip" },
           { id: "b", text: "Semakin banyak pin pada litar bersepadu, semakin sedikit jumlah get logik yang boleh dimuatkan", misconception: "mc-f5-1b-ic-components" },
           { id: "c", text: "Bilangan pin hanya berfungsi sebagai hiasan perumah plastik tanpa sambungan ke serpihan silikon", misconception: "mc-f5-1b-ic-components" },
           { id: "d", text: "Semua litar bersepadu wajib mempunyai tepat dua pin sahaja", misconception: "mc-f5-1b-ic-components" },
@@ -265,15 +265,15 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Padankan setiap kombinasi get logik dalam Jadual 1.3.3 (hlm. 41) dengan gabungan get logik asas yang membentuknya.",
+          "Padankan setiap kombinasi get logik dalam Jadual 1.3.3 (hlm. 41) dengan binaan get yang menghasilkannya.",
         pairs: [
-          { id: "p1", left: "Get TAK DAN", right: "Gabungan Get DAN diikuti Get TAK" },
-          { id: "p2", left: "Get TAK ATAU", right: "Gabungan Get ATAU diikuti Get TAK" },
-          { id: "p3", left: "Get XATAU (Eksklusif ATAU)", right: "Gabungan Get DAN + Get TAK + Get ATAU" },
-          { id: "p4", left: "Get XTAKATAU (Eksklusif TAK-ATAU)", right: "Gabungan Get DAN + Get TAK + Get TAK ATAU" },
+          { id: "p1", left: "Get TAK DAN", right: "Get DAN diikuti Get TAK" },
+          { id: "p2", left: "Get TAK ATAU", right: "Get ATAU diikuti Get TAK" },
+          { id: "p3", left: "Get XATAU (Eksklusif ATAU)", right: "Get DAN, TAK dan ATAU yang membentuk A.B' + A'.B" },
+          { id: "p4", left: "Get XTAKATAU (Eksklusif TAK-ATAU)", right: "Get XATAU diikuti Get TAK, setara dengan A.B + A'.B'" },
         ],
         explanation:
-          "Jadual 1.3.3 menerangkan bagaimana keempat-empat get kombinasi terhasil daripada gabungan get-get logik asas DAN, ATAU dan TAK.",
+          "TAK DAN ialah DAN yang outputnya disongsangkan, dan TAK ATAU ialah ATAU yang outputnya disongsangkan. XATAU dibina daripada get DAN, TAK dan ATAU sebagai `A.B' + A'.B` (output 1 apabila input berbeza). XTAKATAU ialah XATAU yang outputnya disongsangkan, iaitu `A.B + A'.B'` (output 1 apabila input sama).",
       },
       {
         id: "f5-1.3.2-q03",
@@ -376,13 +376,13 @@ export const checkpoints: Checkpoint[] = [
           "Seorang murid melukis simbol get `ATAU`, kemudian menambah satu garisan melengkung selari pada bahagian sisi input tanpa sebarang bulatan kecil pada output. Apakah get logik yang telah dilukis?",
         options: [
           { id: "a", text: "Get XATAU (Eksklusif ATAU)" },
-          { id: "b", text: "Get TAK ATAU", misconception: "mc-f5-1b-gate-symbols" },
-          { id: "c", text: "Get XTAKATAU", misconception: "mc-f5-1b-gate-symbols" },
-          { id: "d", text: "Get TAK DAN", misconception: "mc-f5-1b-gate-symbols" },
+          { id: "b", text: "Get TAK ATAU (ATAU diikuti TAK)", misconception: "mc-f5-1b-gate-symbols" },
+          { id: "c", text: "Get XTAKATAU (Eksklusif TAK-ATAU)", misconception: "mc-f5-1b-gate-symbols" },
+          { id: "d", text: "Get TAK DAN (DAN diikuti TAK)", misconception: "mc-f5-1b-gate-symbols" },
         ],
         answer: "a",
         explanation:
-          "Garisan melengkung tambahan pada input simbol ATAU tanpa bulatan kecil di hujung output ialah simbol piawai bagi get `XATAU`.",
+          "Garisan melengkung tambahan pada input simbol ATAU tanpa bulatan kecil di hujung output ialah simbol piawai bagi get `XATAU`. XTAKATAU mempunyai garisan yang sama berserta bulatan kecil, TAK ATAU ialah simbol ATAU dengan bulatan kecil tanpa garisan tambahan, dan TAK DAN berbentuk D dengan bulatan kecil.",
       },
       {
         id: "f5-1.3.2-q10",
@@ -505,7 +505,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt:
           "Tulis ungkapan Boolean bagi output `F` sebuah get **ATAU** yang menerima dua input `A` dan `B` (gunakan huruf besar dan simbol operator piawai).",
-        accept: ["F = A + B", "A + B"],
+        accept: ["F = A + B", "A + B", "F = B + A", "B + A"],
         placeholder: "F = ...",
         traps: [
           { answer: "F = A . B", misconception: "mc-f5-1b-and-vs-or-boolean" },
@@ -538,13 +538,13 @@ export const checkpoints: Checkpoint[] = [
           "Sebuah get logik dua input menghasilkan jujukan output `0, 1, 1, 0` bagi input `(0,0), (0,1), (1,0), (1,1)`. Apakah jenis get logik tersebut?",
         options: [
           { id: "a", text: "Get XATAU (Eksklusif ATAU)" },
-          { id: "b", text: "Get ATAU", misconception: "mc-f5-1b-xor-vs-xnor" },
-          { id: "c", text: "Get XTAKATAU", misconception: "mc-f5-1b-xor-vs-xnor" },
-          { id: "d", text: "Get TAK ATAU", misconception: "mc-f5-1b-nand-nor-invert" },
+          { id: "b", text: "Get ATAU (tambah logik A + B)", misconception: "mc-f5-1b-xor-vs-xnor" },
+          { id: "c", text: "Get XTAKATAU (Eksklusif TAK-ATAU)", misconception: "mc-f5-1b-xor-vs-xnor" },
+          { id: "d", text: "Get TAK ATAU (ATAU diikuti TAK)", misconception: "mc-f5-1b-nand-nor-invert" },
         ],
         answer: "a",
         explanation:
-          "Hanya get XATAU yang menghasilkan `1` apabila input berlainan (`0,1` dan `1,0`) dan menghasilkan `0` apabila kedua-dua input sama (`0,0` dan `1,1`).",
+          "Hanya get XATAU yang menghasilkan `1` apabila input berlainan (`0,1` dan `1,0`) dan menghasilkan `0` apabila kedua-dua input sama (`0,0` dan `1,1`). Sebagai perbandingan, ATAU menghasilkan `0, 1, 1, 1`, XTAKATAU `1, 0, 0, 1` dan TAK ATAU `1, 0, 0, 0`.",
       },
       {
         id: "f5-1.3.3-q10",
@@ -587,7 +587,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menyemak output yang dihasilkan daripada get/litar logik serta membuktikan teorem algebra Boolean.",
+            text: "Menyemak output get/litar logik serta membuktikan teorem algebra Boolean.",
           },
           {
             id: "b",
@@ -597,7 +597,6 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "c",
             text: "Menukar kod sumber Java terus kepada pangkalan data SQL.",
-            misconception: "mc-f5-1b-truth-table-rows",
           },
           {
             id: "d",
@@ -731,7 +730,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menyediakan lajur perantaraan bagi output setiap get (`P` dan `Q`) dari kiri ke kanan sebelum menilai lajur output akhir `F`.",
+            text: "Menyediakan lajur bagi output perantaraan `P` dan `Q` sebelum menilai lajur `F`.",
           },
           {
             id: "b",
@@ -751,7 +750,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Jadual 1.3.6 (hlm. 47) menunjukkan setiap get perantaraan (`P` dan `Q`) dijadikan lajur dalam jadual kebenaran supaya nilai akhir `F` dapat dijejak dengan tepat baris demi baris.",
+          "Jadual 1.3.6 (hlm. 47) menunjukkan output setiap get perantaraan (`P` dan `Q`) dijadikan lajur dalam jadual kebenaran, diisi dari kiri ke kanan, supaya nilai akhir `F` dapat dijejak dengan tepat baris demi baris.",
       },
       {
         id: "f5-1.3.4-q09",
@@ -840,7 +839,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Rajah 1.3.3 buku teks (hlm. 48): Bahagian 1 menyalurkan input `B` melalui Get TAK menghasilkan `P = B'`. Bahagian 2 menyalurkan `A` dan `P` ke dalam Get DAN menghasilkan `Q`. Tulis ungkapan Boolean bagi `Q` (gunakan tanda `'` untuk bar dan `.` untuk DAN).",
         code: "P = B'\nQ = ____",
-        accept: ["A.B'", "A . B'", "AB'"],
+        accept: ["A.B'", "A . B'", "AB'", "B'.A", "B'A", "A·B'", "B'·A"],
         placeholder: "Ungkapan bagi Q...",
         traps: [
           { answer: "A+B'", misconception: "mc-f5-1b-and-vs-or-boolean" },
@@ -856,7 +855,29 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sambungan Rajah 1.3.3 (hlm. 48): Bahagian 3 menyalurkan `Q` (iaitu `A.B'`) bersama-sama talian `A` ke dalam Get ATAU bagi menghasilkan output akhir `F`. Lengkapkan ungkapan Boolean bagi `F`.",
         code: "Q = A.B'\nF = ________",
-        accept: ["A.B' + A", "A.B'+A", "AB' + A", "A + A.B'"],
+        accept: [
+          "A.B' + A",
+          "A.B'+A",
+          "AB' + A",
+          "A + A.B'",
+          "A + AB'",
+          "B'.A + A",
+          "B'A + A",
+          "A + B'.A",
+          "A + B'A",
+          "A·B' + A",
+          "B'·A + A",
+          "A + A·B'",
+          "A + B'·A",
+          "(A.B') + A",
+          "(AB') + A",
+          "(B'.A) + A",
+          "(B'A) + A",
+          "A + (A.B')",
+          "A + (AB')",
+          "A + (B'.A)",
+          "A + (B'A)",
+        ],
         placeholder: "Ungkapan Boolean akhir...",
         traps: [
           { answer: "A.B' . A", misconception: "mc-f5-1b-and-vs-or-boolean" },
@@ -872,7 +893,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Input `A` melalui Get TAK menghasilkan `P`, manakala input `B` melalui Get TAK menghasilkan `Q`. Kedua-dua `P` dan `Q` kemudiannya memasuki sebuah Get DAN menghasilkan `F`. Tulis ungkapan Boolean bagi `F` (gunakan `'` sebagai tanda bar).",
         code: "P = A'\nQ = B'\nF = ______",
-        accept: ["A'.B'", "A' . B'", "A'B'"],
+        accept: ["A'.B'", "A' . B'", "A'B'", "B'.A'", "B'A'", "A'·B'", "B'·A'"],
         placeholder: "Ungkapan Boolean, guna ' sebagai bar...",
         traps: [
           { answer: "(A.B)'", misconception: "mc-f5-1b-nand-nor-invert" },
@@ -888,7 +909,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam sebuah litar dua input, Get 1 ialah `DAN` yang menerima `A` dan `B` (`P = A.B`), Get 2 ialah `ATAU` yang menerima `A` dan `B` (`Q = A + B`), dan Get 3 ialah `DAN` yang menerima `P` dan `Q`. Lengkapkan ungkapan Boolean bagi output `F`.",
         code: "P = A.B\nQ = A + B\nF = (A.B) _ (A + B)",
-        accept: [".", "*"],
+        accept: [".", "*", "·", "×"],
         placeholder: "Simbol operator Get 3...",
         traps: [{ answer: "+", misconception: "mc-f5-1b-and-vs-or-boolean" }],
         explanation:
@@ -901,7 +922,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jika `P = A + B` disalurkan terus ke dalam sebuah Get **TAK** untuk menghasilkan `F`, tulis ungkapan Boolean bagi `F` menggunakan kurungan dan tanda `'`.",
         code: "P = A + B\nF = _______",
-        accept: ["(A + B)'", "(A+B)'"],
+        accept: ["(A + B)'", "(A+B)'", "(B + A)'"],
         placeholder: "(...)'",
         traps: [
           { answer: "A' + B'", misconception: "mc-f5-1b-nand-nor-invert" },
@@ -934,27 +955,27 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`A' · B'` menyongsangkan `A` dan `B` secara berasingan sebelum melalui Get DAN, manakala `(A · B)'` mendarab `A` dan `B` dahulu di dalam Get TAK DAN.",
+            text: "`A' · B'` menyongsangkan setiap input sebelum Get DAN; `(A · B)'` menyongsangkan output Get DAN.",
           },
           {
             id: "b",
-            text: "Tiada sebarang perbezaan; kedua-duanya menghasilkan jadual kebenaran yang sama.",
+            text: "Tiada perbezaan kerana bar boleh dipindahkan ke dalam kurungan, jadi jadual kebenarannya sama.",
             misconception: "mc-f5-1b-nand-nor-invert",
           },
           {
             id: "c",
-            text: "`A' · B'` menggunakan Get ATAU manakala `(A · B)'` menggunakan Get XATAU.",
+            text: "`A' · B'` menggabungkan dua input bersongsang dengan Get ATAU; `(A · B)'` menggunakan Get XATAU.",
             misconception: "mc-f5-1b-and-vs-or-boolean",
           },
           {
             id: "d",
-            text: "`(A · B)'` tidak memerlukan sebarang operasi penyongsangan.",
+            text: "`(A · B)'` hanya memerlukan Get DAN kerana bar di luar kurungan tidak memerlukan Get TAK.",
             misconception: "mc-f5-1b-nand-nor-invert",
           },
         ],
         answer: "a",
         explanation:
-          "`A' · B'` bernilai `1` hanya apabila `(0,0)`, manakala `(A · B)'` bernilai `1` bagi `(0,0), (0,1), (1,0)`. Kedudukan bar menentukan sama ada penyongsangan berlaku sebelum atau selepas get DAN.",
+          "Dalam `A' · B'`, `A` dan `B` disongsangkan secara berasingan (dua get TAK) sebelum memasuki get DAN. Dalam `(A · B)'`, `A` dan `B` didarab dahulu dan hasilnya disongsangkan (get TAK DAN). Jadual kebenarannya berbeza: `A' · B'` bernilai `1` hanya bagi `(0,0)`, manakala `(A · B)'` bernilai `1` bagi `(0,0), (0,1), (1,0)`.",
       },
       {
         id: "f5-1.3.5-q08",
@@ -1016,9 +1037,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Masukkan kedua-dua keluaran P dan Q ke dalam Get ATAU pada peringkat akhir" },
           { id: "s4", text: "Tulis ungkapan penuh output sebagai F = (A . B)' + A'" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4"]],
         misconception: "mc-f5-1b-circuit-trace-order",
         explanation:
-          "Setiap cabang perantaraan (`P` dan `Q`) diterbitkan dahulu sebelum digabungkan pada get ATAU terakhir.",
+          "Setiap cabang perantaraan (`P` dan `Q`) diterbitkan dahulu sebelum digabungkan pada get ATAU terakhir. Cabang `P` dan `Q` berada pada peringkat yang sama dan tidak bergantung antara satu sama lain, jadi `P` atau `Q` boleh diterbitkan dahulu.",
       },
     ],
   },
@@ -1042,7 +1064,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt:
           "Merujuk contoh pada halaman 50 buku teks: tukarkan syarat pernyataan logik `(A = 0 DAN B = 0)` kepada sebutan ungkapan Boolean (gunakan tanda `'` untuk bar dan `.` untuk DAN).",
-        accept: ["A'.B'", "A' . B'", "A'B'"],
+        accept: ["A'.B'", "A' . B'", "A'B'", "B'.A'", "B'A'", "A'·B'", "B'·A'"],
         placeholder: "Sebutan Boolean...",
         traps: [
           { answer: "A.B", misconception: "mc-f5-1b-statement-to-boolean" },
@@ -1058,7 +1080,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt:
           "Tukarkan syarat pernyataan logik `(A = 1 DAN B = 0)` kepada sebutan ungkapan Boolean (gunakan `'` untuk bar).",
-        accept: ["A.B'", "A . B'", "AB'"],
+        accept: ["A.B'", "A . B'", "AB'", "B'.A", "B'A", "A·B'", "B'·A"],
         placeholder: "Sebutan Boolean...",
         traps: [
           { answer: "A'.B", misconception: "mc-f5-1b-statement-to-boolean" },
@@ -1072,7 +1094,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan Langkah 2 pada halaman 50 buku teks, berapakah bilangan get logik asas yang diperlukan untuk membina bahagian sebutan `A' · B'` sahaja (dua get TAK dan satu get DAN)?",
+          "Berdasarkan Langkah 2 pada halaman 50 buku teks, berapakah bilangan get logik asas yang diperlukan untuk membina bahagian sebutan `A' · B'` sahaja?",
         accept: ["3"],
         placeholder: "Bilangan get...",
         traps: [
@@ -1087,7 +1109,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Jadual 1.3.7 buku teks (hlm. 50) bagi ungkapan `F = A'B' + AB + AB'`, apakah nilai output `F` pada satu-satunya baris yang menghasilkan `0`, iaitu apabila `A = 0` dan `B = 1`?",
+          "Merujuk Jadual 1.3.7 buku teks (hlm. 50) bagi ungkapan `F = A'B' + AB + AB'`, apakah nilai output `F` apabila `A = 0` dan `B = 1`?",
         accept: ["0"],
         placeholder: "0 atau 1...",
         traps: [{ answer: "1", misconception: "mc-f5-1b-statement-to-boolean" }],
@@ -1194,9 +1216,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Sambungkan keluaran A'.B' dan A.B ke dalam satu get ATAU untuk menghasilkan F" },
           { id: "s4", text: "Uji keempat-empat baris input (0,0), (0,1), (1,0), (1,1) dalam jadual kebenaran" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4"]],
         misconception: "mc-f5-1b-statement-to-boolean",
         explanation:
-          "Setiap syarat `DAN` dibina sebagai cabang get DAN (dengan get TAK bagi input bernilai 0), kemudian digabungkan melalui get ATAU dan diuji dalam jadual kebenaran.",
+          "Setiap syarat `DAN` dibina sebagai cabang get DAN (dengan get TAK bagi input bernilai 0), kemudian digabungkan melalui get ATAU dan diuji dalam jadual kebenaran. Kedua-dua cabang tidak bergantung antara satu sama lain, jadi syarat pertama atau kedua boleh diterjemah dahulu.",
       },
     ],
   },
@@ -1244,7 +1267,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt:
           "Merujuk Contoh 6 (hlm. 52), buku teks menyatakan bahawa cabang `A' · B'` adalah **setara** dengan satu get kombinasi tunggal mengikut hukum De Morgan `(A + B)' = A' · B'`. Namakan get kombinasi tunggal tersebut.",
-        accept: ["TAK ATAU", "get TAK ATAU", "NOR"],
+        accept: ["TAK ATAU", "get TAK ATAU", "NOR", "TAK-ATAU", "get TAK-ATAU", "get NOR"],
         placeholder: "Nama get logik...",
         traps: [
           { answer: "TAK DAN", misconception: "mc-f5-1b-nand-nor-invert" },
@@ -1377,7 +1400,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Bagi memudahkan proses pengubahsuaian saiz dan bentuk litar melalui penggantian get-get yang setara tanpa mengubah ketepatan output.",
+            text: "Supaya litar boleh dipermudah atau digantikan dengan get yang setara tanpa mengubah output.",
           },
           {
             id: "b",
@@ -1460,11 +1483,13 @@ export const checkpoints: Checkpoint[] = [
         accept: ["1,1,1,0", "1, 1, 1, 0", "1110"],
         placeholder: "4 bit dipisahkan koma...",
         traps: [
-          { answer: "0,1,1,0", misconception: "mc-f5-1b-nand-nor-invert" },
-          { answer: "1,0,0,0", misconception: "mc-f5-1b-xor-vs-xnor" },
+          { answer: "0,1,1,0", misconception: "mc-f5-1b-circuit-trace-order" },
+          { answer: "1,0,0,0", misconception: "mc-f5-1b-circuit-trace-order" },
+          { answer: "0,1,1,1", misconception: "mc-f5-1b-nand-nor-invert" },
+          { answer: "1,0,0,1", misconception: "mc-f5-1b-xor-vs-xnor" },
         ],
         explanation:
-          "`P` bernilai `1,0,0,0` dan `Q` bernilai `0,1,1,0`. Apabila digabungkan melalui get ATAU (`P + Q`), output `F` ialah `1,1,1,0`.",
+          "`P` bernilai `1,0,0,0` dan `Q` bernilai `0,1,1,0`. Apabila digabungkan melalui get ATAU (`P + Q`), output `F` ialah `1,1,1,0`. Jawapan `0,1,1,0` atau `1,0,0,0` hanya mengambil satu cabang (`Q` atau `P`), manakala `0,1,1,1` terlupa songsangan get TAK ATAU dan `1,0,0,1` menukar XATAU dengan XTAKATAU.",
       },
       {
         id: "f5-1.3-b04",
@@ -1491,8 +1516,8 @@ export const checkpoints: Checkpoint[] = [
         lines: [
           "// Diberi ungkapan F = (S . P') + M dengan S = 1, P = 1, M = 0",
           "Langkah 1: Songsangkan P = 1 melalui Get TAK menjadi P' = 1",
-          "Langkah 2: Darabkan S dan P' melalui Get DAN: 1 . 1 = 1",
-          "Langkah 3: Tambahkan dengan M = 0 melalui Get ATAU: 1 + 0 = 1",
+          "Langkah 2: Darabkan S dengan P' melalui Get DAN untuk mendapat hasil perantaraan",
+          "Langkah 3: Tambahkan hasil perantaraan dengan M melalui Get ATAU untuk mendapat F",
         ],
         answer: 1,
         lineTraps: {
@@ -1501,7 +1526,7 @@ export const checkpoints: Checkpoint[] = [
           "3": "mc-f5-1b-and-vs-or-boolean",
         },
         explanation:
-          "Pada Langkah 1 (baris 2), apabila `P = 1` melalui Get TAK, nilainya wajib disongsangkan menjadi `P' = 0` (bukannya kekal `1`), yang sepatutnya menghasilkan `F = (1 · 0) + 0 = 0`.",
+          "Pada Langkah 1 (baris 2), apabila `P = 1` melalui Get TAK, nilainya wajib disongsangkan menjadi `P' = 0` (bukannya kekal `1`). Langkah 2 dan 3 betul: `S · P'` menggunakan get DAN dan `+ M` menggunakan get ATAU, jadi `F = (1 · 0) + 0 = 0`.",
       },
       {
         id: "f5-1.3-b06",

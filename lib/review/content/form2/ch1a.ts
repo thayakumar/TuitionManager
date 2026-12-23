@@ -17,6 +17,14 @@ export const misconceptions: Record<string, string> = {
     "Tidak membezakan kod ASCII huruf besar ('A' = 65₁₀ = 101₈) dengan huruf kecil ('a' = 97₁₀ = 141₈) atau digit aksara ('0' = 48₁₀ = 60₈).",
   "oct-machine-direct":
     "Menganggap unit pemprosesan pusat (CPU) memproses nombor perlapanan atau bahasa pengaturcaraan secara terus tanpa diterjemah kepada bahasa mesin (perduaan 0 dan 1).",
+  "oct-drop-mid-zeros":
+    "Membuang sifar pendahulu pada kumpulan 3 bit di bahagian tengah/kanan, atau menggugurkan digit 0 bagi kumpulan `000`, semasa menukar antara nombor perlapanan dengan perduaan.",
+  "oct-rem-range":
+    "Tidak memahami julat baki apabila membahagi dengan 8: baki sentiasa 0 hingga 7 (termasuk 0 dan 7), tidak pernah 8 atau lebih.",
+  "ascii-7bit-vs-8bit":
+    "Keliru antara ASCII standard 7 bit (2⁷ = 128 aksara) dengan ASCII 8 bit yang dilanjutkan (2⁸ = 256 aksara).",
+  "bin-weights-reversed":
+    "Membaca nilai tempat nombor perduaan dari kiri ke kanan sebagai 1, 2, 4, 8… dan bukannya dari kanan ke kiri (2⁰ berada di paling kanan).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -173,7 +181,7 @@ export const checkpoints: Checkpoint[] = [
           "Apakah nilai tempat yang kelima dari kanan (iaitu `8⁴`) dalam sistem nombor perlapanan?",
         options: [
           { id: "a", text: "4096" },
-          { id: "b", text: "512", misconception: "oct-place-base10" },
+          { id: "b", text: "512" },
           { id: "c", text: "10 000", misconception: "oct-place-base10" },
           { id: "d", text: "1024" },
         ],
@@ -204,7 +212,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah sistem nombor perlapanan diperkenalkan dalam bidang pengkomputeran sedangkan komputer memproses data dalam sistem perduaan?",
         options: [
-          { id: "a", text: "Untuk meringkaskan perwakilan rentetan nombor perduaan 32-bit atau 64-bit yang terlalu panjang dan sukar dibaca" },
+          { id: "a", text: "Untuk meringkaskan rentetan nombor perduaan 32-bit atau 64-bit yang sukar dibaca" },
           { id: "b", text: "Kerana litar elektronik komputer mempunyai lapan tahap voltan berbeza", misconception: "oct-machine-direct" },
           { id: "c", text: "Untuk menggantikan penggunaan sistem perpuluhan dalam urusan perbankan harian" },
           { id: "d", text: "Kerana nombor perlapanan tidak memerlukan pengekodan ASCII" },
@@ -361,14 +369,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Hakim menukarkan `2266₁₀` kepada nombor perlapanan seperti Contoh 1.1:\n`2266 ÷ 8 = 283 baki 2`\n`283 ÷ 8 = 35 baki 3`\n`35 ÷ 8 = 4 baki 3`\n`4 ÷ 8 = 0 baki 4`\nDia menulis jawapan akhir sebagai `2334₈`. Apakah kesilapan Hakim?",
         options: [
-          { id: "a", text: "Dia membaca baki dari atas ke bawah sedangkan baki mesti dibaca dari bawah ke atas (`4332₈`)" },
-          { id: "b", text: "Dia sepatutnya membahagi dengan 10 dan bukannya 8", misconception: "oct-place-base10" },
+          { id: "a", text: "Dia membaca baki dari atas ke bawah; jawapannya ialah `4332₈`" },
+          { id: "b", text: "Dia sepatutnya membahagi dengan 10 dan bukannya 8 pada setiap langkah", misconception: "oct-place-base10" },
           { id: "c", text: "Dia sepatutnya berhenti pada baris `35 ÷ 8 = 4 baki 3`", misconception: "oct-div-quotient-swap" },
           { id: "d", text: "Tiada kesilapan; `2334₈` ialah jawapan yang betul", misconception: "oct-rem-topdown" },
         ],
         answer: "a",
         explanation:
-          "Baki pertama (2) ialah nilai tempat 8⁰ paling kanan, manakala baki terakhir (4) ialah nilai tempat 8³ paling kiri. Maka jawapan tepat ialah 4332₈.",
+          "Baki mesti dibaca dari bawah ke atas. Baki pertama (2) ialah nilai tempat 8⁰ paling kanan, manakala baki terakhir (4) ialah nilai tempat 8³ paling kiri. Maka jawapan tepat ialah 4332₈.",
       },
       {
         id: "f2-1.1.2-i-q11",
@@ -378,9 +386,9 @@ export const checkpoints: Checkpoint[] = [
           "Antara nilai baki berikut, yang manakah TIDAK MUNGKIN terhasil apabila suatu nombor bulat positif dibahagikan dengan 8?",
         options: [
           { id: "a", text: "8" },
-          { id: "b", text: "0", misconception: "oct-div-quotient-swap" },
+          { id: "b", text: "0", misconception: "oct-rem-range" },
           { id: "c", text: "5" },
-          { id: "d", text: "7", misconception: "oct-allows-89" },
+          { id: "d", text: "7", misconception: "oct-rem-range" },
         ],
         answer: "a",
         explanation:
@@ -541,7 +549,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Antara pasangan berikut, yang manakah mempunyai nilai perpuluhan PALING BESAR?",
+          "Antara nombor berikut, yang manakah mempunyai nilai perpuluhan PALING BESAR?",
         options: [
           { id: "a", text: "102₈" },
           { id: "b", text: "77₈" },
@@ -605,7 +613,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Tukarkan nombor perlapanan `132₈` kepada nombor perduaan (tanpa sifar pendahulu di paling kiri, tulis digit 0 dan 1 sahaja).",
         accept: ["1011010", "001011010"],
-        traps: [{ answer: "11110", misconception: "oct-group-4bits" }],
+        traps: [{ answer: "11110", misconception: "oct-drop-mid-zeros" }],
         explanation:
           "1₈ = 001₂, 3₈ = 011₂, 2₈ = 010₂. Dicantumkan menjadi 001011010₂ atau 1011010₂.",
       },
@@ -627,9 +635,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perlapanan `705₈` kepada nombor perduaan 9-bit penuh.",
+          "Tukarkan nombor perlapanan `705₈` kepada nombor perduaan 9-bit penuh. (Tulis digit sahaja tanpa subskrip)",
         accept: ["111000101"],
-        traps: [{ answer: "1110101", misconception: "oct-group-from-left" }],
+        traps: [{ answer: "1110101", misconception: "oct-drop-mid-zeros" }],
         explanation:
           "7₈ = 111₂, 0₈ = 000₂ (mesti dikekalkan tiga sifar!), 5₈ = 101₂ → 111000101₂.",
       },
@@ -639,9 +647,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perlapanan `4702₈` kepada nombor perduaan (Praktis 1.1 buku teks).",
+          "Tukarkan nombor perlapanan `4702₈` kepada nombor perduaan (Praktis 1.1 buku teks). (Tulis digit sahaja tanpa subskrip)",
         accept: ["100111000010"],
-        traps: [{ answer: "100111010", misconception: "oct-group-from-left" }],
+        traps: [{ answer: "100111010", misconception: "oct-drop-mid-zeros" }],
         explanation:
           "4₈ = 100₂, 7₈ = 111₂, 0₈ = 000₂, 2₈ = 010₂ → 100111000010₂.",
       },
@@ -651,7 +659,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Apakah perwakilan 3-bit nombor perduaan yang setara bagi digit perlapanan `6₈`?",
+          "Apakah perwakilan 3-bit nombor perduaan yang setara bagi digit perlapanan `6₈`? (Tulis digit sahaja tanpa subskrip)",
         accept: ["110"],
         traps: [{ answer: "011", misconception: "oct-rem-topdown" }],
         explanation:
@@ -663,7 +671,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perlapanan `247₈` kepada nombor perduaan.",
+          "Tukarkan nombor perlapanan `247₈` kepada nombor perduaan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["10100111", "010100111"],
         traps: [{ answer: "1010011", misconception: "oct-group-from-left" }],
         explanation:
@@ -690,10 +698,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun perwakilan 3-bit perduaan berikut daripada nilai perlapanan PALING KECIL hingga PALING BESAR.",
         steps: [
-          { id: "s1", text: "001₂ (mewakili 1₈)" },
-          { id: "s2", text: "011₂ (mewakili 3₈)" },
-          { id: "s3", text: "101₂ (mewakili 5₈)" },
-          { id: "s4", text: "111₂ (mewakili 7₈)" },
+          { id: "s1", text: "001₂" },
+          { id: "s2", text: "011₂" },
+          { id: "s3", text: "101₂" },
+          { id: "s4", text: "111₂" },
         ],
         explanation:
           "001₂ = 1₈, 011₂ = 3₈, 101₂ = 5₈ dan 111₂ = 7₈.",
@@ -705,14 +713,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Amir menukarkan `172₈` kepada `1101010₂` seperti dalam soalan semakan Praktis 1.1(b). Mengapakah jawapan Amir SALAH?",
         options: [
-          { id: "a", text: "Kerana 1₈ = 001₂, 7₈ = 111₂, 2₈ = 010₂ sepatutnya menghasilkan `1111010₂` (beliau tersilap menulis 7₈ sebagai 10₂)" },
+          { id: "a", text: "Digit 7₈ sepatutnya `111₂`, tetapi Amir menulisnya sebagai `101₂` (nilai 5)" },
           { id: "b", text: "Kerana setiap digit perlapanan mesti diwakili oleh 4 bit perduaan", misconception: "oct-group-4bits" },
-          { id: "c", text: "Kerana digit 2₈ sepatutnya bersamaan 100₂" },
-          { id: "d", text: "Jawapan Amir sebenarnya sudah betul" },
+          { id: "c", text: "Digit 2₈ sepatutnya ditukar kepada `100₂`, bukannya `010₂`" },
+          { id: "d", text: "Jawapan Amir sudah betul kerana `172₈` dan `1101010₂` mempunyai nilai yang sama" },
         ],
         answer: "a",
         explanation:
-          "1₈ → 001₂, 7₈ → 111₂, 2₈ → 010₂. Apabila digabungkan: 001 111 010₂ = 1111010₂ (7 digit), bukannya 1101010₂.",
+          "1₈ → 001₂, 7₈ → 111₂, 2₈ → 010₂. Apabila digabungkan: 001 111 010₂ = 1111010₂ (7 digit). Jawapan Amir pula, 1101010₂ = 1 101 010 = 152₈, jadi digit 7 telah ditukar menjadi 101₂ (nilai 5).",
       },
       {
         id: "f2-1.1.2-iii-q10",
@@ -721,10 +729,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah setiap digit tunggal dalam sistem perlapanan mesti ditukarkan kepada tepat TIGA bit perduaan (termasuk sifar di hadapan kumpulan tengah/kanan)?",
         options: [
-          { id: "a", text: "Kerana 8 = 2³, maka julat digit 0 hingga 7 memerlukan tepat tiga nilai tempat perduaan (4, 2, 1)" },
-          { id: "b", text: "Kerana 1 bait mempunyai 3 bit", misconception: "oct-group-4bits" },
+          { id: "a", text: "Kerana 8 = 2³, jadi setiap digit 0 hingga 7 memerlukan tiga bit (4, 2, 1)" },
+          { id: "b", text: "Kerana satu bait terdiri daripada 3 bit, bukannya 8 bit", misconception: "oct-group-4bits" },
           { id: "c", text: "Kerana komputer tidak dapat membaca kumpulan 4 bit" },
-          { id: "d", text: "Sifar di tengah boleh dibuang tanpa mengubah nilai nombor", misconception: "oct-group-from-left" },
+          { id: "d", text: "Sifar di tengah boleh dibuang tanpa mengubah nilai nombor", misconception: "oct-drop-mid-zeros" },
         ],
         answer: "a",
         explanation:
@@ -738,7 +746,7 @@ export const checkpoints: Checkpoint[] = [
           "Antara penukaran berikut, yang manakah BETUL?",
         options: [
           { id: "a", text: "603₈ = 110000011₂" },
-          { id: "b", text: "603₈ = 110011₂", misconception: "oct-group-from-left" },
+          { id: "b", text: "603₈ = 110011₂", misconception: "oct-drop-mid-zeros" },
           { id: "c", text: "603₈ = 011000000011₂", misconception: "oct-group-4bits" },
           { id: "d", text: "603₈ = 101000011₂" },
         ],
@@ -780,7 +788,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `01000011₂` kepada nombor perlapanan (Aktiviti 1.6a buku teks).",
+          "Tukarkan nombor perduaan `01000011₂` kepada nombor perlapanan (Aktiviti 1.6a buku teks). (Tulis digit sahaja tanpa subskrip)",
         accept: ["103"],
         traps: [
           { answer: "206", misconception: "oct-group-from-left" },
@@ -795,9 +803,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `110111000₂` kepada nombor perlapanan (Aktiviti 1.6b buku teks).",
+          "Tukarkan nombor perduaan `110111000₂` kepada nombor perlapanan (Aktiviti 1.6b buku teks). (Tulis digit sahaja tanpa subskrip)",
         accept: ["670"],
-        traps: [{ answer: "67", misconception: "oct-rem-topdown" }],
+        traps: [{ answer: "67", misconception: "oct-drop-mid-zeros" }],
         explanation:
           "Kumpulkan 3 bit dari kanan: `110 111 000` → 6, 7, 0 = 670₈.",
       },
@@ -807,7 +815,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `1011101010₂` kepada nombor perlapanan (Aktiviti 1.6c buku teks).",
+          "Tukarkan nombor perduaan `1011101010₂` kepada nombor perlapanan (Aktiviti 1.6c buku teks). (Tulis digit sahaja tanpa subskrip)",
         accept: ["1352"],
         traps: [{ answer: "5650", misconception: "oct-group-from-left" }],
         explanation:
@@ -819,7 +827,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `111000001100₂` kepada nombor perlapanan (Aktiviti 1.6d buku teks).",
+          "Tukarkan nombor perduaan `111000001100₂` kepada nombor perlapanan (Aktiviti 1.6d buku teks). (Tulis digit sahaja tanpa subskrip)",
         accept: ["7014"],
         traps: [{ answer: "E0C", misconception: "oct-group-4bits" }],
         explanation:
@@ -831,7 +839,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `101110₂` kepada nombor perlapanan.",
+          "Tukarkan nombor perduaan `101110₂` kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["56"],
         traps: [{ answer: "65", misconception: "oct-rem-topdown" }],
         explanation:
@@ -843,7 +851,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `1101011₂` kepada nombor perlapanan.",
+          "Tukarkan nombor perduaan `1101011₂` kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["153"],
         traps: [{ answer: "651", misconception: "oct-group-from-left" }],
         explanation:
@@ -884,10 +892,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Danial hendak menukarkan `11011₂` kepada nombor perlapanan. Dia membahagikan dari kiri menjadi `110` dan `110` (menambah sifar di hujung kanan) lalu mendapat `66₈`. Mengapakah kaedah Danial salah?",
         options: [
-          { id: "a", text: "Pengumpulan 3 bit mesti bermula dari KANAN dan sifar hanya boleh ditambah di paling KIRI (`011 011` = `33₈`)" },
+          { id: "a", text: "Kumpulan mesti bermula dari kanan; sifar ditambah di kiri (`33₈`)" },
           { id: "b", text: "Dia sepatutnya membahagikan kepada kumpulan 4 bit (`0001 1011`)", misconception: "oct-group-4bits" },
-          { id: "c", text: "`110₂` bersamaan 7 dan bukannya 6" },
-          { id: "d", text: "Jawapan `66₈` sebenarnya betul", misconception: "oct-group-from-left" },
+          { id: "c", text: "`110₂` bersamaan 7 dan bukannya 6, jadi jawapannya `77₈`" },
+          { id: "d", text: "Jawapan `66₈` betul kerana sifar boleh ditambah di mana-mana hujung", misconception: "oct-group-from-left" },
         ],
         answer: "a",
         explanation:
@@ -916,14 +924,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kelebihan utama kaedah pengumpulan tiga digit berbanding menukarkan nombor perduaan kepada perpuluhan terlebih dahulu sebelum ke perlapanan?",
         options: [
-          { id: "a", text: "Lebih pantas dan mengelakkan kesilapan pengiraan nombor perpuluhan yang besar bagi rentetan bit yang panjang" },
-          { id: "b", text: "Boleh menghasilkan digit 8 dan 9 dengan tepat", misconception: "oct-allows-89" },
+          { id: "a", text: "Lebih pantas dan mengelakkan kesilapan pengiraan perpuluhan yang besar" },
+          { id: "b", text: "Boleh menghasilkan digit 8 dan 9 dengan tepat tanpa sebarang pembahagian", misconception: "oct-allows-89" },
           { id: "c", text: "Tidak memerlukan pengetahuan nilai tempat perduaan 4, 2 dan 1 langsung" },
-          { id: "d", text: "Hanya terpakai untuk nombor kurang daripada 8 bit" },
+          { id: "d", text: "Hanya terpakai untuk nombor perduaan yang kurang daripada 8 bit" },
         ],
         answer: "a",
         explanation:
-          "Setiap kumpulan 3 bit ditukar secara bebas kepada satu digit oktal (0–7), menjadikannya jauh lebih pantas dan bebas ralat pembahagian panjang.",
+          "Setiap kumpulan 3 bit ditukar secara bebas kepada satu digit oktal (0–7), menjadikannya jauh lebih pantas dan bebas ralat pembahagian panjang, terutamanya bagi rentetan bit yang panjang.",
       },
     ],
   },
@@ -959,7 +967,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Diberi kod ASCII bagi aksara `'B'` ialah `66₁₀` (Contoh 1.6 buku teks). Apakah perwakilan nombor perlapanannya?",
+          "Diberi kod ASCII bagi aksara `'B'` ialah `66₁₀` (Contoh 1.6 buku teks). Apakah perwakilan nombor perlapanannya? (Tulis digit sahaja tanpa subskrip)",
         accept: ["102"],
         traps: [{ answer: "201", misconception: "oct-rem-topdown" }],
         explanation:
@@ -971,7 +979,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara `'G'` ialah `71₁₀` (Contoh 1.7 buku teks). Tukarkan kepada nombor perlapanan.",
+          "Kod ASCII bagi aksara `'G'` ialah `71₁₀` (Contoh 1.7 buku teks). Tukarkan kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["107"],
         traps: [{ answer: "701", misconception: "oct-rem-topdown" }],
         explanation:
@@ -983,7 +991,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi huruf kecil `'a'` ialah `97₁₀`. Tukarkan `97₁₀` kepada nombor perlapanan.",
+          "Kod ASCII bagi huruf kecil `'a'` ialah `97₁₀`. Tukarkan `97₁₀` kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["141"],
         traps: [
           { answer: "101", misconception: "oct-ascii-case" },
@@ -998,7 +1006,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara digit `'0'` ialah `48₁₀`. Apakah nilai nombor perlapanan bagi aksara `'0'`?",
+          "Kod ASCII bagi aksara digit `'0'` ialah `48₁₀`. Apakah nilai nombor perlapanan bagi aksara `'0'`? (Tulis digit sahaja tanpa subskrip)",
         accept: ["60", "060"],
         traps: [
           { answer: "0", misconception: "oct-ascii-case" },
@@ -1013,7 +1021,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Dalam Aktiviti 1.7 buku teks, kod ASCII bagi `'T'` ialah `84₁₀`. Tukarkan `84₁₀` kepada nombor perlapanan.",
+          "Dalam Aktiviti 1.7 buku teks, kod ASCII bagi `'T'` ialah `84₁₀`. Tukarkan `84₁₀` kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["124"],
         traps: [{ answer: "421", misconception: "oct-rem-topdown" }],
         explanation:
@@ -1025,7 +1033,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Diberi aksara `'H'` diwakili kod ASCII perduaan `01001000₂`. Tukarkan kepada nombor perlapanan.",
+          "Diberi aksara `'H'` diwakili kod ASCII perduaan `01001000₂`. Tukarkan kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["110"],
         traps: [{ answer: "48", misconception: "oct-group-4bits" }],
         explanation:
@@ -1039,7 +1047,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Satu bait (8 bit) skema pengekodan ASCII standard dan lanjutan boleh mewakili sehingga berapa kombinasi aksara yang berbeza? (Kira 2⁸)",
         accept: ["256"],
-        traps: [{ answer: "128", misconception: "oct-place-base10" }],
+        traps: [{ answer: "128", misconception: "ascii-7bit-vs-8bit" }],
         explanation:
           "1 bait terdiri daripada 8 bit, maka bilangan kombinasi ialah 2⁸ = 256 aksara berbeza (muka surat 12 buku teks).",
       },
@@ -1066,10 +1074,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah dua kaedah yang dinyatakan dalam buku teks untuk menukarkan kod ASCII nombor perpuluhan kepada nombor perlapanan?",
         options: [
-          { id: "a", text: "Kaedah bahagi dengan 8 dan gunakan bakinya, serta merujuk jadual perwakilan kod ASCII dalam Lampiran A" },
-          { id: "b", text: "Kaedah bahagi dengan 16 dan kaedah darab kuasa 10", misconception: "oct-place-base10" },
+          { id: "a", text: "Bahagi dengan 8 dan gunakan baki, atau rujuk jadual kod ASCII (Lampiran A)" },
+          { id: "b", text: "Kaedah bahagi dengan 16 dan kaedah darab dengan kuasa 10 bagi setiap digit", misconception: "oct-place-base10" },
           { id: "c", text: "Kaedah pengumpulan empat bit dan penterjemahan pengkompil", misconception: "oct-group-4bits" },
-          { id: "d", text: "Kaedah pelengkap dua dan jadual kebenaran Boolean" },
+          { id: "d", text: "Kaedah pelengkap dua dan jadual kebenaran Boolean bagi setiap aksara" },
         ],
         answer: "a",
         explanation:
@@ -1203,7 +1211,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Contoh 1.8 buku teks, perkataan `'TOLONG'` (6 aksara) memerlukan 48 digit dalam kod ASCII nombor perduaan (`6 × 8 bit`). Berapakah jumlah digit yang diperlukan apabila diwakilkan dalam nombor perlapanan?",
         options: [
-          { id: "a", text: "18 digit (3 digit perlapanan bagi setiap aksara)" },
+          { id: "a", text: "18 digit" },
           { id: "b", text: "12 digit", misconception: "oct-group-4bits" },
           { id: "c", text: "24 digit" },
           { id: "d", text: "6 digit" },
@@ -1219,7 +1227,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Adakah komputer memproses kod atur cara Python atau Java secara terus tanpa sebarang terjemahan?",
         options: [
-          { id: "a", text: "Tidak; kod tersebut mesti diterjemahkan terlebih dahulu kepada bahasa mesin (nombor perduaan 0 dan 1)" },
+          { id: "a", text: "Tidak; kod mesti diterjemahkan dahulu kepada bahasa mesin (nombor perduaan 0 dan 1)" },
           { id: "b", text: "Ya; CPU moden membaca teks bahasa Inggeris dan Melayu secara terus", misconception: "oct-machine-direct" },
           { id: "c", text: "Tidak; kod tersebut diproses secara terus dalam asas perpuluhan oleh RAM", misconception: "oct-place-base10" },
           { id: "d", text: "Ya, asalkan fail disimpan dengan sambungan `.py`", misconception: "oct-machine-direct" },
@@ -1267,14 +1275,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah kod ASCII bagi `'a'` (`141₈`) dan `'A'` (`101₈`) mempunyai nilai nombor perlapanan yang berbeza?",
         options: [
-          { id: "a", text: "Kerana menekan kekunci `Shift + A` menjana kod aksara tersendiri (`65₁₀`) yang berbeza daripada `'a'` (`97₁₀`) supaya komputer membezakan huruf besar dan kecil" },
+          { id: "a", text: "Kerana huruf besar dan huruf kecil diberi kod ASCII berbeza (`65₁₀` dan `97₁₀`)" },
           { id: "b", text: "Kerana huruf besar menggunakan Unicode manakala huruf kecil menggunakan ASCII", misconception: "oct-ascii-case" },
-          { id: "c", text: "Kerana huruf kecil mempunyai saiz 16 bit dalam ASCII", misconception: "oct-group-4bits" },
-          { id: "d", text: "Tiada perbezaan; kedua-duanya diwakili oleh `101₈`", misconception: "oct-ascii-case" },
+          { id: "c", text: "Kerana huruf kecil mempunyai saiz 16 bit dalam ASCII, bukannya 8 bit", misconception: "oct-group-4bits" },
+          { id: "d", text: "Tiada perbezaan; kedua-duanya diwakili oleh `101₈` dalam jadual ASCII", misconception: "oct-ascii-case" },
         ],
         answer: "a",
         explanation:
-          "Dalam piawaian ASCII, setiap huruf besar dan huruf kecil diberikan nombor unik (beza 32₁₀ atau 40₈ antara huruf besar dan huruf kecil yang sepadan).",
+          "Menekan `Shift + A` menjana kod aksara tersendiri supaya komputer dapat membezakan huruf besar dan kecil. Dalam piawaian ASCII, setiap huruf besar dan huruf kecil diberikan nombor unik (beza 32₁₀ atau 40₈ antara huruf besar dan huruf kecil yang sepadan).",
       },
     ],
   },
@@ -1323,7 +1331,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kunci 3: Tukarkan nombor perduaan `101111001₂` kepada nombor perlapanan.",
+          "Kunci 3: Tukarkan nombor perduaan `101111001₂` kepada nombor perlapanan. (Tulis digit sahaja tanpa subskrip)",
         accept: ["571"],
         traps: [{ answer: "175", misconception: "oct-rem-topdown" }],
         explanation:
@@ -1335,9 +1343,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kunci 4: Tukarkan nombor perlapanan `506₈` kepada nombor perduaan 9-bit penuh.",
+          "Kunci 4: Tukarkan nombor perlapanan `506₈` kepada nombor perduaan 9-bit penuh. (Tulis digit sahaja tanpa subskrip)",
         accept: ["101000110"],
-        traps: [{ answer: "1010110", misconception: "oct-group-from-left" }],
+        traps: [{ answer: "1010110", misconception: "oct-drop-mid-zeros" }],
         explanation:
           "5₈ = 101₂, 0₈ = 000₂, 6₈ = 110₂ → 101000110₂.",
       },
@@ -1363,10 +1371,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 6: Susun empat nilai berikut daripada nilai PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "11100₂ (= 28₁₀)" },
-          { id: "s2", text: "45₈ (= 37₁₀)" },
-          { id: "s3", text: "50₁₀ (= 50₁₀)" },
-          { id: "s4", text: "100₈ (= 64₁₀)" },
+          { id: "s1", text: "11100₂" },
+          { id: "s2", text: "45₈" },
+          { id: "s3", text: "50₁₀" },
+          { id: "s4", text: "100₈" },
         ],
         misconception: "oct-place-base10",
         explanation:
@@ -1411,7 +1419,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 9: Satu pemacu menyimpan mesej teks ASCII sepanjang 12 aksara (termasuk ruang kosong). Berapakah perbezaan bilangan digit antara perwakilan nombor perduaan (8 bit seaksara) dengan perwakilan nombor perlapanan (3 digit seaksara)?",
         options: [
-          { id: "a", text: "60 digit lebih pendek (96 digit perduaan berbanding 36 digit perlapanan)" },
+          { id: "a", text: "60 digit lebih pendek" },
           { id: "b", text: "48 digit lebih pendek", misconception: "oct-group-4bits" },
           { id: "c", text: "Tiada perbezaan bilangan digit" },
           { id: "d", text: "12 digit lebih pendek" },
@@ -1441,11 +1449,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "binary",
         skill: "apply",
         bits: 6,
-        target: 45,
+        target: 43,
         prompt:
-          "Kunci 11: Hidupkan suis 6-bit supaya mewakili nombor perlapanan `55₈` dalam bentuk perduaan!",
+          "Kunci 11: Hidupkan suis 6-bit supaya mewakili nombor perlapanan `53₈` dalam bentuk perduaan!",
         explanation:
-          "55₈ = (5 × 8) + 5 = 45₁₀, atau 5₈ = `101` dan 5₈ = `101` → `101101₂`.",
+          "53₈ = (5 × 8) + 3 = 43₁₀, atau 5₈ = `101` dan 3₈ = `011` → `101011₂`.",
       },
     ],
   },

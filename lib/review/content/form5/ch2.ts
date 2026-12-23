@@ -27,6 +27,8 @@ export const misconceptions: Record<string, string> = {
     "Keliru susunan dan fungsi klausa SELECT: ORDER BY menyusun secara menaik (ASC) secara lalai dan memerlukan DESC untuk menurun; GROUP BY mengumpulkan rekod sama; HAVING menapis kumpulan fungsi agregat manakala WHERE hanya menapis rekod individu.",
   "mc-f5-2-aggregate-functions":
     "Tersilap membezakan COUNT (mengira bilangan baris rekod) dengan SUM (menjumlahkan nilai angka medan), atau salah mengira AVG, MIN dan MAX berserta alias AS.",
+  "mc-f5-2-percent-expression":
+    "Tersilap menulis kenaikan peratus dalam ungkapan SQL, contohnya menulis 10% atau Harga + 10 dan bukannya Harga * 1.10.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -143,7 +145,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "Atribut terbitan (diwakili oleh bujur bergaris putus-putus)" },
           { id: "b", text: "Atribut kunci (diwakili oleh teks bergaris bawah)", misconception: "mc-f5-2-attribute-types" },
-          { id: "c", text: "Atribut komposit (dipecahkan kepada beberapa sub-atribut)", misconception: "mc-f5-2-attribute-types" },
+          { id: "c", text: "Atribut komposit (dipecahkan kepada sub-atribut seperti Hari, Bulan dan Tahun)", misconception: "mc-f5-2-attribute-types" },
           { id: "d", text: "Atribut nilai gandaan (diwakili oleh bujur bergaris dua)", misconception: "mc-f5-2-attribute-types" },
         ],
         answer: "a",
@@ -174,9 +176,9 @@ export const checkpoints: Checkpoint[] = [
           "Siapakah tokoh sains komputer yang mengasaskan model *Entity Relationship Diagram (ERD)* pada tahun 1970-an?",
         options: [
           { id: "a", text: "Dr. Peter Chen" },
-          { id: "b", text: "Julius Caesar", misconception: "mc-f5-2-strong-vs-weak-entity" },
-          { id: "c", text: "John von Neumann", misconception: "mc-f5-2-strong-vs-weak-entity" },
-          { id: "d", text: "George Boole", misconception: "mc-f5-2-strong-vs-weak-entity" },
+          { id: "b", text: "Julius Caesar" },
+          { id: "c", text: "John von Neumann" },
+          { id: "d", text: "George Boole" },
         ],
         answer: "a",
         explanation:
@@ -189,9 +191,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Manakah antara tip melukis ERD pada halaman 64 buku teks yang **betul**?",
         options: [
-          { id: "a", text: "Setiap entiti hanya muncul sekali dalam sesuatu rajah ERD dan hubungan yang bertindih disingkirkan" },
-          { id: "b", text: "Entiti yang sama perlu dilukis berulang kali bagi setiap atribut yang dimilikinya", misconception: "mc-f5-2-strong-vs-weak-entity" },
-          { id: "c", text: "Simbol hubungan permata hendaklah dilabelkan dengan nombor integer dan bukannya kata kerja", misconception: "mc-f5-2-strong-vs-weak-entity" },
+          { id: "a", text: "Setiap entiti dilukis sekali sahaja dan hubungan yang bertindih disingkirkan" },
+          { id: "b", text: "Entiti yang sama perlu dilukis berulang kali bagi setiap atribut yang dimilikinya" },
+          { id: "c", text: "Simbol hubungan permata hendaklah dilabelkan dengan nombor integer dan bukannya kata kerja" },
           { id: "d", text: "Kunci primer tidak perlu digariskan di dalam ERD", misconception: "mc-f5-2-attribute-types" },
         ],
         answer: "a",
@@ -207,12 +209,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "Banyak-ke-banyak (M:N)" },
           { id: "b", text: "Satu-ke-satu (1:1)", misconception: "mc-f5-2-cardinality-min-max" },
-          { id: "c", text: "Satu-ke-banyak (1:M)", misconception: "mc-f5-2-cardinality-min-max" },
-          { id: "d", text: "Tiada hubungan", misconception: "mc-f5-2-cardinality-min-max" },
+          { id: "c", text: "Satu-ke-banyak (1:M): seorang doktor, banyak pesakit", misconception: "mc-f5-2-cardinality-min-max" },
+          { id: "d", text: "Satu-ke-banyak (1:M): seorang pesakit, banyak doktor", misconception: "mc-f5-2-cardinality-min-max" },
         ],
         answer: "a",
         explanation:
-          "Apabila kedua-dua belah entiti boleh berhubung dengan lebih daripada satu rekod entiti pasangan, kekardinalan maksimumnya ialah banyak-ke-banyak (`M:N`).",
+          "Seorang pesakit boleh dirawat oleh banyak doktor dan seorang doktor boleh merawat banyak pesakit. Apabila kedua-dua belah entiti boleh berhubung dengan lebih daripada satu rekod entiti pasangan, kekardinalan maksimumnya ialah banyak-ke-banyak (`M:N`), bukan `1:1` atau `1:M` dari mana-mana pihak.",
       },
     ],
   },
@@ -253,14 +255,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun proses penormalan Jadual Pengurusan Inventori (hlm. 74–76) daripada bentuk tidak ternormal (`0NF`) sehingga `3NF`.",
         steps: [
-          { id: "s1", text: "0NF: Kenal pasti jadual asal yang masih mempunyai kumpulan data berulang (contohnya Bola Sepak dan Bola Jaring dalam satu sel)" },
-          { id: "s2", text: "1NF: Asingkan setiap item supaya bernilai atomik (satu nilai per sel) dan bentuk kunci primer gabungan NoBarang + IDMurid" },
-          { id: "s3", text: "2NF: Hapuskan kebergantungan separa dengan memecahkan jadual kepada BARANG, MURID dan PINJAMAN" },
-          { id: "s4", text: "3NF: Hapuskan kebergantungan transitif (Alamat bergantung pada NamaPembekal) dengan mencipta jadual PEMBEKAL" },
+          { id: "s1", text: "Kenal pasti jadual asal yang masih mempunyai kumpulan data berulang (contohnya Bola Sepak dan Bola Jaring dalam satu sel)" },
+          { id: "s2", text: "Asingkan setiap item supaya bernilai atomik (satu nilai per sel) dan bentuk kunci primer gabungan NoBarang + IDMurid" },
+          { id: "s3", text: "Hapuskan kebergantungan separa dengan memecahkan jadual kepada BARANG, MURID dan PINJAMAN" },
+          { id: "s4", text: "Hapuskan kebergantungan transitif (Alamat bergantung pada NamaPembekal) dengan mencipta jadual PEMBEKAL" },
         ],
         misconception: "mc-f5-2-normalisation-stages",
         explanation:
-          "Penormalan bergerak secara berperingkat: `1NF` menghapuskan kumpulan berulang, `2NF` menghapuskan kebergantungan separa, dan `3NF` menghapuskan kebergantungan transitif.",
+          "Penormalan bergerak secara berperingkat: jadual `0NF` yang mempunyai kumpulan berulang dijadikan `1NF` (nilai atomik dan kunci primer gabungan), kemudian `2NF` menghapuskan kebergantungan separa, dan `3NF` menghapuskan kebergantungan transitif.",
       },
       {
         id: "f5-2.1.2-q03",
@@ -290,9 +292,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Cipta satu jadual penghubung baharu bernama PEMBEKAL_BAHAN_MENTAH" },
           { id: "s4", text: "Masukkan NoPembekal dan NoBahan sebagai kunci asing merangkap kunci komposit di dalam jadual penghubung itu" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4"]],
         misconception: "mc-f5-2-erd-to-schema-fk",
         explanation:
-          "Dalam hubungan `M:N`, satu jadual baharu wajib dibentuk yang memegang kedua-dua kunci primer entiti asal sebagai kunci asing.",
+          "Jadual `PEMBEKAL` dan `BAHAN_MENTAH` dibentuk dahulu (dalam sebarang tertib) supaya kunci primer masing-masing diketahui. Dalam hubungan `M:N`, satu jadual penghubung baharu kemudian wajib dibentuk yang memegang kedua-dua kunci primer entiti asal sebagai kunci asing.",
       },
       {
         id: "f5-2.1.2-q05",
@@ -301,14 +304,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Latihan Pengayaan 2 Soalan 9 (Keputusan Peperiksaan Kolej Gemilang, hlm. 121), susun langkah penormalan slip keputusan kursus tersebut ke `3NF`.",
         steps: [
-          { id: "s1", text: "Senaraikan semua atribut daripada slip (KodKursus, NamaKursus, NamaPensyarah, NoBilik, NoPelajar, NamaPelajar, Gred) dalam 1NF" },
+          { id: "s1", text: "Senaraikan semua atribut daripada slip (KodKursus, NamaKursus, NamaPensyarah, NoBilik, NoPelajar, NamaPelajar, Gred) sebagai satu jadual bernilai atomik" },
           { id: "s2", text: "Tetapkan kunci primer komposit (KodKursus, NoPelajar) bagi mengenal pasti setiap baris gred pelajar" },
-          { id: "s3", text: "2NF: Pisahkan PELAJAR(NoPelajar, NamaPelajar) dan KURSUS(KodKursus, NamaKursus, NamaPensyarah, NoBilik) daripada KEPUTUSAN(KodKursus, NoPelajar, Gred)" },
-          { id: "s4", text: "3NF: Pisahkan PENSYARAH(NamaPensyarah, NoBilik) jika NoBilik bergantung pada NamaPensyarah dan bukannya KodKursus" },
+          { id: "s3", text: "Pisahkan PELAJAR(NoPelajar, NamaPelajar) dan KURSUS(KodKursus, NamaKursus, NamaPensyarah, NoBilik) daripada KEPUTUSAN(KodKursus, NoPelajar, Gred)" },
+          { id: "s4", text: "Pisahkan PENSYARAH(NamaPensyarah, NoBilik) jika NoBilik bergantung pada NamaPensyarah dan bukannya KodKursus" },
         ],
         misconception: "mc-f5-2-normalisation-stages",
         explanation:
-          "Slip keputusan kursus dipecahkan kepada `PELAJAR`, `KURSUS`, `KEPUTUSAN` pada `2NF`, diikuti pemisahan kebergantungan transitif `NamaPensyarah → NoBilik` pada `3NF`.",
+          "Atribut slip disenaraikan sebagai satu jadual atomik dengan kunci primer komposit (`1NF`). Slip itu kemudian dipecahkan kepada `PELAJAR`, `KURSUS` dan `KEPUTUSAN` untuk menghapuskan kebergantungan separa (`2NF`), diikuti pemisahan kebergantungan transitif `NamaPensyarah → NoBilik` (`3NF`).",
       },
       {
         id: "f5-2.1.2-q06",
@@ -317,7 +320,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam hubungan **satu-ke-banyak (`1:M`)** antara `PELANGGAN` (`1`) yang membuat banyak `PESANAN` (`M`) (Contoh 1(2), hlm. 72), bagaimanakah kunci asing ditentukan?",
         options: [
-          { id: "a", text: "Kunci primer `NoPelanggan` daripada bahagian Satu (`PELANGGAN`) menjadi kunci asing di dalam jadual bahagian Banyak (`PESANAN`)." },
+          { id: "a", text: "Kunci primer `NoPelanggan` (pihak Satu) menjadi kunci asing dalam jadual `PESANAN` (pihak Banyak)." },
           { id: "b", text: "Kunci primer `NoPesanan` daripada bahagian Banyak (`PESANAN`) menjadi kunci asing di dalam jadual `PELANGGAN`.", misconception: "mc-f5-2-erd-to-schema-fk" },
           { id: "c", text: "Satu jadual ketiga `PELANGGAN_PESANAN` wajib dicipta untuk setiap hubungan 1:M.", misconception: "mc-f5-2-erd-to-schema-fk" },
           { id: "d", text: "Kedua-dua jadual tidak memerlukan sebarang kunci asing.", misconception: "mc-f5-2-erd-to-schema-fk" },
@@ -333,10 +336,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam hubungan **satu-ke-satu (`1:1`)** antara `PENGETUA` (pihak mandatori) dengan `SEKOLAH` (Contoh 1(1), hlm. 71), kunci manakah yang dijadikan kunci asing?",
         options: [
-          { id: "a", text: "Kunci primer daripada pihak entiti mandatori (`NoID` daripada `PENGETUA`) dijadikan kunci asing dalam jadual `SEKOLAH`." },
+          { id: "a", text: "`NoID` (kunci primer `PENGETUA`, pihak mandatori) menjadi kunci asing dalam `SEKOLAH`." },
           { id: "b", text: "Kunci asing dipilih secara rawak daripada atribut bukan kunci seperti `Alamat`.", misconception: "mc-f5-2-erd-to-schema-fk" },
           { id: "c", text: "Kedua-dua `PENGETUA` dan `SEKOLAH` wajib digabungkan menjadi `0NF`.", misconception: "mc-f5-2-normalisation-stages" },
-          { id: "d", text: "Kunci primer daripada pihak opsyenal wajib dihapuskan.", misconception: "mc-f5-2-erd-to-schema-fk" },
+          { id: "d", text: "Kunci primer `SEKOLAH` (pihak opsyenal) menjadi kunci asing dalam jadual `PENGETUA`.", misconception: "mc-f5-2-erd-to-schema-fk" },
         ],
         answer: "a",
         explanation:
@@ -349,14 +352,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud **kebergantungan transitif** yang perlu dihapuskan bagi mencapai Bentuk Penormalan Ketiga (`3NF`)?",
         options: [
-          { id: "a", text: "Wujudnya kebergantungan fungsi antara satu atribut bukan kunci dengan satu atribut bukan kunci yang lain dalam jadual yang sama." },
+          { id: "a", text: "Atribut bukan kunci bergantung pada atribut bukan kunci yang lain dalam jadual yang sama." },
           { id: "b", text: "Terdapat dua nilai berbeza disimpan dalam satu sel medan yang sama.", misconception: "mc-f5-2-normalisation-stages" },
           { id: "c", text: "Semua atribut bukan kunci bergantung sepenuhnya kepada kunci primer tunggal.", misconception: "mc-f5-2-normalisation-stages" },
-          { id: "d", text: "Jadual tidak mempunyai sebarang nama medan.", misconception: "mc-f5-2-normalisation-stages" },
+          { id: "d", text: "Atribut bukan kunci bergantung pada sebahagian sahaja daripada kunci primer gabungan.", misconception: "mc-f5-2-normalisation-stages" },
         ],
         answer: "a",
         explanation:
-          "Pada halaman 76, `Alamat` bergantung kepada `NamaPembekal` sedangkan kedua-duanya ialah atribut bukan kunci dalam jadual `BARANG` — itulah kebergantungan transitif.",
+          "Pada halaman 76, `Alamat` bergantung kepada `NamaPembekal` sedangkan kedua-duanya ialah atribut bukan kunci dalam jadual `BARANG`: itulah kebergantungan transitif. Dua nilai dalam satu sel ialah masalah `1NF`, kebergantungan pada sebahagian kunci gabungan ialah kebergantungan separa (`2NF`), dan kebergantungan penuh pada kunci primer ialah keadaan yang dikehendaki.",
       },
       {
         id: "f5-2.1.2-q09",
@@ -381,7 +384,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Manakah antara berikut benar mengenai perbezaan notasi garis dan nilai `null` antara **kunci primer** dengan **kunci asing** dalam skema hubungan (hlm. 69)?",
         options: [
-          { id: "a", text: "Kunci primer digariskan penuh dan tidak boleh menerima nilai `null`, manakala kunci asing digariskan putus-putus dan boleh menerima nilai `null`." },
+          { id: "a", text: "Kunci primer bergaris penuh dan tidak boleh `null`; kunci asing bergaris putus-putus dan boleh `null`." },
           { id: "b", text: "Kunci primer boleh menerima nilai `null`, manakala kunci asing tidak boleh menerima nilai `null`.", misconception: "mc-f5-2-erd-to-schema-fk" },
           { id: "c", text: "Kunci primer digariskan putus-putus, manakala kunci asing digariskan penuh.", misconception: "mc-f5-2-erd-to-schema-fk" },
           { id: "d", text: "Setiap jadual boleh mempunyai lima kunci primer yang berasingan.", misconception: "mc-f5-2-erd-to-schema-fk" },
@@ -510,9 +513,9 @@ export const checkpoints: Checkpoint[] = [
           "Manakah padanan kategori bahasa SQL dengan contoh arahannya yang **betul** mengikut halaman 77 buku teks?",
         options: [
           { id: "a", text: "DDL: `CREATE, ALTER, DROP` • DML: `SELECT, INSERT, UPDATE, DELETE` • DCL: `GRANT, REVOKE`" },
-          { id: "b", text: "DDL: `SELECT, INSERT` • DML: `CREATE, DROP` • DCL: `UPDATE, DELETE`", misconception: "mc-f5-2-sql-sublanguages" },
-          { id: "c", text: "DDL: `GRANT, REVOKE` • DML: `ALTER, MODIFY` • DCL: `SELECT, FROM`", misconception: "mc-f5-2-sql-sublanguages" },
-          { id: "d", text: "DDL, DML dan DCL ketiga-tiganya hanya mengandungi arahan `SELECT`", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "b", text: "DDL: `SELECT, INSERT, UPDATE, DELETE` • DML: `CREATE, ALTER, DROP` • DCL: `GRANT, REVOKE`", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "c", text: "DDL: `CREATE, ALTER, DROP` • DML: `GRANT, REVOKE` • DCL: `SELECT, INSERT, UPDATE, DELETE`", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "d", text: "DDL: `CREATE, DROP, DELETE` • DML: `SELECT, INSERT, UPDATE` • DCL: `ALTER, GRANT`", misconception: "mc-f5-2-sql-sublanguages" },
         ],
         answer: "a",
         explanation:
@@ -527,7 +530,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`CHAR` menyimpan rentetan panjang tetap untuk data seragam (seperti Jantina), manakala `VARCHAR` menyimpan rentetan panjang berubah untuk data tidak seragam (seperti Nama dan Alamat).",
+            text: "`CHAR` untuk rentetan panjang tetap (seperti Jantina); `VARCHAR` untuk rentetan panjang berubah (seperti Nama).",
           },
           {
             id: "b",
@@ -541,13 +544,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Tiada sebarang perbezaan antara `CHAR` dengan `VARCHAR`.",
+            text: "`CHAR` untuk rentetan panjang berubah (seperti Alamat); `VARCHAR` untuk rentetan panjang tetap (seperti Jantina).",
             misconception: "mc-f5-2-mysql-datatypes",
           },
         ],
         answer: "a",
         explanation:
-          "`CHAR` memperuntukkan panjang tetap bagi data seragam seperti `'L'`/`'P'`, manakala `VARCHAR` melaras panjang mengikut aksara sebenar seperti `Nama` dan `Alamat`.",
+          "`CHAR` memperuntukkan panjang tetap bagi data seragam seperti Jantina (`'L'`/`'P'`), manakala `VARCHAR` melaras panjang mengikut aksara sebenar bagi data tidak seragam seperti `Nama` dan `Alamat`. Kedua-duanya menyimpan rentetan, bukan nombor perpuluhan atau tarikh.",
       },
       {
         id: "f5-2.1.3-q09",
@@ -557,7 +560,7 @@ export const checkpoints: Checkpoint[] = [
           "Dalam Jadual 2.1.11 (hlm. 78), apakah format piawai penyimpanan tarikh bagi jenis data `DATE` dalam MySQL?",
         options: [
           { id: "a", text: "`YYYY-MM-DD`" },
-          { id: "b", text: "`DD/MM/YY`", misconception: "mc-f5-2-mysql-datatypes" },
+          { id: "b", text: "`DD-MM-YYYY`", misconception: "mc-f5-2-mysql-datatypes" },
           { id: "c", text: "`HH:MM:SS`", misconception: "mc-f5-2-mysql-datatypes" },
           { id: "d", text: "`MM-YYYY`", misconception: "mc-f5-2-mysql-datatypes" },
         ],
@@ -577,7 +580,6 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Klik pada tab Databases dan taipkan nama pangkalan data baharu iaitu storsukan" },
           { id: "s4", text: "Klik butang Create supaya pangkalan data storsukan terbentuk dan terpapar di panel kiri" },
         ],
-        misconception: "mc-f5-2-sql-sublanguages",
         explanation:
           "Perkhidmatan Apache dan MySQL perlu dihidupkan dahulu pada XAMPP sebelum membuka phpMyAdmin dan mencipta pangkalan data melalui tab Databases.",
       },
@@ -594,9 +596,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: "    Alamat VARCHAR(50), Pekerjaan VARCHAR(25)" },
           { id: "s5", text: ");" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"]],
         misconception: "mc-f5-2-sql-sublanguages",
         explanation:
-          "Pernyataan `CREATE TABLE TETAMU` menyenaraikan `NoTetamu` sebagai `PRIMARY KEY`, diikuti medan-medan lain yang dipisahkan koma dan ditutup dengan `);`.",
+          "Pernyataan `CREATE TABLE TETAMU (` dibuka dahulu, diikuti takrifan medan yang dipisahkan koma, dan ditutup dengan `);`. Baris medan terakhir (`Alamat ..., Pekerjaan ...`) tidak berakhir dengan koma, jadi ia mesti diletakkan sebelum `);`. Baris `NoTetamu ... PRIMARY KEY,` dan `Nama ... NOT NULL,` boleh bertukar tempat kerana susunan medan tidak mengubah struktur hubungan.",
       },
     ],
   },
@@ -685,14 +688,34 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Aktiviti 4 Soalan 2 (hlm. 95), pihak hotel ingin menaikkan kadar `Harga` setiap bilik dalam jadual `BILIK` sebanyak `10%` (iaitu darab `1.10`). Lengkapkan ungkapan pengiraan di sebelah kanan `=`.",
         code: "UPDATE BILIK\nSET Harga = ____________;",
-        accept: ["Harga * 1.1", "Harga * 1.10", "Harga + (Harga * 0.1)", "Harga + (Harga * 0.10)"],
+        accept: [
+          "Harga * 1.1",
+          "Harga * 1.10",
+          "Harga + (Harga * 0.1)",
+          "Harga + (Harga * 0.10)",
+          "1.1 * Harga",
+          "1.10 * Harga",
+          "Harga + Harga * 0.1",
+          "Harga + Harga * 0.10",
+          "Harga + 0.1 * Harga",
+          "Harga + (0.1 * Harga)",
+          "Harga * 110 / 100",
+          "(Harga * 110) / 100",
+          "Harga * (110 / 100)",
+          "Harga / 100 * 110",
+          "Harga + Harga / 10",
+          "Harga + (Harga / 10)",
+          "Harga + Harga * 10 / 100",
+          "Harga + (Harga * 10 / 100)",
+          "Harga + (Harga * 10) / 100",
+        ],
         placeholder: "Ungkapan harga baharu...",
         traps: [
-          { answer: "10%", misconception: "mc-f5-2-sql-sublanguages" },
-          { answer: "Harga + 10", misconception: "mc-f5-2-aggregate-functions" },
+          { answer: "10%", misconception: "mc-f5-2-percent-expression" },
+          { answer: "Harga + 10", misconception: "mc-f5-2-percent-expression" },
         ],
         explanation:
-          "Kenaikan 10% dikira dengan mendarab nilai semasa `Harga * 1.10` (tanpa klausa `WHERE` supaya semua bilik dikemas kini serentak).",
+          "Kenaikan 10% dikira dengan mendarab nilai semasa `Harga * 1.10` atau menambah `Harga * 0.1` kepada `Harga` (tanpa klausa `WHERE` supaya semua bilik dikemas kini serentak). `10%` bukan ungkapan SQL yang sah, manakala `Harga + 10` hanya menambah RM10 dan bukannya 10%.",
       },
       {
         id: "f5-2.1.4-q06",
@@ -719,7 +742,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kesemua rekod data di dalam jadual `BARANG` dipadamkan, tetapi struktur jadual `BARANG` masih kekal wujud.",
+            text: "Semua rekod dalam `BARANG` dipadamkan tetapi struktur jadual kekal.",
           },
           {
             id: "b",
@@ -878,10 +901,9 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Operator logik SQL...",
         traps: [
           { answer: "OR", misconception: "mc-f5-2-group-order-having" },
-          { answer: "&&", misconception: "mc-f5-2-sql-sublanguages" },
         ],
         explanation:
-          "Apabila kedua-dua syarat wajib dipenuhi serentak, operator `AND` digunakan di dalam klausa `WHERE`.",
+          "Apabila kedua-dua syarat wajib dipenuhi serentak, operator `AND` digunakan di dalam klausa `WHERE`. Buku teks menggunakan `AND`; `OR` pula memaparkan produk yang memenuhi salah satu syarat sahaja.",
       },
       {
         id: "f5-2.1.5-q05",
@@ -953,14 +975,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara tiga klausa asas `SELECT`, `FROM`, dan `WHERE` dalam Jadual 2.1.13 (hlm. 95), klausa manakah yang bersifat **pilihan** (opsyenal)?",
         options: [
-          { id: "a", text: "`WHERE` — hanya diperlukan apabila ingin menapis rekod tertentu sahaja" },
-          { id: "b", text: "`SELECT` — boleh ditinggalkan jika menggunakan `FROM`", misconception: "mc-f5-2-sql-sublanguages" },
-          { id: "c", text: "`FROM` — nama jadual tidak perlu dinyatakan dalam SQL", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "a", text: "`WHERE`, kerana ia hanya menapis rekod" },
+          { id: "b", text: "`SELECT`, kerana nama jadual dalam `FROM` sudah mencukupi", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "c", text: "`FROM`, kerana nama medan dalam `SELECT` sudah mencukupi", misconception: "mc-f5-2-sql-sublanguages" },
           { id: "d", text: "Ketiga-tiga `SELECT`, `FROM` dan `WHERE` adalah pilihan", misconception: "mc-f5-2-sql-sublanguages" },
         ],
         answer: "a",
         explanation:
-          "`SELECT` dan `FROM` wajib dinyatakan semasa mencapai data, manakala `WHERE` adalah pilihan (tanpanya, semua rekod dipaparkan).",
+          "`SELECT` (medan yang dipaparkan) dan `FROM` (jadual sumber) wajib dinyatakan semasa mencapai data, manakala `WHERE` adalah pilihan kerana ia hanya diperlukan untuk menapis rekod tertentu (tanpanya, semua rekod dipaparkan).",
       },
       {
         id: "f5-2.1.5-q10",
@@ -1129,16 +1151,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`COUNT` mengembalikan bilangan baris rekod, manakala `SUM` menjumlahkan nilai-nilai angka di dalam medan `Kuantiti`.",
+            text: "`COUNT` mengira bilangan rekod yang mempunyai nilai `Kuantiti`; `SUM` menjumlahkan nilai `Kuantiti`.",
           },
           {
             id: "b",
-            text: "`COUNT` menjumlahkan nilai angka, manakala `SUM` mencari nilai purata.",
+            text: "`COUNT` menjumlahkan nilai `Kuantiti`; `SUM` mengira bilangan rekod yang mempunyai nilai `Kuantiti`.",
             misconception: "mc-f5-2-aggregate-functions",
           },
           {
             id: "c",
-            text: "Kedua-dua `COUNT` dan `SUM` menghasilkan nilai yang sama bagi semua jadual.",
+            text: "`COUNT` mencari nilai `Kuantiti` paling besar; `SUM` mencari nilai purata `Kuantiti`.",
             misconception: "mc-f5-2-aggregate-functions",
           },
           {
@@ -1149,7 +1171,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Jadual 2.1.14 (hlm. 102) menetapkan `COUNT` menghitung jumlah bilangan rekod, manakala `SUM` mengembalikan jumlah nilai angka medan tertentu.",
+          "Jadual 2.1.14 (hlm. 102) menetapkan `COUNT` menghitung bilangan rekod, manakala `SUM` mengembalikan jumlah nilai angka medan tertentu. `COUNT(Kuantiti)` mengira rekod yang medan `Kuantiti`nya tidak kosong (bukan `NULL`), manakala `COUNT(*)` mengira semua rekod. Mencari nilai terbesar ialah tugas `MAX` dan purata ialah tugas `AVG`.",
       },
       {
         id: "f5-2.1.6-q09",
@@ -1160,17 +1182,17 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana syarat ke atas fungsi agregat `COUNT(*) > 2` mesti diletakkan di dalam klausa `HAVING` selepas `GROUP BY`, bukannya di dalam `WHERE`.",
+            text: "Kerana syarat `COUNT(*) > 2` mesti ditulis dalam `HAVING`, bukan `WHERE`.",
           },
           {
             id: "b",
-            text: "Kerana fungsi `COUNT(*)` tidak dibenarkan digunakan bersama `SELECT`.",
+            text: "Kerana fungsi agregat seperti `COUNT(*)` tidak boleh disenaraikan dalam klausa `SELECT`.",
             misconception: "mc-f5-2-aggregate-functions",
           },
           {
             id: "c",
-            text: "Kerana `GROUP BY` hanya boleh digunakan dengan arahan `DROP TABLE`.",
-            misconception: "mc-f5-2-sql-sublanguages",
+            text: "Kerana klausa `GROUP BY` mesti ditulis sebelum klausa `WHERE`.",
+            misconception: "mc-f5-2-group-order-having",
           },
           {
             id: "d",
@@ -1180,7 +1202,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Halaman 110 menjelaskan `WHERE` tidak boleh digunakan untuk menentukan kumpulan fungsi agregat; syarat kumpulan wajib menggunakan `HAVING` selepas `GROUP BY`.",
+          "Halaman 110 menjelaskan `WHERE` tidak boleh digunakan untuk menentukan kumpulan fungsi agregat; syarat kumpulan wajib menggunakan `HAVING` yang diletakkan selepas `GROUP BY`. `COUNT(*)` boleh disenaraikan dalam `SELECT`, `WHERE` sentiasa ditulis sebelum `GROUP BY`, dan nombor tidak perlu tanda petik.",
       },
       {
         id: "f5-2.1.6-q10",
@@ -1270,14 +1292,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun proses penormalan Rekod Sukan Sekolah (Jadual 2.1.15 hingga Jadual 2.1.18, hlm. 112–113) sehingga mencapai `3NF`.",
         steps: [
-          { id: "s1", text: "1NF: Kenal pasti atribut berulang pada borang peserta/acara dan tetapkan kunci primer gabungan (IDPeserta, NoAcara)" },
-          { id: "s2", text: "2NF: Pisahkan kebergantungan separa kepada jadual PESERTA(IDPeserta, ...), ACARA(NoAcara, NamaAcara) dan KEDUDUKAN(IDPeserta, NoAcara, Pingat)" },
+          { id: "s1", text: "Kenal pasti atribut berulang pada borang peserta/acara dan tetapkan kunci primer gabungan (IDPeserta, NoAcara)" },
+          { id: "s2", text: "Pisahkan kebergantungan separa kepada jadual PESERTA(IDPeserta, ...), ACARA(NoAcara, NamaAcara) dan KEDUDUKAN(IDPeserta, NoAcara, Pingat)" },
           { id: "s3", text: "Kenal pasti kebergantungan transitif dalam jadual PESERTA di mana Kategori (Bawah 15/18) bergantung pada Kelas" },
-          { id: "s4", text: "3NF: Bentuk jadual baharu KATEGORI_PESERTA bagi memisahkan hubungan antara Kategori dengan Kelas" },
+          { id: "s4", text: "Bentuk jadual baharu KATEGORI_PESERTA bagi memisahkan hubungan antara Kategori dengan Kelas" },
         ],
         misconception: "mc-f5-2-normalisation-stages",
         explanation:
-          "Jadual 2.1.17 (`2NF`) memecahkan `PESERTA`, `KEDUDUKAN` dan `ACARA`, manakala Jadual 2.1.18 (`3NF`) memisahkan kebergantungan transitif `Kategori ↔ Kelas` ke dalam `KATEGORI_PESERTA`.",
+          "Atribut berulang dikenal pasti dan kunci primer gabungan ditetapkan dahulu (`1NF`). Jadual 2.1.17 (`2NF`) kemudian memecahkan `PESERTA`, `KEDUDUKAN` dan `ACARA`, manakala Jadual 2.1.18 (`3NF`) mengenal pasti dan memisahkan kebergantungan transitif `Kategori ↔ Kelas` ke dalam `KATEGORI_PESERTA`.",
       },
       {
         id: "f5-2.1.7-q03",
@@ -1291,9 +1313,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Sisipkan rekod induk ke dalam PESERTA dan ACARA menggunakan INSERT INTO" },
           { id: "s4", text: "Sisipkan rekod keputusan pingat ke dalam jadual KEDUDUKAN" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f5-2-erd-to-schema-fk",
         explanation:
-          "Bagi memelihara integriti rujukan, jadual induk mesti wujud dan mempunyai rekod kunci primer terlebih dahulu sebelum jadual anak boleh merujuknya melalui kunci asing.",
+          "Bagi memelihara integriti rujukan, jadual induk mesti dicipta sebelum jadual anak yang merujuknya melalui kunci asing, dan rekod induk mesti disisipkan sebelum rekod anak yang merujuknya. Rekod induk boleh disisipkan sama ada sebelum atau selepas jadual `KEDUDUKAN` dicipta.",
       },
       {
         id: "f5-2.1.7-q04",
@@ -1307,9 +1330,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "INSERT INTO ACARA (NoAcara, NamaAcara) VALUES ('A02', '400 m');" },
           { id: "s4", text: "SELECT * FROM ACARA ORDER BY NoAcara ASC;" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f5-2-sql-sublanguages",
         explanation:
-          "Jadual dicipta dengan `CREATE TABLE` terlebih dahulu sebelum rekod disisipkan dengan `INSERT INTO` dan disemak dengan `SELECT`.",
+          "Jadual dicipta dengan `CREATE TABLE` terlebih dahulu sebelum rekod disisipkan dengan `INSERT INTO` dan disemak dengan `SELECT`. Kedua-dua `INSERT INTO` boleh dilaksanakan dalam sebarang tertib kerana `ORDER BY NoAcara` memaparkan hasil yang sama.",
       },
       {
         id: "f5-2.1.7-q05",
@@ -1336,16 +1360,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana `Pingat` bergantung sepenuhnya kepada gabungan kedua-dua `IDPeserta` dan `NoAcara` (seorang peserta boleh mendapat pingat berbeza dalam acara berbeza).",
+            text: "Kerana `Pingat` bergantung sepenuhnya pada gabungan `IDPeserta` dan `NoAcara`.",
           },
           {
             id: "b",
-            text: "Kerana seorang peserta sentiasa memenangi pingat yang sama bagi semua acara yang disertai.",
+            text: "Kerana `Pingat` bergantung pada `IDPeserta` sahaja, iaitu sebahagian daripada kunci.",
             misconception: "mc-f5-2-normalisation-stages",
           },
           {
             id: "c",
-            text: "Kerana setiap acara sukan hanya mempunyai satu pingat sahaja untuk semua peserta.",
+            text: "Kerana `Pingat` bergantung pada `NoAcara` sahaja, iaitu sebahagian daripada kunci.",
             misconception: "mc-f5-2-normalisation-stages",
           },
           {
@@ -1356,7 +1380,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Contohnya Komala (`1000`) memenangi `'Gangsa'` dalam `A01` tetapi `'Emas'` dalam `A02`; maka `Pingat` mempunyai kebergantungan fungsi sepenuh terhadap kunci komposit `(IDPeserta, NoAcara)`.",
+          "Contohnya Komala (`1000`) memenangi `'Gangsa'` dalam `A01` tetapi `'Emas'` dalam `A02`, dan peserta lain boleh memenangi pingat berbeza dalam acara yang sama. Jadi `Pingat` tidak bergantung pada `IDPeserta` sahaja atau `NoAcara` sahaja, tetapi mempunyai kebergantungan fungsi sepenuh terhadap kunci komposit `(IDPeserta, NoAcara)`. `Pingat` juga bukan kunci primer `ACARA`.",
       },
       {
         id: "f5-2.1.7-q07",
@@ -1365,14 +1389,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam pangkalan data `sukan` (Jadual 2.1.18), pernyataan SQL manakah yang dapat menghitung bilangan pingat `'Emas'` yang dimenangi dalam jadual `KEDUDUKAN`?",
         options: [
-          { id: "a", text: "`SELECT COUNT(*) AS BilanganEmas FROM KEDUDUKAN WHERE Pingat = 'Emas';`" },
+          { id: "a", text: "`SELECT COUNT(*) FROM KEDUDUKAN WHERE Pingat = 'Emas';`" },
           { id: "b", text: "`SELECT SUM(Pingat) FROM KEDUDUKAN WHERE Pingat = 'Emas';`", misconception: "mc-f5-2-aggregate-functions" },
-          { id: "c", text: "`SELECT AVG(Pingat) FROM KEDUDUKAN GROUP BY 'Emas';`", misconception: "mc-f5-2-aggregate-functions" },
+          { id: "c", text: "`SELECT AVG(Pingat) FROM KEDUDUKAN WHERE Pingat = 'Emas';`", misconception: "mc-f5-2-aggregate-functions" },
           { id: "d", text: "`ALTER TABLE KEDUDUKAN COUNT Pingat = 'Emas';`", misconception: "mc-f5-2-sql-sublanguages" },
         ],
         answer: "a",
         explanation:
-          "Oleh sebab `Pingat` menyimpan teks (`'Emas'`), fungsi `COUNT(*)` bersama `WHERE Pingat = 'Emas'` digunakan untuk mengira bilangan rekod kemenangan emas.",
+          "Oleh sebab `Pingat` menyimpan teks (`'Emas'`), fungsi `COUNT(*)` bersama `WHERE Pingat = 'Emas'` digunakan untuk mengira bilangan rekod kemenangan emas. `SUM` dan `AVG` hanya bermakna bagi medan angka, manakala `ALTER TABLE` mengubah struktur jadual dan tidak mengira rekod.",
       },
       {
         id: "f5-2.1.7-q08",
@@ -1383,7 +1407,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Berlaku kelewahan data yang tinggi serta risiko anomali kemas kini, sisipan dan penghapusan yang menjejaskan integriti data.",
+            text: "Kelewahan data tinggi serta risiko anomali kemas kini, sisipan dan penghapusan.",
           },
           {
             id: "b",
@@ -1414,11 +1438,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`NoAsrama` menjadi kunci asing dalam jadual `BILIK`, manakala `NoBilik` menjadi kunci asing dalam jadual `PELAJAR`.",
+            text: "`NoAsrama` menjadi kunci asing dalam `BILIK`; `NoBilik` menjadi kunci asing dalam `PELAJAR`.",
           },
           {
             id: "b",
-            text: "`NoPelajar` menjadi kunci asing dalam jadual `ASRAMA`.",
+            text: "`NoBilik` menjadi kunci asing dalam `ASRAMA`; `NoPelajar` menjadi kunci asing dalam `BILIK`.",
             misconception: "mc-f5-2-erd-to-schema-fk",
           },
           {
@@ -1445,27 +1469,27 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memastikan nama pangkalan data sasaran (contohnya `sukan`) telah diklik/dipilih terlebih dahulu pada panel kiri supaya jadual dicipta di dalam pangkalan data yang betul.",
+            text: "Pangkalan data `sukan` telah dipilih terlebih dahulu pada panel kiri.",
           },
           {
             id: "b",
-            text: "Mematikan modul MySQL pada XAMPP Control Panel sebelum menekan butang `Go`.",
+            text: "Modul MySQL pada XAMPP Control Panel telah dimatikan terlebih dahulu.",
             misconception: "mc-f5-2-sql-sublanguages",
           },
           {
             id: "c",
-            text: "Menghapuskan semua pangkalan data sistem MySQL terlebih dahulu.",
+            text: "Semua pangkalan data sistem MySQL telah dihapuskan terlebih dahulu.",
             misconception: "mc-f5-2-delete-vs-drop",
           },
           {
             id: "d",
-            text: "Menjalankan `DELETE FROM PESERTA` sebelum jadual `PESERTA` wujud.",
+            text: "Pernyataan `DELETE FROM PESERTA` telah dijalankan terlebih dahulu.",
             misconception: "mc-f5-2-delete-vs-drop",
           },
         ],
         answer: "a",
         explanation:
-          "Langkah 2 pada halaman 114 mengingatkan pengguna supaya mengklik nama pangkalan data `sukan` dahulu sebelum membuka tab SQL.",
+          "Langkah 2 pada halaman 114 mengingatkan pengguna supaya mengklik nama pangkalan data `sukan` dahulu sebelum membuka tab SQL, supaya jadual dicipta di dalam pangkalan data yang betul. MySQL mesti terus berjalan, pangkalan data sistem tidak perlu dihapuskan, dan `DELETE FROM` tidak boleh dijalankan pada jadual yang belum wujud.",
       },
     ],
   },
@@ -1646,10 +1670,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam perisian sumber terbuka **XAMPP** (hlm. 78), apakah yang diwakili oleh lima huruf `X-A-M-P-P`?",
         options: [
-          { id: "a", text: "Rentas Sistem Pengoperasian (`X`), `Apache`, `MySQL`, `PHP`, dan `Perl`" },
-          { id: "b", text: "`XML`, `Access`, `Microsoft`, `Python`, dan `Pascal`", misconception: "mc-f5-2-sql-sublanguages" },
-          { id: "c", text: "`XHTML`, `Android`, `MongoDB`, `Photoshop`, dan `PowerPoint`", misconception: "mc-f5-2-sql-sublanguages" },
-          { id: "d", text: "`XNOR`, `ALU`, `MAR`, `PC`, dan `Processor`", misconception: "mc-f5-2-sql-sublanguages" },
+          { id: "a", text: "Rentas OS (`X`), `Apache`, `MySQL`, `PHP` dan `Perl`" },
+          { id: "b", text: "`XML`, `Apache`, `MySQL`, `Python` dan `Pascal`" },
+          { id: "c", text: "`XHTML`, `Android`, `MongoDB`, `PHP` dan `Python`" },
+          { id: "d", text: "Rentas OS (`X`), `Access`, `MariaDB`, `PHP` dan `Python`" },
         ],
         answer: "a",
         explanation:

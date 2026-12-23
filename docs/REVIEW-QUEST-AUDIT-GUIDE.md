@@ -17,13 +17,13 @@
 
 | Metric | Form 1 (ASK) | Form 2 (ASK) | Form 3 (ASK) | Form 4 (SK) | Form 5 (SK) | **Grand Total** |
 |---|---:|---:|---:|---:|---:|---:|
-| **Curriculum Version** | `f1-v3-bm` | `f2-v2-bm` | `f3-v2-bm` | `f4-v2-bm` | `f5-v2-bm` | **5 Curricula** |
+| **Curriculum Version** | `f1-v4-bm` | `f2-v3-bm` | `f3-v3-bm` | `f4-v3-bm` | `f5-v3-bm` | **5 Curricula** |
 | **Chapters (*Bab*)** | 4 | 3 | 4 | 3 | 3 | **17** |
 | **Leaf Subchapter Checkpoints** | 36 | 31 | 40 | 52 | 52 | **211** |
 | **Section Boss Mastery Gates** | 6 | 5 | 5 | 13 | 7 | **36** |
 | **Total Checkpoints** | 42 | 36 | 45 | 65 | 59 | **247** |
 | **Authored Questions (`Item`s)** | 471 | 404 | 480 | 695 | 634 | **2,684** |
-| **Diagnostic Misconception Tags** | 57 | 37 | 41 | 111 | 92 | **338** |
+| **Diagnostic Misconception Tags** | 67 | 44 | 46 | 122 | 99 | **378** |
 | **Automated Validator Errors** | 0 | 0 | 0 | 0 | 0 | **0** |
 
 ### Chapter-by-Chapter Breakdown
@@ -72,7 +72,7 @@ An auditing agent should inspect the repository in the following order:
 Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and assembled in each form's `index.ts` (which also holds the chapter metadata and `misconceptions: Record<string, string>` dictionary).
 
 #### Form 1 — *Asas Sains Komputer Tingkatan 1* (`lib/review/content/form1/`)
-- `lib/review/content/form1/index.ts` — Assembles `form1` (`f1-v3-bm`), chapter metadata & 57 misconception definitions.
+- `lib/review/content/form1/index.ts` — Assembles `form1` (`f1-v4-bm`), chapter metadata & 67 misconception definitions.
 - `lib/review/content/form1/ch1.ts` — **6 checkpoints, 66 items**: `1.1.1`, `1.1.2`, `1.1.3`, `1.1.4`, `1.1.5`, `1.1 (boss)` (*Pemikiran Komputasional: Leraian, Pengecaman Corak, Peniskalaan, Pengitlakan*).
 - `lib/review/content/form1/ch2a.ts` — **7 checkpoints, 83 items**: `2.1.1`, `2.1.2`, `2.1.3`, `2.1.4`, `2.1.5`, `2.1.6`, `2.1 (boss)` (*Sistem Nombor Perduaan: penukaran asas 2 ↔ asas 10, tambah & tolak perduaan, perwakilan ASCII*).
 - `lib/review/content/form1/ch2b.ts` — **7 checkpoints, 77 items**: `2.2.1`, `2.2.2`, `2.2.3`, `2.2.4`, `2.2.5`, `2.2.6`, `2.2 (boss)` (*Ukuran Data: resolusi, kedalaman bit warna, kadar sampel audio, pengiraan saiz fail imej/audio & penukaran unit bit/bait/KB/MB/GB*).
@@ -82,7 +82,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form1/ch4c.ts` — **6 checkpoints, 67 items**: `4.2.6`, `4.2.7`, `4.2.8`, `4.2.9`, `4.2.10`, `4.2 (boss)` (*Kod Arahan HTML bahagian 2: pautan hiperteks* `<a>`*, imej* `<img>`*, senarai* `<ol>`/`<ul>`*, ruang komen/borang, laman web interaktif*).
 
 #### Form 2 — *Asas Sains Komputer Tingkatan 2* (`lib/review/content/form2/`)
-- `lib/review/content/form2/index.ts` — Assembles `form2` (`f2-v2-bm`), chapter metadata & 37 misconception definitions.
+- `lib/review/content/form2/index.ts` — Assembles `form2` (`f2-v3-bm`), chapter metadata & 44 misconception definitions.
 - `lib/review/content/form2/ch1a.ts` — **8 checkpoints, 90 items**: `1.1.1`, `1.1.2(i)`, `1.1.2(ii)`, `1.1.2(iii)`, `1.1.2(iv)`, `1.1.3`, `1.1.4`, `1.1 (boss)` (*Sistem Nombor Perlapanan — Asas 8 ↔ Asas 10 ↔ Asas 2 & pengekodan ASCII*).
 - `lib/review/content/form2/ch1b.ts` — **8 checkpoints, 92 items**: `1.2.1`, `1.2.2(i)`, `1.2.2(ii)`, `1.2.2(iii)`, `1.2.2(iv)`, `1.2.3`, `1.2.4`, `1.2 (boss)` (*Sistem Nombor Perenambelasan — Asas 16 ↔ Asas 10 ↔ Asas 2 & perwakilan ASCII*).
 - `lib/review/content/form2/ch2.ts` — **5 checkpoints, 54 items**: `2.1.1(i)`, `2.1.1(ii)`, `2.1.2`, `2.1.3`, `2.1 (boss)` (*Pembangunan Algoritma: struktur kawalan ulangan `UNTUK`/`for` dan `SELAGI`/`while`, semakan meja & pembetulan ralat*).
@@ -90,7 +90,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form2/ch3b.ts` — **7 checkpoints, 77 items**: `3.2.1(i)`, `3.2.1(ii)`, `3.2.1(iii)`, `3.2.1(iv)`, `3.2.2`, `3.2.3`, `3.2 (boss)` (*Struktur Kod Arahan Python: urutan, pilihan `if`/`elif`/`else`, pilihan bersarang, ulangan `for`/`range()` & `while`, penyahpepijatan*).
 
 #### Form 3 — *Asas Sains Komputer Tingkatan 3* (`lib/review/content/form3/`)
-- `lib/review/content/form3/index.ts` — Assembles `form3` (`f3-v2-bm`), chapter metadata & 41 misconception definitions.
+- `lib/review/content/form3/index.ts` — Assembles `form3` (`f3-v3-bm`), chapter metadata & 46 misconception definitions.
 - `lib/review/content/form3/ch1.ts` — **8 checkpoints, 83 items**: `1.1.1(i)`, `1.1.1(ii)`, `1.1.1(iii)`, `1.1.1(iv)`, `1.1.1(v)`, `1.1.2`, `1.1.3`, `1.1 (boss)` (*Pembangunan Atur Cara: 5 fasa SDLC dengan teknik pemikiran komputasional*).
 - `lib/review/content/form3/ch2.ts` — **9 checkpoints, 100 items**: `2.1.1`, `2.1.2`, `2.1.3(i)`, `2.1.3(ii)`, `2.1.3(iii)`, `2.1.4`, `2.1.5`, `2.1.6`, `2.1 (boss)` (*Kriptografi dalam Keselamatan Data: sifer kunci simetri/tidak simetri, Reverse Cipher, Substitution Cipher — Caesar & Pigpen, Transposition Cipher — Rail Fence & Columnar*).
 - `lib/review/content/form3/ch3.ts` — **11 checkpoints, 115 items**: `3.1.1`, `3.1.2(i)`, `3.1.2(ii)`, `3.1.3(i)`, `3.1.3(ii)`, `3.1.4(i)`, `3.1.4(ii)`, `3.1.5`, `3.1.6`, `3.1.7`, `3.1 (boss)` (*Algoritma Carian & Isihan: Linear Search, Binary Search, Bubble Sort, Bucket Sort serta gabungan carian + isihan*).
@@ -98,7 +98,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form3/ch4b.ts` — **7 checkpoints, 76 items**: `4.2.1`, `4.2.2`, `4.2.3`, `4.2.4`, `4.2.5`, `4.2.6`, `4.2 (boss)` (*Struktur Kod Arahan Python: fungsi terbina dalam vs fungsi takrifan pengguna `def`, prosedur vs fungsi `return`, struktur tatasusunan/senarai*).
 
 #### Form 4 — *Sains Komputer Tingkatan 4* (`lib/review/content/form4/`)
-- `lib/review/content/form4/index.ts` — Assembles `form4` (`f4-v2-bm`), chapter metadata & 111 misconception definitions.
+- `lib/review/content/form4/index.ts` — Assembles `form4` (`f4-v3-bm`), chapter metadata & 122 misconception definitions.
 - `lib/review/content/form4/ch1a.ts` — **18 checkpoints, 195 items**: `1.1.1`–`1.1.3` + `1.1 (boss)`, `1.2.1`–`1.2.6` + `1.2 (boss)`, `1.3.1`–`1.3.6` + `1.3 (boss)` (*Strategi Penyelesaian Masalah, Algoritma, Pemboleh Ubah, Pemalar & Jenis Data Java*).
 - `lib/review/content/form4/ch1b.ts` — **11 checkpoints, 123 items**: `1.4.1(i)`, `1.4.1(ii)`, `1.4.2`–`1.4.4` + `1.4 (boss)`, `1.5.1`–`1.5.4` + `1.5 (boss)` (*Struktur Kawalan Java `if-else`, `switch-case`, `for`, `while`, `do-while`, serta Amalan Terbaik & Ralat Sintaks/Masa Larian/Logik*).
 - `lib/review/content/form4/ch1c.ts` — **8 checkpoints, 85 items**: `1.6.1`–`1.6.4` + `1.6 (boss)`, `1.7.1`–`1.7.2` + `1.7 (boss)` (*Struktur Data Tatasusunan 1D Java & Subatur Cara Modular `void` vs `return` serta Pembangunan Aplikasi*).
@@ -107,12 +107,12 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `lib/review/content/form4/ch3.ts` — **7 checkpoints, 74 items**: `3.1.1`–`3.1.2` + `3.1 (boss)`, `3.2.1`–`3.2.3` + `3.2 (boss)` (*Interaksi Manusia dengan Komputer: prinsip reka bentuk HCI, penilaian kuantitatif/kualitatif & prototaip skrin*).
 
 #### Form 5 — *Sains Komputer Tingkatan 5* (`lib/review/content/form5/`)
-- `lib/review/content/form5/index.ts` — Assembles `form5` (`f5-v2-bm`), chapter metadata & 92 misconception definitions.
+- `lib/review/content/form5/index.ts` — Assembles `form5` (`f5-v3-bm`), chapter metadata & 99 misconception definitions.
 - `lib/review/content/form5/ch1a.ts` — **14 checkpoints, 146 items**: `1.1.1`–`1.1.7` + `1.1 (boss)`, `1.2.1`–`1.2.5` + `1.2 (boss)` (*Komputer & Impak: etika, harta intelek, jenayah siber, Akta Jenayah Komputer 1997, keselamatan data/penyulitan; Seni Bina Komputer Von Neumann & kitaran FDE*).
 - `lib/review/content/form5/ch1b.ts` — **8 checkpoints, 89 items**: `1.3.1`–`1.3.7` + `1.3 (boss)` (*Get Logik Asas & Gabungan: DAN, ATAU, TAK, TAK-DAN, TAK-ATAU, XATAU, XTAK-ATAU, ungkapan Boole, jadual kebenaran & litar logik aplikasi*).
 - `lib/review/content/form5/ch2.ts` — **8 checkpoints, 86 items**: `2.1.1`–`2.1.7` + `2.1 (boss)` (*Pangkalan Data Lanjutan: SQL DDL `CREATE`/`DROP`/`ALTER` & DML `INSERT`/`SELECT`/`UPDATE`/`DELETE`, cantuman jadual, fungsi agregat `COUNT`/`SUM`/`AVG`/`MAX`/`MIN` & `GROUP BY`*).
 - `lib/review/content/form5/ch3a.ts` — **10 checkpoints, 111 items**: `3.1.1`–`3.1.9` + `3.1 (boss)` (*Bahasa Penskripan Klien JavaScript: pemboleh ubah, pemalar, struktur kawalan, tatasusunan, subatur cara, Bubble Sort, Selection Sort, Binary Search & pengesahan borang DOM*).
-- `lib/review/content/form5/ch3b.ts` — **11 checkpoints, 119 items**: `3.2.1`–`3.2.10` + `3.2 (boss)` (*Bahasa Penskripan Pelayan PHP & MySQL: seni bina klien-pelayan, `$_GET`/`$_POST`/`$_SESSION`, baca/tulis fail teks, sambungan `mysqli_connect`, operasi CRUD & pencegahan SQL Injection*).
+- `lib/review/content/form5/ch3b.ts` — **11 checkpoints, 119 items**: `3.2.1`–`3.2.10` + `3.2 (boss)` (*Bahasa Penskripan Pelayan PHP & MySQL: seni bina klien-pelayan, `$_GET`/`$_POST`/`$_SESSION`, baca/tulis fail teks, sambungan `mysqli_connect`, operasi CRUD serta pengesahan input dan `htmlspecialchars()` terhadap XSS*). The bank does not test SQL injection.
 - `lib/review/content/form5/ch3c.ts` — **8 checkpoints, 83 items**: `3.3.1`–`3.3.7` + `3.3 (boss)` (*Laman Web Interaktif: prinsip reka bentuk web, penstrukturan HTML, penggayaan CSS luaran/dalaman/sebaris, integrasi HTML + CSS + JS + PHP + MySQL*).
 
 ### C. UI Views, Printable Teacher's Guides & Automated Test Suite
@@ -165,14 +165,14 @@ Every item carries one of 6 cognitive skill tags (adapted from Bloom's Taxonomy 
 
 | `Skill` | Count | Share | What It Measures |
 |---|---:|---:|---|
-| `apply` | **849** | 31.6% | Carrying out a procedure, conversion, cipher, SQL query construction, or formula calculation on new inputs. |
-| `understand` | **628** | 23.4% | Explaining, classifying, comparing, and translating between representations (e.g., flowchart ↔ pseudocode, ERD ↔ relational schema). |
-| `trace` | **364** | 13.6% | Dry-running (*semakan meja*) loops, branches, arrays, sorting passes, truth tables, and PHP/JS execution step-by-step to predict exact state or output. |
-| `analyse` | **354** | 13.2% | Decomposing scenarios, identifying functional dependencies (1NF/2NF/3NF), evaluating design trade-offs, and selecting appropriate algorithms/data structures. |
-| `recall` | **309** | 11.5% | Foundational terminology, legal act provisions, standard symbols, and operator precedence. |
+| `apply` | **845** | 31.5% | Carrying out a procedure, conversion, cipher, SQL query construction, or formula calculation on new inputs. |
+| `understand` | **623** | 23.2% | Explaining, classifying, comparing, and translating between representations (e.g., flowchart ↔ pseudocode, ERD ↔ relational schema). |
+| `trace` | **368** | 13.7% | Dry-running (*semakan meja*) loops, branches, arrays, sorting passes, truth tables, and PHP/JS execution step-by-step to predict exact state or output. |
+| `analyse` | **352** | 13.1% | Decomposing scenarios, identifying functional dependencies (1NF/2NF/3NF), evaluating design trade-offs, and selecting appropriate algorithms/data structures. |
+| `recall` | **316** | 11.8% | Foundational terminology, legal act provisions, standard symbols, and operator precedence. |
 | `debug` | **180** | 6.7% | Locating, classifying, and fixing syntax, runtime, logical, and SQL/web-security defects. |
 
-> **Key Pedagogical Invariant**: Only **11.5%** of the corpus is pure `recall`; **88.5%** requires comprehension, procedural application, code tracing, debugging, or structural analysis. Furthermore, `lib/review/validate.ts` enforces that any checkpoint with $\ge 10$ items **must** span at least 2 distinct `Skill` levels.
+> **Key Pedagogical Invariant**: Only **11.8%** of the corpus is pure `recall`; **88.2%** requires comprehension, procedural application, code tracing, debugging, or structural analysis. Furthermore, `lib/review/validate.ts` enforces that any checkpoint with $\ge 10$ items **must** span at least 2 distinct `Skill` levels.
 
 ### Why Every Section Ends With an `escape-room` Boss Gate (`boss: true`)
 Leaf checkpoints (`f4-1.4.2`, etc.) use a **single focused game mode** (`parsons`, `trace-predict`, `bug-hunt`, `group-sort`, `conversion-sprint`, etc.) matched to that *Standard Pembelajaran*'s natural cognitive task. However, blocked practice alone creates an illusion of mastery because the student already knows which rule applies. Therefore, every major section (`1.1`, `1.2`, `2.1`, etc. — **36 boss checkpoints** total) ends with an **`escape-room` Boss Gate** that:
@@ -194,30 +194,31 @@ An auditor comparing Forms 1–3 with Forms 4–5 will notice deliberate structu
    - **Forms 4–5 (*Sains Komputer*)** align directly with **SPM Kertas 1 (`3770/1`)** analytical precision:
      - **Java static typing & memory semantics** (Form 4 Bab 1): integer division truncation (`7 / 2 == 3`), `String.equals()` vs `==`, 0-indexed array bounds (`ArrayIndexOutOfBoundsException`), `do-while` post-test execution guarantee, and parameter passing into `static` methods (`void` vs typed `return`).
      - **Formal Relational Database Theory** (Form 4 Bab 2 & Form 5 Bab 2): distinguishing partial vs transitive functional dependencies on composite primary keys (`(NoPelajar, KodSubjek) → NamaSubjek` = *kebergantungan fungsi separa* → violates 2NF; `NoPelajar → KodKelas → GuruKelas` = *kebergantungan fungsi transitif* → violates 3NF), plus multi-table SQL DDL/DML foreign-key referential integrity and `GROUP BY` aggregates.
-     - **Full-Stack Client–Server Web Architecture** (Form 5 Bab 3): tracing how HTML forms (`method="POST"`, `name="..."`), JavaScript client-side DOM validation & array sorting/searching (`Bubble Sort`, `Selection Sort`, `Binary Search`), PHP superglobals (`$_POST`, `$_GET`, `$_SESSION`), and `mysqli_*` queries interact — including security defects such as SQL Injection (`' OR '1'='1`) and unvalidated inputs.
+     - **Full-Stack Client–Server Web Architecture** (Form 5 Bab 3): tracing how HTML forms (`method="POST"`, `name="..."`), JavaScript client-side DOM validation & array sorting/searching (`Bubble Sort`, `Selection Sort`, `Binary Search`), PHP superglobals (`$_POST`, `$_GET`, `$_SESSION`), and `mysqli_*` queries interact — including input validation and output escaping with `htmlspecialchars()` against XSS. No item tests SQL injection, and the PHP listings build queries from `$_POST` directly.
 
 ---
 
 ## 6. Misconception Diagnostics, Grading Formulas & Anti-Memorisation Rules
 
-### A. Structured Misconception Taxonomy (338 Chapter-Scoped Tags)
+### A. Structured Misconception Taxonomy (378 Chapter-Scoped Tags)
 Every chapter defines `misconceptions: Record<string, string>` mapping short kebab-case IDs to actionable teacher-facing diagnostic descriptions. Items attach these tags to specific failure modes:
 - **`McqItem` / `MultiItem`**: `Choice.misconception` on individual wrong distractors (never on the correct option — enforced by `validate.ts`).
 - **`InputItem`**: `traps: { answer: string; misconception: string }[]` matching known erroneous typed outputs (e.g., typing `"3.5"` for Java `7 / 2` triggers integer-division misconception; typing `1`-based index instead of `0`-based index triggers array-indexing misconception).
 - **`BugItem`**: `lineTraps: Record<string, string>` mapping `0`-based line numbers that students commonly misidentify as buggy to the underlying conceptual confusion.
 - **`SortItem`**: `cards[].misconception` triggered when a specific card is dropped into the wrong category bucket.
+- **`MatchItem`**: `pairs[].misconception` triggered when that left-hand item is given the wrong partner.
 - **`OrderItem`**: `item.misconception` triggered when sequence steps are misordered.
 - **`BinaryItem`**: Automatic mirror-image detection in `gradeItem()` — if the student's bit string reversed equals the target binary string, `bin-weights-reversed` is recorded automatically.
 
 ### B. Exact Server-Side Grading Formulas (`lib/review/engine.ts` → `gradeItem`)
-1. **Zero Client Answer Leakage**: `toClientItem()` strips `answer`, `accept`, `explanation`, `misconception`, `traps`, `lineTraps`, and `card.bucket` before sending items over JSON, and deterministically shuffles MCQ/Multi options, Match columns (guaranteeing `right` is never aligned 1:1 with `left`), Order steps (guaranteeing steps are never already sorted), and Sort cards.
+1. **No Answer Leakage**: `toClientItem()` strips `answer`, `accept`, `explanation`, `misconception`, `traps`, `lineTraps`, `altOrders` and `card.bucket` before sending items over JSON, and deterministically shuffles MCQ/Multi options, Match columns (guaranteeing `right` is never aligned 1:1 with `left`), Order steps (guaranteeing the shuffled steps are never already in an accepted order), and Sort cards. Text the student does see can still leak a key, so the validator also rejects a `placeholder` or prompt format example that equals an accepted answer and order steps labelled with their position. (Before December 2026, 30 placeholders displayed their key.)
 2. **Exact & Partial-Credit Scoring (`score` $\in [0, 1]$, `correct` iff `score === 1`)**:
    - `mcq`: `1` if `choice === item.answer`, else `0`.
    - `multi`: $\text{score} = \max\left(0, \frac{\text{hits} - \text{wrongPicks}}{|\text{answer}|}\right)$ rounded to 2 decimal places (`1` iff all correct options and zero wrong options are picked).
-   - `order`: `1` if `order` array matches `steps.map(s => s.id)` in exact sequence, else `0`.
-   - `match`: $\text{score} = \frac{\text{correctPairs}}{|\text{pairs}|}$ rounded to 2 decimal places.
+   - `order`: `1` if `order` matches `steps.map(s => s.id)` exactly or any order listed in `altOrders` (used when independent steps, such as two input reads, may swap), else `0`.
+   - `match`: $\text{score} = \frac{\text{correctPairs}}{|\text{pairs}|}$ rounded to 2 decimal places. The first wrongly matched pair that carries a `misconception` is recorded.
    - `sort`: $\text{score} = \frac{\text{correctlyPlacedCards}}{|\text{cards}|}$ rounded to 2 decimal places.
-   - `input`: `normInput()` trims, strips internal whitespace, maps curly quotes (`‘ ’ “ ”`) to straight ones and lowercases unless `caseSensitive: true` (and strips `,`, `₂`, `₁₀` and reads `−` as `-` when `inputMode === "numeric"`), then checks exact match against any string in `item.accept[]`. Numeric items use the decimal keypad, so negative keys must use `inputMode: "text"`. The validator rejects a `placeholder` or a prompt format example (`contoh:`/`seperti` followed by a code span) that equals an accepted answer, and `order` steps that start with a position label (`1.`, `Fasa 2:`, `Langkah 3:`).
+   - `input`: `normInput()` trims, strips internal whitespace, maps curly quotes (`‘ ’ “ ”`) to straight ones and lowercases unless `caseSensitive: true`, drops a number base written as a trailing subscript (`1011₂`, `(1011)₂`, `A5₁₆`), and strips `,`, `₂`, `₁₀` and reads `−` as `-` when `inputMode === "numeric"`, then checks exact match against any string in `item.accept[]`. Numeric items use the decimal keypad, so negative keys must use `inputMode: "text"`. The validator rejects a `placeholder` or a prompt format example (`contoh:`/`seperti` followed by a code span) that equals an accepted answer, and `order` steps that start with a position or stage label (`1.`, `Fasa 2:`, `Langkah 3:`, `2NF:`).
    - `bug`: `1` if `response.line === item.answer` (`0`-based line index), else `0`.
    - `binary`: `1` if cleaned bit string has length `bits` and equals `target.toString(2).padStart(bits, "0")`, else `0`.
 3. **Confidence Calibration (`Confidence = "sure" | "unsure"`)**:
@@ -227,6 +228,9 @@ Every chapter defines `misconceptions: Record<string, string>` mapping short keb
    - Every checkpoint enforces `items.length >= draw + 2` and `draw >= 5`.
    - On retries, `selectAttemptItems()` partitions the pool into **previously missed items → unseen items → previously mastered items**, shuffling within each tier and shuffling the final drawn set so retries target weaknesses without ever presenting identical question or option orders.
    - `estimateSeconds(cp)` enforces `300s <= avg(SECONDS_PER_KIND) * draw <= 480s` (5 to 8 minutes per checkpoint).
+5. **Question Text Formatting (`lib/review/quest-text.ts`)**:
+   - Prompts, options, steps, pairs, cards and explanations are rendered with light markdown in the player, the teacher analytics, the web guide and the printable PDFs: `**bold**`, `` `inline code` ``, fenced code blocks (indentation kept) and `\n` line breaks. Python's `**` power operator in plain text is left alone.
+   - LaTeX is not rendered, so the validator rejects `$...\command...$` in any student-facing text; write maths in Unicode (`⌈√n⌉`, `×`, `≤`, `π`).
 
 ---
 
@@ -378,12 +382,12 @@ Additional cross-cutting mechanisms from the Toolkit implemented in `lib/review/
 
 | `Skill` (`lib/review/types.ts`) | Corpus Count | Revised Bloom Level | Indicative DSKP Band *(authorial rubric)* | Observable Evidence Required from the Student |
 |---|---:|---|---|---|
-| `recall` | 309 (11.5%) | Remember | TP1–TP2 | Retrieve exact textbook term, legal act, symbol, keyword, or definition without cues. |
-| `understand` | 628 (23.4%) | Understand | TP2–TP3 | Explain, classify, compare, or translate across representations (flowchart ↔ pseudocode, ERD ↔ schema). |
-| `apply` | 849 (31.6%) | Apply | TP3–TP4 | Execute a taught procedure (base conversion, file-size formula, cipher, SQL query, normalisation, HTML/CSS/JS/PHP construction) on a concrete case. |
-| `trace` | 364 (13.6%) | Apply / Analyse | TP4 | Dry-run (*semakan meja*) code, pseudocode, SQL, sorting/searching passes, or logic circuits step-by-step to predict exact output/state. |
+| `recall` | 316 (11.8%) | Remember | TP1–TP2 | Retrieve exact textbook term, legal act, symbol, keyword, or definition without cues. |
+| `understand` | 623 (23.2%) | Understand | TP2–TP3 | Explain, classify, compare, or translate across representations (flowchart ↔ pseudocode, ERD ↔ schema). |
+| `apply` | 845 (31.5%) | Apply | TP3–TP4 | Execute a taught procedure (base conversion, file-size formula, cipher, SQL query, normalisation, HTML/CSS/JS/PHP construction) on a concrete case. |
+| `trace` | 368 (13.7%) | Apply / Analyse | TP4 | Dry-run (*semakan meja*) code, pseudocode, SQL, sorting/searching passes, or logic circuits step-by-step to predict exact output/state. |
 | `debug` | 180 (6.7%) | Analyse / Evaluate | TP4–TP5 | Compare intended vs actual behaviour line-by-line to pinpoint and classify syntax, runtime, logic, or security defects. |
-| `analyse` | 354 (13.2%) | Analyse / Evaluate | TP5 | Break down an unfamiliar scenario, identify partial/transitive dependencies, evaluate HCI/algorithm trade-offs, or justify a design decision. |
+| `analyse` | 352 (13.1%) | Analyse / Evaluate | TP5 | Break down an unfamiliar scenario, identify partial/transitive dependencies, evaluate HCI/algorithm trade-offs, or justify a design decision. |
 
 *(Note: KSSM DSKP defines Tahap Penguasaan TP1–TP6 at the Standard Kandungan level, not item-by-item; the TP bands above are an indicative teacher rubric mapping cognitive skill demand to DSKP mastery levels. TP6 — open-ended project creation — is assessed outside short automated checkpoints via class projects and PB/SK coursework.)*
 
@@ -413,7 +417,7 @@ Format selection follows the **Game Selection Framework** (Toolkit Part 9, L1630
 - *Menggabungkan pelbagai kemahiran* (section mastery) → **`escape-room`** Boss Gate interleaving all subtopics and formats.
 
 ### Q4. "Why did you write *those* specific wrong answers (distractors and traps)?"
-Randomly invented wrong options only tell a teacher *"the student got 0"*. Instead, **2,263 / 2,684 items (84.3%)** attach at least one of **338 chapter-scoped misconception tags** to plausible wrong choices (`Choice.misconception`), predictable wrong typed answers (`InputItem.traps`), look-alike bug lines (`BugItem.lineTraps`), commonly misfiled sort cards (`SortItem.cards[].misconception`), misordered steps (`OrderItem.misconception`), or reversed binary place values (`bin-weights-reversed`). When a student makes a mistake, the engine records **which misconception fired** — and combined with their `"sure"` / `"unsure"` rating, distinguishes *"confidently holds a false rule"* from *"honestly unsure and guessed"*.
+Randomly invented wrong options only tell a teacher *"the student got 0"*. Instead, **2,245 / 2,684 items (83.6%)** attach at least one of **378 chapter-scoped misconception tags** to plausible wrong choices (`Choice.misconception`), predictable wrong typed answers (`InputItem.traps`), look-alike bug lines (`BugItem.lineTraps`), commonly misfiled sort cards (`SortItem.cards[].misconception`), misordered steps (`OrderItem.misconception`), wrongly matched pairs (`MatchItem.pairs[].misconception`), or reversed binary place values (`bin-weights-reversed`, counted only where the target's bits are not a palindrome, so a reversal can be told apart). When a student makes a mistake, the engine records **which misconception fired** — and combined with their `"sure"` / `"unsure"` rating, distinguishes *"confidently holds a false rule"* from *"honestly unsure and guessed"*.
 
 ### Q5. "Why enforce 5–8 minutes (`300s–480s`) and an 80% pass gate?"
 1. **Session fit**: 5–8 minutes fits the Toolkit's 5-minute warm-up and 10-minute recap templates (Toolkit Part 8, L1577–L1629) for 1:1 online tuition without causing screen fatigue.

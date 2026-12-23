@@ -203,6 +203,17 @@ export function validateBankItemCandidate(
       if (!uniq(item.steps.map((s) => s.text.trim()))) {
         throw new BankError(400, "Each step in an ordering puzzle must have unique text so the order is unambiguous.");
       }
+      if (item.altOrders !== undefined) {
+        const ids = item.steps.map((s) => s.id);
+        if (
+          !Array.isArray(item.altOrders) ||
+          item.altOrders.some(
+            (alt) => !Array.isArray(alt) || alt.length !== ids.length || !uniq(alt) || !ids.every((id) => alt.includes(id)),
+          )
+        ) {
+          throw new BankError(400, "Each alternative order must list every step exactly once.");
+        }
+      }
       break;
     }
     case "match": {

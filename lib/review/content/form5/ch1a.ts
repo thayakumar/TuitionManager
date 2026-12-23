@@ -49,6 +49,8 @@ export const misconceptions: Record<string, string> = {
     "Mengelirukan fungsi Assembler (bahasa himpunan), Pengkompil / Compiler (menukar seluruh kod sumber sekaligus) dan Pentafsir / Interpreter (menukar kod sumber baris demi baris), atau terlupa bahawa Java dikompil ke bytecode dan kemudian ditafsir oleh JVM.",
   "mc-f5-1a-assembly-mnemonics":
     "Tersilap memahami simbol arahan bahasa himpunan (LOAD, STORE, ADD, SUB, MUL/MPY, DIV) atau aliran pelaksanaan atur cara antara input, penterjemah, ingatan utama (RAM), daftar, CPU dan output.",
+  "mc-f5-1a-phishing-response":
+    "Bertindak balas terhadap e-mel phishing dengan cara yang membahayakan, seperti membalas dengan kata laluan sebenar atau memajukannya kepada orang lain, kerana tidak menyedari e-mel itu cubaan penipuan.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -105,11 +107,11 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c6",
-            text: "Perisian induk pada pelayan (server) komputer bagi mengawal rangkaian",
+            text: "Sistem pengoperasian rangkaian (NOS) yang dipasang pada komputer pelayan (server)",
             bucket: "os",
           },
         ],
-        explanation: "Teknologi Rangkaian merangkumi Peralihan komputer stand alone kepada LAN, WAN dan Internet serta Pertukaran alamat IPv4 kepada IPv6 bagi menyokong peranti IoT; manakala Teknologi Storan merangkumi Evolusi cakera keras 5 MB IBM (1956) sehingga wujudnya storan awan (cloud storage) serta Penyimpanan data menggunakan cakera optik dan pemacu pena (pendrive); manakala Sistem Pengoperasian merangkumi Platform Android, iOS dan BlackBerry pada peranti mudah alih serta Perisian induk pada pelayan (server) komputer bagi mengawal rangkaian.",
+        explanation: "Teknologi Rangkaian merangkumi peralihan komputer stand alone kepada LAN, WAN dan Internet serta pertukaran alamat IPv4 kepada IPv6 bagi menyokong peranti IoT. Teknologi Storan merangkumi evolusi cakera keras 5 MB IBM (1956) sehingga storan awan serta penyimpanan data dalam cakera optik dan pemacu pena. Sistem Pengoperasian merangkumi platform Android, iOS dan BlackBerry pada peranti mudah alih serta sistem pengoperasian rangkaian (NOS) pada komputer pelayan. NOS tercipta hasil kemajuan rangkaian, tetapi ia tetap sejenis sistem pengoperasian.",
       },
       {
         id: "f5-1.1.1-q02",
@@ -343,7 +345,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Jenayah siber dari perspektif keselamatan negara kerana menyerang infrastruktur awam/kritikal",
+            text: "Jenayah siber dari perspektif keselamatan negara",
           },
           {
             id: "b",
@@ -352,7 +354,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Serangan phishing melalui penyamaran e-mel",
+            text: "Serangan phishing melalui penyamaran e-mel bagi mencuri maklumat peribadi",
             misconception: "mc-f5-1a-phishing-vs-malware",
           },
           {
@@ -374,16 +376,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "E-mel penyamaran daripada institusi perbankan bagi meminta nombor akaun pengguna",
+            text: "E-mel penyamaran daripada institusi perbankan bagi memperdaya pengguna supaya mendedahkan nombor akaun dan kata laluan",
             misconception: "mc-f5-1a-phishing-vs-malware",
           },
           {
             id: "b",
-            text: "Perkakasan storan awan yang mengalami kerosakan litar",
+            text: "Perkakasan pelayan storan awan yang rosak sehingga data pengguna tidak dapat dicapai",
           },
           {
             id: "c",
-            text: "Singkatan bagi malicious software, iaitu program berbahaya yang direka khas untuk menjangkiti sistem komputer tanpa pengetahuan pemiliknya",
+            text: "Perisian berbahaya (malicious software) yang menjangkiti sistem komputer tanpa disedari pemiliknya",
           },
           {
             id: "d",
@@ -502,8 +504,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c", text: "The Wharton School of Business" },
           {
             id: "d",
-            text: "Kementerian Kesihatan Malaysia",
-            misconception: "mc-f5-1a-malaysia-cyberlaw",
+            text: "Suruhanjaya Komunikasi dan Multimedia Malaysia (SKMM)",
           },
         ],
         answer: "a",
@@ -580,7 +581,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Bertimbang rasa dan membantu pengguna komputer baharu yang masih belajar",
+            text: "Bertimbang rasa dan sabar membantu pengguna komputer baharu yang masih belajar menggunakan aplikasi",
           },
           {
             id: "c",
@@ -588,7 +589,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Menghantar e-mel promosi jualan secara pukal (spam) kepada ribuan pengguna yang tidak dikenali setiap hari",
+            text: "Menghantar e-mel promosi secara pukal (spam) kepada ribuan pengguna yang tidak dikenali",
           },
         ],
         answer: "d",
@@ -687,17 +688,15 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "e",
             text: "Monopoli pasaran",
-            misconception: "mc-f5-1a-ethics-permission",
           },
           {
             id: "f",
             text: "Kerahsiaan mutlak tanpa undang-undang",
-            misconception: "mc-f5-1a-ethics-permission",
           },
         ],
         answer: ["a", "b", "c", "d"],
         explanation:
-          "Empat pilihan tersebut bersama-sama Kejujuran, Profesional dan Patuh kepada undang-undang melengkapkan tujuh komponen penting etika dalam pengkomputeran.",
+          "Hormat, Keyakinan, Tanggungjawab dan Komunikasi, bersama-sama Kejujuran, Profesional dan Patuh kepada undang-undang, melengkapkan tujuh komponen penting etika dalam pengkomputeran. Monopoli pasaran dan kerahsiaan mutlak tanpa undang-undang bukan komponen etika.",
       },
       {
         id: "f5-1.1.2-q11",
@@ -721,17 +720,15 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "Membangunkan perisian pendidikan kanak-kanak yang menerapkan nilai murni",
-            misconception: "mc-f5-1a-ethics-permission",
           },
           {
             id: "e",
             text: "Meminta kebenaran rakan sebelum meminjam komputer ribanya",
-            misconception: "mc-f5-1a-ethics-permission",
           },
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "Mencipta virus (panduan 1), memuat turun perisian tidak sah ke komputer pihak lain (panduan 2) dan mengkomersialkan harta intelek orang lain tanpa izin (panduan 8) ialah aktiviti tidak beretika.",
+          "Mencipta virus (panduan 1), memuat turun perisian tidak sah ke komputer pihak lain (panduan 2) dan mengkomersialkan harta intelek orang lain tanpa izin (panduan 8) ialah aktiviti tidak beretika. Membangunkan perisian pendidikan yang menerapkan nilai murni dan meminta kebenaran sebelum meminjam komputer rakan ialah tindakan beretika.",
       },
       {
         id: "f5-1.1.2-q12",
@@ -755,17 +752,17 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "d",
             text: "Membalas e-mel tersebut dengan kata laluan sebenar untuk menguji ketulenan laman web",
-            misconception: "mc-f5-1a-phishing-vs-malware",
+            misconception: "mc-f5-1a-phishing-response",
           },
           {
             id: "e",
             text: "Memajukan e-mel phishing itu kepada rakan-rakan lain supaya mereka turut mengisi butiran",
-            misconception: "mc-f5-1a-phishing-vs-malware",
+            misconception: "mc-f5-1a-phishing-response",
           },
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "Institusi perbankan tidak meminta kata laluan menerusi e-mel; pengguna perlu menyemak penghantar, merahsiakan kelayakan log masuk dan melaporkan cubaan phishing.",
+          "Institusi perbankan tidak meminta kata laluan menerusi e-mel; pengguna perlu menyemak penghantar, merahsiakan kelayakan log masuk dan melaporkan cubaan phishing. Membalas dengan kata laluan sebenar atau memajukan e-mel itu kepada rakan hanya membantu penipu.",
       },
     ],
   },
@@ -973,7 +970,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Penggodam perlu menaip kata laluan yang dicuri itu sebanyak dua kali berturut-turut",
+            text: "Penggodam perlu menaip kata laluan yang dicuri itu sebanyak dua kali berturut-turut tanpa sebarang kesilapan",
             misconception: "mc-f5-1a-double-verification",
           },
           {
@@ -983,7 +980,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Penggodam masih tidak dapat mengakses akaun kerana memerlukan lapisan kedua seperti nombor kunci keselamatan atau pengesahan biometrik",
+            text: "Penggodam masih perlu melepasi lapisan kedua seperti nombor kunci keselamatan atau pengesahan biometrik",
           },
           {
             id: "d",
@@ -1035,15 +1032,15 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Rangkaian Wi-Fi awam yang tidak disulitkan memudahkan penjenayah siber memintas trafik data dan menyuntik malware ke peranti mangsa",
+            text: "Trafik data pada Wi-Fi awam yang tidak disulitkan mudah dipintas oleh penjenayah siber pada rangkaian yang sama",
           },
           {
             id: "b",
-            text: "Wi-Fi awam memadamkan semua kata laluan daripada pelayan bank secara kekal",
+            text: "Wi-Fi awam lebih perlahan, jadi laman web bank tidak sempat menyulitkan data sebelum sesi log masuk tamat",
           },
           {
             id: "c",
-            text: "Sambungan Wi-Fi awam menukar alamat IPv6 telefon pintar kepada cakera optik",
+            text: "Bank menyekat semua sambungan daripada Wi-Fi awam, jadi pengguna terpaksa menggunakan laman web tiruan yang tidak selamat",
           },
           {
             id: "d",
@@ -1098,7 +1095,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "PFYBO", misconception: "mc-f5-1a-caesar-direction" },
           { answer: "UKDGT", misconception: "mc-f5-1a-caesar-off-by-one" },
-          { answer: "WMDIV", misconception: "mc-f5-1a-caesar-off-by-one" },
+          { answer: "WMFIV", misconception: "mc-f5-1a-caesar-off-by-one" },
         ],
         explanation:
           "Anjakan ke kanan sebanyak 3 huruf: S→V, I→L, B→E, E→H, R→U. Maka teks sifer ialah VLEHU.",
@@ -1147,7 +1144,7 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Taip teks sifer",
         traps: [
           { answer: "WXJXK", misconception: "mc-f5-1a-caesar-direction" },
-          { answer: "BCPCP", misconception: "mc-f5-1a-caesar-off-by-one" },
+          { answer: "BCOCP", misconception: "mc-f5-1a-caesar-off-by-one" },
           { answer: "ADPDQ", misconception: "mc-f5-1a-caesar-wrap" },
           { answer: "ZDPDQ", misconception: "mc-f5-1a-caesar-wrap" },
         ],
@@ -1279,7 +1276,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Memastikan anjakan yang melepasi huruf akhir abjad Z berpusing semula ke huruf permulaan A dalam 26 abjad (A–Z)",
+            text: "Memastikan anjakan yang melepasi huruf Z berpusing semula ke huruf A",
           },
           {
             id: "c",
@@ -1304,12 +1301,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memelihara privasi (confidentiality), menjamin ketulenan (authentication), memastikan integriti dan mengelakkan penafian (nonrepudiation)",
+            text: "Memelihara privasi, menjamin ketulenan, memastikan integriti dan mengelakkan penafian (nonrepudiation)",
           },
           {
             id: "b",
-            text: "Mencapai arahan, menyahkod kod mesin, melaksanakan aritmetik dan menyimpan daftar",
-            misconception: "mc-f5-1a-fde-order",
+            text: "Memampatkan data, menyandarkan fail, memulihkan sistem dan mempercepatkan sambungan rangkaian",
           },
           {
             id: "c",
@@ -1317,8 +1313,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Mengkompil kod sumber, mentafsir bytecode, menghimpun simbol dan memapar output",
-            misconception: "mc-f5-1a-translator-types",
+            text: "Memelihara privasi, menjamin ketersediaan (availability), mempercepatkan capaian dan menyandarkan data secara automatik",
           },
         ],
         answer: "a",
@@ -1443,7 +1438,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c3",
-            text: "Pelanggan menarik diri daripada sistem e-niaga apabila keselamatan data peribadi gagal diurus",
+            text: "Syarikat e-niaga ditutup selepas pelanggan menarik diri kerana data peribadi tidak selamat, lalu pekerjanya hilang kerja",
             bucket: "pengangguran",
           },
           {
@@ -1462,7 +1457,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "ekonomi",
           },
         ],
-        explanation: "Hilang Keyakinan Pelabur merangkumi Syarikat modal besar luar negara enggan membiayai kos R&D kerana pulangan tidak meyakinkan serta Pelabur asing berasa negara tidak menyediakan perlindungan mencukupi terhadap harta intelek; manakala Wujud Pengangguran Industri merangkumi Pelanggan menarik diri daripada sistem e-niaga apabila keselamatan data peribadi gagal diurus serta Syarikat perisian terpaksa menghentikan operasi akibat kerugian sehingga pekerja kehilangan kerja; manakala Jejas Kestabilan Ekonomi Negara merangkumi Kerajaan kehilangan sumber pendapatan daripada hasil kutipan cukai produk sah serta Masyarakat beralih membeli barangan tiruan/cetak rompak berbanding produk bercukai.",
+        explanation: "Hilang Keyakinan Pelabur: syarikat modal besar luar negara enggan membiayai kos R&D kerana pulangan tidak meyakinkan, dan pelabur asing mendapati harta intelek tidak dilindungi dengan secukupnya. Wujud Pengangguran Industri: syarikat e-niaga yang ditinggalkan pelanggan dan syarikat perisian yang rugi terpaksa menghentikan operasi sehingga pekerja hilang kerja. Jejas Kestabilan Ekonomi Negara: kerajaan kehilangan hasil cukai produk sah apabila masyarakat beralih membeli barangan tiruan atau cetak rompak.",
       },
       {
         id: "f5-1.1.5-q03",
@@ -1583,12 +1578,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Perbuatan memintas komunikasi rangkaian Wi-Fi awam menggunakan antena khas",
+            text: "Perbuatan memintas komunikasi rangkaian Wi-Fi awam menggunakan antena khas bagi mencuri data dan kata laluan pengguna",
             misconception: "mc-f5-1a-piracy-vs-hacking",
           },
           {
             id: "b",
-            text: "Perbuatan menyalin semula, menerbitkan atau menggunakan bahan bercetak atau digital seperti perisian komputer tanpa kebenaran pemegang hak cipta untuk mengaut keuntungan",
+            text: "Menyalin, menerbitkan atau menggunakan bahan bercetak atau digital tanpa kebenaran pemegang hak cipta",
           },
           {
             id: "c",
@@ -1613,7 +1608,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana kos pelaburan penyelidikan dan pembangunan (R&D) adalah sangat tinggi tetapi pulangannya tidak meyakinkan apabila harta intelek serta keselamatan data tidak terlindung",
+            text: "Kerana kos R&D yang tinggi tidak menjamin pulangan apabila harta intelek dan data tidak terlindung",
           },
           {
             id: "b",
@@ -1621,7 +1616,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Kerana pelabur asing diwajibkan menulis semua perisian dalam bahasa mesin perduaan",
+            text: "Kerana pelabur asing diwajibkan menulis semua perisian dalam bahasa mesin perduaan sebelum dibenarkan berniaga",
           },
           {
             id: "d",
@@ -1645,11 +1640,11 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Pelanggan hilang kepercayaan lalu menarik diri, menyebabkan syarikat mengalami kerugian besar dan terpaksa menghentikan operasinya",
+            text: "Pelanggan menarik diri, syarikat rugi besar dan terpaksa menutup operasi lalu pekerja diberhentikan",
           },
           {
             id: "c",
-            text: "Kerajaan mengharamkan semua bentuk perniagaan dalam talian selama-lamanya selepas satu insiden",
+            text: "Kerajaan mengharamkan semua bentuk perniagaan dalam talian selama-lamanya selepas satu insiden penggodaman",
           },
           {
             id: "d",
@@ -1770,7 +1765,7 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "p2",
             left: "China",
-            right: "1997 Cybersecurity Law oleh Public Security Bureau (PSB)",
+            right: "Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB)",
           },
           {
             id: "p3",
@@ -1783,7 +1778,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Akta Jenayah Komputer 1997 (SKMM & CyberSecurity Malaysia)",
           },
         ],
-        explanation: "Amerika Syarikat merujuk kepada akta Jenayah Komputer 1986, Department of Justice; China merujuk kepada 1997 Cybersecurity Law oleh Public Security Bureau (PSB); Arab Saudi merujuk kepada anti-Cyber Crime Law by Royal Decree No. M/17 (2007).",
+        explanation: "Amerika Syarikat: Akta Jenayah Komputer 1986 di bawah Department of Justice. China: Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB). Arab Saudi: Anti-Cyber Crime Law melalui Royal Decree No. M/17 (2007). Malaysia: Akta Jenayah Komputer 1997, dikawal selia oleh SKMM dan CyberSecurity Malaysia. Nota: Jadual 1.1.2 buku teks mengaitkan undang-undang China dengan tahun 1997, tetapi Cybersecurity Law China sebenarnya diluluskan pada 2016 dan berkuat kuasa pada 2017.",
       },
       {
         id: "f5-1.1.6-q03",
@@ -1889,11 +1884,11 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Memastikan tiada penapisan Internet (no censorship of the Internet), namun penggunaan Internet tetap dikawal selia di bawah undang-undang negara",
+            text: "Tiada penapisan Internet, namun penggunaan Internet tetap dikawal selia di bawah undang-undang negara",
           },
           {
             id: "c",
-            text: "Memberikan kebebasan mutlak kepada pengguna untuk menyebarkan fitnah dan perjudian dalam talian",
+            text: "Memberikan kebebasan mutlak kepada pengguna untuk menyebarkan fitnah, kelucahan dan perjudian dalam talian",
             misconception: "mc-f5-1a-country-cyberlaw",
           },
           {
@@ -1920,7 +1915,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Di Malaysia, China dan Arab Saudi, isu kelucahan serta perjudian dalam talian adalah tidak dibenarkan dan tiada kebebasan bersuara secara mutlak",
+            text: "Kelucahan dan perjudian dalam talian dilarang, dan tiada kebebasan bersuara secara mutlak",
           },
           {
             id: "c",
@@ -1946,12 +1941,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Penggodam tidak boleh didakwa kerana berada di luar sempadan fizikal Malaysia semasa kejadian",
+            text: "Penggodam tidak boleh didakwa kerana dia berada di luar sempadan fizikal Malaysia semasa jenayah dilakukan",
             misconception: "mc-f5-1a-malaysia-cyberlaw",
           },
           {
             id: "b",
-            text: "Akta tetap berkuat kuasa selagi komputer, program atau data tersebut berada atau dihubungkan di Malaysia, dan proses ekstradisi boleh diusahakan melalui kerjasama antarabangsa",
+            text: "Akta tetap terpakai kerana komputer yang diceroboh berada di Malaysia, walaupun pelaku di luar negara",
           },
           {
             id: "c",
@@ -2004,11 +1999,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana jenayah komputer merentas sempadan antarabangsa dan tiada sebuah negara pun mampu mengekangnya secara persendirian",
+            text: "Kerana jenayah komputer merentas sempadan dan tiada negara mampu mengekangnya secara bersendirian",
           },
           {
             id: "b",
-            text: "Kerana semua negara di dunia wajib mempunyai perlembagaan politik yang seratus peratus sama",
+            text: "Kerana semua negara di dunia wajib mempunyai perlembagaan politik dan undang-undang jenayah yang seratus peratus sama",
           },
           {
             id: "c",
@@ -2214,7 +2209,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana kewujudan teknologi pengkomputeran awan (cloud computing) dan pemayaan (virtualization) menuntut kepakaran penyulitan, pengesahan, sijil, firewall serta anti-malware",
+            text: "Kerana pengkomputeran awan dan pemayaan menuntut kepakaran penyulitan, pengesahan, firewall serta anti-malware",
           },
           {
             id: "b",
@@ -2226,7 +2221,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Kerana pengguna kini hanya menggunakan komputer secara stand alone tanpa sambungan luar",
+            text: "Kerana pengguna kini hanya menggunakan komputer secara stand alone, jadi setiap komputer perlu dikawal oleh pentadbir sendiri",
           },
         ],
         answer: "a",
@@ -2270,12 +2265,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memasang kabel rangkaian kawasan tempatan di makmal komputer sekolah",
+            text: "Memasang dan menyelenggara kabel rangkaian kawasan tempatan (LAN) di makmal komputer sekolah",
             misconception: "mc-f5-1a-computing-careers",
           },
           {
             id: "b",
-            text: "Mendapatkan, menganalisis, menterjemah serta melaporkan kuantiti data mentah yang besar kepada bentuk maklumat berguna untuk ekonomi global",
+            text: "Menganalisis dan menterjemah data mentah yang besar kepada maklumat berguna untuk membuat keputusan",
           },
           {
             id: "c",
@@ -2283,7 +2278,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Menyalin perisian komersial tanpa lesen untuk mengurangkan kos operasi syarikat",
+            text: "Menyalin perisian analitik komersial tanpa lesen untuk mengurangkan kos operasi syarikat yang menyimpan data raya",
             misconception: "mc-f5-1a-ethics-permission",
           },
         ],
@@ -2300,16 +2295,15 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mudah alih, keselamatan data, serta data raya (big data) dan kecerdasan perniagaan & analitik",
+            text: "Mudah alih, keselamatan data, serta data raya dan kecerdasan perniagaan & analitik",
           },
           {
             id: "b",
-            text: "Cakera liut, komputer stand alone dan mesin taip elektronik",
+            text: "Cakera liut, komputer meja stand alone dan rangkaian dail (dial-up) berkelajuan rendah",
           },
           {
             id: "c",
-            text: "Unit Kawalan, ALU dan daftar pengumpuk",
-            misconception: "mc-f5-1a-cu-vs-alu",
+            text: "Pemproses berbilang teras, ingatan para dan cakera keras berkapasiti tinggi",
           },
           {
             id: "d",
@@ -2401,7 +2395,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c4",
-            text: "1997 Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB)",
+            text: "Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB)",
             bucket: "china",
             misconception: "mc-f5-1a-country-cyberlaw",
           },
@@ -2418,7 +2412,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-malaysia-cyberlaw",
           },
         ],
-        explanation: "Amerika Syarikat merangkumi Akta Jenayah Komputer 1986 di bawah Department of Justice serta Tidak menghalang perjudian dalam talian yang sah dan ada kebebasan bersuara; manakala China merangkumi Menyekat media sosial seperti Facebook menerusi The Great Firewall of China serta 1997 Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB); manakala Malaysia merangkumi Tiada sekatan media sosial (BoG ke-7 MSC) tetapi kelucahan dan perjudian dilarang serta Dikawal selia oleh SKMM dan CyberSecurity Malaysia di bawah Akta Jenayah Komputer 1997.",
+        explanation: "Amerika Syarikat: Akta Jenayah Komputer 1986 di bawah Department of Justice, dan perjudian dalam talian yang sah tidak dihalang serta ada kebebasan bersuara. China: media sosial seperti Facebook disekat menerusi The Great Firewall of China, dan Cybersecurity Law dikuatkuasakan oleh Public Security Bureau (PSB). Malaysia: tiada sekatan media sosial (BoG ke-7 MSC) tetapi kelucahan dan perjudian dilarang, dan dikawal selia oleh SKMM serta CyberSecurity Malaysia di bawah Akta Jenayah Komputer 1997. Nota: Jadual 1.1.2 buku teks mengaitkan undang-undang China dengan tahun 1997, tetapi Cybersecurity Law China sebenarnya diluluskan pada 2016 dan berkuat kuasa pada 2017.",
       },
       {
         id: "f5-1.1-b04",
@@ -2699,7 +2693,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "trace",
         prompt:
-          "Susun semula rumusan enam langkah kitaran Capai-Nyahkod-Laksana yang melibatkan pemeriksaan kaunter program (Program Counter) oleh pemproses.",
+          "Susun semula rumusan lima langkah kitaran Capai-Nyahkod-Laksana yang melibatkan pemeriksaan kaunter program (Program Counter) oleh pemproses.",
         steps: [
           {
             id: "s1",
@@ -2826,9 +2820,9 @@ export const checkpoints: Checkpoint[] = [
           "Apakah nama lain bagi kitaran capai-nyahkod-laksana (Fetch-Decode-Execute Cycle / FDE)?",
         options: [
           { id: "a", text: "Kitaran mesin atau kitaran arahan (instruction cycle)" },
-          { id: "b", text: "Kitaran penyulitan simetri" },
-          { id: "c", text: "Kitaran pengkompilan bytecode" },
-          { id: "d", text: "Kitaran storan tidak meruap" },
+          { id: "b", text: "Kitaran jam (clock cycle) yang diukur dalam unit hertz" },
+          { id: "c", text: "Kitaran talian paip (pipelining) bagi arahan bertindih" },
+          { id: "d", text: "Kitaran hayat pembangunan sistem (SDLC)" },
         ],
         answer: "a",
         explanation:
@@ -2896,12 +2890,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "ALU tetap dapat melaksanakan pengiraan dengan tepat tanpa mengetahui jenis operasi",
+            text: "ALU tetap dapat melaksanakan pengiraan dengan tepat walaupun jenis operasi tidak diketahui daripada arahan",
             misconception: "mc-f5-1a-cu-vs-alu",
           },
           {
             id: "b",
-            text: "Fasa laksana (execute) tidak dapat diteruskan kerana pemproses tidak mengetahui operasi aritmetik atau logik yang perlu dijalankan ke atas data",
+            text: "Fasa laksana tidak dapat diteruskan kerana operasi yang perlu dijalankan ke atas data tidak diketahui",
           },
           {
             id: "c",
@@ -3145,11 +3139,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kandungan arahan dihantar ke IR (Daftar Arahan), manakala kandungan data dihantar ke ACC (Daftar Pengumpuk)",
+            text: "Arahan dihantar ke IR (Daftar Arahan), manakala data dihantar ke ACC (Daftar Pengumpuk)",
           },
           {
             id: "b",
-            text: "Kandungan arahan dihantar ke PC, manakala kandungan data dihantar ke MAR",
+            text: "Kandungan arahan dihantar ke PC (kaunter program), manakala kandungan data dihantar ke MAR",
             misconception: "mc-f5-1a-register-roles",
           },
           {
@@ -3470,11 +3464,11 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Dengan membahagikan pemprosesan kepada beberapa fasa supaya fasa-fasa daripada arahan berlainan dapat dilaksanakan secara selari dan bertindih (overlapping)",
+            text: "Dengan membahagikan pemprosesan kepada beberapa fasa supaya fasa arahan berlainan dilaksanakan secara bertindih",
           },
           {
             id: "c",
-            text: "Dengan memproses satu arahan sahaja pada satu masa sehingga tamat sebelum memulakan arahan kedua",
+            text: "Dengan memproses satu arahan sahaja pada satu masa sehingga tamat sebelum memulakan arahan seterusnya dalam baris gilir",
             misconception: "mc-f5-1a-linear-vs-pipelining",
           },
           {
@@ -3500,7 +3494,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Arahan pertama berada pada fasa EX, Arahan kedua pada fasa ID, dan Arahan ketiga pada fasa IF secara serentak",
+            text: "Arahan 1 di fasa EX, Arahan 2 di fasa ID dan Arahan 3 di fasa IF secara serentak",
           },
           {
             id: "c",
@@ -3509,7 +3503,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Arahan kedua baru memulakan fasa EX manakala Arahan pertama masih di fasa IF",
+            text: "Arahan kedua baru memulakan fasa EX manakala Arahan pertama masih berada di fasa IF",
             misconception: "mc-f5-1a-fde-order",
           },
         ],
@@ -3554,7 +3548,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Storan awan kekal di Internet untuk menyimpan fail video pengguna",
+            text: "Ingatan utama (RAM) pada papan induk yang menyimpan seluruh atur cara dan data semasa komputer dihidupkan",
           },
           {
             id: "c",
@@ -3580,7 +3574,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Digunakan dalam pemproses masa kini seperti Intel Core serta dalam mikrokomputer dan superkomputer",
+            text: "Digunakan dalam pemproses masa kini seperti Intel Core, dalam mikrokomputer dan superkomputer",
           },
           {
             id: "b",
@@ -3592,7 +3586,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Tidak digunakan lagi kerana lebih perlahan daripada pemproses linear",
+            text: "Tidak digunakan lagi kerana teknik ini lebih perlahan daripada pemproses linear yang memproses satu arahan",
             misconception: "mc-f5-1a-linear-vs-pipelining",
           },
         ],
@@ -3860,16 +3854,16 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Melibatkan dua proses: pengkompil javac menukarkan kod sumber kepada bytecode dalam ingatan JVM, kemudian atur cara Java mentafsir bytecode baris demi baris kepada kod mesin",
+            text: "javac mengkompil kod sumber ke bytecode, kemudian pentafsir Java mentafsirnya baris demi baris kepada kod mesin",
           },
           {
             id: "c",
-            text: "Hanya ditafsir baris demi baris tanpa pernah menghasilkan sebarang bytecode",
+            text: "Hanya ditafsir baris demi baris oleh pentafsir Java tanpa pernah menghasilkan sebarang bytecode dalam JVM",
             misconception: "mc-f5-1a-translator-types",
           },
           {
             id: "d",
-            text: "Tidak memerlukan penterjemah kerana kod sumber Java sudah ditulis dalam digit perduaan 0 dan 1",
+            text: "Tidak memerlukan penterjemah kerana kod sumber Java sudah ditulis dalam digit perduaan 0 dan 1 yang difahami CPU",
             misconception: "mc-f5-1a-translator-types",
           },
         ],
@@ -3977,7 +3971,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "understand",
         prompt:
-          "Berdasarkan Rajah 1.2.14, susun aliran lengkap pelaksanaan atur cara C daripada kemasukan kod sumber sehingga output dipaparkan pada skrin komputer.",
+          "Susun aliran lengkap pelaksanaan atur cara C daripada kemasukan kod sumber sehingga output dipaparkan pada skrin komputer.",
         steps: [
           {
             id: "s1",
@@ -4002,7 +3996,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f5-1a-assembly-mnemonics",
         explanation:
-          "Rajah 1.2.14 merumuskan aliran: Input kod sumber → Dikompil/ditafsir ke kod mesin → Disimpan sementara di RAM → Melalui kitaran FDE di CPU (Unit Kawalan, Daftar, ALU) → Kembali ke RAM → Dipapar pada output.",
+          "Aliran pelaksanaan atur cara C: Input kod sumber → Dikompil/ditafsir ke kod mesin → Disimpan sementara di RAM → Melalui kitaran FDE di CPU (Unit Kawalan, Daftar, ALU) → Kembali ke RAM → Dipapar pada output.",
       },
       {
         id: "f5-1.2.5-q02",
@@ -4137,7 +4131,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Teliti atur cara C daripada Rajah 1.2.14 di bawah. Apakah output yang akan dipaparkan pada skrin komputer selepas atur cara ini dikompil dan dilaksanakan oleh pemproses?",
+          "Teliti atur cara C di bawah. Apakah output yang akan dipaparkan pada skrin komputer selepas atur cara ini dikompil dan dilaksanakan oleh pemproses?",
         code: '#include<stdio.h>\nmain()\n{\n  int y, m = 10, c = 3;\n  y = m * c;\n  printf("%d", y);\n}',
         options: [
           { id: "a", text: "13" },
@@ -4240,27 +4234,25 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memberitahu pemproses bahawa atur cara telah tamat supaya pengulangan kitaran Capai-Nyahkod-Laksana bagi atur cara tersebut dihentikan",
+            text: "Menandakan atur cara telah tamat, jadi kitaran Capai-Nyahkod-Laksana bagi atur cara itu berhenti",
           },
           {
             id: "b",
-            text: "Memadamkan semua kandungan ROM komputer secara kekal",
-            misconception: "mc-f5-1a-cache-memory",
+            text: "Memberitahu pemproses supaya kembali ke arahan pertama dan mengulang atur cara dari awal",
           },
           {
             id: "c",
-            text: "Menukar kelajuan sistem jam pemproses kepada sifar hertz buat selama-lamanya",
-            misconception: "mc-f5-1a-clock-speed",
+            text: "Menyimpan hasil tambah ke dalam ingatan utama sebelum dipaparkan pada skrin",
+            misconception: "mc-f5-1a-assembly-mnemonics",
           },
           {
             id: "d",
-            text: "Menterjemah semula kod mesin perduaan kepada bahasa Python",
-            misconception: "mc-f5-1a-translator-types",
+            text: "Menghentikan pemproses buat sementara waktu sehingga pengguna menekan sebarang kekunci untuk meneruskan atur cara",
           },
         ],
         answer: "a",
         explanation:
-          "Pemproses mengulangi kitaran FDE arahan demi arahan sehingga menemui penamat atur cara (halt) yang menandakan semua arahan dalam program telah selesai dilaksanakan.",
+          "Pemproses mengulangi kitaran FDE arahan demi arahan sehingga menemui penamat atur cara (halt) yang menandakan semua arahan dalam program telah selesai dilaksanakan. Arahan halt tidak mengulang atur cara dari awal, tidak menyimpan hasil ke ingatan (itu tugas STORE) dan tidak menunggu kekunci ditekan.",
       },
     ],
   },

@@ -198,7 +198,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Asingkan penyataan berikut kepada sebab keperluan interaksi manusia dengan komputer yang sah berbanding penyataan yang bercanggah dengan konsep HCI.",
+          "Asingkan pernyataan berikut kepada sebab keperluan interaksi manusia dengan komputer yang sah berbanding pernyataan yang bercanggah dengan konsep HCI.",
         buckets: [
           { id: "sah", label: "Keperluan Interaksi Manusia dengan Komputer" },
           { id: "percanggahan", label: "Bukan Keperluan Interaksi Manusia dengan Komputer" },
@@ -401,7 +401,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menjana persekitaran interaktif untuk manusia berkomunikasi dengan manusia lain melalui penggunaan komputer",
+            text: "Mewujudkan ruang untuk manusia berkomunikasi dengan manusia lain melalui komputer",
           },
           {
             id: "b",
@@ -515,16 +515,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "recall",
         prompt:
-          "Padankan setiap angka pada Bentuk Skala Likert (1932) dalam buku teks dengan tahap persetujuan pengguna yang diwakilinya.",
+          "Padankan setiap elemen soal selidik Bentuk Skala Likert (1932) dengan maksud atau peranannya.",
         pairs: [
-          { id: "p1", left: "Skala 5", right: "Amat Setuju" },
+          { id: "p1", left: "Skala 5", right: "Amat Setuju, iaitu tahap persetujuan paling tinggi" },
           { id: "p2", left: "Skala 4", right: "Setuju" },
-          { id: "p3", left: "Skala 3", right: "Tidak Setuju" },
-          { id: "p4", left: "Skala 2", right: "Sangat Tidak Setuju" },
-          { id: "p5", left: "Skala 1", right: "Tidak Pasti" },
+          { id: "p3", left: "Tujuan Bentuk Skala Likert", right: "Mengukur tahap persetujuan pengguna secara berperingkat" },
+          { id: "p4", left: "Skor min bagi satu item", right: "Jumlah skor semua responden dibahagi dengan bilangan responden" },
+          { id: "p5", left: "Item bernilai positif dan negatif", right: "Memberi gambaran penerimaan produk yang seimbang" },
         ],
         explanation:
-          "Dalam contoh Bentuk Skala Likert buku teks Sains Komputer Tingkatan 4 (halaman 322), skala ditakrifkan sebagai 5 = Amat Setuju, 4 = Setuju, 3 = Tidak Setuju, 2 = Sangat Tidak Setuju dan 1 = Tidak Pasti.",
+          "Skala Likert mengukur tahap persetujuan secara berperingkat: skala 5 ialah Amat Setuju dan skala 4 ialah Setuju. Skor min sesuatu item ialah jumlah skor dibahagi bilangan responden, dan gabungan item positif serta negatif memberi gambaran yang seimbang. Pada borang, maksud setiap angka mesti dinyatakan dengan jelas; susunan yang lazim ialah 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Tidak Pasti, 4 = Setuju dan 5 = Amat Setuju.",
       },
       {
         id: "f4-3.1.2-q04",
@@ -639,7 +639,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Untuk menggantikan keperluan menulis penyataan rumusan selepas soal selidik selesai",
+            text: "Untuk menggantikan keperluan menulis pernyataan rumusan selepas soal selidik selesai",
           },
           {
             id: "d",
@@ -675,7 +675,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menyediakan item yang jelas, tidak berat sebelah, meliputi nilai positif serta negatif dan diakhiri ucapan terima kasih",
+            text: "Menyediakan item yang jelas, tidak berat sebelah dan meliputi nilai positif serta negatif",
           },
           {
             id: "b",
@@ -811,7 +811,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c2",
-            text: "Merangkumi penyataan bernilai positif dan negatif bagi mendapatkan data penerimaan yang seimbang",
+            text: "Merangkumi pernyataan bernilai positif dan negatif bagi mendapatkan data penerimaan yang seimbang",
             bucket: "patut",
           },
           {
@@ -908,7 +908,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "understand",
         prompt:
-          "Pilih TIGA penyataan yang menggambarkan matlamat kebolehgunaan (usability) apabila prinsip reka bentuk interaksi dipatuhi.",
+          "Pilih TIGA pernyataan yang menggambarkan matlamat kebolehgunaan (usability) apabila prinsip reka bentuk interaksi dipatuhi.",
         options: [
           { id: "a", text: "Pengguna berasa mudah untuk mempelajari cara menggunakan produk" },
           { id: "b", text: "Produk memberikan kesan yang baik dan efisien apabila digunakan" },
@@ -930,7 +930,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-3.1-b06",
         kind: "multi",
-        skill: "analyse",
+        skill: "recall",
         prompt:
           "Pilih EMPAT kaedah yang dinyatakan dalam buku teks untuk menilai sesuatu produk interaktif.",
         options: [
@@ -1024,13 +1024,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Skala Guttman tidak lagi boleh digunakan oleh pembangun perisian",
-            misconception: "mc-f4-3-likert-vs-guttman",
+            text: "Tiada masalah kerana pengguna tetap tahu bayaran berjaya walaupun skrin tidak memaparkan sebarang mesej",
+            misconception: "mc-f4-3-maklum-balas-tiada",
           },
           {
             id: "d",
             text: "Kos pembangunan perkakasan komputer peribadi pengguna akan meningkat serta-merta",
-            misconception: "mc-f4-3-kos-selepas-jualan-vs-pembangunan",
           },
         ],
         answer: "a",
@@ -1134,7 +1133,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "understand",
         prompt:
-          "Susun tiga langkah membina instrumen penilaian paparan dan reka bentuk skrin pada fasa keempat mengikut urutan buku teks.",
+          "Susun langkah membina dan menggunakan instrumen penilaian paparan dan reka bentuk skrin pada fasa keempat proses reka bentuk interaksi.",
         steps: [
           {
             id: "s1",
@@ -1148,10 +1147,15 @@ export const checkpoints: Checkpoint[] = [
             id: "s3",
             text: "Tentukan jenis maklum balas yang boleh diberikan oleh pengguna seperti Ya/Tidak atau Skala Likert",
           },
+          {
+            id: "s4",
+            text: "Edarkan borang soal selidik kepada sasaran pengguna selepas mereka mencuba paparan skrin, kemudian kumpulkan jawapan",
+          },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f4-3-urutan-proses-interaksi",
         explanation:
-          "Langkah membina instrumen penilaian bermula dengan menentukan sasaran pengguna, diikuti membina soalan mengikut skop fungsi skrin, dan menentukan jenis skala maklum balas.",
+          "Sasaran pengguna ditentukan dahulu kerana soalan dan skala bergantung pada siapa responden. Soalan (dalam skop fungsi skrin sahaja) dan jenis maklum balas boleh ditentukan dalam mana-mana urutan, kerana subtopik 3.1.2 juga memilih skala sebelum membina soalan. Borang hanya diedarkan selepas soalan dan skala siap.",
       },
       {
         id: "f4-3.2.1-q04",
@@ -1193,20 +1197,20 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s2",
-            text: "Kaji dan buat pemerhatian terhadap penyelesaian sedia ada dalam produk-produk yang lain",
-          },
-          {
-            id: "s3",
             text: "Kumpulkan maklum balas keperluan pengguna sasaran melalui borang tinjauan, soal selidik atau temu ramah",
           },
           {
+            id: "s3",
+            text: "Analisis dapatan tinjauan untuk mengenal pasti aktiviti yang paling diperlukan oleh pengguna",
+          },
+          {
             id: "s4",
-            text: "Analisis dapatan tinjauan untuk menetapkan senarai aktiviti fungsi utama dan fungsi tambahan produk",
+            text: "Rekodkan fungsi utama dan fungsi tambahan produk dalam Jadual Analisis Keperluan",
           },
         ],
         misconception: "mc-f4-3-urutan-proses-interaksi",
         explanation:
-          "Dalam fasa mengenal pasti keperluan interaksi, pereka mengenal pasti sasaran & masalah, mengkaji produk sedia ada, mengumpul tinjauan pengguna, lalu menetapkan fungsi utama serta tambahan.",
+          "Dalam fasa mengenal pasti keperluan interaksi, pereka menentukan sasaran dan matlamat dahulu supaya tahu siapa yang perlu ditinjau, kemudian mengumpul tinjauan, menganalisis dapatan, dan akhirnya merekodkan fungsi utama serta tambahan dalam Jadual Analisis Keperluan. Mengkaji produk sedia ada juga membantu dan boleh dibuat pada bila-bila masa dalam fasa ini.",
       },
       {
         id: "f4-3.2.1-q06",
@@ -1246,11 +1250,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Reka bentuk yang pertama pasti mempunyai kesilapan dan perlu ditambah baik berulang kali sehingga menepati keperluan pengguna",
+            text: "Reka bentuk pertama jarang sempurna, jadi ia ditambah baik berulang kali mengikut maklum balas pengguna",
           },
           {
             id: "b",
-            text: "Pereka bentuk wajib menukar kumpulan sasaran pengguna setiap kali ujian dijalankan",
+            text: "Pereka bentuk wajib menukar kumpulan sasaran pengguna setiap kali ujian dijalankan supaya data sentiasa berbeza",
           },
           {
             id: "c",
@@ -1275,11 +1279,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Butang Reset (menetapkan semula input kepada null) dan butang Keluar (keluar daripada sistem)",
+            text: "Butang Reset untuk mengosongkan input dan butang Keluar daripada sistem",
           },
           {
             id: "b",
-            text: "Memasukkan input dua nombor dan memaparkan hasil operasi tambah",
+            text: "Memasukkan input dua nombor, memilih operator dan memaparkan hasil operasi tambah",
           },
           {
             id: "c",
@@ -1332,7 +1336,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mengurangkan kadar produktiviti pengguna, meningkatkan masa mempelajari sistem dan meningkatkan kadar ralat",
+            text: "Produktiviti pengguna menurun, masa untuk mempelajari sistem bertambah dan kadar ralat meningkat",
           },
           {
             id: "b",
@@ -1425,7 +1429,8 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f4-3-komponen-swing-salah",
         explanation:
-          "Bagi kotak output jawapan (jTextField3), teks asal dikosongkan dan sifat editable dinyahaktifkan agar pengguna tidak boleh menaip atau meminda keputusan pengiraan.",
+          "Bagi kotak output jawapan (jTextField3), teks asal dikosongkan dan sifat editable dinyahaktifkan agar pengguna tidak boleh menaip atau meminda keputusan pengiraan. Kedua-dua sifat itu berada dalam tetingkap Properties yang sama, jadi ia boleh ditetapkan dalam mana-mana urutan.",
+        altOrders: [["s1", "s2", "s4", "s3"]],
       },
       {
         id: "f4-3.2.2-q03",
@@ -1452,7 +1457,8 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Apabila butang operasi diklik, program membaca kedua-dua nilai jTextField input, memproses hasil tambah, dan memaparkan output dinamik pada jTextField3.",
+          "Apabila butang operasi diklik, program membaca kedua-dua nilai jTextField input, memproses hasil tambah, dan memaparkan output dinamik pada jTextField3. Nombor pertama dan kedua boleh dibaca dalam mana-mana urutan, asalkan kedua-duanya dibaca sebelum penambahan.",
+        altOrders: [["s2", "s1", "s3", "s4"]],
       },
       {
         id: "f4-3.2.2-q04",
@@ -1479,14 +1485,15 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Fungsi butang Reset adalah mengosongkan semua nilai input dan output sedia ada supaya pengguna boleh memulakan pengiraan baharu dengan mudah.",
+          "Fungsi butang Reset adalah mengosongkan semua nilai input dan output sedia ada supaya pengguna boleh memulakan pengiraan baharu dengan mudah. Kotak input dan kotak jawapan boleh dikosongkan dalam mana-mana urutan.",
+        altOrders: [["s1", "s3", "s2", "s4"]],
       },
       {
         id: "f4-3.2.2-q05",
         kind: "order",
         skill: "analyse",
         prompt:
-          "Susun langkah penambahbaikan daripada lakaran Reka Bentuk Alternatif 2 kepada prototaip akhir berdasarkan komen responden dalam Jadual 3.5.",
+          "Susun langkah daripada pemilihan lakaran Reka Bentuk Alternatif 2 sehingga penilaian prototaip akhir 'Program Mengira Dua Nombor', berdasarkan komen responden terhadap lakaran papan cerita.",
         steps: [
           {
             id: "s1",
@@ -1494,19 +1501,19 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s2",
-            text: "Tukar warna latar belakang daripada kelabu cair kepada kelabu gelap serta tengahkan tajuk bertulisan hitam",
+            text: "Ubah suai lakaran Alternatif 2 mengikut komen responden: latar kelabu gelap, tajuk di tengah, bingkai kotak teks berwarna ceria serta butang 'Reset' dan 'Keluar' diasingkan berwarna biru cair",
           },
           {
             id: "s3",
-            text: "Pelbagaikan warna bingkai pada Kotak Teks 1, Kotak Teks 2 dan Kotak Teks 3 supaya kelihatan ceria untuk murid Darjah 3",
+            text: "Bina prototaip skrin sebenar dalam Java NetBeans berdasarkan lakaran yang telah ditambah baik",
           },
           {
             id: "s4",
-            text: "Asingkan butang 'Reset' dan 'Keluar' daripada kumpulan butang operasi serta warnakan butang kepada biru cair",
+            text: "Jalankan penilaian akhir prototaip bersama guru dan murid menggunakan instrumen penilaian paparan skrin",
           },
         ],
         explanation:
-          "Pereka bentuk memilih Alternatif 2 (70%) lalu melaksanakan empat komen utama responden: latar kelabu gelap & tajuk di tengah, bingkai teks berwarna ceria, serta pengasingan butang Reset/Keluar berwarna biru cair.",
+          "Alternatif 2 dipilih kerana mendapat 70%, kemudian lakarannya diubah suai mengikut komen responden (latar kelabu gelap dan tajuk di tengah, bingkai kotak teks berwarna ceria, butang Reset/Keluar diasingkan berwarna biru cair). Barulah prototaip dibina dalam NetBeans dan dinilai bersama pengguna.",
       },
       {
         id: "f4-3.2.2-q06",
@@ -1578,7 +1585,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Untuk mengelakkan kekeliruan fungsi antara pemilihan operator pengiraan dengan kawalan sistem serta mengelakkan klik tidak sengaja",
+            text: "Untuk mengelakkan butang Reset/Keluar tertekan secara tidak sengaja semasa memilih operator",
           },
           {
             id: "b",
@@ -1587,7 +1594,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Supaya butang 'Reset' dan 'Keluar' tidak boleh dilihat langsung oleh murid Darjah 3",
+            text: "Supaya butang 'Reset' dan 'Keluar' disembunyikan daripada murid Darjah 3 yang belum mahir menggunakannya",
           },
           {
             id: "d",
@@ -1607,7 +1614,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Hal ini akan memberikan kesan kesukaran kepada pengguna yang mempunyai masalah penglihatan seperti buta warna",
+            text: "Pengguna yang buta warna sukar memahami maksud yang hanya disampaikan melalui warna",
           },
           {
             id: "b",
@@ -1835,7 +1842,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Menukar kumpulan sasaran daripada murid Darjah 3 kepada pelajar universiti",
+            text: "Menukar kumpulan sasaran daripada murid Darjah 3 kepada pelajar universiti yang lebih memahami warna",
           },
         ],
         answer: "a",
@@ -1851,7 +1858,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Supaya program sentiasa boleh dikemas kini mengikut peredaran masa dan perkembangan keperluan tahap pengguna",
+            text: "Supaya program terus dikemas kini mengikut peredaran masa dan keperluan pengguna",
           },
           {
             id: "b",
@@ -1863,7 +1870,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Untuk menggantikan semua komponen grafik dengan arahan baris perintah teks sahaja",
+            text: "Untuk menggantikan antara muka grafik dengan baris perintah teks",
           },
         ],
         answer: "a",
@@ -1908,7 +1915,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menunjukkan perbandingan secara bergrafik yang jelas antara peratusan keseluruhan maklum balas 'Ya' dengan 'Tidak'",
+            text: "Membandingkan peratusan keseluruhan 'Ya' dengan 'Tidak' secara bergrafik yang jelas",
           },
           {
             id: "b",
@@ -1916,7 +1923,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Menyenaraikan komen bertulis individu bagi setiap responden secara terperinci",
+            text: "Menyenaraikan komen bertulis setiap responden secara terperinci mengikut susunan nama",
           },
           {
             id: "d",
@@ -1985,20 +1992,20 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s2",
-            text: "Susun komponen jLabel untuk melabelkan ruangan input 'Jejari', 'Tinggi' dan ruangan output 'Isi Padu'",
+            text: "Tarik dan lepas komponen jLabel, jTextField dan jButton bagi Jejari, Tinggi, Isi Padu serta butang 'Kira', 'Reset' dan 'Keluar' ke atas panel",
           },
           {
             id: "s3",
-            text: "Letakkan komponen jTextField bagi Jejari, Tinggi dan Isi Padu serta nyahaktifkan sifat editable pada medan output Isi Padu",
+            text: "Pilih jTextField Isi Padu dan nyahaktifkan sifat editable dalam tetingkap Properties",
           },
           {
             id: "s4",
-            text: "Tambahkan komponen jButton bagi butang arahan 'Kira', 'Reset' dan 'Keluar' mengikut lakaran papan cerita",
+            text: "Jalankan (Run) jForm dan uji bahawa medan output Isi Padu tidak boleh ditaip oleh pengguna",
           },
         ],
         misconception: "mc-f4-3-komponen-swing-salah",
         explanation:
-          "Prototaip dibina secara sistematik daripada bekas utama (jForm/jPanel), diikuti label (jLabel), medan teks input/output (jTextField), dan butang kawalan tindakan (jButton).",
+          "Komponen hanya boleh diletakkan selepas bekas jForm/jPanel wujud, sifat editable hanya boleh dinyahaktifkan selepas jTextField Isi Padu diletakkan, dan pengujian dibuat selepas semua tetapan siap. Susunan jLabel, jTextField dan jButton sesama sendiri adalah bebas, sebab itu ketiga-tiganya digabungkan dalam satu langkah.",
       },
       {
         id: "f4-3.2-b03",
@@ -2218,7 +2225,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Soalan soal selidik mestilah berada di dalam skop dan fungsi yang ada pada paparan skrin sahaja",
+            text: "Setiap soalan mesti berfokus pada skop dan fungsi yang ada pada paparan skrin",
           },
           {
             id: "b",

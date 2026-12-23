@@ -925,15 +925,16 @@ export function QuestionBankManager({
                         type="button"
                         variant="outline"
                         size="sm"
-                        onClick={() =>
+                        onClick={() => {
+                          let n = draft.steps.length + 1;
+                          while (draft.steps.some((s) => s.id === `s${n}`)) n++;
+                          // Alternative orders list every step, so a new step invalidates them.
                           setDraft({
                             ...draft,
-                            steps: [
-                              ...draft.steps,
-                              { id: `s${draft.steps.length + 1}`, text: "" },
-                            ],
-                          })
-                        }
+                            steps: [...draft.steps, { id: `s${n}`, text: "" }],
+                            altOrders: undefined,
+                          });
+                        }}
                         className="h-7 text-xs"
                       >
                         + Add Step
@@ -941,22 +942,31 @@ export function QuestionBankManager({
                     )}
                   </div>
                   {draft.steps.map((st, idx) => (
-                    <div key={st.id} className="flex items-center gap-2">
-                      <span className="w-5 font-mono text-xs font-bold">{idx + 1}.</span>
-                      <input
-                        type="text"
+                    <div key={st.id} className="flex items-start gap-2">
+                      <span className="w-5 pt-1.5 font-mono text-xs font-bold">{idx + 1}.</span>
+                      <textarea
                         aria-label={`Step ${idx + 1}`}
                         value={st.text}
+                        rows={Math.max(1, st.text.split("\n").length)}
                         onChange={(e) => {
                           const steps = draft.steps.map((s, i) =>
                             i === idx ? { ...s, text: e.target.value } : s,
                           );
                           setDraft({ ...draft, steps });
                         }}
-                        className="flex-1 rounded-md border border-input bg-background px-2.5 py-1.5 font-mono text-xs"
+                        className="flex-1 resize-y rounded-md border border-input bg-background px-2.5 py-1.5 font-mono text-xs"
                       />
                     </div>
                   ))}
+                  {!!draft.altOrders?.length && (
+                    <p className="text-[11px] text-muted-foreground">
+                      Also graded correct (step numbers above):{" "}
+                      {draft.altOrders
+                        .map((alt) => alt.map((id) => draft.steps.findIndex((s) => s.id === id) + 1).join("-"))
+                        .join(", ")}
+                      . Adding a step clears these.
+                    </p>
+                  )}
                 </div>
               )}
 

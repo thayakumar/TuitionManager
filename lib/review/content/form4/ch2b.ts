@@ -22,7 +22,9 @@ export const misconceptions: Record<string, string> = {
   "mc-f4-2b-query-and-vs-or-row":
     "Meletakkan syarat pada baris Criteria yang sama apabila mahukan logik ATAU (OR), atau meletakkan syarat pada baris berasingan (Criteria dan Or) apabila mahukan kedua-dua syarat dipenuhi serentak (DAN / AND).",
   "mc-f4-2b-query-wildcard-syntax":
-    "Menulis corak carian teks separa dalam Microsoft Access tanpa kata kunci Like atau menggunakan aksara kad bebas yang salah dan bukannya tanda asterisk (*).",
+    "Menulis corak Like dalam Microsoft Access dengan salah, seperti tanpa kata kunci Like, menggunakan aksara kad bebas yang salah (contohnya % atau 9 dan bukannya * bagi sebarang jujukan aksara atau # bagi satu digit), atau tertinggal aksara tetap seperti sengkang dalam corak.",
+  "mc-f4-2b-query-grid-rows":
+    "Keliru tentang peranan baris dalam grid Query Design (Field, Table, Sort, Show, Criteria dan Or), contohnya menyangka syarat tapisan ditaip pada baris Field, Sort atau Show dan bukannya pada baris Criteria.",
   "mc-f4-2b-query-date-overdue":
     "Menggunakan operator >Date() dan bukannya <Date() pada atribut tarikhPulang apabila mencari rekod pinjaman buku yang sudah melewati tarikh pulang.",
   "mc-f4-2b-query-show-checkbox":
@@ -256,7 +258,6 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "c",
             text: "Kerana nombor telefon melebihi had 255 aksara bagi jenis data Number",
-            misconception: "mc-f4-2b-memo-index-sort",
           },
           {
             id: "d",
@@ -277,11 +278,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Text terhad sehingga 255 aksara serta boleh diisih/diindeks, manakala Memo menampung sehingga 65,535 aksara",
+            text: "Text terhad kepada 255 aksara, manakala Memo boleh menampung sehingga 65,535 aksara",
           },
           {
             id: "b",
-            text: "Memo terhad kepada 255 aksara dan wajib dijadikan kunci primer jadual",
+            text: "Memo terhad kepada 255 aksara dan sesuai dijadikan kunci primer berindeks, manakala Text menyimpan teks panjang",
             misconception: "mc-f4-2b-memo-index-sort",
           },
           {
@@ -308,7 +309,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menghalang kemasukan rekod PINJAMAN dengan idPeminjam yang tidak wujud dalam jadual PEMINJAM serta memaparkan simbol kekardinalan",
+            text: "Menghalang rekod PINJAMAN yang merujuk idPeminjam yang tiada dalam jadual PEMINJAM",
           },
           {
             id: "b",
@@ -336,8 +337,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam jadual `PESERTA`, atribut `nokp` ditetapkan sebagai `Short Text`. Di bahagian manakah pembangun perlu mengehadkan panjang maksimum input kepada `14` aksara sahaja?",
         options: [
-          { id: "a", text: "Ruangan Field Size dalam panel Field Properties (tab General) di Design View" },
-          { id: "b", text: "Baris pertama rekod di dalam Datasheet View", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { id: "a", text: "Sifat Field Size pada tab General dalam Design View" },
+          { id: "b", text: "Lebar lajur nokp yang diseret pada baris pertama rekod dalam Datasheet View", misconception: "mc-f4-2b-datasheet-vs-design" },
           { id: "c", text: "Tetingkap Switchboard Manager di bawah tab Database Tools" },
           { id: "d", text: "Lajur AutoNumber pada baris kunci asing", misconception: "mc-f4-2b-autonumber-manual" },
         ],
@@ -373,9 +374,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Ubah suai fon, saiz teks, warna latar dan logo melalui tab Format dalam Layout View" },
           { id: "s4", text: "Klik kanan tab borang, pilih Save dan namakan borang sebagai BorangPinjaman" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3"]],
         misconception: "mc-f4-2b-form-view-vs-design",
         explanation:
-          "Jadual sumber dipilih terlebih dahulu sebelum menekan Create -> Form, diikuti penggubalan visual pada tab Format dan penyimpanan dengan nama yang bermakna.",
+          "Jadual sumber dipilih terlebih dahulu sebelum menekan Create -> Form. Selepas borang terjana, penggubalan pada tab Format dan penyimpanan sebagai BorangPinjaman boleh dibuat dalam mana-mana urutan, jadi kedua-dua susunan diterima.",
       },
       {
         id: "f4-2.3.2-q02",
@@ -434,9 +436,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Simpan perubahan reka bentuk borang menggunakan arahan Save" },
           { id: "s4", text: "Tukar semula mod paparan kepada Form View untuk menguji paparan pengguna" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3"]],
         misconception: "mc-f4-2b-form-view-vs-design",
         explanation:
-          "Borang dalam Form View dikhususkan untuk melihat dan memasukkan data sahaja; pengubahsuaian reka bentuk mesti dilakukan dalam Layout View atau Design View.",
+          "Borang dalam Form View dikhususkan untuk melihat dan memasukkan data sahaja; pengubahsuaian reka bentuk mesti dilakukan dalam Layout View atau Design View. Selepas menyunting, perubahan boleh disimpan sebelum atau selepas menukar semula ke Form View, jadi kedua-dua susunan diterima.",
       },
       {
         id: "f4-2.3.2-q06",
@@ -494,7 +497,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Untuk menggubal fon, saiz teks, warna latar dan susun atur sambil melihat data sebenar jadual pada borang",
+            text: "Untuk menggubal fon, warna dan susun atur borang sambil melihat data sebenar",
           },
           {
             id: "b",
@@ -508,7 +511,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Untuk memutuskan hubungan antara borang dengan jadual Buku",
+            text: "Untuk memutuskan hubungan borang dengan jadual Buku supaya data borang disimpan berasingan",
             misconception: "mc-f4-2b-form-stores-data",
           },
         ],
@@ -525,7 +528,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Apabila borang perlu direka cipta khusus dari awal dengan memilih kawalan atau atribut tertentu daripada satu atau lebih jadual",
+            text: "Apabila borang perlu direka dari awal dengan kawalan dan atribut pilihan sendiri",
           },
           {
             id: "b",
@@ -534,7 +537,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Apabila pembangun mahu mentakrifkan hubungan Enforce Referential Integrity antara jadual",
+            text: "Apabila pembangun mahu menetapkan Enforce Referential Integrity",
             misconception: "mc-f4-2b-referential-integrity",
           },
           {
@@ -737,7 +740,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "New (blank) record" },
           { id: "b", text: "Previous record" },
           { id: "c", text: "First record" },
-          { id: "d", text: "Layout View", misconception: "mc-f4-2b-form-view-vs-design" },
+          { id: "d", text: "Tukar ke Layout View", misconception: "mc-f4-2b-form-view-vs-design" },
         ],
         answer: "a",
         explanation:
@@ -805,7 +808,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memastikan data yang dimasukkan menepati format yang ditetapkan serta berada dalam julat logikal demi integriti data",
+            text: "Memastikan input menepati format dan julat yang ditetapkan demi integriti data",
           },
           {
             id: "b",
@@ -814,7 +817,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Membolehkan kunci asing menyimpan nilai yang tidak wujud dalam jadual induk",
+            text: "Membolehkan kunci asing menyimpan nilai yang belum wujud dalam jadual induk supaya input tidak tersekat",
             misconception: "mc-f4-2b-referential-integrity",
           },
           {
@@ -833,10 +836,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pembangun ingin memastikan dalam jadual `PINJAMAN`, nilai `tarikhPulang` tidak boleh lebih awal daripada `tarikhPinjam`. Jenis pengesahan manakah yang mesti digunakan?",
         options: [
-          { id: "a", text: "Validation Rule untuk rekod kerana melibatkan perbandingan dua atribut dalam jadual yang sama" },
+          { id: "a", text: "Validation Rule untuk rekod pada jadual PINJAMAN" },
           {
             id: "b",
-            text: "Validation Rule untuk atribut pada medan idPeminjam",
+            text: "Validation Rule untuk atribut pada medan tarikhPulang sahaja",
             misconception: "mc-f4-2b-validation-attr-vs-record",
           },
           { id: "c", text: "Field Size pada medan namaPeminjam", misconception: "mc-f4-2b-datasheet-vs-design" },
@@ -872,9 +875,9 @@ export const checkpoints: Checkpoint[] = [
         accept: ["Criteria"],
         placeholder: "Taip nama baris grid...",
         traps: [
-          { answer: "Sort", misconception: "mc-f4-2b-query-show-checkbox" },
-          { answer: "Show", misconception: "mc-f4-2b-query-show-checkbox" },
-          { answer: "Field", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { answer: "Sort", misconception: "mc-f4-2b-query-grid-rows" },
+          { answer: "Show", misconception: "mc-f4-2b-query-grid-rows" },
+          { answer: "Field", misconception: "mc-f4-2b-query-grid-rows" },
         ],
         explanation:
           "Grid Query Design mengandungi baris Field, Table, Sort, Show, Criteria dan Or; baris Criteria digunakan untuk memasukkan syarat tapisan utama.",
@@ -956,11 +959,13 @@ export const checkpoints: Checkpoint[] = [
         accept: ["Francis Embong"],
         placeholder: "Taip nama peminjam...",
         traps: [
-          { answer: "Harris bin Aman", misconception: "mc-f4-2b-fk-must-be-unique" },
-          { answer: "125096", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { answer: "Harris bin Aman, Francis Embong", misconception: "mc-f4-2b-query-show-checkbox" },
+          { answer: "Francis Embong, Harris bin Aman", misconception: "mc-f4-2b-query-show-checkbox" },
+          { answer: "Harris bin Aman dan Francis Embong", misconception: "mc-f4-2b-query-show-checkbox" },
+          { answer: "Francis Embong dan Harris bin Aman", misconception: "mc-f4-2b-query-show-checkbox" },
         ],
         explanation:
-          'Walaupun kotak Show bagi noPanggilanBuku tidak ditandakan, kriterianya "IPB051375" tetap menapis rekod PINJAMAN milik idPeminjam 125096, lalu memaparkan namaPeminjam "Francis Embong" daripada jadual PEMINJAM.',
+          'Walaupun kotak Show bagi noPanggilanBuku tidak ditandakan, kriterianya "IPB051375" tetap menapis rekod PINJAMAN milik idPeminjam 125096, lalu memaparkan namaPeminjam "Francis Embong" daripada jadual PEMINJAM. Jika kriteria itu diabaikan, kedua-dua nama akan terpapar.',
       },
       {
         id: "f4-2.3.4-q07",
@@ -994,11 +999,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Atribut tersebut masih boleh digunakan untuk menyisih (Sort) atau menapis syarat (Criteria), tetapi lajurnya disembunyikan daripada jadual keputusan query",
+            text: "Lajur itu disembunyikan daripada hasil query, tetapi masih boleh digunakan dalam Sort dan Criteria",
           },
           {
             id: "b",
-            text: "Syarat Criteria pada lajur tersebut akan diabaikan sepenuhnya apabila query dijalankan",
+            text: "Lajur itu disembunyikan dan syarat Criteria padanya turut diabaikan sepenuhnya apabila query dijalankan",
             misconception: "mc-f4-2b-query-show-checkbox",
           },
           {
@@ -1024,7 +1029,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Supaya Access memadankan setiap rekod pinjaman dengan rekod buku yang betul tanpa menghasilkan gabungan silang yang salah",
+            text: "Supaya Access memadankan setiap rekod pinjaman dengan rekod buku yang sepadan",
           },
           {
             id: "b",
@@ -1037,13 +1042,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Untuk membolehkan pengguna menukar jenis data Short Text kepada AutoNumber semasa carian",
+            text: "Untuk menukar jenis data Short Text kepada AutoNumber semasa carian",
             misconception: "mc-f4-2b-autonumber-manual",
           },
         ],
         answer: "a",
         explanation:
-          "Garis hubungan pada atribut sepunya (noPanggilanBuku) memastikan hasil gabungan dua jadual memaparkan nama buku yang tepat bagi setiap rekod transaksi pinjaman.",
+          "Garis hubungan pada atribut sepunya (noPanggilanBuku) memastikan hasil gabungan dua jadual memaparkan nama buku yang tepat bagi setiap rekod transaksi pinjaman. Tanpa garis ini, setiap rekod PINJAMAN digabungkan dengan semua rekod BUKU (gabungan silang) dan hasilnya salah.",
       },
       {
         id: "f4-2.3.4-q10",
@@ -1104,8 +1109,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Sunting tajuk, lebar lajur atau format persembahan laporan dalam Layout View atau Design View" },
           { id: "s4", text: "Klik Save dan berikan nama yang sesuai seperti LaporanPinjamanLewat" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3"]],
         explanation:
-          "Dengan memilih objek query terlebih dahulu lalu menekan Create -> Report, Microsoft Access terus membina laporan yang memaparkan rekod-rekod hasil tapisan query tersebut.",
+          "Dengan memilih objek query terlebih dahulu lalu menekan Create -> Report, Microsoft Access terus membina laporan yang memaparkan rekod-rekod hasil tapisan query tersebut. Selepas laporan terjana, menyunting formatnya dan menyimpannya sebagai LaporanPinjamanLewat boleh dibuat dalam mana-mana urutan.",
       },
       {
         id: "f4-2.3.5-q02",
@@ -1207,7 +1213,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana objek Query menapis rekod yang memenuhi kriteria 'Lulus' sahaja serta boleh menggabungkan nama peserta daripada jadual PESERTA",
+            text: "Kerana Query menapis rekod 'Lulus' dan boleh menggabungkan nama daripada jadual PESERTA",
           },
           {
             id: "b",
@@ -1219,7 +1225,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Supaya pengguna boleh menaip keputusan ujian baharu terus di atas helaian laporan",
+            text: "Supaya pengguna boleh menaip keputusan ujian baharu terus di atas helaian laporan, seperti pada borang",
             misconception: "mc-f4-2b-report-edits-data",
           },
         ],
@@ -1236,7 +1242,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Borang direka untuk kemasukan dan pengemaskinian data pada skrin, manakala Laporan direka untuk persembahan rumusan dan cetakan maklumat",
+            text: "Borang untuk input dan kemas kini data, manakala Laporan untuk persembahan dan cetakan maklumat",
           },
           {
             id: "b",
@@ -1294,9 +1300,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam mod paparan manakah pembangun pangkalan data boleh mengubah suai kedudukan tajuk, menambah logo atau melaras semula kotak atribut pada laporan secara manual tanpa melihat helaian cetakan sahaja?",
         options: [
-          { id: "a", text: "Design View (atau Layout View)" },
+          { id: "a", text: "Design View atau Layout View" },
           { id: "b", text: "Datasheet View", misconception: "mc-f4-2b-datasheet-vs-design" },
-          { id: "c", text: "Macro Builder" },
+          { id: "c", text: "Print Preview (pratonton cetakan)" },
           { id: "d", text: "Relationships Window" },
         ],
         answer: "a",
@@ -1437,11 +1443,11 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "Read-Only" },
           { id: "b", text: "Add", misconception: "mc-f4-2b-macro-datamode" },
           { id: "c", text: "Edit", misconception: "mc-f4-2b-macro-datamode" },
-          { id: "d", text: "Design" },
+          { id: "d", text: "Datasheet" },
         ],
         answer: "a",
         explanation:
-          "Argumen Data Mode bagi OpenForm mempunyai tiga pilihan iaitu Read-Only (baca sahaja), Edit (boleh sunting rekod sedia ada) dan Add (borang kosong untuk rekod baharu).",
+          "Argumen Data Mode bagi OpenForm mempunyai tiga pilihan iaitu Read-Only (baca sahaja), Edit (boleh sunting rekod sedia ada) dan Add (borang kosong untuk rekod baharu). Datasheet ialah pilihan bagi argumen View, bukan Data Mode.",
       },
       {
         id: "f4-2.3.6-q08",
@@ -1469,11 +1475,11 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "CloseDatabase atau QuitAccess" },
           { id: "b", text: "GoToControl", misconception: "mc-f4-2b-macro-bracket-syntax" },
           { id: "c", text: "MsgBox" },
-          { id: "d", text: "OpenReport" },
+          { id: "d", text: "StopAllMacros atau CloseWindow" },
         ],
         answer: "a",
         explanation:
-          "Tindakan makro CloseDatabase menutup fail pangkalan data semasa manakala QuitAccess menamatkan aplikasi Microsoft Access selepas perubahan disimpan.",
+          "Tindakan makro CloseDatabase menutup fail pangkalan data semasa manakala QuitAccess menamatkan aplikasi Microsoft Access selepas perubahan disimpan. CloseWindow hanya menutup tetingkap objek seperti borang, dan StopAllMacros hanya menghentikan makro yang sedang berjalan.",
       },
       {
         id: "f4-2.3.6-q10",
@@ -1688,7 +1694,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membolehkan pentadbir baharu memahami struktur sistem apabila pembangun asal bertukar supaya pengemaskinian masa depan tidak menjejaskan integriti data",
+            text: "Membolehkan pentadbir baharu memahami struktur sistem apabila pembangun asal bertukar",
           },
           {
             id: "b",
@@ -1748,13 +1754,13 @@ export const checkpoints: Checkpoint[] = [
           "Antara teknik berikut, yang manakah digunakan oleh pasukan pembangun untuk mengenal pasti dan mendokumentasikan objektif serta keperluan pangkalan data pada peringkat awal?",
         options: [
           { id: "a", text: "Soal selidik, temu bual, bengkel, pemerhatian dan kajian dokumentasi organisasi" },
-          { id: "b", text: "Menekan ikon Primary Key secara rawak pada semua atribut jadual" },
-          { id: "c", text: "Menjalankan tindakan makro QuitAccess berulang kali" },
-          { id: "d", text: "Menyahtanda semua kotak Show dalam tetingkap Query Design", misconception: "mc-f4-2b-query-show-checkbox" },
+          { id: "b", text: "Menjana laporan Database Documenter bagi jadual yang sudah siap dibina dalam Access", misconception: "mc-f4-2b-sdlc-phase-order" },
+          { id: "c", text: "Menormalkan skema hubungan sehingga 3NF sebelum berjumpa pengguna", misconception: "mc-f4-2b-sdlc-phase-order" },
+          { id: "d", text: "Menyalin struktur jadual sistem sekolah lain tanpa bertanya pengguna" },
         ],
         answer: "a",
         explanation:
-          "Teknik kutipan keperluan seperti soal selidik, temu bual, bengkel, pemerhatian dan kajian dokumen sedia ada memastikan objektif pangkalan data selari dengan keperluan sebenar organisasi.",
+          "Teknik kutipan keperluan seperti soal selidik, temu bual, bengkel, pemerhatian dan kajian dokumen sedia ada memastikan objektif pangkalan data selari dengan keperluan sebenar organisasi. Penormalan dan Database Documenter dibuat kemudian, selepas keperluan pengguna diketahui.",
       },
       {
         id: "f4-2.3.7-q10",
@@ -1765,7 +1771,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mengesahkan pangkalan data fizikal telah dibangunkan tepat mengikut reka bentuk ternormal 3NF sebelum diguna pakai",
+            text: "Mengesahkan jadual, kunci dan hubungan dalam Access sepadan dengan reka bentuk 3NF",
           },
           {
             id: "b",
@@ -1921,7 +1927,7 @@ export const checkpoints: Checkpoint[] = [
         lineTraps: {
           "2": "mc-f4-2b-query-show-checkbox",
           "3": "mc-f4-2b-query-show-checkbox",
-          "4": "mc-f4-2b-query-wildcard-syntax",
+          "4": "mc-f4-2b-query-and-vs-or-row",
         },
         explanation:
           'Meletakkan Like "M*" pada baris Or (baris ke-6) mewujudkan syarat ATAU; syarat tersebut mesti diletakkan pada baris Criteria yang sama dengan "Komputer" untuk membentuk syarat DAN (AND).',
@@ -1942,9 +1948,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: 4,
         lineTraps: {
-          "0": "mc-f4-2b-macro-bracket-syntax",
           "2": "mc-f4-2b-form-view-vs-design",
-          "5": "mc-f4-2b-switchboard-autostart",
         },
         explanation:
           "Data Mode ditetapkan kepada Read-Only yang menghalang kemasukan data; ia sepatutnya ditetapkan kepada Add supaya BorangPinjaman dibuka sebagai borang kosong baharu.",
@@ -2086,10 +2090,19 @@ export const checkpoints: Checkpoint[] = [
             text: "Memadamkan semua jadual asal selepas Switchboard siap kerana Switchboard menyimpan keseluruhan rekod data",
             misconception: "mc-f4-2b-form-stores-data",
           },
+          {
+            id: "f",
+            text: "Membuka Switchboard Manager melalui tab Create kerana Switchboard ialah sejenis borang baharu",
+          },
+          {
+            id: "g",
+            text: "Membiarkan tetapan Display Form kosong kerana Switchboard terbuka sendiri sebaik sahaja ia dicipta",
+            misconception: "mc-f4-2b-switchboard-autostart",
+          },
         ],
         answer: ["a", "b", "c", "d"],
         explanation:
-          "Switchboard ialah antara muka mesra pengguna yang menyatukan borang, laporan dan fungsi keluar sistem serta boleh disetkan dibuka secara automatik melalui Current Database -> Display Form.",
+          "Switchboard ialah antara muka mesra pengguna yang menyatukan borang, laporan dan fungsi keluar sistem serta boleh disetkan dibuka secara automatik melalui Current Database -> Display Form. Switchboard Manager dibuka melalui tab Database Tools, dan Switchboard tidak terbuka sendiri tanpa tetapan Display Form.",
       },
     ],
   },
@@ -2114,10 +2127,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun langkah penormalan lengkap daripada jadual mentah tidak ternormal (`0NF`) sehingga menghasilkan skema pangkalan data `3NF`.",
         steps: [
-          { id: "s1", text: "Tukarkan jadual 0NF kepada 1NF dengan memastikan setiap sel mengandungi nilai atomik dan kenal pasti kunci primer (atau kunci komposit)" },
-          { id: "s2", text: "Analisis kebergantungan fungsi separa pada kunci primer komposit untuk menukarkan skema 1NF kepada 2NF" },
+          { id: "s1", text: "Pecahkan sel yang mengandungi berbilang nilai supaya setiap sel atomik, kemudian kenal pasti kunci primer (atau kunci komposit)" },
+          { id: "s2", text: "Kenal pasti atribut bukan kunci yang bergantung pada sebahagian kunci primer komposit sahaja" },
           { id: "s3", text: "Asingkan atribut yang bergantung separa ke jadual baharu dan kekalkan kunci primernya sebagai kunci asing dalam jadual asal" },
-          { id: "s4", text: "Kenal pasti serta asingkan kebergantungan fungsi transitif antara atribut bukan kunci ke jadual baharu untuk mencapai 3NF" },
+          { id: "s4", text: "Kenal pasti serta asingkan atribut bukan kunci yang bergantung pada atribut bukan kunci lain ke jadual baharu" },
         ],
         misconception: "mc-f4-2b-partial-vs-transitive",
         explanation:
@@ -2130,14 +2143,15 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan kajian kes `Sistem Pengurusan Peserta Kursus Kemahiran` dalam buku teks, susun langkah menukarkan skema `1NF` `UJIAN(nama, nokp <KP>, telefon, jantina, alamat, kodKursus <KP>, kursus, pengajar, alamatPengajar, tarikhUjian, keputusan)` kepada `2NF`.",
         steps: [
-          { id: "s1", text: "Semak atribut dalam skema 1NF UJIAN yang hanya bergantung kepada sebahagian kunci komposit (nokp sahaja atau kodKursus sahaja)" },
+          { id: "s1", text: "Semak atribut dalam skema UJIAN yang hanya bergantung kepada sebahagian kunci komposit (nokp sahaja atau kodKursus sahaja)" },
           { id: "s2", text: "Asingkan atribut peserta ke dalam skema PESERTA(nama, nokp <KP>, telefon, jantina, alamat) dan jadikan nokp sebagai <KA> dalam UJIAN" },
           { id: "s3", text: "Asingkan atribut kursus ke dalam skema KURSUS(kodKursus <KP>, kursus, pengajar, alamatPengajar) dan jadikan kodKursus sebagai <KA> dalam UJIAN" },
           { id: "s4", text: "Kekalkan atribut yang bergantung penuh kepada kedua-dua kunci dalam UJIAN(nokp <KP><KA>, kodKursus <KP><KA>, tarikhUjian, keputusan)" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f4-2b-partial-vs-transitive",
         explanation:
-          "Dalam 1NF UJIAN, butiran peserta hanya bergantung pada nokp manakala butiran kursus hanya bergantung pada kodKursus; pemisahan kedua-duanya menghapuskan semua kebergantungan separa (2NF).",
+          "Dalam 1NF UJIAN, butiran peserta hanya bergantung pada nokp manakala butiran kursus hanya bergantung pada kodKursus; pemisahan kedua-duanya menghapuskan semua kebergantungan separa (2NF). Kedua-dua pemisahan ini tidak bergantung antara satu sama lain, jadi PESERTA atau KURSUS boleh diasingkan dahulu.",
       },
       {
         id: "f4-2.4.1-q03",
@@ -2151,9 +2165,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Keluarkan alamatPengajar daripada skema KURSUS dan kekalkan pengajar sebagai kunci asing <KA>" },
           { id: "s4", text: "Sahkan skema KURSUS(kodKursus <KP>, kursus, pengajar <KA>) kini bebas daripada kebergantungan transitif" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f4-2b-partial-vs-transitive",
         explanation:
-          "Memindahkan atribut yang bergantung secara transitif (alamatPengajar) bersama salinan penentunya (pengajar) ke jadual PENGAJAR_KURSUS menukarkan hubungan 2NF kepada 3NF.",
+          "Memindahkan atribut yang bergantung secara transitif (alamatPengajar) bersama salinan penentunya (pengajar) ke jadual PENGAJAR_KURSUS menukarkan hubungan 2NF kepada 3NF. Pada peringkat reka bentuk, PENGAJAR_KURSUS boleh dicipta sebelum atau selepas alamatPengajar dikeluarkan daripada KURSUS.",
       },
       {
         id: "f4-2.4.1-q04",
@@ -2180,7 +2195,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "s1", text: "Kumpul sampel borang, senarai penyertaan serta laporan manual daripada persekitaran pengguna" },
           { id: "s2", text: "Kenal pasti entiti, atribut kunci serta kekardinalan hubungan lalu lakarkan model konsep ERD" },
           { id: "s3", text: "Susun atribut ke dalam skema hubungan dan laksanakan penormalan 1NF, 2NF sehingga 3NF" },
-          { id: "s4", text: "Semak kesemua jadual 3NF supaya tiada kelewahan data dan setiap hubungan terjalin melalui kunci primer serta kunci asing" },
+          { id: "s4", text: "Semak kesemua jadual yang terhasil supaya tiada kelewahan data dan setiap hubungan terjalin melalui kunci primer serta kunci asing" },
         ],
         explanation:
           "Reka bentuk konsep (ERD) dan reka bentuk logikal (penormalan ke 3NF) mesti diselesaikan terlebih dahulu supaya jadual fizikal yang dibina bebas daripada anomali data.",
@@ -2194,7 +2209,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Setiap baris dan lajur mengandungi data atomik (tiada berbilang nilai dalam satu sel) serta mempunyai sekurang-kurangnya satu atribut kunci primer",
+            text: "Setiap sel mengandungi satu nilai atomik dan jadual mempunyai atribut kunci primer",
           },
           {
             id: "b",
@@ -2223,7 +2238,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Terdapat kebergantungan fungsi separa kerana nama dan telefon hanya bergantung pada nokp, manakala kursus hanya bergantung pada kodKursus",
+            text: "Kerana nama dan telefon bergantung pada nokp sahaja, iaitu sebahagian kunci komposit",
           },
           {
             id: "b",
@@ -2231,7 +2246,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Kerana atribut tarikhUjian bergantung secara transitif kepada atribut telefon",
+            text: "Kerana tarikhUjian bergantung secara transitif kepada telefon, iaitu atribut bukan kunci",
             misconception: "mc-f4-2b-partial-vs-transitive",
           },
           {
@@ -2242,7 +2257,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Jadual 1NF dengan kunci komposit (nokp, kodKursus) belum mencapai 2NF selagi wujud atribut bukan kunci yang hanya bergantung pada salah satu atribut kunci primer tersebut.",
+          "Jadual 1NF dengan kunci komposit (nokp, kodKursus) belum mencapai 2NF selagi wujud atribut bukan kunci yang hanya bergantung pada salah satu atribut kunci primer tersebut. Di sini nama dan telefon bergantung pada nokp sahaja, manakala kursus bergantung pada kodKursus sahaja.",
       },
       {
         id: "f4-2.4.1-q08",
@@ -2253,11 +2268,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Wujud kebergantungan fungsi transitif kerana alamatPengajar bergantung kepada atribut bukan kunci pengajar",
+            text: "Kebergantungan transitif, iaitu alamatPengajar bergantung pada atribut bukan kunci pengajar",
           },
           {
             id: "b",
-            text: "Wujud kebergantungan fungsi separa kerana kodKursus ialah kunci primer komposit",
+            text: "Kebergantungan separa, iaitu alamatPengajar bergantung pada sebahagian kunci komposit kodKursus",
             misconception: "mc-f4-2b-partial-vs-transitive",
           },
           {
@@ -2282,7 +2297,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Masih berlaku banyak pengulangan data (kelewahan) apabila seorang peserta mengambil beberapa ujian sehingga berisiko menjejaskan integriti data",
+            text: "Butiran peserta masih berulang bagi setiap ujian yang diambilnya, iaitu kelewahan data",
           },
           {
             id: "b",
@@ -2403,12 +2418,11 @@ export const checkpoints: Checkpoint[] = [
           "Susun aktiviti yang dilaksanakan oleh penganalisis sistem semasa fasa `Merancang dan Menganalisis` bagi `Sistem Pengurusan Peserta Kursus Kemahiran`.",
         steps: [
           { id: "s1", text: "Jalankan soal selidik bersama pengguna untuk mengenal pasti objektif dan kegunaan sistem pangkalan data" },
-          { id: "s2", text: "Kumpul sumber data sedia ada seperti borang pendaftaran peserta, senarai pengajar dan senarai keputusan ujian" },
-          { id: "s3", text: "Selidik bagaimana data dihasilkan serta digunakan oleh setiap proses dan semak sampel laporan manual" },
-          { id: "s4", text: "Hasilkan rajah alir data (DFD) untuk memetakan aliran maklumat peserta, kursus dan ujian" },
+          { id: "s2", text: "Kumpul dan kaji sumber data sedia ada (borang pendaftaran, senarai pengajar, senarai keputusan ujian dan sampel laporan manual) serta cara data itu dihasilkan" },
+          { id: "s3", text: "Hasilkan rajah alir data (DFD) untuk memetakan aliran maklumat peserta, kursus dan ujian" },
         ],
         explanation:
-          "Fasa Merancang dan Menganalisis menumpukan soal selidik objektif/kegunaan, semakan dokumen sumber serta penghasilan rajah alir data sebelum memasuki fasa reka bentuk ERD.",
+          "Fasa Merancang dan Menganalisis bermula dengan soal selidik objektif/kegunaan, diikuti pengumpulan dan kajian dokumen sumber, kemudian penghasilan rajah alir data berdasarkan sumber tersebut sebelum memasuki fasa reka bentuk ERD.",
       },
       {
         id: "f4-2.4.2-q05",
@@ -2423,8 +2437,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: 'Tetapkan Field Size nokp kepada 14, Required kepada Yes dan Validation Rule kepada Like "######-##-####"' },
           { id: "s5", text: "Simpan jadual PESERTA selepas melengkapkan properties untuk kesemua atribut lain" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5"]],
         explanation:
-          "Pembinaan setiap jadual 3NF merangkumi penamaan jadual, kemasukan atribut dalam Design View, penetapan kunci primer dan konfigurasi Field Properties demi kawalan integriti input.",
+          "Pembinaan setiap jadual 3NF merangkumi penamaan jadual, kemasukan atribut dalam Design View, penetapan kunci primer dan konfigurasi Field Properties demi kawalan integriti input. Kunci primer dan Field Properties nokp boleh ditetapkan dalam mana-mana urutan dalam Design View.",
       },
       {
         id: "f4-2.4.2-q06",
@@ -2451,7 +2466,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Tanda kunci primer berpindah kepada kodKursus sahaja dan bukannya membentuk kunci komposit pada kedua-dua atribut",
+            text: "Tanda kunci primer berpindah daripada nokp kepada kodKursus sahaja",
           },
           {
             id: "b",
@@ -2481,11 +2496,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menyambungkan atribut tersebut kepada senarai nilai kodKursus yang sah di dalam jadual induk KURSUS",
+            text: "Memaparkan senarai nilai kodKursus yang sah daripada jadual induk KURSUS",
           },
           {
             id: "b",
-            text: "Menjana laporan cetakan semua peserta yang gagal secara automatik",
+            text: "Menjana laporan cetakan bagi semua peserta yang gagal dalam kursus tersebut secara automatik",
             misconception: "mc-f4-2b-report-edits-data",
           },
           {
@@ -2510,7 +2525,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memantau prestasi sistem pangkalan data, membuat penalaan (tuning) dan mengubah suai sistem apabila timbul keperluan baharu",
+            text: "Memantau prestasi sistem, membuat penalaan dan mengubah suai sistem apabila perlu",
           },
           {
             id: "b",
@@ -2587,7 +2602,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "2NF sahaja kerana tiada kebergantungan separa pada kunci komposit, tetapi masih wujud kebergantungan transitif melalui idDoktor",
+            text: "2NF, kerana tiada kebergantungan separa tetapi masih ada kebergantungan transitif",
           },
           {
             id: "b",
@@ -2636,12 +2651,12 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam jadual `PESERTA` (Jadual 2.4.8 buku teks), atribut `nokp` menggunakan ungkapan `Validation Rule` dengan kata kunci `Like` supaya hanya menerima format nombor kad pengenalan Malaysia `6 digit - 2 digit - 4 digit` (contohnya `850415-02-9234`). Taipkan corak topeng aksara di dalam tanda petikan berikut:",
         code: 'Validation Rule: Like "______________"',
-        accept: ["######-##-####", 'Like "######-##-####"'],
+        accept: ["######-##-####", '"######-##-####"', 'Like "######-##-####"'],
         placeholder: "Contoh: ######-...",
         traps: [
           { answer: "******-**-****", misconception: "mc-f4-2b-query-wildcard-syntax" },
-          { answer: "999999-99-9999", misconception: "mc-f4-2b-data-dict-vs-dfd" },
-          { answer: "##############", misconception: "mc-f4-2b-validation-attr-vs-record" },
+          { answer: "999999-99-9999", misconception: "mc-f4-2b-query-wildcard-syntax" },
+          { answer: "##############", misconception: "mc-f4-2b-query-wildcard-syntax" },
         ],
         explanation:
           'Dalam Microsoft Access Validation Rule bersama operator Like, setiap simbol pagar (#) mewakili tepat satu digit angka (0–9), menghasilkan corak Like "######-##-####".',

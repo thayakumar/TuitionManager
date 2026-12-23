@@ -6,19 +6,19 @@ import type { Checkpoint } from "../../types";
  */
 export const misconceptions: Record<string, string> = {
   "fn-vs-proc-return":
-    "Function memulangkan satu atau lebih nilai kepada pemanggil menggunakan penyataan return, manakala procedure melaksanakan tugas khusus tanpa memulangkan nilai (memulangkan None secara implisit dalam Python).",
+    "Function memulangkan satu atau lebih nilai kepada pemanggil menggunakan pernyataan return, manakala procedure melaksanakan tugas khusus tanpa memulangkan nilai (memulangkan None secara implisit dalam Python).",
   "fn-param-vs-arg":
     "Parameter ialah pemboleh ubah yang disenaraikan dalam takrifan def subatur cara, manakala argumen ialah nilai atau data sebenar yang dihantar semasa subatur cara dipanggil.",
   "fn-builtin-vs-user":
     "Built-in function tersedia dalam pustaka Python (seperti print, input, sum, max, min, len, abs, round) dan namanya tidak boleh diubah, manakala user-defined function ditulis sendiri oleh pengatur cara menggunakan def.",
   "fn-import-random":
-    "Modul luaran seperti random wajib diimport terlebih dahulu dengan penyataan import random sebelum memanggil random.randint(a, b); randint(a, b) merangkumi kedua-dua had a dan b.",
+    "Modul luaran seperti random wajib diimport terlebih dahulu dengan pernyataan import random sebelum memanggil random.randint(a, b); randint(a, b) merangkumi kedua-dua had a dan b.",
   "fn-def-syntax":
     "Takrifan function atau procedure dalam Python wajib bermula dengan kata kunci huruf kecil def diikuti nama subatur cara, tanda kurung parameter (), titik bertindih :, dan blok kod yang diinden.",
   "fn-missing-return":
-    "Jika sebuah function terlupa meletakkan penyataan return pada akhir pengiraan, pemanggil hanya menerima nilai lalai None dan bukannya hasil kiraan.",
+    "Jika sebuah function terlupa meletakkan pernyataan return pada akhir pengiraan, pemanggil hanya menerima nilai lalai None dan bukannya hasil kiraan.",
   "fn-multi-return-order":
-    "Dalam Python, penyataan return boleh memulangkan beberapa nilai dipisahkan koma mengikut tertib tepat pemboleh ubah penerima seperti [nom1, nom2] = dptDuaNombor().",
+    "Dalam Python, pernyataan return boleh memulangkan beberapa nilai dipisahkan koma mengikut tertib tepat pemboleh ubah penerima seperti [nom1, nom2] = dptDuaNombor().",
   "fn-modular-testing":
     "Setiap function dan procedure bersifat modular, maka subatur cara perlu diuji serta dinyahpepijat secara berasingan terlebih dahulu sebelum digabungkan ke dalam atur cara utama.",
   "fn-param-mismatch":
@@ -33,6 +33,10 @@ export const misconceptions: Record<string, string> = {
     "Pemboleh ubah tempatan yang dipulangkan oleh return mesti diberi nilai dalam setiap cabang struktur kawalan pilihan (if dan else) supaya tidak mencetuskan UnboundLocalError.",
   "fn-abs-round-profit":
     "Dalam pengiraan peratus untung/rugi ((h2 - h1) / h1) * 100, harga kos asal h1 menjadi pembawah, round(nilai, 2) membundarkan kepada 2 tempat perpuluhan, dan abs() mempositifkan nilai peratus kerugian.",
+  "fn-operator-slip":
+    "Tersilap membaca operator dalam badan function semasa menjejak, contohnya menambah apabila badan function mendarab atau menolak.",
+  "fn-loop-count":
+    "Tersilap mengira bilangan pusingan gelung while, contohnya mengira input yang tidak sah sahaja dan terlupa bahawa input sah yang terakhir juga dibaca di dalam gelung.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -62,7 +66,7 @@ export const checkpoints: Checkpoint[] = [
         cards: [
           {
             id: "c1",
-            text: "Memulangkan satu atau beberapa nilai kepada pemanggil menggunakan penyataan return",
+            text: "Memulangkan satu atau beberapa nilai kepada pemanggil menggunakan pernyataan return",
             bucket: "fn",
             misconception: "fn-vs-proc-return",
           },
@@ -119,7 +123,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c4",
-            text: "Nilai `(12, 5)` yang dihantar dalam penyataan `luas = kiraLuas(12, 5)`",
+            text: "Nilai `(12, 5)` yang dihantar dalam pernyataan `luas = kiraLuas(12, 5)`",
             bucket: "arg",
             misconception: "fn-param-vs-arg",
           },
@@ -220,19 +224,19 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c2",
-            text: "Blok penyataan badan subatur cara yang diinden dari jidar kiri",
+            text: "Blok pernyataan badan subatur cara yang diinden dari jidar kiri",
             bucket: "definisi",
             misconception: "fn-def-syntax",
           },
           {
             id: "c3",
-            text: "Penyataan `return` yang menghantar hasil pemprosesan kepada pemanggil",
+            text: "Pernyataan `return` yang menghantar hasil pemprosesan kepada pemanggil",
             bucket: "pulangan",
             misconception: "fn-vs-proc-return",
           },
           {
             id: "c4",
-            text: "Nilai lalai `None` apabila subatur cara tamat tanpa penyataan `return`",
+            text: "Nilai lalai `None` apabila subatur cara tamat tanpa pernyataan `return`",
             bucket: "pulangan",
             misconception: "fn-vs-proc-return",
           },
@@ -249,11 +253,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Function memulangkan nilai kepada pemanggil melalui penyataan return, manakala procedure melaksanakan tugas tanpa memulangkan nilai kiraan.",
+            text: "Function memulangkan nilai kepada pemanggil melalui `return`, manakala procedure tidak memulangkan nilai.",
           },
           {
             id: "b",
-            text: "Procedure wajib mempunyai penyataan return, manakala function tidak dibenarkan menggunakan return.",
+            text: "Procedure wajib mempunyai pernyataan return, manakala function tidak dibenarkan menggunakan return.",
             misconception: "fn-vs-proc-return",
           },
           {
@@ -269,14 +273,14 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Ciri penentu function ialah memulangkan satu atau lebih nilai menggunakan penyataan `return`, sedangkan procedure menjalankan tugasan khusus tanpa memulangkan nilai.",
+          "Ciri penentu function ialah memulangkan satu atau lebih nilai menggunakan pernyataan `return`, sedangkan procedure menjalankan tugasan khusus tanpa memulangkan nilai.",
       },
       {
         id: "f3-4.2.1-q07",
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Dalam bahasa pengaturcaraan Python, apakah nilai yang dipulangkan secara automatik oleh sebuah `procedure` (subatur cara tanpa penyataan `return`) apabila dipanggil?",
+          "Dalam bahasa pengaturcaraan Python, apakah nilai yang dipulangkan secara automatik oleh sebuah `procedure` (subatur cara tanpa pernyataan `return`) apabila dipanggil?",
         options: [
           { id: "a", text: "0", misconception: "fn-vs-proc-return" },
           { id: "b", text: "False", misconception: "fn-vs-proc-return" },
@@ -285,7 +289,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "c",
         explanation:
-          "Dalam Python, procedure ialah implicit function yang memulangkan nilai lalai `None` apabila tiada penyataan `return` dinyatakan.",
+          "Dalam Python, procedure ialah implicit function yang memulangkan nilai lalai `None` apabila tiada pernyataan `return` dinyatakan.",
       },
       {
         id: "f3-4.2.1-q08",
@@ -382,7 +386,7 @@ export const checkpoints: Checkpoint[] = [
   },
 
   // -------------------------------------------------------------------------
-  // 4.2.2 Memberi contoh penggunaan penyataan function (built-in & user-defined)
+  // 4.2.2 Memberi contoh penggunaan pernyataan function (built-in & user-defined)
   // -------------------------------------------------------------------------
   {
     id: "f3-4.2.2",
@@ -464,7 +468,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Apakah nilai yang dipaparkan oleh built-in function `round()` dalam penyataan berikut?",
+          "Apakah nilai yang dipaparkan oleh built-in function `round()` dalam pernyataan berikut?",
         code: "purata = 78.8674\nprint(round(purata, 2))",
         accept: ["78.87"],
         placeholder: "Masukkan nilai bundar...",
@@ -485,7 +489,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["135"],
         placeholder: "Masukkan output...",
         traps: [
-          { answer: "48", misconception: "fn-param-vs-arg" },
+          { answer: "48", misconception: "fn-operator-slip" },
           { answer: "None", misconception: "fn-missing-return" },
         ],
         explanation:
@@ -499,13 +503,13 @@ export const checkpoints: Checkpoint[] = [
           "Lengkapkan baris pertama yang wajib ditulis bagi membolehkan `random.randint(1, 6)` digunakan dalam Python.",
         code: "______\ndadu = random.randint(1, 6)\nprint(dadu)",
         accept: ["import random"],
-        placeholder: "Taip penyataan Python...",
+        placeholder: "Taip pernyataan Python...",
         traps: [
           { answer: "def random", misconception: "fn-import-random" },
           { answer: "random()", misconception: "fn-import-random" },
         ],
         explanation:
-          "Modul `random` perlu dipanggil menggunakan penyataan `import random` sebelum sub-function `random.randint(1, 6)` boleh dilaksanakan.",
+          "Modul `random` perlu dipanggil menggunakan pernyataan `import random` sebelum sub-function `random.randint(1, 6)` boleh dilaksanakan.",
       },
       {
         id: "f3-4.2.2-q08",
@@ -543,16 +547,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "recall",
         prompt:
-          "Antara berikut, yang manakah merupakan contoh *user-defined function*?",
+          "Antara panggilan berikut dalam sebuah atur cara Python, yang manakah memanggil *user-defined function*?",
         options: [
-          { id: "a", text: "`max(senarai_markah)`", misconception: "fn-builtin-vs-user" },
-          { id: "b", text: "`round(purata, 2)`", misconception: "fn-builtin-vs-user" },
-          { id: "c", text: "`kira_diskaun(harga_asal, kadar)` yang ditakrifkan dengan `def kira_diskaun(harga_asal, kadar):`" },
+          { id: "a", text: "`max(senarai_markah_ujian)`", misconception: "fn-builtin-vs-user" },
+          { id: "b", text: "`round(purata_markah_kelas, 2)`", misconception: "fn-builtin-vs-user" },
+          { id: "c", text: "`kira_diskaun(harga, kadar)`" },
           { id: "d", text: "`len(nama_murid)`", misconception: "fn-builtin-vs-user" },
         ],
         answer: "c",
         explanation:
-          "`max()`, `round()` dan `len()` ialah built-in function Python, manakala `kira_diskaun()` ditulis sendiri oleh pengatur cara menggunakan `def`.",
+          "`max()`, `round()` dan `len()` ialah built-in function yang tersedia dalam pustaka Python. `kira_diskaun()` tiada dalam pustaka Python, maka ia mesti ditulis sendiri oleh pengatur cara menggunakan `def kira_diskaun(harga, kadar):`, iaitu user-defined function.",
       },
       {
         id: "f3-4.2.2-q10",
@@ -607,20 +611,20 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam atur cara tempahan kek (Contoh 4.8 buku teks), mengapakah pengatur cara membina `def jumlah_harga():` secara *user-defined* walaupun Python sudah mempunyai `sum()`?",
+          "Dalam contoh atur cara tempahan kek dalam buku teks, mengapakah pengatur cara membina `def jumlah_harga():` secara *user-defined* walaupun Python sudah mempunyai `sum()`?",
         options: [
           {
             id: "a",
-            text: "Kerana pengiraan khusus darab kuantiti setiap jenis kek dengan harga seunit mengikut keperluan kedai tidak wujud sebagai satu built-in function siap guna.",
+            text: "Kerana kiraan khusus kuantiti setiap jenis kek × harga seunitnya tiada sebagai built-in function.",
           },
           {
             id: "b",
-            text: "Kerana built-in function `sum()` tidak dibenarkan digunakan bersama fungsi `print()`.",
+            text: "Kerana built-in function `sum()` tidak dibenarkan digunakan bersama fungsi `print()` dalam atur cara yang sama.",
             misconception: "fn-builtin-vs-user",
           },
           {
             id: "c",
-            text: "Kerana Python melarang penggunaan senarai di dalam atur cara utama.",
+            text: "Kerana Python melarang senarai harga kek digunakan di dalam atur cara utama.",
             misconception: "fn-builtin-vs-user",
           },
           {
@@ -631,7 +635,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "User-defined function membolehkan pengatur cara menulis logik penyelesaian masalah khusus mengikut keperluan pengguna yang tiada dalam pustaka standard.",
+          "`sum()` hanya menjumlahkan nilai yang sedia ada, sedangkan kedai perlu mendarab kuantiti setiap jenis kek dengan harga seunitnya. Kiraan khusus seperti ini tiada sebagai built-in function, maka pengatur cara menulis user-defined function sendiri.",
       },
     ],
   },
@@ -671,7 +675,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Lengkapkan penyataan pada baris terakhir supaya function `tambah(x, y)` memulangkan hasil tambah `x + y`.",
+          "Lengkapkan pernyataan pada baris terakhir supaya function `tambah(x, y)` memulangkan hasil tambah `x + y`.",
         code: "def tambah(x, y):\n    jumlah = x + y\n    ______ jumlah",
         accept: ["return"],
         placeholder: "Kata kunci...",
@@ -680,7 +684,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "pulang", misconception: "fn-def-syntax" },
         ],
         explanation:
-          "Penyataan `return jumlah` memulangkan nilai kiraan kepada penyataan pemanggil.",
+          "Pernyataan `return jumlah` memulangkan nilai kiraan kepada pernyataan pemanggil.",
       },
       {
         id: "f3-4.2.3-q03",
@@ -690,7 +694,7 @@ export const checkpoints: Checkpoint[] = [
           "Berdasarkan Contoh 4.12 buku teks (lagu *Selamat Hari Jadi*), tulis baris panggilan `procedure` `lirik` dengan menghantar argumen rentetan `\"Ali\"`.",
         code: "def lirik(nama):\n    print(\"Selamat hari jadi\")\n    print(\"Selamat hari jadi kepada\", nama)\n\n# Panggil procedure lirik untuk Ali\n______",
         accept: ["lirik(\"Ali\")", "lirik('Ali')"],
-        placeholder: "Tulis penyataan panggilan...",
+        placeholder: "Tulis pernyataan panggilan...",
         traps: [
           { answer: "def lirik(\"Ali\")", misconception: "fn-def-syntax" },
           { answer: "lirik(nama)", misconception: "fn-param-vs-arg" },
@@ -741,8 +745,8 @@ export const checkpoints: Checkpoint[] = [
         accept: ["1"],
         placeholder: "Masukkan output...",
         traps: [
-          { answer: "9", misconception: "fn-param-vs-arg" },
-          { answer: "-1", misconception: "fn-multi-return-order" },
+          { answer: "9", misconception: "fn-operator-slip" },
+          { answer: "-1", misconception: "fn-param-vs-arg" },
         ],
         explanation:
           "`asal` menerima 5 dan `dikutip` menerima 4, maka `5 - 4` memulangkan `1`.",
@@ -757,21 +761,21 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana ia melaksanakan cetakan terus ke skrin tanpa sebarang penyataan `return` yang memulangkan nilai.",
+            text: "Kerana ia hanya mencetak ke skrin tanpa pernyataan `return`.",
           },
           {
             id: "b",
-            text: "Kerana ia menggunakan kata kunci `def` pada baris pertama.",
+            text: "Kerana ia menggunakan kata kunci `def` pada baris pertama takrifannya.",
             misconception: "fn-def-syntax",
           },
           {
             id: "c",
-            text: "Kerana ia mempunyai satu parameter bernama `waktu`.",
+            text: "Kerana ia menerima satu parameter `waktu` sahaja dan bukannya dua.",
             misconception: "fn-param-vs-arg",
           },
           {
             id: "d",
-            text: "Kerana ia merupakan built-in function dalam pustaka Python.",
+            text: "Kerana `print()` di dalamnya menjadikannya built-in function pustaka Python.",
             misconception: "fn-builtin-vs-user",
           },
         ],
@@ -815,11 +819,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Apakah yang berlaku sebaik sahaja penyataan `return` dilaksanakan di dalam sesebuah `function`?",
+          "Apakah yang berlaku sebaik sahaja pernyataan `return` dilaksanakan di dalam sesebuah `function`?",
         options: [
           {
             id: "a",
-            text: "Pelaksanaan function tersebut tamat serta-merta dan kawalan bersama nilai pulangan kembali kepada baris pemanggil.",
+            text: "Function tamat serta-merta dan nilai pulangan dihantar kembali kepada baris pemanggil.",
           },
           {
             id: "b",
@@ -839,14 +843,14 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "`return` menamatkan pelaksanaan subatur cara dengan serta-merta dan memulangkan nilai kepada penyataan yang memanggilnya.",
+          "`return` menamatkan pelaksanaan subatur cara dengan serta-merta dan memulangkan nilai kepada pernyataan yang memanggilnya.",
       },
       {
         id: "f3-4.2.3-q10",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod Python berikut bagi membentuk *function* simulasi *Batu Seremban* dan panggilannya yang lengkap.",
+          "Susun baris kod Python berikut bagi membentuk *function* simulasi *Batu Seremban* dan panggilannya yang lengkap. Ikut amalan biasa: letakkan pernyataan `import` pada baris pertama.",
         steps: [
           { id: "s1", text: "import random" },
           { id: "s2", text: "def bilangan_batu(x):" },
@@ -857,14 +861,15 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "fn-import-random",
         explanation:
-          "Import modul `random` dahulu, takrifkan `def bilangan_batu(x):` berserta pengiraan dan `return hasil`, kemudian panggil function dalam atur cara utama.",
+          "Import modul `random` pada baris pertama (Python hanya mewajibkan import berlaku sebelum `random.randint` dipanggil, tetapi amalan biasa meletakkannya di atas), takrifkan `def bilangan_batu(x):` berserta pengiraan dan `return hasil`, kemudian panggil function dalam atur cara utama.",
       },
       {
         id: "f3-4.2.3-q11",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod berikut untuk menulis *procedure* rangkap lagu *Chan Mali Chan* dan memanggilnya dua kali.",
+          "Susun baris kod berikut untuk menulis *procedure* rangkap lagu *Chan Mali Chan* dan memanggilnya dua kali supaya atur cara memaparkan output di bawah (rangkap `kambing` dahulu, diikuti rangkap `itik`).",
+        code: "Di mana dia anak kambing saya?\nChan mali chan, ketipung payung\nDi mana dia anak itik saya?\nChan mali chan, ketipung payung",
         steps: [
           { id: "s1", text: "def korus(haiwan):" },
           { id: "s2", text: "    print(\"Di mana dia anak\", haiwan, \"saya?\")" },
@@ -874,7 +879,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "fn-def-syntax",
         explanation:
-          "Procedure `korus(haiwan)` ditakrifkan terlebih dahulu dengan badan berinden sebelum dipanggil semula dengan argumen berbeza `\"kambing\"` dan `\"itik\"`.",
+          "Procedure `korus(haiwan)` ditakrifkan terlebih dahulu dengan dua baris `print` berinden mengikut tertib output setiap rangkap, kemudian dipanggil dengan argumen `\"kambing\"` dahulu dan `\"itik\"` kemudian supaya rangkap dipaparkan mengikut tertib yang diminta.",
       },
     ],
   },
@@ -968,7 +973,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun atur cara modular bagi mengira bil elektrik yang mempunyai satu *procedure* tajuk dan satu *function* kiraan.",
+          "Susun atur cara modular bagi mengira bil elektrik yang mempunyai satu *procedure* tajuk dan satu *function* kiraan. Takrifkan kedua-dua subatur cara dahulu sebelum atur cara utama.",
         steps: [
           { id: "s1", text: "def papar_tajuk():" },
           { id: "s2", text: "    print(\"=== SISTEM BIL ELEKTRIK ===\")" },
@@ -978,9 +983,14 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: "jumlah = kira_caj(150)" },
           { id: "s7", text: "print(\"Jumlah RM:\", jumlah)" },
         ],
+        altOrders: [
+          ["s3", "s4", "s1", "s2", "s5", "s6", "s7"],
+          ["s1", "s2", "s3", "s4", "s6", "s5", "s7"],
+          ["s3", "s4", "s1", "s2", "s6", "s5", "s7"],
+        ],
         misconception: "fn-vs-proc-return",
         explanation:
-          "Kedua-dua subatur cara ditakrifkan dahulu sebelum atur cara utama memanggil procedure `papar_tajuk()` diikuti function `kira_caj(150)`.",
+          "Kedua-dua subatur cara ditakrifkan dahulu (tertib antara dua takrifan itu bebas). Dalam atur cara utama, `papar_tajuk()` dan `jumlah = kira_caj(150)` boleh ditukar tempat kerana `kira_caj` tidak mencetak apa-apa, tetapi `print(\"Jumlah RM:\", jumlah)` mesti selepas `jumlah` dikira.",
       },
       {
         id: "f3-4.2.4-q06",
@@ -1011,38 +1021,38 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "`menu()` dan `kiraCetak()` hanya memaparkan teks/hasil ke skrin tanpa penyataan `return`, manakala `dptPilihanPengguna()` dan `dptDuaNombor()` memulangkan nilai input kepada atur cara utama.",
+          "`menu()` dan `kiraCetak()` hanya memaparkan teks/hasil ke skrin tanpa pernyataan `return`, manakala `dptPilihanPengguna()` dan `dptDuaNombor()` memulangkan nilai input kepada atur cara utama.",
       },
       {
         id: "f3-4.2.4-q07",
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Apakah fungsi penyataan `[nom1, nom2] = dptDuaNombor()` dalam atur cara utama *Kalkulator Bermenu_2.py*?",
+          "Apakah fungsi pernyataan `[nom1, nom2] = dptDuaNombor()` dalam atur cara utama *Kalkulator Bermenu_2.py*?",
         options: [
           {
             id: "a",
-            text: "Menerima dan menyimpan dua nilai yang dipulangkan oleh function `dptDuaNombor()` secara berturutan ke dalam `nom1` dan `nom2`.",
+            text: "Menyimpan dua nilai yang dipulangkan oleh `dptDuaNombor()` ke dalam `nom1` dan `nom2`.",
           },
           {
             id: "b",
-            text: "Menghantar nilai `nom1` dan `nom2` masuk sebagai argumen kepada `dptDuaNombor()`.",
+            text: "Menghantar nilai `nom1` dan `nom2` sebagai argumen kepada function `dptDuaNombor()`.",
             misconception: "fn-param-vs-arg",
           },
           {
             id: "c",
-            text: "Menakrifkan satu procedure baharu bernama `dptDuaNombor`.",
+            text: "Menakrifkan procedure baharu `dptDuaNombor` yang menerima parameter `nom1` dan `nom2`.",
             misconception: "fn-def-syntax",
           },
           {
             id: "d",
-            text: "Menukar `nom1` dan `nom2` menjadi pemalar rentetan.",
+            text: "Menukar `nom1` dan `nom2` menjadi rentetan teks sebelum dihantar ke `kiraCetak()`.",
             misconception: "fn-input-str-type",
           },
         ],
         answer: "a",
         explanation:
-          "Apabila `dptDuaNombor()` berakhir dengan `return nombor1, nombor2`, penyataan `[nom1, nom2] = dptDuaNombor()` mengumpukkan nilai pertama kepada `nom1` dan nilai kedua kepada `nom2`.",
+          "Apabila `dptDuaNombor()` berakhir dengan `return nombor1, nombor2`, pernyataan `[nom1, nom2] = dptDuaNombor()` mengumpukkan nilai pertama kepada `nom1` dan nilai kedua kepada `nom2`.",
       },
       {
         id: "f3-4.2.4-q08",
@@ -1051,10 +1061,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam `dptPilihanPengguna()`, gelung ditulis sebagai `while (noPilihan < 1) or (noPilihan > 5):`. Jika pengguna menaip `0`, kemudian `7`, dan akhirnya `3`, berapa kalikah baris `input()` di dalam gelung itu dilaksanakan?",
         options: [
-          { id: "a", text: "1 kali", misconception: "fn-modular-testing" },
-          { id: "b", text: "2 kali", misconception: "fn-modular-testing" },
+          { id: "a", text: "1 kali", misconception: "fn-loop-count" },
+          { id: "b", text: "2 kali", misconception: "fn-loop-count" },
           { id: "c", text: "3 kali" },
-          { id: "d", text: "5 kali", misconception: "fn-modular-testing" },
+          { id: "d", text: "5 kali", misconception: "fn-loop-count" },
         ],
         answer: "c",
         explanation:
@@ -1069,7 +1079,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Subatur cara boleh dibahagikan, dikongsi antara ahli kumpulan dan diguna semula bagi menjimatkan masa serta mengurangkan ralat.",
+            text: "Subatur cara boleh diagihkan antara ahli kumpulan, dikongsi dan diguna semula.",
           },
           {
             id: "b",
@@ -1087,7 +1097,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Pendekatan modular membolehkan subatur cara dipecahkan mengikut tugas, diuji berasingan, dikongsi serta diguna semula oleh rakan sepasukan.",
+          "Pendekatan modular membolehkan subatur cara dipecahkan mengikut tugas, diuji berasingan, dikongsi serta diguna semula oleh rakan sepasukan, lalu menjimatkan masa dan mengurangkan ralat.",
       },
       {
         id: "f3-4.2.4-q10",
@@ -1137,7 +1147,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: 1,
         lineTraps: {
-          "0": "fn-def-syntax",
+          "0": "fn-param-mismatch",
           "2": "fn-missing-return",
           "4": "fn-param-vs-arg",
         },
@@ -1171,7 +1181,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Berdasarkan Contoh 4.18 buku teks (kuiz tambah matematik), walaupun murid menaip jawapan yang betul bagi `3 + 4` iaitu `7`, atur cara tetap memaparkan `Salah!`. Klik baris punca **ralat logik** tersebut.",
+          "Berdasarkan Contoh 4.18 buku teks (kuiz tambah matematik), walaupun murid menaip jawapan yang betul bagi `3 + 4` iaitu `7`, atur cara tetap memaparkan `Salah!`. Klik baris yang perlu dibaiki supaya pemboleh ubah `jawapan` menyimpan nilai integer.",
         lines: [
           "def semak_jawapan(a, b):",
           "    jumlah = a + b",
@@ -1184,11 +1194,11 @@ export const checkpoints: Checkpoint[] = [
         answer: 2,
         lineTraps: {
           "1": "fn-param-vs-arg",
-          "3": "fn-def-syntax",
+          "3": "fn-input-str-type",
           "6": "fn-quoted-arg-literal",
         },
         explanation:
-          "Pada baris 3, `input()` memulangkan rentetan `\"7\"` (`str`), menyebabkan perbandingan `\"7\" == 7` pada baris 4 sentiasa `False`. Ia mesti ditulis `jawapan = int(input(\"Jawapan anda: \"))`.",
+          "Pada baris 3, `input()` memulangkan rentetan `\"7\"` (`str`), menyebabkan perbandingan `\"7\" == 7` pada baris 4 sentiasa `False` (ralat logik). Baris 3 mesti ditulis `jawapan = int(input(\"Jawapan anda: \"))` supaya `jawapan` menyimpan integer. Menukar baris 4 kepada `int(jawapan) == jumlah` juga membetulkan perbandingan, tetapi `jawapan` masih menyimpan rentetan.",
       },
       {
         id: "f3-4.2.5-q04",
@@ -1232,10 +1242,10 @@ export const checkpoints: Checkpoint[] = [
         lineTraps: {
           "1": "fn-def-syntax",
           "4": "fn-multi-return-order",
-          "6": "fn-multi-return-order",
+          "6": "fn-unbound-branch",
         },
         explanation:
-          "Apabila `x > y` bernilai `True` (contoh `10 > 4`), cabang `if` pada baris 3 hanya menetapkan `besar = x` tetapi terlupa menetapkan `kecil = y`, menyebabkan `return kecil, besar` gagal menemui nilai `kecil`.",
+          "Apabila `x > y` bernilai `True` (contoh `10 > 4`), cabang `if` pada baris 3 hanya menetapkan `besar = x` tetapi terlupa menetapkan `kecil = y`, menyebabkan `return kecil, besar` gagal menemui nilai `kecil`. Ralat dilaporkan pada baris `return`, tetapi puncanya ialah cabang `if` itu: setiap pemboleh ubah yang dipulangkan mesti diberi nilai dalam setiap cabang.",
       },
       {
         id: "f3-4.2.5-q06",
@@ -1291,7 +1301,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Diuji dan dibaiki ralatnya secara berasingan sebaik sahaja setiap subatur cara siap ditulis, sebelum digabungkan ke dalam atur cara utama.",
+            text: "Secara berasingan sebaik sahaja setiap subatur cara siap ditulis, sebelum digabungkan.",
           },
           {
             id: "b",
@@ -1300,12 +1310,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Tidak perlu diuji jika tiada ralat sintaks berwarna merah pada IDLE.",
+            text: "Tidak perlu diuji jika tiada ralat sintaks berwarna merah dipaparkan oleh IDLE semasa menaip.",
             misconception: "fn-modular-testing",
           },
           {
             id: "d",
-            text: "Hanya procedure yang perlu diuji, manakala function sentiasa bebas ralat.",
+            text: "Hanya procedure yang perlu diuji, kerana function yang memulangkan nilai sentiasa bebas ralat.",
             misconception: "fn-modular-testing",
           },
         ],
@@ -1338,16 +1348,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menyemak `if len(senaraiNo) > 0:` sebelum melakukan pembahagian `sum(senaraiNo) / len(senaraiNo)`.",
+            text: "Menyemak `if len(senaraiNo) > 0:` sebelum pembahagian dilakukan.",
           },
           {
             id: "b",
-            text: "Menukar fungsi `len(senaraiNo)` kepada `max(senaraiNo)`.",
+            text: "Menukar fungsi `len(senaraiNo)` kepada `max(senaraiNo)` dalam pembahagian.",
             misconception: "fn-builtin-vs-user",
           },
           {
             id: "c",
-            text: "Membuang penyataan `return` daripada function tersebut.",
+            text: "Membuang pernyataan `return` daripada function tersebut.",
             misconception: "fn-missing-return",
           },
           {
@@ -1398,7 +1408,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan Contoh 4.19 buku teks (*Peratus Keuntungan dan Kerugian Tarmini*), lengkapkan baris terakhir `inputPengguna` supaya input harga dipulangkan sebagai nombor perpuluhan.",
+          "Berdasarkan Contoh 4.19 buku teks (*Peratus Keuntungan dan Kerugian Tarmini*), lengkapkan baris `harga = ...` dalam function `inputPengguna` supaya input harga dipulangkan sebagai nombor perpuluhan.",
         code: "def inputPengguna(mesejInput):\n    print(mesejInput)\n    harga = ______(input())\n    return harga",
         accept: ["float"],
         placeholder: "Fungsi jenis data...",
@@ -1438,7 +1448,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "16.67", misconception: "fn-abs-round-profit" },
           { answer: "10", misconception: "fn-abs-round-profit" },
-          { answer: "-20.0", misconception: "fn-multi-return-order" },
+          { answer: "-20.0", misconception: "fn-abs-round-profit" },
         ],
         explanation:
           "`((60 - 50) / 50) * 100 = (10 / 50) * 100 = 0.2 * 100 = 20.0`.",
@@ -1484,14 +1494,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Lengkapkan syarat pada atur cara utama Contoh 4.19 bagi mengesan situasi tiada keuntungan mahupun kerugian (harga kos sama dengan harga jualan).",
         code: "h1 = inputPengguna(\"Masukkan harga kos RM:\")\nh2 = inputPengguna(\"Masukkan harga jualan RM:\")\nif ________:\n    print(\"Tiada keuntungan\")\nelse:\n    kiraPeratus(h1, h2)",
-        accept: ["h1 == h2", "h2 == h1"],
+        accept: ["h1 == h2", "h2 == h1", "(h1 == h2)", "(h2 == h1)"],
         placeholder: "Tulis syarat perbandingan...",
         traps: [
           { answer: "h1 = h2", misconception: "fn-def-syntax" },
           { answer: "h1 > h2", misconception: "fn-abs-round-profit" },
         ],
         explanation:
-          "Operator perbandingan kesamaan `h1 == h2` menyemak sama ada harga kos dan harga jualan adalah sama sebelum memanggil `kiraPeratus(h1, h2)`.",
+          "Operator perbandingan kesamaan `h1 == h2` (atau `(h1 == h2)` berkurungan) menyemak sama ada harga kos dan harga jualan adalah sama sebelum memanggil `kiraPeratus(h1, h2)`.",
       },
       {
         id: "f3-4.2.6-q07",
@@ -1604,9 +1614,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "else:" },
           { id: "s6", text: "    kiraPeratus(h1, h2)" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5", "s6"]],
         misconception: "fn-vs-proc-return",
         explanation:
-          "Atur cara utama mendapatkan `h1` dan `h2` melalui function `inputPengguna()`, menyemak kes `h1 == h2`, dan jika berbeza memanggil procedure `kiraPeratus(h1, h2)`.",
+          "Atur cara utama mendapatkan `h1` dan `h2` melalui function `inputPengguna()` (tertib dua baris input ini boleh ditukar kerana setiap gesaan menamakan harganya), menyemak kes `h1 == h2`, dan jika berbeza memanggil procedure `kiraPeratus(h1, h2)`.",
       },
     ],
   },
@@ -1687,15 +1698,15 @@ export const checkpoints: Checkpoint[] = [
         skill: "trace",
         prompt:
           "Jejak function yang memulangkan dua nilai ini dan taip output yang dicetak.",
-        code: "def tukar_tertib(a, b):\n    return b * 2, a + 3\n\nx, y = tukar_tertib(5, 4)\nprint(x - y)",
-        accept: ["0"],
+        code: "def tukar_tertib(a, b):\n    return b * 2, a + 3\n\nx, y = tukar_tertib(5, 2)\nprint(x - y)",
+        accept: ["-4"],
         placeholder: "Masukkan output...",
         traps: [
-          { answer: "3", misconception: "fn-multi-return-order" },
-          { answer: "-3", misconception: "fn-multi-return-order" },
+          { answer: "4", misconception: "fn-multi-return-order" },
+          { answer: "5", misconception: "fn-param-vs-arg" },
         ],
         explanation:
-          "`b * 2 = 4 * 2 = 8` disimpan dalam `x`, manakala `a + 3 = 5 + 3 = 8` disimpan dalam `y`. Maka `x - y = 8 - 8 = 0`.",
+          "`a` menerima 5 dan `b` menerima 2. Nilai pertama yang dipulangkan, `b * 2 = 2 * 2 = 4`, disimpan dalam `x`, manakala nilai kedua, `a + 3 = 5 + 3 = 8`, disimpan dalam `y`. Maka `x - y = 4 - 8 = -4`. Jika tertib nilai pulangan diterbalikkan, jawapannya menjadi `4`.",
       },
       {
         id: "f3-4.2-b04",
@@ -1745,26 +1756,26 @@ export const checkpoints: Checkpoint[] = [
           "Klik baris yang menyebabkan ralat `NameError` apabila kod di bawah dijalankan.",
         lines: [
           "def kira_perimeter(panjang, lebar):",
-          "    p = 2 * (p + l)",
-          "    return p",
+          "    perimeter = 2 * (p + l)",
+          "    return perimeter",
           "",
           "print(kira_perimeter(8, 5))",
         ],
         answer: 1,
         lineTraps: {
-          "0": "fn-def-syntax",
+          "0": "fn-param-mismatch",
           "2": "fn-missing-return",
           "4": "fn-param-vs-arg",
         },
         explanation:
-          "Parameter yang ditakrifkan pada baris 1 ialah `(panjang, lebar)`, tetapi baris 2 merujuk pemboleh ubah `p` dan `l` yang belum wujud (`NameError`).",
+          "Parameter yang ditakrifkan pada baris 1 ialah `(panjang, lebar)`, tetapi baris 2 merujuk pemboleh ubah `p` dan `l` yang tidak wujud, lalu mencetuskan `NameError: name 'p' is not defined`. Baris 2 sepatutnya `perimeter = 2 * (panjang + lebar)`.",
       },
       {
         id: "f3-4.2-b07",
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod berikut untuk membina atur cara modular yang menukar suhu Celsius ke Fahrenheit menggunakan `function` dan mencetak keputusannya.",
+          "Susun baris kod berikut untuk membina atur cara modular yang menukar suhu Celsius ke Fahrenheit menggunakan `function` dan mencetak keputusannya. Takrifkan function dahulu sebelum atur cara utama.",
         steps: [
           { id: "s1", text: "def tukar_fahrenheit(celsius):" },
           { id: "s2", text: "    f = (celsius * 1.8) + 32" },
@@ -1790,7 +1801,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Sebuah function dalam Python boleh memulangkan lebih daripada satu nilai menggunakan koma pada penyataan `return`.",
+            text: "Sebuah function dalam Python boleh memulangkan lebih daripada satu nilai menggunakan koma pada pernyataan `return`.",
           },
           {
             id: "c",
@@ -1832,7 +1843,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana modul `random` belum diimport menggunakan penyataan `import random`.",
+            text: "Kerana modul `random` belum diimport menggunakan pernyataan `import random`.",
           },
           {
             id: "b",
@@ -1864,27 +1875,27 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Tiada cabang `else: return \"Ganjil\"`, maka apabila syarat `if` bernilai `False`, function tamat dan memulangkan nilai lalai `None`.",
+            text: "Tiada `return` bagi kes ganjil, maka Python memulangkan nilai lalai `None`.",
           },
           {
             id: "b",
-            text: "Operator modulus `%` tidak boleh digunakan di dalam badan function.",
+            text: "Operator modulus `%` tidak boleh digunakan di dalam badan sesebuah function.",
             misconception: "fn-def-syntax",
           },
           {
             id: "c",
-            text: "Rentetan `\"Genap\"` tidak boleh dipulangkan oleh penyataan `return`.",
+            text: "Rentetan `\"Genap\"` tidak boleh dipulangkan oleh pernyataan `return` dalam Python.",
             misconception: "fn-vs-proc-return",
           },
           {
             id: "d",
-            text: "Parameter `n` wajib dinamakan sebagai `nombor` dalam Python.",
+            text: "Parameter `n` wajib dinamakan `nombor` supaya syarat `if` dapat dinilai.",
             misconception: "fn-param-vs-arg",
           },
         ],
         answer: "a",
         explanation:
-          "Apabila `n` ganjil (`n % 2 == 0` adalah `False`), pelaksanaan sampai ke penghujung function tanpa menemui sebarang `return`, lalu Python memulangkan `None` secara implisit.",
+          "Apabila `n` ganjil (`n % 2 == 0` adalah `False`), pelaksanaan sampai ke penghujung function tanpa menemui sebarang `return`, lalu Python memulangkan `None` secara implisit. Ia dibaiki dengan menambah cabang `else: return \"Ganjil\"`.",
       },
     ],
   },

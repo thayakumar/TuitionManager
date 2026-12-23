@@ -127,10 +127,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud struktur kawalan pilihan bersarang mengikut buku teks ASK Tingkatan 2?",
         options: [
-          { id: "a", text: "Satu struktur kawalan pilihan yang terbenam di dalam satu struktur kawalan pilihan yang lain" },
+          { id: "a", text: "Struktur kawalan pilihan yang terbenam di dalam struktur kawalan pilihan yang lain" },
           { id: "b", text: "Satu set arahan yang berulang tanpa henti sehingga muzik tamat", misconception: "alg2-for-vs-while" },
           { id: "c", text: "Arahan yang dilaksanakan secara jujukan lurus tanpa sebarang syarat" },
-          { id: "d", text: "Dua syarat berasingan yang tidak bergantung antara satu sama lain" },
+          { id: "d", text: "Dua syarat berasingan yang diuji satu demi satu dan tidak bergantung antara satu sama lain" },
         ],
         answer: "a",
         explanation:
@@ -159,10 +159,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan pseudokod mencari kek lapis Sarawak (Rajah 2.3), apakah yang berlaku jika kedai tersebut TIADA kek lapis Sarawak?",
         options: [
-          { id: "a", text: "Syarat kedua (`Corak menarik?`) tidak diuji langsung dan pengguna terus keluar dari kedai kek" },
+          { id: "a", text: "Syarat kedua (`Corak menarik?`) tidak diuji; pengguna terus keluar dari kedai" },
           { id: "b", text: "Pengguna tetap menyemak corak kek lapis Sarawak dahulu sebelum keluar", misconception: "alg2-nested-runs-when-false" },
-          { id: "c", text: "Atur cara terhenti dengan ralat masa larian", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Pengguna membeli kek lain secara automatik" },
+          { id: "c", text: "Atur cara terhenti dengan ralat masa larian kerana syarat pertama Palsu", misconception: "alg2-error-type-mix" },
+          { id: "d", text: "Pengguna membeli kek lain secara automatik tanpa menyemak coraknya" },
         ],
         answer: "a",
         explanation:
@@ -175,14 +175,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam carta alir struktur kawalan pilihan bersarang (Rajah 2.4 buku teks), simbol apakah yang digunakan untuk mewakili kedua-dua ujian syarat?",
         options: [
-          { id: "a", text: "Dua simbol keputusan berbentuk rombus (berlian) yang mempunyai cabang Ya dan Tidak" },
+          { id: "a", text: "Dua simbol keputusan berbentuk rombus" },
           { id: "b", text: "Dua simbol proses berbentuk segi empat tepat", misconception: "alg2-flowchart-symbol" },
           { id: "c", text: "Dua simbol kapsul terminal Mula/Tamat" },
-          { id: "d", text: "Simbol paralelogram input/output" },
+          { id: "d", text: "Dua simbol input/output berbentuk paralelogram" },
         ],
         answer: "a",
         explanation:
-          "Setiap ujian syarat dalam carta alir dilukis menggunakan simbol keputusan (rombus) dengan dua laluan keluar `Ya` dan `Tidak`.",
+          "Setiap ujian syarat dalam carta alir dilukis menggunakan simbol keputusan (rombus atau berlian) dengan dua laluan keluar `Ya` dan `Tidak`.",
       },
       {
         id: "f2-2.1.1-i-q10",
@@ -313,7 +313,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam istilah algoritma ulangan mengikut buku teks (muka surat 47), apakah yang dimaksudkan dengan `gelung (loop)` dan `lelaran (iteration)`?",
         options: [
-          { id: "a", text: "Gelung ialah set langkah yang berulang, manakala lelaran ialah setiap satu pusingan ulangan gelung tersebut" },
+          { id: "a", text: "Gelung ialah set langkah yang berulang; lelaran ialah setiap pusingan gelung itu" },
           { id: "b", text: "Gelung ialah ralat tanpa henti, manakala lelaran ialah simbol keputusan carta alir", misconception: "alg2-infinite-loop" },
           { id: "c", text: "Gelung hanya untuk `while`, manakala lelaran hanya untuk `for`", misconception: "alg2-for-vs-while" },
           { id: "d", text: "Kedua-dua istilah membawa maksud pengisytiharan pemalar" },
@@ -329,14 +329,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bilakah struktur kawalan ulangan `while` lebih sesuai digunakan berbanding struktur kawalan ulangan `for`?",
         options: [
-          { id: "a", text: "Apabila bilangan lelaran tidak diketahui lebih awal dan bergantung pada sesuatu syarat keadaan (contohnya mengulang sehingga pengguna menaip 0)" },
-          { id: "b", text: "Apabila bilangan ulangan telah ditetapkan tepat 10 kali dari awal", misconception: "alg2-for-vs-while" },
-          { id: "c", text: "Apabila atur cara tidak mempunyai sebarang syarat boolean" },
+          { id: "a", text: "Apabila bilangan lelaran tidak diketahui dan bergantung pada sesuatu syarat" },
+          { id: "b", text: "Apabila bilangan ulangan telah ditetapkan tepat 10 kali dari awal atur cara", misconception: "alg2-for-vs-while" },
+          { id: "c", text: "Apabila atur cara tidak mempunyai sebarang syarat boolean untuk diuji" },
           { id: "d", text: "Apabila kita mahu mengelakkan penggunaan simbol keputusan dalam carta alir", misconception: "alg2-flowchart-symbol" },
         ],
         answer: "a",
         explanation:
-          "Gelung `for` dikawal oleh pembilang dengan bilangan kali yang tertentu, manakala `while` dikawal oleh syarat keadaan apabila bilangan ulangan tidak diketahui.",
+          "Gelung `for` dikawal oleh pembilang dengan bilangan kali yang tertentu, manakala `while` dikawal oleh syarat keadaan apabila bilangan ulangan tidak diketahui lebih awal (contohnya mengulang sehingga pengguna menaip 0).",
       },
       {
         id: "f2-2.1.1-ii-q10",
@@ -345,14 +345,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah TIGA komponen penting dalam rangka umum struktur kawalan ulangan `for` (Rajah 2.12 buku teks)?",
         options: [
-          { id: "a", text: "Isytihar/setkan nilai awal pembilang, uji syarat pembilang, dan kemas kini nilai pembilang pada setiap ulangan" },
-          { id: "b", text: "Isytihar pemalar, cetak mesej ralat, dan tamatkan komputer" },
-          { id: "c", text: "Uji syarat sahaja tanpa perlu mengemas kini nilai pembilang", misconception: "alg2-infinite-loop" },
-          { id: "d", text: "Dua simbol terminal Mula dan dua simbol Tamat" },
+          { id: "a", text: "Nilai awal pembilang, ujian syarat pembilang dan kemas kini pembilang" },
+          { id: "b", text: "Isytihar pemalar, cetak mesej ralat dan tamatkan atur cara" },
+          { id: "c", text: "Nilai awal pembilang dan ujian syarat sahaja, tanpa kemas kini pembilang", misconception: "alg2-infinite-loop" },
+          { id: "d", text: "Dua simbol terminal Mula, satu simbol proses dan dua simbol Tamat" },
         ],
         answer: "a",
         explanation:
-          "Tanpa nilai awal, ujian syarat atau kemas kini pembilang, gelung `for` tidak dapat mengawal bilangan lelaran dengan betul.",
+          "Rangka `for` mengisytiharkan nilai awal pembilang, menguji syarat pembilang dan mengemas kini pembilang pada setiap ulangan. Tanpa nilai awal, ujian syarat atau kemas kini pembilang, gelung `for` tidak dapat mengawal bilangan lelaran dengan betul.",
       },
       {
         id: "f2-2.1.1-ii-q11",
@@ -361,23 +361,23 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang akan berlaku pada pseudokod berikut?\n`Setkan kira = 1`\n`while kira <= 5`\n`    Paparkan 'Selamat Pagi'`\n`Tamat`",
         options: [
-          { id: "a", text: "Gelung tak terhingga berlaku kerana nilai `kira` kekal 1 dan syarat `kira <= 5` sentiasa benar" },
+          { id: "a", text: "Gelung tak terhingga kerana nilai `kira` kekal 1" },
           { id: "b", text: "Mesej `'Selamat Pagi'` dipaparkan tepat 5 kali", misconception: "alg2-infinite-loop" },
           { id: "c", text: "Mesej `'Selamat Pagi'` dipaparkan sekali sahaja" },
           { id: "d", text: "Ralat sintaks berlaku pada perkataan `Paparkan`", misconception: "alg2-error-type-mix" },
         ],
         answer: "a",
         explanation:
-          "Tiada arahan `kira = kira + 1` di dalam badan gelung, menyebabkan `kira` kekal 1 buat selama-lamanya (gelung tak terhingga).",
+          "Tiada arahan `kira = kira + 1` di dalam badan gelung, menyebabkan `kira` kekal 1 dan syarat `kira <= 5` sentiasa benar (gelung tak terhingga).",
       },
       {
         id: "f2-2.1.1-ii-q12",
         kind: "mcq",
-        skill: "trace",
+        skill: "recall",
         prompt:
           "Dalam Contoh 2.2 buku teks (lampu isyarat di persimpangan jalan raya), apakah syarat yang menyebabkan ulangan kitaran lampu hijau → kuning → merah akhirnya tamat?",
         options: [
-          { id: "a", text: "Apabila pemeriksaan kerosakan lampu mendapati lampu mengalami kerosakan (`Jika ya, tamat`)" },
+          { id: "a", text: "Apabila pemeriksaan mendapati lampu rosak (`Jika ya, tamat`)" },
           { id: "b", text: "Sebaik sahaja lampu merah menyala selama 40 saat pada pusingan pertama", misconception: "alg2-loop-offbyone" },
           { id: "c", text: "Selepas tepat tiga buah kereta melintasi persimpangan" },
           { id: "d", text: "Apabila lampu hijau menyala kurang daripada 10 saat" },
@@ -404,22 +404,21 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Atur cara ini sepatutnya memaparkan nombor gandaan 5 secara menaik bermula daripada `20` dan TIDAK MELEBIHI `50` (`20, 25, 30, 35, 40, 45, 50`). Tekan SATU baris yang mengandungi ralat!",
+          "Atur cara ini sepatutnya memaparkan nombor gandaan 5 secara menaik daripada `20` hingga `50` (`20, 25, 30, 35, 40, 45, 50`), tetapi paparannya berhenti pada `45`. Tekan SATU baris yang mengandungi ralat!",
         lines: [
           "Mula",
           "Setkan k = 20",
-          "while k <= 50",
-          "    k = k + 5",
+          "while k < 50",
           "    Paparkan k",
+          "    k = k + 5",
           "Tamat",
         ],
-        answer: 3,
+        answer: 2,
         lineTraps: {
-          2: "alg2-loop-offbyone",
-          4: "alg2-print-vs-update-order",
+          3: "alg2-print-vs-update-order",
         },
         explanation:
-          "Menambah `k = k + 5` SEBELUM `Paparkan k` menyebabkan `20` tertinggal dan `55` tercetak! `Paparkan k` mesti diletakkan sebelum `k = k + 5` (Contoh 2.5 buku teks).",
+          "Apabila `k` menjadi 50, syarat `k < 50` bernilai Palsu, jadi gelung tamat sebelum `50` dipaparkan. Syarat ulangan sepatutnya `while k <= 50` (Contoh 2.5 buku teks: ralat logik disebabkan syarat ulangan yang tidak tepat).",
       },
       {
         id: "f2-2.1.2-q02",
@@ -581,10 +580,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah DUA teknik yang dinyatakan dalam buku teks (muka surat 60) untuk mengesan ralat logik pada pseudokod dan carta alir?",
         options: [
-          { id: "a", text: "Teknik semakan meja (desk check) dan teknik langkah demi langkah (step through)" },
-          { id: "b", text: "Teknik bahagi dengan 8 dan teknik pengumpulan 4 bit" },
-          { id: "c", text: "Memasang perisian antivirus dan menambah saiz RAM", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Menukar warna simbol carta alir kepada merah" },
+          { id: "a", text: "Semakan meja (desk check) dan langkah demi langkah (step through)" },
+          { id: "b", text: "Teknik bahagi dengan 8 dan teknik pengumpulan 4 bit perduaan" },
+          { id: "c", text: "Memasang perisian antivirus dan menambah saiz RAM komputer", misconception: "alg2-error-type-mix" },
+          { id: "d", text: "Menukar warna simbol carta alir yang disyaki mengandungi ralat kepada merah" },
         ],
         answer: "a",
         explanation:
@@ -598,9 +597,9 @@ export const checkpoints: Checkpoint[] = [
           "Semasa jalanan ujian (`test run`), sebuah atur cara tiba-tiba terhenti akibat pembahagian dengan sifar atau memori tidak mencukupi. Apakah jenis ralat ini?",
         options: [
           { id: "a", text: "Ralat masa larian (runtime error)" },
-          { id: "b", text: "Ralat sintaks", misconception: "alg2-error-type-mix" },
-          { id: "c", text: "Ralat logik", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Ralat komen" },
+          { id: "b", text: "Ralat sintaks (syntax error)", misconception: "alg2-error-type-mix" },
+          { id: "c", text: "Ralat logik (logic error)", misconception: "alg2-error-type-mix" },
+          { id: "d", text: "Ralat komen (comment error)" },
         ],
         answer: "a",
         explanation:
@@ -613,14 +612,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam sebuah carta alir ulangan, garisan aliran bagi cabang `Ya` selepas mengemas kini pembilang dilukis terus ke simbol `TAMAT` dan bukannya berpatah balik ke simbol keputusan syarat. Kesannya ialah:",
         options: [
-          { id: "a", text: "Gelung hanya dilaksanakan sekali sahaja seperti struktur jujukan dan tidak berulang (ralat logik)" },
-          { id: "b", text: "Gelung berulang tanpa henti buat selama-lamanya", misconception: "alg2-infinite-loop" },
-          { id: "c", text: "Ralat sintaks ejaan berlaku pada simbol MULA", misconception: "alg2-error-type-mix" },
+          { id: "a", text: "Gelung dilaksanakan sekali sahaja dan tidak berulang (ralat logik)" },
+          { id: "b", text: "Gelung berulang tanpa henti kerana syarat tidak diuji semula", misconception: "alg2-infinite-loop" },
+          { id: "c", text: "Ralat sintaks berlaku pada simbol MULA kerana garisan aliran salah", misconception: "alg2-error-type-mix" },
           { id: "d", text: "Carta alir tetap berulang sebanyak 10 kali dengan betul" },
         ],
         answer: "a",
         explanation:
-          "Garisan aliran ulangan wajib berpatah balik ke atas sebelum simbol ujian syarat supaya syarat dinilai semula bagi lelaran seterusnya.",
+          "Aliran terus ke TAMAT menjadikan gelung seperti struktur jujukan. Garisan aliran ulangan wajib berpatah balik ke atas sebelum simbol ujian syarat supaya syarat dinilai semula bagi lelaran seterusnya.",
       },
     ],
   },
@@ -729,10 +728,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Teliti pseudokod gabungan berikut:\n`Setkan jumlah = 0`\n`for x daripada 1 hingga 5`\n`    Jika x > 2`\n`        jumlah = jumlah + x`\n`Paparkan jumlah`\nApakah nilai `jumlah` yang dipaparkan?",
         options: [
-          { id: "a", text: "12 (kerana hanya 3 + 4 + 5 dijumlahkan)" },
-          { id: "b", text: "15 (kerana 1 + 2 + 3 + 4 + 5)", misconception: "alg2-nested-runs-when-false" },
-          { id: "c", text: "14 (kerana 2 + 3 + 4 + 5)", misconception: "alg2-loop-offbyone" },
-          { id: "d", text: "7 (kerana 3 + 4 sahaja)", misconception: "alg2-loop-offbyone" },
+          { id: "a", text: "12 (3 + 4 + 5)" },
+          { id: "b", text: "15 (1 + 2 + 3 + 4 + 5)", misconception: "alg2-nested-runs-when-false" },
+          { id: "c", text: "14 (2 + 3 + 4 + 5)", misconception: "alg2-loop-offbyone" },
+          { id: "d", text: "7 (3 + 4)", misconception: "alg2-loop-offbyone" },
         ],
         answer: "a",
         explanation:
@@ -743,7 +742,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Teliti pseudokod:\n`Setkan lulus = 0`\n`Setkan cemerlang = 0`\n`Untuk setiap markah dalam [42, 85, 60, 91, 38]:`\n`    Jika markah >= 50`\n`        lulus = lulus + 1`\n`        Jika markah >= 80`\n`            cemerlang = cemerlang + 1`\nApakah nilai akhir `(lulus, cemerlang)`?",
+          "Teliti pseudokod berikut. Lima markah dibaca mengikut turutan: 42, 85, 60, 91, 38.\n`Setkan lulus = 0`\n`Setkan cemerlang = 0`\n`for i daripada 1 hingga 5`\n`    Baca markah`\n`    Jika markah >= 50`\n`        lulus = lulus + 1`\n`        Jika markah >= 80`\n`            cemerlang = cemerlang + 1`\nApakah nilai akhir `(lulus, cemerlang)`?",
         options: [
           { id: "a", text: "lulus = 3, cemerlang = 2" },
           { id: "b", text: "lulus = 1, cemerlang = 2", misconception: "alg2-outer-else-confused" },
@@ -761,8 +760,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah penyelesaian masalah dunia sebenar (seperti permainan matematik 60 saat atau sistem mesin automatik) memerlukan gabungan pelbagai struktur kawalan?",
         options: [
-          { id: "a", text: "Kerana masalah kompleks memerlukan persediaan linear (jujukan), ulangan pusingan (gelung), dan semakan keputusan bersyarat secara serentak" },
-          { id: "b", text: "Kerana struktur jujukan tidak dibenarkan dalam carta alir Tingkatan 2" },
+          { id: "a", text: "Kerana masalah kompleks memerlukan jujukan, ulangan dan pilihan bersyarat serentak" },
+          { id: "b", text: "Kerana struktur jujukan sahaja tidak dibenarkan dalam carta alir Tingkatan 2" },
           { id: "c", text: "Supaya kod menjadi lebih panjang dan menggunakan lebih banyak memori" },
           { id: "d", text: "Kerana satu carta alir wajib mempunyai sekurang-kurangnya 20 simbol" },
         ],
@@ -777,30 +776,30 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam algoritma permainan matematik 60 saat (Aktiviti 2.3 buku teks), kombinasi struktur kawalan yang manakah paling tepat?",
         options: [
-          { id: "a", text: "Gelung `while masa_baki > 0` di luar, dan struktur pilihan `Jika jawapan == betul, tambah 1 markah` di dalam gelung" },
+          { id: "a", text: "Gelung `while masa_baki > 0` dengan pilihan `Jika jawapan == betul` di dalamnya" },
           { id: "b", text: "Struktur pilihan `Jika masa == 60` sahaja tanpa sebarang gelung ulangan", misconception: "alg2-for-vs-while" },
-          { id: "c", text: "Gelung `for 1 hingga 60` yang menambah markah tanpa menyemak jawapan murid" },
-          { id: "d", text: "Struktur jujukan lurus untuk satu soalan sahaja" },
+          { id: "c", text: "Gelung `for 1 hingga 60` yang menambah 1 markah setiap saat tanpa menyemak jawapan murid" },
+          { id: "d", text: "Struktur jujukan lurus yang memaparkan satu soalan sahaja tanpa ulangan" },
         ],
         answer: "a",
         explanation:
-          "Bilangan soalan yang sempat dijawab dalam 60 saat berbeza mengikut kepantasan murid (`while masa_baki > 0`), manakala setiap jawapan disemak dengan struktur pilihan.",
+          "Bilangan soalan yang sempat dijawab dalam 60 saat berbeza mengikut kepantasan murid (`while masa_baki > 0`), manakala setiap jawapan disemak dengan struktur pilihan (`Jika jawapan == betul, tambah 1 markah`) di dalam gelung.",
       },
       {
         id: "f2-2.1.3-q10",
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Teliti pseudokod:\n`Setkan n = 10`\n`while n > 0`\n`    Jika n == 4`\n`        Keluar gelung`\n`    n = n - 3`\n`Paparkan n`\nApakah nilai `n` yang dipaparkan?",
+          "Teliti pseudokod:\n`Setkan n = 10`\n`while n > 0 dan n != 4`\n`    n = n - 3`\n`Paparkan n`\nApakah nilai `n` yang dipaparkan?",
         options: [
           { id: "a", text: "4" },
-          { id: "b", text: "1", misconception: "alg2-nested-runs-when-false" },
-          { id: "c", text: "-2", misconception: "alg2-loop-offbyone" },
+          { id: "b", text: "1", misconception: "alg2-loop-offbyone" },
+          { id: "c", text: "-2" },
           { id: "d", text: "0" },
         ],
         answer: "a",
         explanation:
-          "n bermula 10 → tolak 3 menjadi 7 → tolak 3 menjadi 4. Pada lelaran seterusnya `n == 4` adalah Benar, maka algoritma keluar daripada gelung dan memaparkan `4`.",
+          "n bermula 10 → tolak 3 menjadi 7 → tolak 3 menjadi 4. Apabila n = 4, syarat `n != 4` bernilai Palsu, jadi keseluruhan syarat `n > 0 dan n != 4` Palsu dan gelung tamat. Nilai `4` dipaparkan.",
       },
     ],
   },
@@ -868,25 +867,25 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 4: Algoritma ini sepatutnya memberi diskaun tambahan kepada ahli VIP yang membeli melebihi RM100 sahaja, tetapi bukan ahli turut menerima diskaun VIP jika gagal syarat pertama! Tekan baris yang salah!",
+          "Kunci 4: Ahli VIP yang membeli melebihi RM100 sepatutnya menerima diskaun 25%, ahli VIP lain menerima 10%, dan bukan ahli tidak menerima diskaun. Namun, ahli VIP yang membeli RM150 hanya menerima 10%. Tekan baris yang salah!",
         lines: [
           "Mula",
           "Baca status_vip, jumlah_belian",
           "Jika status_vip == 'Ya'",
-          "    diskaun = 10",
-          "Jika tidak",
-          "    Jika jumlah_belian > 100",
+          "    Jika jumlah_belian < 100",
           "        diskaun = 25",
           "    Jika tidak",
-          "        diskaun = 0",
+          "        diskaun = 10",
+          "Jika tidak",
+          "    diskaun = 0",
           "Paparkan diskaun & Tamat",
         ],
-        answer: 4,
+        answer: 3,
         lineTraps: {
-          2: "alg2-outer-else-confused",
+          7: "alg2-outer-else-confused",
         },
         explanation:
-          "Meletakkan ujian `jumlah_belian > 100` di bawah `Jika tidak` (bukan VIP) menyebabkan bukan VIP mendapat diskaun 25%! Ia sepatutnya terbenam di bawah blok `status_vip == 'Ya'`.",
+          "Syarat terbenam itu terbalik. Dengan `jumlah_belian < 100`, ahli VIP yang membeli RM150 jatuh ke `Jika tidak` dalaman dan hanya menerima 10%, manakala ahli VIP yang membeli kurang daripada RM100 pula menerima 25%. Baris ini sepatutnya `Jika jumlah_belian > 100`.",
       },
       {
         id: "f2-2.1-q05",
@@ -920,11 +919,11 @@ export const checkpoints: Checkpoint[] = [
           { id: "s2", text: "Uji syarat keputusan: Adakah pembilang < 10?" },
           { id: "s3", text: "Jika Ya: Laksanakan pernyataan yang berulang" },
           { id: "s4", text: "Tambah 1 kepada pembilang dan kembali ke ujian syarat" },
-          { id: "s5", text: "Jika Tidak: Keluar dari gelung menuju ke TAMAT" },
+          { id: "s5", text: "Apabila pembilang mencapai 10, syarat menjadi Palsu: keluar dari gelung menuju ke TAMAT" },
         ],
         misconception: "alg2-print-vs-update-order",
         explanation:
-          "Rangka carta alir `for`: set nilai awal → uji syarat → jika Ya laksanakan pernyataan → tambah 1 kepada pembilang → patah balik ke ujian syarat; jika Tidak → TAMAT.",
+          "Rangka carta alir `for`: set nilai awal → uji syarat → jika Ya laksanakan pernyataan → tambah 1 kepada pembilang → patah balik ke ujian syarat. Langkah ini berulang sehingga pembilang mencapai 10; syarat menjadi Palsu dan aliran menuju ke TAMAT.",
       },
       {
         id: "f2-2.1-q07",
@@ -965,8 +964,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 9: Semasa membuat semakan meja (`desk check`), mengapakah kita perlu menguji kes sempadan seperti `markah = 50` dan `markah = 80` selain nilai biasa seperti `markah = 65`?",
         options: [
-          { id: "a", text: "Untuk mengesan ralat logik pada operator perbandingan sempadan seperti tersilap menulis `>` sedangkan sepatutnya `>=`" },
-          { id: "b", text: "Kerana komputer tidak dapat membaca nombor genap tanpa semakan meja" },
+          { id: "a", text: "Untuk mengesan ralat logik pada operator sempadan, contohnya `>` yang sepatutnya `>=`" },
+          { id: "b", text: "Kerana komputer tidak dapat membaca nombor genap seperti 50 dan 80 tanpa semakan meja" },
           { id: "c", text: "Untuk menukar ralat logik menjadi ralat perkakasan", misconception: "alg2-error-type-mix" },
           { id: "d", text: "Kes sempadan tidak memberi sebarang perbezaan keputusan" },
         ],

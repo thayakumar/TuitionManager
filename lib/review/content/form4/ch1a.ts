@@ -53,6 +53,10 @@ export const misconceptions: Record<string, string> = {
     "Mengabaikan pembahagian integer dalam Java (contohnya 1 / 2 menghasilkan 0 dan bukannya 0.5 kerana kedua-dua operan bertulis sebagai integer).",
   "mc-f4-1a-scanner-io":
     "Salah menggunakan kaedah bacaan Scanner (nextInt, nextDouble, next, nextLine), keliru print dengan println, atau terlupa bahawa JOptionPane.showInputDialog memulangkan rentetan String.",
+  "mc-f4-1a-wrong-operator":
+    "Tersilap membaca operator aritmetik dalam ungkapan semasa menjejak, contohnya menolak atau menambah apabila ungkapan sebenarnya menambah atau mendarab.",
+  "mc-f4-1a-kos-masa-sumber":
+    "Keliru mengelaskan sesuatu perkara projek kepada aspek kos, masa atau sumber, contohnya menganggap perbelanjaan gaji sebagai sumber manusia atau tarikh projek sebagai sumber.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -148,7 +152,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p3",
-            left: "Mengetepikan jenama lampu dan warna dinding, lalu menfokuskan bilangan jam suis dibuka",
+            left: "Mengetepikan jenama lampu dan warna dinding, lalu memfokuskan bilangan jam suis dibuka",
             right: "Peniskalaan",
           },
           {
@@ -226,7 +230,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Antara berikut, yang manakah BUKAN faedah penggunaan strategi dalam penyelesaian masalah mengikut sukatan Sains Komputer?",
         options: [
-          { id: "a", text: "Menghapuskan keperluan menguji atur cara komputer" },
+          { id: "a", text: "Menghapuskan pengujian atur cara" },
           { id: "b", text: "Meningkatkan kemahiran berfikir" },
           { id: "c", text: "Menggalakkan pembelajaran kendiri" },
           { id: "d", text: "Mewujudkan komunikasi dua hala" },
@@ -258,7 +262,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kesan sekiranya seorang murid gagal melakukan peniskalaan antara ciri umum dengan ciri spesifik semasa menyelesaikan masalah reka bentuk basikal?",
         options: [
-          { id: "a", text: "Menghasilkan model penyelesaian yang tidak tepat kerana terikat kepada ciri spesifik seperti beroda kecil dan berbakul" },
+          { id: "a", text: "Model penyelesaian menjadi tidak tepat kerana terikat kepada ciri spesifik seperti berbakul" },
           { id: "b", text: "Masalah menjadi mustahil untuk dipecahkan kepada bahagian-bahagian kecil", misconception: "mc-f4-1a-ct-confused" },
           { id: "c", text: "Model menjadi lebih tepat dan sesuai untuk semua jenis basikal kerana menyimpan semua butiran hiasan", misconception: "mc-f4-1a-abstraction-keeps-detail" },
           { id: "d", text: "CPU akan membaiki ciri spesifik tersebut secara automatik tanpa arahan pengatur cara" },
@@ -290,7 +294,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sebelum memenangi permainan Pacman, pemain mengenal pasti item yang perlu dimakan, laluan selamat, halangan yang perlu dielakkan dan cara memusnahkan musuh. Mengapakah pecahan perkara ini penting sebelum menulis algoritma?",
         options: [
-          { id: "a", text: "Supaya masalah kompleks difahami dalam bahagian kecil yang mudah diurus melalui teknik leraian" },
+          { id: "a", text: "Supaya masalah kompleks difahami dalam bahagian kecil yang mudah diurus" },
           { id: "b", text: "Supaya semua warna latar belakang permainan disimpan sebagai ciri wajib model", misconception: "mc-f4-1a-abstraction-keeps-detail" },
           { id: "c", text: "Supaya komputer boleh menulis objektif permainan sendiri tanpa sebarang sintaks" },
           { id: "d", text: "Supaya langkah penilaian tidak perlu dijalankan selepas permainan tamat" },
@@ -326,9 +330,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "sumber", label: "Sumber" },
         ],
         cards: [
-          { id: "c1", text: "Perbelanjaan gaji bulanan pengatur cara projek", bucket: "kos", misconception: "mc-f4-1a-cost-direct-indirect" },
+          { id: "c1", text: "Perbelanjaan gaji bulanan pengatur cara projek", bucket: "kos", misconception: "mc-f4-1a-kos-masa-sumber" },
           { id: "c2", text: "Bayaran penyenggaraan pelayan dan lesen perisian", bucket: "kos" },
-          { id: "c3", text: "Tarikh mula dan tarikh jangkaan projek siap dalam Carta Gantt", bucket: "masa", misconception: "mc-f4-1a-gantt-vs-pert" },
+          { id: "c3", text: "Tarikh mula dan tarikh jangkaan projek siap dalam Carta Gantt", bucket: "masa", misconception: "mc-f4-1a-kos-masa-sumber" },
           { id: "c4", text: "Tempoh pelaksanaan setiap aktiviti supaya tidak lewat", bucket: "masa" },
           { id: "c5", text: "Pasukan tenaga mahir jurutera perisian dan pereka pangkalan data", bucket: "sumber" },
           { id: "c6", text: "Perkakasan komputer dan peralatan rangkaian organisasi", bucket: "sumber" },
@@ -436,9 +440,9 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Antara maklumat berikut, yang manakah DAPAT dilihat secara sepintas lalu melalui sebuah Carta Gantt?",
         options: [
-          { id: "a", text: "Senarai aktiviti, tempoh setiap aktiviti, aktiviti yang bertindih serta tarikh mula dan tamat projek" },
-          { id: "b", text: "Ralat sintaks yang terdapat di dalam kod Java pengatur cara" },
-          { id: "c", text: "Jumlah bil elektrik dan bil telefon bulanan syarikat", misconception: "mc-f4-1a-cost-direct-indirect" },
+          { id: "a", text: "Aktiviti, tempohnya, aktiviti bertindih serta tarikh mula dan tamat projek" },
+          { id: "b", text: "Ralat sintaks yang terdapat di dalam kod Java yang ditulis oleh pengatur cara" },
+          { id: "c", text: "Jumlah bil elektrik dan bil telefon bulanan syarikat sepanjang projek", misconception: "mc-f4-1a-cost-direct-indirect" },
           { id: "d", text: "Kapasiti bait setiap pemboleh ubah dalam ingatan komputer" },
         ],
         answer: "a",
@@ -451,7 +455,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Apakah kesan rantaian apabila sesebuah projek mengalami masalah kekurangan sumber (seperti kekurangan staf mahir atau bahan)?",
         options: [
-          { id: "a", text: "Masa menyiapkan projek menjadi lambat, seterusnya mengakibatkan peningkatan kos projek" },
+          { id: "a", text: "Projek lewat disiapkan, seterusnya kos projek meningkat" },
           { id: "b", text: "Projek dapat disiapkan lebih cepat dengan kos yang lebih rendah", misconception: "mc-f4-1a-crashing-cost-inverse" },
           { id: "c", text: "Masa projek tertunda tetapi kos keseluruhan projek pasti berkurang" },
           { id: "d", text: "Carta PERT tidak lagi memerlukan urutan tugas" },
@@ -467,14 +471,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Seorang pengatur cara memerlukan 4 bulan untuk menyiapkan modul kehadiran murid tetapi akan mengambil cuti bersalin selama 3 bulan dalam tempoh tersebut. Apakah tindakan pengurusan sumber paling wajar diambil oleh pengurus projek?",
         options: [
-          { id: "a", text: "Menjadualkan serahan tugas awal dan melantik pengganti atau mengagihkan tugas mengikut keutamaan dalam Carta Gantt" },
+          { id: "a", text: "Mengagihkan semula tugas atau melantik pengganti mengikut Carta Gantt" },
           { id: "b", text: "Menghentikan keseluruhan projek selama 3 bulan tanpa memaklumkan pelanggan" },
           { id: "c", text: "Membuang langkah pengujian supaya modul terus diserahkan tanpa semakan" },
           { id: "d", text: "Menukar semua kos langsung kepada kos keselamatan pejabat", misconception: "mc-f4-1a-cost-direct-indirect" },
         ],
         answer: "a",
         explanation:
-          "Penjadualan sumber yang rapi — termasuk penyerahan kod/dokumentasi sebelum bercuti dan pengagihan semula tenaga mahir menggunakan Carta Gantt — memastikan projek siap mengikut tempoh dengan kos terkawal.",
+          "Penjadualan sumber yang rapi, termasuk penyerahan kod/dokumentasi sebelum bercuti dan pengagihan semula tugas kepada tenaga mahir lain atau pengganti mengikut keutamaan dalam Carta Gantt, memastikan projek siap mengikut tempoh dengan kos terkawal.",
       },
       {
         id: "f4-1.1.2-q10",
@@ -482,14 +486,14 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Antara berikut, yang manakah merupakan langkah penjadualan sumber projek yang disarankan bagi mengelakkan kekurangan sumber?",
         options: [
-          { id: "a", text: "Menggunakan sistem baris gilir mengikut keutamaan projek (first come first served) dan melantik pegawai pemantau" },
+          { id: "a", text: "Menggunakan sistem baris gilir mengikut keutamaan dan melantik pegawai pemantau" },
           { id: "b", text: "Memulakan semua projek serentak tanpa mengambil kira sumber kewangan sedia ada" },
           { id: "c", text: "Menyerahkan pengurusan sumber sepenuhnya kepada pengguna akhir sistem" },
           { id: "d", text: "Mengelakkan sebarang penjadualan aktiviti sehingga projek hampir tamat" },
         ],
         answer: "a",
         explanation:
-          "Penjadualan sumber memerlukan pemantauan pegawai/unit, sistem baris gilir mengikut keutamaan projek, pengurusan teliti sumber sedia ada/kewangan, dan penjadualan aktiviti yang seimbang.",
+          "Penjadualan sumber memerlukan pemantauan pegawai/unit, sistem baris gilir mengikut keutamaan projek (first come first served), pengurusan teliti sumber sedia ada/kewangan, dan penjadualan aktiviti yang seimbang.",
       },
     ],
   },
@@ -599,7 +603,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "Mengumpulkan dan menganalisis data" },
           { id: "b", text: "Menentukan masalah", misconception: "mc-f4-1a-ps-steps-order" },
-          { id: "c", text: "Menjana penyelesaian", misconception: "mc-f4-1a-ps-steps-order" },
+          { id: "c", text: "Melaksanakan penyelesaian", misconception: "mc-f4-1a-ps-steps-order" },
           { id: "d", text: "Menentukan tindakan", misconception: "mc-f4-1a-ps-idea-vs-action" },
         ],
         answer: "a",
@@ -612,7 +616,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah fokus utama pada langkah ke-5 iaitu 'Menentukan tindakan'?",
         options: [
-          { id: "a", text: "Membuat pilihan terbaik daripada senarai idea penyelesaian dengan mengambil kira kos, masa dan sumber" },
+          { id: "a", text: "Memilih penyelesaian terbaik dengan mengambil kira kos, masa dan sumber" },
           { id: "b", text: "Mengumpul soal selidik daripada pengguna bagi mencari punca masalah", misconception: "mc-f4-1a-ps-steps-order" },
           { id: "c", text: "Menilai sama ada penyelesaian yang telah siap dilaksanakan mencapai sasaran", misconception: "mc-f4-1a-ps-steps-order" },
           { id: "d", text: "Mengenal pasti masalah sampingan sebelum memahami masalah utama", misconception: "mc-f4-1a-ps-steps-order" },
@@ -628,7 +632,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Selepas melaksanakan langkah penyelesaian, pasukan projek mendapati pada fasa 'Membuat penilaian' bahawa hasil yang diperoleh masih TIDAK memuaskan dan gagal menyelesaikan masalah. Apakah tindakan sewajarnya?",
         options: [
-          { id: "a", text: "Mencari tindakan penyelesaian yang lain atau mengemukakan idea baharu untuk penambahbaikan" },
+          { id: "a", text: "Mencari tindakan lain atau idea baharu untuk penambahbaikan" },
           { id: "b", text: "Menutup projek serta-merta dan mengabaikan masalah pengguna" },
           { id: "c", text: "Mengubah data asal supaya kelihatan seolah-olah masalah telah selesai" },
           { id: "d", text: "Memadamkan semua rekod penilaian agar tiada kelemahan dikesan" },
@@ -659,7 +663,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah perbezaan antara langkah 'Menjana penyelesaian' (langkah 4) dengan 'Melaksanakan penyelesaian' (langkah 6)?",
         options: [
-          { id: "a", text: "Menjana penyelesaian merancang senarai langkah penyelesaian, manakala melaksanakan penyelesaian menjalankan tindakan menggunakan alat dan teknik yang dipilih" },
+          { id: "a", text: "Menjana penyelesaian merancang langkah, manakala melaksanakan penyelesaian menjalankannya" },
           { id: "b", text: "Menjana penyelesaian dijalankan selepas penilaian, manakala melaksanakan penyelesaian dijalankan pada awal projek", misconception: "mc-f4-1a-ps-steps-order" },
           { id: "c", text: "Kedua-dua langkah melakukan perkara yang sama tanpa memerlukan pemilihan tindakan", misconception: "mc-f4-1a-ps-idea-vs-action" },
           { id: "d", text: "Menjana penyelesaian hanya melibatkan perkakasan, manakala melaksanakan penyelesaian hanya melibatkan kertas soal selidik" },
@@ -704,7 +708,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p3",
-            left: "Menfokuskan jumlah peserta dan kos utama sambil mengabaikan warna baju setiap murid",
+            left: "Memfokuskan jumlah peserta dan kos utama sambil mengabaikan warna baju setiap murid",
             right: "Peniskalaan",
           },
           {
@@ -862,7 +866,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sepuluh orang ahli Persatuan Pencinta Alam Sekitar ingin bergerak sejauh 850 meter dari Resort Pantai Damai ke Kampung Budaya Sarawak. Berjalan kaki mengambil masa 11 minit tanpa tambang, manakala menaiki tiga buah teksi mengambil masa 3 minit dengan bayaran tambang. Jika cuaca baik dan tiada kecemasan masa, pilihan manakah paling efektif beserta justifikasinya?",
         options: [
-          { id: "a", text: "Berjalan kaki kerana jarak 850 m dekat, menjimatkan kos pengangkutan sepenuhnya dan masa 11 minit masih munasabah" },
+          { id: "a", text: "Berjalan kaki kerana jarak 850 m dekat, tiada tambang dan 11 minit masih munasabah" },
           { id: "b", text: "Menyewa bas persiaran mewah kerana kos siap masa tercepat sentiasa paling murah", misconception: "mc-f4-1a-crashing-cost-inverse" },
           { id: "c", text: "Membatalkan lawatan kerana sebarang pergerakan melebihi 500 m gagal memenuhi kriteria algoritma" },
           { id: "d", text: "Menaiki teksi secara berulang-alik sebanyak sepuluh kali supaya tempoh masa meningkat" },
@@ -893,7 +897,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Syarikat X sedang membina aplikasi kehadiran murid (tempoh 3 bulan) dan pada masa sama menerima projek baharu aplikasi tiket bas (juga tempoh 3 bulan). Antara berikut, pendekatan manakah paling tepat mengikut pengurusan kos, masa dan sumber?",
         options: [
-          { id: "a", text: "Menyenaraikan keperluan kedua-dua projek, memetakan aktiviti bertindih dalam Carta Gantt, dan mengagihkan tenaga mahir secara seimbang" },
+          { id: "a", text: "Memetakan aktiviti bertindih dalam Carta Gantt dan mengagihkan tenaga mahir secara seimbang" },
           { id: "b", text: "Membiarkan pengatur cara bekerja tanpa sebarang jadual sehingga salah satu projek terbengkalai" },
           { id: "c", text: "Menggunakan Carta Gantt semata-mata untuk mengira gaji bersih tahunan pekerja", misconception: "mc-f4-1a-gantt-vs-pert" },
           { id: "d", text: "Mengabaikan semakan sumber sedia ada kerana dua projek serentak tidak memerlukan kos tambahan", misconception: "mc-f4-1a-crashing-cost-inverse" },
@@ -1043,9 +1047,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam algoritma membeli air tin daripada mesin layan diri, arahan 'Masukkan wang secukupnya' diperincikan lagi kepada langkah memasukkan syiling ke slot dan menyemak baki sehingga sifar. Apakah nama proses ini?",
         options: [
-          { id: "a", text: "Penghalusan algoritma (menambah butiran terperinci pada arahan umum yang kurang jelas)" },
+          { id: "a", text: "Penghalusan algoritma" },
           { id: "b", text: "Pengkompilan kod sumber kepada kod mesin", misconception: "mc-f4-1a-syntax-in-algorithm" },
-          { id: "c", text: "Penghapusan batasan algoritma supaya berjalan tanpa tamat" },
+          { id: "c", text: "Penghapusan batasan algoritma" },
           { id: "d", text: "Pengisytiharan pemalar sejagat" },
         ],
         answer: "a",
@@ -1058,7 +1062,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Apakah peraturan penting yang mesti dipatuhi semasa melukis anak panah aliran aktiviti dalam carta alir?",
         options: [
-          { id: "a", text: "Hujung garis anak panah mestilah bersentuhan dengan simbol nod yang diwakilinya, jika tidak carta alir dikira tidak lengkap" },
+          { id: "a", text: "Hujung anak panah mesti bersentuhan dengan simbol nod yang dihubungkannya" },
           { id: "b", text: "Garis anak panah mesti dilukis putus-putus dan tidak boleh menyentuh mana-mana nod" },
           { id: "c", text: "Nod rombus syarat mesti mempunyai dua anak panah masuk dan satu anak panah keluar", misconception: "mc-f4-1a-flowchart-symbols" },
           { id: "d", text: "Semua anak panah wajib menghala dari bawah ke atas sahaja" },
@@ -1089,7 +1093,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah perkaitan sebenar antara algoritma dengan atur cara komputer?",
         options: [
-          { id: "a", text: "Atur cara komputer ialah algoritma yang telah ditulis dalam bahasa pengaturcaraan supaya boleh dilaksanakan oleh komputer" },
+          { id: "a", text: "Atur cara komputer ialah algoritma yang ditulis dalam bahasa pengaturcaraan" },
           { id: "b", text: "Pseudokod ialah bahasa pengaturcaraan komputer yang terus difahami oleh CPU tanpa terjemahan", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "c", text: "Algoritma hanya boleh ditulis selepas atur cara siap dikompil", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "d", text: "Carta alir hanya digunakan untuk perkakasan dan tidak berkaitan dengan perisian" },
@@ -1129,9 +1133,14 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: "OUTPUT ukur_lilit, luas" },
           { id: "s7", text: "TAMAT" },
         ],
+        altOrders: [
+          ["s1", "s3", "s2", "s4", "s5", "s6", "s7"],
+          ["s1", "s2", "s3", "s5", "s4", "s6", "s7"],
+          ["s1", "s3", "s2", "s5", "s4", "s6", "s7"],
+        ],
         misconception: "mc-f4-1a-ipo-confused",
         explanation:
-          "Dalam struktur kawalan urutan, nilai pemalar PI dan input jejari mestilah diperoleh sebelum formula ukur_lilit dan luas dihitung, kemudian barulah hasilnya dipaparkan.",
+          "Dalam struktur kawalan urutan, nilai pemalar PI dan input jejari mestilah diperoleh sebelum formula ukur_lilit dan luas dihitung, kemudian barulah hasilnya dipaparkan. Tertib antara `PI = 3.142` dengan `INPUT jejari`, dan antara dua baris formula, boleh ditukar kerana kedua-duanya tidak bergantung antara satu sama lain.",
       },
       {
         id: "f4-1.2.2-q02",
@@ -1189,9 +1198,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: "TAMAT_SELAGI" },
           { id: "s7", text: "TAMAT" },
         ],
+        altOrders: [["s1", "s2", "s3", "s5", "s4", "s6", "s7"]],
         misconception: "mc-f4-1a-selection-vs-loop",
         explanation:
-          "Pemboleh ubah pembilang dimulakan dengan 0 sebelum SELAGI, kemudian di dalam blok MULA_SELAGI...TAMAT_SELAGI mesej dipaparkan dan pembilang ditambah 1 setiap pusingan.",
+          "Pemboleh ubah pembilang dimulakan dengan 0 sebelum SELAGI, kemudian di dalam blok MULA_SELAGI...TAMAT_SELAGI mesej dipaparkan dan pembilang ditambah 1 setiap pusingan. Dua baris dalam gelung boleh ditukar tempat kerana mesej tidak menggunakan nilai pembilang; ayat tetap dipaparkan 5 kali.",
       },
       {
         id: "f4-1.2.2-q05",
@@ -1266,10 +1276,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah perbezaan antara mendapatkan nilai pemboleh ubah secara 'input interaktif' berbanding secara 'umpukan tetap' dalam algoritma?",
         options: [
-          { id: "a", text: "Input interaktif membaca nilai berbeza daripada papan kekunci pengguna, manakala umpukan tetap memberikan nilai yang sama setiap kali algoritma dijalankan" },
-          { id: "b", text: "Umpukan tetap memerlukan pengguna menaip nilai baharu setiap saat pada papan kekunci", misconception: "mc-f4-1a-ipo-confused" },
-          { id: "c", text: "Input interaktif menyimpan pemboleh ubah di sebelah kanan simbol `=`", misconception: "mc-f4-1a-assignment-direction" },
-          { id: "d", text: "Umpukan tetap hanya boleh digunakan di dalam struktur kawalan pengulangan" },
+          { id: "a", text: "Input interaktif menerima nilai pengguna, manakala umpukan tetap memberi nilai yang sama setiap kali" },
+          { id: "b", text: "Umpukan tetap memerlukan pengguna menaip nilai baharu pada papan kekunci setiap kali algoritma dijalankan", misconception: "mc-f4-1a-ipo-confused" },
+          { id: "c", text: "Input interaktif meletakkan pemboleh ubah penerima di sebelah kanan simbol `=`", misconception: "mc-f4-1a-assignment-direction" },
+          { id: "d", text: "Umpukan tetap hanya boleh digunakan di dalam struktur kawalan pengulangan seperti SELAGI" },
         ],
         answer: "a",
         explanation:
@@ -1331,7 +1341,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Algoritma ini bertujuan menentukan luas bulatan menggunakan formula matematik $\\pi r^2$, tetapi memberikan output yang salah. Tekan baris yang mempunyai ralat logik (fungsi yang salah).",
+          "Algoritma ini bertujuan menentukan luas bulatan menggunakan formula matematik luas = π × jejari², tetapi memberikan output yang salah. Tekan baris yang mempunyai ralat logik (fungsi yang salah).",
         lines: [
           "MULA",
           "PI = 3.142",
@@ -1342,7 +1352,6 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: 3,
         lineTraps: {
-          "1": "mc-f4-1a-final-constant",
           "4": "mc-f4-1a-ipo-confused",
         },
         explanation:
@@ -1464,7 +1473,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah pengujian algoritma (desk-checking) mesti dilakukan SEBELUM algoritma ditulis sebagai kod atur cara komputer?",
         options: [
-          { id: "a", text: "Kerana pembetulan ralat di peringkat kod mengambil masa yang jauh lebih lama dan melibatkan kos lebih tinggi berbanding di peringkat algoritma" },
+          { id: "a", text: "Kerana membaiki ralat di peringkat kod lebih lama dan lebih mahal" },
           { id: "b", text: "Kerana ralat sintaks Java hanya boleh dikesan menggunakan kertas dan pensel sebelum menaip kod", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "c", text: "Kerana pengkompil Java tidak membenarkan sebarang kod disunting selepas disimpan" },
           { id: "d", text: "Kerana jadual pengujian algoritma boleh menggantikan CPU sepenuhnya" },
@@ -1479,7 +1488,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Antara penyataan berikut, yang manakah BENAR mengenai hubungan antara ralat algoritma dengan jenis-jenis ralat atur cara?",
         options: [
-          { id: "a", text: "Ralat algoritma boleh menyebabkan ralat logik dan ralat masa larian, tetapi TIDAK menyebabkan ralat sintaks" },
+          { id: "a", text: "Ralat algoritma menyebabkan ralat logik atau masa larian, bukan ralat sintaks" },
           { id: "b", text: "Ralat sintaks berpunca secara langsung daripada ralat logik dalam carta alir", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "c", text: "Ralat logik sentiasa dikesan secara automatik oleh pengkompil bahasa pengaturcaraan", misconception: "mc-f4-1a-logic-vs-runtime" },
           { id: "d", text: "Ralat masa larian hanya berlaku apabila pseudokod tidak mempunyai nombor baris" },
@@ -1495,10 +1504,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jika sebuah pseudokod mempunyai 3 pemboleh ubah (`x`, `y`, dan `jumlah`), berapakah jumlah lajur yang perlu disediakan dalam Jadual Pengujian Tahap Algoritma mengikut format buku teks?",
         options: [
-          { id: "a", text: "5 lajur (iaitu bilangan pemboleh ubah + 2: lajur No, x, y, jumlah, dan I/O)" },
-          { id: "b", text: "3 lajur sahaja (hanya untuk x, y, dan jumlah)" },
-          { id: "c", text: "4 lajur (tanpa lajur Input/Output)" },
-          { id: "d", text: "8 lajur (darab dua bagi setiap pemboleh ubah)" },
+          { id: "a", text: "5 lajur (No, x, y, jumlah dan I/O)" },
+          { id: "b", text: "3 lajur (x, y dan jumlah sahaja)" },
+          { id: "c", text: "4 lajur (tanpa lajur I/O)" },
+          { id: "d", text: "6 lajur (lajur Input dan Output diasingkan)" },
         ],
         answer: "a",
         explanation:
@@ -1511,7 +1520,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara situasi berikut, yang manakah akan mencetuskan RALAT MASA LARIAN (run-time error) apabila atur cara dilaksanakan?",
         options: [
-          { id: "a", text: "Operasi pembahagian sesuatu nombor dengan sifar atau pemboleh ubah objek bernilai null (NullPointerException)" },
+          { id: "a", text: "Membahagikan sesuatu nombor dengan sifar semasa atur cara berjalan" },
           { id: "b", text: "Tertinggal tanda koma bertitik `;` pada hujung penyataan Java", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "c", text: "Menggunakan formula tambah dan bukannya tolak tetapi atur cara tetap tamat dengan lancar", misconception: "mc-f4-1a-logic-vs-runtime" },
           { id: "d", text: "Menulis komen penerangan menggunakan tanda `//` di sebelah kod" },
@@ -1557,7 +1566,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.2.4-q02",
         kind: "input",
         skill: "trace",
-        prompt: "Berdasarkan algoritma yang sama, apakah nilai akhir `z` selepas baris 5 dilaksanakan?",
+        prompt: "Jejak algoritma di bawah. Apakah nilai akhir `z` selepas baris 5 dilaksanakan?",
         code: "1. Mula\n2. Input z = 75\n3. z = z / 5\n4. z = z * 6\n5. z = z * 0.30 + z\n6. PAPAR z\n7. Tamat",
         accept: ["117", "117.0"],
         inputMode: "numeric",
@@ -1642,7 +1651,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berdasarkan gelung yang sama pada soalan tadi, berapakah nilai pemboleh ubah pembilang `i` pada saat syarat `i <= 3` dinilai sebagai Palsu untuk keluar daripada gelung?",
+          "Jejak gelung di bawah. Berapakah nilai pemboleh ubah pembilang `i` pada saat syarat `i <= 3` dinilai sebagai Palsu untuk keluar daripada gelung?",
         code: "1. Mula\n2. i = 1\n3. SELAGI i <= 3 MULA_SELAGI\n4.   PAPAR i\n5.   i = i + 1\n6. TAMAT_SELAGI\n7. Tamat",
         accept: ["4"],
         inputMode: "numeric",
@@ -1759,7 +1768,7 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Output algoritma",
         traps: [
           { answer: "1531", misconception: "mc-f4-1a-datatype-mismatch" },
-          { answer: "16", misconception: "mc-f4-1a-trace-old-value" },
+          { answer: "16", misconception: "mc-f4-1a-wrong-operator" },
         ],
         explanation:
           "Dengan input integer `x = 15` dan `y = 31`, baris 4 menghitung `15 + 31 = 46`, dan baris 5 memaparkan `46`.",
@@ -1841,7 +1850,7 @@ export const checkpoints: Checkpoint[] = [
         inputMode: "numeric",
         placeholder: "Nilai hasil",
         traps: [
-          { answer: "10", misconception: "mc-f4-1a-operator-precedence" },
+          { answer: "10", misconception: "mc-f4-1a-wrong-operator" },
           { answer: "6", misconception: "mc-f4-1a-loop-off-by-one" },
           { answer: "4", misconception: "mc-f4-1a-selection-vs-loop" },
         ],
@@ -1871,7 +1880,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pemboleh ubah `z` berubah daripada `100` (baris 2) → `50` (baris 3) → `200` (baris 4) → `250` (baris 5), dan penyataan `PAPAR z` hanya dipanggil pada baris 6. Nilai manakah yang menjadi output algoritma?",
         options: [
-          { id: "a", text: "250 sahaja, kerana output bergantung pada nilai terkini pemboleh ubah sewaktu penyataan PAPAR dipanggil" },
+          { id: "a", text: "250 sahaja, iaitu nilai `z` semasa `PAPAR z` dilaksanakan" },
           { id: "b", text: "Kesemua nilai 100, 50, 200 dan 250 dipaparkan serentak", misconception: "mc-f4-1a-ipo-confused" },
           { id: "c", text: "100 sahaja, kerana nilai pertama tidak boleh ditindih", misconception: "mc-f4-1a-trace-old-value" },
           { id: "d", text: "Tiada sebarang output kerana z telah diubah lebih daripada sekali" },
@@ -1886,10 +1895,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Bagaimanakah kesahihan dan ketepatan output sesuatu algoritma disahkan semasa pengujian?",
         options: [
-          { id: "a", text: "Dengan membandingkan Output Diperoleh daripada algoritma terhadap Output Dijangka yang dihitung secara manual bagi beberapa input uji" },
-          { id: "b", text: "Dengan menguji satu input sahaja iaitu sifar dan mengabaikan input lain" },
-          { id: "c", text: "Dengan mengira bilangan perkataan di dalam pseudokod" },
-          { id: "d", text: "Dengan memastikan tiada simbol kurungan digunakan dalam formula" },
+          { id: "a", text: "Dengan membandingkan Output Diperoleh dengan Output Dijangka bagi beberapa input uji" },
+          { id: "b", text: "Dengan menguji satu input sahaja, iaitu sifar, dan mengabaikan semua input yang lain" },
+          { id: "c", text: "Dengan mengira bilangan baris dan perkataan di dalam pseudokod algoritma" },
+          { id: "d", text: "Dengan memastikan tiada simbol kurungan digunakan dalam mana-mana formula" },
         ],
         answer: "a",
         explanation:
@@ -1934,14 +1943,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sebuah algoritma diuji dengan input `x = 0` dan `y = 0` untuk mencari hasil darab `x * y`, tetapi pengatur cara tersilap menulis `x + y`. Output Diperoleh (`0`) kebetulan sama dengan Output Dijangka (`0`). Apakah pengajaran penting daripada kes ini?",
         options: [
-          { id: "a", text: "Pengujian mesti diulang dengan beberapa pasangan input uji yang berbeza (contohnya x = 4, y = 5) untuk mengesahkan algoritma benar-benar bebas ralat" },
+          { id: "a", text: "Pengujian perlu diulang dengan beberapa pasangan input uji yang berbeza" },
           { id: "b", text: "Satu ujian yang berjaya sudah memadai untuk membuktikan algoritma sempurna 100%" },
           { id: "c", text: "Nilai sifar tidak dibenarkan dalam mana-mana jadual surihan" },
           { id: "d", text: "Operasi tambah dan darab mempunyai fungsi yang sama dalam algoritma" },
         ],
         answer: "a",
         explanation:
-          "Buku teks menegaskan bahawa walaupun Output Diperoleh menyamai Output Dijangka bagi satu input, langkah pengujian perlu diulangi dengan beberapa input uji berbeza bagi mengelakkan kebetulan palsu.",
+          "Buku teks menegaskan bahawa walaupun Output Diperoleh menyamai Output Dijangka bagi satu input, langkah pengujian perlu diulangi dengan beberapa input uji berbeza bagi mengelakkan kebetulan palsu. Contohnya, dengan `x = 4` dan `y = 5`, Output Dijangka `20` tetapi Output Diperoleh `9`, lalu ralat itu terdedah.",
       },
     ],
   },
@@ -2078,7 +2087,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah buku teks menyatakan bahawa sesuatu algoritma bersifat 'universal'?",
         options: [
-          { id: "a", text: "Simbol dan perkataan algoritma tidak bersandarkan mana-mana satu bahasa pengaturcaraan dan boleh diterjemahkan ke Java, Visual Basic, Python atau C#" },
+          { id: "a", text: "Ia tidak bersandarkan satu bahasa dan boleh diterjemahkan ke Java, Python atau C#" },
           { id: "b", text: "Algoritma boleh terus dijalankan oleh CPU tanpa perlu diterjemahkan ke kod komputer", misconception: "mc-f4-1a-syntax-in-algorithm" },
           { id: "c", text: "Semua bahasa pengaturcaraan di dunia wajib menggunakan sintaks koma bertitik yang sama", misconception: "mc-f4-1a-java-syntax-literal" },
           { id: "d", text: "Algoritma hanya boleh ditulis dalam bahasa Inggeris sahaja" },
@@ -2147,11 +2156,11 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "    String x;" },
           { id: "s4", text: "    x = \"Hello Malaysia\";" },
           { id: "s5", text: "    System.out.println(x);" },
-          { id: "s6", text: "  } // tamat kaedah main dan kelas }" },
+          { id: "s6", text: "  } } // tamat kaedah main dan kelas" },
         ],
         misconception: "mc-f4-1a-java-syntax-literal",
         explanation:
-          "Rajah 1.2 menunjukkan struktur asas kelas Java `HelloMalaysia`, kaedah `main`, pengisytiharan `String x;`, umpukan `x = \"Hello Malaysia\";`, dan paparan `System.out.println(x);`.",
+          "Rajah 1.2 menunjukkan struktur asas kelas Java `HelloMalaysia`, kaedah `main`, pengisytiharan `String x;`, umpukan `x = \"Hello Malaysia\";`, paparan `System.out.println(x);`, dan dua pendakap `} }` yang menutup kaedah `main` serta kelas.",
       },
     ],
   },
@@ -2238,9 +2247,13 @@ export const checkpoints: Checkpoint[] = [
           { id: "s8", text: "purata = jumlah / 5" },
           { id: "s9", text: "PAPAR purata DAN TAMAT" },
         ],
+        altOrders: [
+          ["s1", "s2", "s3", "s6", "s4", "s5", "s7", "s8", "s9"],
+          ["s1", "s2", "s3", "s4", "s6", "s5", "s7", "s8", "s9"],
+        ],
         misconception: "mc-f4-1a-selection-vs-loop",
         explanation:
-          "Pemboleh ubah `jumlah` dan `bil` dimulakan dengan 0 sebelum gelung `SELAGI bil < 5`; selepas gelung selesai 5 pusingan, `purata = jumlah / 5` dikira dan dipaparkan.",
+          "Pemboleh ubah `jumlah` dan `bil` dimulakan dengan 0 sebelum gelung `SELAGI bil < 5`. Di dalam gelung, `INPUT nombor` mesti mendahului `jumlah = jumlah + nombor`, manakala `bil = bil + 1` boleh diletakkan di mana-mana dalam badan gelung kerana `bil` hanya diuji pada syarat SELAGI. Selepas 5 pusingan, `purata = jumlah / 5` dikira dan dipaparkan.",
       },
       {
         id: "f4-1.2-b04",
@@ -2363,7 +2376,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa menyemak kecekapan algoritma, anda mendapati syarat dalam struktur kawalan pilihan `JIKA` sentiasa menghasilkan keputusan 'Benar' sahaja sepanjang masa bagi apa-apa input sekalipun. Apakah pembaikan yang disarankan oleh buku teks?",
         options: [
-          { id: "a", text: "Buang cabang pilihan yang tidak pernah dicapai dan ubah struktur tersebut kepada struktur kawalan urutan yang lebih ringkas dan efisien" },
+          { id: "a", text: "Buang cabang yang tidak pernah dicapai dan tukar kepada struktur kawalan urutan" },
           { id: "b", text: "Tambah lima lagi blok JIKA_TIDAK secara bertindih supaya kod menjadi lebih panjang" },
           { id: "c", text: "Tukar struktur pilihan tersebut kepada gelung SELAGI supaya berulang tanpa henti", misconception: "mc-f4-1a-selection-vs-loop" },
           { id: "d", text: "Biarkan penyataan yang tidak digunakan kerana ia mempercepat pelaksanaan CPU" },
@@ -2545,7 +2558,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Mengapakah seorang pengatur cara perlu memilih jenis data yang bersesuaian apabila membangunkan sistem maklumat yang besar?",
         options: [
-          { id: "a", text: "Untuk mengelakkan pembaziran ruang ingatan komputer serta memastikan nilai data disimpan mengikut saiz yang diperlukan tanpa ralat" },
+          { id: "a", text: "Untuk menjimatkan ruang ingatan dan memastikan setiap nilai muat dalam saiz yang sesuai" },
           { id: "b", text: "Supaya semua pemboleh ubah menggunakan kapasiti maksimum 8 bait tanpa mengira nilainya", misconception: "mc-f4-1a-datatype-memory" },
           { id: "c", text: "Kerana sistem operasi hanya membenarkan satu jenis data sahaja dalam satu atur cara" },
           { id: "d", text: "Supaya pemboleh ubah kekal disimpan di dalam RAM walaupun komputer dimatikan" },
@@ -2560,7 +2573,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Apakah anggaran kapasiti ingatan komputer yang dinyatakan dalam Jadual 1.6 bagi jenis data `String`?",
         options: [
-          { id: "a", text: "Melebihi 10 bait (>10 bait), dengan panjang aksara bermula dari 0 hingga tiada had tetap" },
+          { id: "a", text: "Melebihi 10 bait (>10 bait)" },
           { id: "b", text: "Tepat 2 bait sahaja bagi apa-apa panjang ayat", misconception: "mc-f4-1a-datatype-memory" },
           { id: "c", text: "Tepat 1 bit sahaja", misconception: "mc-f4-1a-datatype-memory" },
           { id: "d", text: "Tepat 4 bait sama seperti int", misconception: "mc-f4-1a-datatype-memory" },
@@ -2591,10 +2604,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah perbezaan utama antara takrifan **Data Primitif** dengan **Data Bukan Primitif**?",
         options: [
-          { id: "a", text: "Data primitif ialah nilai dalam bentuk paling asas (tidak berstruktur), manakala data bukan primitif terdiri daripada gabungan beberapa nilai asas (berstruktur)" },
+          { id: "a", text: "Data primitif ialah nilai asas tidak berstruktur, manakala data bukan primitif gabungan nilai asas" },
           { id: "b", text: "Data primitif hanya untuk teks panjang, manakala data bukan primitif hanya untuk nilai benar/palsu", misconception: "mc-f4-1a-primitive-vs-nonprimitive" },
-          { id: "c", text: "Data primitif tidak menggunakan sebarang ruang ingatan komputer" },
-          { id: "d", text: "Data bukan primitif tidak perlu diisytiharkan dalam Java", misconception: "mc-f4-1a-java-syntax-literal" },
+          { id: "c", text: "Data primitif tidak menggunakan sebarang ruang ingatan komputer semasa atur cara dijalankan" },
+          { id: "d", text: "Data bukan primitif tidak perlu diisytiharkan sebelum digunakan dalam atur cara Java", misconception: "mc-f4-1a-java-syntax-literal" },
         ],
         answer: "a",
         explanation:
@@ -2733,14 +2746,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah nombor telefon bimbit seperti `\"012-3456789\"` atau `\"0198765432\"` lebih sesuai disimpan menggunakan jenis data `String` dan bukannya `int`?",
         options: [
-          { id: "a", text: "Kerana nombor telefon bermula dengan digit sifar `0`, mungkin mengandungi tanda sengkang `-`, dan tidak digunakan dalam operasi pengiraan aritmetik" },
-          { id: "b", text: "Kerana jenis data `String` hanya memerlukan 1 bit ruang ingatan", misconception: "mc-f4-1a-datatype-memory" },
-          { id: "c", text: "Kerana jenis data `int` hanya boleh menyimpan huruf abjad sahaja", misconception: "mc-f4-1a-datatype-mismatch" },
+          { id: "a", text: "Kerana sifar di hadapan dan tanda `-` perlu dikekalkan, dan nombor itu tidak dikira" },
+          { id: "b", text: "Kerana jenis data `String` hanya memerlukan 1 bit ruang ingatan bagi setiap nombor", misconception: "mc-f4-1a-datatype-memory" },
+          { id: "c", text: "Kerana jenis data `int` hanya boleh menyimpan huruf abjad dan bukan digit", misconception: "mc-f4-1a-datatype-mismatch" },
           { id: "d", text: "Kerana nombor telefon perlu didarabkan dengan nilai Pi dalam setiap atur cara" },
         ],
         answer: "a",
         explanation:
-          "Jika disimpan sebagai `int`, sifar pendulu (`0`) akan hilang, aksara `-` menyebabkan ralat sintaks, dan nombor 10–11 digit boleh melebihi had maksimum `int`.",
+          "Jika disimpan sebagai `int`, sifar di hadapan hilang (input `0198765432` dibaca sebagai `198765432`). Tanda `-` pula dianggap operator tolak jika ditulis dalam kod (`012-3456789` menjadi satu operasi tolak), atau mencetuskan ralat masa larian `InputMismatchException` jika dibaca dengan `nextInt()`. Nombor telefon juga tidak digunakan dalam pengiraan aritmetik, maka `String` lebih sesuai.",
       },
       {
         id: "f4-1.3.2-q07",
@@ -2749,10 +2762,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Anda diminta membangunkan atur cara pembahagian dua nombor (contohnya `7` dibahagi `2` menghasilkan `3.5`). Jenis data manakah paling sesuai untuk menyimpan hasil pembahagian tersebut?",
         options: [
-          { id: "a", text: "double atau float" },
-          { id: "b", text: "int", misconception: "mc-f4-1a-int-division" },
-          { id: "c", text: "char", misconception: "mc-f4-1a-datatype-mismatch" },
-          { id: "d", text: "boolean", misconception: "mc-f4-1a-datatype-mismatch" },
+          { id: "a", text: "`double` atau `float`" },
+          { id: "b", text: "`int`, kerana `7` dan `2` ialah integer", misconception: "mc-f4-1a-int-division" },
+          { id: "c", text: "`String`, kerana `3.5` mengandungi tanda titik", misconception: "mc-f4-1a-datatype-mismatch" },
+          { id: "d", text: "`boolean`", misconception: "mc-f4-1a-datatype-mismatch" },
         ],
         answer: "a",
         explanation:
@@ -2779,14 +2792,14 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah perbezaan sintaks penulisan nilai antara jenis data `char` dengan `String` dalam Java?",
         options: [
-          { id: "a", text: "`char` menyimpan satu aksara dalam tanda petik tunggal (`'A'`), manakala `String` menyimpan sifar atau lebih aksara dalam tanda petik berkembar (`\"A\"`)" },
+          { id: "a", text: "`char` menggunakan petik tunggal (`'A'`), manakala `String` menggunakan petik berkembar (`\"A\"`)" },
           { id: "b", text: "`char` menggunakan tanda petik berkembar, manakala `String` menggunakan tanda petik tunggal", misconception: "mc-f4-1a-java-syntax-literal" },
           { id: "c", text: "`char` ditulis dengan huruf besar `Char`, manakala `String` ditulis dengan huruf kecil `string`", misconception: "mc-f4-1a-java-syntax-literal" },
           { id: "d", text: "Tiada sebarang perbezaan tanda petik antara `char` dan `String`", misconception: "mc-f4-1a-datatype-mismatch" },
         ],
         answer: "a",
         explanation:
-          "Java membezakan tanda petik dengan tegas: petik tunggal `' '` adalah khusus untuk satu aksara `char`, manakala petik berkembar `\" \"` adalah untuk objek `String`.",
+          "Java membezakan tanda petik dengan tegas: petik tunggal `' '` adalah khusus untuk satu aksara `char`, manakala petik berkembar `\" \"` adalah untuk objek `String` yang menyimpan sifar atau lebih aksara.",
       },
       {
         id: "f4-1.3.2-q10",
@@ -2845,7 +2858,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt:
           "Teliti kod Java di bawah (berdasarkan Rajah 1.21 dan Latihan Formatif 1.3). Kelaskan setiap pemboleh ubah kepada Sejagat atau Setempat.",
-        code: "public class RekodSekolah {\n    static int kodSekolah = 105;\n    double kadarYuran = 50.0;\n    public static void main(String[] args) {\n        int bilMurid = 35;\n        String namaKelas = \"4 Sains\";\n    }\n}",
+        code: "public class RekodSekolah {\n    static int kodSekolah = 105;\n    static double kadarYuran = 50.0;\n    public static void main(String[] args) {\n        int bilMurid = 35;\n        String namaKelas = \"4 Sains\";\n    }\n}",
         buckets: [
           { id: "global", label: "Pemboleh Ubah Sejagat" },
           { id: "local", label: "Pemboleh Ubah Setempat" },
@@ -2958,7 +2971,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang berlaku jika dua fungsi berbeza (contohnya `kiraLuas()` dan `kiraPerimeter()`) masing-masing mengisytiharkan pemboleh ubah setempat bernama `hasil`?",
         options: [
-          { id: "a", text: "Tiada sebarang masalah atau konflik berlaku kerana skop setiap pemboleh ubah setempat terasing di dalam fungsinya sendiri" },
+          { id: "a", text: "Tiada konflik kerana skop setiap pemboleh ubah setempat terasing dalam fungsinya" },
           { id: "b", text: "Berlaku ralat sintaks kerana nama pemboleh ubah tidak boleh berulang di mana-mana fungsi", misconception: "mc-f4-1a-scope-global-local" },
           { id: "c", text: "Nilai `hasil` dalam `kiraLuas()` akan menindih nilai `hasil` dalam `kiraPerimeter()`", misconception: "mc-f4-1a-scope-global-local" },
           { id: "d", text: "Kedua-dua pemboleh ubah automatik bertukar menjadi pemalar sejagat" },
@@ -2989,10 +3002,10 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Mengapakah kod Java di bawah gagal dikompil pada baris `System.out.println(n);`?",
         code: "public class ContohSkop {\n    public static void kira() {\n        int n = 90;\n    }\n    public static void main(String[] args) {\n        System.out.println(n);\n    }\n}",
         options: [
-          { id: "a", text: "Kerana `n` ialah pemboleh ubah setempat di dalam fungsi `kira()` dan tidak boleh diakses dari luar fungsi tersebut iaitu di dalam `main()`" },
-          { id: "b", text: "Kerana nilai `90` melebihi had maksimum jenis data `int`", misconception: "mc-f4-1a-datatype-memory" },
+          { id: "a", text: "Kerana `n` ialah pemboleh ubah setempat `kira()` dan tidak wujud dalam `main()`" },
+          { id: "b", text: "Kerana nilai `90` melebihi had maksimum yang boleh disimpan oleh jenis data `int`", misconception: "mc-f4-1a-datatype-memory" },
           { id: "c", text: "Kerana fungsi `main()` tidak membenarkan penggunaan `System.out.println`", misconception: "mc-f4-1a-scanner-io" },
-          { id: "d", text: "Kerana nama pemboleh ubah satu huruf tidak dibenarkan dalam Java", misconception: "mc-f4-1a-java-syntax-literal" },
+          { id: "d", text: "Kerana nama pemboleh ubah yang hanya satu huruf seperti `n` tidak dibenarkan", misconception: "mc-f4-1a-java-syntax-literal" },
         ],
         answer: "a",
         explanation:
@@ -3068,6 +3081,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.3.4-q04",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt:
           "Lengkapkan penetapan nilai aksara tunggal `L` (mewakili jantina Lelaki dalam Kerja Individu 16) kepada pemboleh ubah `char jantina`.",
@@ -3140,7 +3154,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Pengkompil Java memaparkan ralat sintaks kerana nilai pemalar `final` tidak boleh diubah selepas ditetapkan.",
+            text: "Ralat sintaks kerana nilai pemalar `final` tidak boleh diubah.",
           },
           {
             id: "b",
@@ -3208,9 +3222,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "double lilitan = 2 * PI * jejari;" },
           { id: "s4", text: "System.out.println(\"Lilitan: \" + lilitan);" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4"]],
         misconception: "mc-f4-1a-final-constant",
         explanation:
-          "Pemalar `PI` dan pemboleh ubah `jejari` diisytiharkan serta diberi nilai awal dahulu sebelum digunakan dalam formula `2 * PI * jejari`.",
+          "Pemalar `PI` dan pemboleh ubah `jejari` diisytiharkan serta diberi nilai awal dahulu (dalam mana-mana tertib) sebelum digunakan dalam formula `2 * PI * jejari`.",
       },
     ],
   },
@@ -3282,39 +3297,39 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berhati-hati dengan pembahagian integer dalam Java! Apakah nilai `luas` yang dicetak apabila `(1 / 2)` ditulis menggunakan dua literal integer?",
+          "Berhati-hati dengan pembahagian integer dalam Java! Apakah output tepat yang dicetak apabila `(1 / 2)` ditulis menggunakan dua literal integer?",
         code: "int tapak = 6;\nint tinggi = 4;\ndouble luas = (1 / 2) * tapak * tinggi;\nSystem.out.println(luas);",
-        accept: ["0.0", "0"],
+        accept: ["0.0"],
         placeholder: "Masukkan output...",
         traps: [
           { answer: "12.0", misconception: "mc-f4-1a-int-division" },
           { answer: "12", misconception: "mc-f4-1a-int-division" },
         ],
         explanation:
-          "Dalam Java, `1 / 2` ialah pembahagian dua integer yang menghasilkan `0` (bahagian perpuluhan dipangkas sebelum didarab). Sebab itulah Contoh 21 buku teks menulis `(1.0 / 2)` supaya hasilnya `12.0`!",
+          "Dalam Java, `1 / 2` ialah pembahagian dua integer yang menghasilkan `0` (bahagian perpuluhan dipangkas sebelum didarab), maka `luas` bernilai sifar. Oleh sebab `luas` bertipe `double`, `println` mencetak `0.0`. Sebab itulah Contoh 21 buku teks menulis `(1.0 / 2)` supaya hasilnya `12.0`!",
       },
       {
         id: "f4-1.3.5-q05",
         kind: "input",
         skill: "trace",
         prompt:
-          "Apakah nilai `purata` yang dicetak oleh segmen kod pengiraan markah berikut?",
+          "Apakah output tepat yang dicetak oleh segmen kod pengiraan markah berikut?",
         code: "int m1 = 75, m2 = 85, m3 = 80;\ndouble purata = (m1 + m2 + m3) / 3.0;\nSystem.out.println(purata);",
         accept: ["80.0"],
-        placeholder: "Masukkan nilai purata...",
+        placeholder: "Masukkan output...",
         traps: [
           { answer: "240.0", misconception: "mc-f4-1a-operator-precedence" },
           { answer: "186.67", misconception: "mc-f4-1a-operator-precedence" },
         ],
         explanation:
-          "Kurungan memastikan ketiga-tiga markah dijumlahkan dahulu (`75 + 85 + 80 = 240`), kemudian dibahagikan dengan `3.0` menghasilkan `double` `80.0`.",
+          "Kurungan memastikan ketiga-tiga markah dijumlahkan dahulu (`75 + 85 + 80 = 240`), kemudian dibahagikan dengan `3.0` menghasilkan `double` `80.0`. Java mencetak nilai `double` dengan titik perpuluhan, maka outputnya `80.0` dan bukan `80`.",
       },
       {
         id: "f4-1.3.5-q06",
         kind: "input",
         skill: "trace",
         prompt:
-          "Jejak perubahan nilai `harga` selepas potongan baucar RM3.00 dan kiraan dua unit di bawah.",
+          "Jejak nilai `bayaran` selepas potongan baucar RM3.00 dan kiraan dua unit di bawah.",
         code: "int hargaSeunit = 18;\nint potongan = 3;\nint bayaran = 2 * (hargaSeunit - potongan);\nSystem.out.println(bayaran);",
         accept: ["30"],
         placeholder: "Masukkan jumlah bayaran...",
@@ -3398,7 +3413,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Tanpa kurungan mencetak `Hasil Tambah ialah: 1020` (cantuman rentetan), manakala dengan kurungan mencetak `Hasil Tambah ialah: 30`.",
+            text: "Tanpa kurungan mencetak `Hasil Tambah ialah: 1020`, dengan kurungan mencetak `Hasil Tambah ialah: 30`.",
           },
           {
             id: "b",
@@ -3412,8 +3427,8 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Tanpa kurungan mencetuskan ralat masa larian pembahagian sifar.",
-            misconception: "mc-f4-1a-logic-vs-runtime",
+            text: "Tanpa kurungan mencetak `Hasil Tambah ialah: 30`, dengan kurungan mencetak `Hasil Tambah ialah: 1020`.",
+            misconception: "mc-f4-1a-operator-precedence",
           },
         ],
         answer: "a",
@@ -3429,7 +3444,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kerana hasil bahagi dua nombor sering mengandungi bahagian pecahan/perpuluhan yang akan hilang (dipangkas) jika disimpan sebagai `int`.",
+            text: "Kerana bahagian perpuluhan hasil bahagi hilang jika disimpan sebagai `int`.",
           },
           {
             id: "b",
@@ -3449,7 +3464,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Jenis data nombor nyata `double` memelihara ketepatan titik perpuluhan bagi operasi pembahagian seperti `7.0 / 2 = 3.5`.",
+          "Hasil bahagi dua nombor sering mengandungi bahagian pecahan yang dipangkas jika disimpan sebagai `int`. Jenis data nombor nyata `double` memelihara ketepatan titik perpuluhan bagi operasi pembahagian seperti `7.0 / 2 = 3.5`.",
       },
     ],
   },
@@ -3561,7 +3576,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Jejak Contoh 21 buku teks (`luasSegiTiga`) apabila pengguna memasukkan `tapak = 6` dan `tinggi = 4`. Apakah nilai nombor `luas` yang dipaparkan?",
+          "Jejak Contoh 21 buku teks (`luasSegiTiga`) apabila pengguna memasukkan `tapak = 6` dan `tinggi = 4`. Apakah output tepat yang dicetak?",
         code: "int tapak = 6;\nint tinggi = 4;\ndouble luas = (1.0 / 2) * tapak * tinggi;\nSystem.out.println(luas);",
         accept: ["12.0"],
         placeholder: "Masukkan output luas...",
@@ -3570,7 +3585,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "24.0", misconception: "mc-f4-1a-operator-precedence" },
         ],
         explanation:
-          "`(1.0 / 2)` menilai kepada `0.5` (kerana `1.0` ialah nombor nyata), lalu `0.5 * 6 * 4 = 12.0`.",
+          "`(1.0 / 2)` menilai kepada `0.5` (kerana `1.0` ialah nombor nyata), lalu `0.5 * 6 * 4 = 12.0`. Oleh sebab `luas` bertipe `double`, Java mencetak `12.0`.",
       },
       {
         id: "f4-1.3.6-q07",
@@ -3581,7 +3596,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Atur cara `Scanner` membolehkan pengguna memasukkan pelbagai nilai baharu melalui papan kekunci semasa masa larian tanpa menyunting semula kod sumber.",
+            text: "Atur cara `Scanner` menerima nilai berbeza daripada pengguna setiap kali dijalankan.",
           },
           {
             id: "b",
@@ -3601,7 +3616,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "`Scanner` menjadikan atur cara interaktif kerana pengguna bebas memasukkan nilai berbeza setiap kali program dijalankan.",
+          "`Scanner` menjadikan atur cara interaktif kerana pengguna bebas memasukkan nilai berbeza melalui papan kekunci setiap kali program dijalankan, tanpa menyunting semula kod sumber.",
       },
       {
         id: "f4-1.3.6-q08",
@@ -3612,16 +3627,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Nama kelas pembina `Scanner` tertinggal selepas kata kunci `new` — sepatutnya ditulis `Scanner input = new Scanner(System.in);`.",
+            text: "Nama kelas `Scanner` tertinggal selepas kata kunci `new`.",
           },
           {
             id: "b",
-            text: "`System.in` perlu digantikan dengan `System.out`.",
+            text: "`System.in` perlu digantikan dengan `System.out` kerana objek ini memaparkan input.",
             misconception: "mc-f4-1a-scanner-io",
           },
           {
             id: "c",
-            text: "Kata kunci `new` tidak wujud dalam bahasa pengaturcaraan Java.",
+            text: "Kata kunci `new` tidak wujud dalam Java; objek dicipta tanpa sebarang kata kunci.",
             misconception: "mc-f4-1a-java-syntax-literal",
           },
           {
@@ -3632,7 +3647,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Penciptaan objek `Scanner` wajib menyebut pembina kelas selepas `new`, iaitu `new Scanner(System.in);`.",
+          "Penciptaan objek `Scanner` wajib menyebut pembina kelas selepas `new`, iaitu `Scanner input = new Scanner(System.in);`.",
       },
       {
         id: "f4-1.3.6-q09",
@@ -3643,7 +3658,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`println` menggerakkan kursor ke baris baharu selepas mencetak teks, manakala `print` mengekalkan kursor pada baris yang sama.",
+            text: "`println` berpindah ke baris baharu selepas mencetak; `print` kekal pada baris sama.",
           },
           {
             id: "b",
@@ -3679,9 +3694,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "    double lebar = input.nextDouble();" },
           { id: "s6", text: "    System.out.println(\"Luas bilik: \" + (panjang * lebar)); } }" },
         ],
+        altOrders: [["s1", "s2", "s3", "s5", "s4", "s6"]],
         misconception: "mc-f4-1a-scanner-io",
         explanation:
-          "Import `java.util.Scanner` di bahagian paling atas, cipta objek `Scanner(System.in)` di dalam `main`, baca `panjang` dan `lebar`, kemudian cetak hasil darabnya.",
+          "Import `java.util.Scanner` di bahagian paling atas, cipta objek `Scanner(System.in)` di dalam `main`, baca `panjang` dan `lebar` (dalam mana-mana tertib, kerana tiada gesaan dan hasil darab tidak berubah), kemudian cetak hasil darabnya.",
       },
       {
         id: "f4-1.3.6-q11",
@@ -3697,9 +3713,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "int umur = input.nextInt();" },
           { id: "s6", text: "System.out.println(\"Nama : \" + nama + \", Umur : \" + umur);" },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5", "s6"]],
         misconception: "mc-f4-1a-scanner-io",
         explanation:
-          "Objek `Scanner` dicipta dahulu, kemudian setiap gesaan dipaparkan sebelum membaca `String` (`input.next()`) dan `int` (`input.nextInt()`), diikuti cetakan ringkasan output.",
+          "Objek `Scanner` mesti dicipta sebelum bacaan pertama (sama ada sebelum atau selepas gesaan pertama). Setiap gesaan dipaparkan sebelum membaca `String` (`input.next()`) dan `int` (`input.nextInt()`), diikuti cetakan ringkasan output.",
       },
     ],
   },
@@ -3723,11 +3740,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Kelaskan setiap pengisytiharan atau ciri Java berikut mengikut kategori yang tepat.",
+          "Kelaskan setiap pengisytiharan Java berikut sebagai pemboleh ubah jenis data primitif, pemboleh ubah jenis data bukan primitif, atau pemalar (`final`).",
         buckets: [
-          { id: "prim", label: "Jenis Data Primitif" },
-          { id: "nonprim", label: "Jenis Data Bukan Primitif" },
-          { id: "const", label: "Pemalar (Constant)" },
+          { id: "prim", label: "Pemboleh Ubah Jenis Data Primitif" },
+          { id: "nonprim", label: "Pemboleh Ubah Jenis Data Bukan Primitif" },
+          { id: "const", label: "Pemalar (final)" },
         ],
         cards: [
           {
@@ -3756,7 +3773,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "`int`, `char`, dan `boolean` ialah jenis data primitif; `String` ialah jenis data bukan primitif; pengisytiharan dengan `final` pula menghasilkan pemalar.",
+          "`markah`, `gred` dan `hadir` ialah pemboleh ubah jenis data primitif (`int`, `char`, `boolean`); `emel` ialah pemboleh ubah jenis data bukan primitif (`String`); `KADAR_DISKAUN` diisytiharkan dengan `final`, maka ia pemalar dan bukan lagi pemboleh ubah.",
       },
       {
         id: "f4-1.3-b02",
@@ -3764,7 +3781,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         prompt:
           "Sebuah kelas Java mengisytiharkan `int a, b;` dan `double c;`. Berdasarkan Jadual 1.6 buku teks (`int` = 4 bait, `double` = 8 bait), berapakah jumlah keseluruhan ruang ingatan dalam unit **bait** yang diperuntukkan bagi ketiga-tiga pemboleh ubah itu?",
-        accept: ["16"],
+        accept: ["16", "16bait"],
         placeholder: "Jumlah bait...",
         traps: [
           { answer: "12", misconception: "mc-f4-1a-datatype-memory" },
@@ -3871,9 +3888,13 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "    double hargaBarang = input.nextDouble();" },
           { id: "s6", text: "    System.out.println(\"Harga bersih RM: \" + (hargaBarang - BAUCAR)); } }" },
         ],
+        altOrders: [
+          ["s1", "s2", "s4", "s3", "s5", "s6"],
+          ["s1", "s2", "s4", "s5", "s3", "s6"],
+        ],
         misconception: "mc-f4-1a-scanner-io",
         explanation:
-          "Pustaka `Scanner` diimport, pemalar `final double BAUCAR = 3.00;` dan objek `Scanner` disediakan, input `double` dibaca, lalu baki bayaran dicetak.",
+          "Pustaka `Scanner` diimport, pemalar `final double BAUCAR = 3.00;` dan objek `Scanner` disediakan, input `double` dibaca, lalu baki bayaran dicetak. Pengisytiharan `BAUCAR` boleh diletakkan di mana-mana dalam `main` asalkan sebelum baris cetakan yang menggunakannya.",
       },
       {
         id: "f4-1.3-b08",
@@ -3889,7 +3910,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "d"],
         explanation:
-          "Pilihan C mempunyai dua ralat sintaks Java: `string` ditulis huruf kecil (sepatutnya `String`) dan rentetan menggunakan petik tunggal (sepatutnya petik berkembar `\"Aisyah\"`).",
+          "Pengisytiharan `string namaMurid = 'Aisyah';` mempunyai dua ralat sintaks Java: `string` ditulis huruf kecil (sepatutnya `String`) dan rentetan menggunakan petik tunggal (sepatutnya petik berkembar `\"Aisyah\"`). Tiga pengisytiharan lain sah: pemalar `final int`, literal `48.5f` berakhiran `f` bagi `float`, dan literal `true` huruf kecil bagi `boolean`.",
       },
       {
         id: "f4-1.3-b09",
@@ -3916,7 +3937,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Atur cara terhenti dengan ralat masa larian `InputMismatchException` kerana input teks tidak sepadan dengan jenis data `int`.",
+            text: "Atur cara terhenti dengan ralat masa larian `InputMismatchException`.",
           },
           {
             id: "b",
@@ -3936,7 +3957,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "`nextInt()` hanya menerima jujukan digit integer yang sah; input huruf mencetuskan `java.util.InputMismatchException` semasa masa larian.",
+          "`nextInt()` hanya menerima jujukan digit integer yang sah; input huruf tidak sepadan dengan jenis data `int`, lalu mencetuskan `java.util.InputMismatchException` semasa masa larian.",
       },
       {
         id: "f4-1.3-b11",

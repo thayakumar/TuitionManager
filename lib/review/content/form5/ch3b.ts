@@ -29,6 +29,8 @@ export const misconceptions: Record<string, string> = {
     "Menulis pernyataan SQL UPDATE tanpa klausa WHERE sehingga semua rekod dalam jadual dikemas kini serentak, atau tersilap sintaks pasangan medan dan nilai dalam INSERT INTO.",
   "mc-f5-3b-session-start-missing":
     "Membaca atau menetapkan pemboleh ubah sesi $_SESSION tanpa memanggil fungsi session_start() terlebih dahulu pada bahagian permulaan atur cara PHP.",
+  "mc-f5-3b-input-type":
+    "Keliru antara nilai atribut type pada elemen <input>: password (aksara yang ditaip disembunyikan dengan simbol), text (aksara dipaparkan seperti biasa) dan hidden (medan tidak dipaparkan langsung tetapi nilainya tetap dihantar bersama borang).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -215,7 +217,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Paparan laman web menentukan cara pengguna berinteraksi, memasukkan input, serta tahap capaian pengguna terhadap maklumat dalam sistem",
+            text: "Laman web menentukan cara pengguna berinteraksi, memasukkan input dan mencapai maklumat dalam sistem",
           },
           {
             id: "b",
@@ -244,7 +246,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kesemua pemprosesan dilakukan di sebelah pelayan, maka isu skrip tidak disokong atau disekat oleh pelayar tidak timbul",
+            text: "Semua pemprosesan berlaku di pelayan, jadi skrip tidak bergantung pada sokongan atau sekatan pelayar pengguna",
           },
           {
             id: "b",
@@ -274,7 +276,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Untuk menyokong proses pengesahan data di sebelah klien (respons segera) dan di sebelah pelayan demi keselamatan laman web",
+            text: "Pengesahan data di klien memberi respons segera, manakala pengesahan di pelayan menjamin keselamatan",
           },
           {
             id: "b",
@@ -288,7 +290,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Untuk mengelakkan penggunaan sebarang borang (form) pada laman web",
+            text: "Supaya borang tidak perlu digunakan langsung kerana data dihantar terus melalui pautan pada laman web",
           },
         ],
         answer: "a",
@@ -304,7 +306,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Pelayan web melaksanakan kod PHP tersebut terlebih dahulu dan menghantar keputusannya kepada pelayar dalam bentuk HTML",
+            text: "Pelayan web melaksanakan kod PHP itu dan menghantar hasilnya kepada pelayar dalam bentuk HTML",
           },
           {
             id: "b",
@@ -333,11 +335,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Proses klien dan pelayan boleh berlaku pada sistem komputer yang berbeza melalui rangkaian atau pada satu komputer yang sama (seperti localhost)",
+            text: "Klien dan pelayan boleh berada pada komputer berbeza dalam rangkaian atau pada komputer yang sama (`localhost`)",
           },
           {
             id: "b",
-            text: "Proses klien dan pelayan wajib menggunakan dua komputer fizikal yang berada di negara berbeza",
+            text: "Proses klien dan pelayan wajib dijalankan pada dua komputer fizikal berbeza yang disambungkan melalui Internet",
           },
           {
             id: "c",
@@ -481,7 +483,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`w+` membuka fail untuk dibaca/ditulis dan memadamkan kandungan asal (penunjuk di awal fail), manakala `a+` memelihara kandungan asal dengan penunjuk di penghujung fail",
+            text: "`w+` memadamkan kandungan asal fail, manakala `a+` mengekalkannya dan menulis di penghujung fail",
           },
           {
             id: "b",
@@ -495,7 +497,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "`w+` tidak akan mencipta fail baharu jika fail belum wujud, manakala `r` mencipta fail baharu secara automatik",
+            text: "`w+` dan `a+` sama sahaja, kerana kedua-duanya memadamkan kandungan asal sebelum menulis data baharu",
             misconception: "mc-f5-3b-fopen-mode-overwrite",
           },
         ],
@@ -512,7 +514,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Setelah butang hantar diklik, data borang akan dihantar dan diproses semula oleh halaman atau fail PHP yang sama",
+            text: "Data borang dihantar semula kepada fail PHP yang sama dan diproses olehnya apabila butang hantar diklik",
           },
           {
             id: "b",
@@ -587,15 +589,18 @@ export const checkpoints: Checkpoint[] = [
         steps: [
           { id: "s1", text: 'if (isset($_POST["Submit"])) {' },
           { id: "s2", text: '  $f = fopen("LogMasuk.txt", "a");' },
-          { id: "s3", text: "  $nama = $_POST['namapengguna'];" },
-          { id: "s4", text: "  $tarikh = date('d/m/Y h:i:s a', time());" },
+          { id: "s3", text: "  $nama = $_POST['namapengguna'];\n  $tarikh = date('d/m/Y h:i:s a', time());" },
           { id: "s5", text: '  $log = $nama . ":" . $tarikh . PHP_EOL;' },
           { id: "s6", text: "  fwrite($f, $log);" },
           { id: "s7", text: "  fclose($f); }" },
         ],
+        altOrders: [
+          ["s1", "s3", "s2", "s5", "s6", "s7"],
+          ["s1", "s3", "s5", "s2", "s6", "s7"],
+        ],
         misconception: "mc-f5-3b-file-handle-order",
         explanation:
-          "Selepas mengesahkan `isset($_POST[\"Submit\"])`, atur cara membuka fail dalam mod `\"a\"`, menyediakan `$nama`, `$tarikh`, dan gabungan `$log` dengan `PHP_EOL`, menulis `$log` menggunakan `fwrite()`, lalu menutup fail dengan `fclose()`.",
+          "Selepas mengesahkan `isset($_POST[\"Submit\"])`, atur cara menyediakan `$nama` dan `$tarikh`, menggabungkannya dalam `$log` dengan `PHP_EOL`, menulis `$log` menggunakan `fwrite()`, lalu menutup fail dengan `fclose()`. Fail dibuka dalam mod `\"a\"` dengan `fopen()` di dalam blok `if`, sama ada sebelum atau selepas `$nama`, `$tarikh` dan `$log` disediakan, asalkan sebelum `fwrite()`.",
       },
     ],
   },
@@ -621,7 +626,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jejak baris fail `Biodata.txt` di bawah. Apakah nilai yang disimpan di dalam `$medan[3]` selepas fungsi `explode(',', $baris)` dilaksanakan?",
         code: '$baris = "Khadijah,Malaysia,Siti Khadijah,4Bistari1,Perempuan,Kedah";\n$medan = explode(\',\', $baris);\necho $medan[3];',
-        accept: ["4Bistari1"],
+        accept: ["4Bistari1", "\"4Bistari1\"", "'4Bistari1'"],
         placeholder: "Nilai $medan[3]",
         traps: [
           { answer: "Siti Khadijah", misconception: "mc-f5-3b-explode-index" },
@@ -699,7 +704,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f5-3.2.3-q06",
         kind: "input",
-        skill: "trace",
+        skill: "recall",
         prompt:
           "Berdasarkan elemen input HTML bagi kata laluan dalam `LogMasuk.php` di bawah, apakah nilai atribut `type` yang menyebabkan aksara kata laluan dipaparkan sebagai simbol `*` atau titik tersembunyi?",
         code: '<input name="katalaluan" type="____" size="15">',
@@ -707,8 +712,8 @@ export const checkpoints: Checkpoint[] = [
         placeholder: "Nilai atribut type",
         traps: [
           { answer: "katalaluan", misconception: "mc-f5-3b-form-name-mismatch" },
-          { answer: "hidden", misconception: "mc-f5-3b-form-name-mismatch" },
-          { answer: "text", misconception: "mc-f5-3b-form-name-mismatch" },
+          { answer: "hidden", misconception: "mc-f5-3b-input-type" },
+          { answer: "text", misconception: "mc-f5-3b-input-type" },
         ],
         explanation:
           "Atribut `type=\"password\"` (atau `\"Password\"`) menyembunyikan aksara yang ditaip oleh pengguna dengan simbol `*` atau bulatan demi keselamatan di skrin.",
@@ -738,7 +743,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Apabila laman web memaparkan maklumat khusus milik pengguna yang log masuk sahaja seperti biodata murid atau rekod transaksi peribadi",
+            text: "Apabila laman memaparkan maklumat khusus milik pengguna yang log masuk, seperti biodatanya sendiri",
           },
           {
             id: "b",
@@ -767,7 +772,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`POST` menghantar data secara tersembunyi di dalam badan permintaan HTTP (sesuai untuk kata laluan), manakala `GET` memaparkan parameter data pada bar alamat URL",
+            text: "`POST` menghantar data tanpa memaparkannya pada URL, manakala `GET` memaparkan parameter data pada bar alamat URL",
           },
           {
             id: "b",
@@ -798,7 +803,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menamatkan gelung pembacaan fail serta-merta sebaik sahaja rekod pengguna yang sepadan telah ditemui dan dipaparkan",
+            text: "Menamatkan gelung serta-merta sebaik sahaja rekod pengguna yang sepadan ditemui",
           },
           {
             id: "b",
@@ -828,7 +833,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Meneruskan ulangan membaca baris demi baris selagi penunjuk fail BELUM sampai ke penghujung fail teks",
+            text: "Meneruskan ulangan membaca baris selagi penunjuk fail belum sampai ke penghujung fail",
           },
           {
             id: "b",
@@ -837,7 +842,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Memastikan fail teks dipadamkan sebaik sahaja penunjuk sampai ke penghujung fail",
+            text: "Memastikan fail teks dipadamkan secara automatik sebaik sahaja penunjuk sampai ke penghujung fail",
             misconception: "mc-f5-3b-fopen-mode-overwrite",
           },
           {
@@ -858,21 +863,21 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menentukan fail skrip pelayan (`Biodata.php`) yang akan menerima dan memproses data input borang apabila butang Masuk ditekan",
+            text: "Menentukan fail skrip pelayan yang menerima dan memproses data borang apabila butang Masuk ditekan",
           },
           {
             id: "b",
-            text: "Menamakan fail teks tempat kata laluan disimpan di dalam komputer pelayan",
+            text: "Menamakan fail teks tempat nama pengguna dan kata laluan disimpan di dalam komputer pelayan",
             misconception: "mc-f5-3b-form-name-mismatch",
           },
           {
             id: "c",
-            text: "Memuat turun kod sumber PHP `Biodata.php` ke komputer pelanggan",
+            text: "Memuat turun kod sumber PHP `Biodata.php` ke komputer pelanggan supaya dapat dijalankan oleh pelayar",
             misconception: "mc-f5-3b-client-vs-server",
           },
           {
             id: "d",
-            text: "Menetapkan nama pemboleh ubah `$_POST['Biodata.php']` di dalam skrip",
+            text: "Menetapkan nama pemboleh ubah `$_POST['Biodata.php']` yang menyimpan data borang di dalam skrip",
             misconception: "mc-f5-3b-form-name-mismatch",
           },
         ],
@@ -1005,7 +1010,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Data dalam fail dapat dibaca dan diproses secara berulang serta automatik tanpa memerlukan pengguna memasukkan semula setiap item satu persatu",
+            text: "Data dalam fail boleh dibaca dan diproses berulang kali secara automatik tanpa ditaip semula",
           },
           {
             id: "b",
@@ -1100,9 +1105,15 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: 'print "Jumlah = " . $jumlah . "<br>Nilai Purata = " . $purata;' },
           { id: "s7", text: "fclose($f);" },
         ],
+        altOrders: [
+          ["s1", "s2", "s3", "s4", "s5", "s7", "s6"],
+          ["s1", "s2", "s3", "s4", "s7", "s5", "s6"],
+          ["s1", "s2", "s3", "s7", "s4", "s5", "s6"],
+          ["s1", "s2", "s7", "s3", "s4", "s5", "s6"],
+        ],
         misconception: "mc-f5-3b-file-handle-order",
         explanation:
-          "Atur cara membuka `Nombor.txt` dalam mod baca (`\"r\"`), membaca dan memecahkan nombor ke dalam `$arrNombor`, mengira `$bilangan` dengan `count()`, menjumlahkan elemen dalam gelung `for`, membahagi untuk mendapatkan `$purata`, mencetak keputusan, dan menutup fail dengan `fclose($f)`.",
+          "Atur cara membuka `Nombor.txt` dalam mod baca (`\"r\"`), membaca dan memecahkan nombor ke dalam `$arrNombor`, mengira `$bilangan` dengan `count()`, menjumlahkan elemen dalam gelung `for`, membahagi untuk mendapatkan `$purata`, mencetak keputusan, dan menutup fail dengan `fclose($f)`. Oleh sebab nombor sudah disimpan dalam `$arrNombor`, `fclose($f)` boleh juga diletakkan di mana-mana selepas gelung `while` bacaan.",
       },
       {
         id: "f5-3.2.4-q11",
@@ -1115,13 +1126,14 @@ export const checkpoints: Checkpoint[] = [
           { id: "s2", text: 'print "<table><th>Nama Murid</th><th>Markah</th><th>Gred</th>";' },
           { id: "s3", text: "while (!feof($f)) {" },
           { id: "s4", text: "  $medan = explode(',', fgets($f)); $nama = $medan[0]; $markah = $medan[1];" },
-          { id: "s5", text: '  if ($markah >= 80) { $gred = "A"; } elseif ($markah >= 50) { $gred = "Lulus"; } else { $gred = "E"; }' },
+          { id: "s5", text: '  if ($markah >= 80) { $gred = "A"; } elseif ($markah >= 70) { $gred = "B"; } elseif ($markah >= 60) { $gred = "C"; } elseif ($markah >= 50) { $gred = "D"; } else { $gred = "E"; }' },
           { id: "s6", text: '  print "<tr><td>" . $nama . "</td><td>" . $markah . "</td><td>" . $gred . "</td></tr>"; }' },
           { id: "s7", text: 'print "</table>"; fclose($f);' },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5", "s6", "s7"]],
         misconception: "mc-f5-3b-file-handle-order",
         explanation:
-          "Fail dibuka terlebih dahulu dan kepala jadual HTML dicetak sebelum gelung `while (!feof($f))` membaca setiap baris, menentukan gred, mencetak baris `<tr>...</tr>`, menutup `</table>` di luar gelung, dan menutup fail.",
+          "Fail dibuka dan kepala jadual HTML dicetak (dua langkah ini boleh ditulis dalam sebarang tertib) sebelum gelung `while (!feof($f))` membaca setiap baris, menentukan gred A hingga E, mencetak baris `<tr>...</tr>`, menutup `</table>` di luar gelung, dan menutup fail.",
       },
     ],
   },
@@ -1247,7 +1259,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Kita tidak boleh melaksanakan pertanyaan untuk memperoleh data tanpa membuat sambungan dan memilih pangkalan data terlebih dahulu",
+            text: "Pertanyaan tidak boleh dilaksanakan sebelum sambungan ke pelayan dibuat dan pangkalan data dipilih terlebih dahulu",
           },
           {
             id: "b",
@@ -1277,11 +1289,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menghentikan pelaksanaan skrip dan memaparkan punca ralat sekiranya sambungan ke pelayan MySQL gagal dibuat",
+            text: "Menghentikan skrip dan memaparkan punca ralat jika sambungan ke pelayan MySQL gagal",
           },
           {
             id: "b",
-            text: "Memadamkan pangkalan data secara automatik apabila sambungan berjaya dibuat",
+            text: "Memadamkan pangkalan data secara automatik apabila sambungan berjaya dibuat supaya data lama tidak bertindih",
           },
           {
             id: "c",
@@ -1306,11 +1318,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Untuk mengelakkan capaian dan pembacaan data sulit secara tidak sah sekiranya pangkalan data diceroboh",
+            text: "Supaya data sulit tidak dapat dibaca oleh pihak tidak sah jika pangkalan data diceroboh",
           },
           {
             id: "b",
-            text: "Supaya fungsi `mysqli_connect()` tidak lagi memerlukan nama hos komputer",
+            text: "Supaya fungsi `mysqli_connect()` tidak lagi memerlukan nama hos dan nama pengguna semasa membuat sambungan",
           },
           {
             id: "c",
@@ -1356,9 +1368,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: '  print "<tr><td>" . $nomurid . "</td><td>" . $nama . "</td></tr>"; }' },
           { id: "s6", text: 'print "</table>"; mysqli_close($con);' },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5", "s6"]],
         misconception: "mc-f5-3b-mysqli-sequence",
         explanation:
-          "Kepala jadual dicetak dahulu, diikuti `mysqli_query()`, kemudian gelung `while ($row = mysqli_fetch_array($hasil))` mengekstrak setiap medan dan mencetak baris `<tr>`, sebelum menutup `</table>` dan `mysqli_close($con)`.",
+          "Kepala jadual dicetak dan `mysqli_query()` dijalankan (dua langkah ini boleh ditulis dalam sebarang tertib) sebelum gelung `while ($row = mysqli_fetch_array($hasil))` mengekstrak setiap medan dan mencetak baris `<tr>`, diikuti penutup `</table>` dan `mysqli_close($con)`.",
       },
     ],
   },
@@ -1453,22 +1466,24 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Mesej ralat `<span class=\"error\">` dalam `DaftarPelajar.php` tidak bertukar kepada warna merah `#FF0000` walaupun kelas `class=\"error\"` telah ditetapkan. Tekan baris CSS yang mengandungi kesilapan sintaks pemilih kelas.",
+          "Dalam `DaftarPelajar.php`, mesej pengesahsahihan seperti `Sila Masukkan Nama` sepatutnya dipaparkan dalam warna merah `#FF0000`, tetapi ia dipaparkan dalam warna hitam biasa. Label `Nama Murid *` pula dipaparkan dengan tulisan tebal seperti yang dikehendaki. Tekan baris yang menyebabkan masalah ini.",
         lines: [
           "<head>",
           "<title>Daftar Maklumat Murid Baru</title>",
           "<style>",
           "error { color: #FF0000; }",
+          ".tajuk { font-weight: bold; }",
           "</style>",
           "</head>",
+          '<td class="tajuk">Nama Murid *</td>',
           '<td><span class="error"><?php echo $errName; ?></span></td>',
         ],
         answer: 3,
         lineTraps: {
-          "6": "mc-f5-3b-client-vs-server",
+          "8": "mc-f5-3b-client-vs-server",
         },
         explanation:
-          "Dalam CSS (seperti penerangan halaman 250 buku teks), pemilih bagi `class=\"error\"` wajib dimulakan dengan tanda titik, iaitu `.error { color: #FF0000; }`.",
+          "Pemilih bagi atribut `class` mesti dimulakan dengan tanda titik, seperti `.tajuk` pada baris ke-5 yang berfungsi. Baris ke-4 `error { ... }` memilih elemen bernama `<error>` yang tidak wujud, maka ia mesti ditulis `.error { color: #FF0000; }` supaya `<span class=\"error\">` dipaparkan merah.",
       },
       {
         id: "f5-3.2.6-q05",
@@ -1498,7 +1513,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Walaupun pengguna telah menaip nombor murid di dalam kotak teks, atur cara sentiasa memaparkan ralat `\"Sila Masukkan Nombor Murid\"`. Tekan baris yang merujuk nama medan yang tidak sepadan.",
+          "Walaupun pengguna telah menaip nombor murid di dalam kotak teks, atur cara sentiasa memaparkan ralat `\"Sila Masukkan Nombor Murid\"`. Borang HTML (dua baris terakhir) adalah betul dan mengikut buku teks. Tekan baris PHP yang salah.",
         lines: [
           'if ($_SERVER["REQUEST_METHOD"] == "POST") {',
           '    if (empty($_POST["NomborMurid"]))',
@@ -1548,7 +1563,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menukarkan aksara khas seperti `<`, `>`, `\"`, `'` dan `&` kepada entiti HTML (seperti `&lt;` dan `&gt;`) bagi melindungi borang daripada suntikan skrip penggodam",
+            text: "Menukar aksara khas seperti `<` dan `>` kepada entiti HTML untuk menghalang suntikan skrip",
           },
           {
             id: "b",
@@ -1562,7 +1577,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Memastikan semua kotak teks yang bertanda `*` tidak dibiarkan kosong",
+            text: "Memastikan semua kotak teks yang bertanda `*` tidak dibiarkan kosong sebelum borang dihantar ke pelayan",
             misconception: "mc-f5-3b-validation-logic",
           },
         ],
@@ -1579,7 +1594,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menandakan medan input wajib yang mesti diisi oleh pengguna supaya tiada ralat berlaku semasa penyimpanan data ke pangkalan data",
+            text: "Menandakan medan wajib yang mesti diisi oleh pengguna sebelum data disimpan",
           },
           {
             id: "b",
@@ -1608,7 +1623,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Laman web menjadi lebih responsif kerana borang tidak akan dihantar ke pelayan jika pengesahsahihan gagal dan pengguna menerima maklum balas segera",
+            text: "Pengguna menerima maklum balas segera kerana borang yang gagal disahkan tidak dihantar ke pelayan",
           },
           {
             id: "b",
@@ -1702,8 +1717,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Pilih piawaian penyusunan 'utf8_general_ci' pada ruangan 'Collation'" },
           { id: "s4", text: "Klik butang 'Create' untuk membina pangkalan data baharu tersebut" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         explanation:
-          "Dalam `phpMyAdmin`, pangkalan data baharu dibina melalui menu `Databases` → isi nama pada `Create database` → pilih Collation `utf8_general_ci` → klik `Create`.",
+          "Dalam `phpMyAdmin`, pangkalan data baharu dibina melalui menu `Databases` → isi nama pada `Create database` dan pilih Collation `utf8_general_ci` (dua ruangan ini boleh diisi dalam sebarang tertib) → klik `Create`.",
       },
       {
         id: "f5-3.2.7-q03",
@@ -1792,11 +1808,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menetapkan piawaian (standard) pengekodan dan penyusunan huruf serta angka di dalam jadual pangkalan data",
+            text: "Menetapkan piawaian pengekodan dan penyusunan huruf serta angka dalam pangkalan data",
           },
           {
             id: "b",
-            text: "Menetapkan kata laluan pentadbir bagi pelayan Apache dalam XAMPP",
+            text: "Menetapkan kata laluan pentadbir bagi pelayan Apache dan MySQL dalam pakej XAMPP sebelum pangkalan data dibina",
           },
           {
             id: "c",
@@ -1821,7 +1837,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memudahkan pentadbir mengenal pasti dan memilih versi fail sandaran yang paling terkini semasa proses pemulihan (Restore)",
+            text: "Memudahkan pentadbir memilih fail sandaran yang terkini semasa proses pemulihan (Restore)",
           },
           {
             id: "b",
@@ -1829,7 +1845,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "Supaya fail sandaran tersebut dapat dibuka tanpa perlu menghidupkan servis MySQL",
+            text: "Supaya fail sandaran tersebut dapat dibuka dan dipulihkan tanpa perlu menghidupkan servis MySQL dalam XAMPP",
           },
           {
             id: "d",
@@ -1865,7 +1881,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memiliki fail sandaran tidak sempurna tanpa keupayaan memulihkan data kembali ke keadaan asal apabila pangkalan data rosak atau hilang, begitu juga sebaliknya",
+            text: "Fail sandaran tidak berguna tanpa keupayaan memulihkannya apabila data rosak, dan pemulihan memerlukan fail sandaran",
           },
           {
             id: "b",
@@ -2011,7 +2027,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Pertanyaan Tindakan mencipta jadual atau menambah/mengemas kini/menghapuskan data, manakala Pertanyaan Memilih mengambil data sedia ada untuk dipaparkan atau dicetak",
+            text: "Pertanyaan Tindakan mencipta jadual atau mengubah data, manakala Pertanyaan Memilih mengambil data untuk dipaparkan",
           },
           {
             id: "b",
@@ -2042,7 +2058,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "`SELECT *` mengambil kesemua medan dalam jadual `MURID`, manakala `SELECT NAMA, KELAS` hanya mengambil dua medan yang dinyatakan sahaja",
+            text: "`SELECT *` mengambil semua medan jadual `MURID`, manakala `SELECT NAMA, KELAS` hanya mengambil dua medan itu",
           },
           {
             id: "b",
@@ -2071,7 +2087,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Memastikan tiada dua rekod murid yang mempunyai nilai `NOMURID` yang sama (mengelakkan pertindihan nombor murid)",
+            text: "Memastikan tiada dua rekod murid dalam jadual mempunyai nilai `NOMURID` yang sama",
           },
           {
             id: "b",
@@ -2105,9 +2121,16 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: 'while ($row = mysqli_fetch_array($result)) { print $row["NAMA"] . "<br>"; }' },
           { id: "s7", text: "mysqli_close($con);" },
         ],
+        altOrders: [
+          ["s1", "s2", "s4", "s3", "s5", "s6", "s7"],
+          ["s1", "s4", "s2", "s3", "s5", "s6", "s7"],
+          ["s2", "s1", "s3", "s4", "s5", "s6", "s7"],
+          ["s2", "s1", "s4", "s3", "s5", "s6", "s7"],
+          ["s2", "s3", "s1", "s4", "s5", "s6", "s7"],
+        ],
         misconception: "mc-f5-3b-mysqli-sequence",
         explanation:
-          "Skrip mengambil `$_POST[\"Negeri\"]`, menyambung dan memilih `dbPelajar`, membina rentetan `$sql` dengan klausa `WHERE NEGERILAHIR`, menjalankan `mysqli_query()`, memaparkan baris melalui `mysqli_fetch_array()`, dan menutup sambungan.",
+          "Skrip mengambil `$_POST[\"Negeri\"]`, menyambung dan memilih `dbPelajar`, membina rentetan `$sql` dengan klausa `WHERE NEGERILAHIR`, menjalankan `mysqli_query()`, memaparkan baris melalui `mysqli_fetch_array()`, dan menutup sambungan. `$namaNegeri` dan `$sql` boleh disediakan sebelum atau selepas sambungan dibuat, asalkan `$sql` dibina selepas `$namaNegeri` dan sebelum `mysqli_query()`.",
       },
       {
         id: "f5-3.2.8-q11",
@@ -2124,8 +2147,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: '  <input type="submit" value="Proses" name="submit">' },
           { id: "s7", text: "</form>" },
         ],
+        altOrders: [["s1", "s2", "s4", "s3", "s5", "s6", "s7"]],
         explanation:
-          "Elemen `<option>` mesti berada di dalam pasangan `<select>...</select>`, dan kedua-dua `<select>` serta butang `<input type=\"submit\">` mesti berada di dalam `<form action=\"PelajarNegeri.php\" method=\"POST\">...</form>`.",
+          "Elemen `<option>` mesti berada di dalam pasangan `<select>...</select>`, dan kedua-dua `<select>` serta butang `<input type=\"submit\">` mesti berada di dalam `<form action=\"PelajarNegeri.php\" method=\"POST\">...</form>`. Tertib dua elemen `<option>` hanya menentukan tertib paparan dalam senarai, jadi Johor atau Kedah boleh disenaraikan dahulu.",
       },
     ],
   },
@@ -2158,9 +2182,16 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: "$result = mysqli_query($con, $sql);" },
           { id: "s6", text: "header('location:Admin.php'); mysqli_close($con);" },
         ],
+        altOrders: [
+          ["s1", "s3", "s2", "s4", "s5", "s6"],
+          ["s1", "s3", "s4", "s2", "s5", "s6"],
+          ["s3", "s1", "s2", "s4", "s5", "s6"],
+          ["s3", "s1", "s4", "s2", "s5", "s6"],
+          ["s3", "s4", "s1", "s2", "s5", "s6"],
+        ],
         misconception: "mc-f5-3b-mysqli-sequence",
         explanation:
-          "`ProsesDaftar.php` menyambung ke `dbPelajar`, membaca data borang `$_POST`, membina arahan `INSERT INTO PENGGUNA`, melaksanakan `mysqli_query()`, lalu menghalakan pelayar ke halaman seterusnya dengan `header('location:Admin.php')`.",
+          "`ProsesDaftar.php` menyambung ke `dbPelajar`, membaca data borang `$_POST`, membina arahan `INSERT INTO PENGGUNA`, melaksanakan `mysqli_query()`, lalu menghalakan pelayar ke halaman seterusnya dengan `header('location:Admin.php')`. Bacaan `$_POST` dan pembinaan `$sql` boleh dibuat sebelum atau selepas sambungan, asalkan `$sql` dibina selepas data dibaca dan sebelum `mysqli_query()`.",
       },
       {
         id: "f5-3.2.9-q02",
@@ -2176,9 +2207,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s5", text: 'if ($hasil > 0) { header("location:Masuk.php?namapengguna=" . $namapengguna); }' },
           { id: "s6", text: 'else { header("location:LogMasuk.php"); }' },
         ],
+        altOrders: [["s2", "s1", "s3", "s4", "s5", "s6"]],
         misconception: "mc-f5-3b-mysqli-sequence",
         explanation:
-          "Proses log masuk mencari rekod yang sepadan dengan kedua-dua `NAMAPENGGUNA` dan `KATALALUAN`, mengira bilangan baris ditemui menggunakan `mysqli_num_rows($rekod)`, dan melencong ke `Masuk.php` jika `$hasil > 0` atau kembali ke `LogMasuk.php` jika gagal.",
+          "Proses log masuk mencari rekod yang sepadan dengan kedua-dua `NAMAPENGGUNA` dan `KATALALUAN`, mengira bilangan baris ditemui menggunakan `mysqli_num_rows($rekod)`, dan melencong ke `Masuk.php` jika `$hasil > 0` atau kembali ke `LogMasuk.php` jika gagal. Sambungan dan bacaan `$_POST` boleh ditulis dalam sebarang tertib kerana kedua-duanya hanya diperlukan semasa `mysqli_query()`.",
       },
       {
         id: "f5-3.2.9-q03",
@@ -2210,8 +2242,9 @@ export const checkpoints: Checkpoint[] = [
           { id: "s4", text: '  <input name="submit" value="Masuk" type="submit">' },
           { id: "s5", text: "</form>" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4", "s5"]],
         explanation:
-          "Borang log masuk menetapkan `action=\"ProsesMasuk.php\"` dan `method=\"POST\"`, menyediakan kotak teks `namapengguna`, medan `type=\"password\"` bagi `katalaluan`, dan butang hantar `type=\"submit\"`.",
+          "Borang log masuk menetapkan `action=\"ProsesMasuk.php\"` dan `method=\"POST\"`, menyediakan kotak teks `namapengguna`, medan `type=\"password\"` bagi `katalaluan`, dan butang hantar `type=\"submit\"`. Kotak nama pengguna dan kata laluan boleh disusun dalam sebarang tertib kerana kedua-duanya tetap dihantar ke `ProsesMasuk.php`.",
       },
       {
         id: "f5-3.2.9-q05",
@@ -2238,7 +2271,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Mengira bilangan baris rekod yang dipulangkan oleh pertanyaan `SELECT` untuk menentukan sama ada pasangan nama pengguna dan kata laluan wujud",
+            text: "Mengira bilangan baris rekod yang dipulangkan oleh pertanyaan `SELECT` dalam `$rekod`",
           },
           {
             id: "b",
@@ -2299,7 +2332,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Daftar menggunakan `INSERT INTO PENGGUNA ...`, manakala Log Masuk menggunakan `SELECT * FROM PENGGUNA WHERE ...`",
+            text: "Daftar menggunakan `INSERT INTO PENGGUNA`, manakala Log Masuk menggunakan `SELECT ... WHERE`",
           },
           {
             id: "b",
@@ -2330,7 +2363,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Cawangan `else` dilaksanakan dan `header(\"location:LogMasuk.php\")` mengembalikan pengguna ke halaman log masuk",
+            text: "Cabang `else` dilaksanakan dan `header(\"location:LogMasuk.php\")` mengembalikan pengguna ke halaman log masuk",
           },
           {
             id: "b",
@@ -2359,7 +2392,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Untuk mengesahkan pengguna adalah ahli berdaftar yang sah sebelum membenarkan capaian atau perkongsian maklumat dalam laman web",
+            text: "Untuk mengesahkan pengguna ialah ahli berdaftar sebelum membenarkan capaian kepada maklumat",
           },
           {
             id: "b",
@@ -2372,7 +2405,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Supaya semua pelawat awam dapat mengubah struktur jadual melalui `phpMyAdmin`",
+            text: "Supaya semua pelawat awam dapat mengubah struktur jadual pangkalan data melalui `phpMyAdmin` selepas mendaftar",
           },
         ],
         answer: "a",
@@ -2475,7 +2508,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Teliti kod `Kemaskini.php` di bawah. Rekod murid berjaya diambil menggunakan `$noM`, tetapi medan tersembunyi `nomurid` di dalam borang HTML gagal mencetak nombor murid tersebut! Tekan baris yang mempunyai percanggahan nama pemboleh ubah.",
+          "Teliti kod `Kemaskini.php` di bawah (sambungan `$con` telah dibuat lebih awal). Borang dipaparkan dengan nama murid yang betul, tetapi selepas guru menukar nama dan menekan butang Simpan, `ProsesKemaskini.php` tidak mengemas kini sebarang rekod. Tekan baris yang menyebabkan masalah ini.",
         lines: [
           "$noM = $_GET['nomurid'];",
           '$sql = "SELECT * FROM MURID WHERE NOMURID = \'" . $noM . "\'";',
@@ -2485,6 +2518,7 @@ export const checkpoints: Checkpoint[] = [
           '<form action="ProsesKemaskini.php" method="POST">',
           '  <input type="hidden" name="nomurid" value="<?php print $noP; ?>">',
           '  <input name="nama" type="text" value="<?php print $nama; ?>">',
+          '  <input type="submit" value="Simpan">',
           "</form>",
         ],
         answer: 6,
@@ -2493,14 +2527,14 @@ export const checkpoints: Checkpoint[] = [
           "4": "mc-f5-3b-validation-logic",
         },
         explanation:
-          "Nombor murid disimpan dalam pemboleh ubah `$noM` pada baris pertama, tetapi baris ke-7 mencetak `$noP` yang tidak pernah ditakrifkan! Ia mesti mencetak `<?php print $noM; ?>` (atau `$row['NOMURID']`).",
+          "Nombor murid disimpan dalam pemboleh ubah `$noM` pada baris pertama, tetapi baris ke-7 mencetak `$noP` yang tidak pernah ditakrifkan, maka medan tersembunyi `nomurid` dihantar kosong dan klausa `WHERE NOMURID = ''` tidak sepadan dengan sebarang rekod. Ia mesti mencetak `<?php print $noM; ?>` (atau `$row['NOMURID']`).",
       },
       {
         id: "f5-3.2.10-q05",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Dalam `Senarai.php`, gelung `while` sepatutnya membina pautan kemas kini bagi setiap baris murid, tetapi pemboleh ubah `$nomurid` dan `$nama` kosong kerana belum diekstrak daripada `$row`. Tekan baris permulaan di dalam gelung yang terus merujuk `$nomurid` tanpa mengekstraknya.",
+          "Dalam `Senarai.php`, setiap baris jadual memaparkan nombor dan nama murid dengan betul, tetapi setiap pautan Kemaskini membuka `Kemaskini.php?nomurid=` tanpa nombor murid. Tekan baris yang salah.",
         lines: [
           '$hasil = mysqli_query($con, "SELECT * FROM MURID");',
           "while ($row = mysqli_fetch_array($hasil)) {",
@@ -2516,14 +2550,14 @@ export const checkpoints: Checkpoint[] = [
           "1": "mc-f5-3b-mysqli-sequence",
         },
         explanation:
-          "Baris ke-3 menggunakan `$nomurid` sedangkan nilai `$row['NOMURID']` belum diumpukkan kepada `$nomurid` di dalam gelung. Kita mesti menambah `$nomurid = $row['NOMURID'];` terlebih dahulu atau menggunakan `$row['NOMURID']`.",
+          "Baris ke-3 menggunakan `$nomurid` yang tidak pernah diumpukkan di dalam gelung, maka nilainya kosong. Baris itu sepatutnya mengambil nombor murid terus daripada rekod: `$lnk = \"<a href='Kemaskini.php?nomurid=\" . $row['NOMURID'] . \"'>Kemaskini</a>\";`.",
       },
       {
         id: "f5-3.2.10-q06",
         kind: "bug",
         skill: "debug",
         prompt:
-          "Skrip `ProsesKemaskini.php` ini mencetuskan ralat maut `Call to undefined function` pada akhir skrip semasa hendak menutup sambungan pangkalan data. Tekan baris yang mengandungi kesilapan ejaan fungsi tersebut.",
+          "Skrip `ProsesKemaskini.php` ini dihentikan oleh ralat maut `Call to undefined function`. Tekan baris yang menyebabkan ralat tersebut.",
         lines: [
           '$con = mysqli_connect("localhost", "root", "");',
           'mysqli_select_db($con, "dbPelajar");',
@@ -2532,6 +2566,7 @@ export const checkpoints: Checkpoint[] = [
           '$sql = "UPDATE MURID SET NAMA = \'$nama\' WHERE NOMURID = \'$nomurid\'";',
           "$result = mysqli_query($con, $sql);",
           "mysq1i_close($con);",
+          "header('location:Senarai.php');",
         ],
         answer: 6,
         lineTraps: {
@@ -2546,7 +2581,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pernyataan SQL dalam `ProsesKemaskini.php` gagal mengemas kini rekod kerana menggunakan sintaks `VALUES` milik `INSERT` dan bukannya sintaks `SET` milik `UPDATE`. Tekan baris SQL yang salah.",
+          "Rekod murid tidak dikemas kini oleh `ProsesKemaskini.php` dan `mysqli_query()` memulangkan `false`. Tekan baris yang salah.",
         lines: [
           "$nomurid = $_POST['nomurid'];",
           "$nama = $_POST['nama'];",
@@ -2572,7 +2607,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membataskan capaian serta aktiviti perubahan ke atas pangkalan data mengikut hak capaian peringkat pengguna yang sah demi keselamatan data",
+            text: "Mengehadkan perubahan pangkalan data kepada pengguna sah mengikut peringkat hak capaian masing-masing",
           },
           {
             id: "b",
@@ -2585,7 +2620,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Menukar semua pangkalan data MySQL kepada fail teks `.txt` selepas log masuk",
+            text: "Menukar semua pangkalan data MySQL kepada fail teks `.txt` selepas pengguna log masuk supaya lebih mudah disunting",
           },
         ],
         answer: "a",
@@ -2601,12 +2636,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menghantar kunci pengcam `nomurid` melalui `$_POST['nomurid']` ke `ProsesKemaskini.php` tanpa membenarkan pengguna menyunting nombor murid tersebut",
+            text: "Menghantar `nomurid` ke `ProsesKemaskini.php` melalui `$_POST` tanpa membenarkan pengguna menyuntingnya",
           },
           {
             id: "b",
-            text: "Menyembunyikan kata laluan pengguna dengan simbol asterisk `*`",
-            misconception: "mc-f5-3b-form-name-mismatch",
+            text: "Memaparkan nombor murid sebagai simbol asterisk `*` seperti medan kata laluan supaya tidak dapat dibaca",
+            misconception: "mc-f5-3b-input-type",
           },
           {
             id: "c",
@@ -2615,7 +2650,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "d",
-            text: "Kerana teks biasa dalam tag `<p><b>...</b></p>` sudah dihantar secara automatik ke dalam `$_POST`",
+            text: "Kerana teks biasa dalam tag `<p><b>...</b></p>` sudah dihantar secara automatik ke dalam `$_POST` bersama borang",
             misconception: "mc-f5-3b-form-name-mismatch",
           },
         ],
@@ -2632,16 +2667,16 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Senaraikan semua rekod dalam jadual → Pilih dan paparkan 1 rekod terpilih dalam borang → Kemas kini dan simpan data rekod tersebut ke pangkalan data",
+            text: "Senaraikan semua rekod → Paparkan satu rekod terpilih dalam borang → Simpan kemas kini ke pangkalan data",
           },
           {
             id: "b",
-            text: "Padam semua rekod jadual → Cipta jadual baharu → Import fail sandaran `.sql`",
+            text: "Padam semua rekod jadual → Cipta jadual baharu → Import fail sandaran `.sql` yang mengandungi data terkini",
             misconception: "mc-f5-3b-backup-vs-restore",
           },
           {
             id: "c",
-            text: "Jalankan `UPDATE` tanpa `WHERE` → Buka borang kosong → Paparkan senarai rekod",
+            text: "Jalankan `UPDATE` tanpa `WHERE` → Buka borang kosong → Paparkan senarai rekod yang telah dikemas kini",
             misconception: "mc-f5-3b-sql-missing-where",
           },
           {
@@ -2663,11 +2698,11 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Menukar tanda petikan tunggal (`'`) dan berkembar (`\"`) kepada entiti HTML supaya nama seperti `Dato' Ali` tidak memecahkan atribut `value='...'` pada kotak teks",
+            text: "Supaya tanda petikan dalam nama seperti `Dato' Ali` tidak menamatkan atribut `value='...'` lebih awal",
           },
           {
             id: "b",
-            text: "Menukar semua huruf kecil dalam nama murid kepada huruf besar di dalam pangkalan data",
+            text: "Menukar semua huruf kecil dalam nama murid kepada huruf besar sebelum dipaparkan di dalam kotak teks borang",
           },
           {
             id: "c",
@@ -2888,7 +2923,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 7 — Skrip pendaftaran ahli kelab `ProsesDaftar.php` di bawah gagal menyimpan jenis keahlian daripada borang `DaftarAhli.php` kerana merujuk nama medan `$_POST` yang salah. Tekan baris yang mengandungi ralat tersebut.",
+          "Kunci 7 — Skrip pendaftaran ahli kelab `ProsesDaftar.php` di bawah gagal menyimpan jenis keahlian yang dipilih pada borang `DaftarAhli.php`. Tekan baris yang mengandungi ralat.",
         lines: [
           '<!-- DaftarAhli.php: <select name="jenis">...</select> -->',
           '$con = mysqli_connect("localhost", "root", "");',
@@ -2948,9 +2983,20 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: "$result = mysqli_query($con, $sql); mysqli_close($con);" },
           { id: "s7", text: "header('location:Senarai.php');" },
         ],
+        altOrders: [
+          ["s1", "s2", "s4", "s3", "s5", "s6", "s7"],
+          ["s1", "s2", "s4", "s5", "s3", "s6", "s7"],
+          ["s1", "s4", "s2", "s3", "s5", "s6", "s7"],
+          ["s1", "s4", "s2", "s5", "s3", "s6", "s7"],
+          ["s1", "s4", "s5", "s2", "s3", "s6", "s7"],
+          ["s4", "s1", "s2", "s3", "s5", "s6", "s7"],
+          ["s4", "s1", "s2", "s5", "s3", "s6", "s7"],
+          ["s4", "s1", "s5", "s2", "s3", "s6", "s7"],
+          ["s4", "s5", "s1", "s2", "s3", "s6", "s7"],
+        ],
         misconception: "mc-f5-3b-mysqli-sequence",
         explanation:
-          "Atur cara membuat dan mengesahkan sambungan, memilih `dbPelajar`, mengambil input `$_POST` termasuk kunci `nomurid`, melaksanakan `UPDATE ... SET ... WHERE NOMURID = '$nomurid'`, menutup sambungan, dan melencong semula ke `Senarai.php`.",
+          "Atur cara membuat dan mengesahkan sambungan, memilih `dbPelajar`, mengambil input `$_POST` termasuk kunci `nomurid`, melaksanakan `UPDATE ... SET ... WHERE NOMURID = '$nomurid'`, menutup sambungan, dan melencong semula ke `Senarai.php`. Input `$_POST` dan rentetan `$sql` boleh disediakan sebelum atau di antara langkah sambungan, asalkan `$sql` dibina selepas input dibaca; semakan `if (!$con)` pula mesti dibuat selepas `mysqli_connect()` dan sebelum `mysqli_select_db()`.",
       },
       {
         id: "f5-3.2-b10",
@@ -2961,7 +3007,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "Membolehkan carian, penapisan (`SELECT ... WHERE`), pengemaskinian (`UPDATE`) dan sandaran (`.sql`) dilakukan secara berstruktur tanpa perlu membaca dan memisahkan keseluruhan baris fail teks secara manual",
+            text: "Rekod boleh dicari, ditapis dan dikemas kini terus dengan SQL tanpa membaca dan memisahkan setiap baris fail teks",
           },
           {
             id: "b",

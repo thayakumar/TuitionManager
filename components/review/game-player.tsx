@@ -28,6 +28,7 @@ import {
   VictoryConfetti,
 } from "./quest-art";
 import { questSfx } from "@/lib/review/sfx";
+import { QuestText } from "@/components/review/quest-text";
 import type {
   ActiveSessionPayload,
   SubmitAnswerResult,
@@ -539,8 +540,8 @@ export function GamePlayer({
             </span>
           </div>
 
-          <h2 className="whitespace-pre-line text-base font-extrabold leading-relaxed text-slate-900 sm:text-lg">
-            {currentItem.prompt}
+          <h2 className="text-base font-extrabold leading-relaxed text-slate-900 sm:text-lg">
+            <QuestText text={currentItem.prompt} />
           </h2>
 
           {currentItem.code && (
@@ -581,7 +582,7 @@ export function GamePlayer({
                       >
                         {String.fromCharCode(65 + oi)}
                       </span>
-                      <span className="pt-0.5 leading-snug">{opt.text}</span>
+                      <span className="min-w-0 pt-0.5 leading-snug"><QuestText text={opt.text} /></span>
                     </button>
                   );
                 })}
@@ -625,7 +626,7 @@ export function GamePlayer({
                     >
                       {checked ? "✓" : ""}
                     </span>
-                    <span className="leading-snug">{opt.text}</span>
+                    <span className="min-w-0 leading-snug"><QuestText text={opt.text} /></span>
                   </button>
                 );
               })}
@@ -675,7 +676,7 @@ export function GamePlayer({
                       }}
                       className="min-w-0 flex-1 cursor-pointer text-left font-mono text-xs font-semibold leading-snug text-stone-900 sm:text-sm disabled:cursor-default"
                     >
-                      {step.text}
+                      <QuestText text={step.text} />
                     </button>
                     {!savedAnswer && (
                       <div className="flex shrink-0 items-center gap-1">
@@ -754,7 +755,7 @@ export function GamePlayer({
                               : "border-[#d4b499] bg-[#fffdf9]"
                         }`}
                       >
-                        <span className="text-stone-900">{l.text}</span>
+                        <span className="min-w-0 text-stone-900"><QuestText text={l.text} /></span>
                         <span className="shrink-0 rounded-full bg-amber-200 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-amber-950">
                           {pairedRight ? `#${li + 1}` : "Pilih"}
                         </span>
@@ -804,7 +805,7 @@ export function GamePlayer({
                               : "border-[#d4b499] bg-[#fffdf9]"
                         }`}
                       >
-                        <span className="text-stone-900">{r.text}</span>
+                        <span className="min-w-0 text-stone-900"><QuestText text={r.text} /></span>
                         {ownerIdx >= 0 && (
                           <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-white">
                             #{ownerIdx + 1}
@@ -850,7 +851,7 @@ export function GamePlayer({
                               : "border-[#d4b499] bg-white text-stone-900"
                           }`}
                         >
-                          {card.text}
+                          <QuestText text={card.text} />
                         </button>
                       );
                     })
@@ -903,7 +904,7 @@ export function GamePlayer({
                                 : "border-emerald-500 bg-emerald-50 text-emerald-950"
                             }`}
                           >
-                            {c.text}
+                            <QuestText text={c.text} />
                           </button>
                         ))}
                       </div>
@@ -1160,11 +1161,11 @@ function FeedbackBanner({
           {!result.correct && (
             <p className="text-xs sm:text-sm">
               <span className="font-bold">Jawapan Sebenar: </span>
-              <span className="font-mono font-semibold">{result.solution}</span>
+              <span className="font-mono font-semibold"><QuestText text={result.solution} /></span>
             </p>
           )}
           <p className="text-xs leading-relaxed sm:text-sm">
-            {result.explanation}
+            <QuestText text={result.explanation} />
           </p>
         </div>
       </div>

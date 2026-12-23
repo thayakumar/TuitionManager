@@ -2347,6 +2347,16 @@ export function standardForCheckpoint(cp: Checkpoint): LearningStandard {
 }
 
 /** Human-readable answer key for any item kind (for Teacher's Guide & Question Bank Studio). */
+/**
+ * The other accepted orders of an order item, written with the authored step
+ * numbers, e.g. "2-1-3-4, 1-2-4-3". Empty when only the authored order counts.
+ */
+export function orderAlternativesLabel(item: Extract<Item, { kind: "order" }>): string {
+  return (item.altOrders ?? [])
+    .map((alt) => alt.map((id) => item.steps.findIndex((s) => s.id === id) + 1).join("-"))
+    .join(", ");
+}
+
 export function formatItemAnswerKey(item: Item): string {
   switch (item.kind) {
     case "mcq": {
@@ -2362,8 +2372,11 @@ export function formatItemAnswerKey(item: Item): string {
         .filter(Boolean)
         .join("  •  ");
     }
-    case "order":
-      return item.steps.map((s, i) => `${i + 1}. ${s.text}`).join(" → ");
+    case "order": {
+      const key = item.steps.map((s, i) => `${i + 1}. ${s.text}`).join(" → ");
+      const alts = orderAlternativesLabel(item);
+      return alts ? `${key}  (also correct: ${alts})` : key;
+    }
     case "match":
       return item.pairs.map((p) => `${p.left}  =  ${p.right}`).join("  |  ");
     case "sort":

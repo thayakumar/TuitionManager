@@ -956,7 +956,7 @@ test("typed answers honour case-sensitive keys and curly quotes, and the validat
       { ...base, id: "t-neg", kind: "input", prompt: "p", inputMode: "numeric", accept: ["-1"] },
       { ...base, id: "t-cs", kind: "input", prompt: "p", caseSensitive: true, accept: ["String"], traps: [{ answer: "string", misconception: "m" }] },
       { ...base, id: "t-ci", kind: "input", prompt: "p", accept: ["String"], traps: [{ answer: "string", misconception: "m" }] },
-      { ...base, id: "t-ord", kind: "order", prompt: "p", steps: [{ id: "s1", text: "Langkah 1: a" }, { id: "s2", text: "2. b" }, { id: "s3", text: "3.14 ialah pi" }] },
+      { ...base, id: "t-ord", kind: "order", prompt: "p", steps: [{ id: "s1", text: "Langkah 1: a" }, { id: "s2", text: "2. b" }, { id: "s3", text: "3.14 ialah pi" }, { id: "s4", text: "3NF: c" }] },
       { ...base, id: "t-ok1", kind: "input", prompt: "p", accept: ["7"] },
     ];
     const errors = f.validator.validateCheckpoints(
@@ -969,9 +969,131 @@ test("typed answers honour case-sensitive keys and curly quotes, and the validat
       't-neg: numeric input has a negative answer, but the decimal keypad has no minus key (use inputMode "text")',
       "t-ord: step s1 starts with a position label, which gives the order away",
       "t-ord: step s2 starts with a position label, which gives the order away",
+      "t-ord: step s4 starts with a position label, which gives the order away",
       "t-ph: placeholder shows an accepted answer",
     ]);
   } finally {
     f.close();
   }
+});
+
+test("order items accept listed alternative orders, match pairs record misconceptions, and question text renders light markdown", () => {
+  const f = fixture();
+  try {
+    const base = { skill: "apply", explanation: "x", prompt: "p" };
+    const order = {
+      ...base,
+      id: "t-alt",
+      kind: "order",
+      steps: [
+        { id: "a", text: "x = int(input())" },
+        { id: "b", text: "y = int(input())" },
+        { id: "c", text: "print(x + y)" },
+      ],
+      altOrders: [["b", "a", "c"]],
+    };
+    const gradeOrder = (ids) => f.engine.gradeItem(order, { kind: "order", order: ids }, {});
+    assert.equal(gradeOrder(["a", "b", "c"]).correct, true);
+    assert.equal(gradeOrder(["b", "a", "c"]).correct, true);
+    assert.equal(gradeOrder(["c", "a", "b"]).correct, false);
+    assert.equal(gradeOrder(["a", "b"]).correct, false);
+    // The client never receives an order that is already correct, nor the alternatives.
+    for (let seed = 1; seed <= 40; seed++) {
+      const client = f.engine.toClientItem(order, seed);
+      assert.equal("altOrders" in client, false);
+      assert.equal(gradeOrder(client.steps.map((s) => s.id)).correct, false);
+    }
+    assert.match(f.standards.formatItemAnswerKey(order), /also correct: 2-1-3/);
+
+    // A base written as a trailing subscript is notation, in every input mode.
+    const gradeInput = (item, value) => f.engine.gradeItem({ ...base, id: "t-in", kind: "input", ...item }, { kind: "input", value }, {}).correct;
+    assert.equal(gradeInput({ accept: ["1011"] }, "1011₂"), true);
+    assert.equal(gradeInput({ accept: ["1011"] }, "(1011)₂"), true);
+    assert.equal(gradeInput({ accept: ["A5"] }, "A5₁₆"), true);
+    assert.equal(gradeInput({ accept: ["53"], inputMode: "numeric" }, "53₈"), true);
+    assert.equal(gradeInput({ accept: ["1011"] }, "1012₂"), false);
+
+    const match = {
+      ...base,
+      id: "t-match",
+      kind: "match",
+      pairs: [
+        { id: "p1", left: "RAM", right: "Meruap", misconception: "ram-rom" },
+        { id: "p2", left: "ROM", right: "Tidak meruap" },
+        { id: "p3", left: "CPU", right: "Memproses" },
+      ],
+    };
+    const wrong = f.engine.gradeItem(match, { kind: "match", pairs: { p1: "p2", p2: "p1", p3: "p3" } }, {});
+    assert.equal(wrong.misconception, "ram-rom");
+    const right = f.engine.gradeItem(match, { kind: "match", pairs: { p1: "p1", p2: "p2", p3: "p3" } }, {});
+    assert.equal(right.misconception, null);
+
+    const errors = f.validator
+      .validateCheckpoints(
+        [
+          {
+            id: "t",
+            code: "t",
+            title: "t",
+            titleMs: "t",
+            objective: "t",
+            game: "escape-room",
+            draw: 3,
+            items: [
+              { ...order, id: "t-bad", altOrders: [["a", "b", "c"], ["a", "a", "c"]] },
+              { ...match, id: "t-tag", pairs: match.pairs.map((p) => ({ ...p, misconception: p.misconception && "nope" })) },
+              { ...base, id: "t-tex", kind: "input", prompt: "Kira $\\lceil \\sqrt{n} \\rceil$", accept: ["4"] },
+            ],
+          },
+        ],
+        { "ram-rom": "m" },
+      )
+      .filter((e) => e.startsWith("t-"));
+    assert.deepEqual(errors.sort(), [
+      "t-bad: altOrders repeats an accepted order",
+      "t-bad: each altOrders entry must list every step id exactly once",
+      't-tag: unknown misconception "nope" (pair p1)',
+      "t-tex: prompt uses LaTeX, which the player shows as raw text (write it with Unicode, e.g. ⌈√n⌉)",
+    ]);
+  } finally {
+    f.close();
+  }
+
+  const filename = path.join(root, "lib/review/quest-text.ts");
+  const m = new Module(filename, module);
+  m.filename = filename;
+  m.paths = Module._nodeModulePaths(root);
+  m._compile(
+    ts.transpileModule(fs.readFileSync(filename, "utf8"), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText,
+    filename,
+  );
+  const { parseQuestText, questTextPlain } = m.exports;
+  assert.deepEqual(parseQuestText("Apakah **output** bagi `print(2**3)`?"), [
+    {
+      kind: "text",
+      spans: [
+        { text: "Apakah " },
+        { text: "output", bold: true },
+        { text: " bagi " },
+        { text: "print(2**3)", code: true },
+        { text: "?" },
+      ],
+    },
+  ]);
+  // Python's power operator in plain text is not bold.
+  assert.deepEqual(parseQuestText("x ** 2 dan 2**3"), [{ kind: "text", spans: [{ text: "x ** 2 dan 2**3" }] }]);
+  // Bold may wrap inline code.
+  assert.deepEqual(parseQuestText("**Guna `int()`** dulu")[0].spans, [
+    { text: "Guna ", bold: true },
+    { text: "int()", code: true, bold: true },
+    { text: " dulu" },
+  ]);
+  // Fenced code keeps its indentation and splits the text around it.
+  const blocks = parseQuestText("Kod:\n```python\nfor i in range(2):\n    print(i)\n```\nOutput?");
+  assert.deepEqual(blocks.map((b) => b.kind), ["text", "code", "text"]);
+  assert.equal(blocks[1].lang, "python");
+  assert.equal(blocks[1].text, "for i in range(2):\n    print(i)");
+  assert.equal(questTextPlain("Nilai **`x`**"), "Nilai x");
 });

@@ -15,6 +15,8 @@ export const misconceptions: Record<string, string> = {
     "Keliru simbol pemilihan medan Form/Report Wizard (>, >>, <, <<) atau jenis susun atur borang (Columnar, Tabular, Datasheet, Justified) dan laporan (Stepped, Block, Outline).",
   "mc-f3-41-sintaks-sql":
     "Tersalah susun klausa SQL (SELECT → FROM → WHERE → ORDER BY), lupa tanda petikan pada kriteria teks WHERE, atau terbalik antara ASC (menaik) dengan DESC (menurun).",
+  "mc-f3-41-sql-dbms":
+    "Keliru antara SQL (bahasa untuk mencapai dan memanipulasi data) dengan DBMS atau perisian lain, atau tersalah ingat maksud singkatan SQL dan DBMS.",
   "mc-f3-41-boolean-sql":
     "Mengelirukan hasil pertanyaan SQL operator OR (memenuhi salah satu kriteria) dengan operator AND (wajib memenuhi kedua-dua kriteria serentak).",
 };
@@ -137,14 +139,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah takrifan **pangkalan data** mengikut halaman 114 buku teks?",
         options: [
-          { id: "a", text: "Tempat pengumpulan dan penyimpanan koleksi data yang saling berhubung secara berpusat tanpa pengulangan data yang tidak dikehendaki" },
-          { id: "b", text: "Laci kabinet besi untuk menyimpan borang kertas murid", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c", text: "Sejenis kabel rangkaian untuk menyambung pencetak", misconception: "mc-f3-41-sistem-fail" },
-          { id: "d", text: "Kaedah menyongsangkan abjad mesej rahsia", misconception: "mc-f3-41-sistem-fail" },
+          { id: "a", text: "Koleksi data yang saling berhubung dan disimpan secara berpusat tanpa pengulangan data" },
+          { id: "b", text: "Koleksi fail elektronik berasingan bagi setiap jabatan tanpa kawalan berpusat", misconception: "mc-f3-41-sistem-fail" },
+          { id: "c", text: "Hasil pemprosesan dan penganalisisan data sehingga menjadi bermakna", misconception: "mc-f3-41-sistem-fail" },
+          { id: "d", text: "Fail kertas yang disusun mengikut abjad di dalam kabinet fail berpusat di pejabat sekolah", misconception: "mc-f3-41-sistem-fail" },
         ],
         answer: "a",
         explanation:
-          "Pangkalan data menyimpan koleksi data yang saling berhubung secara berpusat supaya mudah disimpan, dicapai dan dikemas kini tanpa pertindihan.",
+          "Pangkalan data ialah tempat pengumpulan dan penyimpanan koleksi data yang saling berhubung secara berpusat tanpa pengulangan data yang tidak dikehendaki. Fail elektronik berasingan dan fail kertas dalam kabinet ialah sistem fail, manakala data yang telah diproses sehingga bermakna ialah maklumat.",
       },
       {
         id: "f3-4.1.1-q07",
@@ -153,14 +155,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud singkatan **SQL** dan apakah kegunaan utamanya?",
         options: [
-          { id: "a", text: "Structured Query Language — bahasa generasi keempat untuk menyimpan, memanipulasi dan mendapatkan data daripada pangkalan data" },
-          { id: "b", text: "Simple Quick List — perisian melukis carta alir", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: "System Quality Logic — alat membaiki ralat perkakasan", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "d", text: "Standard Question Layout — format kertas peperiksaan", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "a", text: "Structured Query Language, bahasa untuk mencapai dan memanipulasi data" },
+          { id: "b", text: "Structured Query Language, perisian pangkalan data seperti Microsoft Access", misconception: "mc-f3-41-sql-dbms" },
+          { id: "c", text: "Standard Query List, senarai soalan yang disimpan dalam pangkalan data", misconception: "mc-f3-41-sql-dbms" },
+          { id: "d", text: "Structured Question Language, bahasa pengaturcaraan umum seperti Python", misconception: "mc-f3-41-sql-dbms" },
         ],
         answer: "a",
         explanation:
-          "SQL (Structured Query Language) ialah bahasa aras tinggi generasi keempat untuk berinteraksi dan mencapai data daripada pangkalan data.",
+          "SQL (Structured Query Language) ialah bahasa aras tinggi generasi keempat untuk menyimpan, memanipulasi dan mendapatkan data daripada pangkalan data. Microsoft Access ialah DBMS (perisian), bukan SQL, dan SQL bukan bahasa pengaturcaraan umum seperti Python.",
       },
       {
         id: "f3-4.1.1-q08",
@@ -169,10 +171,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Adakah pernyataan `SELECT * FROM murid;` memberi hasil yang sama dengan `select * from murid;` dalam SQL?",
         options: [
-          { id: "a", text: "Ya, kerana kata kunci SQL tidak sensitif huruf besar atau huruf kecil" },
+          { id: "a", text: "Ya, kata kunci SQL tidak sensitif huruf besar/kecil" },
           { id: "b", text: "Tidak, huruf kecil mencetuskan ralat sintaks serta-merta", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: "Tidak, huruf besar memadamkan jadual", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "d", text: "Hanya huruf pertama sahaja dibenarkan huruf besar", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "c", text: "Tidak, hanya huruf besar dikenali sebagai kata kunci SQL", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "d", text: "Ya, tetapi hanya jika nama jadual juga ditulis dalam huruf kecil", misconception: "mc-f3-41-sintaks-sql" },
         ],
         answer: "a",
         explanation:
@@ -185,14 +187,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara berikut, yang manakah merupakan **kebaikan** menggunakan sistem pangkalan data mengikut Rajah 4.3 buku teks?",
         options: [
-          { id: "a", text: "Mengelakkan pengulangan data, menjaga integriti data dan menjaga keselamatan data" },
-          { id: "b", text: "Menghalang perkongsian data antara jabatan", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c", text: "Mewajibkan setiap rekod disalin tiga kali secara manual", misconception: "mc-f3-41-sistem-fail" },
-          { id: "d", text: "Melambatkan capaian serentak oleh pengguna", misconception: "mc-f3-41-sistem-fail" },
+          { id: "a", text: "Mengelakkan pengulangan data serta menjaga integriti dan keselamatan data" },
+          { id: "b", text: "Membolehkan setiap jabatan menyimpan salinan data sendiri secara berasingan", misconception: "mc-f3-41-sistem-fail" },
+          { id: "c", text: "Mengehadkan capaian data kepada seorang pengguna pada satu masa", misconception: "mc-f3-41-sistem-fail" },
+          { id: "d", text: "Menyimpan data dalam fail kertas supaya tidak boleh digodam", misconception: "mc-f3-41-sistem-fail" },
         ],
         answer: "a",
         explanation:
-          "Rajah 4.3 menyenaraikan tiga kebaikan utama sistem pangkalan data: mengelakkan pengulangan data, menjaga integriti data dan menjaga keselamatan data.",
+          "Rajah 4.3 menyenaraikan tiga kebaikan utama sistem pangkalan data: mengelakkan pengulangan data, menjaga integriti data dan menjaga keselamatan data. Salinan berasingan bagi setiap jabatan, capaian seorang demi seorang dan fail kertas ialah ciri sistem fail.",
       },
       {
         id: "f3-4.1.1-q10",
@@ -203,12 +205,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "SABRE System" },
           { id: "b", text: "SAPS", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c", text: "Enigma", misconception: "mc-f3-41-sistem-fail" },
-          { id: "d", text: "Pyscripter", misconception: "mc-f3-41-sistem-fail" },
+          { id: "c", text: "IBM IMS" },
+          { id: "d", text: "Oracle Database" },
         ],
         answer: "a",
         explanation:
-          "Fakta halaman 115 menyatakan SABRE System diperkenalkan pada tahun 1960 oleh IBM bersama American Airlines.",
+          "Fakta halaman 115 menyatakan SABRE System diperkenalkan pada tahun 1960 oleh IBM bersama American Airlines. IBM IMS ialah DBMS yang dibangunkan kemudian untuk program angkasa Apollo, SAPS ialah sistem analisis peperiksaan sekolah, dan Oracle Database ialah DBMS yang lebih moden.",
       },
     ],
   },
@@ -337,12 +339,12 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "Entiti: segi empat tepat; Atribut: bulatan bujur (oval)" },
           { id: "b", text: "Entiti: bulatan bujur; Atribut: segi empat tepat", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c", text: "Entiti: segi tiga; Atribut: rombus", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "d", text: "Kedua-duanya menggunakan simbol kapsul", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Entiti: segi empat tepat; Atribut: rombus (diamond)", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "d", text: "Entiti: rombus (diamond); Atribut: bulatan bujur (oval)", misconception: "mc-f3-41-kekardinalan" },
         ],
         answer: "a",
         explanation:
-          "Simbol piawai ERD mewakili entiti dengan segi empat tepat dan atribut dengan bulatan bujur.",
+          "Simbol piawai ERD mewakili entiti dengan segi empat tepat dan atribut dengan bulatan bujur. Simbol rombus pula mewakili hubungan antara entiti, bukan entiti atau atribut.",
       },
       {
         id: "f3-4.1.2-q07",
@@ -367,14 +369,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Contoh 4.2 (persekitaran makmal komputer, Rajah 4.9 buku teks), yang manakah merupakan pasangan **Entiti → Atribut** yang betul?",
         options: [
-          { id: "a", text: "Entiti: KOMPUTER → Atribut: Nombor_Siri, Jenama, Model, Buatan" },
-          { id: "b", text: "Entiti: Nombor_Siri → Atribut: KOMPUTER", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c", text: "Entiti: Harga → Atribut: MAKMAL", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "d", text: "Entiti: Jenama → Atribut: MURID", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "a", text: "Entiti: KOMPUTER → Atribut: Nombor_Siri, Jenama, Model" },
+          { id: "b", text: "Entiti: Nombor_Siri → Atribut: KOMPUTER, Jenama, Model", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Entiti: MAKMAL → Atribut: KOMPUTER, Nombor_Siri, Jenama", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "d", text: "Entiti: Jenama → Atribut: KOMPUTER, Model, Buatan, Harga", misconception: "mc-f3-41-entiti-atribut" },
         ],
         answer: "a",
         explanation:
-          "Rajah 4.9 melakarkan entiti `KOMPUTER` yang mempunyai empat atribut: `Nombor_Siri`, `Jenama`, `Model` dan `Buatan`.",
+          "Rajah 4.9 melakarkan entiti `KOMPUTER` yang mempunyai empat atribut: `Nombor_Siri`, `Jenama`, `Model` dan `Buatan`. `KOMPUTER` ialah entiti, jadi ia tidak boleh menjadi atribut, manakala `Nombor_Siri` dan `Jenama` ialah atribut, bukan entiti.",
       },
       {
         id: "f3-4.1.2-q09",
@@ -383,10 +385,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah reka bentuk pangkalan data antara sebuah hospital dengan sebuah pasar raya adalah berbeza?",
         options: [
-          { id: "a", text: "Kerana setiap organisasi mempunyai persekitaran entiti dan atribut yang berlainan mengikut keperluan operasinya" },
-          { id: "b", text: "Kerana SQL tidak boleh digunakan di pasar raya", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: "Kerana hospital tidak dibenarkan mempunyai lebih daripada satu entiti", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "d", text: "Kerana pasar raya hanya menggunakan sistem fail manual", misconception: "mc-f3-41-sistem-fail" },
+          { id: "a", text: "Setiap organisasi mempunyai entiti dan atribut yang berbeza" },
+          { id: "b", text: "SQL hanya boleh digunakan oleh hospital, bukan oleh pasar raya", misconception: "mc-f3-41-sql-dbms" },
+          { id: "c", text: "Hospital tidak dibenarkan mempunyai lebih daripada satu entiti", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "d", text: "Pasar raya hanya menggunakan sistem fail manual", misconception: "mc-f3-41-sistem-fail" },
         ],
         answer: "a",
         explanation:
@@ -400,13 +402,13 @@ export const checkpoints: Checkpoint[] = [
           "Dalam perisian pangkalan data hubungan, istilah **lajur** pada sesuatu jadual juga dikenali sebagai:",
         options: [
           { id: "a", text: "Medan (field) yang mewakili satu atribut" },
-          { id: "b", text: "Rekod yang mewakili satu entiti", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c", text: "Subform", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Laporan cetakan", misconception: "mc-f3-41-objek-access" },
+          { id: "b", text: "Rekod (record) yang mewakili satu baris data", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Kekunci primer yang mengenal pasti setiap rekod", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Entiti yang mewakili keseluruhan jadual", misconception: "mc-f3-41-entiti-atribut" },
         ],
         answer: "a",
         explanation:
-          "Setiap lajur dalam jadual dipanggil medan (field) dan mewakili satu atribut bagi entiti tersebut.",
+          "Setiap lajur dalam jadual dipanggil medan (field) dan mewakili satu atribut bagi entiti tersebut. Baris ialah rekod, keseluruhan jadual ialah entiti, dan kekunci primer hanyalah satu medan khas.",
       },
     ],
   },
@@ -525,16 +527,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Merujuk Uji Minda 4.4 (halaman 122 buku teks): satu borang hanya mengandungi **nama, jantina, kaum, alamat rumah dan nombor telefon** sahaja. Antara lima atribut tersebut, yang manakah paling sesuai dipilih sebagai kekunci primer?",
+          "Merujuk Uji Minda 4.4 (halaman 122 buku teks): satu borang hanya mengandungi **nama, jantina, kaum, alamat rumah dan nombor telefon bimbit** sahaja. Antara atribut tersebut, yang manakah paling sesuai dipilih sebagai kekunci primer?",
         options: [
-          { id: "a", text: "Nombor telefon, kerana ia paling unik berbanding nama, jantina, kaum dan alamat rumah" },
-          { id: "b", text: "Jantina", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Kaum", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Alamat rumah (adik-beradik tinggal di alamat sama)", misconception: "mc-f3-41-kekunci" },
+          { id: "a", text: "Nombor telefon bimbit" },
+          { id: "b", text: "Alamat rumah", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Nama penuh", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Gabungan nama dan jantina", misconception: "mc-f3-41-kekunci" },
         ],
         answer: "a",
         explanation:
-          "Antara pilihan yang diberi tanpa nombor ID khas, nombor telefon peribadi mempunyai keunikan paling tinggi bagi setiap individu.",
+          "Kekunci primer mesti unik bagi setiap rekod. Nombor telefon bimbit peribadi lazimnya berbeza bagi setiap individu. Alamat rumah dikongsi oleh adik-beradik, nama penuh boleh sama antara dua orang, dan gabungan nama dengan jantina juga boleh berulang. Dalam reka bentuk sebenar, atribut ID khas lebih baik ditambah.",
       },
       {
         id: "f3-4.1.3-q08",
@@ -543,10 +545,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah perbezaan antara kekunci primer dan kekunci asing dari segi kemasukan nilai kosong (`null`) mengikut jadual halaman 123 buku teks?",
         options: [
-          { id: "a", text: "Kekunci primer tidak boleh menerima nilai kosong (null), manakala kekunci asing boleh menerima nilai kosong dalam keadaan tertentu" },
-          { id: "b", text: "Kedua-duanya wajib dibiarkan kosong (null)", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Kekunci primer boleh kosong, manakala kekunci asing dilarang kosong", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Nilai null bermaksud nombor sifar", misconception: "mc-f3-41-kekunci" },
+          { id: "a", text: "Kekunci primer tidak boleh kosong; kekunci asing boleh kosong" },
+          { id: "b", text: "Kedua-dua kekunci tidak boleh menerima nilai kosong (null)", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Kekunci primer boleh kosong, manakala kekunci asing tidak boleh kosong", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Kedua-dua kekunci boleh kosong selagi nilainya tidak berulang", misconception: "mc-f3-41-kekunci" },
         ],
         answer: "a",
         explanation:
@@ -576,13 +578,13 @@ export const checkpoints: Checkpoint[] = [
           "Di manakah kedudukan lazim kekunci primer dalam susunan lajur sesebuah jadual pangkalan data (nota fakta halaman 121)?",
         options: [
           { id: "a", text: "Pada medan pertama di sebelah paling kiri jadual" },
-          { id: "b", text: "Sentiasa pada baris paling bawah jadual", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c", text: "Di luar jadual", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Hanya muncul selepas laporan dicetak", misconception: "mc-f3-41-objek-access" },
+          { id: "b", text: "Pada baris pertama di bahagian paling atas jadual", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Pada medan terakhir di sebelah paling kanan jadual", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Di mana-mana medan, asalkan nilainya nombor", misconception: "mc-f3-41-kekunci" },
         ],
         answer: "a",
         explanation:
-          "Kekunci primer kebiasaannya diletakkan pada medan pertama sebelah kiri jadual.",
+          "Kekunci primer ialah satu medan (lajur), bukan baris, dan kebiasaannya diletakkan pada medan pertama di sebelah kiri jadual. Nilainya tidak semestinya nombor, contohnya `SM101`.",
       },
       {
         id: "f3-4.1.3-q11",
@@ -591,14 +593,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah pengatur cara pangkalan data tidak boleh memasukkan dua rekod murid yang kedua-duanya mempunyai `ID_Murid = 'SM101'` ke dalam jadual `MURID`?",
         options: [
-          { id: "a", text: "Kerana `ID_Murid` ialah kekunci primer yang melarang sebarang pertindihan atau pengulangan nilai" },
-          { id: "b", text: "Kerana huruf `'S'` tidak dibenarkan dalam Microsoft Access", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Kerana sebuah jadual hanya boleh menyimpan satu rekod murid sahaja", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "d", text: "Kerana `SM101` ialah pernyataan SQL", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "a", text: "`ID_Murid` ialah kekunci primer yang mesti unik" },
+          { id: "b", text: "`ID_Murid` ialah kekunci asing yang tidak boleh berulang", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Huruf `S` tidak dibenarkan dalam medan jenis `Short Text`", misconception: "mc-f3-41-objek-access" },
+          { id: "d", text: "Jadual `MURID` hanya boleh menyimpan satu rekod sahaja", misconception: "mc-f3-41-entiti-atribut" },
         ],
         answer: "a",
         explanation:
-          "Kekunci primer menjamin keunikan setiap rekod dan menolak nilai pendua secara automatik.",
+          "Kekunci primer menjamin keunikan setiap rekod dan menolak nilai pendua secara automatik. Kekunci asing pula boleh berulang, dan `Short Text` menerima huruf serta nombor.",
       },
       {
         id: "f3-4.1.3-q12",
@@ -607,14 +609,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam jadual `BUKU` halaman 125, murid `PSS002` (Adam Aqil) muncul pada dua baris buku berbeza (`F101` dan `F102`). Mengapakah `PSS002` dibenarkan berulang di dalam jadual `BUKU`?",
         options: [
-          { id: "a", text: "Kerana dalam jadual `BUKU`, `ID_Murid` ialah kekunci asing (seorang murid boleh meminjam lebih daripada sebuah buku)" },
-          { id: "b", text: "Kerana `ID_Murid` ialah kekunci primer bagi jadual `BUKU`", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Kerana berlaku ralat kerosakan pangkalan data", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Kerana buku `F101` dan `F102` ialah buku yang sama", misconception: "mc-f3-41-kekunci" },
+          { id: "a", text: "Dalam `BUKU`, `ID_Murid` ialah kekunci asing" },
+          { id: "b", text: "Dalam `BUKU`, `ID_Murid` ialah kekunci primer", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Setiap jadual boleh mempunyai lebih daripada satu kekunci primer", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Kekunci primer `ID_Murid` dalam `MURID` boleh berulang", misconception: "mc-f3-41-kekunci" },
         ],
         answer: "a",
         explanation:
-          "Nilai kekunci asing (`ID_Murid` dalam `BUKU`) boleh berulang untuk mewakili seorang murid yang meminjam beberapa buah buku.",
+          "Dalam jadual `BUKU`, `ID_Murid` ialah kekunci asing. Nilai kekunci asing boleh berulang untuk mewakili seorang murid yang meminjam lebih daripada sebuah buku. Kekunci primer pula mesti unik dan hanya ada satu bagi setiap jadual.",
       },
     ],
   },
@@ -658,7 +660,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Merujuk Aktiviti 4.3 (folio digital ASK, halaman 126 buku teks), asingkan tiga syarat berikut mengikut kekardinalannya.",
+          "Merujuk Aktiviti 4.3 (folio digital ASK, halaman 126 buku teks), asingkan pernyataan berikut mengikut kekardinalannya.",
         buckets: [
           { id: "satu", label: "Hubungan 1:1" },
           { id: "banyak", label: "Hubungan 1:M" },
@@ -670,7 +672,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c4", text: "Seorang guru mata pelajaran menyemak kesemua folio murid kelas itu", bucket: "banyak", misconception: "mc-f3-41-kekardinalan" },
         ],
         explanation:
-          "Satu murid → satu tugasan ialah `1:1`; satu murid → banyak sumber dan satu guru → banyak folio ialah `1:M`.",
+          "Satu murid → satu tugasan folio dan satu murid → satu nombor kad pengenalan ialah `1:1`. Satu murid → banyak sumber rujukan dan satu guru → banyak folio murid ialah `1:M`.",
       },
       {
         id: "f3-4.1.4-q03",
@@ -738,14 +740,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang dimaksudkan dengan **kekardinalan (cardinality)** dalam pangkalan data hubungan?",
         options: [
-          { id: "a", text: "Perhubungan bilangan rekod antara satu entiti dengan satu entiti yang lain dalam pangkalan data" },
-          { id: "b", text: "Bilangan huruf dalam kata laluan pangkalan data", misconception: "mc-f3-41-kekardinalan" },
-          { id: "c", text: "Saiz fail pangkalan data dalam unit megabait", misconception: "mc-f3-41-kekardinalan" },
-          { id: "d", text: "Susunan warna borang kemasukan data", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "Perhubungan bilangan rekod antara satu entiti dengan entiti lain" },
+          { id: "b", text: "Bilangan atribut (medan) yang dimiliki oleh satu entiti dalam jadual", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Bilangan rekod (baris) yang disimpan dalam satu jadual", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "d", text: "Simbol rombus yang mewakili hubungan dalam ERD", misconception: "mc-f3-41-kekardinalan" },
         ],
         answer: "a",
         explanation:
-          "Halaman 124 menerangkan kekardinalan merujuk kepada perhubungan antara entiti-entiti dalam satu pangkalan data seperti `1:1` dan `1:M`.",
+          "Halaman 124 menerangkan kekardinalan merujuk kepada perhubungan antara entiti-entiti dalam satu pangkalan data seperti `1:1` dan `1:M`. Bilangan atribut atau rekod dalam satu jadual bukan kekardinalan, dan rombus hanyalah simbol hubungan dalam ERD.",
       },
       {
         id: "f3-4.1.4-q07",
@@ -771,13 +773,13 @@ export const checkpoints: Checkpoint[] = [
           "Selain kekardinalan `one to one (1:1)` dan `one to many (1:M)`, apakah satu lagi jenis kekardinalan yang dinyatakan dalam nota fakta halaman 125 buku teks?",
         options: [
           { id: "a", text: "Many to many (M:N)" },
-          { id: "b", text: "Zero to zero (0:0)", misconception: "mc-f3-41-kekardinalan" },
-          { id: "c", text: "First to last (F:L)", misconception: "mc-f3-41-kekardinalan" },
-          { id: "d", text: "Top to bottom (T:B)", misconception: "mc-f3-41-kekardinalan" },
+          { id: "b", text: "Many to one (M:1)", misconception: "mc-f3-41-kekardinalan" },
+          { id: "c", text: "Zero to many (0:M)", misconception: "mc-f3-41-kekardinalan" },
+          { id: "d", text: "Entity to attribute (E:A)", misconception: "mc-f3-41-entiti-atribut" },
         ],
         answer: "a",
         explanation:
-          "Nota fakta halaman 125 menyebut jenis kekardinalan ketiga iaitu *many to many* (`M:N`).",
+          "Nota fakta halaman 125 menyebut jenis kekardinalan ketiga iaitu *many to many* (`M:N`). `M:1` hanyalah hubungan `1:M` yang dibaca dari arah bertentangan, manakala hubungan entiti dengan atribut bukan kekardinalan.",
       },
       {
         id: "f3-4.1.4-q09",
@@ -786,14 +788,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam satu sekolah, sebuah `JABATAN` (contohnya Bidang Sains & Matematik) mempunyai ramai `GURU`, manakala setiap guru bernaung di bawah satu `JABATAN` utama sahaja. Apakah kekardinalan antara `JABATAN` dan `GURU`?",
         options: [
-          { id: "a", text: "One to many (1:M) dari JABATAN kepada GURU" },
+          { id: "a", text: "One to many (1:M)" },
           { id: "b", text: "One to one (1:1)", misconception: "mc-f3-41-kekardinalan" },
           { id: "c", text: "Tiada hubungan langsung", misconception: "mc-f3-41-kekardinalan" },
-          { id: "d", text: "Hubungan songsang tanpa kekunci", misconception: "mc-f3-41-kekardinalan" },
+          { id: "d", text: "Many to many (M:N)", misconception: "mc-f3-41-kekardinalan" },
         ],
         answer: "a",
         explanation:
-          "Satu rekod `JABATAN` berhubung dengan banyak rekod `GURU`, menghasilkan hubungan `1:M`.",
+          "Satu rekod `JABATAN` berhubung dengan banyak rekod `GURU`, menghasilkan hubungan `1:M` dari `JABATAN` kepada `GURU`. Hubungan ini bukan `M:N` kerana setiap guru bernaung di bawah satu jabatan sahaja.",
       },
       {
         id: "f3-4.1.4-q10",
@@ -802,14 +804,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bagaimanakah hubungan `1:M` antara `MURID (1)` dan `BUKU (M)` direalisasikan di dalam jadual hubungan pangkalan data?",
         options: [
-          { id: "a", text: "Kekunci primer `ID_Murid` daripada jadual `MURID` diletakkan sebagai kekunci asing di dalam jadual `BUKU`" },
-          { id: "b", text: "Semua judul buku dimampatkan ke dalam satu sel tunggal dalam jadual `MURID`", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Jadual `MURID` dipadamkan daripada pangkalan data", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Kedua-dua jadual tidak berkongsi sebarang atribut", misconception: "mc-f3-41-kekunci" },
+          { id: "a", text: "`ID_Murid` dari `MURID` menjadi kekunci asing dalam `BUKU`" },
+          { id: "b", text: "Semua judul buku disimpan dalam satu medan jadual `MURID`", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "`ID_Buku` daripada `BUKU` menjadi kekunci asing di dalam `MURID`", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "`ID_Murid` menjadi kekunci primer dalam jadual `BUKU`", misconception: "mc-f3-41-kekunci" },
         ],
         answer: "a",
         explanation:
-          "Dalam hubungan `1:M`, kekunci primer pada bahagian `1` (`MURID.ID_Murid`) menjadi kekunci asing pada bahagian `M` (`BUKU.ID_Murid`).",
+          "Dalam hubungan `1:M`, kekunci primer pada bahagian `1` (`MURID.ID_Murid`) menjadi kekunci asing pada bahagian `M` (`BUKU.ID_Murid`). Jika `ID_Buku` diletakkan dalam `MURID`, seorang murid hanya boleh dikaitkan dengan sebuah buku; `ID_Murid` pula tidak boleh menjadi kekunci primer `BUKU` kerana ia berulang.",
       },
     ],
   },
@@ -984,30 +986,30 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah maksud singkatan **DBMS** dan apakah contoh perisian DBMS selain Microsoft Access yang disenaraikan pada halaman 127 buku teks?",
         options: [
-          { id: "a", text: "Database Management System — contohnya MySQL, Oracle, PostgreSQL dan Microsoft SQL Server" },
-          { id: "b", text: "Digital Binary Machine Code — contohnya Notepad dan Paint", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Data Backup Media Storage — contohnya cakera padat", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Direct Browser Mail Service — contohnya pelayar web", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Database Management System, contohnya MySQL dan Oracle" },
+          { id: "b", text: "Database Management System, contohnya bahasa SQL dan Python", misconception: "mc-f3-41-sql-dbms" },
+          { id: "c", text: "Data Base Machine Software, contohnya MySQL dan Oracle", misconception: "mc-f3-41-sql-dbms" },
+          { id: "d", text: "Database Management System, contohnya Microsoft Excel dan Word", misconception: "mc-f3-41-sql-dbms" },
         ],
         answer: "a",
         explanation:
-          "DBMS (Sistem Pengurusan Pangkalan Data) merangkumi Microsoft Access, MySQL, Oracle, DB2, Informix, Sybase, PostgreSQL dan SQL Server.",
+          "DBMS bermaksud Database Management System (Sistem Pengurusan Pangkalan Data). Contohnya Microsoft Access, MySQL, Oracle, DB2, Informix, Sybase, PostgreSQL dan SQL Server. SQL dan Python ialah bahasa, manakala Excel dan Word bukan perisian pangkalan data.",
       },
       {
         id: "f3-4.1.5-q07",
         kind: "mcq",
         skill: "recall",
         prompt:
-          "Simbol manakah yang **TIDAK dibenarkan** terkandung di dalam nama atribut/medan dalam Microsoft Access (nota fakta halaman 131)?",
+          "Simbol manakah yang **TIDAK dibenarkan** terkandung di dalam nama atribut/medan dalam Microsoft Access?",
         options: [
-          { id: "a", text: "Titik (`.`), tanda seruan (`!`) dan tanda sama dengan (`=`)" },
-          { id: "b", text: "Garis bawah (`_`) seperti `ID_Murid`", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Huruf besar A hingga Z", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Titik (`.`), tanda seruan (`!`) dan kurungan siku (`[ ]`)" },
+          { id: "b", text: "Garis bawah (`_`) dan tanda sempang (`-`) seperti `ID_Murid`", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Huruf besar A hingga Z dan huruf kecil a hingga z", misconception: "mc-f3-41-objek-access" },
           { id: "d", text: "Angka 1 hingga 9 pada hujung nama seperti `Markah1`", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Microsoft Access melarang simbol titik (`.`), tanda seruan (`!`) dan tanda sama dengan (`=`) pada nama medan.",
+          "Microsoft Access tidak membenarkan titik (`.`), tanda seruan (`!`), kurungan siku (`[ ]`) dan tanda aksen grave dalam nama medan. Huruf, angka, garis bawah dan tanda sempang dibenarkan.",
       },
       {
         id: "f3-4.1.5-q08",
@@ -1016,10 +1018,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk nota fakta halaman 132 buku teks, mengapakah amalan menggunakan garis bawah `_` seperti `Nama_Murid` (tanpa ruang kosong) sangat digalakkan walaupun Access membenarkan ruang kosong?",
         options: [
-          { id: "a", text: "Kerana dalam penulisan pernyataan SQL, nama atribut tidak boleh dijarakkan dengan ruang kosong biasa" },
-          { id: "b", text: "Kerana ruang kosong menukarkan jenis data kepada Number", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Kerana garis bawah menjadikan medan itu kekunci primer secara automatik", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Kerana ruang kosong memadamkan jadual", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Dalam pernyataan SQL, nama atribut tidak boleh dijarakkan dengan ruang kosong" },
+          { id: "b", text: "Ruang kosong menukarkan jenis data medan itu kepada `Number`", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Garis bawah menjadikan medan itu kekunci primer secara automatik", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "Nama medan dengan garis bawah dipaparkan sebagai tajuk borang secara automatik", misconception: "mc-f3-41-borang-laporan" },
         ],
         answer: "a",
         explanation:
@@ -1032,14 +1034,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Uji Minda 4.13 (halaman 148): jika `ID_Murid` dalam jadual `MURID` menggunakan format `'SM101'` (`Short Text`), apakah jenis data yang WAJIB ditetapkan pada kekunci asing `ID_Murid` dalam jadual `MARKAH`?",
         options: [
-          { id: "a", text: "`Short Text` juga, kerana kekunci asing wajib sepadan jenis datanya dengan kekunci primer yang dirujuk" },
+          { id: "a", text: "`Short Text`" },
           { id: "b", text: "`Date/Time`", misconception: "mc-f3-41-objek-access" },
           { id: "c", text: "`Number`", misconception: "mc-f3-41-objek-access" },
           { id: "d", text: "`AutoNumber`", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Untuk mewujudkan hubungan dan Enforce Referential Integrity antara dua jadual, medan penghubung pada kedua-dua jadual mesti mempunyai jenis data yang sepadan.",
+          "Kekunci asing wajib sepadan jenis datanya dengan kekunci primer yang dirujuk, jadi `ID_Murid` dalam `MARKAH` juga `Short Text`. Untuk mewujudkan hubungan dan Enforce Referential Integrity, medan penghubung pada kedua-dua jadual mesti mempunyai jenis data yang sepadan; `AutoNumber` dan `Number` tidak boleh menyimpan nilai seperti `SM101`.",
       },
       {
         id: "f3-4.1.5-q10",
@@ -1048,14 +1050,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Rajah 4.15 buku teks, apakah urutan langkah perancangan yang betul sebelum menghasilkan objek jadual, borang, pertanyaan dan laporan bagi sistem `SisMaP`?",
         options: [
-          { id: "a", text: "Tentukan tujuan → Tentukan entiti → Tentukan atribut → Tentukan hubungan dan kekardinalan → Hasilkan pangkalan data" },
-          { id: "b", text: "Cetak laporan → Bina borang → Padam jadual → Tentukan tujuan", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Tulis SQL dahulu sebelum wujudkan sebarang entiti atau atribut", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "d", text: "Bina hubungan dahulu sebelum mencipta jadual", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Tujuan → Entiti → Atribut → Hubungan dan kekardinalan → Hasilkan pangkalan data" },
+          { id: "b", text: "Tujuan → Atribut → Entiti → Hubungan dan kekardinalan → Hasilkan pangkalan data", misconception: "mc-f3-41-entiti-atribut" },
+          { id: "c", text: "Entiti → Atribut → Tujuan → Hubungan dan kekardinalan → Hasilkan pangkalan data" },
+          { id: "d", text: "Tujuan → Entiti → Atribut → Hasilkan pangkalan data → Hubungan dan kekardinalan" },
         ],
         answer: "a",
         explanation:
-          "Rajah 4.15 menggariskan 5 langkah teratur: tujuan → entiti → atribut → hubungan/kekardinalan → pembinaan pangkalan data.",
+          "Rajah 4.15 menggariskan 5 langkah teratur: tujuan → entiti → atribut → hubungan/kekardinalan → pembinaan pangkalan data. Tujuan menentukan entiti yang diperlukan, atribut hanya boleh ditentukan selepas entiti dikenal pasti, dan hubungan dirancang sebelum pangkalan data dihasilkan.",
       },
     ],
   },
@@ -1143,10 +1145,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun aliran navigasi rekod pada bahagian bawah borang (Jadual 4.5): daripada rekod pertama, pergi ke rekod seterusnya, kemudian lompat ke rekod terakhir, dan akhirnya cipta rekod kosong baharu.",
         steps: [
-          { id: "s1", text: "Klik butang |< untuk memastikan berada pada rekod pertama" },
-          { id: "s2", text: "Klik butang > untuk beralih kepada rekod berikutnya (rekod ke-2)" },
-          { id: "s3", text: "Klik butang >| untuk melompat terus kepada rekod terakhir" },
-          { id: "s4", text: "Klik butang >* untuk mewujudkan satu rekod kosong yang baharu" },
+          { id: "s1", text: "Klik butang |<" },
+          { id: "s2", text: "Klik butang >" },
+          { id: "s3", text: "Klik butang >|" },
+          { id: "s4", text: "Klik butang >*" },
         ],
         misconception: "mc-f3-41-borang-laporan",
         explanation:
@@ -1159,14 +1161,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah fungsi utama objek **borang (form)** dalam sebuah sistem pangkalan data?",
         options: [
-          { id: "a", text: "Menyediakan antara muka pengguna yang interaktif dan mesra pengguna untuk memasukkan, memaparkan serta mengubah suai rekod data" },
-          { id: "b", text: "Menyulitkan jadual menggunakan kunci peribadi", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "Antara muka untuk memasukkan, memaparkan dan mengubah suai rekod" },
+          { id: "b", text: "Memaparkan ringkasan data berkumpulan dalam format yang sedia untuk dicetak", misconception: "mc-f3-41-objek-access" },
           { id: "c", text: "Menggantikan jadual supaya data tidak disimpan di dalam jadual", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Menjalankan isihan buih pada kod Python", misconception: "mc-f3-41-borang-laporan" },
+          { id: "d", text: "Menapis rekod yang memenuhi kriteria tertentu daripada jadual", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Borang bertindak sebagai antara muka pengguna supaya kemasukan dan pengurusan rekod lebih teratur berbanding mengedit jadual mentah secara langsung.",
+          "Borang bertindak sebagai antara muka pengguna supaya kemasukan dan pengurusan rekod lebih teratur berbanding mengedit jadual mentah secara langsung. Data tetap disimpan dalam jadual; ringkasan bercetak ialah fungsi laporan dan penapisan rekod ialah fungsi pertanyaan.",
       },
       {
         id: "f3-4.1.6-q07",
@@ -1175,14 +1177,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam tetingkap Form Wizard (halaman 141 buku teks), apakah perbezaan antara butang `>` dengan butang `>>`?",
         options: [
-          { id: "a", text: "Butang `>` memindahkan satu medan yang diklik sahaja, manakala `>>` memindahkan kesemua medan sedia ada ke ruangan medan terpilih" },
-          { id: "b", text: "Butang `>` memadamkan medan, manakala `>>` memadamkan jadual", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c", text: "Butang `>` untuk isihan menaik, manakala `>>` untuk isihan menurun", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Tiada sebarang perbezaan antara kedua-duanya", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "`>` memindahkan satu medan terpilih; `>>` memindahkan semua medan" },
+          { id: "b", text: "`>` memindahkan semua medan; `>>` memindahkan satu medan terpilih", misconception: "mc-f3-41-borang-laporan" },
+          { id: "c", text: "`>` memindahkan satu medan; `>>` mengembalikan semua medan ke senarai asal", misconception: "mc-f3-41-borang-laporan" },
+          { id: "d", text: "`>` untuk isihan menaik; `>>` untuk isihan menurun", misconception: "mc-f3-41-borang-laporan" },
         ],
         answer: "a",
         explanation:
-          "`>` memindahkan medan tunggal yang dipilih; `>>` memindahkan semua medan serentak.",
+          "`>` memindahkan medan tunggal yang dipilih; `>>` memindahkan semua medan serentak ke ruangan medan terpilih. Butang `<` dan `<<` pula mengembalikan medan ke senarai asal.",
       },
       {
         id: "f3-4.1.6-q08",
@@ -1207,10 +1209,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa memasukkan rekod baharu menggunakan `Borang Murid` yang mempunyai `Borang Markah (Subform)` (halaman 146–147), mengapakah pengguna TIDAK perlu menaip semula `ID_Murid` di dalam Subform?",
         options: [
-          { id: "a", text: "Kerana kedua-dua borang telah berhubung, maka `ID_Murid` diisi secara automatik berdasarkan `ID_Murid` pada Borang Murid induk" },
-          { id: "b", text: "Kerana jadual `MARKAH` tidak mempunyai medan `ID_Murid`", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Kerana kekunci asing dilarang sama dengan kekunci primer", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Kerana Subform tidak menyimpan sebarang data", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "Borang dan subborang berhubung melalui `ID_Murid`, jadi ia diisi automatik" },
+          { id: "b", text: "Jadual `MARKAH` tidak mempunyai medan `ID_Murid` langsung", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Subborang hanya memaparkan data dan tidak menyimpan sebarang rekod", misconception: "mc-f3-41-borang-laporan" },
+          { id: "d", text: "`ID_Murid` ialah medan `AutoNumber` yang dijana sendiri oleh Access dalam setiap jadual", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
@@ -1223,9 +1225,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jika jenis data sesuatu medan ditetapkan sebagai `Number`, apakah **nilai lalai (default value)** yang terpapar pada ruangan borang kosong baharu (nota fakta halaman 146)?",
         options: [
-          { id: "a", text: "0 (sifar)" },
+          { id: "a", text: "0" },
           { id: "b", text: "100", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "TIADA", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Kosong (tiada nilai)", misconception: "mc-f3-41-objek-access" },
           { id: "d", text: "-1", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
@@ -1344,16 +1346,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Mengapakah pernyataan `SELECT Nama_Murid FROM MURID WHERE Kaum = MELAYU;` mencetuskan **ralat sintaks** dalam SQL (nota fakta halaman 152)?",
+          "Mengapakah pernyataan `SELECT Nama_Murid FROM MURID WHERE Kaum = MELAYU;` tidak memaparkan senarai murid berkaum Melayu seperti yang dikehendaki (nota fakta halaman 152)?",
         options: [
-          { id: "a", text: 'Kerana nilai kriteria teks `MELAYU` tidak diapit dengan tanda pembuka dan penutup kata (`"MELAYU"`)' },
-          { id: "b", text: "Kerana perkataan `SELECT` ditulis dalam huruf besar", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: "Kerana terdapat tanda koma bernoktah `;` di hujung pernyataan", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "d", text: "Kerana `FROM` tidak boleh diletakkan sebelum `WHERE`", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "a", text: 'Nilai teks `MELAYU` tidak diapit tanda petikan (`"MELAYU"`)' },
+          { id: "b", text: "Kata kunci `SELECT` mesti ditulis dalam huruf kecil", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "c", text: "Tanda koma bernoktah `;` tidak dibenarkan di hujung pernyataan", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "d", text: "Klausa `WHERE` mesti ditulis sebelum klausa `FROM`", misconception: "mc-f3-41-sintaks-sql" },
         ],
         answer: "a",
         explanation:
-          "Kriteria berjenis teks dalam klausa `WHERE` wajib diletakkan di dalam tanda petikan (`\"MELAYU\"` atau `'MELAYU'`).",
+          "Kriteria berjenis teks dalam klausa `WHERE` wajib diletakkan di dalam tanda petikan (`\"MELAYU\"` atau `'MELAYU'`). Tanpa tanda petikan, `MELAYU` dianggap nama medan, bukan nilai teks: Access memaparkan kotak *Enter Parameter Value*, manakala DBMS lain melaporkan medan `MELAYU` tidak wujud.",
       },
       {
         id: "f3-4.1.7-q08",
@@ -1363,13 +1365,13 @@ export const checkpoints: Checkpoint[] = [
           "Merujuk Aktiviti 4.6 (jadual `GURU_PENASIHAT`), pernyataan SQL manakah memaparkan `ID_Guru`, `ID_Murid`, `Nama_Guru` dan `Unit_Beruniform` khusus untuk unit **KADET POLIS** sahaja?",
         options: [
           { id: "a", text: 'SELECT ID_Guru, ID_Murid, Nama_Guru, Unit_Beruniform FROM GURU_PENASIHAT WHERE Unit_Beruniform = "KADET POLIS";' },
-          { id: "b", text: 'SELECT * FROM GURU_PENASIHAT ORDER BY "KADET POLIS";', misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: 'WHERE Unit_Beruniform = "KADET POLIS" SELECT ID_Guru FROM GURU_PENASIHAT;', misconception: "mc-f3-41-sintaks-sql" },
-          { id: "d", text: "SELECT KADET POLIS FROM Unit_Beruniform;", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "b", text: "SELECT ID_Guru, ID_Murid, Nama_Guru, Unit_Beruniform FROM GURU_PENASIHAT WHERE Unit_Beruniform = KADET POLIS;", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "c", text: 'SELECT ID_Guru, ID_Murid, Nama_Guru, Unit_Beruniform FROM GURU_PENASIHAT ORDER BY Unit_Beruniform = "KADET POLIS";', misconception: "mc-f3-41-sintaks-sql" },
+          { id: "d", text: 'SELECT ID_Guru, ID_Murid, Nama_Guru, Unit_Beruniform WHERE Unit_Beruniform = "KADET POLIS" FROM GURU_PENASIHAT;', misconception: "mc-f3-41-sintaks-sql" },
         ],
         answer: "a",
         explanation:
-          "Empat atribut yang dikehendaki disenaraikan selepas `SELECT`, diikuti `FROM GURU_PENASIHAT` dan syarat `WHERE Unit_Beruniform = \"KADET POLIS\"`.",
+          "Empat atribut yang dikehendaki disenaraikan selepas `SELECT`, diikuti `FROM GURU_PENASIHAT` dan syarat `WHERE Unit_Beruniform = \"KADET POLIS\"`. Nilai teks mesti diapit tanda petikan, `ORDER BY` hanya mengisih (tidak menapis), dan `FROM` mesti ditulis sebelum `WHERE`.",
       },
       {
         id: "f3-4.1.7-q09",
@@ -1378,14 +1380,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Microsoft Access, apakah urutan menu untuk membuka ruang menaip arahan SQL secara terus (Rajah 4.36 buku teks)?",
         options: [
-          { id: "a", text: "Klik Create >> Query Design, tambah jadual, kemudian klik View >> SQL View" },
-          { id: "b", text: "Klik File >> Print Preview", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Klik Create >> Form Wizard >> Columnar", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Klik Database Tools >> Cascade Delete", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Create >> Query Design, tambah jadual, kemudian View >> SQL View" },
+          { id: "b", text: "Create >> Query Wizard, pilih jadual, kemudian View >> Design View", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Create >> Table Design, tambah medan, kemudian View >> SQL View", misconception: "mc-f3-41-objek-access" },
+          { id: "d", text: "Create >> Form Wizard, pilih jadual, kemudian View >> Layout View", misconception: "mc-f3-41-borang-laporan" },
         ],
         answer: "a",
         explanation:
-          "Rajah 4.36 menunjukkan langkah `Create >> Query Design`, pilih jadual, klik `View >> SQL View`, taip pernyataan SQL dan klik `Run`.",
+          "Rajah 4.36 menunjukkan langkah `Create >> Query Design`, pilih jadual, klik `View >> SQL View`, taip pernyataan SQL dan klik `Run`. Table Design dan Form Wizard membina jadual dan borang, manakala Design View bukan ruang menaip SQL.",
       },
       {
         id: "f3-4.1.7-q10",
@@ -1505,7 +1507,8 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berdasarkan 5 rekod `GURU_PENASIHAT` pada soalan tadi, berapakah bilangan rekod bagi `WHERE Persatuan = \"SAINS\" OR Unit_Beruniform = \"KADET POLIS\"`?",
+          "Berdasarkan jadual `GURU_PENASIHAT` di bawah (halaman 160 buku teks), berapakah bilangan rekod yang dipaparkan bagi `WHERE Persatuan = \"SAINS\" OR Unit_Beruniform = \"KADET POLIS\"`?",
+        code: "ID_Guru | Persatuan     | Unit_Beruniform | Sukan\nGP01    | BAHASA MELAYU | KADET POLIS     | BOLA JARING\nGP02    | BAHASA MELAYU | KADET POLIS     | BOLA KERANJANG\nGP03    | MATEMATIK     | KADET POLIS     | BOLA KERANJANG\nGP04    | MATEMATIK     | PANDU PUTERI    | BADMINTON\nGP05    | SAINS         | PANDU PUTERI    | BADMINTON",
         accept: ["4"],
         inputMode: "numeric",
         placeholder: "Taip bilangan rekod...",
@@ -1535,7 +1538,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Merujuk Jadual 4.9 dan 4.10 buku teks (`1` mewakili BENAR, `0` mewakili PALSU): apakah hasil bagi `1 AND 0` ($1 \\land 0$)?",
+          "Merujuk Jadual 4.9 dan 4.10 buku teks (`1` mewakili BENAR, `0` mewakili PALSU): apakah hasil bagi `1 AND 0` (`1 ∧ 0`)?",
         accept: ["0", "PALSU"],
         placeholder: "0 atau 1",
         traps: [
@@ -1543,7 +1546,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "BENAR", misconception: "mc-f3-41-boolean-sql" },
         ],
         explanation:
-          "Dalam jadual kebenaran `AND` ($P \\land Q$), jika salah satu kriteria bernilai `0` (PALSU), hasilnya ialah `0` (PALSU).",
+          "Dalam jadual kebenaran `AND` (`P ∧ Q`), jika salah satu kriteria bernilai `0` (PALSU), hasilnya ialah `0` (PALSU).",
       },
       {
         id: "f3-4.1.8-q08",
@@ -1552,14 +1555,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Bilakah ungkapan Boolean `kriteria_1 OR kriteria_2` dalam klausa `WHERE` memulangkan nilai `PALSU` (rekod tidak dipilih)?",
         options: [
-          { id: "a", text: "Hanya apabila KEDUA-DUA `kriteria_1` dan `kriteria_2` bernilai PALSU" },
+          { id: "a", text: "Apabila kedua-dua kriteria bernilai PALSU" },
           { id: "b", text: "Apabila `kriteria_1` BENAR dan `kriteria_2` PALSU", misconception: "mc-f3-41-boolean-sql" },
           { id: "c", text: "Apabila kedua-dua kriteria bernilai BENAR", misconception: "mc-f3-41-boolean-sql" },
-          { id: "d", text: "Apabila `kriteria_2` bernilai BENAR", misconception: "mc-f3-41-boolean-sql" },
+          { id: "d", text: "Apabila salah satu kriteria sahaja bernilai PALSU", misconception: "mc-f3-41-boolean-sql" },
         ],
         answer: "a",
         explanation:
-          "Merujuk Jadual 4.9 buku teks, `P OR Q` hanya menghasilkan `PALSU` apabila `P = PALSU` dan `Q = PALSU`.",
+          "Merujuk Jadual 4.9 buku teks, `P OR Q` hanya menghasilkan `PALSU` apabila `P = PALSU` dan `Q = PALSU`. Jika sekurang-kurangnya satu kriteria BENAR, hasil `OR` ialah BENAR dan rekod dipilih.",
       },
       {
         id: "f3-4.1.8-q09",
@@ -1582,16 +1585,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Mengapakah klausa `WHERE Kaum = \"MELAYU\" OR \"CINA\"` adalah SALAH dari segi sintaks SQL standard?",
+          "Mengapakah klausa `WHERE Kaum = \"MELAYU\" OR \"CINA\"` tidak memaparkan murid berkaum CINA?",
         options: [
-          { id: "a", text: 'Kerana nama atribut perlu diulang lengkap pada kriteria kedua iaitu `WHERE Kaum = "MELAYU" OR Kaum = "CINA"`' },
-          { id: "b", text: "Kerana operator `OR` tidak wujud dalam SQL", misconception: "mc-f3-41-boolean-sql" },
-          { id: "c", text: "Kerana SQL hanya membenarkan satu kaum sahaja", misconception: "mc-f3-41-boolean-sql" },
-          { id: "d", text: "Kerana tanda sama dengan `=` tidak dibenarkan dalam `WHERE`", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "a", text: 'Atribut perlu diulang: `Kaum = "MELAYU" OR Kaum = "CINA"`' },
+          { id: "b", text: "Operator `OR` hanya memilih rekod yang memenuhi kriteria pertama", misconception: "mc-f3-41-boolean-sql" },
+          { id: "c", text: "Operator `AND` sepatutnya digunakan untuk memilih dua kaum", misconception: "mc-f3-41-boolean-sql" },
+          { id: "d", text: "Tanda petikan perlu dibuang: `Kaum = MELAYU OR CINA`", misconception: "mc-f3-41-sintaks-sql" },
         ],
         answer: "a",
         explanation:
-          "Sintaks umum halaman 158 menetapkan `WHERE kriteria_1 OR kriteria_2`, di mana setiap kriteria ialah ungkapan lengkap `atribut = nilai`.",
+          "Sintaks umum halaman 158 menetapkan `WHERE kriteria_1 OR kriteria_2`, di mana setiap kriteria ialah ungkapan lengkap `atribut = nilai`. `\"CINA\"` sahaja bukan kriteria lengkap kerana ia tidak dibandingkan dengan `Kaum`, jadi dalam kebanyakan DBMS (contohnya SQLite dan MySQL) pernyataan ini berjalan tanpa mesej ralat tetapi hanya memaparkan murid MELAYU. `AND` pula memulangkan 0 rekod kerana seorang murid tidak boleh berkaum MELAYU dan CINA serentak.",
       },
       {
         id: "f3-4.1.8-q11",
@@ -1616,14 +1619,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara dua pertanyaan berikut pada jadual yang sama:\n- Pertanyaan X: `SELECT * FROM MURID WHERE Jantina = \"LELAKI\" OR Kaum = \"INDIA\";`\n- Pertanyaan Y: `SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Kaum = \"INDIA\";`\nPernyataan manakah yang sentiasa benar?",
         options: [
-          { id: "a", text: "Bilangan rekod Pertanyaan X adalah lebih banyak atau sama dengan bilangan rekod Pertanyaan Y" },
-          { id: "b", text: "Pertanyaan Y sentiasa memulangkan lebih banyak rekod daripada Pertanyaan X", misconception: "mc-f3-41-boolean-sql" },
-          { id: "c", text: "Kedua-dua pertanyaan sentiasa memulangkan rekod yang tepat sama", misconception: "mc-f3-41-boolean-sql" },
-          { id: "d", text: "Pertanyaan X sentiasa memulangkan 0 rekod", misconception: "mc-f3-41-boolean-sql" },
+          { id: "a", text: "X memulangkan bilangan rekod yang lebih banyak atau sama dengan Y" },
+          { id: "b", text: "Y memulangkan bilangan rekod yang lebih banyak atau sama dengan X", misconception: "mc-f3-41-boolean-sql" },
+          { id: "c", text: "X dan Y sentiasa memulangkan rekod yang tepat sama", misconception: "mc-f3-41-boolean-sql" },
+          { id: "d", text: "X sentiasa memulangkan lebih banyak rekod daripada Y", misconception: "mc-f3-41-boolean-sql" },
         ],
         answer: "a",
         explanation:
-          "`AND` ialah subset ketat bagi `OR` (setiap rekod yang memenuhi kedua-dua syarat pasti memenuhi sekurang-kurangnya satu syarat).",
+          "Hasil `AND` ialah subset bagi hasil `OR`: setiap rekod yang memenuhi kedua-dua syarat pasti memenuhi sekurang-kurangnya satu syarat. Bilangannya boleh sama (contohnya jika semua murid LELAKI berkaum INDIA dan semua murid INDIA lelaki), tetapi Y tidak pernah lebih daripada X. Oleh itu X tidak semestinya lebih banyak, dan kedua-duanya tidak semestinya sama.",
       },
     ],
   },
@@ -1702,9 +1705,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Bina Pertanyaan (Query) menggunakan arahan SQL untuk menapis data khusus" },
           { id: "s4", text: "Jana Laporan (Report) berdasarkan hasil pertanyaan untuk pembentangan/cetakan" },
         ],
+        altOrders: [["s1", "s3", "s2", "s4"]],
         misconception: "mc-f3-41-objek-access",
         explanation:
-          "Aliran kerja pangkalan data bergerak daripada Table → Form (kemasukan data) → Query (capaian/tapisan) → Report (persembahan/cetakan).",
+          "Jadual mesti dibina dahulu kerana objek lain bergantung padanya, dan laporan dijana terakhir daripada hasil pertanyaan. Borang dan pertanyaan ialah objek berasingan, jadi kedua-duanya boleh dibina dalam mana-mana urutan; buku teks menggunakan aliran Table → Form (kemasukan data) → Query (capaian/tapisan) → Report (persembahan/cetakan).",
       },
       {
         id: "f3-4.1.9-q05",
@@ -1728,14 +1732,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Rajah 4.41 (halaman 164 buku teks), apakah **tiga pilihan susun atur (layout)** laporan yang disediakan dalam Report Wizard?",
         options: [
-          { id: "a", text: "Stepped Layout, Block Layout dan Outline Layout" },
-          { id: "b", text: "Linear, Binary dan Bubble", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "Stepped, Block dan Outline" },
+          { id: "b", text: "Columnar, Datasheet dan Justified", misconception: "mc-f3-41-borang-laporan" },
           { id: "c", text: "Short Text, Long Text dan AutoNumber", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Select, Where dan Order By", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "d", text: "Portrait, Landscape dan Stepped", misconception: "mc-f3-41-borang-laporan" },
         ],
         answer: "a",
         explanation:
-          "Rajah 4.41 memaparkan tiga jenis susun atur laporan dalam Report Wizard iaitu Stepped, Block dan Outline.",
+          "Rajah 4.41 memaparkan tiga jenis susun atur laporan dalam Report Wizard iaitu Stepped, Block dan Outline. Columnar, Datasheet dan Justified ialah susun atur Form Wizard, Portrait dan Landscape ialah orientasi halaman, dan Short Text hingga AutoNumber ialah jenis data.",
       },
       {
         id: "f3-4.1.9-q07",
@@ -1745,13 +1749,13 @@ export const checkpoints: Checkpoint[] = [
           "Apakah dua objek pangkalan data yang boleh dipilih sebagai sumber data semasa menjana **Laporan (Report)** (Uji Minda 4.15)?",
         options: [
           { id: "a", text: "Jadual (Table) atau Pertanyaan (Query)" },
-          { id: "b", text: " fail audio atau fail video sahaja".trim(), misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Teks sifer sahaja", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Carta alir sahaja", misconception: "mc-f3-41-objek-access" },
+          { id: "b", text: "Borang (Form) atau Laporan (Report) sedia ada", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Jadual (Table) sahaja", misconception: "mc-f3-41-objek-access" },
+          { id: "d", text: "Makro (Macro) atau Modul (Module)", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Dalam Langkah 2 Report Wizard (`Tables/Queries`), pengguna boleh memilih mana-mana Jadual atau Pertanyaan sedia ada.",
+          "Dalam Langkah 2 Report Wizard (`Tables/Queries`), pengguna boleh memilih mana-mana Jadual atau Pertanyaan sedia ada. Pertanyaan juga boleh menjadi sumber, jadi jawapan bukan Jadual sahaja; borang, laporan, makro dan modul tidak disenaraikan sebagai sumber data.",
       },
       {
         id: "f3-4.1.9-q08",
@@ -1776,14 +1780,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Selain menggunakan `Report Wizard`, bagaimanakah cara paling pantas untuk menjana laporan segera daripada satu jadual atau query yang sedang dipilih (nota fakta halaman 161)?",
         options: [
-          { id: "a", text: "Klik ikon `Report` pada tab Create dengan hanya satu klik" },
-          { id: "b", text: "Menaip kod Python", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Menekan Ctrl + Alt + Del", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Klik Relationships", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Klik ikon `Report` pada tab Create" },
+          { id: "b", text: "Klik ikon `Report Design` pada tab Create", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Klik ikon `Form` pada tab Create", misconception: "mc-f3-41-borang-laporan" },
+          { id: "d", text: "Klik `Print Preview` pada tab File", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Butang `Report` pada tab `Create` menjana laporan serta-merta dengan hanya satu klik berdasarkan jadual/query aktif.",
+          "Butang `Report` pada tab `Create` menjana laporan serta-merta dengan hanya satu klik berdasarkan jadual/query aktif. `Report Design` membuka laporan kosong untuk direka sendiri, `Form` menjana borang, dan `Print Preview` hanya mempratonton objek sedia ada.",
       },
       {
         id: "f3-4.1.9-q10",
@@ -1792,10 +1796,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah perbezaan tujuan utama antara objek **Borang (Form)** dengan objek **Laporan (Report)**?",
         options: [
-          { id: "a", text: "Borang dioptimumkan untuk kemasukan dan pengemaskinian data secara interaktif pada skrin, manakala Laporan dioptimumkan untuk persembahan rumusan dan cetakan" },
-          { id: "b", text: "Laporan digunakan untuk mencipta kekunci primer, manakala Borang untuk menulis SQL", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Borang hanya boleh dicetak di atas kertas tanpa skrin", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Tiada sebarang perbezaan fungsi antara kedua-duanya", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Borang untuk memasukkan dan mengemas kini data; Laporan untuk persembahan dan cetakan" },
+          { id: "b", text: "Borang untuk persembahan dan cetakan; Laporan untuk memasukkan dan mengemas kini data", misconception: "mc-f3-41-borang-laporan" },
+          { id: "c", text: "Borang untuk menapis rekod dengan SQL; Laporan untuk menyimpan data secara kekal", misconception: "mc-f3-41-objek-access" },
+          { id: "d", text: "Borang dan Laporan kedua-duanya digunakan untuk memasukkan dan mengemas kini data", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
@@ -1870,10 +1874,10 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Pintu 3 — Asingkan susun atur (*layout*) berikut sama ada tergolong dalam **Form Wizard (Borang)** atau **Report Wizard (Laporan)**.",
+          "Pintu 3 — Asingkan susun atur (*layout*) berikut mengikut tetingkap yang memaparkannya dalam buku teks: **Form Wizard (Borang)** atau **Report Wizard berkumpulan (Laporan, Rajah 4.41)**, iaitu Report Wizard selepas aras kumpulan (*grouping*) dipilih.",
         buckets: [
-          { id: "form", label: "Susun Atur Form Wizard" },
-          { id: "report", label: "Susun Atur Report Wizard" },
+          { id: "form", label: "Susun atur Form Wizard" },
+          { id: "report", label: "Susun atur Report Wizard berkumpulan (Rajah 4.41)" },
         ],
         cards: [
           { id: "c1", text: "Columnar", bucket: "form", misconception: "mc-f3-41-borang-laporan" },
@@ -1884,7 +1888,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c6", text: "Outline Layout", bucket: "report", misconception: "mc-f3-41-borang-laporan" },
         ],
         explanation:
-          "Form Wizard menyediakan Columnar, Tabular, Datasheet dan Justified; Report Wizard menyediakan Stepped, Block dan Outline.",
+          "Form Wizard menyediakan Columnar, Datasheet dan Justified (serta Tabular). Report Wizard yang menggunakan aras kumpulan (Rajah 4.41) menyediakan Stepped Layout, Block Layout dan Outline Layout. Tanpa aras kumpulan, Report Wizard juga menawarkan Columnar dan Justified, sebab itu bakul kedua dihadkan kepada Report Wizard berkumpulan.",
       },
       {
         id: "f3-4.1-b04",
@@ -1974,14 +1978,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 9 — Apakah yang berlaku apabila kotak **Enforce Referential Integrity** ditandakan semasa membina hubungan antara jadual `MURID` dan jadual `MARKAH`?",
         options: [
-          { id: "a", text: "Sistem memastikan tiada rekod markah boleh dimasukkan bagi `ID_Murid` yang tidak wujud di dalam jadual induk `MURID`" },
-          { id: "b", text: "Semua rekod dalam jadual `MURID` dipadamkan", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Kekunci primer bertukar menjadi jenis data Date/Time", misconception: "mc-f3-41-objek-access" },
-          { id: "d", text: "Pengguna dihalang daripada membina sebarang laporan", misconception: "mc-f3-41-objek-access" },
+          { id: "a", text: "Rekod `MARKAH` tidak boleh merujuk `ID_Murid` yang tiada dalam `MURID`" },
+          { id: "b", text: "Rekod `MURID` dipadam secara automatik apabila rekod `MARKAH` dipadam", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Setiap `ID_Murid` dalam `MARKAH` mesti unik dan tidak boleh berulang", misconception: "mc-f3-41-kekunci" },
+          { id: "d", text: "`ID_Murid` dalam `MARKAH` ditukar menjadi medan jenis `AutoNumber`", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Enforce Referential Integrity memastikan setiap nilai kekunci asing merujuk kepada nilai kekunci primer yang sah dalam jadual induk.",
+          "Enforce Referential Integrity memastikan setiap nilai kekunci asing merujuk kepada nilai kekunci primer yang sah dalam jadual induk, jadi markah tidak boleh dimasukkan bagi `ID_Murid` yang tidak wujud dalam `MURID`. Ia tidak memadam rekod induk, tidak menjadikan kekunci asing unik dan tidak mengubah jenis data.",
       },
       {
         id: "f3-4.1-b10",
@@ -1990,10 +1994,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 10 — Mengapakah pernyataan `SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Jantina = \"PEREMPUAN\";` memulangkan **0 rekod**?",
         options: [
-          { id: "a", text: "Kerana tiada satu rekod murid tunggal yang boleh memegang nilai `LELAKI` dan `PEREMPUAN` pada masa yang sama" },
-          { id: "b", text: "Kerana simbol `*` tidak boleh digabungkan dengan `WHERE`", misconception: "mc-f3-41-sintaks-sql" },
-          { id: "c", text: "Kerana operator `AND` tidak sah dalam SQL", misconception: "mc-f3-41-boolean-sql" },
-          { id: "d", text: "Kerana jadual `MURID` kosong", misconception: "mc-f3-41-boolean-sql" },
+          { id: "a", text: "Tiada satu rekod boleh bernilai `LELAKI` dan `PEREMPUAN` serentak" },
+          { id: "b", text: "Simbol `*` tidak boleh digabungkan dengan klausa `WHERE`", misconception: "mc-f3-41-sintaks-sql" },
+          { id: "c", text: "Operator `AND` memerlukan dua atribut berbeza, bukan atribut yang sama", misconception: "mc-f3-41-boolean-sql" },
+          { id: "d", text: "Nilai teks `LELAKI` dan `PEREMPUAN` perlu ditulis tanpa tanda petikan", misconception: "mc-f3-41-sintaks-sql" },
         ],
         answer: "a",
         explanation:
@@ -2007,13 +2011,13 @@ export const checkpoints: Checkpoint[] = [
           "Pintu 11 — Objek Microsoft Access manakah yang digunakan untuk mengekstrak data daripada dua jadual berhubung sebelum dijana menjadi laporan berformat?",
         options: [
           { id: "a", text: "Pertanyaan (Query)" },
-          { id: "b", text: "AutoNumber", misconception: "mc-f3-41-objek-access" },
-          { id: "c", text: "Columnar", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Komen Python", misconception: "mc-f3-41-objek-access" },
+          { id: "b", text: "Borang dengan subborang (Form)", misconception: "mc-f3-41-objek-access" },
+          { id: "c", text: "Jadual (Table)", misconception: "mc-f3-41-objek-access" },
+          { id: "d", text: "Laporan (Report)", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Query digunakan untuk mencapai dan menggabungkan maklumat daripada beberapa jadual sebelum dijana melalui Report Wizard.",
+          "Query digunakan untuk mencapai dan menggabungkan maklumat daripada beberapa jadual sebelum dijana melalui Report Wizard. Jadual hanya menyimpan data, borang (termasuk subborang) digunakan untuk kemasukan data, dan laporan ialah hasil akhir yang memaparkan data tersebut.",
       },
     ],
   },

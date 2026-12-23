@@ -17,6 +17,14 @@ export const misconceptions: Record<string, string> = {
     "Membuang sifar pendahulu pada kumpulan 4 bit di bahagian tengah/kanan apabila menukar digit perenambelasan kepada perduaan.",
   "hex-space-ignored":
     "Melupakan bahawa ruang kosong (`' '`) ialah satu aksara ASCII bernilai `32₁₀` (`20₁₆`) dalam mesej teks.",
+  "hex-letters-invalid":
+    "Menyangka abjad A hingga F bukan digit sah dalam Sistem Asas 16, sedangkan A hingga F mewakili nilai 10 hingga 15.",
+  "hex-group-from-left":
+    "Mengumpulkan empat digit perduaan bermula dari sebelah kiri dan bukannya bermula dari kanan (bit paling kurang bererti).",
+  "oct-place-base10":
+    "Menggunakan nilai tempat perpuluhan (1, 10, 100, 1000) atau perduaan (1, 2, 4, 8) dan bukannya kuasa lapan (1, 8, 64, 512, 4096).",
+  "bin-weights-reversed":
+    "Membaca nilai tempat nombor perduaan dari kiri ke kanan sebagai 1, 2, 4, 8… dan bukannya dari kanan ke kiri (2⁰ berada di paling kanan).",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -38,7 +46,7 @@ export const checkpoints: Checkpoint[] = [
           "Tiga daripada pernyataan berikut adalah BENAR mengenai Sistem Nombor Perenambelasan. Pilih SATU pernyataan yang GANJIL (tidak benar).",
         options: [
           { id: "a", text: "Menggunakan abjad A hingga G bagi mewakili nilai 10 hingga 16" },
-          { id: "b", text: "Juga dikenali sebagai Sistem Asas 16 atau sistem nombor heksadesimal", misconception: "hex-allows-g" },
+          { id: "b", text: "Juga dikenali sebagai Sistem Asas 16 atau sistem nombor heksadesimal" },
           { id: "c", text: "Ditandakan dengan subskrip 16 pada hujung nombor seperti 401₁₆" },
           { id: "d", text: "Nilai tempatnya ialah 1, 16, 256, 4096 dan seterusnya", misconception: "hex-place-wrong" },
         ],
@@ -70,9 +78,9 @@ export const checkpoints: Checkpoint[] = [
           "Tiga daripada nombor berikut ialah perwakilan SAH dalam sistem perenambelasan. Pilih SATU yang TIDAK SAH.",
         options: [
           { id: "a", text: "3G8₁₆" },
-          { id: "b", text: "F9A₁₆", misconception: "hex-allows-g" },
-          { id: "c", text: "10E₁₆" },
-          { id: "d", text: "BEEF₁₆", misconception: "hex-allows-g" },
+          { id: "b", text: "F9A₁₆", misconception: "hex-letters-invalid" },
+          { id: "c", text: "10E₁₆", misconception: "hex-letters-invalid" },
+          { id: "d", text: "BEEF₁₆", misconception: "hex-letters-invalid" },
         ],
         answer: "a",
         explanation:
@@ -101,10 +109,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan Jadual 1.7 buku teks bagi nombor `401₁₆`, berapakah nilai bagi digit `4`?",
         options: [
-          { id: "a", text: "1024 (kerana 4 × 16² = 4 × 256)" },
-          { id: "b", text: "400 (kerana 4 × 10²)", misconception: "hex-place-wrong" },
-          { id: "c", text: "64 (kerana 4 × 16¹)", misconception: "hex-place-wrong" },
-          { id: "d", text: "256" },
+          { id: "a", text: "1024 (4 × 16²)" },
+          { id: "b", text: "400 (4 × 10²)", misconception: "hex-place-wrong" },
+          { id: "c", text: "64 (4 × 16¹)", misconception: "hex-place-wrong" },
+          { id: "d", text: "256 (1 × 16²)" },
         ],
         answer: "a",
         explanation:
@@ -259,7 +267,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `175₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `175₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["AF", "af"],
         traps: [
           { answer: "1015", misconception: "hex-keep-raw-10to15" },
@@ -274,7 +282,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `255₁₀` (nilai maksimum satu saluran warna RGB) kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `255₁₀` (nilai maksimum satu saluran warna RGB) kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["FF", "ff"],
         traps: [
           { answer: "1515", misconception: "hex-keep-raw-10to15" },
@@ -289,7 +297,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `256₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `256₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["100"],
         traps: [
           { answer: "FF", misconception: "hex-letter-offbyone" },
@@ -304,7 +312,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `492₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `492₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["1EC", "1ec"],
         traps: [
           { answer: "CE1", misconception: "hex-rem-topdown" },
@@ -319,7 +327,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `934₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `934₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["3A6", "3a6"],
         traps: [
           { answer: "6A3", misconception: "hex-rem-topdown" },
@@ -334,7 +342,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `60₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `60₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["3C", "3c"],
         traps: [
           { answer: "312", misconception: "hex-keep-raw-10to15" },
@@ -349,7 +357,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perpuluhan `3003₁₀` kepada nombor perenambelasan.",
+          "Tukarkan nombor perpuluhan `3003₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["BBB", "bbb"],
         traps: [{ answer: "111111", misconception: "hex-keep-raw-10to15" }],
         explanation:
@@ -378,14 +386,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah persamaan utama antara kaedah penukaran nombor perpuluhan kepada perlapanan dengan penukaran nombor perpuluhan kepada perenambelasan?",
         options: [
-          { id: "a", text: "Kedua-duanya menggunakan pembahagian berulang dengan asas sasaran (8 atau 16) sehingga hasil bahagi menjadi 0 dan membaca baki dari bawah ke atas" },
-          { id: "b", text: "Kedua-duanya menukarkan baki 8 dan 9 kepada abjad A dan B", misconception: "hex-letter-offbyone" },
-          { id: "c", text: "Kedua-duanya membaca hasil bahagi dari atas ke bawah" },
-          { id: "d", text: "Kedua-duanya mendarab setiap digit dengan 16" },
+          { id: "a", text: "Kedua-duanya membahagi berulang dengan asas sasaran dan membaca baki dari bawah ke atas" },
+          { id: "b", text: "Kedua-duanya menukarkan baki 8 dan 9 kepada abjad A dan B sebelum dibaca", misconception: "hex-letter-offbyone" },
+          { id: "c", text: "Kedua-duanya membaca hasil bahagi, bukannya baki, dari atas ke bawah" },
+          { id: "d", text: "Kedua-duanya mendarab setiap digit dengan 16 mengikut nilai tempat" },
         ],
         answer: "a",
         explanation:
-          "Struktur algoritmanya sama (pengitlakan kaedah bahagi dengan asas nombor dan baca baki dari bawah ke atas); perbezaannya pada pembahagi (8 lwn 16) dan perwakilan baki 10–15 sebagai A–F.",
+          "Struktur algoritmanya sama (bahagi berulang dengan asas sasaran, 8 atau 16, sehingga hasil bahagi menjadi 0, kemudian baca baki dari bawah ke atas); perbezaannya pada pembahagi (8 lwn 16) dan perwakilan baki 10–15 sebagai A–F.",
       },
       {
         id: "f2-1.2.2-i-q11",
@@ -592,10 +600,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Rizal menulis `F0₁₆ = 15₁₀` kerana digit kedua ialah sifar. Mengapakah jawapan Rizal salah?",
         options: [
-          { id: "a", text: "Kerana `F` berada pada nilai tempat 16¹ (`15 × 16 = 240₁₀`), bukannya nilai tempat 16⁰" },
-          { id: "b", text: "Kerana `F` mewakili 16 dan bukannya 15", misconception: "hex-letter-offbyone" },
-          { id: "c", text: "Kerana sifar di kanan mesti ditambah sebagai 10" },
-          { id: "d", text: "Jawapan Rizal adalah betul" },
+          { id: "a", text: "`F` berada pada nilai tempat 16¹, jadi nilainya 15 × 16 = 240₁₀" },
+          { id: "b", text: "`F` mewakili 16 dan bukannya 15, jadi jawapannya 16₁₀", misconception: "hex-letter-offbyone" },
+          { id: "c", text: "Sifar di sebelah kanan mesti ditambah sebagai 10, jadi jawapannya 25₁₀" },
+          { id: "d", text: "Jawapan Rizal betul kerana sifar tidak menambah sebarang nilai" },
         ],
         answer: "a",
         explanation:
@@ -620,7 +628,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Apakah perwakilan 4-bit nombor perduaan bagi digit perenambelasan `A₁₆`?",
+          "Apakah perwakilan 4-bit nombor perduaan bagi digit perenambelasan `A₁₆`? (Tulis jawapan tanpa subskrip)",
         accept: ["1010"],
         traps: [
           { answer: "1011", misconception: "hex-letter-offbyone" },
@@ -635,7 +643,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perenambelasan `9F₁₆` kepada nombor perduaan 8-bit.",
+          "Tukarkan nombor perenambelasan `9F₁₆` kepada nombor perduaan 8-bit. (Tulis jawapan tanpa subskrip)",
         accept: ["10011111"],
         traps: [{ answer: "1001111", misconception: "hex-group-3bits" }],
         explanation:
@@ -647,7 +655,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perenambelasan `C3₁₆` kepada nombor perduaan 8-bit penuh.",
+          "Tukarkan nombor perenambelasan `C3₁₆` kepada nombor perduaan 8-bit penuh. (Tulis jawapan tanpa subskrip)",
         accept: ["11000011"],
         traps: [{ answer: "110011", misconception: "hex-drop-mid-zeros" }],
         explanation:
@@ -659,7 +667,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perenambelasan `70E₁₆` kepada nombor perduaan (tanpa sifar pendahulu di paling kiri).",
+          "Tukarkan nombor perenambelasan `70E₁₆` kepada nombor perduaan (tanpa sifar pendahulu di paling kiri). (Tulis jawapan tanpa subskrip)",
         accept: ["11100001110", "011100001110"],
         traps: [{ answer: "11101110", misconception: "hex-drop-mid-zeros" }],
         explanation:
@@ -671,7 +679,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perenambelasan `4B₁₆` (kod ASCII aksara `'K'`) kepada nombor perduaan 8-bit.",
+          "Tukarkan nombor perenambelasan `4B₁₆` (kod ASCII aksara `'K'`) kepada nombor perduaan 8-bit. (Tulis jawapan tanpa subskrip)",
         accept: ["01001011", "1001011"],
         traps: [{ answer: "01001100", misconception: "hex-letter-offbyone" }],
         explanation:
@@ -683,7 +691,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perenambelasan `D5₁₆` kepada nombor perduaan 8-bit.",
+          "Tukarkan nombor perenambelasan `D5₁₆` kepada nombor perduaan 8-bit. (Tulis jawapan tanpa subskrip)",
         accept: ["11010101"],
         traps: [{ answer: "1101101", misconception: "hex-drop-mid-zeros" }],
         explanation:
@@ -710,10 +718,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun kumpulan 4-bit berikut mengikut urutan abjad perenambelasan `A₁₆`, `B₁₆`, `D₁₆`, `F₁₆`.",
         steps: [
-          { id: "s1", text: "1010₂ (= A₁₆)" },
-          { id: "s2", text: "1011₂ (= B₁₆)" },
-          { id: "s3", text: "1101₂ (= D₁₆)" },
-          { id: "s4", text: "1111₂ (= F₁₆)" },
+          { id: "s1", text: "1010₂" },
+          { id: "s2", text: "1011₂" },
+          { id: "s3", text: "1101₂" },
+          { id: "s4", text: "1111₂" },
         ],
         explanation:
           "A=10 (1010₂), B=11 (1011₂), D=13 (1101₂), F=15 (1111₂).",
@@ -725,10 +733,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Farah menukarkan `82₁₆` kepada `100010₂` kerana `8 = 1000₂` dan `2 = 10₂`. Apakah kesilapan Farah?",
         options: [
-          { id: "a", text: "Digit `2₁₆` mesti ditulis sebagai 4 bit penuh iaitu `0010₂`, menjadikan jawapan `10000010₂`" },
-          { id: "b", text: "Digit `8₁₆` sepatutnya ditulis sebagai 3 bit sahaja", misconception: "hex-group-3bits" },
-          { id: "c", text: "`82₁₆` tidak boleh ditukar secara terus kepada perduaan" },
-          { id: "d", text: "Jawapan `100010₂` sebenarnya betul", misconception: "hex-drop-mid-zeros" },
+          { id: "a", text: "Digit `2₁₆` mesti ditulis 4 bit penuh (`0010₂`); jawapannya `10000010₂`" },
+          { id: "b", text: "Digit `8₁₆` sepatutnya ditulis 3 bit sahaja kerana setiap kumpulan perduaan ialah 3 bit", misconception: "hex-group-3bits" },
+          { id: "c", text: "`82₁₆` mesti ditukar kepada perpuluhan dahulu sebelum ditukar kepada perduaan" },
+          { id: "d", text: "Jawapan `100010₂` betul kerana sifar pendahulu boleh dibuang", misconception: "hex-drop-mid-zeros" },
         ],
         answer: "a",
         explanation:
@@ -741,14 +749,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah satu bait (8 bit) sangat mudah diwakilkan dengan sistem nombor perenambelasan?",
         options: [
-          { id: "a", text: "Kerana 8 bit terbahagi tepat kepada dua kumpulan 4 bit, maka sebarang 1 bait sentiasa diwakili tepat 2 digit perenambelasan (`00₁₆` hingga `FF₁₆`)" },
-          { id: "b", text: "Kerana 1 bait bersamaan 16 bit", misconception: "hex-place-wrong" },
+          { id: "a", text: "Kerana 8 bit terbahagi tepat kepada dua kumpulan 4 bit (2 digit perenambelasan)" },
+          { id: "b", text: "Kerana 1 bait bersamaan 16 bit, iaitu satu digit perenambelasan", misconception: "hex-place-wrong" },
           { id: "c", text: "Kerana setiap 3 bit membentuk 1 digit perenambelasan", misconception: "hex-group-3bits" },
-          { id: "d", text: "Kerana abjad A–F tidak menggunakan sebarang bit" },
+          { id: "d", text: "Kerana abjad A–F tidak menggunakan sebarang bit dalam memori" },
         ],
         answer: "a",
         explanation:
-          "2⁴ = 16, jadi 4 bit = 1 digit heksadesimal, dan 8 bit (1 bait) = tepat 2 digit heksadesimal tanpa sebarang baki bit!",
+          "2⁴ = 16, jadi 4 bit = 1 digit heksadesimal, dan 8 bit (1 bait) = tepat 2 digit heksadesimal (`00₁₆` hingga `FF₁₆`) tanpa sebarang baki bit!",
       },
       {
         id: "f2-1.2.2-iii-q11",
@@ -785,7 +793,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `111110011010₂` kepada nombor perenambelasan (Contoh 1.12 buku teks).",
+          "Tukarkan nombor perduaan `111110011010₂` kepada nombor perenambelasan (Contoh 1.12 buku teks). (Tulis jawapan tanpa subskrip)",
         accept: ["F9A", "f9a"],
         traps: [
           { answer: "7632", misconception: "hex-group-3bits" },
@@ -800,7 +808,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `101000000111₂` kepada nombor perenambelasan (Aktiviti 1.15 buku teks).",
+          "Tukarkan nombor perduaan `101000000111₂` kepada nombor perenambelasan (Aktiviti 1.15 buku teks). (Tulis jawapan tanpa subskrip)",
         accept: ["A07", "a07"],
         traps: [
           { answer: "A7", misconception: "hex-drop-mid-zeros" },
@@ -815,7 +823,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `11010110₂` kepada nombor perenambelasan.",
+          "Tukarkan nombor perduaan `11010110₂` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["D6", "d6"],
         traps: [
           { answer: "C6", misconception: "hex-letter-offbyone" },
@@ -830,11 +838,11 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `111011₂` (6 bit) kepada nombor perenambelasan.",
+          "Tukarkan nombor perduaan `111011₂` (6 bit) kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["3B", "3b"],
         traps: [
           { answer: "73", misconception: "hex-group-3bits" },
-          { answer: "EC", misconception: "hex-rem-topdown" },
+          { answer: "EC", misconception: "hex-group-from-left" },
         ],
         explanation:
           "Tambah dua sifar di kiri untuk cukupkan 4 bit: `0011 1011` → 3, 11 (B) = 3B₁₆.",
@@ -845,7 +853,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `10111110₂` kepada nombor perenambelasan.",
+          "Tukarkan nombor perduaan `10111110₂` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["BE", "be"],
         traps: [
           { answer: "1114", misconception: "hex-keep-raw-10to15" },
@@ -860,7 +868,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `1001110011₂` (10 bit) kepada nombor perenambelasan.",
+          "Tukarkan nombor perduaan `1001110011₂` (10 bit) kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["273"],
         traps: [{ answer: "1163", misconception: "hex-group-3bits" }],
         explanation:
@@ -872,7 +880,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Tukarkan nombor perduaan `110010101111₂` kepada nombor perenambelasan.",
+          "Tukarkan nombor perduaan `110010101111₂` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["CAF", "caf"],
         traps: [{ answer: "121015", misconception: "hex-keep-raw-10to15" }],
         explanation:
@@ -973,7 +981,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Dalam Contoh 1.14 buku teks, kod ASCII bagi aksara `'a'` ialah `97₁₀`. Tukarkan kepada nombor perenambelasan.",
+          "Dalam Contoh 1.14 buku teks, kod ASCII bagi aksara `'a'` ialah `97₁₀`. Tukarkan kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["61"],
         traps: [
           { answer: "16", misconception: "hex-rem-topdown" },
@@ -988,7 +996,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara `'A'` ialah `65₁₀`. Apakah kod ASCII nombor perenambelasan bagi `'A'`?",
+          "Kod ASCII bagi aksara `'A'` ialah `65₁₀`. Apakah kod ASCII nombor perenambelasan bagi `'A'`? (Tulis jawapan tanpa subskrip)",
         accept: ["41"],
         traps: [
           { answer: "101", misconception: "hex-group-3bits" },
@@ -1003,7 +1011,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Dalam Aktiviti 1.18 buku teks, kod ASCII bagi simbol `'@'` ialah `64₁₀`. Tukarkan `64₁₀` kepada nombor perenambelasan.",
+          "Dalam Aktiviti 1.18 buku teks, kod ASCII bagi simbol `'@'` ialah `64₁₀`. Tukarkan `64₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["40"],
         traps: [{ answer: "04", misconception: "hex-rem-topdown" }],
         explanation:
@@ -1015,7 +1023,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Dalam Aktiviti 1.18 buku teks, kod ASCII bagi simbol `'='` ialah `61₁₀`. Tukarkan `61₁₀` kepada nombor perenambelasan.",
+          "Dalam Aktiviti 1.18 buku teks, kod ASCII bagi simbol `'='` ialah `61₁₀`. Tukarkan `61₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["3D", "3d"],
         traps: [
           { answer: "313", misconception: "hex-keep-raw-10to15" },
@@ -1030,7 +1038,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara `'J'` ialah `74₁₀` (Aktiviti 1.17 buku teks). Tukarkan `74₁₀` kepada nombor perenambelasan.",
+          "Kod ASCII bagi aksara `'J'` ialah `74₁₀` (Aktiviti 1.17 buku teks). Tukarkan `74₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["4A", "4a"],
         traps: [
           { answer: "410", misconception: "hex-keep-raw-10to15" },
@@ -1045,7 +1053,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara `'N'` ialah `78₁₀`. Tukarkan `78₁₀` kepada nombor perenambelasan.",
+          "Kod ASCII bagi aksara `'N'` ialah `78₁₀`. Tukarkan `78₁₀` kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["4E", "4e"],
         traps: [{ answer: "414", misconception: "hex-keep-raw-10to15" }],
         explanation:
@@ -1057,7 +1065,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kod ASCII bagi aksara `'P'` ialah `80₁₀` (Aktiviti 1.18 buku teks). Tukarkan kepada nombor perenambelasan.",
+          "Kod ASCII bagi aksara `'P'` ialah `80₁₀` (Aktiviti 1.18 buku teks). Tukarkan kepada nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["50"],
         traps: [{ answer: "05", misconception: "hex-rem-topdown" }],
         explanation:
@@ -1129,7 +1137,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berapakah beza dalam nombor perenambelasan antara sebarang huruf besar ASCII (contoh `'A'` = `41₁₆`) dengan huruf kecilnya (`'a'` = `61₁₆`)?",
         options: [
-          { id: "a", text: "20₁₆ (bersamaan 32₁₀)" },
+          { id: "a", text: "20₁₆" },
           { id: "b", text: "32₁₆", misconception: "hex-place-wrong" },
           { id: "c", text: "10₁₆" },
           { id: "d", text: "40₁₆", misconception: "hex-group-3bits" },
@@ -1235,10 +1243,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 1.20 buku teks, murid diminta menukarkan ayat `Saya suka` kepada kod ASCII perenambelasan. Berapakah jumlah pasangan digit perenambelasan yang terhasil?",
         options: [
-          { id: "a", text: "9 pasangan digit (kerana 4 huruf `Saya` + 1 aksara ruang kosong `20₁₆` + 4 huruf `suka`)" },
+          { id: "a", text: "9 pasangan digit (satu bagi setiap aksara)" },
           { id: "b", text: "8 pasangan digit kerana ruang kosong tiada kod ASCII", misconception: "hex-space-ignored" },
-          { id: "c", text: "18 pasangan digit" },
-          { id: "d", text: "2 pasangan digit sahaja" },
+          { id: "c", text: "18 pasangan digit (dua bagi setiap aksara)" },
+          { id: "d", text: "2 pasangan digit (satu bagi setiap perkataan)" },
         ],
         answer: "a",
         explanation:
@@ -1251,10 +1259,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berdasarkan soalan Cabar Diri Anda (muka surat 32 buku teks) yang membandingkan Contoh 1.8 (perlapanan) dan Contoh 1.16 (perenambelasan), perwakilan yang manakah lebih efisien untuk pembacaan manusia bagi data 1 bait?",
         options: [
-          { id: "a", text: "Perenambelasan lebih efisien kerana setiap 1 bait (8 bit) diwakili tepat 2 digit tanpa lebihan bit, berbanding 3 digit dalam perlapanan" },
-          { id: "b", text: "Perlapanan lebih efisien kerana menggunakan lebih banyak digit bagi setiap aksara" },
-          { id: "c", text: "Perduaan paling pendek untuk dibaca oleh manusia" },
-          { id: "d", text: "Perenambelasan tidak boleh mewakili aksara huruf kecil" },
+          { id: "a", text: "Perenambelasan, kerana 1 bait diwakili tepat 2 digit berbanding 3 digit perlapanan" },
+          { id: "b", text: "Perlapanan, kerana menggunakan lebih banyak digit bagi setiap aksara" },
+          { id: "c", text: "Perduaan, kerana rentetan 0 dan 1 paling pendek untuk dibaca oleh manusia" },
+          { id: "d", text: "Perlapanan, kerana perenambelasan tidak boleh mewakili huruf kecil" },
         ],
         answer: "a",
         explanation:
@@ -1283,7 +1291,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berapakah jumlah varian keamatan bagi SETIAP satu saluran warna (Merah, Hijau atau Biru) apabila diwakili oleh dua digit perenambelasan (`00₁₆` hingga `FF₁₆`)?",
         options: [
-          { id: "a", text: "256 varian warna (julat 0 hingga 255)" },
+          { id: "a", text: "256 varian warna" },
           { id: "b", text: "255 varian warna" },
           { id: "c", text: "16 varian warna", misconception: "hex-place-wrong" },
           { id: "d", text: "100 varian warna", misconception: "hex-place-wrong" },
@@ -1299,7 +1307,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Nyahkod urutan bahasa mesin `01000010₂ 01010101₂ 01001011₂ 01010101₂` melalui penukaran perenambelasan (petunjuk: `41₁₆ = 'A'`).",
         options: [
-          { id: "a", text: "BUKU (`42₁₆ 55₁₆ 4B₁₆ 55₁₆`)" },
+          { id: "a", text: "BUKU" },
           { id: "b", text: "BAKU" },
           { id: "c", text: "SUKU" },
           { id: "d", text: "BAPA" },
@@ -1328,7 +1336,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kunci 1: Tukarkan nombor perlapanan `372₈` secara terus kepada nombor perenambelasan (melalui perduaan)!",
+          "Kunci 1: Tukarkan nombor perlapanan `372₈` secara terus kepada nombor perenambelasan (melalui perduaan)! (Tulis jawapan tanpa subskrip)",
         accept: ["FA", "fa"],
         traps: [{ answer: "AF", misconception: "hex-rem-topdown" }],
         explanation:
@@ -1340,7 +1348,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kunci 2: Tukarkan nombor perenambelasan `B6₁₆` secara terus kepada nombor perlapanan!",
+          "Kunci 2: Tukarkan nombor perenambelasan `B6₁₆` secara terus kepada nombor perlapanan! (Tulis jawapan tanpa subskrip)",
         accept: ["266"],
         traps: [{ answer: "182", misconception: "hex-place-wrong" }],
         explanation:
@@ -1364,7 +1372,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "text",
         prompt:
-          "Kunci 4: Kod ASCII bagi `'M'` ialah `77₁₀`. Nyatakan kod ASCII `'M'` dalam nombor perenambelasan.",
+          "Kunci 4: Kod ASCII bagi `'M'` ialah `77₁₀`. Nyatakan kod ASCII `'M'` dalam nombor perenambelasan. (Tulis jawapan tanpa subskrip)",
         accept: ["4D", "4d"],
         traps: [{ answer: "115", misconception: "hex-group-3bits" }],
         explanation:
@@ -1398,10 +1406,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 6: Susun empat nombor berikut daripada nilai PALING KECIL kepada PALING BESAR.",
         steps: [
-          { id: "s1", text: "11110₂ (= 30₁₀)" },
-          { id: "s2", text: "20₁₆ (= 32₁₀)" },
-          { id: "s3", text: "50₈ (= 40₁₀)" },
-          { id: "s4", text: "2F₁₆ (= 47₁₀)" },
+          { id: "s1", text: "11110₂" },
+          { id: "s2", text: "20₁₆" },
+          { id: "s3", text: "50₈" },
+          { id: "s4", text: "2F₁₆" },
         ],
         misconception: "hex-place-wrong",
         explanation:
@@ -1416,8 +1424,8 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "104₈" },
           { id: "b", text: "44₁₆" },
-          { id: "c", text: "68₈", misconception: "hex-allows-g" },
-          { id: "d", text: "4D₁₆", misconception: "hex-letter-offbyone" },
+          { id: "c", text: "68₈", misconception: "oct-place-base10" },
+          { id: "d", text: "4D₁₆" },
         ],
         answer: ["a", "b"],
         explanation:
@@ -1430,14 +1438,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 8: Warna latar laman sesawang ditetapkan kepada `#0080FF`. Pernyataan manakah paling tepat menghuraikan warna ini?",
         options: [
-          { id: "a", text: "Tiada merah (0), separuh keamatan hijau (128₁₀), dan biru maksimum (255₁₀) — menghasilkan rona biru langit cerah" },
+          { id: "a", text: "Tiada merah (0), hijau separuh (128₁₀) dan biru maksimum (255₁₀)" },
           { id: "b", text: "Tiada merah (0), hijau = 80₁₀, dan biru = 100₁₀", misconception: "hex-place-wrong" },
-          { id: "c", text: "Merah maksimum (255₁₀) dan tiada biru (0)", misconception: "hex-rem-topdown" },
-          { id: "d", text: "Kod tidak sah kerana mengandungi huruf F", misconception: "hex-allows-g" },
+          { id: "c", text: "Merah maksimum (255₁₀), hijau separuh (128₁₀) dan tiada biru (0)", misconception: "hex-rem-topdown" },
+          { id: "d", text: "Kod tidak sah kerana huruf F bukan digit nombor", misconception: "hex-letters-invalid" },
         ],
         answer: "a",
         explanation:
-          "00₁₆ = 0 (Merah), 80₁₆ = 8 × 16 = 128₁₀ (Hijau), FF₁₆ = 255₁₀ (Biru).",
+          "00₁₆ = 0 (Merah), 80₁₆ = 8 × 16 = 128₁₀ (Hijau), FF₁₆ = 255₁₀ (Biru), menghasilkan rona biru langit cerah.",
       },
       {
         id: "f2-1.2-q09",
@@ -1462,7 +1470,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Kunci 10: Satu alamat ingatan 32-bit dalam komputer ditulis dalam bentuk perduaan sepanjang 32 digit. Berapakah digit yang diperlukan jika alamat yang sama dipaparkan dalam nombor perenambelasan?",
         options: [
-          { id: "a", text: "8 digit perenambelasan (kerana 32 ÷ 4 bit = 8)" },
+          { id: "a", text: "8 digit perenambelasan" },
           { id: "b", text: "16 digit perenambelasan" },
           { id: "c", text: "4 digit perenambelasan" },
           { id: "d", text: "11 digit perenambelasan", misconception: "hex-group-3bits" },
@@ -1476,11 +1484,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "binary",
         skill: "apply",
         bits: 8,
-        target: 165,
+        target: 212,
         prompt:
-          "Kunci 11: Hidupkan suis 8-bit supaya mewakili nombor perenambelasan `A5₁₆` dalam bahasa mesin!",
+          "Kunci 11: Hidupkan suis 8-bit supaya mewakili nombor perenambelasan `D4₁₆` dalam bahasa mesin!",
         explanation:
-          "A₁₆ = `1010₂` dan 5₁₆ = `0101₂` → `10100101₂` (= 165₁₀).",
+          "D₁₆ (13) = `1101₂` dan 4₁₆ = `0100₂` → `11010100₂` (= 212₁₀).",
       },
     ],
   },

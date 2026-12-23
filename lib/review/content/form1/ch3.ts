@@ -19,6 +19,10 @@ export const misconceptions: Record<string, string> = {
     "Keliru antara ralat logik (algoritma berjalan hingga TAMAT tetapi menghasilkan output salah akibat rumus/syarat tersilap) dengan kesilapan struktur kata kunci.",
   "alg-loop-accumulator":
     "Mengeset semula pemboleh ubah pengumpul (`SETKAN jumlah = 0`) DI DALAM gelung atau menambah 1 bukannya nilai pemboleh ubah gelung.",
+  "alg-condition-ignored":
+    "Mengabaikan syarat JIKA di dalam gelung lalu melaksanakan tindakan yang sama pada setiap lelaran tanpa menilai syarat tersebut.",
+  "alg-separate-if-as-chain":
+    "Menganggap dua blok JIKA berasingan (setiap satu ditutup dengan TAMAT JIKA) sebagai satu struktur pilihan, lalu terlupa bahawa blok kedua tetap diuji selepas blok pertama mengubah nilai pemboleh ubah.",
 };
 
 export const checkpoints: Checkpoint[] = [
@@ -47,7 +51,6 @@ export const checkpoints: Checkpoint[] = [
           { id: "s7", text: "TAMAT JIKA" },
           { id: "s8", text: "TAMAT" },
         ],
-        misconception: "alg-branch-order",
         explanation: "Input `umur` perlu dibaca sebelum menguji syarat `JIKA umur >= 18`, diikuti tindakan benar, `JIKA TIDAK`, tindakan palsu, `TAMAT JIKA` dan `TAMAT`.",
       },
       {
@@ -134,12 +137,12 @@ export const checkpoints: Checkpoint[] = [
         code: "JIKA x > y\n  PAPARKAN x - y\nJIKA TIDAK\n  PAPARKAN y - x\nTAMAT JIKA",
         options: [
           { id: "a", text: "5" },
-          { id: "b", text: "-5", misconception: "alg-both-branches-run" },
+          { id: "b", text: "-5" },
           { id: "c", text: "13" },
           { id: "d", text: "-5 dan 5", misconception: "alg-both-branches-run" },
         ],
         answer: "a",
-        explanation: "Syarat `4 > 9` adalah PALSU, maka hanya blok `JIKA TIDAK` dilaksanakan: `y - x = 9 - 4 = 5`.",
+        explanation: "Syarat `4 > 9` adalah PALSU, maka hanya blok `JIKA TIDAK` dilaksanakan: `y - x = 9 - 4 = 5`. Nilai -5 terhasil jika blok `JIKA` (`x - y`) dilaksanakan walaupun syaratnya Palsu.",
       },
       {
         id: "f1-3.1.1-q08",
@@ -161,10 +164,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Mengapakah setiap simbol keputusan (rombus) dalam carta alir pilihan mesti mempunyai SEKURANG-KURANGNYA DUA garis alir keluar?",
         options: [
-          { id: "a", text: "Satu laluan apabila syarat dipenuhi (`Ya`) dan satu lagi laluan apabila syarat tidak dipenuhi (`Tidak`)" },
+          { id: "a", text: "Satu laluan bagi syarat Benar (`Ya`), satu bagi syarat Palsu (`Tidak`)" },
           { id: "b", text: "Supaya kedua-dua laluan dilaksanakan serentak pada masa yang sama", misconception: "alg-both-branches-run" },
-          { id: "c", text: "Kerana bentuk rombus mempunyai empat bucu" },
-          { id: "d", text: "Kerana satu anak panah wajib berpatah balik ke MULA" },
+          { id: "c", text: "Kerana rombus mempunyai empat bucu, maka sekurang-kurangnya dua mesti bersambung" },
+          { id: "d", text: "Kerana satu anak panah wajib berpatah balik ke simbol MULA" },
         ],
         answer: "a",
         explanation: "Simbol syarat menilai ungkapan logik yang menghasilkan keputusan Benar (`Ya`) atau Palsu (`Tidak`).",
@@ -219,7 +222,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "a", text: "7, 4, 1" },
           { id: "b", text: "10, 7, 4", misconception: "alg-off-by-one" },
           { id: "c", text: "7, 4", misconception: "alg-off-by-one" },
-          { id: "d", text: "7, 4, 1, -2", misconception: "alg-boundary-strict" },
+          { id: "d", text: "7, 4, 1, -2", misconception: "alg-off-by-one" },
         ],
         answer: "a",
         explanation: "Mula a=10 (>3): a=7, papar 7. Seterusnya a=7 (>3): a=4, papar 4. Seterusnya a=4 (>3): a=1, papar 1. Kini `1 > 3` PALSU → gelung berhenti!",
@@ -245,13 +248,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Apakah perbezaan utama antara struktur kawalan `SELAGI` (WHILE) dengan `ULANG–SEHINGGA` (REPEAT–UNTIL)?",
         options: [
-          { id: "a", text: "SELAGI menguji syarat di awal gelung (boleh berlaku 0 kali & berulang selagi BENAR); ULANG–SEHINGGA menguji syarat di akhir gelung (berlaku ≥ 1 kali & berhenti apabila BENAR)" },
+          { id: "a", text: "SELAGI menguji syarat di awal gelung; ULANG–SEHINGGA menguji di akhir" },
           { id: "b", text: "SELAGI sentiasa berlaku sekurang-kurangnya sekali; ULANG–SEHINGGA boleh berlaku 0 kali", misconception: "alg-pre-vs-post-loop" },
-          { id: "c", text: "Kedua-duanya berfungsi dengan cara yang 100% sama dalam semua keadaan", misconception: "alg-pre-vs-post-loop" },
-          { id: "d", text: "Hanya gelung UNTUK yang menguji syarat" },
+          { id: "c", text: "Kedua-duanya menguji syarat di awal gelung, cuma kata kuncinya berbeza", misconception: "alg-pre-vs-post-loop" },
+          { id: "d", text: "Hanya gelung UNTUK menguji syarat; SELAGI dan ULANG–SEHINGGA tidak" },
         ],
         answer: "a",
-        explanation: "Buku teks halaman 80–81: dalam SELAGI syarat diuji dahulu sebelum tindakan dilaksanakan; dalam ULANG–SEHINGGA syarat diuji selepas tindakan dilaksanakan.",
+        explanation: "Buku teks halaman 80–81: dalam SELAGI syarat diuji dahulu sebelum tindakan dilaksanakan (boleh berlaku 0 kali dan berulang selagi syarat BENAR); dalam ULANG–SEHINGGA syarat diuji selepas tindakan dilaksanakan (berlaku sekurang-kurangnya sekali dan berhenti apabila syarat BENAR).",
       },
       {
         id: "f1-3.1.2-q05",
@@ -323,10 +326,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt: "Dalam Bab 3.1.2 buku teks, apakah maksud istilah **gelung** dan **lelaran**?",
         options: [
-          { id: "a", text: "Gelung ialah bahagian langkah yang berulang; lelaran ialah setiap satu pusingan ulangan yang dilaksanakan" },
-          { id: "b", text: "Gelung ialah pemboleh ubah; lelaran ialah ralat sintaks" },
-          { id: "c", text: "Gelung ialah simbol rombus; lelaran ialah simbol terminal", misconception: "alg-flowchart-symbol" },
-          { id: "d", text: "Gelung ialah input; lelaran ialah output" },
+          { id: "a", text: "Gelung: bahagian langkah yang berulang; lelaran: setiap satu pusingan" },
+          { id: "b", text: "Gelung: pemboleh ubah pembilang; lelaran: nilai akhir pembilang itu" },
+          { id: "c", text: "Gelung: simbol rombus; lelaran: anak panah yang berpatah balik", misconception: "alg-flowchart-symbol" },
+          { id: "d", text: "Gelung: input yang berulang; lelaran: output akhir gelung" },
         ],
         answer: "a",
         explanation: "Buku teks halaman 78 menjelaskan bahawa bahagian carta alir/langkah yang berulang dipanggil gelung (loop) dan setiap ulangan dipanggil lelaran (iteration).",
@@ -351,10 +354,10 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Pada rajah carta alir, bagaimanakah anda boleh mengecam struktur **kawalan ulangan (gelung)** dengan serta-merta berbanding struktur **kawalan pilihan** biasa?",
         options: [
-          { id: "a", text: "Terdapat garis alir beranak panah yang berpatah balik KE ATAS menuju langkah atau syarat terdahulu" },
+          { id: "a", text: "Ada garis alir yang berpatah balik KE ATAS ke langkah terdahulu" },
           { id: "b", text: "Semua garis alir hanya menghala terus ke bawah menuju TAMAT" },
           { id: "c", text: "Carta alir ulangan tidak pernah menggunakan simbol rombus", misconception: "alg-flowchart-symbol" },
-          { id: "d", text: "Carta alir ulangan mempunyai dua simbol MULA" },
+          { id: "d", text: "Carta alir ulangan mempunyai dua simbol MULA dan dua simbol TAMAT" },
         ],
         answer: "a",
         explanation: "Setiap carta alir ulangan mempunyai garis alir gelung yang kembali semula ke bahagian atas sebelum atau pada simbol ujian syarat.",
@@ -468,8 +471,8 @@ export const checkpoints: Checkpoint[] = [
         skill: "understand",
         prompt: "Dalam Bab 3.1.3 buku teks (halaman 83), apakah nama teknik manual menggunakan sampel nilai input untuk menyemak logik setiap langkah dalam algoritma?",
         options: [
-          { id: "a", text: "Teknik semakan meja (desk check) dan teknik step through" },
-          { id: "b", text: "Teknik pemampatan fail JPEG" },
+          { id: "a", text: "Semakan meja (desk check) dan step through" },
+          { id: "b", text: "Teknik pemampatan data seperti fail JPEG" },
           { id: "c", text: "Memadamkan semua simbol syarat rombus", misconception: "alg-flowchart-symbol" },
           { id: "d", text: "Menukar perkataan MULA kepada START tanpa menguji nilai" },
         ],
@@ -480,7 +483,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1.3-q07",
         kind: "bug",
         skill: "debug",
-        prompt: "Semua murid yang mendapat skor `85` menerima gred `\"E\"` dan bukannya `\"A\"`! Tekan baris punca ralat ini:",
+        prompt: "Dalam struktur pelbagai pilihan ini, murid yang mendapat skor `85` menerima gred `\"E\"` dan bukannya `\"A\"`! Tekan baris SYARAT yang menangkap skor 85 terlalu awal:",
         lines: [
           "MULA",
           "MASUKKAN skor",
@@ -494,8 +497,7 @@ export const checkpoints: Checkpoint[] = [
           "TAMAT",
         ],
         answer: 2,
-        lineTraps: { "4": "alg-branch-order" },
-        explanation: "Baris ke-3 menyemak `skor >= 40` TERLEBIH DAHULU! Oleh sebab 85 >= 40 sudah Benar, ia terus memaparkan \"E\". Syarat `skor >= 80` mesti diuji di atas sekali.",
+        explanation: "Baris ke-3 menyemak `skor >= 40` TERLEBIH DAHULU! Oleh sebab 85 >= 40 sudah Benar, ia terus memaparkan \"E\" dan syarat `skor >= 80` tidak pernah dicapai. Syarat julat sempit `skor >= 80` mesti diuji di atas sekali, diikuti `skor >= 40`.",
       },
       {
         id: "f1-3.1.3-q08",
@@ -519,7 +521,7 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Kesilapan lukisan carta alir yang manakah menyebabkan aliran algoritma terhenti atau tergantung di pertengahan jalan?",
         options: [
           { id: "a", text: "Simbol syarat rombus tiada garis alir keluar bagi cabang `Tidak`" },
-          { id: "b", text: "Meletakkan MULA di atas dan TAMAT di bawah" },
+          { id: "b", text: "Meletakkan MULA di bahagian atas dan TAMAT di bahagian bawah carta" },
           { id: "c", text: "Menggunakan segi empat selari bagi arahan MASUKKAN umur", misconception: "alg-flowchart-symbol" },
           { id: "d", text: "Menulis jarak inden pada baris di dalam blok JIKA" },
         ],
@@ -547,13 +549,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Sebuah algoritma berjalan lancar dari `MULA` hingga `TAMAT`, tetapi mengira Perimeter Segi Empat Tepat menggunakan rumus `panjang × lebar` dan bukannya `2 × (panjang + lebar)`. Apakah jenis ralat ini?",
         options: [
-          { id: "a", text: "Ralat logik — penggunaan formula yang salah menghasilkan output yang tidak menepati kehendak" },
+          { id: "a", text: "Ralat logik" },
           { id: "b", text: "Kerosakan perkakasan komputer" },
-          { id: "c", text: "Ralat ejaan simbol darab", misconception: "alg-syntax-vs-logic" },
+          { id: "c", text: "Ralat sintaks pada simbol darab", misconception: "alg-syntax-vs-logic" },
           { id: "d", text: "Tiada sebarang ralat" },
         ],
         answer: "a",
-        explanation: "Menggunakan rumus luas bagi menggantikan rumus perimeter ialah contoh klasik ralat logik: langkah boleh dijalankan tetapi jawapan akhir salah.",
+        explanation: "Menggunakan rumus luas bagi menggantikan rumus perimeter ialah contoh klasik ralat logik: langkah boleh dijalankan hingga TAMAT tetapi formula yang salah menghasilkan output yang tidak menepati kehendak.",
       },
       {
         id: "f1-3.1.3-q12",
@@ -592,7 +594,7 @@ export const checkpoints: Checkpoint[] = [
         code: "SETKAN bilGenap = 0\nUNTUK i = 1 HINGGA 5\n  MASUKKAN n\n  JIKA (baki n ÷ 2) = 0\n    bilGenap = bilGenap + 1\n  TAMAT JIKA\nTAMBAH 1 kepada i\nPAPARKAN bilGenap",
         accept: ["3"],
         traps: [
-          { answer: "5", misconception: "alg-both-branches-run" },
+          { answer: "5", misconception: "alg-condition-ignored" },
           { answer: "26", misconception: "alg-loop-accumulator" },
         ],
         explanation: "Antara 4, 7, 12, 9, 10, nombor genap (habis dibahagi 2) ialah 4, 12 dan 10 → `bilGenap` = 3.",
@@ -618,15 +620,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam algoritma purata 5 markah di atas, MENGAPAKAH arahan `SETKAN purata = jumlah / 5` dan `JIKA purata >= 50` diletakkan **SELEPAS** gelung `UNTUK` tamat dan bukannya di dalam gelung?",
+          "Dalam algoritma purata 5 markah ini, MENGAPAKAH arahan `SETKAN purata = jumlah / 5` dan `JIKA purata >= 50` diletakkan **SELEPAS** gelung `UNTUK` tamat dan bukannya di dalam gelung?",
+        code: "SETKAN jumlah = 0\nUNTUK i = 1 HINGGA 5\n  MASUKKAN markah\n  jumlah = jumlah + markah\nTAMBAH 1 kepada i\nSETKAN purata = jumlah / 5\nJIKA purata >= 50\n  PAPARKAN \"LULUS\"\nJIKA TIDAK\n  PAPARKAN \"GAGAL\"\nTAMAT JIKA",
         options: [
-          { id: "a", text: "Kesemua 5 markah mesti habis dikumpulkan ke dalam `jumlah` dahulu sebelum purata sebenar dapat dikira dan dinilai sekali sahaja" },
+          { id: "a", text: "Purata hanya boleh dikira selepas kesemua 5 markah dijumlahkan" },
           { id: "b", text: "Struktur `JIKA` tidak pernah dibenarkan berada di dalam gelung `UNTUK`", misconception: "alg-syntax-vs-logic" },
           { id: "c", text: "Operasi bahagi tidak boleh ditulis di dalam gelung" },
           { id: "d", text: "Meletakkannya di dalam gelung menghasilkan satu output yang tepat sama", misconception: "alg-loop-accumulator" },
         ],
         answer: "a",
-        explanation: "Mengira `jumlah / 5` di dalam gelung akan membahagikan jumlah separa yang belum lengkap serta memaparkan 5 mesej berasingan!",
+        explanation: "Kesemua 5 markah mesti habis dikumpulkan ke dalam `jumlah` dahulu supaya purata sebenar dikira dan dinilai sekali sahaja. Mengira `jumlah / 5` di dalam gelung akan membahagikan jumlah separa yang belum lengkap serta memaparkan 5 mesej berasingan!",
       },
       {
         id: "f1-3.1.4-q04",
@@ -638,9 +641,9 @@ export const checkpoints: Checkpoint[] = [
         accept: ["15"],
         traps: [
           { answer: "18", misconception: "alg-boundary-strict" },
-          { answer: "21", misconception: "alg-both-branches-run" },
+          { answer: "21", misconception: "alg-condition-ignored" },
         ],
-        explanation: "Syarat `k > 3` memilih nilai k = 4, 5, 6 sahaja (3 tidak termasuk!). Maka `hasil = 4 + 5 + 6 = 15`.",
+        explanation: "Syarat `k > 3` memilih nilai k = 4, 5, 6 sahaja (3 tidak termasuk!). Maka `hasil = 4 + 5 + 6 = 15`. Jumlah 21 terhasil jika semua nilai k = 1 hingga 6 ditambah tanpa menilai syarat.",
       },
       {
         id: "f1-3.1.4-q05",
@@ -691,10 +694,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Berdasarkan algoritma pencarian nilai maksimum di atas, jika 4 bacaan suhu ialah `29, 33, 31, 30`, apakah nilai akhir `maks`?",
+        prompt: "Algoritma ini mencari bacaan suhu maksimum. Jika 4 bacaan suhu yang dimasukkan ialah `29, 33, 31, 30`, apakah nilai akhir `maks` yang dipaparkan?",
+        code: "SETKAN maks = 0\nUNTUK hari = 1 HINGGA 4\n  MASUKKAN suhu\n  JIKA maks < suhu\n    SETKAN maks = suhu\n  TAMAT JIKA\nTAMBAH 1 kepada hari\nPAPARKAN maks",
         accept: ["33"],
-        traps: [{ answer: "30", misconception: "alg-loop-accumulator" }],
-        explanation: "Nilai `maks` dikemas kini 0 → 29 → 33, kemudian kekal 33 kerana 31 dan 30 tidak melebihi 33.",
+        traps: [{ answer: "30", misconception: "alg-condition-ignored" }],
+        explanation: "Nilai `maks` dikemas kini 0 → 29 → 33, kemudian kekal 33 kerana syarat `maks < suhu` Palsu bagi 31 dan 30. Nilai 30 terhasil jika `maks` ditukar pada setiap lelaran tanpa menilai syarat.",
       },
       {
         id: "f1-3.1.4-q09",
@@ -714,7 +718,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f1-3.1.4-q10",
         kind: "input",
-        skill: "apply",
+        skill: "recall",
         inputMode: "text",
         prompt: "Apakah kata kunci penutup yang berpasangan dengan `JIKA` bagi menamatkan blok struktur kawalan pilihan dalam pseudokod KSSM ASK?",
         accept: ["TAMAT JIKA"],
@@ -728,7 +732,7 @@ export const checkpoints: Checkpoint[] = [
         code: "SETKAN mata = 0\nUNTUK hari = 1 HINGGA 4\n  MASUKKAN belanja\n  JIKA belanja >= 5\n    mata = mata + 2\n  JIKA TIDAK\n    mata = mata + 1\n  TAMAT JIKA\nTAMBAH 1 kepada hari\nPAPARKAN mata",
         options: [
           { id: "a", text: "7" },
-          { id: "b", text: "5", misconception: "alg-boundary-strict" },
+          { id: "b", text: "5" },
           { id: "c", text: "6", misconception: "alg-boundary-strict" },
           { id: "d", text: "8" },
         ],
@@ -787,7 +791,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["15"],
         traps: [
           { answer: "11", misconception: "alg-boundary-strict" },
-          { answer: "32", misconception: "alg-both-branches-run" },
+          { answer: "32", misconception: "alg-condition-ignored" },
         ],
         explanation: "i=1 (<3): s=2*2=4. i=2 (<3): s=4*2=8. i=3 (>=3): s=8+3=11. i=4 (>=3): s=11+4=15. Gelung tamat → 15!",
       },
@@ -849,13 +853,13 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt: "Pintu Glasier 6 — Semasa melakukan semakan meja bagi peraturan sempadan gred (`>= 80` ialah A, `< 80` ialah B), set sampel input manakah PALING BERKESAN mengesan ralat sempadan?",
         options: [
-          { id: "a", text: "79, 80 dan 81 (betul-betul di bawah, tepat PADA, dan di atas nilai sempadan)" },
-          { id: "b", text: "95, 98 dan 100 (semuanya jauh di dalam julat A)" },
-          { id: "c", text: "10, 20 dan 30 (semuanya jauh di dalam julat B)" },
-          { id: "d", text: "Hanya nilai 85 sahaja sudah memadai" },
+          { id: "a", text: "79, 80 dan 81" },
+          { id: "b", text: "95, 98 dan 100" },
+          { id: "c", text: "10, 20 dan 30" },
+          { id: "d", text: "85 sahaja" },
         ],
         answer: "a",
-        explanation: "Menguji nilai 79, 80 dan 81 dengan segera membongkar kesilapan simbol `>` berbanding `>=` pada nilai sempadan 80!",
+        explanation: "79, 80 dan 81 berada betul-betul di bawah, tepat PADA dan di atas nilai sempadan 80, maka ia segera membongkar kesilapan simbol `>` berbanding `>=`. Set 95, 98, 100 (semuanya julat A), 10, 20, 30 (semuanya julat B) dan nilai 85 sahaja tidak menguji sempadan itu.",
       },
       {
         id: "f1-3.1-q07",
@@ -893,13 +897,13 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Pintu Glasier 9 — Apakah nilai `x` yang dipaparkan apabila nilai awal `x = 12`?",
         code: "JIKA x >= 10\n  x = x - 4\nTAMAT JIKA\nJIKA x < 10\n  x = x + 1\nTAMAT JIKA\nPAPARKAN x",
         options: [
-          { id: "a", text: "9 (dua blok JIKA berasingan — blok pertama mengubah x kepada 8, maka blok kedua TURUT menjadi Benar!)" },
-          { id: "b", text: "8 (menganggap JIKA kedua ialah JIKA TIDAK)", misconception: "alg-both-branches-run" },
+          { id: "a", text: "9" },
+          { id: "b", text: "8", misconception: "alg-separate-if-as-chain" },
           { id: "c", text: "13" },
           { id: "d", text: "12" },
         ],
         answer: "a",
-        explanation: "Perhatikan ini ialah DUA blok `JIKA` tunggal yang berurutan! Blok pertama menukar `12` kepada `8`, lalu blok kedua menguji `8 < 10` (Benar!) dan menambah 1 menjadi `9`.",
+        explanation: "Perhatikan ini ialah DUA blok `JIKA` tunggal yang berurutan, masing-masing dengan `TAMAT JIKA`! Blok pertama menukar `12` kepada `8`, lalu blok kedua menguji `8 < 10` (Benar!) dan menambah 1 menjadi `9`. Jawapan 8 terhasil jika blok kedua dianggap `JIKA TIDAK`, 13 jika blok pertama dilangkau, dan 12 jika tiada blok dilaksanakan.",
       },
       {
         id: "f1-3.1-q10",
@@ -911,9 +915,11 @@ export const checkpoints: Checkpoint[] = [
           { id: "b", text: "Ditulis menggunakan ayat yang ringkas dan jelas mengikut urutan logik" },
           { id: "c", text: "Memberi gambaran proses tanpa perlu pengisytiharan jenis pemboleh ubah bahasa pengaturcaraan yang ketat" },
           { id: "d", text: "Wajib dilukis menggunakan simbol geometri rombus dan anak panah", misconception: "alg-flowchart-symbol" },
+          { id: "e", text: "Mesti ditulis dalam sintaks bahasa pengaturcaraan sebenar supaya komputer boleh terus melaksanakannya" },
+          { id: "f", text: "Setiap langkah ditulis di dalam kotak segi empat tepat yang disambung dengan garis alir", misconception: "alg-flowchart-symbol" },
         ],
         answer: ["a", "b", "c"],
-        explanation: "Buku teks halaman 102: pseudokod ditulis dalam bahasa tabii yang ringkas, mesti ada MULA dan TAMAT, manakala simbol geometri ialah ciri carta alir.",
+        explanation: "Pseudokod ditulis dalam bahasa tabii yang ringkas dan jelas mengikut urutan logik, mesti ada MULA dan TAMAT, dan tidak terikat dengan sintaks ketat bahasa pengaturcaraan sebenar (maka ia tidak dilaksanakan terus oleh komputer). Simbol geometri, kotak dan garis alir pula ialah ciri carta alir.",
       },
       {
         id: "f1-3.1-q11",

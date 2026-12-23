@@ -182,9 +182,9 @@ export const checkpoints: Checkpoint[] = [
           "Perkataan **kriptografi** berasal daripada gabungan dua suku kata bahasa Yunani iaitu *kriptos* dan *graphein* yang bermaksud:",
         options: [
           { id: "a", text: "Sembunyi dan untuk tulis" },
-          { id: "b", text: "Kira dan susun", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "c", text: "Kunci dan mangga", misconception: "mc-f3-21-proses-kunci" },
-          { id: "d", text: "Pantas dan tepat", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "b", text: "Kira dan untuk susun", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "c", text: "Kunci dan untuk membuka", misconception: "mc-f3-21-proses-kunci" },
+          { id: "d", text: "Pantas dan untuk dihantar", misconception: "mc-f3-21-perkhidmatan" },
         ],
         answer: "a",
         explanation:
@@ -197,14 +197,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah keperluan terhadap kriptografi menjadi semakin mendesak pada zaman pengkomputeran moden?",
         options: [
-          { id: "a", text: "Kerana maklumat sulit individu, masyarakat dan negara disimpan secara digital serta dihantar melalui rangkaian Internet yang terdedah kepada pencerobohan" },
+          { id: "a", text: "Kerana data sulit kini disimpan dan dihantar melalui Internet" },
           { id: "b", text: "Kerana semua surat masih dihantar menggunakan burung merpati", misconception: "mc-f3-21-perkhidmatan" },
           { id: "c", text: "Untuk melambatkan kelajuan capaian laman sesawang", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "d", text: "Untuk menambah saiz fail imej dan audio di dalam komputer", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "d", text: "Untuk menambah saiz fail imej dan audio yang disimpan di dalam komputer", misconception: "mc-f3-21-perkhidmatan" },
         ],
         answer: "a",
         explanation:
-          "Penyimpanan dan penghantaran data digital melalui rangkaian komputer membuka ruang pencerobohan, maka kriptografi diperlukan untuk melindungi maklumat.",
+          "Maklumat sulit individu, masyarakat dan negara kini disimpan secara digital dan dihantar melalui rangkaian Internet yang terdedah kepada pencerobohan, maka kriptografi diperlukan untuk melindungi maklumat.",
       },
       {
         id: "f3-2.1.1-q08",
@@ -229,14 +229,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah peranan perkhidmatan **Tiada sangkalan (Non-repudiation)** dalam komunikasi data?",
         options: [
-          { id: "a", text: "Membuktikan penghantar dan penerima tidak dapat menafikan bahawa mereka telah menghantar dan menerima maklumat tersebut" },
-          { id: "b", text: "Menukar huruf besar kepada huruf kecil secara automatik", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "c", text: "Memadamkan mesej sebaik sahaja dihantar", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "d", text: "Menyembunyikan alamat IP pelayan", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "a", text: "Penghantar dan penerima tidak boleh menafikan mesej itu" },
+          { id: "b", text: "Mengesahkan identiti pengguna sebelum log masuk ke sistem", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "c", text: "Memastikan mesej tidak diubah semasa dihantar", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "d", text: "Memastikan hanya penerima sah dapat membaca mesej", misconception: "mc-f3-21-perkhidmatan" },
         ],
         answer: "a",
         explanation:
-          "Tiada sangkalan memberikan bukti sahih supaya penghantar mahupun penerima tidak boleh menafikan penglibatan mereka.",
+          "Tiada sangkalan memberikan bukti sahih supaya penghantar mahupun penerima tidak boleh menafikan bahawa mereka telah menghantar atau menerima maklumat itu. Mengesahkan identiti ialah pengesahan, memastikan mesej tidak diubah ialah integriti, dan memastikan hanya penerima sah membaca mesej ialah kerahsiaan.",
       },
       {
         id: "f3-2.1.1-q10",
@@ -245,7 +245,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pernyataan manakah yang BETUL menurut nota fakta halaman 30 buku teks?",
         options: [
-          { id: "a", text: "Kriptografi bukan hanya sekadar penyulitan, malah merangkumi pelbagai aspek keselamatan maklumat" },
+          { id: "a", text: "Kriptografi merangkumi lebih daripada penyulitan sahaja" },
           { id: "b", text: "Kriptografi hanyalah proses memadamkan fail lama sahaja", misconception: "mc-f3-21-perkhidmatan" },
           { id: "c", text: "Kriptografi hanya wujud selepas penciptaan telefon pintar", misconception: "mc-f3-21-perkhidmatan" },
           { id: "d", text: "Kriptografi tidak digunakan langsung dalam perbankan Internet", misconception: "mc-f3-21-perkhidmatan" },
@@ -532,7 +532,8 @@ export const checkpoints: Checkpoint[] = [
         accept: ["BUKU"],
         placeholder: "Taip teks biasa...",
         traps: [
-          { answer: "FUFY", misconception: "mc-f3-21-reverse" },
+          { answer: "FPFY", misconception: "mc-f3-21-reverse" },
+          { answer: "UKUB", misconception: "mc-f3-21-reverse" },
         ],
         explanation:
           "`Y` ↔ `B`, `F` ↔ `U`, `P` ↔ `K`, `F` ↔ `U`. Maka `YFPF` dinyahsulit kepada `BUKU`.",
@@ -587,8 +588,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Berapakah jenis cara songsangan yang terdapat dalam **Reverse cipher** mengikut Jadual 2.1 buku teks?",
         options: [
-          { id: "a", text: "3 jenis: berdasarkan abjad (A–Z), berdasarkan perkataan, dan berdasarkan seluruh mesej" },
-          { id: "b", text: "1 jenis sahaja iaitu terbalikkan perkataan", misconception: "mc-f3-21-reverse" },
+          { id: "a", text: "3 jenis: abjad (A–Z), perkataan dan seluruh mesej" },
+          { id: "b", text: "2 jenis sahaja: songsangan perkataan dan seluruh mesej", misconception: "mc-f3-21-reverse" },
           { id: "c", text: "2 jenis iaitu kunci awam dan kunci persendirian", misconception: "mc-f3-21-proses-kunci" },
           { id: "d", text: "4 jenis mengikut bilangan baris pagar", misconception: "mc-f3-21-transposition" },
         ],
@@ -669,7 +670,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["WDEVF"],
         placeholder: "Taip 5 huruf...",
         traps: [
-          { answer: "GNODP", misconception: "mc-f3-21-substitution" },
+          { answer: "GNOFP", misconception: "mc-f3-21-substitution" },
         ],
         explanation:
           "Dengan baris sifer dianjak 5 ke kanan: `B`→`W`, `I`→`D`, `J`→`E`, `A`→`V`, `K`→`F`, menghasilkan `WDEVF`.",
@@ -683,7 +684,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["JUMPA"],
         placeholder: "Taip teks biasa...",
         traps: [
-          { answer: "DOGJW", misconception: "mc-f3-21-substitution" },
+          { answer: "DOGJU", misconception: "mc-f3-21-substitution" },
         ],
         explanation:
           "Padankan setiap huruf dalam baris sifer kembali ke baris teks biasa di atasnya: `G`→`J`, `R`→`U`, `J`→`M`, `M`→`P`, `X`→`A` = `JUMPA`.",
@@ -768,7 +769,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt:
           "Caesar Cipher juga dikenali dalam bahasa Inggeris sebagai `____ cipher` (sifer anjakan).",
-        accept: ["shift", "Shift"],
+        accept: ["shift", "shift cipher"],
         placeholder: "Taip satu perkataan...",
         traps: [
           { answer: "reverse", misconception: "mc-f3-21-reverse" },
@@ -800,14 +801,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang berfungsi sebagai **kunci** dalam kaedah Pigpen Cipher mengikut halaman 37 buku teks?",
         options: [
-          { id: "a", text: "Garis sempadan grid (`#` dan `X` berserta titik) yang menghasilkan simbol grafik unik bagi setiap abjad" },
-          { id: "b", text: "Satu perkataan rahsia lima huruf", misconception: "mc-f3-21-transposition" },
-          { id: "c", text: "Bilangan baris zig-zag", misconception: "mc-f3-21-transposition" },
+          { id: "a", text: "Garis sempadan grid `#` dan `X` (berserta titik)" },
+          { id: "b", text: "Satu perkataan rahsia yang menentukan susunan lajur", misconception: "mc-f3-21-transposition" },
+          { id: "c", text: "Bilangan baris zig-zag dalam jadual pagar", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Tiada sebarang kunci atau jadual simbol wujud", misconception: "mc-f3-21-reverse" },
         ],
         answer: "a",
         explanation:
-          "Garis sempadan grid yang membentuk simbol grafik unik ialah kunci bagi Pigpen Cipher.",
+          "Garis sempadan grid `#` dan `X` (berserta titik) membentuk simbol grafik unik bagi setiap abjad, dan grid inilah kunci bagi Pigpen Cipher.",
       },
       {
         id: "f3-2.1.3-ii-q11",
@@ -967,7 +968,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "recall",
         prompt:
           "Rail Fence Cipher juga dikenali sebagai `____ cipher` kerana corak pengisiannya turun naik seperti pagar.",
-        accept: ["zig-zag", "zigzag"],
+        accept: ["zig-zag", "zigzag", "zig-zag cipher", "zigzag cipher"],
         placeholder: "Taip nama lain...",
         traps: [
           { answer: "shift", misconception: "mc-f3-21-substitution" },
@@ -982,7 +983,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah perbezaan asas antara **Transposition cipher** dengan **Substitution cipher**?",
         options: [
-          { id: "a", text: "Transposition cipher hanya mengubah kedudukan (scrambling) abjad asal tanpa menggantikannya dengan abjad atau simbol baharu" },
+          { id: "a", text: "Transposition cipher mengubah kedudukan abjad tanpa menggantikannya" },
           { id: "b", text: "Transposition cipher menukar semua huruf kepada simbol grafik geometri", misconception: "mc-f3-21-substitution" },
           { id: "c", text: "Transposition cipher tidak pernah menggunakan kunci", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Transposition cipher memadamkan separuh daripada huruf teks biasa", misconception: "mc-f3-21-transposition" },
@@ -998,8 +999,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Semasa melakukan **nyahsulit** menggunakan Columnar Transposition (Contoh 2.4), bagaimanakah teks sifer dimasukkan semula ke dalam jadual dan dibaca?",
         options: [
-          { id: "a", text: "Diisi secara menegak mengikut urutan nombor lajur kunci, kemudian dibaca secara mendatar dari kiri ke kanan" },
-          { id: "b", text: "Diisi secara mendatar dan dibaca secara menegak", misconception: "mc-f3-21-transposition" },
+          { id: "a", text: "Diisi menegak mengikut nombor lajur, kemudian dibaca mendatar" },
+          { id: "b", text: "Diisi secara mendatar, kemudian dibaca secara menegak lajur demi lajur", misconception: "mc-f3-21-transposition" },
           { id: "c", text: "Diisi secara pepenjuru tanpa merujuk kata kunci", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Disongsangkan terus dari belakang ke hadapan", misconception: "mc-f3-21-reverse" },
         ],
@@ -1030,9 +1031,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah yang dilakukan sekiranya terdapat petak kosong pada baris terakhir jadual semasa penyulitan **Columnar Transposition**?",
         options: [
-          { id: "a", text: "Petak kosong diisi dengan sebarang abjad pemenuh (seperti X, T atau Z) bagi memenuhi jadual" },
+          { id: "a", text: "Diisi dengan abjad pemenuh seperti X, T atau Z" },
           { id: "b", text: "Keseluruhan baris terakhir dipadamkan terus", misconception: "mc-f3-21-transposition" },
-          { id: "c", text: "Kunci penyulitan wajib ditukar kepada nombor", misconception: "mc-f3-21-transposition" },
+          { id: "c", text: "Petak kosong dibiarkan dan dilangkau semasa membaca lajur", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Penyulitan dibatalkan kerana tidak sah", misconception: "mc-f3-21-transposition" },
         ],
         answer: "a",
@@ -1158,7 +1159,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara lima kaedah sifer yang dibandingkan dalam Contoh 2.6 buku teks, yang manakah **paling lemah** tahap keselamatannya?",
         options: [
-          { id: "a", text: "Reverse cipher, kerana tidak menggunakan kunci dan mudah dibaca dengan hanya menyongsangkannya" },
+          { id: "a", text: "Reverse cipher, kerana tidak menggunakan kunci" },
           { id: "b", text: "Columnar Transposition, kerana menggunakan kata kunci", misconception: "mc-f3-21-pemilihan" },
           { id: "c", text: "Rail Fence Cipher, kerana bilangan baris sukar diramal", misconception: "mc-f3-21-pemilihan" },
           { id: "d", text: "Caesar Cipher, kerana menggunakan anjakan kunci", misconception: "mc-f3-21-pemilihan" },
@@ -1174,10 +1175,10 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Antara lima kaedah sifer klasik yang dipelajari, yang manakah **paling kuat** dan paling sukar dinyahsulit tanpa mengetahui kuncinya?",
         options: [
-          { id: "a", text: "Columnar Transposition, kerana panjang kata kunci dan urutan abjad lajurnya mempunyai sangat banyak kemungkinan" },
-          { id: "b", text: "Reverse cipher perkataan", misconception: "mc-f3-21-pemilihan" },
-          { id: "c", text: "Pigpen Cipher piawai", misconception: "mc-f3-21-pemilihan" },
-          { id: "d", text: "Songsangan seluruh mesej", misconception: "mc-f3-21-pemilihan" },
+          { id: "a", text: "Columnar Transposition, kerana kata kuncinya sukar diramal" },
+          { id: "b", text: "Reverse cipher perkataan, kerana setiap perkataan diterbalikkan", misconception: "mc-f3-21-pemilihan" },
+          { id: "c", text: "Pigpen Cipher, kerana abjad ditukar kepada simbol grafik", misconception: "mc-f3-21-pemilihan" },
+          { id: "d", text: "Caesar Cipher, kerana setiap abjad dianjak mengikut kunci K", misconception: "mc-f3-21-pemilihan" },
         ],
         answer: "a",
         explanation:
@@ -1190,7 +1191,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Mengapakah kunci bagi **Caesar Cipher** lebih mudah dipecahkan melalui kaedah cuba-jaya berbanding kata kunci **Columnar Transposition**?",
         options: [
-          { id: "a", text: "Kerana anjakan abjad A–Z hanya mempunyai 25 kemungkinan nilai kunci yang boleh diuji satu demi satu" },
+          { id: "a", text: "Kerana anjakan Caesar hanya mempunyai 25 kemungkinan kunci" },
           { id: "b", text: "Kerana Caesar Cipher tidak mempunyai kunci langsung", misconception: "mc-f3-21-substitution" },
           { id: "c", text: "Kerana Caesar Cipher mengekalkan kedudukan huruf yang sama", misconception: "mc-f3-21-substitution" },
           { id: "d", text: "Kerana Columnar Transposition hanya mempunyai 2 kunci sahaja", misconception: "mc-f3-21-transposition" },
@@ -1206,14 +1207,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kekuatan utama **Rail Fence Cipher** berbanding Reverse cipher mengikut halaman 47 buku teks?",
         options: [
-          { id: "a", text: "Menggunakan kunci iaitu bilangan baris jadual yang sukar diramal terus daripada teks sifer" },
+          { id: "a", text: "Menggunakan kunci, iaitu bilangan baris" },
           { id: "b", text: "Menggantikan huruf dengan gambar haiwan", misconception: "mc-f3-21-transposition" },
           { id: "c", text: "Tidak memerlukan sebarang langkah nyahsulit", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Menukarkan mesej kepada fail audio", misconception: "mc-f3-21-transposition" },
         ],
         answer: "a",
         explanation:
-          "Rail Fence Cipher menggunakan kunci bilangan baris yang mencampurkan kedudukan aksara mengikut corak zig-zag.",
+          "Rail Fence Cipher menggunakan kunci bilangan baris jadual yang mencampurkan kedudukan aksara mengikut corak zig-zag. Bilangan baris ini sukar diramal terus daripada teks sifer.",
       },
       {
         id: "f3-2.1.4-q11",
@@ -1222,14 +1223,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kelebihan utama kaedah **Reverse cipher** walaupun tahap keselamatannya rendah?",
         options: [
-          { id: "a", text: "Sangat mudah dan pantas digunakan untuk menyulit dan menyahsulit tanpa perlu menghafal kunci" },
+          { id: "a", text: "Pantas digunakan tanpa perlu menghafal kunci" },
           { id: "b", text: "Sesuai melindungi transaksi kewangan bank pusat", misconception: "mc-f3-21-pemilihan" },
           { id: "c", text: "Tidak boleh dinyahsulit oleh sesiapa pun", misconception: "mc-f3-21-reverse" },
           { id: "d", text: "Menggunakan dua kunci awam dan persendirian", misconception: "mc-f3-21-proses-kunci" },
         ],
         answer: "a",
         explanation:
-          "Kekuatan Reverse cipher ialah ia amat mudah serta cepat dilaksanakan apabila masa terhad dan tahap kerahsiaan rendah.",
+          "Kekuatan Reverse cipher ialah ia amat mudah serta cepat untuk menyulit dan menyahsulit tanpa menghafal kunci, sesuai apabila masa terhad dan tahap kerahsiaan rendah.",
       },
       {
         id: "f3-2.1.4-q12",
@@ -1384,7 +1385,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Merujuk Contoh 2.9 buku teks, pegawai cawangan bank ingin menghantar laporan pendapatan suku tahunan yang amat sulit kepada bank induk. Kaedah sifer klasik manakah paling disarankan?",
         options: [
-          { id: "a", text: "Columnar Transposition yang menggunakan kata kunci dan rumit untuk dinyahsulit tanpa kunci" },
+          { id: "a", text: "Columnar Transposition dengan kata kunci rahsia" },
           { id: "b", text: "Reverse cipher seluruh mesej tanpa kunci", misconception: "mc-f3-21-pemilihan" },
           { id: "c", text: "Menghantar teks biasa tanpa sebarang penyulitan", misconception: "mc-f3-21-pemilihan" },
           { id: "d", text: "Menulis huruf besar sahaja", misconception: "mc-f3-21-pemilihan" },
@@ -1400,14 +1401,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah faktor utama yang menjadi asas pemilihan sesuatu kaedah sifer oleh pengirim mesej (halaman 48 buku teks)?",
         options: [
-          { id: "a", text: "Tahap kerahsiaan mesej (rendah, sederhana atau tinggi) dan situasi/masa penggunaan" },
+          { id: "a", text: "Tahap kerahsiaan mesej dan situasi penggunaannya" },
           { id: "b", text: "Jenama papan kekunci komputer pengirim", misconception: "mc-f3-21-pemilihan" },
-          { id: "c", text: "Bilangan huruf vokal semata-mata", misconception: "mc-f3-21-pemilihan" },
+          { id: "c", text: "Panjang mesej dan bilangan huruf vokal di dalamnya", misconception: "mc-f3-21-pemilihan" },
           { id: "d", text: "Warna dakwat pencetak", misconception: "mc-f3-21-pemilihan" },
         ],
         answer: "a",
         explanation:
-          "Pengirim menilai tahap kerahsiaan maklumat serta kekangan masa sebelum memilih kaedah sifer yang sepadan.",
+          "Pengirim menilai tahap kerahsiaan maklumat (rendah, sederhana atau tinggi) serta situasi dan kekangan masa sebelum memilih kaedah sifer yang sepadan.",
       },
       {
         id: "f3-2.1.5-q09",
@@ -1416,9 +1417,9 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam Aktiviti 2.5, Puan Aminah menyimpan senarai semua kata laluan Wi-Fi sekolah di dalam satu fail. Mengapakah **Pigpen Cipher** KURANG sesuai untuk tujuan ini?",
         options: [
-          { id: "a", text: "Kerana sesiapa yang mengenali corak simbol Pigpen boleh menyahsulit semua kata laluan dengan mudah" },
+          { id: "a", text: "Kerana corak simbol Pigpen mudah dikenali dan dinyahsulit" },
           { id: "b", text: "Kerana Pigpen Cipher memerlukan sambungan satelit", misconception: "mc-f3-21-substitution" },
-          { id: "c", text: "Kerana kata laluan Wi-Fi berkerahsiaan rendah", misconception: "mc-f3-21-pemilihan" },
+          { id: "c", text: "Kerana kata laluan Wi-Fi berkerahsiaan rendah dan tidak perlu dilindungi", misconception: "mc-f3-21-pemilihan" },
           { id: "d", text: "Kerana Pigpen Cipher memadamkan fail asal", misconception: "mc-f3-21-substitution" },
         ],
         answer: "a",
@@ -1432,7 +1433,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Cikgu Faizal menggunakan Caesar Cipher untuk menyulitkan nama fail senarai pengawas terpilih (Contoh 2.8). Apakah langkah tambahan yang wajib dijaga oleh Cikgu Faizal?",
         options: [
-          { id: "a", text: "Merahsiakan nilai kunci anjakan K supaya tidak diketahui oleh orang yang tidak berkenaan" },
+          { id: "a", text: "Merahsiakan nilai kunci K daripada orang lain" },
           { id: "b", text: "Menampal nilai kunci K pada papan kenyataan murid", misconception: "mc-f3-21-proses-kunci" },
           { id: "c", text: "Menggunakan kunci K = 0 supaya huruf tidak berubah", misconception: "mc-f3-21-substitution" },
           { id: "d", text: "Memadamkan nama pengawas daripada komputer", misconception: "mc-f3-21-pemilihan" },
@@ -1722,7 +1723,7 @@ export const checkpoints: Checkpoint[] = [
         accept: ["KANTIN"],
         placeholder: "Taip 6 huruf...",
         traps: [
-          { answer: "EUNMCH", misconception: "mc-f3-21-substitution" },
+          { answer: "EUHNCH", misconception: "mc-f3-21-substitution" },
         ],
         explanation:
           "Padankan setiap huruf daripada baris teks sifer ke baris teks biasa di atasnya: `H`→`K`, `X`→`A`, `K`→`N`, `Q`→`T`, `F`→`I`, `K`→`N` = `KANTIN`.",
@@ -1796,14 +1797,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 9 — Mengapakah **Columnar Transposition** lebih selamat untuk melindungi fail sulit berbanding **Caesar Cipher**?",
         options: [
-          { id: "a", text: "Kerana kunci Caesar hanya mempunyai 25 kemungkinan anjakan yang mudah dicuba-jaya, manakala kata kunci Columnar mempunyai gabungan panjang dan susunan lajur yang jauh lebih sukar diramal" },
+          { id: "a", text: "Kerana Caesar hanya ada 25 anjakan yang mudah dicuba-jaya" },
           { id: "b", text: "Kerana Columnar Transposition tidak memerlukan kunci langsung", misconception: "mc-f3-21-transposition" },
           { id: "c", text: "Kerana Caesar Cipher tidak menukar abjad teks biasa", misconception: "mc-f3-21-substitution" },
           { id: "d", text: "Kerana Columnar Transposition menukar huruf kepada emoji", misconception: "mc-f3-21-pemilihan" },
         ],
         answer: "a",
         explanation:
-          "Kemungkinan kata kunci Columnar jauh lebih luas berbanding 25 anjakan tetap dalam Caesar Cipher.",
+          "Kunci Caesar hanya mempunyai 25 kemungkinan anjakan yang mudah dicuba-jaya, manakala kata kunci Columnar mempunyai gabungan panjang dan susunan lajur yang jauh lebih sukar diramal.",
       },
       {
         id: "f3-2.1-b10",
@@ -1812,8 +1813,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 10 — Apakah yang berlaku kepada **ruang kosong (space)** antara perkataan semasa menyulitkan mesej menggunakan **Rail Fence Cipher** (Rajah 2.9 buku teks)?",
         options: [
-          { id: "a", text: "Ruang kosong diabaikan semasa penyulitan dan diisi semula oleh penerima semasa membaca mesej nyahsulit" },
-          { id: "b", text: "Ruang kosong ditukar menjadi angka sifar", misconception: "mc-f3-21-transposition" },
+          { id: "a", text: "Diabaikan, kemudian diletakkan semula oleh penerima" },
+          { id: "b", text: "Ruang kosong dikira sebagai satu aksara dalam corak zig-zag", misconception: "mc-f3-21-transposition" },
           { id: "c", text: "Setiap ruang kosong membentuk satu baris baharu", misconception: "mc-f3-21-transposition" },
           { id: "d", text: "Penyulitan terhenti sebaik bertemu ruang kosong", misconception: "mc-f3-21-transposition" },
         ],

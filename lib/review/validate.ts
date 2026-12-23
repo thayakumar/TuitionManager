@@ -3,10 +3,10 @@ import { GAMES, MAX_PLAY_SECONDS, MIN_PLAY_SECONDS, SECONDS_PER_KIND } from "./g
 import { inputMatchOptions, normInput } from "./engine";
 
 /**
- * A step that opens with its own position ("1. ", "Fasa 2:", "Langkah 3 -")
- * gives the order away once the steps are shuffled.
+ * A step that opens with its own position ("1. ", "Fasa 2:", "Langkah 3 -") or
+ * its normal-form stage ("2NF:") gives the order away once the steps are shuffled.
  */
-const STEP_POSITION_LABEL = /^\s*(?:\d+\s*[.):](?=\s)|(?:langkah|fasa|bahagian|lelaran|peringkat|step)\s*\d+\s*[.):-])/i;
+const STEP_POSITION_LABEL = /^\s*(?:\d+\s*[.):](?=\s)|(?:langkah|fasa|bahagian|lelaran|peringkat|step)\s*\d+\s*[.):-]|\d\s*NF\s*[.):-])/i;
 
 /** A format example in a prompt, such as "(contoh: `2,4,3,1`)" or "seperti `1,1`". */
 const PROMPT_FORMAT_EXAMPLE = /(?:contoh|seperti)\s*:?\s*`([^`]+)`/gi;
@@ -24,6 +24,35 @@ export function estimateSeconds(checkpoint: Checkpoint): number {
   return Math.round((total / checkpoint.items.length) * checkpoint.draw);
 }
 
+/** `$...\command...$` maths; the player renders markdown-style code and bold, not LaTeX. */
+const LATEX_MATH = /\$[^$\n]*\\[A-Za-z]+[^$\n]*\$/;
+
+/** Every student-visible text of an item, labelled for error messages. */
+function itemTexts(item: Item): [string, string][] {
+  const out: [string, string][] = [["prompt", item.prompt ?? ""], ["explanation", item.explanation ?? ""]];
+  if (item.code) out.push(["code", item.code]);
+  switch (item.kind) {
+    case "mcq":
+    case "multi":
+      for (const o of item.options) out.push([`option ${o.id}`, o.text]);
+      break;
+    case "order":
+      for (const s of item.steps) out.push([`step ${s.id}`, s.text]);
+      break;
+    case "match":
+      for (const p of item.pairs) out.push([`pair ${p.id}`, `${p.left} ${p.right}`]);
+      break;
+    case "sort":
+      for (const c of item.cards) out.push([`card ${c.id}`, c.text]);
+      for (const b of item.buckets) out.push([`bucket ${b.id}`, b.label]);
+      break;
+    case "bug":
+      item.lines.forEach((l, i) => out.push([`line ${i}`, l]));
+      break;
+  }
+  return out;
+}
+
 function uniq(values: string[]) {
   return new Set(values).size === values.length;
 }
@@ -34,6 +63,8 @@ function itemErrors(item: Item, misconceptions: Record<string, string>): string[
     if (t !== undefined && !(t in misconceptions)) errors.push(`${item.id}: unknown misconception "${t}" (${where})`);
   };
   if (!item.prompt?.trim()) errors.push(`${item.id}: empty prompt`);
+  for (const [where, text] of itemTexts(item))
+    if (LATEX_MATH.test(text)) errors.push(`${item.id}: ${where} uses LaTeX, which the player shows as raw text (write it with Unicode, e.g. ⌈√n⌉)`);
   if (!item.explanation?.trim()) errors.push(`${item.id}: empty explanation`);
   switch (item.kind) {
     case "mcq":
@@ -57,6 +88,16 @@ function itemErrors(item: Item, misconceptions: Record<string, string>): string[
       if (!uniq(item.steps.map((s) => s.text.trim()))) errors.push(`${item.id}: duplicate step text makes order ambiguous`);
       for (const s of item.steps)
         if (STEP_POSITION_LABEL.test(s.text)) errors.push(`${item.id}: step ${s.id} starts with a position label, which gives the order away`);
+      {
+        const ids = item.steps.map((s) => s.id);
+        const orders = new Set([ids.join("\u0000")]);
+        for (const alt of item.altOrders ?? []) {
+          if (!Array.isArray(alt) || alt.length !== ids.length || !uniq(alt) || !ids.every((id) => alt.includes(id)))
+            errors.push(`${item.id}: each altOrders entry must list every step id exactly once`);
+          else if (orders.has(alt.join("\u0000"))) errors.push(`${item.id}: altOrders repeats an accepted order`);
+          else orders.add(alt.join("\u0000"));
+        }
+      }
       tag(item.misconception, "order");
       break;
     case "match":
@@ -64,6 +105,7 @@ function itemErrors(item: Item, misconceptions: Record<string, string>): string[
       if (!uniq(item.pairs.map((p) => p.id))) errors.push(`${item.id}: duplicate pair ids`);
       if (!uniq(item.pairs.map((p) => p.left.trim())) || !uniq(item.pairs.map((p) => p.right.trim())))
         errors.push(`${item.id}: duplicate pair text`);
+      item.pairs.forEach((p) => tag(p.misconception, `pair ${p.id}`));
       break;
     case "sort":
       if (item.buckets.length < 2 || item.buckets.length > 4) errors.push(`${item.id}: sort needs 2-4 buckets`);

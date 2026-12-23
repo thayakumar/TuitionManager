@@ -23,6 +23,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { QuestText } from "@/components/review/quest-text";
 import type { TeacherStudentReport } from "@/lib/review/service";
 import type { FormLevel } from "@/lib/review/types";
 
@@ -830,7 +831,7 @@ export function TeacherStudentAnalytics({
                     </div>
 
                     <p className="mt-2 font-medium leading-relaxed text-foreground">
-                      {it.prompt}
+                      <QuestText text={it.prompt} />
                     </p>
                     {it.code && (
                       <pre className="mt-2 overflow-x-auto rounded-sm bg-stone-900 p-2.5 font-mono text-[11px] text-amber-100">
@@ -841,7 +842,7 @@ export function TeacherStudentAnalytics({
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">
                       <span>
                         <strong>Solution:</strong>{" "}
-                        <span className="font-mono text-foreground">{it.solution}</span>
+                        <span className="font-mono text-foreground"><QuestText text={it.solution} /></span>
                       </span>
                       {it.misconceptionDesc && (
                         <span className="text-red-800">
