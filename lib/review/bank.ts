@@ -236,6 +236,12 @@ export function validateBankItemCandidate(
       if (!Array.isArray(item.accept) || item.accept.length < 1 || item.accept.some((a) => !a?.trim())) {
         throw new BankError(400, "Provide at least one accepted answer.");
       }
+      if (item.caseSensitive !== undefined && typeof item.caseSensitive !== "boolean") {
+        throw new BankError(400, "Match case must be on or off.");
+      }
+      if (item.inputMode === "numeric" && item.accept.some((a) => /^\s*[-\u2212]/.test(a))) {
+        throw new BankError(400, "Negative answers need the Text input mode: the number keypad has no minus key.");
+      }
       break;
     }
     case "bug": {

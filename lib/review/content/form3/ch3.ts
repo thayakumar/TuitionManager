@@ -1978,8 +1978,8 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pintu 2 — Susun langkah binary search untuk mencari huruf `'F'` (indeks `5`) dalam senarai 26 abjad `A..Z` (`i = 0`, `j = 25`, Uji Minda 3.8 buku teks).",
         steps: [
-          { id: "s1", text: "Lelaran 1: m = (0 + 25) // 2 = 12 ('M'); oleh sebab 'F' < 'M', setkan j = 11" },
-          { id: "s2", text: "Lelaran 2: m = (0 + 11) // 2 = 5 ('F'); bandingkan 'F' == L5 ('F')" },
+          { id: "s1", text: "m = (0 + 25) // 2 = 12 ('M'); oleh sebab 'F' < 'M', setkan j = 11" },
+          { id: "s2", text: "m = (0 + 11) // 2 = 5 ('F'); bandingkan 'F' == L5 ('F')" },
           { id: "s3", text: "Padanan ditemui! Papar 'Item ada dalam senarai' dan keluar gelung" },
         ],
         misconception: "mc-f3-31-binary-arah",

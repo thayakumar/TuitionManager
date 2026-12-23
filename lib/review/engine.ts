@@ -144,6 +144,7 @@ export function toClientItem(item: Item, seed: number): ClientItem {
         prompt: item.prompt,
         code: item.code,
         inputMode: item.inputMode,
+        caseSensitive: item.caseSensitive,
         placeholder: item.placeholder,
       };
     case "bug":
@@ -168,13 +169,31 @@ export function toClientItem(item: Item, seed: number): ClientItem {
   }
 }
 
-function normInput(raw: string, numeric = false): string {
+export type InputMatchOptions = { numeric?: boolean; caseSensitive?: boolean };
+
+/** Matching options for a typed-answer item, shared by grading and validation. */
+export function inputMatchOptions(item: { inputMode?: "numeric" | "text"; caseSensitive?: boolean }): InputMatchOptions {
+  return { numeric: item.inputMode === "numeric", caseSensitive: item.caseSensitive === true };
+}
+
+/**
+ * Normalise a typed answer before comparing it with the answer key.
+ * - Drops all whitespace.
+ * - Maps curly quotes to straight ones: phone keyboards turn ' and " into ‘ ’ “ ”,
+ *   which would otherwise fail keys such as `case 'B':`.
+ * - Lowercases unless the item is case-sensitive.
+ * - Numeric mode also drops thousands separators and the ₂ / ₁₀ base subscripts,
+ *   and reads a Unicode minus sign as a hyphen.
+ */
+export function normInput(raw: string, opts: InputMatchOptions = {}): string {
   let s = String(raw ?? "")
     .trim()
-    .toLowerCase()
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u201C\u201D\u201E\u201F]/g, '"')
     .replace(/\s+/g, "");
-  if (numeric) {
-    s = s.replace(/,/g, "").replace(/₂|₁₀/g, "");
+  if (!opts.caseSensitive) s = s.toLowerCase();
+  if (opts.numeric) {
+    s = s.replace(/,/g, "").replace(/₂|₁₀/g, "").replace(/\u2212/g, "-");
   }
   return s;
 }
@@ -335,12 +354,12 @@ export function gradeItem(
     }
     case "input": {
       const r = response as Extract<ItemResponse, { kind: "input" }>;
-      const numeric = item.inputMode === "numeric";
-      const val = normInput(r.value, numeric);
-      const correct = item.accept.some((a) => normInput(a, numeric) === val);
+      const opts = inputMatchOptions(item);
+      const val = normInput(r.value, opts);
+      const correct = item.accept.some((a) => normInput(a, opts) === val);
       let misconception: string | null = null;
       if (!correct && item.traps) {
-        const hit = item.traps.find((t) => normInput(t.answer, numeric) === val);
+        const hit = item.traps.find((t) => normInput(t.answer, opts) === val);
         if (hit) misconception = hit.misconception;
       }
       return {

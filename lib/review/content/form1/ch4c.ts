@@ -1039,7 +1039,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         inputMode: "text",
-        placeholder: "contoh: -->",
+        placeholder: "Taip 3 aksara...",
         prompt: "Kunci Studio Web 11 — Tuliskan 3 aksara penutup yang menamatkan tag komen HTML yang dimulakan dengan `<!--`.",
         accept: ["-->"],
         explanation: "Tag komen di dalam kod sumber HTML bermula dengan `<!--` dan ditutup dengan `-->`.",

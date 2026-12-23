@@ -2063,7 +2063,7 @@ export const checkpoints: Checkpoint[] = [
         "accept": [
           "4 7"
         ],
-        "placeholder": "Contoh: 4 7",
+        "placeholder": "Dua nombor dipisahkan satu ruang...",
         "traps": [
           {
             "answer": "4.7 7",

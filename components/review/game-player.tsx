@@ -925,7 +925,12 @@ export function GamePlayer({
               <input
                 id={`quest-input-${currentItem.id}`}
                 type="text"
-                inputMode={currentItem.inputMode === "numeric" ? "numeric" : "text"}
+                inputMode={currentItem.inputMode === "numeric" ? "decimal" : "text"}
+                autoCapitalize="off"
+                autoCorrect="off"
+                autoComplete="off"
+                spellCheck={false}
+                aria-describedby={currentItem.caseSensitive ? `quest-input-case-${currentItem.id}` : undefined}
                 disabled={!!savedAnswer}
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
@@ -938,6 +943,11 @@ export function GamePlayer({
                 placeholder={currentItem.placeholder ?? "Taip jawapan anda…"}
                 className="w-full rounded-xl border-2 border-[#c2783e] bg-white px-4 py-3 font-mono text-base font-bold text-stone-900 shadow-inner focus-visible:outline-2 focus-visible:outline-ring"
               />
+              {currentItem.caseSensitive && (
+                <p id={`quest-input-case-${currentItem.id}`} className="text-xs font-semibold text-[#7c3415]">
+                  Huruf besar dan huruf kecil diambil kira.
+                </p>
+              )}
             </div>
           )}
 

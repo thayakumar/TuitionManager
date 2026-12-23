@@ -2377,7 +2377,7 @@ export function formatItemAnswerKey(item: Item): string {
         )
         .join("   ");
     case "input":
-      return `Accepted: ${item.accept.join("  or  ")}`;
+      return `Accepted: ${item.accept.join("  or  ")}${item.caseSensitive ? "  (case must match)" : ""}`;
     case "bug":
       return `Line ${item.answer + 1}: ${item.lines[item.answer]}`;
     case "binary": {

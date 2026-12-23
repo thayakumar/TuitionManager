@@ -84,6 +84,7 @@ function fixture() {
   const bank = load("lib/review/bank.ts");
   const curriculumMod = load("lib/review/curriculum.ts");
   const validator = load("lib/review/validate.ts");
+  const engine = load("lib/review/engine.ts");
   const standards = load("lib/review/standards.ts");
   const form1 = load("lib/review/content/form1/index.ts").form1;
   const form2 = load("lib/review/content/form2/index.ts").form2;
@@ -97,6 +98,7 @@ function fixture() {
     bank,
     curriculumMod,
     validator,
+    engine,
     standards,
     form1,
     form2,
@@ -904,3 +906,72 @@ test("teacher question bank supports adding, editing, deleting, and restoring qu
   }
 });
 
+
+test("typed answers honour case-sensitive keys and curly quotes, and the validator rejects answer-revealing hints", () => {
+  const f = fixture();
+  try {
+    const all = [f.form1, f.form2, f.form3, f.form4, f.form5].flatMap((form) =>
+      form.chapters.flatMap((ch) => ch.checkpoints.flatMap((cp) => cp.items.map((item) => ({ item, ch })))),
+    );
+    const find = (id) => {
+      const hit = all.find((x) => x.item.id === id);
+      assert.ok(hit, `missing item ${id}`);
+      return hit;
+    };
+    const grade = (id, value) => {
+      const { item, ch } = find(id);
+      return f.engine.gradeItem(item, { kind: "input", value }, ch.misconceptions);
+    };
+
+    // Java keys: the exact case is right, the wrong case is a tagged misconception.
+    assert.equal(grade("f4-1.3.4-q02", "String").correct, true);
+    assert.equal(grade("f4-1.3.4-q02", "string").correct, false);
+    assert.equal(grade("f4-1.3.4-q02", "string").misconception, "mc-f4-1a-java-syntax-literal");
+    assert.equal(grade("f4-1.3.4-q05", "True").correct, false);
+    assert.equal(grade("f4-1.3.6-q05", " System.in ").correct, true);
+    assert.equal(grade("f1-2.1.6-q05", "m").correct, false);
+
+    // Phone keyboards type curly quotes; they grade like straight ones.
+    assert.equal(grade("f4-1.4.1-ii-q06", "case \u2018B\u2019:").correct, true);
+    assert.equal(grade("f4-1.4.1-ii-q06", "case 'b':").misconception, "mc-f4-1b-case-sensitive");
+
+    // Items without the flag stay case-insensitive.
+    assert.equal(grade("f1-4.2.3-q01", "<H1>").correct, true);
+
+    // Students see the case note flag, never the key.
+    const client = f.engine.toClientItem(find("f4-1.3.4-q02").item, 7);
+    assert.equal(client.caseSensitive, true);
+    assert.equal("accept" in client, false);
+
+    // Numeric keys with decimals and the fixed rounding item.
+    assert.equal(grade("f5-2.1-b03", "331.67").correct, true);
+    assert.equal(grade("f5-2.1-b03", "331.66").correct, false);
+    assert.equal(grade("f3-2.1.3-iii-q06", "MERDEKA").correct, true);
+
+    // Validator: hints that reveal the key, negative numeric keys and numbered steps are errors.
+    const base = { skill: "apply", explanation: "x" };
+    const items = [
+      { ...base, id: "t-ph", kind: "input", prompt: "p", accept: ["1011"], placeholder: "Contoh: 1011" },
+      { ...base, id: "t-ex", kind: "input", prompt: "Tulis bit (seperti `1,1`)", accept: ["1,1"] },
+      { ...base, id: "t-neg", kind: "input", prompt: "p", inputMode: "numeric", accept: ["-1"] },
+      { ...base, id: "t-cs", kind: "input", prompt: "p", caseSensitive: true, accept: ["String"], traps: [{ answer: "string", misconception: "m" }] },
+      { ...base, id: "t-ci", kind: "input", prompt: "p", accept: ["String"], traps: [{ answer: "string", misconception: "m" }] },
+      { ...base, id: "t-ord", kind: "order", prompt: "p", steps: [{ id: "s1", text: "Langkah 1: a" }, { id: "s2", text: "2. b" }, { id: "s3", text: "3.14 ialah pi" }] },
+      { ...base, id: "t-ok1", kind: "input", prompt: "p", accept: ["7"] },
+    ];
+    const errors = f.validator.validateCheckpoints(
+      [{ id: "t", code: "t", title: "t", titleMs: "t", objective: "t", game: "escape-room", draw: 5, items }],
+      { m: "m" },
+    ).filter((e) => e.startsWith("t-"));
+    assert.deepEqual(errors.sort(), [
+      "t-ci: trap equals an accepted answer",
+      "t-ex: prompt format example shows an accepted answer",
+      't-neg: numeric input has a negative answer, but the decimal keypad has no minus key (use inputMode "text")',
+      "t-ord: step s1 starts with a position label, which gives the order away",
+      "t-ord: step s2 starts with a position label, which gives the order away",
+      "t-ph: placeholder shows an accepted answer",
+    ]);
+  } finally {
+    f.close();
+  }
+});

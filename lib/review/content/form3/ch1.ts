@@ -444,7 +444,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Jika pengguna memasukkan `panjang = 2` dan `lebar = 3` pada kod Rajah 1.8:\n\n```python\npanjang = float(input())\nlebar = float(input())\nperimeter = (panjang + lebar) * 2\nprint(perimeter)\n```\nApakah nilai `perimeter` yang terpapar (termasuk titik perpuluhan)?",
         accept: ["10.0"],
-        placeholder: "Contoh: 10.0",
+        placeholder: "Taip nilai yang terpapar...",
         traps: [
           { answer: "8.0", misconception: "mc-f3-11-ipo-formula" },
           { answer: "8", misconception: "mc-f3-11-ipo-formula" },
@@ -1262,11 +1262,11 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Susun kelima-lima fasa pembangunan atur cara mengikut urutan pelaksanaan projek mini dari awal hingga tamat.",
         steps: [
-          { id: "s1", text: "Fasa 1: Analisis Masalah" },
-          { id: "s2", text: "Fasa 2: Reka Bentuk Atur Cara" },
-          { id: "s3", text: "Fasa 3: Pengekodan" },
-          { id: "s4", text: "Fasa 4: Pengujian dan Penyahpepijatan" },
-          { id: "s5", text: "Fasa 5: Dokumentasi" },
+          { id: "s1", text: "Analisis Masalah" },
+          { id: "s2", text: "Reka Bentuk Atur Cara" },
+          { id: "s3", text: "Pengekodan" },
+          { id: "s4", text: "Pengujian dan Penyahpepijatan" },
+          { id: "s5", text: "Dokumentasi" },
         ],
         misconception: "mc-f3-11-tertib-fasa",
         explanation:
@@ -1525,7 +1525,7 @@ export const checkpoints: Checkpoint[] = [
           "Reka bentuk",
           "Fasa reka bentuk",
         ],
-        placeholder: "Contoh: Reka Bentuk Atur Cara",
+        placeholder: "Taip nama fasa...",
         traps: [
           { answer: "Analisis Masalah", misconception: "mc-f3-11-tertib-fasa" },
           { answer: "Pengekodan", misconception: "mc-f3-11-tertib-fasa" },

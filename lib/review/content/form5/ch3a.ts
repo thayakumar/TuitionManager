@@ -655,7 +655,7 @@ document.write(jarakTerpanjang);`,
         id: "f5-3.1.3-q02",
         kind: "input",
         skill: "trace",
-        inputMode: "numeric",
+        inputMode: "text",
         prompt: "Jejak atur cara mencari nilai minimum berikut. Apakah output yang dicetak oleh `document.write(noMinimum)`?",
         code: `var no = [5, -1, 4, 12, 8];
 var noMinimum = 999;
@@ -771,7 +771,7 @@ document.write(purata);`,
         id: "f5-3.1.3-q07",
         kind: "input",
         skill: "trace",
-        inputMode: "numeric",
+        inputMode: "text",
         prompt:
           "Jejak operasi giliran (*queue*) bagi nombor perpuluhan berikut. Selepas `shift()` dipanggil sekali, apakah nilai pada indeks pertama `queueNo[0]`?",
         code: `var queueNo = [];

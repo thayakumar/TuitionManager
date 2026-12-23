@@ -229,6 +229,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.4.1-ii-q01",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt: "Lengkapkan kata kunci pada tempat kosong `____` untuk memulakan blok pemadanan nilai pemboleh ubah `bulan`.",
         code: 'int bulan = 4;\n____ (bulan) {\n  case 4:\n    System.out.println("April");\n    break;\n}',
@@ -237,6 +238,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "select", misconception: "mc-f4-1b-case-sensitive" },
           { answer: "if", misconception: "mc-f4-1b-switch-relational" },
+          { answer: "Switch", misconception: "mc-f4-1b-case-sensitive" },
         ],
         explanation: "Kata kunci `switch` (huruf kecil sepenuhnya dalam Java) digunakan untuk menguji nilai pemboleh ubah terhadap beberapa calon `case`.",
       },
@@ -291,13 +293,14 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.4.1-ii-q06",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt: "Lengkapkan label kes untuk memadankan nilai aksara `'B'` pada tempat kosong `____` (sertakan kata kunci `case` dan tanda `:`).",
         code: 'char gred = \'B\';\nswitch (gred) {\n  case \'A\':\n    System.out.println("Cemerlang");\n    break;\n  ____\n    System.out.println("Kepujian");\n    break;\n}',
         accept: ["case 'B':"],
         placeholder: "Contoh: case 'A':",
-        traps: [{ answer: "case B:", misconception: "mc-f4-1b-case-sensitive" }],
-        explanation: "Nilai jenis `char` dalam label `case` mesti diapit dengan tanda petikan tunggal followed by titik bertindih, iaitu `case 'B':`.",
+        traps: [{ answer: "case B:", misconception: "mc-f4-1b-case-sensitive" }, { answer: "case 'b':", misconception: "mc-f4-1b-case-sensitive" }],
+        explanation: "Nilai jenis `char` dalam label `case` mesti diapit dengan tanda petikan tunggal dan diikuti tanda titik bertindih, iaitu `case 'B':`.",
       },
       {
         id: "f4-1.4.1-ii-q07",
@@ -530,7 +533,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.4.2-q12",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Diberi `int markah = 35;`. Ungkapan manakah menghasilkan keputusan boolean yang SAMA dengan `!(markah >= 40)`?",
+        prompt: "Ungkapan manakah menghasilkan keputusan boolean yang SAMA dengan `!(markah >= 40)` bagi SETIAP nilai `int markah`?",
         options: [
           { id: "a", text: "`markah < 40`" },
           { id: "b", text: "`markah <= 40`", misconception: "mc-f4-1b-boundary-strict" },
@@ -538,7 +541,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "`markah == 40`", misconception: "mc-f4-1b-boundary-strict" },
         ],
         answer: "a",
-        explanation: "Lawan kepada `markah >= 40` (40 dan ke atas) ialah `markah < 40` (kurang daripada 40, tidak termasuk 40).",
+        explanation: "Lawan kepada `markah >= 40` (40 dan ke atas) ialah `markah < 40` (kurang daripada 40, tidak termasuk 40). Semak nilai sempadan 40: `!(40 >= 40)` ialah `false`, tetapi `40 <= 40` ialah `true`, jadi `markah <= 40` tidak setara.",
       },
     ],
   },
@@ -791,6 +794,7 @@ export const checkpoints: Checkpoint[] = [
       {
         id: "f4-1.4.4-q05",
         kind: "input",
+        caseSensitive: true,
         skill: "apply",
         prompt: "Lengkapkan nilai boolean pada `____` supaya bendera `flag` menghentikan gelung `do-while` apabila pengguna memilih untuk berhenti.",
         code: 'boolean flag = true;\ndo {\n  System.out.println("Menjana nombor...");\n  if (jawapan.equals("ya")) {\n    flag = true;\n  } else {\n    flag = ____;\n  }\n} while (flag);',
@@ -799,6 +803,7 @@ export const checkpoints: Checkpoint[] = [
         traps: [
           { answer: "0", misconception: "mc-f4-1b-case-sensitive" },
           { answer: "true", misconception: "mc-f4-1b-infinite-loop" },
+          { answer: "False", misconception: "mc-f4-1b-case-sensitive" },
         ],
         explanation: "Bendera boolean (`flag`) perlu disetkan kepada `false` (huruf kecil) supaya syarat `while (flag)` menjadi palsu dan gelung ditamatkan.",
       },

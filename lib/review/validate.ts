@@ -1,5 +1,21 @@
 import type { Checkpoint, Item } from "./types";
 import { GAMES, MAX_PLAY_SECONDS, MIN_PLAY_SECONDS, SECONDS_PER_KIND } from "./games";
+import { inputMatchOptions, normInput } from "./engine";
+
+/**
+ * A step that opens with its own position ("1. ", "Fasa 2:", "Langkah 3 -")
+ * gives the order away once the steps are shuffled.
+ */
+const STEP_POSITION_LABEL = /^\s*(?:\d+\s*[.):](?=\s)|(?:langkah|fasa|bahagian|lelaran|peringkat|step)\s*\d+\s*[.):-])/i;
+
+/** A format example in a prompt, such as "(contoh: `2,4,3,1`)" or "seperti `1,1`". */
+const PROMPT_FORMAT_EXAMPLE = /(?:contoh|seperti)\s*:?\s*`([^`]+)`/gi;
+
+/** The example part of a placeholder such as "Contoh: 1011" or "jawapan perduaan, contoh: 1111". */
+function placeholderExample(placeholder: string): string {
+  const m = /contoh\s*:\s*(.+)$/i.exec(placeholder);
+  return m ? m[1] : placeholder;
+}
 
 /** Estimated seconds for one attempt: average item time in the pool × draw. */
 export function estimateSeconds(checkpoint: Checkpoint): number {
@@ -39,6 +55,8 @@ function itemErrors(item: Item, misconceptions: Record<string, string>): string[
       if (item.steps.length < 3 || item.steps.length > 9) errors.push(`${item.id}: order needs 3-9 steps`);
       if (!uniq(item.steps.map((s) => s.id))) errors.push(`${item.id}: duplicate step ids`);
       if (!uniq(item.steps.map((s) => s.text.trim()))) errors.push(`${item.id}: duplicate step text makes order ambiguous`);
+      for (const s of item.steps)
+        if (STEP_POSITION_LABEL.test(s.text)) errors.push(`${item.id}: step ${s.id} starts with a position label, which gives the order away`);
       tag(item.misconception, "order");
       break;
     case "match":
@@ -57,14 +75,28 @@ function itemErrors(item: Item, misconceptions: Record<string, string>): string[
         tag(c.misconception, `card ${c.id}`);
       }
       break;
-    case "input":
+    case "input": {
       if (!item.accept.length || item.accept.some((a) => !a.trim())) errors.push(`${item.id}: input needs accepted answers`);
+      const opts = inputMatchOptions(item);
+      const keys = item.accept.map((a) => normInput(a, opts));
       for (const t of item.traps ?? []) {
         tag(t.misconception, `trap ${t.answer}`);
-        if (item.accept.some((a) => a.trim().toLowerCase() === t.answer.trim().toLowerCase()))
-          errors.push(`${item.id}: trap equals an accepted answer`);
+        if (keys.includes(normInput(t.answer, opts))) errors.push(`${item.id}: trap equals an accepted answer`);
       }
+      // Compare hints case-insensitively even on case-sensitive items: a hint that
+      // differs from the key only in case still hands the answer over.
+      const loose = { numeric: opts.numeric };
+      const looseKeys = item.accept.map((a) => normInput(a, loose));
+      if (item.placeholder !== undefined) {
+        const shown = [item.placeholder, placeholderExample(item.placeholder)].map((p) => normInput(p, loose));
+        if (shown.some((p) => looseKeys.includes(p))) errors.push(`${item.id}: placeholder shows an accepted answer`);
+      }
+      for (const m of (item.prompt ?? "").matchAll(PROMPT_FORMAT_EXAMPLE))
+        if (looseKeys.includes(normInput(m[1], loose))) errors.push(`${item.id}: prompt format example shows an accepted answer`);
+      if (opts.numeric && item.accept.some((a) => /^\s*[-\u2212]/.test(a)))
+        errors.push(`${item.id}: numeric input has a negative answer, but the decimal keypad has no minus key (use inputMode "text")`);
       break;
+    }
     case "bug":
       if (item.lines.length < 3 || item.lines.length > 14) errors.push(`${item.id}: bug needs 3-14 lines`);
       if (!Number.isInteger(item.answer) || item.answer < 0 || item.answer >= item.lines.length) errors.push(`${item.id}: bug answer out of range`);

@@ -1047,10 +1047,10 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Dalam jadual `PRODUK` (hlm. 111), terdapat tiga rekod `'KERUSI'` dengan harga `60` (`P06`), `100` (`P07`), dan `110` (`P08`). Apakah tiga nilai berturut-turut (format `min,maks,purata` seperti `60,110,90`) yang dipulangkan oleh pertanyaan Aktiviti 6 Soalan 3 berikut?",
+          "Dalam jadual `PRODUK` (hlm. 111), terdapat tiga rekod `'KERUSI'` dengan harga `60` (`P06`), `100` (`P07`), dan `110` (`P08`). Apakah tiga nilai berturut-turut (format `min,maks,purata`) yang dipulangkan oleh pertanyaan Aktiviti 6 Soalan 3 berikut?",
         code: "SELECT MIN(Harga), MAX(Harga), AVG(Harga)\nFROM PRODUK\nWHERE Nama = 'KERUSI';",
         accept: ["60,110,90", "60, 110, 90", "60,110,90.0"],
-        placeholder: "Contoh: 60,110,90",
+        placeholder: "min,maks,purata",
         traps: [
           { answer: "60,110,270", misconception: "mc-f5-2-aggregate-functions" },
           { answer: "100,110,90", misconception: "mc-f5-2-aggregate-functions" },
@@ -1524,8 +1524,8 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Aktiviti 6 Soalan 7 (hlm. 111, jadual `PRODUK`): tiga rekod `'MEJA KOMPUTER'` masing-masing berharga `375` (`P02`), `500` (`P04`), dan `120` (`P10`). Apakah nilai integer terbundar atau perpuluhan tepat (hingga 2 tempat perpuluhan) bagi `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? (`995 / 3`)",
-        accept: ["331.67", "331.6667", "331.66"],
+          "Merujuk Aktiviti 6 Soalan 7 (hlm. 111, jadual `PRODUK`): tiga rekod `'MEJA KOMPUTER'` masing-masing berharga `375` (`P02`), `500` (`P04`), dan `120` (`P10`). Apakah nilai yang dipulangkan oleh `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? Beri jawapan hingga 2 tempat perpuluhan.",
+        accept: ["331.67", "331.667", "331.6667"],
         placeholder: "Purata harga (2 t.p.)...",
         traps: [
           { answer: "995", misconception: "mc-f5-2-aggregate-functions" },

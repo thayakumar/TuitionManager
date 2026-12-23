@@ -2196,7 +2196,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Lengkapkan penanda kunci primer pada penyataan teks skema hubungan di bawah mengikut format piawai buku teks KSSM (termasuk kurungan sudut):",
         code: "MURID(IDMurid ____, Nama, Jantina, Tingkatan)",
-        placeholder: "Contoh: <KP>",
+        placeholder: "Taip penanda dengan kurungan sudut...",
         accept: ["<KP>", "KP"],
         traps: [
           { answer: "<KA>", misconception: "mc-f4-2a-pk-vs-fk" },
@@ -2214,7 +2214,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Lengkapkan penanda kunci asing bagi atribut `KodVendor` dalam skema hubungan `PRODUK` di bawah mengikut format piawai KSSM:",
         code: "VENDOR(KodVendor <KP>, NamaVendor, TelefonVendor)\nPRODUK(KodProduk <KP>, NamaProduk, HargaSeunit, KodVendor ____)",
-        placeholder: "Contoh: <KA>",
+        placeholder: "Taip penanda dengan kurungan sudut...",
         accept: ["<KA>", "KA"],
         traps: [
           { answer: "<KP>", misconception: "mc-f4-2a-pk-vs-fk" },
@@ -2265,7 +2265,7 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Dalam skema jadual penghubung `PINJAMAN` di bawah, kedua-dua `KodBuku` dan `IDMurid` bersama-sama membentuk kunci primer komposit sambil masing-masing merujuk jadual `BUKU` dan `MURID`. Lengkapkan kedua-dua penanda kunci pada `IDMurid`:",
         code: "BUKU(KodBuku <KP>, NamaBuku, Pengarang)\nMURID(IDMurid <KP>, NamaMurid)\nPINJAMAN(KodBuku <KP> <KA>, IDMurid ____, TarikhPinjam, TarikhHantar)",
-        placeholder: "Contoh: <KP> <KA>",
+        placeholder: "Taip kedua-dua penanda...",
         accept: ["<KP> <KA>", "<KP><KA>", "<KA> <KP>", "<KA><KP>"],
         traps: [
           { answer: "<KP>", misconception: "mc-f4-2a-schema-syntax" },
@@ -2535,12 +2535,12 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c5",
-            text: "KodGred diperoleh berdasarkan Markah ujian bagi pasangan KodUjian <KP> dan IDMurid <KP>",
-            bucket: "sepenuh",
+            text: "KodGred ditentukan oleh julat Markah ujian (contohnya Markah 90 ke atas → 'A+')",
+            bucket: "transitif",
           },
         ],
         explanation:
-          "Markah ujian adalah khusus bagi seorang murid dalam sesuatu kertas ujian (`KodUjian` + `IDMurid` → sepenuh), `Subjek` hanya bergantung pada `KodUjian` (separa), butiran murid hanya pada `IDMurid` (separa), dan `KeteranganGred` bergantung pada `KodGred` (transitif).",
+          "Markah ujian adalah khusus bagi seorang murid dalam sesuatu kertas ujian (`KodUjian` + `IDMurid` → sepenuh), `Subjek` hanya bergantung pada `KodUjian` (separa), butiran murid hanya pada `IDMurid` (separa). `KodGred` ditentukan oleh `Markah` dan `KeteranganGred` ditentukan oleh `KodGred`; kedua-duanya atribut bukan kunci yang bergantung pada atribut bukan kunci lain, jadi kedua-duanya kebergantungan transitif.",
       },
       {
         id: "f4-2.2.4-q03",
@@ -3208,7 +3208,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "analyse",
         prompt:
           "Sebuah jadual `MARKAH_MURID(KodSubjek <KP>, IDMurid <KP>, NamaSubjek, NamaMurid, Markah)` mempunyai nilai atomik pada semua lajur dan kunci primer komposit telah dikenal pasti, namun `NamaSubjek` hanya bergantung kepada `KodSubjek <KP>`. Nyatakan tahap bentuk normal semasa jadual ini (`0NF`, `1NF`, `2NF` atau `3NF`).",
-        placeholder: "Contoh: 1NF",
+        placeholder: "0NF, 1NF, 2NF atau 3NF",
         accept: ["1NF"],
         traps: [
           { answer: "0NF", misconception: "mc-f4-2a-nf-stage-order" },

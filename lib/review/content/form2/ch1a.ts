@@ -999,7 +999,7 @@ export const checkpoints: Checkpoint[] = [
         inputMode: "text",
         prompt:
           "Kod ASCII bagi aksara digit `'0'` ialah `48₁₀`. Apakah nilai nombor perlapanan bagi aksara `'0'`?",
-        accept: ["60"],
+        accept: ["60", "060"],
         traps: [
           { answer: "0", misconception: "oct-ascii-case" },
           { answer: "06", misconception: "oct-rem-topdown" },
