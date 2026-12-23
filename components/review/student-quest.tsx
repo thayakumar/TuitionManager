@@ -7,8 +7,6 @@ import {
   Award,
   CheckCircle2,
   Compass,
-  Crown,
-  MapPin,
   Play,
   Volume2,
   VolumeX,
@@ -19,54 +17,29 @@ import {
   IsometricIsland,
   LevelPuck3D,
   StarTrio3D,
-  TreasureChest3D,
 } from "./quest-art";
+import { LevelPath } from "./level-path";
+import { QUEST_THEMES } from "./quest-themes";
 import { questSfx, useQuestAudio } from "@/lib/review/sfx";
 import type {
   ActiveSessionPayload,
   StudentMapPayload,
 } from "@/lib/review/service";
-import type { ThemeId } from "@/lib/review/types";
 
-const CHAPTER_LANDMARKS: Record<
-  ThemeId,
-  {
-    zoneName: string;
-    heroIsland: string;
-    secondaryIsland: string;
+/** Stations sit in two columns, left then right, so the sailing line zigzags down. */
+function stationTrail(count: number): string {
+  const at = (i: number) => ({ x: i % 2 ? 75 : 25, y: Math.floor(i / 2) * 100 + (i % 2 ? 34 : 26) });
+  let d = `M ${at(0).x} ${at(0).y}`;
+  for (let i = 1; i < count; i++) {
+    const a = at(i - 1);
+    const b = at(i);
+    d +=
+      i % 2
+        ? ` C ${a.x + 18} ${a.y - 22}, ${b.x - 18} ${b.y - 22}, ${b.x} ${b.y}`
+        : ` C ${a.x} ${a.y + 62}, ${b.x} ${b.y - 62}, ${b.x} ${b.y}`;
   }
-> = {
-  meadow: {
-    zoneName: "Kepulauan Air Terjun Zamrud",
-    heroIsland: "/quest-map/island-waterfall.webp",
-    secondaryIsland: "/quest-map/island-hut.webp",
-  },
-  lagoon: {
-    zoneName: "Teluk Gunung Berapi & Karang",
-    heroIsland: "/quest-map/island-volcano.webp",
-    secondaryIsland: "/quest-map/island-twinbay.webp",
-  },
-  frost: {
-    zoneName: "Perairan Teluk Batu Tengkorak",
-    heroIsland: "/quest-map/island-skullcove.webp",
-    secondaryIsland: "/quest-map/island-lighthouse.webp",
-  },
-  candy: {
-    zoneName: "Pelabuhan Rumah Api Suria",
-    heroIsland: "/quest-map/island-lighthouse.webp",
-    secondaryIsland: "/quest-map/island-hut.webp",
-  },
-  desert: {
-    zoneName: "Pantai Pondok Tropika",
-    heroIsland: "/quest-map/island-hut.webp",
-    secondaryIsland: "/quest-map/island-twinbay.webp",
-  },
-  volcano: {
-    zoneName: "Kepulauan Lagun Kembar",
-    heroIsland: "/quest-map/island-twinbay.webp",
-    secondaryIsland: "/quest-map/island-volcano.webp",
-  },
-};
+  return d;
+}
 
 export function StudentQuest({
   studentId,
@@ -199,38 +172,12 @@ export function StudentQuest({
   // 3. PETA BATU LONCATAN KEPULAUAN TROPIKA 3D (setia pada image_2.png & image_3.png)
   // =========================================================================
   if (activeChapter) {
-    const landmark = CHAPTER_LANDMARKS[activeChapter.theme];
-    const currentOpenIdx = activeChapter.checkpoints.findIndex(
-      (c) => c.unlocked && !c.passed,
-    );
-
-    // Susunan S-curve 3-lajur pada skrin lebar seperti laluan pulau dalam image_2.png
-    const desktopPlacement = (idx: number) => {
-      const row = Math.floor(idx / 3);
-      const colInRow = idx % 3;
-      const reversed = row % 2 === 1;
-      const col = reversed ? 3 - colInRow : colInRow + 1;
-      const colClass =
-        col === 1
-          ? "lg:col-start-1"
-          : col === 2
-            ? "lg:col-start-2"
-            : "lg:col-start-3";
-      const waveOffset =
-        colInRow === 1 ? "lg:translate-y-4" : reversed ? "lg:translate-y-1" : "lg:-translate-y-2";
-      return `${colClass} ${waveOffset}`;
-    };
-
-    const mobileZigZag = [
-      "mr-auto ml-2 sm:ml-6",
-      "mx-auto",
-      "ml-auto mr-2 sm:mr-6",
-      "mx-auto",
-    ];
+    const theme = QUEST_THEMES[activeChapter.theme];
 
     return (
       <section
-        aria-label={`Peta kepulauan Bab ${activeChapter.number}`}
+        aria-label={`Laluan Bab ${activeChapter.number}`}
+        data-theme={activeChapter.theme}
         className="quest-ocean-stage space-y-5 p-4 sm:p-7"
       >
         <div className="quest-ocean-caustics" aria-hidden="true" />
@@ -288,21 +235,21 @@ export function StudentQuest({
             Bab {activeChapter.number}: {activeChapter.title}
           </h1>
           <p className="quest-title-jungle mt-1.5 text-sm sm:text-lg">
-            Stesen {activeChapter.number} • {landmark.zoneName}
+            Stesen {activeChapter.number} • {theme.zoneName}
           </p>
 
           <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 rounded-2xl border border-cyan-100/55 bg-sky-950/60 px-4 py-2 text-[11px] font-bold text-cyan-50 backdrop-blur-xs sm:rounded-full sm:py-1.5">
             <span className="inline-flex items-center gap-1.5">
               <span className="size-3 rounded-full border border-purple-200 bg-[#9f3cff]" />
-              Ungu: Lulus (≥{curriculum.passPercent}%)
+              Lulus {curriculum.passPercent}%
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="size-3 rounded-full border border-pink-200 bg-[#f53565]" />
-              Merah Jambu: Sedia Dimainkan
+              Boleh dimainkan
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="size-3 rounded-full border border-slate-300 bg-[#737880]" />
-              Kelabu: Terkunci
+              Terkunci
             </span>
           </div>
         </div>
@@ -316,185 +263,30 @@ export function StudentQuest({
           </p>
         )}
 
-        {/* Pentas Lautan Kepulauan dengan Pulau Hiasan 3D & Pulau Pasir Batu Loncatan */}
-        <div className="relative z-10 min-h-[540px] py-4 sm:py-6">
-          {/* Pulau Mercu Tanda 3D yang Mengelilingi Teluk (seperti image_2.png) */}
-          <img
-            src={landmark.heroIsland}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="quest-island-bob pointer-events-none absolute -top-4 -left-6 hidden w-56 select-none opacity-95 drop-shadow-[0_18px_22px_rgba(6,52,94,0.38)] xl:block"
+        {/* Laluan berliku dari atas ke bawah, dengan pulau tema di kiri dan kanan */}
+        <div className="relative z-10 pt-6 pb-4">
+          {activeChapter.checkpoints.map((cp, i) =>
+            i % 5 === 1 ? (
+              <img
+                key={cp.checkpointId}
+                src={i % 10 === 1 ? theme.island : theme.secondaryIsland}
+                alt=""
+                aria-hidden="true"
+                draggable={false}
+                className={`pointer-events-none absolute hidden w-40 select-none drop-shadow-[0_16px_20px_rgba(0,0,0,0.3)] xl:block ${
+                  i % 10 === 1 ? "-right-4" : "-left-4"
+                }`}
+                style={{ top: `${(i / activeChapter.checkpoints.length) * 100}%` }}
+              />
+            ) : null,
+          )}
+          <LevelPath
+            checkpoints={activeChapter.checkpoints}
+            theme={theme}
+            passPercent={curriculum.passPercent}
+            loadingId={loadingCp}
+            onStart={startCheckpoint}
           />
-          <img
-            src="/quest-map/island-skullcove.webp"
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="pointer-events-none absolute top-1/3 -right-6 hidden w-48 select-none opacity-95 drop-shadow-[0_16px_20px_rgba(6,52,94,0.35)] xl:block"
-          />
-          <img
-            src="/quest-map/prop-sailboat.webp"
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="quest-boat-bob pointer-events-none absolute bottom-6 left-4 hidden w-28 select-none drop-shadow-[0_12px_16px_rgba(6,52,94,0.34)] lg:block"
-          />
-          <img
-            src={landmark.secondaryIsland}
-            alt=""
-            aria-hidden="true"
-            draggable={false}
-            className="pointer-events-none absolute right-2 -bottom-4 hidden w-48 select-none opacity-95 drop-shadow-[0_16px_20px_rgba(6,52,94,0.35)] xl:block"
-          />
-
-          {/* Senarai Pulau Pasir & Butang Silinder 3D (1..N) */}
-          <ol className="relative z-10 mx-auto flex max-w-4xl flex-col gap-6 lg:grid lg:grid-flow-row-dense lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10 xl:max-w-3xl">
-            {activeChapter.checkpoints.map((cp, idx) => {
-              const isCurrent = idx === currentOpenIdx;
-              const isLoading = loadingCp === cp.checkpointId;
-              const puckVariant: "purple" | "coral" | "locked" = !cp.unlocked
-                ? "locked"
-                : cp.passed
-                  ? "purple"
-                  : "coral";
-              const sandbarSrc = cp.boss
-                ? "/quest-map/island-twinbay.webp"
-                : idx % 2 === 0
-                  ? "/quest-map/sandbar-pure.webp"
-                  : "/quest-map/sandbar-grass.webp";
-
-              return (
-                <li
-                  key={cp.checkpointId}
-                  className={`w-60 sm:w-64 lg:mx-auto lg:w-full lg:max-w-[235px] ${
-                    mobileZigZag[idx % mobileZigZag.length]
-                  } ${desktopPlacement(idx)}`}
-                >
-                  <button
-                    type="button"
-                    disabled={!cp.unlocked || isLoading}
-                    onClick={() => startCheckpoint(cp.checkpointId)}
-                    className={`quest-step-node group relative flex w-full cursor-pointer flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-amber-300 disabled:cursor-not-allowed ${
-                      !cp.unlocked ? "opacity-90" : ""
-                    }`}
-                  >
-                    {/* Penanda Terapung pada Checkpoint Semasa */}
-                    {isCurrent && (
-                      <span className="quest-pin-marker relative z-30 -mb-2 inline-flex items-center gap-1 rounded-full border-2 border-amber-950 bg-amber-300 px-3 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-amber-950 shadow-md">
-                        <MapPin size={12} aria-hidden="true" />
-                        Anda Di Sini
-                      </span>
-                    )}
-
-                    {/* Pulau Pasir 3D + Butang Silinder 3D (1, 2, 3...) di Atas Pasir */}
-                    <span className="relative flex h-30 w-48 items-center justify-center sm:h-32 sm:w-52">
-                      <img
-                        src={sandbarSrc}
-                        alt=""
-                        aria-hidden="true"
-                        draggable={false}
-                        className={`pointer-events-none absolute inset-x-0 bottom-0 mx-auto select-none object-contain drop-shadow-[0_10px_14px_rgba(6,52,94,0.3)] ${
-                          cp.boss ? "h-28 w-48" : "h-24 w-44 sm:h-25 sm:w-48"
-                        } ${!cp.unlocked ? "grayscale-[0.35] brightness-95" : ""}`}
-                      />
-
-                      <span className="relative z-10 -translate-y-2 flex items-center gap-1.5">
-                        <LevelPuck3D
-                          number={idx + 1}
-                          variant={puckVariant}
-                          isCurrent={isCurrent}
-                          loading={isLoading}
-                        />
-                        {cp.boss && (
-                          <span className="-ml-2 translate-y-1">
-                            <TreasureChest3D
-                              state={
-                                !cp.unlocked
-                                  ? "locked"
-                                  : cp.passed
-                                    ? "opened"
-                                    : "ready"
-                              }
-                              size={46}
-                            />
-                          </span>
-                        )}
-                      </span>
-                    </span>
-
-                    {/* Bintang 3D di Bawah Pulau Pasir */}
-                    {cp.unlocked && (
-                      <span className="relative z-20 -mt-2 mb-1">
-                        <StarTrio3D stars={cp.stars} size={17} />
-                      </span>
-                    )}
-
-                    {/* Papan Nama Kompak Terapung untuk Sub-Bab */}
-                    <span
-                      className={`relative z-20 w-full rounded-2xl border-2 px-3 py-2 shadow-md transition-transform duration-150 group-hover:scale-[1.02] ${
-                        !cp.unlocked
-                          ? "border-slate-300/80 bg-slate-900/65 text-slate-100 backdrop-blur-xs"
-                          : cp.boss
-                            ? "border-amber-300 bg-gradient-to-b from-[#fffef5] to-[#fde68a] text-amber-950"
-                            : "border-cyan-100/90 bg-white/94 text-slate-900"
-                      }`}
-                    >
-                      <span className="flex items-center justify-center gap-1.5 text-[11px] font-extrabold">
-                        <span
-                          className={`rounded-md px-1.5 py-0.5 font-mono ${
-                            !cp.unlocked
-                              ? "bg-slate-700 text-slate-200"
-                              : cp.passed
-                                ? "bg-[#9f3cff] text-white"
-                                : "bg-[#f53565] text-white"
-                          }`}
-                        >
-                          {cp.boss ? (
-                            <span className="inline-flex items-center gap-0.5">
-                              <Crown size={11} aria-hidden="true" />
-                              {cp.code}
-                            </span>
-                          ) : (
-                            cp.code
-                          )}
-                        </span>
-                        <span
-                          className={`truncate text-[10px] font-bold ${
-                            !cp.unlocked ? "text-cyan-100/80" : "text-sky-800"
-                          }`}
-                        >
-                          {cp.gameName}
-                        </span>
-                      </span>
-
-                      <span className="mt-1 line-clamp-2 block text-xs font-extrabold leading-snug">
-                        {cp.title}
-                      </span>
-
-                      <span
-                        className={`mt-1 block text-[11px] font-bold tabular-nums ${
-                          !cp.unlocked
-                            ? "text-cyan-100/80"
-                            : cp.passed
-                              ? "text-purple-800"
-                              : "text-rose-700"
-                        }`}
-                      >
-                        {!cp.unlocked
-                          ? `Capai ≥${curriculum.passPercent}% dahulu`
-                          : cp.bestScore !== null
-                            ? `Terbaik ${cp.bestScore}%`
-                            : cp.inProgressAttemptId
-                              ? "Sambung Cabaran!"
-                              : "Mula!"}
-                      </span>
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
         </div>
       </section>
     );
@@ -552,8 +344,8 @@ export function StudentQuest({
             aria-label={muted ? "Hidupkan kesan bunyi" : "Senyapkan kesan bunyi"}
             title={
               muted
-                ? "Bunyi disenyapkan — tekan untuk hidupkan"
-                : "Bunyi aktif — tekan untuk senyapkan"
+                ? "Bunyi disenyapkan. Tekan untuk hidupkan."
+                : "Bunyi aktif. Tekan untuk senyapkan."
             }
             className="quest-hud-pill inline-flex size-9 cursor-pointer items-center justify-center hover:brightness-110"
           >
@@ -583,7 +375,7 @@ export function StudentQuest({
 
       {/* Dermaga Pelayaran Pantas dengan Kapal Layar 3D */}
       {curriculum.nextCheckpoint && (
-        <div className="relative z-20 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-cyan-100/80 bg-sky-950/68 px-4 py-3 text-white shadow-lg backdrop-blur-xs sm:px-5">
+        <div className="relative z-20 mx-auto flex max-w-2xl flex-wrap items-center justify-between gap-3 rounded-2xl border-2 border-cyan-100/80 sm:flex-nowrap bg-sky-950/68 px-4 py-3 text-white shadow-lg backdrop-blur-xs sm:px-5">
           <div className="flex min-w-0 items-center gap-3">
             <img
               src="/quest-map/prop-sailboat.webp"
@@ -597,7 +389,7 @@ export function StudentQuest({
                 Pelayaran Seterusnya
               </div>
               <strong className="block truncate text-sm text-white sm:text-base">
-                {curriculum.nextCheckpoint.code} —{" "}
+                {curriculum.nextCheckpoint.code}{" "}
                 {curriculum.nextCheckpoint.title}
               </strong>
             </div>
@@ -622,20 +414,25 @@ export function StudentQuest({
         aria-label="Stesen pulau pengembaraan"
         className="relative z-10 py-2 sm:px-3"
       >
-        {/* Garisan Laluan Pelayaran Berliku Merentasi Laut */}
+        {/* Garisan pelayaran yang menyambung setiap stesen */}
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-24 left-1/2 border-l-[5px] border-dashed border-white/70 md:hidden"
+        />
         <svg
           aria-hidden="true"
-          viewBox="0 0 800 560"
+          viewBox={`0 0 100 ${Math.ceil(curriculum.chapters.length / 2) * 100}`}
           preserveAspectRatio="none"
-          className="pointer-events-none absolute inset-10 hidden h-[calc(100%-5rem)] w-[calc(100%-5rem)] md:block"
+          className="pointer-events-none absolute inset-0 hidden h-full w-full md:block"
         >
           <path
-            d="M 210 130 C 390 65, 450 205, 595 165 C 675 275, 135 295, 210 415 C 365 495, 465 375, 595 430"
+            d={stationTrail(curriculum.chapters.length)}
             fill="none"
-            stroke="rgba(255, 255, 255, 0.72)"
+            stroke="rgba(255, 255, 255, 0.78)"
             strokeWidth="5.5"
             strokeDasharray="12 14"
             strokeLinecap="round"
+            vectorEffect="non-scaling-stroke"
           />
         </svg>
 
@@ -660,17 +457,11 @@ export function StudentQuest({
                     questSfx.stationOpen();
                     setActiveChapterId(ch.id);
                   }}
-                  className={`quest-island-card quest-step-node group flex w-full cursor-pointer flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-amber-300 ${
-                    !ch.unlocked ? "opacity-90" : ""
-                  }`}
+                  className="quest-island-card quest-step-node group flex w-full cursor-pointer flex-col items-center text-center focus-visible:outline-2 focus-visible:outline-amber-300"
                 >
                   {/* Pulau 3D Sebenar + Butang Nombor Stesen 3D */}
                   <div className="relative flex flex-col items-center">
-                    <IsometricIsland
-                      theme={ch.theme}
-                      stationNumber={ch.number}
-                      locked={!ch.unlocked}
-                    />
+                    <IsometricIsland src={QUEST_THEMES[ch.theme].island} locked={!ch.unlocked} />
                     <div className="-mt-7 z-20 flex items-center gap-2">
                       <LevelPuck3D
                         number={ch.number}
@@ -705,6 +496,9 @@ export function StudentQuest({
                     <h2 className="font-display mt-2 text-lg font-extrabold text-slate-900 sm:text-xl">
                       Bab {ch.number}: {ch.title}
                     </h2>
+                    <p className="mt-0.5 text-xs font-bold text-amber-800">
+                      {QUEST_THEMES[ch.theme].zoneName}
+                    </p>
                     <p className="mt-1 line-clamp-2 text-xs font-medium text-slate-600">
                       {ch.blurb}
                     </p>

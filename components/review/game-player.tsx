@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   ArrowDown,
   ArrowLeft,
@@ -10,11 +10,13 @@ import {
   Bug,
   CheckCircle2,
   Flame,
+  Grid3x3,
   HelpCircle,
+  Lightbulb,
+  LightbulbOff,
   LoaderCircle,
   RotateCcw,
   ShieldAlert,
-  Sparkles,
   Trophy,
   Volume2,
   VolumeX,
@@ -35,6 +37,15 @@ import {
   wordsFromCells,
   type CrosswordCells,
 } from "@/components/review/crossword-board";
+import {
+  CodeWithBlank,
+  GAME_LOOK,
+  GameStrip,
+  PAIR_COLOURS,
+  TraceTable,
+  splitBlank,
+  tracedNames,
+} from "@/components/review/game-look";
 import { QuestText } from "@/components/review/quest-text";
 import type {
   ActiveSessionPayload,
@@ -132,6 +143,8 @@ export function GamePlayer({
   const [confirmGaps, setConfirmGaps] = useState(false);
 
   const itemStartRef = useRef<number>(Date.now());
+  const boardRef = useRef<HTMLElement>(null);
+  const shownIndexRef = useRef<number | null>(null);
 
   useEffect(() => {
     setSession(initialSession);
@@ -198,6 +211,13 @@ export function GamePlayer({
         break;
     }
   }, [currentItem?.id, session.attemptId]);
+
+  // A level opens at its top; every later question opens at the top of the board.
+  useEffect(() => {
+    if (shownIndexRef.current === null) window.scrollTo({ top: 0 });
+    else if (shownIndexRef.current !== index) boardRef.current?.scrollIntoView({ block: "start" });
+    shownIndexRef.current = index;
+  }, [index]);
 
   function buildResponse(item: ClientItem): ItemResponse | null {
     switch (item.kind) {
@@ -347,7 +367,7 @@ export function GamePlayer({
       : Math.max(15, Math.round(summary.pointsEarned * 10));
 
     return (
-      <div className="quest-ocean-stage p-4 sm:p-8">
+      <div className="quest-ocean-stage p-4 sm:p-8" data-theme={session.chapter.theme}>
         <div className="quest-ocean-caustics" aria-hidden="true" />
         <section
           className="quest-parchment-board relative z-10 mx-auto max-w-2xl overflow-hidden p-6 sm:p-9"
@@ -396,7 +416,7 @@ export function GamePlayer({
             <p className="mt-2.5 max-w-md text-sm font-medium text-slate-700">
               {summary.passed
                 ? `Hebat! Anda memperoleh ${summary.scorePct}% (sasaran lulus ${session.checkpoint.passPercent}%) dan membuka batu loncatan seterusnya.`
-                : `Anda mencapai ${summary.scorePct}%. Capai sekurang-kurangnya ${session.checkpoint.passPercent}% untuk membuka pulau seterusnya — setiap cubaan baharu memberi set soalan segar!`}
+                : `Anda mencapai ${summary.scorePct}%. Capai sekurang-kurangnya ${session.checkpoint.passPercent}% untuk membuka tahap seterusnya. Setiap cubaan baharu mendahulukan soalan yang belum anda jumpa.`}
             </p>
           </div>
 
@@ -479,6 +499,64 @@ export function GamePlayer({
 
   if (!currentItem) return null;
 
+  const look = GAME_LOOK[session.game.id];
+  // The rules appear once, on the first question that plays the way they describe.
+  const howToIndex = session.checkpoint.boss
+    ? 0
+    : session.items.findIndex((it) => it.kind === session.game.mainKind);
+  // Short choices in "Cari yang Ganjil" are laid out as a grid of cards to compare.
+  const tiles =
+    session.game.id === "odd-one-out" &&
+    currentItem.kind === "mcq" &&
+    currentItem.options.length === 4 &&
+    currentItem.options.every((o) => o.text.length <= 60);
+  const tracing =
+    session.game.id === "trace-predict" &&
+    (currentItem.kind === "input" || currentItem.kind === "mcq");
+
+  // Code with exactly one blank is answered inside the code itself.
+  const hasBlank = splitBlank(currentItem.code) !== null;
+  const answerInput = currentItem.kind === "input" && (
+    <input
+      id={`quest-input-${currentItem.id}`}
+      type="text"
+      aria-label={hasBlank ? "Isi tempat kosong dalam kod" : undefined}
+      inputMode={currentItem.inputMode === "numeric" ? "decimal" : "text"}
+      autoCapitalize="off"
+      autoCorrect="off"
+      autoComplete="off"
+      spellCheck={false}
+      aria-describedby={currentItem.caseSensitive ? `quest-input-case-${currentItem.id}` : undefined}
+      disabled={!!savedAnswer}
+      value={inputValue}
+      onChange={(e) => setInputValue(e.target.value)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" && readyToSubmit && !savedAnswer) {
+          e.preventDefault();
+          void handleCheck(null);
+        }
+      }}
+      placeholder={hasBlank ? "?" : currentItem.placeholder ?? "Taip jawapan anda…"}
+      size={hasBlank ? Math.max(8, inputValue.length + 1) : undefined}
+      className={
+        hasBlank
+          ? "mx-1.5 max-w-full rounded-md border-2 border-amber-300 bg-amber-50 px-2 py-0.5 text-center font-mono text-base font-bold text-slate-900 focus-visible:outline-3 focus-visible:outline-amber-400"
+          : "quest-answer-input w-full rounded-xl border-2 bg-white px-4 py-3 font-mono text-lg font-bold text-stone-900 shadow-inner focus-visible:outline-3"
+      }
+    />
+  );
+  const chosenText =
+    currentItem.kind === "mcq"
+      ? currentItem.options.find((o) => o.id === mcqChoice)?.text.replace(/`/g, "")
+      : undefined;
+  const blankSlot = !hasBlank ? null : answerInput ? (
+    answerInput
+  ) : currentItem.kind === "mcq" ? (
+    <span className="mx-0.5 inline-block min-w-16 rounded-md border-2 border-dashed border-amber-300 bg-amber-300/15 px-2 text-center font-bold text-amber-200">
+      {chosenText && chosenText.length <= 40 ? chosenText : "?"}
+    </span>
+  ) : null;
+
   const companionMood = savedAnswer
     ? savedAnswer.result.correct
       ? streak >= 2
@@ -490,39 +568,39 @@ export function GamePlayer({
       : "ready";
 
   return (
-    <div className="quest-ocean-stage p-4 sm:p-7">
+    <div className="quest-ocean-stage p-4 sm:p-7" data-theme={session.chapter.theme}>
       <div className="quest-ocean-caustics" aria-hidden="true" />
-      <div className="relative z-10 mx-auto max-w-3xl space-y-4">
+      <div className="relative z-10 mx-auto max-w-3xl space-y-4" data-game={session.game.id}>
         {/* Bar HUD Lautan & Papan Kayu */}
-        <div className="quest-wood-signboard flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
+        <div className="quest-wood-signboard flex items-center justify-between gap-2 px-3 py-2.5 sm:gap-3 sm:px-5 sm:py-3">
           <div className="flex min-w-0 items-center gap-2.5">
             <button
               type="button"
               onClick={onExitToTrail}
-              className="quest-3d-btn quest-3d-btn-gold inline-flex shrink-0 cursor-pointer items-center gap-1 px-3 py-1.5 text-xs font-extrabold"
+              aria-label="Kembali ke laluan"
+              className="quest-3d-btn quest-3d-btn-gold inline-flex min-h-9 shrink-0 cursor-pointer items-center gap-1 px-2.5 py-1.5 text-xs font-extrabold sm:px-3"
             >
-              <ArrowLeft size={14} aria-hidden="true" />
-              Laluan
+              <ArrowLeft size={16} aria-hidden="true" />
+              <span className="hidden sm:inline">Laluan</span>
             </button>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md bg-[#ffd426] px-2 py-0.5 font-mono text-xs font-extrabold text-amber-950">
+              <div className="flex items-start gap-2">
+                <span className="shrink-0 rounded-md bg-[#ffd426] px-1.5 py-0.5 font-mono text-xs font-extrabold text-amber-950">
                   {session.checkpoint.code}
                 </span>
-                <span className="truncate text-sm font-extrabold text-white">
+                <span className="line-clamp-2 text-xs font-extrabold leading-snug text-white sm:text-sm">
                   {session.checkpoint.title}
                 </span>
               </div>
               <p className="truncate text-[11px] font-medium text-amber-100/90">
-                {session.game.name} • Lulus {session.checkpoint.passPercent}% • Cubaan #
-                {session.attemptNumber}
+                Cubaan {session.attemptNumber} • Lulus {session.checkpoint.passPercent}%
               </p>
             </div>
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             {streak >= 2 && (
-              <span className="inline-flex items-center gap-1 rounded-full border-2 border-amber-200 bg-gradient-to-r from-[#f53565] to-[#ff7a00] px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
+              <span className="hidden sm:inline-flex items-center gap-1 rounded-full border-2 border-amber-200 bg-gradient-to-r from-[#f53565] to-[#ff7a00] px-2.5 py-1 text-xs font-extrabold text-white shadow-xs">
                 <Flame size={13} aria-hidden="true" />
                 {streak}× Kombo!
               </span>
@@ -532,10 +610,11 @@ export function GamePlayer({
               onClick={handleRestart}
               disabled={restarting}
               title="Mulakan pusingan baharu dengan soalan dikocok"
-              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-amber-200/45 bg-black/25 px-2.5 py-1 text-xs font-bold text-amber-100 hover:bg-black/40"
+              aria-label="Mulakan pusingan baharu dengan soalan dikocok"
+              className="inline-flex min-h-8 min-w-8 cursor-pointer items-center justify-center gap-1 rounded-full border border-amber-200/45 bg-black/25 px-2 text-xs font-bold text-amber-100 hover:bg-black/40 sm:px-2.5"
             >
-              <RotateCcw size={13} aria-hidden="true" />
-              Kocok
+              <RotateCcw size={14} aria-hidden="true" />
+              <span className="hidden sm:inline">Kocok</span>
             </button>
             <button
               type="button"
@@ -549,67 +628,56 @@ export function GamePlayer({
         </div>
 
         {/* Teman Kembara + Penunjuk Soalan */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-1">
+        <div className={companionMood === "ready" ? "hidden px-1 sm:block" : "px-1"}>
           <QuestCompanion mood={companionMood} />
-          <span className="quest-hud-pill px-3 py-1 font-mono text-xs font-extrabold tabular-nums">
-            Soalan {index + 1} / {totalCount}
-          </span>
         </div>
 
-        <div
-          className="grid gap-2 px-1"
-          style={{ gridTemplateColumns: `repeat(${totalCount}, minmax(0, 1fr))` }}
-          role="list"
-          aria-label="Senarai soalan"
-        >
-          {session.items.map((it, idx) => {
-            const ans = session.answered[it.id];
-            const isCurrent = idx === index;
-            const bg = ans
-              ? ans.result.correct
-                ? "bg-[#9f3cff] border-[#560eb5]"
-                : ans.result.score > 0
-                  ? "bg-[#ffd426] border-[#a34100]"
-                  : "bg-[#f53565] border-[#960a30]"
-              : isCurrent
-                ? "bg-[#f53565] border-[#960a30]"
-                : "bg-white/75 border-cyan-200";
-            return (
-              <button
-                key={it.id}
-                type="button"
-                role="listitem"
-                onClick={() => {
-                  questSfx.tap();
-                  setIndex(idx);
-                }}
-                aria-label={`Soalan ${idx + 1}${ans ? (ans.result.correct ? " (betul)" : " (disemak)") : ""}`}
-                className={`h-3.5 cursor-pointer rounded-full border-b-2 transition-opacity duration-150 focus-visible:outline-2 focus-visible:outline-amber-300 ${bg} ${
-                  isCurrent ? "ring-2 ring-amber-300 ring-offset-1 ring-offset-sky-700" : "opacity-90 hover:opacity-100"
-                }`}
-              />
-            );
-          })}
-        </div>
+        <GameStrip
+          game={session.game.id}
+          items={session.items}
+          answered={session.answered}
+          index={index}
+          onPick={(i) => {
+            questSfx.tap();
+            setIndex(i);
+          }}
+        />
 
         {/* Pentas Soalan 3D */}
-        <article className="quest-parchment-board p-5 sm:p-7">
+        <article
+          ref={boardRef}
+          className="quest-parchment-board quest-game-board [overflow-wrap:anywhere] scroll-mt-32 p-4 sm:p-7 md:scroll-mt-24"
+        >
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-0.5 text-xs font-extrabold text-purple-900">
-              <Sparkles size={13} aria-hidden="true" />
-              {currentItem.kind === "crossword" ? "Teka Silang Kata" : session.game.name}
+            <span className="quest-game-badge inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-extrabold">
+              {currentItem.kind === "crossword" ? (
+                <Grid3x3 size={14} aria-hidden="true" />
+              ) : (
+                <look.icon size={14} aria-hidden="true" />
+              )}
+              {currentItem.kind === "crossword" ? "Teka Silang Kata" : session.game.nameMs}
             </span>
             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">
               {SKILL_LABELS_BM[currentItem.skill] ?? currentItem.skill}
             </span>
           </div>
 
+          {!savedAnswer && index === howToIndex && (
+            <p className="quest-game-howto mb-4 rounded-xl px-3.5 py-2.5 text-xs font-semibold leading-relaxed sm:text-sm">
+              <strong className="font-extrabold">Cara main: </strong>
+              {session.game.howTo}
+            </p>
+          )}
+
           <h2 className="text-base font-extrabold leading-relaxed text-slate-900 sm:text-lg">
             <QuestText text={currentItem.prompt} />
           </h2>
 
-          {currentItem.code && (
-            <pre className="mt-3.5 overflow-x-auto rounded-xl border-2 border-slate-800 bg-slate-900 p-4 font-mono text-xs leading-relaxed text-cyan-100 shadow-inner sm:text-sm">
+          {currentItem.code && blankSlot && (
+            <CodeWithBlank code={currentItem.code} slot={blankSlot} />
+          )}
+          {currentItem.code && !blankSlot && (
+            <pre className="quest-editor mt-3.5 overflow-x-auto rounded-xl p-4 pt-9 font-mono text-xs leading-relaxed sm:text-sm">
               <code>{currentItem.code}</code>
             </pre>
           )}
@@ -617,7 +685,11 @@ export function GamePlayer({
           {/* Mekanik Permainan Interaktif */}
           <div className="mt-5">
             {currentItem.kind === "mcq" && (
-              <div className="grid gap-3" role="radiogroup" aria-label="Pilihan jawapan">
+              <div
+                className={`grid gap-3 ${tiles ? "grid-cols-2" : ""}`}
+                role="radiogroup"
+                aria-label="Pilihan jawapan"
+              >
                 {currentItem.options.map((opt, oi) => {
                   const selected = mcqChoice === opt.id;
                   return (
@@ -631,7 +703,9 @@ export function GamePlayer({
                         questSfx.tap();
                         setMcqChoice(opt.id);
                       }}
-                      className={`quest-3d-btn flex w-full cursor-pointer items-start gap-3 p-3.5 text-left text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default ${
+                      className={`quest-3d-btn flex w-full cursor-pointer gap-3 p-3.5 text-sm focus-visible:outline-2 focus-visible:outline-ring disabled:cursor-default ${
+                        tiles ? "min-h-28 flex-col items-center justify-center text-center" : "items-start text-left"
+                      } ${
                         selected
                           ? "border-[#9f3cff] bg-purple-50 font-bold text-slate-950"
                           : "border-amber-200 bg-white text-slate-800 hover:border-purple-300"
@@ -700,7 +774,9 @@ export function GamePlayer({
           {currentItem.kind === "order" && (
             <div className="space-y-2.5">
               <p className="text-xs font-bold text-[#7c3415]">
-                Tekan dua blok untuk menukar kedudukan, atau guna anak panah Atas / Bawah:
+                {session.game.id === "rank-order"
+                  ? "Bina tangga dari yang pertama di atas. Tekan dua anak tangga untuk menukarnya, atau guna anak panah."
+                  : "Tekan dua keping untuk menukar kedudukan, atau guna anak panah."}
               </p>
               {orderList.map((stepId, pos) => {
                 const step = currentItem.steps.find((s) => s.id === stepId);
@@ -709,7 +785,8 @@ export function GamePlayer({
                 return (
                   <div
                     key={step.id}
-                    className={`quest-3d-btn flex items-center gap-2.5 p-2.5 ${
+                    style={{ "--step": pos } as CSSProperties}
+                    className={`quest-order-row quest-3d-btn flex items-center gap-2.5 p-2.5 ${
                       pickedForSwap
                         ? "border-[#0f766e] bg-[#f0fdfa]"
                         : "border-[#d4b499] bg-[#fffdf9]"
@@ -813,9 +890,9 @@ export function GamePlayer({
                         }}
                         className={`quest-3d-btn flex w-full cursor-pointer items-center justify-between gap-2 p-3 text-left text-xs sm:text-sm ${
                           active
-                            ? "border-[#0f766e] bg-[#f0fdfa] font-extrabold"
+                            ? "border-[#0f766e] bg-[#f0fdfa] font-extrabold ring-3 ring-[#0f766e]/35"
                             : pairedRight
-                              ? "border-emerald-600 bg-emerald-50 font-semibold"
+                              ? `${PAIR_COLOURS[li % PAIR_COLOURS.length]} font-semibold`
                               : "border-[#d4b499] bg-[#fffdf9]"
                         }`}
                       >
@@ -863,7 +940,7 @@ export function GamePlayer({
                         }}
                         className={`quest-3d-btn flex w-full cursor-pointer items-center justify-between gap-2 p-3 text-left text-xs sm:text-sm ${
                           ownerIdx >= 0
-                            ? "border-emerald-600 bg-emerald-50 font-semibold"
+                            ? `${PAIR_COLOURS[ownerIdx % PAIR_COLOURS.length]} font-semibold`
                             : matchLeft
                               ? "border-dashed border-[#0f766e] bg-[#fffdf9]"
                               : "border-[#d4b499] bg-[#fffdf9]"
@@ -871,7 +948,7 @@ export function GamePlayer({
                       >
                         <span className="min-w-0 text-stone-900"><QuestText text={r.text} /></span>
                         {ownerIdx >= 0 && (
-                          <span className="shrink-0 rounded-full bg-emerald-600 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-white">
+                          <span className="shrink-0 rounded-full bg-slate-900 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-white">
                             #{ownerIdx + 1}
                           </span>
                         )}
@@ -981,39 +1058,27 @@ export function GamePlayer({
 
           {currentItem.kind === "input" && (
             <div className="max-w-md space-y-2">
-              <label
-                htmlFor={`quest-input-${currentItem.id}`}
-                className="block text-xs font-extrabold uppercase tracking-wider text-[#7c3415]"
-              >
-                Jawapan Anda
-              </label>
-              <input
-                id={`quest-input-${currentItem.id}`}
-                type="text"
-                inputMode={currentItem.inputMode === "numeric" ? "decimal" : "text"}
-                autoCapitalize="off"
-                autoCorrect="off"
-                autoComplete="off"
-                spellCheck={false}
-                aria-describedby={currentItem.caseSensitive ? `quest-input-case-${currentItem.id}` : undefined}
-                disabled={!!savedAnswer}
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" && readyToSubmit && !savedAnswer) {
-                    e.preventDefault();
-                    void handleCheck(null);
-                  }
-                }}
-                placeholder={currentItem.placeholder ?? "Taip jawapan anda…"}
-                className="w-full rounded-xl border-2 border-[#c2783e] bg-white px-4 py-3 font-mono text-base font-bold text-stone-900 shadow-inner focus-visible:outline-2 focus-visible:outline-ring"
-              />
+              {!hasBlank && (
+                <>
+                  <label
+                    htmlFor={`quest-input-${currentItem.id}`}
+                    className="block text-xs font-extrabold text-[#7c3415]"
+                  >
+                    Jawapan anda
+                  </label>
+                  {answerInput}
+                </>
+              )}
               {currentItem.caseSensitive && (
                 <p id={`quest-input-case-${currentItem.id}`} className="text-xs font-semibold text-[#7c3415]">
                   Huruf besar dan huruf kecil diambil kira.
                 </p>
               )}
             </div>
+          )}
+
+          {tracing && !savedAnswer && (
+            <TraceTable key={currentItem.id} names={tracedNames(currentItem.code)} />
           )}
 
           {currentItem.kind === "bug" && (
@@ -1082,9 +1147,9 @@ export function GamePlayer({
                 </span>
               </div>
               <div
-                className="grid gap-2.5"
+                className="grid gap-1.5 sm:gap-2.5"
                 style={{
-                  gridTemplateColumns: `repeat(${Math.min(currentItem.bits, 4)}, minmax(0, 1fr))`,
+                  gridTemplateColumns: `repeat(${currentItem.bits > 6 ? 4 : currentItem.bits}, minmax(0, 1fr))`,
                 }}
               >
                 {Array.from({ length: currentItem.bits }).map((_, bi) => {
@@ -1105,14 +1170,19 @@ export function GamePlayer({
                           return chars.join("");
                         });
                       }}
-                      className={`quest-3d-btn flex cursor-pointer flex-col items-center justify-center p-3 focus-visible:outline-2 focus-visible:outline-ring ${
+                      className={`quest-3d-btn flex cursor-pointer flex-col items-center justify-center px-1 py-3 focus-visible:outline-2 focus-visible:outline-ring ${
                         on
                           ? "quest-3d-btn-emerald"
                           : "border-[#c2783e] bg-[#fffdf9] text-stone-800"
                       }`}
                     >
-                      <span className="text-[11px] font-bold opacity-85">
-                        2^{currentItem.bits - 1 - bi} = {weight}
+                      {on ? (
+                        <Lightbulb size={24} className="fill-yellow-200" aria-hidden="true" />
+                      ) : (
+                        <LightbulbOff size={24} className="opacity-45" aria-hidden="true" />
+                      )}
+                      <span className="mt-1 text-xs font-bold">
+                        2<sup>{currentItem.bits - 1 - bi}</sup> = {weight}
                       </span>
                       <span className="mt-1 font-mono text-2xl font-extrabold">
                         {on ? "1" : "0"}
@@ -1161,12 +1231,12 @@ export function GamePlayer({
             <span className="text-xs font-bold text-[#7c3415]">
               Sudah sedia? Kunci jawapan anda:
             </span>
-            <div className="flex flex-wrap items-center gap-2.5">
+            <div className="grid w-full gap-2.5 sm:flex sm:w-auto sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 disabled={!readyToSubmit || submitting}
                 onClick={() => handleCheck("unsure")}
-                className="quest-3d-btn quest-3d-btn-gold inline-flex cursor-pointer items-center gap-1.5 px-4 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                className="quest-3d-btn quest-3d-btn-gold inline-flex cursor-pointer items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
               >
                 <HelpCircle size={15} aria-hidden="true" />
                 Cuba Jawab (Kurang Pasti)
@@ -1175,7 +1245,7 @@ export function GamePlayer({
                 type="button"
                 disabled={!readyToSubmit || submitting}
                 onClick={() => handleCheck("sure")}
-                className="quest-3d-btn quest-3d-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+                className="quest-3d-btn quest-3d-btn-primary inline-flex cursor-pointer items-center justify-center gap-1.5 px-5 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
               >
                 {submitting ? (
                   <LoaderCircle size={15} className="animate-spin" aria-hidden="true" />
@@ -1189,6 +1259,7 @@ export function GamePlayer({
         ) : (
           <FeedbackBanner
             result={savedAnswer.result}
+            look={currentItem.kind === "crossword" ? null : look}
             isLast={index === totalCount - 1}
             allAnswered={allAnswered}
             onNext={() => {
@@ -1217,12 +1288,14 @@ export function GamePlayer({
 
 function FeedbackBanner({
   result,
+  look,
   isLast,
   allAnswered,
   onNext,
   onShowResults,
 }: {
   result: GradeResult;
+  look: { right: string; miss: string } | null;
   isLast: boolean;
   allAnswered: boolean;
   onNext: () => void;
@@ -1251,10 +1324,10 @@ function FeedbackBanner({
         <div className="min-w-0 flex-1 space-y-1.5">
           <div className="text-sm font-extrabold sm:text-base">
             {result.correct
-              ? "Mantap! Jawapan Tepat!"
+              ? look?.right ?? "Mantap! Semua istilah betul!"
               : result.score > 0
                 ? `Hampir Tepat! Separa Betul (${Math.round(result.score * 100)}%)`
-                : "Tip Penguasaan — Semak Penerangan Berikut:"}
+                : look?.miss ?? "Belum tepat. Semak penerangan ini:"}
           </div>
           {!result.correct && (
             <p className="text-xs sm:text-sm">

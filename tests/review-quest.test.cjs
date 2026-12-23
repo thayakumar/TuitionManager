@@ -414,18 +414,25 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
       });
     }
 
-    // Retry and answer every question right!
-    const s2 = await f.service.startOrResumeCheckpoint(1, "f1-2.1.2");
-    for (const ci of s2.items) {
-      const raw = pool.get(ci.id);
-      await f.service.submitCheckpointAnswer({
-        studentId: 1,
-        attemptId: s2.attemptId,
-        itemId: ci.id,
-        response: correctResponseFor(raw),
-        confidence: "sure",
-        timeMs: 10_000,
-      });
+    // Answer everything right from now on. The first retry holds only new
+    // questions, so the missed ones come back in the round after it.
+    const missed = new Set(s1.items.map((i) => i.id));
+    for (const round of [2, 3]) {
+      const s2 = await f.service.startOrResumeCheckpoint(1, "f1-2.1.2");
+      const repeats = s2.items.filter((i) => i.kind !== "crossword" && missed.has(i.id)).length;
+      if (round === 2) assert.equal(repeats, 0, "the second round must hold no question from the first");
+      else assert(repeats > 0, "missed questions return once every question has been seen");
+      for (const ci of s2.items) {
+        const raw = pool.get(ci.id);
+        await f.service.submitCheckpointAnswer({
+          studentId: 1,
+          attemptId: s2.attemptId,
+          itemId: ci.id,
+          response: correctResponseFor(raw),
+          confidence: "sure",
+          timeMs: 10_000,
+        });
+      }
     }
 
     // Admin inspects learner report
@@ -433,7 +440,7 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
     const report = await f.service.getTeacherStudentReviewReport(1);
     assert.equal(report.viewingForm, 1);
     assert.equal(report.overview.passedCheckpoints, 1);
-    assert.equal(report.overview.completedAttempts, 2);
+    assert.equal(report.overview.completedAttempts, 3);
     assert.equal(report.overview.avgNormalisedGainPct, 100);
     assert.equal(
       report.overview.calibration.sureWrong,
@@ -470,7 +477,7 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
     const archivedForm1 = await f.service.getTeacherStudentReviewReport(1, 1);
     assert.deepEqual(archivedForm1.historicalForms, [1, 2]);
     assert.equal(archivedForm1.overview.passedCheckpoints, 1);
-    assert.equal(archivedForm1.overview.completedAttempts, 2);
+    assert.equal(archivedForm1.overview.completedAttempts, 3);
   } finally {
     f.close();
   }
@@ -1337,9 +1344,15 @@ test("restarting a round counts as a try, blind spots clear once fixed, and retr
     assert.equal(report.overview.restartedAttempts, 1);
     assert.equal(cp.attemptHistory[0].wrong.length, 5);
     assert(cp.attemptHistory[0].wrong.every((w) => w.prompt && w.given && w.solution));
-    const after = (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1);
-    assert.equal(after.blindSpotCount, report.items.filter((i) => i.blindSpot).length);
-    assert(after.blindSpotCount < before.blindSpotCount);
+    const overview = async () => (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1);
+    assert.equal((await overview()).blindSpotCount, report.items.filter((i) => i.blindSpot).length);
+
+    // A blind spot stays until that same question is answered right: the second
+    // round held new questions, so the missed ones return in the third.
+    f.as("student", 1);
+    await playRound(f, 1, first, () => true);
+    f.as("admin");
+    assert((await overview()).blindSpotCount < before.blindSpotCount);
 
     // Unseen questions come before missed ones, and missed ones before mastered ones.
     const pool = Array.from({ length: 12 }, (_, i) => ({ id: `q${i}` }));
@@ -1348,6 +1361,94 @@ test("restarting a round counts as a try, blind spots clear once fixed, and retr
       for (const id of ["q8", "q9", "q10", "q11"]) assert(drawn.includes(id), `unseen ${id} must be drawn`);
       assert.equal(drawn.filter((id) => ["q0", "q1", "q2"].includes(id)).length, 2);
     }
+  } finally {
+    f.close();
+  }
+});
+
+test("every built-in question has teacher-only English, and an edited question shows none", async () => {
+  const f = fixture();
+  try {
+    const { englishItem } = f.load("lib/review/english.ts");
+    const { englishText } = f.load("lib/review/content/english/index.ts");
+    const missing = [];
+    const orphans = [];
+    for (const form of [1, 2, 3, 4, 5]) {
+      const items = new Map(
+        f.curriculumMod.curriculumFor(form).chapters.flatMap((c) => c.checkpoints.flatMap((cp) => cp.items.map((i) => [i.id, i]))),
+      );
+      for (const [id, item] of items) {
+        const en = englishItem(form, item);
+        if (!en) {
+          missing.push(id);
+          continue;
+        }
+        // Same key and same parts as the Malay: only the wording may differ.
+        const shape = (i) =>
+          JSON.stringify([i.kind, i.answer, i.target, i.code, i.options?.map((o) => o.id), i.steps?.map((o) => o.id), i.pairs?.map((o) => o.id), i.cards?.map((o) => [o.id, o.bucket]), i.lines?.length]);
+        assert.equal(shape(en), shape(item), id);
+        assert(en.prompt.trim() && en.explanation.trim(), id);
+      }
+      for (const [id, en] of Object.entries(englishText[form])) {
+        const item = items.get(id);
+        const known = (part, list) => Object.keys(en[part] ?? {}).every((k) => list?.some((x) => x.id === k));
+        if (
+          !item ||
+          !known("options", item.options) ||
+          !known("steps", item.steps) ||
+          !known("pairs", item.pairs) ||
+          !known("buckets", item.buckets) ||
+          !known("cards", item.cards) ||
+          !Object.keys(en.lines ?? {}).every((i) => item.lines?.[i] !== undefined)
+        )
+          orphans.push(id);
+      }
+    }
+    assert.deepEqual(missing, []);
+    assert.deepEqual(orphans, []);
+
+    const item = f.form1.chapters[0].checkpoints[0].items[0];
+    assert.equal(englishItem(1, structuredClone(item)).prompt, englishItem(1, item).prompt);
+    assert.equal(englishItem(1, { ...item, prompt: item.prompt + " (diubah)" }), null);
+    assert.equal(englishItem(1, { ...item, id: "custom-1" }), null);
+  } finally {
+    f.close();
+  }
+});
+
+test("students never receive the English; the teacher's report, class view and question bank do", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const { englishText } = f.load("lib/review/content/english/index.ts");
+    const [first] = f.form1.chapters[0].checkpoints;
+    f.as("student", 1);
+    const session = await f.service.startOrResumeCheckpoint(1, first.id);
+    const pool = poolOf(first);
+    const sent = [JSON.stringify(session), JSON.stringify(await f.service.getStudentReviewMap(1))];
+    for (const ci of session.items)
+      sent.push(
+        JSON.stringify(
+          await f.service.submitCheckpointAnswer({
+            studentId: 1,
+            attemptId: session.attemptId,
+            itemId: ci.id,
+            response: wrongResponseFor(pool.get(ci.id)),
+            confidence: "sure",
+            timeMs: 5_000,
+          }),
+        ),
+      );
+    for (const [id, en] of Object.entries(englishText[1]))
+      for (const text of [en.prompt, en.explanation])
+        assert(!sent.some((s) => s.includes(JSON.stringify(text).slice(1, -1))), `${id} English reached a student`);
+
+    f.as("admin");
+    const report = await f.service.getTeacherStudentReviewReport(1);
+    for (const it of report.items) assert.equal(it.english.prompt, englishText[1][it.itemId].prompt);
+    for (const w of report.chapters[0].checkpoints[0].attemptHistory[0].wrong)
+      if (!w.itemId.endsWith("-xw")) assert(w.english.prompt && w.english.solution && typeof w.english.given === "string");
+    for (const q of (await f.service.getTeacherFormInsights(1)).hardest) assert(q.english.prompt && q.english.solution);
   } finally {
     f.close();
   }

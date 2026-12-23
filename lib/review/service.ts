@@ -19,6 +19,7 @@ import {
   toClientItem,
   type CheckpointProgressSummary,
 } from "./engine";
+import { englishItem } from "./english";
 import { GAMES, PASS_PERCENT } from "./games";
 import { gridLetters, isCrosswordItemId, itemMarks, roundMarks } from "./crossword";
 import type {
@@ -28,9 +29,11 @@ import type {
   Curriculum,
   FormLevel,
   GradeResult,
+  ItemKind,
   ItemResponse,
   RoundItem,
   Skill,
+  GameId,
   ThemeId,
 } from "./types";
 
@@ -191,6 +194,7 @@ export type StudentMapPayload = {
           boss: boolean;
           game: string;
           gameName: string;
+          gameNameMs: string;
           gameTagline: string;
           gameIcon: string;
           draw: number;
@@ -291,6 +295,7 @@ async function buildCurriculumProgress(
         boss: !!cp.boss,
         game: cp.game,
         gameName: g.name,
+        gameNameMs: g.nameMs,
         gameTagline: g.tagline,
         gameIcon: g.icon,
         draw: cp.draw,
@@ -394,8 +399,10 @@ export type ActiveSessionPayload = {
     previousAttempts: number;
   };
   game: {
-    id: string;
-    name: string;
+    id: GameId;
+    nameMs: string;
+    /** The question kind that `howTo` describes. */
+    mainKind: ItemKind;
     tagline: string;
     howTo: string;
     icon: string;
@@ -651,7 +658,8 @@ export async function startOrResumeCheckpoint(
       },
       game: {
         id: g.id,
-        name: g.name,
+        nameMs: g.nameMs,
+        mainKind: g.kinds[0],
         tagline: g.tagline,
         howTo: g.howTo,
         icon: g.icon,
@@ -1141,6 +1149,19 @@ export type MisconceptionInsight = {
   affectedCodes: string[];
 };
 
+/** The teacher's English for a question. Null when there is none or the teacher edited it. */
+export type EnglishView = { prompt: string; solution: string } | null;
+
+function englishView(form: FormLevel, item: RoundItem, response: ItemResponse): (EnglishView & { given: string }) | null {
+  const en = item.kind === "crossword" ? null : englishItem(form, item);
+  if (!en) return null;
+  return {
+    prompt: en.prompt,
+    solution: gradeItem(en, response, {}).solution,
+    given: describeResponse(en, response),
+  };
+}
+
 export type ItemDeepDive = {
   itemId: string;
   checkpointId: string;
@@ -1152,6 +1173,7 @@ export type ItemDeepDive = {
   prompt: string;
   code?: string;
   solution: string;
+  english: EnglishView;
   totalAttempts: number;
   wrongAttempts: number;
   /** Number of tries taken to get it right for the first time (null = never got right yet!). */
@@ -1281,7 +1303,13 @@ export type TeacherStudentReport = {
           answered: number;
           total: number;
           /** What went wrong in this round. */
-          wrong: Array<{ itemId: string; prompt: string; given: string; solution: string }>;
+          wrong: Array<{
+            itemId: string;
+            prompt: string;
+            given: string;
+            solution: string;
+            english: (NonNullable<EnglishView> & { given: string }) | null;
+          }>;
         }>;
       }
     >;
@@ -1562,13 +1590,14 @@ export async function getTeacherStudentReviewReport(
               .map((r) => {
                 const item = known.get(r.item_id) ?? idxMap.get(r.item_id)?.item;
                 if (!item)
-                  return { itemId: r.item_id, prompt: "(question no longer in the bank)", given: "", solution: "" };
+                  return { itemId: r.item_id, prompt: "(question no longer in the bank)", given: "", solution: "", english: null };
                 const response = JSON.parse(String(r.response_json)) as ItemResponse;
                 return {
                   itemId: r.item_id,
                   prompt: item.prompt,
                   given: describeResponse(item, response),
                   solution: gradeItem(item, response, rawChapter.misconceptions).solution,
+                  english: englishView(curriculum.form, item, response),
                 };
               }),
           })),
@@ -1692,6 +1721,7 @@ export async function getTeacherStudentReviewReport(
       prompt: item.prompt,
       code: item.code,
       solution: sampleGrade.solution,
+      english: englishView(curriculum.form, item, JSON.parse(String(latest.response_json)) as ItemResponse),
       totalAttempts: timeline.length,
       wrongAttempts,
       attemptsToFirstCorrect,
@@ -1920,6 +1950,7 @@ export type HardQuestion = {
   chapterNumber: number;
   prompt: string;
   solution: string;
+  english: EnglishView;
   students: number;
   firstTryWrongPct: number;
   stillWrong: number;
@@ -1964,13 +1995,14 @@ export async function getTeacherFormInsights(form: FormLevel): Promise<FormInsig
       .map((t) => t.findIndex((r) => Number(r.correct) === 1))
       .filter((i) => i >= 0)
       .map((i) => i + 1);
-    const sample = runs[0][0];
+    const sample = JSON.parse(String(runs[0][0].response_json)) as ItemResponse;
     hardest.push({
       itemId,
       code: meta.checkpoint.code,
       chapterNumber: meta.chapter.number,
       prompt: meta.item.prompt,
-      solution: gradeItem(meta.item, JSON.parse(String(sample.response_json)) as ItemResponse, {}).solution,
+      solution: gradeItem(meta.item, sample, {}).solution,
+      english: englishView(form, meta.item, sample),
       students: runs.length,
       firstTryWrongPct: Math.round((firstWrong / runs.length) * 100),
       stillWrong: runs.filter((t) => Number(t[t.length - 1].correct) !== 1).length,

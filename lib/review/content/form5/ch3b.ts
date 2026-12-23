@@ -92,7 +92,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "klien",
           },
         ],
-        explanation: "Klien Web (Pelayar Web) merangkumi Memohon servis atau halaman web yang spesifik daripada pelayan serta Menterjemahkan kod HTML yang diterima dan memaparkannya kepada pengguna; manakala Pelayan Web merangkumi Melaksanakan kod bahasa penskripan pelayan seperti PHP serta Mencari laman web yang diminta dan mengakses pangkalan data.",
+        explanation: "Klien meminta dan memaparkan; pelayan mencari, memproses dan menghantar. Skrip PHP dilaksanakan di pelayan, jadi klien hanya menerima HTML yang sudah siap.",
       },
       {
         id: "f5-3.2.1-q02",
@@ -134,7 +134,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-3b-client-vs-server",
           },
         ],
-        explanation: "Bahasa Penskripan Pelayan merangkumi Tidak bergantung pada jenis atau sokongan pelayar web pengguna serta Mencapai serta memanipulasikan rekod di dalam pangkalan data MySQL secara terus; manakala Bahasa Penskripan Klien merangkumi Bergantung pada pelayar web dan boleh disekat jika pelayar tidak menyokongnya serta Memberikan maklum balas pengesahsahihan borang dengan segera sebelum borang dihantar.",
+        explanation: "Tanya di mana kod itu dilaksanakan. Skrip pelayan dilaksanakan di pelayan, jadi ia boleh mencapai pangkalan data dan kodnya tidak dihantar kepada pengguna. Skrip klien dilaksanakan dalam pelayar, jadi responsnya segera tetapi bergantung pada pelayar itu.",
       },
       {
         id: "f5-3.2.1-q03",
@@ -164,7 +164,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-3b-client-vs-server",
           },
         ],
-        explanation: "Bahasa Penskripan Pelayan merangkumi PHP (Hypertext Preprocessor) serta ASP (Active Server Pages); manakala Bahasa Penanda & Penggayaan (Bukan Penskripan Pelayan) merangkumi HTML (HyperText Markup Language) serta CSS (Cascading Style Sheets).",
+        explanation: "Bahasa penskripan boleh memproses data, contohnya mengira dan membuat keputusan. HTML hanya menandakan struktur halaman dan CSS hanya menetapkan rupanya, jadi kedua-duanya tidak memproses data di pelayan.",
       },
       {
         id: "f5-3.2.1-q04",
@@ -183,7 +183,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c4", text: "Halaman brosur maklumat sejarah sekolah yang tetap bagi semua pelawat", bucket: "statik" },
           { id: "c5", text: "Poster jadual waktu peperiksaan tahunan tanpa sebarang input pengguna", bucket: "statik" },
         ],
-        explanation: "Laman Web Dinamik (Penskripan Pelayan) merangkumi Papan pesanan (message board) komuniti dalam talian serta Buku pelawat blog yang menyimpan komen pengunjung; manakala Laman Web Statik merangkumi Halaman brosur maklumat sejarah sekolah yang tetap bagi semua pelawat serta Poster jadual waktu peperiksaan tahunan tanpa sebarang input pengguna.",
+        explanation: "Tanya sama ada kandungannya berubah mengikut pengguna atau data. Jika halaman menyimpan komen atau mencari harga, ia perlu dinamik. Jika semua pelawat melihat kandungan yang sama, halaman statik sudah memadai.",
       },
       {
         id: "f5-3.2.1-q05",
@@ -206,7 +206,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-3b-client-vs-server",
           },
         ],
-        explanation: "Klien & Permintaan Pengguna merangkumi Pelanggan memilih pesanan makanan berdasarkan menu yang dipaparkan serta Pengguna menaip kata kunci carian dalam pelayar web; manakala Pelayan & Pemprosesan Belakang Tabir merangkumi Tukang masak menyediakan hidangan mengikut pesanan khusus pelanggan serta Skrip PHP pada pelayan Apache menyaring rekod pangkalan data mengikut input pengguna.",
+        explanation: "Pelanggan restoran seperti klien kerana dia membuat permintaan. Dapur seperti pelayan kerana kerja dibuat di belakang tabir, dan pelanggan hanya menerima hasilnya.",
       },
       {
         id: "f5-3.2.1-q06",
@@ -2104,7 +2104,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "`UNIQUE KEY` menjamin keunikan nilai dalam lajur `NOMURID` supaya setiap rekod murid mempunyai pengcam yang berbeza.",
+          "`UNIQUE KEY` menjamin keunikan nilai dalam lajur `NOMURID` supaya setiap rekod murid mempunyai pengecam yang berbeza.",
       },
       {
         id: "f5-3.2.8-q10",
@@ -2771,7 +2771,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Memulakan atau menyambung sesi pengguna sebelum mencapai pemboleh ubah $_SESSION",
           },
         ],
-        explanation: "fopen('data.txt', 'a') merujuk kepada membuka fail teks untuk menambah data baharu di penghujung fail; explode(',', fgets($f)) merujuk kepada membaca sebaris teks daripada fail dan memecahkannya kepada tatasusunan mengikut koma; mysqli_fetch_array($hasil) merujuk kepada mengambil satu baris rekod daripada keputusan pertanyaan SQL sebagai tatasusunan.",
+        explanation: "Perhatikan petunjuk dalam nama fungsi: mod `'a'` ialah append (tambah di hujung), `explode` memecahkan teks, `fetch` mengambil rekod, dan `filter_var` dengan `VALIDATE_EMAIL` menyemak e-mel. `session_start()` mesti dipanggil dahulu sebelum `$_SESSION` digunakan.",
       },
       {
         id: "f5-3.2-b02",
@@ -2815,7 +2815,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-3b-query-action-vs-select",
           },
         ],
-        explanation: "Pertanyaan Tindakan merangkumi CREATE TABLE MURID (NOMURID int(11), NAMA varchar(30)); serta INSERT INTO PENGGUNA VALUES ('ali', '1234', 1);; manakala Pertanyaan Memilih merangkumi SELECT * FROM MURID WHERE NEGERILAHIR = 'Kedah'; serta SELECT NAMA, KELAS FROM MURID;.",
+        explanation: "`CREATE`, `INSERT` dan `UPDATE` mengubah pangkalan data, jadi ketiga-tiganya ialah pertanyaan tindakan. `SELECT` hanya membaca dan memaparkan rekod tanpa mengubahnya.",
       },
       {
         id: "f5-3.2-b03",
@@ -2849,7 +2849,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "PHP diproses di sebelah pelayan (kod PHP tidak dihantar ke 'View Page Source' pelayar), gabungan pengesahan klien + pelayan meningkatkan respons serta keselamatan, dan `htmlspecialchars()` melindungi borang daripada suntikan entiti HTML. Mod `'w'` pula memadamkan kandungan asal fail.",
+          "PHP dilaksanakan di pelayan, jadi kodnya tidak kelihatan melalui 'View Page Source'. Pengesahan di sebelah klien memberi respons cepat, manakala pengesahan di sebelah pelayan memberi keselamatan. `htmlspecialchars()` menghalang suntikan skrip, dan mod `'w'` memadamkan kandungan asal fail.",
       },
       {
         id: "f5-3.2-b04",

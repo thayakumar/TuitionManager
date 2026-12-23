@@ -2,6 +2,7 @@ import { randomUUID } from "crypto";
 import { queryAll, withTransaction } from "../db";
 import { verifyAdminSession } from "../auth";
 import { curriculumFor, findCheckpoint } from "./curriculum";
+import { englishItem } from "./english";
 import { GAMES } from "./games";
 import {
   extractItemTraps,
@@ -289,7 +290,21 @@ export type BankStudioItemView = {
   item: Item;
   answerKey: string;
   traps: Array<{ trigger: string; tag: string; meaning: string }>;
+  /** Null for teacher-written and teacher-edited questions. */
+  english: { prompt: string; options: string[]; answerKey: string; explanation: string } | null;
 };
+
+function englishBankView(form: FormLevel, item: Item): BankStudioItemView["english"] {
+  const en = englishItem(form, item);
+  return (
+    en && {
+      prompt: en.prompt,
+      options: en.kind === "mcq" || en.kind === "multi" ? en.options.map((o) => o.text) : [],
+      answerKey: formatItemAnswerKey(en),
+      explanation: en.explanation,
+    }
+  );
+}
 
 export type BankStudioPayload = {
   form: FormLevel;
@@ -377,6 +392,7 @@ export async function getTeacherQuestionBank(
                 item: orig,
                 answerKey: formatItemAnswerKey(orig),
                 traps: extractItemTraps(orig, misconceptions),
+                english: englishBankView(base.form, orig),
               });
             } else if (ov.op === "delete") {
               views.push({
@@ -386,6 +402,7 @@ export async function getTeacherQuestionBank(
                 item: orig,
                 answerKey: formatItemAnswerKey(orig),
                 traps: extractItemTraps(orig, misconceptions),
+                english: englishBankView(base.form, orig),
               });
             } else if (ov.item_json) {
               const edited = JSON.parse(ov.item_json) as Item;
@@ -396,6 +413,7 @@ export async function getTeacherQuestionBank(
                 item: edited,
                 answerKey: formatItemAnswerKey(edited),
                 traps: extractItemTraps(edited, misconceptions),
+                english: englishBankView(base.form, edited),
               });
             }
           }
@@ -410,6 +428,7 @@ export async function getTeacherQuestionBank(
                 item: custom,
                 answerKey: formatItemAnswerKey(custom),
                 traps: extractItemTraps(custom, misconceptions),
+                english: englishBankView(base.form, custom),
               });
             }
           }

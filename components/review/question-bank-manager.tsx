@@ -25,6 +25,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { EnglishText } from "@/components/review/english-text";
+import { QuestText } from "@/components/review/quest-text";
 import type { BankStudioItemView, BankStudioPayload } from "@/lib/review/bank";
 import type { Item, ItemKind, Skill } from "@/lib/review/types";
 
@@ -464,7 +466,7 @@ export function QuestionBankManager({
                     <span className="font-mono font-bold">
                       {cp.boss ? `BOSS ${cp.code}` : cp.code}
                     </span>{" "}
-                    — <span className="truncate">{cp.title}</span>
+                    <span className="block truncate" title={cp.title}>{cp.title}</span>
                     <span
                       className={`block text-[11px] ${
                         selected ? "text-primary-foreground/85" : "text-muted-foreground"
@@ -683,6 +685,32 @@ export function QuestionBankManager({
                       <strong className="text-foreground">Explanation: </strong>
                       <span className="text-muted-foreground">{v.item.explanation}</span>
                     </div>
+                    {v.english ? (
+                      <EnglishText className="mt-2 space-y-1">
+                        <span className="font-semibold"><QuestText text={v.english.prompt} /></span>
+                        {v.english.options.length > 0 && (
+                          <ol className="list-[upper-alpha] pl-5">
+                            {v.english.options.map((o, oi) => (
+                              <li key={oi}>{o}</li>
+                            ))}
+                          </ol>
+                        )}
+                        <div>
+                          <strong>Answer: </strong>
+                          {v.english.answerKey}
+                        </div>
+                        <div>
+                          <strong>Explanation: </strong>
+                          <QuestText text={v.english.explanation} />
+                        </div>
+                      </EnglishText>
+                    ) : (
+                      v.source === "edited" && (
+                        <p className="text-muted-foreground">
+                          No English shown: you edited this question, so the stored English may no longer match.
+                        </p>
+                      )
+                    )}
                     {v.traps.length > 0 && (
                       <div className="text-amber-900">
                         <strong>Diagnostic Traps: </strong>

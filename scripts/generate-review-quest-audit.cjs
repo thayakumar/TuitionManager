@@ -62,6 +62,30 @@ const { GAMES } = load("lib/review/games.ts");
 const { estimateSeconds } = load("lib/review/validate.ts");
 const { standardForCheckpoint, formatItemAnswerKey, orderAlternativesLabel, SKILL_DESCRIPTIONS } = load("lib/review/standards.ts");
 
+// ---------- textbook check ----------
+const CHECK_LABEL = {
+  BOOK: "answer stated in the book",
+  APPLIED: "follows from a rule or example in the book",
+  BEYOND: "correct, but not in the chapter text",
+};
+/** Item id -> the printed page and result recorded in docs/textbook-check/form{N}-questions.csv. */
+const textbookCheck = new Map();
+for (const form of [1, 2, 3, 4, 5]) {
+  const file = path.join(root, "docs", "textbook-check", `form${form}-questions.csv`);
+  if (!fs.existsSync(file)) continue;
+  const [head, ...rows] = fs
+    .readFileSync(file, "utf8")
+    .replace(/^\ufeff/, "")
+    .trim()
+    .split("\n")
+    .map((line) => [...line.matchAll(/(?:^|,)(?:"((?:[^"]|"")*)"|([^,]*))/g)].map((m) => (m[1] ?? m[2] ?? "").replace(/""/g, '"')));
+  for (const row of rows) {
+    const get = (name) => row[head.indexOf(name)] ?? "";
+    textbookCheck.set(get("question_id"), { page: get("textbook_page"), result: get("result") });
+  }
+}
+const checkLabel = (c) => CHECK_LABEL[c.result] ?? "corrected to match the book";
+
 // ---------- textbooks ----------
 // offset = PDF page index − printed page number (verified against the Kandungan of each book).
 const BOOKS = {
@@ -591,7 +615,9 @@ function itemCard(ctx, cp, item, n) {
   const sameSkill = cp.items.filter((i) => i.skill === item.skill).length;
   const ev = corroborate(item, pages, range, book.offset);
   const figs = figureRefs(item, pages, book.offset, range);
-  ctx.rows.push({ item, cp, loc, range, ev, figs, tags });
+  const checked = textbookCheck.get(item.id);
+  const startPage = ev[0]?.printed ?? checked?.page;
+  ctx.rows.push({ item, cp, loc, range, ev, figs, tags, checked });
 
   const out = [];
   out.push(`#### ${n}. \`${item.id}\` · ${item.kind} · ${item.skill}`, "");
@@ -599,6 +625,8 @@ function itemCard(ctx, cp, item, n) {
     `- **Repo location:** [\`${loc?.file}\` L${loc?.start}–L${loc?.end}](${ctx.up}${loc?.file}#L${loc?.start}-L${loc?.end})`,
     `- **Textbook section:** ${cp.code} ${md(cp.titleMs)}, ${pageLabel(range, book.offset)}`,
   );
+  if (checked)
+    out.push(`- **Checked against the textbook:** ${checked.page ? `p. ${checked.page}, ` : ""}${checkLabel(checked)}`);
   if (figs.length)
     out.push(
       `- **Author-cited textbook reference in item:** ${figs
@@ -629,7 +657,7 @@ function itemCard(ctx, cp, item, n) {
   out.push(
     `- *What is this question testing?* Whether the student ${sk.tested}, applied to “${md(cp.title)}”. Cognitive demand: **${item.skill}** (Bloom: ${sk.bloom}; ${SKILL_DESCRIPTIONS[item.skill]}).`,
     `- *Which objective does it measure?* KSSM SP ${md(std.standardPembelajaranMs)} — *${md(std.standardPembelajaranEn)}* Mastery evidence sought: ${md(std.measuring)} Indicative DSKP band: ${sk.tp} (author's mapping of skill level to Tahap Penguasaan, not printed in the DSKP for this item).`,
-    `- *Why this question?* It operationalises SP ${cp.code} at the ${item.skill} level. It is one of ${sameSkill} ${item.skill} item(s) in a ${cp.items.length}-item pool from which ${cp.draw} are drawn per attempt (missed items are redrawn first), so different attempts sample the standard from different angles. Context: **${ctxType}**. ${ctxWhy}`,
+    `- *Why this question?* It operationalises SP ${cp.code} at the ${item.skill} level. It is one of ${sameSkill} ${item.skill} item(s) in a ${cp.items.length}-item pool from which ${cp.draw} are drawn per attempt (unseen items first, then missed ones), so different attempts sample the standard from different angles. Context: **${ctxType}**. ${ctxWhy}`,
     `- *Why this format?* ${KIND_WHY[item.kind]}`,
     `- *How was this particular item built?* ${designDetail(item, misc)}`,
     tags.length
@@ -640,7 +668,7 @@ function itemCard(ctx, cp, item, n) {
     `- *What feedback does the student see?* “${md(item.explanation)}”`,
     `- *If the student gets it wrong, what next?* ${
       tags.length ? "Check which tag fired in the attempt log and address that misconception first; then" : "Ask the student to explain their answer aloud (self-explanation, toolkit L133–L144); then"
-    } re-teach from textbook ${pageLabel(range, book.offset).replace(/ \(PDF.*\)$/, "")}${ev[0] ? ` (start at p. ${ev[0].printed})` : ""}. The engine puts missed items first in the next attempt's draw, so the same idea is retrieved again after a gap.`,
+    } re-teach from textbook ${pageLabel(range, book.offset).replace(/ \(PDF.*\)$/, "")}${startPage ? ` (start at p. ${startPage})` : ""}. The next attempt draws unseen items first and then the missed ones, so the same idea is retrieved again after a gap.`,
     "",
   );
   return out.join("\n");
@@ -703,7 +731,7 @@ function main() {
     [
       "form", "chapter_id", "checkpoint_id", "sp_code", "boss", "game", "item_id", "kind", "skill", "repo_file", "line_start", "line_end",
       "textbook_printed_pages", "textbook_pdf_pages", "authored_citations", "evidence_printed_page", "evidence_pdf_page", "evidence_line", "evidence_text",
-      "misconception_tags", "prompt", "answer_key",
+      "misconception_tags", "prompt", "answer_key", "checked_page", "checked_result",
     ].join(","),
   ];
   const pageMap = [];
@@ -802,6 +830,7 @@ function main() {
             r.range ? `${r.range.start - book.offset}-${r.range.end - book.offset}` : "", r.range ? `${r.range.start}-${r.range.end}` : "",
             r.figs.map((f) => f.ref).join("; "),
             e?.printed ?? "", e?.pdf ?? "", e?.line ?? "", e?.text ?? "", r.tags.join(" "), r.item.prompt, formatItemAnswerKey(r.item),
+            r.checked?.page ?? "", r.checked ? checkLabel(r.checked) : "",
           ]
             .map(csvCell)
             .join(","),
@@ -818,7 +847,8 @@ function main() {
     `- **${total} items** across **${indexRows.length} chapters** and **36 section dossiers** (one card per question).`,
     `- **${withAuthored} items (${((withAuthored / total) * 100).toFixed(1)}%)** carry an explicit author-cited textbook reference (\`hlm.\`, \`Rajah\`, \`Jadual\`, \`Contoh\`, \`Aktiviti\`, \`Latihan\`, \`Kerja Individu\`) written directly inside the question or explanation.`,
     `- **${withEvidence} items (${((withEvidence / total) * 100).toFixed(1)}%)** have at least one auto-matched corroborating textbook line inside their checkpoint's page range; the rest are explicitly flagged on their card.`,
-    "- [`items.csv`](items.csv): machine-readable table with one row per item (repo file/lines, SP code, textbook printed/PDF pages, authored citations, corroborating textbook page/line/quote, misconception tags, prompt, answer key) for scripted audits.",
+    `- **${textbookCheck.size} items** (Forms 1 and 2) were each checked against the textbook page that teaches them; the page and result are on the card. Method and limits: [\`docs/REVIEW-QUEST-PLAN.md\`](../REVIEW-QUEST-PLAN.md).`,
+    "- [`items.csv`](items.csv): machine-readable table with one row per item (repo file/lines, SP code, textbook printed/PDF pages, authored citations, corroborating textbook page/line/quote, misconception tags, prompt, answer key, checked page and result) for scripted audits.",
     "",
     "## Chapter dossiers",
     "",

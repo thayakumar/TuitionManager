@@ -179,7 +179,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "recall",
         prompt:
-          "Perkataan **kriptografi** berasal daripada gabungan dua suku kata bahasa Yunani iaitu *kriptos* dan *graphein* yang bermaksud:",
+          "Perkataan **kriptografi** berasal daripada gabungan dua perkataan bahasa Yunani iaitu *kriptos* dan *graphein* yang bermaksud:",
         options: [
           { id: "a", text: "Sembunyi dan untuk tulis" },
           { id: "b", text: "Kira dan untuk susun", misconception: "mc-f3-21-perkhidmatan" },

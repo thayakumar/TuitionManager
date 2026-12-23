@@ -14,6 +14,8 @@ import type { FormLevel, Item } from "@/lib/review/types";
 import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/components/print-button";
 import { CrosswordKey } from "@/components/review/crossword-key";
+import { EnglishText } from "@/components/review/english-text";
+import { englishItem } from "@/lib/review/english";
 import { QuestText } from "@/components/review/quest-text";
 
 export const dynamic = "force-dynamic";
@@ -355,6 +357,7 @@ export default async function ChapterTeacherGuidePage({
               {cp.items.map((item, qi) => {
                 const answerKey = formatItemAnswerKey(item);
                 const traps = extractItemTraps(item, chapter.misconceptions);
+                const en = englishItem(form, item);
                 return (
                   <article
                     key={item.id}
@@ -388,6 +391,20 @@ export default async function ChapterTeacherGuidePage({
                     )}
 
                     {renderItemBody(item)}
+
+                    {en && (
+                      <EnglishText className="mt-3 text-xs">
+                        <span className="text-sm font-semibold leading-relaxed">
+                          <QuestText text={en.prompt} />
+                        </span>
+                        {renderItemBody(en)}
+                        {en.kind === "input" && <p className="mt-1.5 font-mono">{formatItemAnswerKey(en)}</p>}
+                        <p className="mt-1.5 leading-relaxed">
+                          <strong>Explanation: </strong>
+                          <QuestText text={en.explanation} />
+                        </p>
+                      </EnglishText>
+                    )}
 
                     <div className="mt-3 space-y-1.5 rounded-md border border-emerald-200 bg-emerald-50/50 p-3 text-xs">
                       <div>

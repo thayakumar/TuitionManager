@@ -479,7 +479,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Sambungan soalan tadi (`L = [6, 8, 10, 12, 14, 16, 18, 20]`, `L3 = 12`): kita mencari nombor `14`. Oleh sebab `14 > 12`, nilai `i` dikemas kini menggunakan `i = m + 1`. Berapakah nilai baharu `i`?",
+          "Binary search mencari nombor `14` dalam `L = [6, 8, 10, 12, 14, 16, 18, 20]`. Indeks pertengahan pertama ialah `m = 3`, iaitu `L3 = 12`. Oleh sebab `14 > 12`, nilai `i` dikemas kini menggunakan `i = m + 1`. Berapakah nilai baharu `i`?",
         accept: ["4"],
         inputMode: "numeric",
         placeholder: "Taip indeks i baharu...",
@@ -1677,7 +1677,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Guru sukan ingin memilih murid Tingkatan 3 yang berlari 100m di bawah `13.0 saat` daripada jadual catatan masa tidak tersusun, dan menyusun pemenang dari terpantas ke paling perlahan.",
+          "Guru sukan ingin memilih murid Tingkatan 3 yang berlari 100m di bawah `13.0 saat` daripada jadual catatan masa tidak tersusun, dan menyusun pemenang dari terpantas ke paling perlahan. Susun langkah algoritmanya.",
         steps: [
           { id: "s1", text: "Gunakan linear search pada jadual catatan masa untuk mencari semua murid dengan masa < 13.0 saat" },
           { id: "s2", text: "Simpan rekod murid yang layak ke dalam senarai layak[]" },
@@ -1693,7 +1693,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Sebuah pangkalan perpustakaan baharu menerima 5,000 buah buku tanpa susunan dan akan menerima ratusan pertanyaan carian kod buku setiap hari. Susun strategi gabungan terbaik.",
+          "Sebuah perpustakaan baharu menerima 5,000 buah buku tanpa susunan dan akan menerima ratusan pertanyaan carian kod buku setiap hari. Susun strategi gabungan terbaik.",
         steps: [
           { id: "s1", text: "Isih kesemua 5,000 rekod buku mengikut kod buku menaik menggunakan bucket sort" },
           { id: "s2", text: "Simpan senarai buku yang telah tersusun rapi" },
@@ -1867,7 +1867,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Penyelaras buku teks ingin menyusun 400 naskhah buku pulangan mengikut Tingkatan (1 hingga 5), dan di dalam setiap Tingkatan disusun mengikut judul A–Z.",
+          "Penyelaras buku teks ingin menyusun 400 naskhah buku pulangan mengikut Tingkatan (1 hingga 5), dan di dalam setiap Tingkatan disusun mengikut judul A–Z. Susun langkah algoritmanya.",
         steps: [
           { id: "s1", text: "Sediakan 5 buah rak baldi mewakili Tingkatan 1 hingga Tingkatan 5 (bucket sort)" },
           { id: "s2", text: "Masukkan setiap buku pulangan ke rak Tingkatan yang sepadan" },
@@ -2114,7 +2114,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "c"],
         explanation:
-          "Bubble sort menggunakan dua gelung bersarang, maka pernyataan D adalah palsu manakala A, B dan C adalah benar.",
+          "Bubble sort menggunakan dua gelung bersarang, jadi pernyataan bahawa ia tidak menggunakan gelung adalah palsu. Tiga pernyataan yang lain adalah benar.",
       },
       {
         id: "f3-3.1-b09",

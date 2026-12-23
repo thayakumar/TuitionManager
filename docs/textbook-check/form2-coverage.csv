@@ -1,148 +1,148 @@
 ﻿level,textbook_page,point,importance,tested_by_a_question,question_ids
-1.1.1,1,A 32-bit operating system means the computer can handle 32 bits of data at one time.,minor,no,
+1.1.1,1,A 32-bit operating system means the computer can handle 32 bits of data at one time.,minor,yes,f2-1.1.1-q15
 1.1.1,1,Octal and hexadecimal exist because long binary data is hard to read.,core,yes,f2-1.1.1-q10
 1.1.1,2,The octal system is also called Base 8 or oktal.,core,yes,f2-1.1.1-q01
-1.1.1,2,Octal uses only the eight digits 0 to 7.,core,yes,f2-1.1.1-q01 f2-1.1.1-q02
-1.1.1,2,Octal is used because it converts to and from binary easily.,core,no,
+1.1.1,2,Octal uses only the eight digits 0 to 7.,core,yes,f2-1.1.1-q01 f2-1.1.1-q02 f2-1.1.4-q16
+1.1.1,2,Octal is used because it converts to and from binary easily.,core,yes,f2-1.1.1-q11
 1.1.1,2,"Long binary numbers can be shown as shorter, neater octal numbers.",core,yes,f2-1.1.1-q05 f2-1.1.1-q10 f2-1.1.4-q03
 1.1.1,2,The decimal system is also called Base 10 or desimal.,core,yes,f2-1.1.1-q01
 1.1.1,4,Decimal uses the ten digits 0 to 9.,core,yes,f2-1.1.1-q01
-1.1.1,2,"Decimal is the everyday number system, for example for counting money in banking.",minor,yes,f2-1.1.1-q05
-1.1.1,2,A decimal number is marked with subscript 10 at its end.,core,yes,f2-1.1.1-q01
+1.1.1,2,"Decimal is the everyday number system, for example for counting money in banking.",minor,yes,f2-1.1.1-q05 f2-1.2.1-q13
+1.1.1,2,A decimal number is marked with subscript 10 at its end.,core,yes,f2-1.1.1-q01 f2-1.1.1-q12
 1.1.1,2,"Decimal place values are 1, 10, 100, 1 000 and so on.",core,yes,f2-1.1.1-q03
-1.1.1,3,An octal number is marked with subscript 8 at its end.,core,no,
-1.1.1,3,"Octal place values are 1, 8, 64, 512 and so on.",core,yes,f2-1.1.1-q01 f2-1.1.1-q03 f2-1.2-q05
-1.1.1,3,The value of a digit is the digit times its place value.,core,yes,f2-1.1.1-q04 f2-1.1.1-q09
+1.1.1,3,An octal number is marked with subscript 8 at its end.,core,yes,f2-1.1.1-q12 f2-1.1.1-q13 f2-1.1-q18
+1.1.1,3,"Octal place values are 1, 8, 64, 512 and so on.",core,yes,f2-1.1.1-q01 f2-1.1.1-q03 f2-1.2-q05 f2-1.1.1-q14
+1.1.1,3,The value of a digit is the digit times its place value.,core,yes,f2-1.1.1-q04 f2-1.1.1-q09 f2-1.1.1-q14
 1.1.1,3,"When counting in octal, 10 comes after 7 because there is no digit 8.",core,yes,f2-1.1.1-q05 f2-1.1.1-q06 f2-1.1.1-q07 f2-1.1.3-q09 f2-1.1-q05
-1.1.1,3,"The Yuki people of America count in eights, using the spaces between fingers.",minor,no,
-1.1.2(i),5,All computers and electronic devices store data in binary.,core,no,
-1.1.2(i),5,Decimal to octal is done by dividing by 8 and using the remainders.,core,yes,f2-1.1.2-i-q01 f2-1.1.2-i-q02 f2-1.1.2-i-q03 f2-1.1.2-i-q04 f2-1.1.2-i-q05 f2-1.1.2-i-q06 f2-1.1.2-i-q07 f2-1.1.2-i-q08 f2-1.1.2-i-q10 f2-1.1.2-i-q12 f2-1.1-q01
-1.1.2(i),5,"Keep dividing by 8 until the quotient cannot be divided, noting every remainder.",core,yes,f2-1.1.2-i-q09
-1.1.2(i),5,Write the remainders from bottom to top to get the octal number.,core,yes,f2-1.1.2-i-q01 f2-1.1.2-i-q02 f2-1.1.2-i-q03 f2-1.1.2-i-q04 f2-1.1.2-i-q05 f2-1.1.2-i-q06 f2-1.1.2-i-q07 f2-1.1.2-i-q08 f2-1.1.2-i-q10 f2-1.1.2-i-q12 f2-1.1-q01
-1.1.2(i),5,Divide by 8 only while the number is larger than 7.,minor,no,
-1.1.2(i),6,Check the answer by multiplying octal digits by place values and adding.,minor,no,
-1.1.2(ii),6,Octal to decimal is done by multiplying each digit by its octal place value.,core,yes,f2-1.1.2-ii-q01 f2-1.1.2-ii-q02 f2-1.1.2-ii-q03 f2-1.1.2-ii-q04 f2-1.1.2-ii-q05 f2-1.1.2-ii-q06 f2-1.1.2-ii-q07 f2-1.1.2-ii-q08 f2-1.1.2-ii-q09 f2-1.1.2-ii-q10 f2-1.1.2-ii-q11 f2-1.1.2-ii-q12 f2-1.1-q02 f2-1.1-q05 f2-1.1-q06 f2-1.2-q03 f2-1.2-q06
-1.1.2(ii),6,"Octal place values up to the fifth place are 1, 8, 64, 512 and 4096.",core,yes,f2-1.1.1-q08 f2-1.1.2-ii-q08 f2-1.1.2-ii-q09
-1.1.2(ii),7,Fill the place value table starting from the rightmost digit.,core,yes,f2-1.1.2-ii-q08 f2-1.1.2-ii-q09
-1.1.2(ii),7,Add the products to get the decimal number.,core,yes,f2-1.1.2-ii-q01 f2-1.1.2-ii-q02 f2-1.1.2-ii-q03 f2-1.1.2-ii-q04 f2-1.1.2-ii-q05 f2-1.1.2-ii-q06 f2-1.1.2-ii-q07 f2-1.1.2-ii-q11 f2-1.1.2-ii-q12 f2-1.1-q02
+1.1.1,3,"The Yuki people of America count in eights, using the spaces between fingers.",minor,yes,f2-1.1.1-q16
+1.1.2(i),5,All computers and electronic devices store data in binary.,core,yes,f2-1.1.2-i-q13
+1.1.2(i),5,Decimal to octal is done by dividing by 8 and using the remainders.,core,yes,f2-1.1.2-i-q01 f2-1.1.2-i-q02 f2-1.1.2-i-q03 f2-1.1.2-i-q04 f2-1.1.2-i-q05 f2-1.1.2-i-q06 f2-1.1.2-i-q07 f2-1.1.2-i-q08 f2-1.1.2-i-q10 f2-1.1.2-i-q12 f2-1.1-q01 f2-1.1.2-i-q17 f2-1.1.2-i-q18 f2-1.1.2-i-q19 f2-1.1.2-i-q20
+1.1.2(i),5,"Keep dividing by 8 until the quotient cannot be divided, noting every remainder.",core,yes,f2-1.1.2-i-q09 f2-1.1.2-i-q17 f2-1.1.2-i-q18 f2-1.1.2-i-q19
+1.1.2(i),5,Write the remainders from bottom to top to get the octal number.,core,yes,f2-1.1.2-i-q01 f2-1.1.2-i-q02 f2-1.1.2-i-q03 f2-1.1.2-i-q04 f2-1.1.2-i-q05 f2-1.1.2-i-q06 f2-1.1.2-i-q07 f2-1.1.2-i-q08 f2-1.1.2-i-q10 f2-1.1.2-i-q12 f2-1.1-q01 f2-1.1.2-i-q17 f2-1.1.2-i-q18 f2-1.1.2-i-q19 f2-1.1-q14 f2-1.1-q15 f2-1.1-q18
+1.1.2(i),5,Divide by 8 only while the number is larger than 7.,minor,yes,f2-1.1.2-i-q14
+1.1.2(i),6,Check the answer by multiplying octal digits by place values and adding.,minor,yes,f2-1.1.2-i-q15 f2-1.1.2-i-q16
+1.1.2(ii),6,Octal to decimal is done by multiplying each digit by its octal place value.,core,yes,f2-1.1.2-ii-q01 f2-1.1.2-ii-q02 f2-1.1.2-ii-q03 f2-1.1.2-ii-q04 f2-1.1.2-ii-q05 f2-1.1.2-ii-q06 f2-1.1.2-ii-q07 f2-1.1.2-ii-q08 f2-1.1.2-ii-q09 f2-1.1.2-ii-q10 f2-1.1.2-ii-q11 f2-1.1.2-ii-q12 f2-1.1-q02 f2-1.1-q05 f2-1.1-q06 f2-1.2-q03 f2-1.2-q06 f2-1.1.2-ii-q13 f2-1.1.2-ii-q14 f2-1.1.2-ii-q15 f2-1.1.2-ii-q17 f2-1.1.2-ii-q18 f2-1.1.2-ii-q20 f2-1.1-q16 f2-1.2.1-q20 f2-1.2-q13
+1.1.2(ii),6,"Octal place values up to the fifth place are 1, 8, 64, 512 and 4096.",core,yes,f2-1.1.1-q08 f2-1.1.2-ii-q08 f2-1.1.2-ii-q09 f2-1.1.2-ii-q15 f2-1.1.2-ii-q20
+1.1.2(ii),7,Fill the place value table starting from the rightmost digit.,core,yes,f2-1.1.2-ii-q08 f2-1.1.2-ii-q09 f2-1.1.2-ii-q16
+1.1.2(ii),7,Add the products to get the decimal number.,core,yes,f2-1.1.2-ii-q01 f2-1.1.2-ii-q02 f2-1.1.2-ii-q03 f2-1.1.2-ii-q04 f2-1.1.2-ii-q05 f2-1.1.2-ii-q06 f2-1.1.2-ii-q07 f2-1.1.2-ii-q11 f2-1.1.2-ii-q12 f2-1.1-q02 f2-1.1.2-ii-q13 f2-1.1.2-ii-q14 f2-1.1.2-ii-q15 f2-1.1.2-ii-q19 f2-1.1.2-ii-q20
 1.1.2(ii),6,Binary to decimal uses the same place value method as octal to decimal.,minor,yes,f2-1.1-q06 f2-1.2-q06
 1.1.2(iii),8,Three binary digits equal one octal digit because 2 to the power 3 is 8.,core,yes,f2-1.1.2-iii-q10
-1.1.2(iii),8,Know the three-digit binary form of each octal digit 0 to 7 (Table 1.5).,core,yes,f2-1.1.2-iii-q01 f2-1.1.2-iii-q02 f2-1.1.2-iii-q03 f2-1.1.2-iii-q04 f2-1.1.2-iii-q05 f2-1.1.2-iii-q06 f2-1.1.2-iii-q07 f2-1.1.2-iii-q08 f2-1.1.2-iii-q09 f2-1.1.2-iii-q11 f2-1.1-q04 f2-1.1-q11
-1.1.2(iii),8,"Octal to binary: separate the digits, convert each one, then join the results.",core,yes,f2-1.1.2-iii-q01 f2-1.1.2-iii-q02 f2-1.1.2-iii-q03 f2-1.1.2-iii-q04 f2-1.1.2-iii-q06 f2-1.1.2-iii-q07 f2-1.1.2-iii-q09 f2-1.1.2-iii-q11 f2-1.1-q04 f2-1.1-q07 f2-1.1-q11 f2-1.2-q01
-1.1.2(iii),8,A leading zero is a zero added at the front of a binary number for calculation or conversion.,minor,yes,f2-1.1.2-iv-q08 f2-1.2.2-iv-q08
-1.1.2(iii),8,Leading zeros are not written in the final binary number: 001 is read as 1.,minor,no,
-1.1.2(iv),9,"Binary to octal has two methods: grouping three digits, and calculation.",core,no,
-1.1.2(iv),10,"Grouping method: split the binary number into threes, starting from the right.",core,yes,f2-1.1.2-iv-q01 f2-1.1.2-iv-q02 f2-1.1.2-iv-q03 f2-1.1.2-iv-q04 f2-1.1.2-iv-q05 f2-1.1.2-iv-q06 f2-1.1.2-iv-q07 f2-1.1.2-iv-q10 f2-1.1.2-iv-q11 f2-1.1.3-q07 f2-1.1-q03 f2-1.1-q05 f2-1.1-q10 f2-1.2-q02 f2-1.2-q05
-1.1.2(iv),10,Add one or two zeros on the far left to complete a group of three.,core,yes,f2-1.1.2-iv-q02 f2-1.1.2-iv-q04 f2-1.1.2-iv-q07 f2-1.1.2-iv-q08 f2-1.1.2-iv-q10 f2-1.1.2-iv-q11 f2-1.1-q10
-1.1.2(iv),10,Replace each group of three with its equal octal digit from Table 1.5.,core,yes,f2-1.1.2-iv-q01 f2-1.1.2-iv-q02 f2-1.1.2-iv-q03 f2-1.1.2-iv-q04 f2-1.1.2-iv-q05 f2-1.1.2-iv-q06 f2-1.1.2-iv-q07 f2-1.1.2-iv-q11 f2-1.1-q03 f2-1.1-q10
-1.1.2(iv),10,"Calculation method: multiply each group's digits by 4, 2 and 1, add, then join the results.",core,yes,f2-1.1.2-iv-q09
-1.1.2(iv),10,Binary numbers use only the digits 0 and 1.,minor,yes,f2-1.1.4-q03
-1.1.2(iv),10,One binary digit takes up 1 bit of memory.,minor,no,
+1.1.2(iii),8,Know the three-digit binary form of each octal digit 0 to 7 (Table 1.5).,core,yes,f2-1.1.2-iii-q01 f2-1.1.2-iii-q02 f2-1.1.2-iii-q03 f2-1.1.2-iii-q04 f2-1.1.2-iii-q05 f2-1.1.2-iii-q06 f2-1.1.2-iii-q07 f2-1.1.2-iii-q08 f2-1.1.2-iii-q09 f2-1.1.2-iii-q11 f2-1.1-q04 f2-1.1-q11 f2-1.1.2-iii-q14 f2-1.1.2-iii-q15 f2-1.1.2-iii-q16 f2-1.1.2-iii-q18 f2-1.1-q17
+1.1.2(iii),8,"Octal to binary: separate the digits, convert each one, then join the results.",core,yes,f2-1.1.2-iii-q01 f2-1.1.2-iii-q02 f2-1.1.2-iii-q03 f2-1.1.2-iii-q04 f2-1.1.2-iii-q06 f2-1.1.2-iii-q07 f2-1.1.2-iii-q09 f2-1.1.2-iii-q11 f2-1.1-q04 f2-1.1-q07 f2-1.1-q11 f2-1.2-q01 f2-1.1.2-iii-q14 f2-1.1.2-iii-q15 f2-1.1.2-iii-q16 f2-1.1.2-iii-q17 f2-1.1-q17 f2-1.2-q14
+1.1.2(iii),8,A leading zero is a zero added at the front of a binary number for calculation or conversion.,minor,yes,f2-1.1.2-iv-q08 f2-1.2.2-iv-q08 f2-1.1.2-iii-q12 f2-1.1-q18
+1.1.2(iii),8,Leading zeros are not written in the final binary number: 001 is read as 1.,minor,yes,f2-1.1.2-iii-q13 f2-1.1.2-iii-q17 f2-1.2.2-iii-q17
+1.1.2(iv),9,"Binary to octal has two methods: grouping three digits, and calculation.",core,yes,f2-1.1.2-iv-q13
+1.1.2(iv),10,"Grouping method: split the binary number into threes, starting from the right.",core,yes,f2-1.1.2-iv-q01 f2-1.1.2-iv-q02 f2-1.1.2-iv-q03 f2-1.1.2-iv-q04 f2-1.1.2-iv-q05 f2-1.1.2-iv-q06 f2-1.1.2-iv-q07 f2-1.1.2-iv-q10 f2-1.1.2-iv-q11 f2-1.1.3-q07 f2-1.1-q03 f2-1.1-q05 f2-1.1-q10 f2-1.2-q02 f2-1.2-q05 f2-1.1.2-iv-q16 f2-1.1.2-iv-q17 f2-1.1.2-iv-q18 f2-1.1.2-iv-q20 f2-1.2-q12 f2-1.2-q18
+1.1.2(iv),10,Add one or two zeros on the far left to complete a group of three.,core,yes,f2-1.1.2-iv-q02 f2-1.1.2-iv-q04 f2-1.1.2-iv-q07 f2-1.1.2-iv-q08 f2-1.1.2-iv-q10 f2-1.1.2-iv-q11 f2-1.1-q10 f2-1.1.2-iv-q17 f2-1.1.2-iv-q18 f2-1.1.2-iv-q20
+1.1.2(iv),10,Replace each group of three with its equal octal digit from Table 1.5.,core,yes,f2-1.1.2-iv-q01 f2-1.1.2-iv-q02 f2-1.1.2-iv-q03 f2-1.1.2-iv-q04 f2-1.1.2-iv-q05 f2-1.1.2-iv-q06 f2-1.1.2-iv-q07 f2-1.1.2-iv-q11 f2-1.1-q03 f2-1.1-q10 f2-1.1.2-iv-q16 f2-1.1.2-iv-q17 f2-1.1.2-iv-q18 f2-1.1-q16
+1.1.2(iv),10,"Calculation method: multiply each group's digits by 4, 2 and 1, add, then join the results.",core,yes,f2-1.1.2-iv-q09 f2-1.1.2-iv-q14 f2-1.1.2-iv-q19
+1.1.2(iv),10,Binary numbers use only the digits 0 and 1.,minor,yes,f2-1.1.4-q03 f2-1.1.4-q16
+1.1.2(iv),10,One binary digit takes up 1 bit of memory.,minor,yes,f2-1.1.2-iv-q15
 1.1.3,12,A computer can process only binary numbers.,core,yes,f2-1.1.4-q07
-1.1.3,12,Each digit 1 or 0 is called a bit.,core,no,
-1.1.3,12,A bit is the smallest unit of data in a computer.,core,no,
-1.1.3,12,A single bit stands only for on or off.,minor,no,
-1.1.3,12,A byte is a combination of 8 bits.,core,no,
-1.1.3,12,"One byte can represent 256 different characters, because 2 to the power 8 is 256.",core,yes,f2-1.1.3-q08
-1.1.3,12,The set of 0 and 1 combinations is called an encoding scheme.,core,no,
-1.1.3,12,ASCII stands for American Standard Code for Information Interchange.,core,no,
+1.1.3,12,Each digit 1 or 0 is called a bit.,core,yes,f2-1.1.3-q13
+1.1.3,12,A bit is the smallest unit of data in a computer.,core,yes,f2-1.1.3-q14 f2-1.1-q12
+1.1.3,12,A single bit stands only for on or off.,minor,yes,f2-1.1.3-q19
+1.1.3,12,A byte is a combination of 8 bits.,core,yes,f2-1.1.3-q15 f2-1.1-q12
+1.1.3,12,"One byte can represent 256 different characters, because 2 to the power 8 is 256.",core,yes,f2-1.1.3-q08 f2-1.1-q12
+1.1.3,12,The set of 0 and 1 combinations is called an encoding scheme.,core,yes,f2-1.1.3-q16
+1.1.3,12,ASCII stands for American Standard Code for Information Interchange.,core,yes,f2-1.1.3-q17
 1.1.3,12,ASCII code represents text in computers and other communication devices.,core,yes,f2-1.1.4-q03
 1.1.3,12,ASCII is the most common standard code for computer keyboards.,minor,yes,f2-1.1.4-q03
-1.1.3,12,The main ASCII codes are decimal numbers.,core,no,
-1.1.3,12,"ASCII to octal, method 1: divide the decimal code by 8 and use the remainders.",core,yes,f2-1.1.3-q01 f2-1.1.3-q02 f2-1.1.3-q03 f2-1.1.3-q04 f2-1.1.3-q05 f2-1.1.3-q06 f2-1.1.3-q10 f2-1.1.3-q11 f2-1.1.3-q12 f2-1.2-q07
+1.1.3,12,The main ASCII codes are decimal numbers.,core,yes,f2-1.1.3-q18
+1.1.3,12,"ASCII to octal, method 1: divide the decimal code by 8 and use the remainders.",core,yes,f2-1.1.3-q01 f2-1.1.3-q02 f2-1.1.3-q03 f2-1.1.3-q04 f2-1.1.3-q05 f2-1.1.3-q06 f2-1.1.3-q10 f2-1.1.3-q11 f2-1.1.3-q12 f2-1.2-q07 f2-1.1.3-q20 f2-1.1-q14
 1.1.3,13,"ASCII to octal, method 2: look the character up in the table in Appendix A.",core,yes,f2-1.1.3-q10
-1.1.4,13,Machine language is also called machine code.,core,no,
+1.1.4,13,Machine language is also called machine code.,core,yes,f2-1.1.4-q11 f2-1.1-q13
 1.1.4,13,Machine language is the basic language that a computer understands.,core,yes,f2-1.1.4-q03 f2-1.1.4-q07
-1.1.4,13,Machine language is made of a sequence of 0s and 1s.,core,yes,f2-1.1.4-q03 f2-1.1.4-q07
-1.1.4,13,"Programs can be written in languages such as Scratch, C++, Java, Visual Basic and Python.",minor,yes,f2-1.1.4-q05
-1.1.4,13,Program code must be translated into machine language first.,core,yes,f2-1.1.4-q05 f2-1.1.4-q07
-1.1.4,14,Input is data entered into a computer; output is data it displays.,core,yes,f2-1.1.4-q01
-1.1.4,14,Most computer keyboards in Malaysia follow the ASCII standard.,minor,no,
-1.1.4,14,A key press sends the binary ASCII code to the CPU through the bus system.,core,yes,f2-1.1.4-q01 f2-1.1.4-q05
-1.1.4,14,The binary ASCII code is then sent to memory to be stored.,core,yes,f2-1.1.4-q01 f2-1.1.4-q05
+1.1.4,13,Machine language is made of a sequence of 0s and 1s.,core,yes,f2-1.1.4-q03 f2-1.1.4-q07 f2-1.1.4-q13 f2-1.1-q13
+1.1.4,13,"Programs can be written in languages such as Scratch, C++, Java, Visual Basic and Python.",minor,yes,f2-1.1.4-q05 f2-1.1.4-q13
+1.1.4,13,Program code must be translated into machine language first.,core,yes,f2-1.1.4-q05 f2-1.1.4-q07 f2-1.1-q13
+1.1.4,14,Input is data entered into a computer; output is data it displays.,core,yes,f2-1.1.4-q01 f2-1.1.4-q13
+1.1.4,14,Most computer keyboards in Malaysia follow the ASCII standard.,minor,yes,f2-1.1.4-q12
+1.1.4,14,A key press sends the binary ASCII code to the CPU through the bus system.,core,yes,f2-1.1.4-q01 f2-1.1.4-q05 f2-1.1.4-q15
+1.1.4,14,The binary ASCII code is then sent to memory to be stored.,core,yes,f2-1.1.4-q01 f2-1.1.4-q05 f2-1.1.4-q15
 1.1.4,14,"After processing, the ASCII code becomes a character again and shows on the monitor.",core,yes,f2-1.1.4-q01
 1.1.4,15,Octal simplifies handling because even one character needs a long binary code.,core,yes,f2-1.1.4-q03
-1.1.4,15,TOLONG takes 48 binary digits but only 18 octal digits.,core,yes,f2-1.1.4-q06 f2-1.1-q09
+1.1.4,15,TOLONG takes 48 binary digits but only 18 octal digits.,core,yes,f2-1.1.4-q06 f2-1.1-q09 f2-1.1.4-q14
 1.1.4,15,A word is written in octal by changing the ASCII code of each character.,core,yes,f2-1.1.4-q02 f2-1.1.4-q04 f2-1.1.4-q08 f2-1.1-q08
 1.1.4,15,"Unicode is the code for languages such as Arabic, Chinese, Tamil and Japanese.",core,yes,f2-1.1.4-q03 f2-1.1.4-q09
 1.1.4,15,Unicode covers 65 536 characters.,minor,yes,f2-1.1.4-q03 f2-1.1.4-q09
-1.2.1,18,Hexadecimal is used because it converts to and from binary easily.,core,no,
-1.2.1,18,Hexadecimal lets a computer store data efficiently.,core,no,
+1.2.1,18,Hexadecimal is used because it converts to and from binary easily.,core,yes,f2-1.2.1-q15
+1.2.1,18,Hexadecimal lets a computer store data efficiently.,core,yes,f2-1.2.1-q15
 1.2.1,18,"Hexadecimal represents colours on digital devices in the RGB (Red, Green, Blue) model.",core,yes,f2-1.2.1-q10 f2-1.2.4-q02
 1.2.1,18,"Each RGB colour uses two hexadecimal digits, giving 256 variants.",core,yes,f2-1.2.4-q02 f2-1.2.4-q09
-1.2.1,18,RGB can show more than 16 million colours in all.,minor,no,
+1.2.1,18,RGB can show more than 16 million colours in all.,minor,yes,f2-1.2.1-q16
 1.2.1,18,"Colour wheel values, such as red 255-0-0 and green 0-255-0.",minor,yes,f2-1.2.4-q02
-1.2.1,18,Hexadecimal is used in the basic development of microprocessor systems.,core,no,
+1.2.1,18,Hexadecimal is used in the basic development of microprocessor systems.,core,yes,f2-1.2.1-q14
 1.2.1,18,"Error messages about memory locations are shown in hexadecimal, which helps developers fix them.",core,yes,f2-1.2.1-q10
-1.2.1,18,Hexadecimal uses the digits 0 to 9 and the letters A to F.,core,yes,f2-1.2.1-q01 f2-1.2.1-q03 f2-1.2-q05
-1.2.1,18,The English name for perenambelasan is hexadecimal numbering system.,minor,no,
+1.2.1,18,Hexadecimal uses the digits 0 to 9 and the letters A to F.,core,yes,f2-1.2.1-q01 f2-1.2.1-q03 f2-1.2-q05 f2-1.2.1-q18
+1.2.1,18,The English name for perenambelasan is hexadecimal numbering system.,minor,yes,f2-1.2.1-q17
 1.2.1,19,Hexadecimal is also called heksadesimal or Base 16.,core,yes,f2-1.2.1-q01
-1.2.1,19,In calculations the letters A to F stand for 10 to 15.,core,yes,f2-1.2.1-q02 f2-1.2.1-q08 f2-1.2.1-q09 f2-1.2.2-i-q12
+1.2.1,19,In calculations the letters A to F stand for 10 to 15.,core,yes,f2-1.2.1-q02 f2-1.2.1-q08 f2-1.2.1-q09 f2-1.2.2-i-q12 f2-1.2.1-q19 f2-1.2.2-iv-q19
 1.2.1,19,A hexadecimal number is marked with subscript 16 at its end.,core,yes,f2-1.2.1-q01
-1.2.1,20,"Hexadecimal place values are 1, 16, 256, 4096 and so on.",core,yes,f2-1.2.1-q01 f2-1.2.1-q07
-1.2.1,19,The value of a hexadecimal digit is the digit times its place value.,core,yes,f2-1.2.1-q05 f2-1.2.1-q12
+1.2.1,20,"Hexadecimal place values are 1, 16, 256, 4096 and so on.",core,yes,f2-1.2.1-q01 f2-1.2.1-q07 f2-1.2.1-q19
+1.2.1,19,The value of a hexadecimal digit is the digit times its place value.,core,yes,f2-1.2.1-q05 f2-1.2.1-q12 f2-1.2.1-q19
 1.2.1,20,"Counting in hexadecimal runs 0 to 9, then A to F.",minor,yes,f2-1.2.1-q04 f2-1.2.1-q06 f2-1.2.1-q11 f2-1.2.3-q09
-1.2.2(i),20,Decimal to hexadecimal works like decimal to octal.,core,yes,f2-1.2.2-i-q10
-1.2.2(i),20,Decimal to hexadecimal is done by dividing by 16 and using the remainders.,core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q04 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q11
+1.2.2(i),20,Decimal to hexadecimal works like decimal to octal.,core,yes,f2-1.2.2-i-q10 f2-1.2.2-i-q19
+1.2.2(i),20,Decimal to hexadecimal is done by dividing by 16 and using the remainders.,core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q04 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q11 f2-1.2.2-i-q14 f2-1.2.2-i-q15 f2-1.2.2-i-q16 f2-1.2.2-i-q17 f2-1.2.2-i-q19 f2-1.2-q18
 1.2.2(i),20,Keep dividing by 16 until the quotient cannot be divided any more.,core,yes,f2-1.2.2-i-q10
-1.2.2(i),20,"Read the remainders in reverse order, from bottom to top.",core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q04 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q10 f2-1.2.2-i-q11
-1.2.2(i),21,"A remainder of 10 or more is written as a letter, for example 10 as A.",core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q11 f2-1.2.2-i-q12
-1.2.2(i),21,"Check the answer by multiplying digits by 256, 16 and 1 and adding.",minor,no,
-1.2.2(ii),22,Hexadecimal to decimal: multiply each digit or letter by its place value and add.,core,yes,f2-1.2.2-ii-q01 f2-1.2.2-ii-q02 f2-1.2.2-ii-q03 f2-1.2.2-ii-q04 f2-1.2.2-ii-q05 f2-1.2.2-ii-q06 f2-1.2.2-ii-q07 f2-1.2.2-ii-q08 f2-1.2.2-ii-q09 f2-1.2.2-ii-q10 f2-1.2.2-ii-q11 f2-1.2.2-ii-q12 f2-1.2.4-q08 f2-1.2-q03 f2-1.2-q06 f2-1.2-q08
-1.2.2(ii),22,"Hexadecimal place values up to the fourth place are 1, 16, 256 and 4096.",core,yes,f2-1.2.2-ii-q09 f2-1.2.2-ii-q10 f2-1.2.2-ii-q12
-1.2.2(ii),22,"Use the number a letter stands for, such as F as 15, when calculating.",core,yes,f2-1.2.2-ii-q01 f2-1.2.2-ii-q02 f2-1.2.2-ii-q03 f2-1.2.2-ii-q04 f2-1.2.2-ii-q05 f2-1.2.2-ii-q06 f2-1.2.2-ii-q08 f2-1.2.2-ii-q09 f2-1.2.2-ii-q11 f2-1.2.2-ii-q12 f2-1.2.4-q08
-1.2.2(ii),23,Check the answer by dividing by 16; a remainder of 15 becomes F.,minor,no,
-1.2.2(iii),23,Four binary digits equal one hexadecimal digit because 2 to the power 4 is 16.,core,yes,f2-1.2.2-iii-q10 f2-1.2.2-iv-q10 f2-1.2-q10
-1.2.2(iii),24,Know the four-digit binary form of each hexadecimal digit 0 to F (Table 1.10).,core,yes,f2-1.2.2-iii-q01 f2-1.2.2-iii-q02 f2-1.2.2-iii-q03 f2-1.2.2-iii-q04 f2-1.2.2-iii-q05 f2-1.2.2-iii-q06 f2-1.2.2-iii-q07 f2-1.2.2-iii-q08 f2-1.2.2-iii-q11 f2-1.2-q11
-1.2.2(iii),24,"Hexadecimal to binary: separate the digits, convert each one, then join the results.",core,yes,f2-1.2.2-iii-q02 f2-1.2.2-iii-q03 f2-1.2.2-iii-q04 f2-1.2.2-iii-q05 f2-1.2.2-iii-q06 f2-1.2.2-iii-q07 f2-1.2.2-iii-q09 f2-1.2.2-iii-q11 f2-1.2-q02 f2-1.2-q11
-1.2.2(iii),23,"Another way: change hexadecimal to decimal first, then decimal to binary.",minor,no,
-1.2.2(iv),25,"Binary to hexadecimal has two methods: grouping four digits, and calculation.",core,no,
-1.2.2(iv),26,"Grouping method: split the binary number into fours, starting from the right.",core,yes,f2-1.2.2-iv-q01 f2-1.2.2-iv-q02 f2-1.2.2-iv-q03 f2-1.2.2-iv-q04 f2-1.2.2-iv-q05 f2-1.2.2-iv-q06 f2-1.2.2-iv-q07 f2-1.2.2-iv-q11 f2-1.2.2-iv-q12 f2-1.2-q01 f2-1.2-q05
-1.2.2(iv),26,Add zeros on the far left to complete a group of four.,core,yes,f2-1.2.2-iv-q04 f2-1.2.2-iv-q06 f2-1.2.2-iv-q08
-1.2.2(iv),26,Replace each group of four with its equal hexadecimal digit from Table 1.10.,core,yes,f2-1.2.2-iv-q01 f2-1.2.2-iv-q02 f2-1.2.2-iv-q03 f2-1.2.2-iv-q04 f2-1.2.2-iv-q05 f2-1.2.2-iv-q06 f2-1.2.2-iv-q07 f2-1.2.2-iv-q11 f2-1.2.2-iv-q12 f2-1.2-q01
-1.2.2(iv),27,"Calculation method: multiply each group's digits by 8, 4, 2 and 1, add, then join the results.",core,yes,f2-1.2.2-iv-q09
-1.2.3,28,"ASCII codes are decimal, so they must be converted to be shown in hexadecimal.",core,no,
-1.2.3,28,"ASCII to hexadecimal, method 1: divide the decimal code by 16 and use the remainders.",core,yes,f2-1.2.3-q01 f2-1.2.3-q02 f2-1.2.3-q03 f2-1.2.3-q04 f2-1.2.3-q05 f2-1.2.3-q06 f2-1.2.3-q07 f2-1.2.3-q08 f2-1.2.3-q11 f2-1.2-q04 f2-1.2-q07
-1.2.3,29,"ASCII to hexadecimal, method 2: look the character up in Appendix A.",core,no,
-1.2.4,30,"A computer understands only machine language, which is made of 1 and 0.",core,yes,f2-1.1.4-q03 f2-1.1.4-q07
-1.2.4,30,Writing programs directly in machine language is complicated and inefficient for people.,core,no,
-1.2.4,30,ASCII encoding acts as a translation language between people and machine language.,core,no,
-1.2.4,30,"In #RRGGBB, two digits each stand for red, green and blue.",minor,yes,f2-1.2.4-q02 f2-1.2.4-q08 f2-1.2-q08
+1.2.2(i),20,"Read the remainders in reverse order, from bottom to top.",core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q04 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q10 f2-1.2.2-i-q11 f2-1.2.2-i-q14 f2-1.2.2-i-q15 f2-1.2.2-i-q16 f2-1.2.2-i-q17 f2-1.2.2-i-q18 f2-1.2.3-q20
+1.2.2(i),21,"A remainder of 10 or more is written as a letter, for example 10 as A.",core,yes,f2-1.2.2-i-q01 f2-1.2.2-i-q02 f2-1.2.2-i-q03 f2-1.2.2-i-q05 f2-1.2.2-i-q06 f2-1.2.2-i-q07 f2-1.2.2-i-q08 f2-1.2.2-i-q09 f2-1.2.2-i-q11 f2-1.2.2-i-q12 f2-1.2.2-i-q14 f2-1.2.2-i-q15 f2-1.2.2-i-q16 f2-1.2.2-i-q17 f2-1.2.2-i-q18 f2-1.2.2-i-q20 f2-1.2.3-q16 f2-1.2.3-q17 f2-1.2.3-q18
+1.2.2(i),21,"Check the answer by multiplying digits by 256, 16 and 1 and adding.",minor,yes,f2-1.2.2-i-q13
+1.2.2(ii),22,Hexadecimal to decimal: multiply each digit or letter by its place value and add.,core,yes,f2-1.2.2-ii-q01 f2-1.2.2-ii-q02 f2-1.2.2-ii-q03 f2-1.2.2-ii-q04 f2-1.2.2-ii-q05 f2-1.2.2-ii-q06 f2-1.2.2-ii-q07 f2-1.2.2-ii-q08 f2-1.2.2-ii-q09 f2-1.2.2-ii-q10 f2-1.2.2-ii-q11 f2-1.2.2-ii-q12 f2-1.2.4-q08 f2-1.2-q03 f2-1.2-q06 f2-1.2-q08 f2-1.2.1-q20 f2-1.2.2-ii-q14 f2-1.2.2-ii-q15 f2-1.2.2-ii-q16 f2-1.2.2-ii-q17 f2-1.2.2-ii-q19 f2-1.2.2-ii-q20 f2-1.2.2-iii-q13 f2-1.2-q13 f2-1.2-q16
+1.2.2(ii),22,"Hexadecimal place values up to the fourth place are 1, 16, 256 and 4096.",core,yes,f2-1.2.2-ii-q09 f2-1.2.2-ii-q10 f2-1.2.2-ii-q12 f2-1.2.2-ii-q17 f2-1.2.2-ii-q20
+1.2.2(ii),22,"Use the number a letter stands for, such as F as 15, when calculating.",core,yes,f2-1.2.2-ii-q01 f2-1.2.2-ii-q02 f2-1.2.2-ii-q03 f2-1.2.2-ii-q04 f2-1.2.2-ii-q05 f2-1.2.2-ii-q06 f2-1.2.2-ii-q08 f2-1.2.2-ii-q09 f2-1.2.2-ii-q11 f2-1.2.2-ii-q12 f2-1.2.4-q08 f2-1.2.2-ii-q15 f2-1.2.2-ii-q16 f2-1.2.2-ii-q18 f2-1.2.2-ii-q19
+1.2.2(ii),23,Check the answer by dividing by 16; a remainder of 15 becomes F.,minor,yes,f2-1.2.2-ii-q13
+1.2.2(iii),23,Four binary digits equal one hexadecimal digit because 2 to the power 4 is 16.,core,yes,f2-1.2.2-iii-q10 f2-1.2.2-iv-q10 f2-1.2-q10 f2-1.2.2-iii-q18
+1.2.2(iii),24,Know the four-digit binary form of each hexadecimal digit 0 to F (Table 1.10).,core,yes,f2-1.2.2-iii-q01 f2-1.2.2-iii-q02 f2-1.2.2-iii-q03 f2-1.2.2-iii-q04 f2-1.2.2-iii-q05 f2-1.2.2-iii-q06 f2-1.2.2-iii-q07 f2-1.2.2-iii-q08 f2-1.2.2-iii-q11 f2-1.2-q11 f2-1.2.2-iii-q14 f2-1.2.2-iii-q15 f2-1.2.2-iii-q16 f2-1.2-q15 f2-1.2-q17
+1.2.2(iii),24,"Hexadecimal to binary: separate the digits, convert each one, then join the results.",core,yes,f2-1.2.2-iii-q02 f2-1.2.2-iii-q03 f2-1.2.2-iii-q04 f2-1.2.2-iii-q05 f2-1.2.2-iii-q06 f2-1.2.2-iii-q07 f2-1.2.2-iii-q09 f2-1.2.2-iii-q11 f2-1.2-q02 f2-1.2-q11 f2-1.2.2-iii-q14 f2-1.2.2-iii-q15 f2-1.2.2-iii-q16 f2-1.2-q17
+1.2.2(iii),23,"Another way: change hexadecimal to decimal first, then decimal to binary.",minor,yes,f2-1.2.2-iii-q12 f2-1.2.2-iii-q13
+1.2.2(iv),25,"Binary to hexadecimal has two methods: grouping four digits, and calculation.",core,yes,f2-1.2.2-iv-q13
+1.2.2(iv),26,"Grouping method: split the binary number into fours, starting from the right.",core,yes,f2-1.2.2-iv-q01 f2-1.2.2-iv-q02 f2-1.2.2-iv-q03 f2-1.2.2-iv-q04 f2-1.2.2-iv-q05 f2-1.2.2-iv-q06 f2-1.2.2-iv-q07 f2-1.2.2-iv-q11 f2-1.2.2-iv-q12 f2-1.2-q01 f2-1.2-q05 f2-1.2.2-iv-q15 f2-1.2.2-iv-q16 f2-1.2.2-iv-q17 f2-1.2.2-iv-q18 f2-1.2.2-iv-q20 f2-1.2-q12 f2-1.2-q18
+1.2.2(iv),26,Add zeros on the far left to complete a group of four.,core,yes,f2-1.2.2-iv-q04 f2-1.2.2-iv-q06 f2-1.2.2-iv-q08 f2-1.2.2-iv-q15 f2-1.2.2-iv-q16 f2-1.2.2-iv-q18 f2-1.2-q12 f2-1.2-q14
+1.2.2(iv),26,Replace each group of four with its equal hexadecimal digit from Table 1.10.,core,yes,f2-1.2.2-iv-q01 f2-1.2.2-iv-q02 f2-1.2.2-iv-q03 f2-1.2.2-iv-q04 f2-1.2.2-iv-q05 f2-1.2.2-iv-q06 f2-1.2.2-iv-q07 f2-1.2.2-iv-q11 f2-1.2.2-iv-q12 f2-1.2-q01 f2-1.2.2-iv-q14 f2-1.2.2-iv-q15 f2-1.2.2-iv-q16 f2-1.2.2-iv-q17 f2-1.2.2-iv-q18 f2-1.2-q14
+1.2.2(iv),27,"Calculation method: multiply each group's digits by 8, 4, 2 and 1, add, then join the results.",core,yes,f2-1.2.2-iv-q09 f2-1.2.2-iv-q19
+1.2.3,28,"ASCII codes are decimal, so they must be converted to be shown in hexadecimal.",core,yes,f2-1.2.3-q13
+1.2.3,28,"ASCII to hexadecimal, method 1: divide the decimal code by 16 and use the remainders.",core,yes,f2-1.2.3-q01 f2-1.2.3-q02 f2-1.2.3-q03 f2-1.2.3-q04 f2-1.2.3-q05 f2-1.2.3-q06 f2-1.2.3-q07 f2-1.2.3-q08 f2-1.2.3-q11 f2-1.2-q04 f2-1.2-q07 f2-1.2.3-q16 f2-1.2.3-q17 f2-1.2.3-q18 f2-1.2.3-q20
+1.2.3,29,"ASCII to hexadecimal, method 2: look the character up in Appendix A.",core,yes,f2-1.2.3-q14 f2-1.2.3-q15
+1.2.4,30,"A computer understands only machine language, which is made of 1 and 0.",core,yes,f2-1.1.4-q03 f2-1.1.4-q07 f2-1.2.4-q13
+1.2.4,30,Writing programs directly in machine language is complicated and inefficient for people.,core,yes,f2-1.2.4-q11
+1.2.4,30,ASCII encoding acts as a translation language between people and machine language.,core,yes,f2-1.2.4-q13
+1.2.4,30,"In #RRGGBB, two digits each stand for red, green and blue.",minor,yes,f2-1.2.4-q02 f2-1.2.4-q08 f2-1.2-q08 f2-1.2-q16
 1.2.4,30,The # sign shows that the number is written in hexadecimal.,minor,yes,f2-1.2.4-q04
 1.2.4,30,"Each RGB colour runs from 0 to 255, which is 256 variants.",minor,yes,f2-1.2.4-q08 f2-1.2.4-q09 f2-1.2.2-i-q03 f2-1.2-q08
 1.2.4,31,BAKTI takes 40 binary digits but only 10 hexadecimal digits.,core,yes,f2-1.2.4-q03
-1.2.4,31,A word is written in hexadecimal by changing the ASCII code of each character.,core,yes,f2-1.2.4-q01 f2-1.2.4-q05 f2-1.2.4-q06 f2-1.2.4-q10 f2-1.2.3-q08 f2-1.2-q09
-1.2.4,31,The number produced when a key is pressed is called a character code.,core,no,
-1.2.4,31,ASCII code lets people interact with a computer.,core,no,
-1.2.4,31,The ASCII standard lets parts from different makers work together correctly.,core,no,
-1.2.4,31,The ASCII standard lets different devices communicate with each other.,core,no,
+1.2.4,31,A word is written in hexadecimal by changing the ASCII code of each character.,core,yes,f2-1.2.4-q01 f2-1.2.4-q05 f2-1.2.4-q06 f2-1.2.4-q10 f2-1.2.3-q08 f2-1.2-q09 f2-1.2.3-q19
+1.2.4,31,The number produced when a key is pressed is called a character code.,core,yes,f2-1.2.4-q12 f2-1.2.4-q15
+1.2.4,31,ASCII code lets people interact with a computer.,core,yes,f2-1.2.4-q17
+1.2.4,31,The ASCII standard lets parts from different makers work together correctly.,core,yes,f2-1.2.4-q12 f2-1.2.4-q14
+1.2.4,31,The ASCII standard lets different devices communicate with each other.,core,yes,f2-1.2.4-q16
 1.2.4,31,"The main use of hexadecimal is a shorter, more readable form of binary.",core,yes,f2-1.2.4-q03 f2-1.2.4-q07 f2-1.2.1-q10
 1.2.4,31,Hexadecimal was chosen because binary splits neatly into groups of four digits.,core,yes,f2-1.2.2-iii-q10
-1.2.4,31,A microprocessor is a processor held in one or more semiconductor chips.,minor,no,
+1.2.4,31,A microprocessor is a processor held in one or more semiconductor chips.,minor,yes,f2-1.2.4-q12
 1.2.4,31,"The book says Intel introduced the first microprocessor in 1978, at 8 MHz.",minor,no,
 1.2.4,31,BASIC and other high-level languages usually show numbers in decimal.,minor,yes,f2-1.2.4-q04
-1.2.4,31,"Assembly language usually shows hexadecimal numbers, such as the contents of memory locations.",minor,yes,f2-1.2.4-q04 f2-1.2.1-q10
+1.2.4,31,"Assembly language usually shows hexadecimal numbers, such as the contents of memory locations.",minor,yes,f2-1.2.4-q04 f2-1.2.1-q10 f2-1.2.4-q13
 1.2.4,32,A blank space counts as one character and has its own binary code.,minor,yes,f2-1.2.4-q04 f2-1.2.4-q06 f2-1.1.3-q11
-2.1.1(i),41,Nested selection: one control structure embedded inside another.,core,yes,f2-2.1.1-i-q06
-2.1.1(i),41,It happens when one control structure is followed immediately by another.,core,no,
+2.1.1(i),41,Nested selection: one control structure embedded inside another.,core,yes,f2-2.1.1-i-q06 f2-2.1.1-i-q16
+2.1.1(i),41,It happens when one control structure is followed immediately by another.,core,yes,f2-2.1.1-i-q12
 2.1.1(i),41,"Recall of four control structures: single, two-way and multiple selection, and repetition.",minor,no,
 2.1.1(i),41,The first structure starts the embedded second one.,core,yes,f2-2.1.1-i-q08
-2.1.1(i),41,The inner structure runs to its end before the outer structure is completed.,core,no,
+2.1.1(i),41,The inner structure runs to its end before the outer structure is completed.,core,yes,f2-2.1.1-i-q11
 2.1.1(i),41,Kek lapis Sarawak algorithm: two nested tests written as pseudocode.,minor,yes,f2-2.1.1-i-q01 f2-2.1.1-i-q08
 2.1.1(i),42,The first condition must be met before the second structure can run.,core,yes,f2-2.1.1-i-q03 f2-2.1.1-i-q04 f2-2.1.1-i-q05 f2-2.1.1-i-q07 f2-2.1.1-i-q08 f2-2.1.1-i-q10
 2.1.1(i),42,"The nested flowchart has two decisions, made of two two-way selections.",core,yes,f2-2.1.1-i-q09
-2.1.1(i),43,"Sign of an integer: test x < 0, then x == 0, otherwise positive.",core,yes,f2-2.1.1-i-q02 f2-2.1-q08
-2.1.1(i),43,"Draw the flowchart for a nested selection, with Ya and Tidak branches.",core,no,
+2.1.1(i),43,"Sign of an integer: test x < 0, then x == 0, otherwise positive.",core,yes,f2-2.1.1-i-q02 f2-2.1-q08 f2-2.1.1-i-q13 f2-2.1-q17
+2.1.1(i),43,"Draw the flowchart for a nested selection, with Ya and Tidak branches.",core,yes,f2-2.1.1-i-q13
 2.1.1(i),44,Point of Sale (POS): the system used for cashless buying at school.,minor,no,
 2.1.1(i),44,A terminal is the touch or computer screen where transactions happen.,minor,no,
-2.1.1(i),44,Payment card check: valid date and minimum RM5.00 must both be met.,core,no,
-2.1.1(i),45,"Step 1 of building an algorithm: investigation, identify the processes.",core,yes,f2-2.1.3-q05
+2.1.1(i),44,Payment card check: valid date and minimum RM5.00 must both be met.,core,yes,f2-2.1.1-i-q15
+2.1.1(i),45,"Step 1 of building an algorithm: investigation, identify the processes.",core,yes,f2-2.1.3-q05 f2-2.1-q14
 2.1.1(i),45,Step 2: draft the algorithm and review it.,core,yes,f2-2.1.3-q05
-2.1.1(i),45,Step 3: refine the steps of the algorithm.,core,yes,f2-2.1.3-q05
-2.1.1(i),45,Desk check definition: a manual quality check of an algorithm's logic with pen and paper.,minor,no,
-2.1.1(i),46,In nested selection every Jika must be closed with Tamat jika in the right place.,minor,no,
-2.1.1(i),46,Payment card pseudocode: three messages for the three possible outcomes.,minor,no,
-2.1.1(ii),47,Repetition control structure: a set of steps repeated until a condition is met.,core,no,
+2.1.1(i),45,Step 3: refine the steps of the algorithm.,core,yes,f2-2.1.3-q05 f2-2.1-q14
+2.1.1(i),45,Desk check definition: a manual quality check of an algorithm's logic with pen and paper.,minor,yes,f2-2.1-q14
+2.1.1(i),46,In nested selection every Jika must be closed with Tamat jika in the right place.,minor,yes,f2-2.1.1-i-q14
+2.1.1(i),46,Payment card pseudocode: three messages for the three possible outcomes.,minor,yes,f2-2.1.1-i-q14
+2.1.1(ii),47,Repetition control structure: a set of steps repeated until a condition is met.,core,yes,f2-2.1.1-ii-q13
 2.1.1(ii),47,A loop is the set of repeated steps.,core,yes,f2-2.1.1-ii-q08
 2.1.1(ii),47,An iteration is each single repeat of the loop.,core,yes,f2-2.1.1-ii-q08
 2.1.1(ii),47,"Daily activities can involve repetition, such as dance and traffic lights.",minor,no,
@@ -150,62 +150,62 @@
 2.1.1(ii),48,Repeats in pseudocode and flowcharts are controlled by a Ya or Tidak question.,minor,no,
 2.1.1(ii),50,"Traffic lights repeat green, yellow, red as long as the system works.",minor,yes,f2-2.1.1-ii-q12
 2.1.1(ii),50,The traffic light algorithm ends only when a light fault is found.,minor,yes,f2-2.1.1-ii-q12
-2.1.1(ii),51,Why loops matter: the same code segment need not be written many times.,core,no,
-2.1.1(ii),51,Benefit to programmers: an improvement is made in one code segment only.,core,no,
-2.1.1(ii),51,The two common repetition structures are for and while.,core,no,
+2.1.1(ii),51,Why loops matter: the same code segment need not be written many times.,core,yes,f2-2.1.1-ii-q14
+2.1.1(ii),51,Benefit to programmers: an improvement is made in one code segment only.,core,yes,f2-2.1.1-ii-q15
+2.1.1(ii),51,The two common repetition structures are for and while.,core,yes,f2-2.1.1-ii-q16
 2.1.1(ii),52,The for structure repeats a statement a certain number of times.,core,yes,f2-2.1.1-ii-q01 f2-2.1.1-ii-q05 f2-2.1.1-ii-q09 f2-2.1-q10
 2.1.1(ii),52,The counter controls the number of repeats and changes each time.,core,yes,f2-2.1.1-ii-q10 f2-2.1-q06
 2.1.1(ii),52,"General for steps: declare counter, test, run statement, update counter, exit when false.",core,yes,f2-2.1.1-ii-q10 f2-2.1-q06
 2.1.1(ii),52,After each pass the flow returns to the condition test until it is false.,core,yes,f2-2.1.2-q11 f2-2.1-q06
 2.1.1(ii),52,A counter from 0 with test < 10 gives 10 repeats.,core,yes,f2-2.1.1-ii-q01 f2-2.1-q06
-2.1.1(ii),53,"Sum of 1 to n with a loop: counter starts at 1, total at 0.",core,yes,f2-2.1.1-ii-q02 f2-2.1.2-q02
-2.1.1(ii),54,"Notation of the for structure in pseudocode, with its condition written after for.",core,no,
-2.1.1(ii),55,"Trace variable values each time until the condition is false, then show the total.",core,yes,f2-2.1.1-ii-q02 f2-2.1.1-ii-q05 f2-2.1-q01
-2.1.1(ii),56,The while structure repeats as long as the tested condition is true.,core,yes,f2-2.1.1-ii-q03 f2-2.1.1-ii-q06 f2-2.1.1-ii-q11 f2-2.1-q02 f2-2.1-q11
+2.1.1(ii),53,"Sum of 1 to n with a loop: counter starts at 1, total at 0.",core,yes,f2-2.1.1-ii-q02 f2-2.1.2-q02 f2-2.1.1-ii-q17 f2-2.1.2-q18 f2-3.2.2-q16
+2.1.1(ii),54,"Notation of the for structure in pseudocode, with its condition written after for.",core,yes,f2-2.1.1-ii-q17
+2.1.1(ii),55,"Trace variable values each time until the condition is false, then show the total.",core,yes,f2-2.1.1-ii-q02 f2-2.1.1-ii-q05 f2-2.1-q01 f2-2.1.1-ii-q19 f2-2.1.2-q18 f2-2.1.3-q16
+2.1.1(ii),56,The while structure repeats as long as the tested condition is true.,core,yes,f2-2.1.1-ii-q03 f2-2.1.1-ii-q06 f2-2.1.1-ii-q11 f2-2.1-q02 f2-2.1-q11 f2-2.1.1-ii-q20 f2-2.1-q16
 2.1.1(ii),56,Both for and while test the condition before running the repeated statement.,core,yes,f2-2.1.1-ii-q07 f2-2.1-q07
-2.1.1(ii),56,"Difference: the number of repeats is fixed in for, unknown in while.",core,yes,f2-2.1.1-ii-q09 f2-2.1.3-q09
-2.1.1(ii),56,"General while steps: input, test it, run while true, go back to step 1.",core,no,
-2.1.1(ii),56,Example: print each name typed until the user types a blank.,minor,no,
+2.1.1(ii),56,"Difference: the number of repeats is fixed in for, unknown in while.",core,yes,f2-2.1.1-ii-q09 f2-2.1.3-q09 f2-2.1-q15
+2.1.1(ii),56,"General while steps: input, test it, run while true, go back to step 1.",core,yes,f2-2.1.1-ii-q18
+2.1.1(ii),56,Example: print each name typed until the user types a blank.,minor,yes,f2-2.1.1-ii-q20
 2.1.1(ii),56,"while is used in Scratch, C, C++, Java and Python.",minor,no,
-2.1.1(ii),57,"Sum of numbers entered until the user types 0, using while.",core,yes,f2-2.1.1-ii-q04
-2.1.1(ii),58,The symbol != means not equal to.,minor,yes,f2-2.1.3-q10
+2.1.1(ii),57,"Sum of numbers entered until the user types 0, using while.",core,yes,f2-2.1.1-ii-q04 f2-2.1.2-q17
+2.1.1(ii),58,The symbol != means not equal to.,minor,yes,f2-2.1.3-q10 f2-2.1.2-q17
 2.1.2,59,"Signs of an error: unexpected output, sudden stop, or a loop that never ends.",core,yes,f2-2.1.1-ii-q11 f2-2.1.2-q08 f2-2.1.2-q10
-2.1.2,59,Definition of error: a mistake made while developing a program's code.,core,no,
-2.1.2,59,Errors are usually found in the testing phase.,core,no,
+2.1.2,59,Definition of error: a mistake made while developing a program's code.,core,yes,f2-2.1.2-q12
+2.1.2,59,Errors are usually found in the testing phase.,core,yes,f2-2.1.2-q13
 2.1.2,59,"Three types of error: syntax, runtime and logic.",core,yes,f2-2.1-q05
 2.1.2,60,Syntax error: a mistake in using the programming language.,core,yes,f2-2.1-q05
 2.1.2,60,A syntax error is shown as an error message when the program is executed.,core,yes,f2-2.1-q05
 2.1.2,60,A syntax error is like a spelling or grammar mistake in human language.,minor,yes,f2-2.1-q05
 2.1.2,60,Runtime error: the program stops suddenly during a test run.,core,yes,f2-2.1.2-q10 f2-2.1-q05
 2.1.2,60,"Runtime errors can come from hardware, such as too little memory.",core,yes,f2-2.1.2-q10 f2-2.1-q05
-2.1.2,60,Viruses and malware change computer settings and can cause runtime errors.,core,no,
+2.1.2,60,Viruses and malware change computer settings and can cause runtime errors.,core,yes,f2-2.1.2-q14
 2.1.2,60,Logic error: the program gives unexpected output.,core,yes,f2-2.1.2-q08 f2-2.1-q05
 2.1.2,60,Logic errors include wrong order of actions or a wrongly written condition.,core,yes,f2-2.1.2-q01 f2-2.1.2-q03 f2-2.1.2-q05 f2-2.1-q03 f2-2.1-q04 f2-2.1-q05
-2.1.2,60,Carelessness is the main cause of logic errors.,core,no,
-2.1.2,60,Logic errors are hard to find because no error message appears.,core,yes,f2-2.1.2-q08 f2-2.1-q05
+2.1.2,60,Carelessness is the main cause of logic errors.,core,yes,f2-2.1.2-q15
+2.1.2,60,Logic errors are hard to find because no error message appears.,core,yes,f2-2.1.2-q08 f2-2.1-q05 f2-2.1.2-q15
 2.1.2,60,Two techniques to find logic errors: desk check and step through.,core,yes,f2-2.1.2-q09
-2.1.2,60,Both techniques are manual and check the logic of each step.,core,no,
-2.1.2,60,A set of sample input data is used and the output is checked.,core,yes,f2-2.1-q09
-2.1.2,60,The manual techniques need only paper and pencil.,minor,no,
+2.1.2,60,Both techniques are manual and check the logic of each step.,core,yes,f2-2.1-q12
+2.1.2,60,A set of sample input data is used and the output is checked.,core,yes,f2-2.1-q09 f2-2.1-q12
+2.1.2,60,The manual techniques need only paper and pencil.,minor,yes,f2-2.1-q12
 2.1.2,62,Do a desk check: write the variable's value at each pass.,core,yes,f2-2.1.1-ii-q03 f2-2.1.2-q02 f2-2.1.2-q06
-2.1.2,62,Compare the output obtained with the output wanted to spot an error.,core,yes,f2-2.1.2-q01 f2-2.1.2-q07
-2.1.2,62,Fix a logic error by correcting the loop condition.,core,yes,f2-2.1.2-q01 f2-2.1.2-q05
-2.1.2,63,"After fixing the pseudocode, compare it with the flowchart and fix that too.",core,no,
-2.1.2,63,Repeat the desk check after a repair to confirm it.,core,no,
+2.1.2,62,Compare the output obtained with the output wanted to spot an error.,core,yes,f2-2.1.2-q01 f2-2.1.2-q07 f2-2.1-q13
+2.1.2,62,Fix a logic error by correcting the loop condition.,core,yes,f2-2.1.2-q01 f2-2.1.2-q05 f2-2.1-q13 f2-2.1-q18
+2.1.2,63,"After fixing the pseudocode, compare it with the flowchart and fix that too.",core,yes,f2-2.1-q13
+2.1.2,63,Repeat the desk check after a repair to confirm it.,core,yes,f2-2.1.2-q16
 2.1.3,65,"A complex problem is broken into smaller, simpler problems.",core,yes,f2-2.1.3-q05
-2.1.3,65,Every solution starts with a plan; that plan is the algorithm.,core,no,
-2.1.3,65,Nested selection and repetition can be combined to solve one problem.,core,yes,f2-2.1.3-q02 f2-2.1.3-q03 f2-2.1.3-q04 f2-2.1.3-q06 f2-2.1.3-q07 f2-2.1.3-q08 f2-2.1.3-q09 f2-2.1-q01
+2.1.3,65,Every solution starts with a plan; that plan is the algorithm.,core,yes,f2-2.1.3-q11
+2.1.3,65,Nested selection and repetition can be combined to solve one problem.,core,yes,f2-2.1.3-q02 f2-2.1.3-q03 f2-2.1.3-q04 f2-2.1.3-q06 f2-2.1.3-q07 f2-2.1.3-q08 f2-2.1.3-q09 f2-2.1-q01 f2-2.1.3-q14 f2-2.1.3-q16 f2-2.1-q16
 2.1.3,65,"Investigation step: decide the input, the processes and the output.",core,yes,f2-2.1.3-q05
-2.1.3,65,"Identify the input of a given problem, such as the capati ingredients.",core,no,
-2.1.3,66,"Identify the output of a given problem, such as the capati.",core,no,
+2.1.3,65,"Identify the input of a given problem, such as the capati ingredients.",core,yes,f2-2.1.3-q12
+2.1.3,66,"Identify the output of a given problem, such as the capati.",core,yes,f2-2.1.3-q13
 2.1.3,66,Step 2 is to draft the algorithm and review it.,core,yes,f2-2.1.3-q05
 2.1.3,66,"Step 3 is to refine the steps, then write pseudocode and draw the flowchart.",core,yes,f2-2.1.3-q05
 2.1.3,65,The capati machine keeps making capati while there is dough.,minor,yes,f2-2.1.3-q01
 2.1.3,66,Mixing repeats until the dough is smooth.,minor,no,
-2.1.3,66,"If there are not enough capati, the whole process starts again.",minor,no,
+2.1.3,66,"If there are not enough capati, the whole process starts again.",minor,yes,f2-2.1.3-q15
 2.1.3,65,Vasconcelos: five steps in a problem solving strategy.,minor,no,
 2.1.3,70,An algorithm is represented in two forms: pseudocode and flowchart (concept map).,minor,no,
-3.1.1,77,"A data type is set at declaration, so the program knows the variable's use and stores it efficiently.",core,no,
+3.1.1,77,"A data type is set at declaration, so the program knows the variable's use and stores it efficiently.",core,yes,f2-3.1.1-q16
 3.1.1,77,"The five data types are integer, double, boolean, char and string.",core,yes,f2-3.1.1-q01 f2-3.1.1-q02
 3.1.1,77,"Data types fall into three classes: number, text and logic value.",core,yes,f2-3.1.1-q02
 3.1.1,77,An integer is a whole number with no fraction or decimal point.,core,yes,f2-3.1.1-q01 f2-3.1.1-q05 f2-3.1-b01
@@ -215,201 +215,201 @@
 3.1.1,78,The int function makes sure a variable always holds an integer.,core,yes,f2-3.1.1-q03 f2-3.1.3-i-q03 f2-3.1.4-q11 f2-3.1.5-q06
 3.1.1,79,A double is a number with a decimal point.,core,yes,f2-3.1.1-q01 f2-3.1.1-q05 f2-3.1.1-q10
 3.1.1,79,Double gives more accurate results for money and complex maths.,core,yes,f2-3.1.1-q10
-3.1.1,79,Python has no double; it uses float for decimal numbers.,core,no,
-3.1.1,79,A double uses 64 bits of memory and a float uses 32 bits.,core,no,
-3.1.1,79,"The bits of a double or float are split into sign, before and after the decimal point.",minor,no,
+3.1.1,79,Python has no double; it uses float for decimal numbers.,core,yes,f2-3.1.1-q11
+3.1.1,79,A double uses 64 bits of memory and a float uses 32 bits.,core,yes,f2-3.1.1-q11
+3.1.1,79,"The bits of a double or float are split into sign, before and after the decimal point.",minor,yes,f2-3.1.1-q11
 3.1.1,80,float is the Python syntax for declaring a decimal number.,core,yes,f2-3.1.1-q03 f2-3.1.1-q05 f2-3.1.1-q07 f2-3.1.3-i-q04 f2-3.1-b01
-3.1.1,80,Adding two float values gives a float.,minor,no,
-3.1.1,80,round() rounds a float to the number of decimal places wanted.,core,yes,f2-3.1.1-q03 f2-3.1.5-q09 f2-3.1.5-q04
+3.1.1,80,Adding two float values gives a float.,minor,yes,f2-3.1.5-q15
+3.1.1,80,round() rounds a float to the number of decimal places wanted.,core,yes,f2-3.1.1-q03 f2-3.1.5-q09 f2-3.1.5-q04 f2-3.1.3-i-q17
 3.1.1,81,Char is the data type for one character.,core,yes,f2-3.1.1-q02 f2-3.1.1-q04
 3.1.1,81,"Characters are letters, digits and symbols, based on the ASCII code.",core,yes,f2-3.1.1-q04
-3.1.1,81,"C, C++, C# and Java have char; Python does not and uses string instead.",core,no,
+3.1.1,81,"C, C++, C# and Java have char; Python does not and uses string instead.",core,yes,f2-3.1.1-q12
 3.1.1,81,ASCII uses 7 bits for one character.,minor,no,
 3.1.1,82,A string is a sequence of characters.,core,yes,f2-3.1.1-q01 f2-3.1.1-q02
 3.1.1,82,str is the syntax for declaring a string.,core,yes,f2-3.1.1-q03 f2-3.1.1-q05
 3.1.1,82,String values go inside single or double quotation marks.,core,yes,f2-3.1.1-q01 f2-3.1.1-q05
 3.1.1,82,Quotation marks show where a string starts and ends.,core,yes,f2-3.1.4-q07
-3.1.1,82,A string can be used as a variable or as a constant.,minor,no,
-3.1.1,83,The [ ] or [ : ] sign gets one or more characters from a string.,core,no,
-3.1.1,83,The number inside [ ] is the index number; index 4 is the fifth character.,core,no,
+3.1.1,82,A string can be used as a variable or as a constant.,minor,yes,f2-3.1.2-q19
+3.1.1,83,The [ ] or [ : ] sign gets one or more characters from a string.,core,yes,f2-3.1.1-q13
+3.1.1,83,The number inside [ ] is the index number; index 4 is the fifth character.,core,yes,f2-3.1.1-q13 f2-3.1-b12
 3.1.1,84,A space in a string counts as one character.,core,yes,f2-3.1.1-q06 f2-3.1-b05
-3.1.1,83,len() counts the characters in a string.,core,no,
+3.1.1,83,len() counts the characters in a string.,core,yes,f2-3.1.1-q15 f2-3.1-b15
 3.1.1,84,The + sign joins two strings with no space.,core,yes,f2-3.1.3-i-q05 f2-3.2-b11
 3.1.1,84,The comma joins two strings with one space.,core,yes,f2-3.1.3-i-q09
 3.1.1,84,The * sign repeats a string a given number of times.,core,yes,f2-3.1-b11
 3.1.1,85,join() puts a given character between every character of a string.,core,yes,f2-3.1.1-q03 f2-3.1.1-q09
 3.1.1,85,"Boolean is named after George Boole, a British mathematician who built a logic system.",minor,no,
 3.1.1,85,"Boolean has only two values, true and false, also called logic values.",core,yes,f2-3.1.1-q01 f2-3.1.1-q08
-3.1.1,85,0 stands for false and 1 stands for true.,core,no,
+3.1.1,85,0 stands for false and 1 stands for true.,core,yes,f2-3.1.1-q14
 3.1.1,85,Python shows boolean values as True and False.,core,yes,f2-3.1.1-q08
 3.1.1,85,Boolean statements are also used in electronic devices such as sensors.,minor,no,
-3.1.1,86,A boolean expression is a comparison used as the condition in selection and repetition.,core,no,
+3.1.1,86,A boolean expression is a comparison used as the condition in selection and repetition.,core,yes,f2-3.1-b12
 3.1.1,86,"In Scratch, a hexagon block is used as the condition.",minor,no,
-3.1.1,87,"Python can check a range in one expression, such as 1 < x < 3.",minor,no,
+3.1.1,87,"Python can check a range in one expression, such as 1 < x < 3.",minor,yes,f2-3.1.1-q14
 3.1.1,88,An integer can be used as a counter in a control structure.,minor,no,
 3.1.2,77,A variable must be declared before it is used.,minor,yes,f2-3.2.1-i-q07
 3.1.2,90,A variable is memory storage used by a program.,core,yes,f2-3.1.2-q04
-3.1.2,90,A variable stands for data that the program needs to use many times.,core,no,
+3.1.2,90,A variable stands for data that the program needs to use many times.,core,yes,f2-3.1.2-q13
 3.1.2,90,The label given to a variable is called its identifier (pengecam).,core,yes,f2-3.1.2-q04 f2-3.1.2-q07
 3.1.2,90,An identifier needs a suitable name so it is easy to refer to later.,core,yes,f2-3.1.2-q06
 3.1.2,90,The identifier of a variable can be changed when needed.,minor,no,
-3.1.2,90,Declaring a variable reserves memory according to its data type.,core,no,
-3.1.2,90,The interpreter sets the place and size of the memory for a variable.,core,no,
-3.1.2,90,Hard-to-guess variable names are sometimes used so hackers cannot read the code easily.,minor,no,
+3.1.2,90,Declaring a variable reserves memory according to its data type.,core,yes,f2-3.1.2-q14
+3.1.2,90,The interpreter sets the place and size of the memory for a variable.,core,yes,f2-3.1.2-q15
+3.1.2,90,Hard-to-guess variable names are sometimes used so hackers cannot read the code easily.,minor,yes,f2-3.1.2-q20
 3.1.2,91,In Python a variable is declared automatically when it is given a value.,core,yes,f2-3.1.2-q04
-3.1.2,91,The = sign gives a value to a variable.,core,yes,f2-3.1.2-q04 f2-3.1.2-q11 f2-3.1.3-ii-q11
+3.1.2,91,The = sign gives a value to a variable.,core,yes,f2-3.1.2-q04 f2-3.1.2-q11 f2-3.1.3-ii-q11 f2-3.1.2-q17 f2-3.2.2-q17
 3.1.2,91,"A declaration has three parts: identifier, data type and stored value.",core,yes,f2-3.1.2-q07
 3.1.2,91,A variable name may contain only letters and digits.,core,yes,f2-3.1.2-q01 f2-3.1.2-q06 f2-3.1-b09
 3.1.2,91,A variable name should describe the value it holds.,core,yes,f2-3.1.2-q06
 3.1.2,91,A variable name cannot start with a number.,core,yes,f2-3.1.2-q01 f2-3.1.2-q03 f2-3.1.2-q06 f2-3.1-b09
 3.1.2,91,A variable name cannot contain a space.,core,yes,f2-3.1.2-q01 f2-3.1.2-q03 f2-3.1.2-q10 f2-3.1-b04 f2-3.1-b09
 3.1.2,91,"A constant also stores a value in memory, like a variable.",core,yes,f2-3.1.2-q08
-3.1.2,91,The value of a constant does not change while the program runs.,core,yes,f2-3.1.2-q02 f2-3.1.2-q08 f2-3.1.2-q12
+3.1.2,91,The value of a constant does not change while the program runs.,core,yes,f2-3.1.2-q02 f2-3.1.2-q08 f2-3.1.2-q12 f2-3.1.2-q16 f2-3.1.2-q19 f2-3.2.3-q14
 3.1.2,91,"Constants are used in maths, for example Pi in the area of a circle.",core,yes,f2-3.1.2-q02 f2-3.1.2-q12 f2-3.1-b02
-3.1.2,92,The value of a variable can change.,core,yes,f2-3.1.2-q04 f2-3.1.2-q05 f2-3.1.2-q08 f2-3.1.2-q09
-3.1.2,92,"The programmer must remember the label and value of a variable, but not of a constant.",core,no,
-3.1.2,92,A constant has a standard value; a variable does not.,core,no,
-3.1.2,92,Many constants are kept in a support library and can be used once it is turned on.,minor,no,
+3.1.2,92,The value of a variable can change.,core,yes,f2-3.1.2-q04 f2-3.1.2-q05 f2-3.1.2-q08 f2-3.1.2-q09 f2-3.1.2-q17 f2-3.1.2-q19 f2-3.2.3-q14
+3.1.2,92,"The programmer must remember the label and value of a variable, but not of a constant.",core,yes,f2-3.1.2-q16
+3.1.2,92,A constant has a standard value; a variable does not.,core,yes,f2-3.1.2-q16
+3.1.2,92,Many constants are kept in a support library and can be used once it is turned on.,minor,yes,f2-3.1.2-q18
 3.1.2,92,Example: area of a circle = Pi x radius squared.,minor,yes,f2-3.1.5-q04 f2-3.1-b02 f2-3.2.1-i-q01
 3.1.3(i),95,Input and output functions are the interactive method used in human computer interaction (IMK).,core,yes,f2-3.1.3-i-q07
 3.1.3(i),95,IMK is about how people communicate with computers.,core,yes,f2-3.1.3-i-q07
-3.1.3(i),95,"Computer factors in IMK: graphics, operating system, programming language, development environment.",core,no,
-3.1.3(i),95,"Human factors in IMK: communication theory, language, social science, psychology and feelings.",core,no,
-3.1.3(i),95,"The interface medium covers screen layout, colour, data entry and user-friendly graphics.",core,no,
-3.1.3(i),95,An input function gets data from the user.,core,yes,f2-3.1.3-i-q01
+3.1.3(i),95,"Computer factors in IMK: graphics, operating system, programming language, development environment.",core,yes,f2-3.1.3-i-q12
+3.1.3(i),95,"Human factors in IMK: communication theory, language, social science, psychology and feelings.",core,yes,f2-3.1.3-i-q13
+3.1.3(i),95,"The interface medium covers screen layout, colour, data entry and user-friendly graphics.",core,yes,f2-3.1.3-i-q14
+3.1.3(i),95,An input function gets data from the user.,core,yes,f2-3.1.3-i-q01 f2-3.1.3-i-q17
 3.1.3(i),95,The keyboard is important for entering data.,minor,no,
-3.1.3(i),96,"Input syntax differs by language: cin (C++), scanf (C), System.in (Java), input (Python).",core,no,
+3.1.3(i),96,"Input syntax differs by language: cin (C++), scanf (C), System.in (Java), input (Python).",core,yes,f2-3.1.3-i-q15
 3.1.3(i),96,"In Python, input() makes the program wait for the user.",core,yes,f2-3.1.3-i-q01
-3.1.3(i),96,An output function shows information on the screen.,core,yes,f2-3.1.3-i-q02
+3.1.3(i),96,An output function shows information on the screen.,core,yes,f2-3.1.3-i-q02 f2-3.1.3-i-q17
 3.1.3(i),96,The monitor is the common output device.,minor,no,
 3.1.3(i),97,"Output syntax differs by language: cout (C++), printf (C), System.out (Java), print (Python).",core,yes,f2-3.1.4-q02
-3.1.3(i),97,"In Python, print() shows the text inside the quotation marks.",core,yes,f2-3.1.3-i-q02 f2-3.1.3-i-q06
-3.1.3(i),97,No quotation marks are needed to print the value of a variable.,core,yes,f2-3.1.3-i-q06 f2-3.1.3-i-q09
-3.1.3(i),168,"Input can come from keyboard, mouse, database, touch screen, movement or the Internet.",minor,no,
-3.1.3(ii),98,A comparison operator compares the value on its left with the value on its right.,core,yes,f2-3.1.3-ii-q01 f2-3.1.3-ii-q02 f2-3.1.3-ii-q07
+3.1.3(i),97,"In Python, print() shows the text inside the quotation marks.",core,yes,f2-3.1.3-i-q02 f2-3.1.3-i-q06 f2-3.1.3-i-q16
+3.1.3(i),97,No quotation marks are needed to print the value of a variable.,core,yes,f2-3.1.3-i-q06 f2-3.1.3-i-q09 f2-3.1.3-i-q16
+3.1.3(i),168,"Input can come from keyboard, mouse, database, touch screen, movement or the Internet.",minor,yes,f2-3.1.3-i-q18
+3.1.3(ii),98,A comparison operator compares the value on its left with the value on its right.,core,yes,f2-3.1.3-ii-q01 f2-3.1.3-ii-q02 f2-3.1.3-ii-q07 f2-3.1.3-ii-q20
 3.1.3(ii),98,"The result of a comparison is a logic value, true or false.",core,yes,f2-3.1.3-ii-q09 f2-3.1.5-q07 f2-3.1-b01
 3.1.3(ii),98,Comparison operators form the conditions in selection and repetition.,core,yes,f2-3.1.3-ii-q11 f2-3.1.3-ii-q12
 3.1.3(ii),98,Comparison operators are also called pengendali perhubungan (relational operators).,core,yes,f2-3.1.3-ii-q08
-3.1.3(ii),98,There are six comparison operators.,core,no,
-3.1.3(ii),98,== is true when two operands are equal.,core,yes,f2-3.1.3-ii-q01 f2-3.1.3-ii-q06 f2-3.1.3-ii-q10 f2-3.1.3-ii-q11 f2-3.1.3-iii-q10
+3.1.3(ii),98,There are six comparison operators.,core,yes,f2-3.1.3-ii-q13
+3.1.3(ii),98,== is true when two operands are equal.,core,yes,f2-3.1.3-ii-q01 f2-3.1.3-ii-q06 f2-3.1.3-ii-q10 f2-3.1.3-ii-q11 f2-3.1.3-iii-q10 f2-3.1.3-ii-q19 f2-3.2.2-q17
 3.1.3(ii),98,!= is true when two operands are not equal.,core,yes,f2-3.1.3-ii-q02
-3.1.3(ii),98,> is true when the left operand is larger.,core,yes,f2-3.1.3-ii-q07
-3.1.3(ii),98,< is true when the left operand is smaller.,core,yes,f2-3.1.3-ii-q04
-3.1.3(ii),98,>= is true when the left operand is larger or equal.,core,yes,f2-3.1.3-ii-q03
-3.1.3(ii),98,<= is true when the left operand is smaller or equal.,core,yes,f2-3.1.3-ii-q05 f2-3.1.3-ii-q12
-3.1.3(ii),98,"!= can also be written <>, but this is used less now.",minor,no,
+3.1.3(ii),98,> is true when the left operand is larger.,core,yes,f2-3.1.3-ii-q07 f2-3.1.3-ii-q16
+3.1.3(ii),98,< is true when the left operand is smaller.,core,yes,f2-3.1.3-ii-q04 f2-3.1.3-ii-q15 f2-3.1.3-ii-q20 f2-3.1.5-q20 f2-3.2.1-ii-q20 f2-3.2.3-q18
+3.1.3(ii),98,>= is true when the left operand is larger or equal.,core,yes,f2-3.1.3-ii-q03 f2-3.1.3-ii-q13 f2-3.1.3-ii-q18 f2-3.1.3-iii-q18 f2-3.2.1-ii-q20 f2-3.2-b15
+3.1.3(ii),98,<= is true when the left operand is smaller or equal.,core,yes,f2-3.1.3-ii-q05 f2-3.1.3-ii-q12 f2-3.1.3-ii-q13 f2-3.1.3-ii-q17 f2-3.1.3-iii-q18
+3.1.3(ii),98,"!= can also be written <>, but this is used less now.",minor,yes,f2-3.1.3-ii-q14
 3.1.3(iii),99,A logic operator is used in a short expression to get a boolean value.,core,yes,f2-3.1.3-iii-q04 f2-3.1.3-iii-q12 f2-3.1-b01
-3.1.3(iii),99,"The three logic operators are AND, OR and NOT.",core,no,
-3.1.3(iii),99,AND is true only when both operands are true.,core,yes,f2-3.1.3-iii-q01 f2-3.1.3-iii-q04 f2-3.1.3-iii-q06 f2-3.1.3-iii-q08 f2-3.1.3-iii-q10 f2-3.1-b07 f2-3.2.1-iii-q10
-3.1.3(iii),99,OR is true when one of the operands is true.,core,yes,f2-3.1.3-iii-q02 f2-3.1.3-iii-q05 f2-3.1.3-iii-q09 f2-3.1.3-iii-q11
-3.1.3(iii),99,NOT reverses the logic state of the operand.,core,yes,f2-3.1.3-iii-q03 f2-3.1.3-iii-q07 f2-3.1.3-iii-q12 f2-3.1-b07
+3.1.3(iii),99,"The three logic operators are AND, OR and NOT.",core,yes,f2-3.1.3-iii-q13
+3.1.3(iii),99,AND is true only when both operands are true.,core,yes,f2-3.1.3-iii-q01 f2-3.1.3-iii-q04 f2-3.1.3-iii-q06 f2-3.1.3-iii-q08 f2-3.1.3-iii-q10 f2-3.1-b07 f2-3.2.1-iii-q10 f2-3.1.3-iii-q16 f2-3.1.3-iii-q18 f2-3.1.3-iii-q20 f2-3.1-b14
+3.1.3(iii),99,OR is true when one of the operands is true.,core,yes,f2-3.1.3-iii-q02 f2-3.1.3-iii-q05 f2-3.1.3-iii-q09 f2-3.1.3-iii-q11 f2-3.1.3-iii-q15 f2-3.1.3-iii-q17 f2-3.1.3-iii-q19 f2-3.1-b14 f2-3.2.1-ii-q20
+3.1.3(iii),99,NOT reverses the logic state of the operand.,core,yes,f2-3.1.3-iii-q03 f2-3.1.3-iii-q07 f2-3.1.3-iii-q12 f2-3.1-b07 f2-3.1.3-iii-q14 f2-3.1.3-iii-q16 f2-3.1.3-iii-q19 f2-3.1.3-iii-q20
 3.1.3(iii),99,Logic operators help build conditions for selection and repetition.,core,yes,f2-3.1.3-iii-q10
 3.1.3(iii),100,"Example: a vending machine shows a different message for RM1, RM2 and RM5.",minor,yes,f2-3.2.1-ii-q04
-3.1.3(iii),100,% (modulus) gives the remainder of a division.,core,yes,f2-3.1.5-q01 f2-3.1.5-q05 f2-3.1.5-q07 f2-3.1.5-q12 f2-3.1-b06 f2-3.2.1-i-q05
-3.1.3(iii),100,** (exponent) raises the left operand to the power of the right one.,core,yes,f2-3.1.5-q03 f2-3.1.5-q04 f2-3.1.5-q11 f2-3.1-b08
-3.1.3(iii),100,// (floor division) gives the result of a division without the remainder.,core,yes,f2-3.1.5-q02 f2-3.1.5-q05 f2-3.1.5-q12 f2-3.1-b06 f2-3.2.1-i-q05 f2-3.2-b07
-3.1.4,102,An error is a mistake made while building a program or code segment.,core,no,
+3.1.3(iii),100,% (modulus) gives the remainder of a division.,core,yes,f2-3.1.5-q01 f2-3.1.5-q05 f2-3.1.5-q07 f2-3.1.5-q12 f2-3.1-b06 f2-3.2.1-i-q05 f2-3.1-b14 f2-3.2.3-q15
+3.1.3(iii),100,** (exponent) raises the left operand to the power of the right one.,core,yes,f2-3.1.5-q03 f2-3.1.5-q04 f2-3.1.5-q11 f2-3.1-b08 f2-3.1.5-q16
+3.1.3(iii),100,// (floor division) gives the result of a division without the remainder.,core,yes,f2-3.1.5-q02 f2-3.1.5-q05 f2-3.1.5-q12 f2-3.1-b06 f2-3.2.1-i-q05 f2-3.2-b07 f2-3.1.5-q17
+3.1.4,102,An error is a mistake made while building a program or code segment.,core,yes,f2-3.1-b12
 3.1.4,102,"There are three kinds of error: syntax, runtime and logic.",core,yes,f2-3.1.4-q08 f2-3.1-b10
 3.1.4,102,A syntax error comes from using the programming language wrongly.,core,yes,f2-3.1.4-q02 f2-3.1.4-q07
 3.1.4,102,"Using syntax from another language, such as printf in Python, is a syntax error.",core,yes,f2-3.1.4-q02
-3.1.4,102,A misspelt syntax word is a syntax error.,core,no,
+3.1.4,102,A misspelt syntax word is a syntax error.,core,yes,f2-3.1.4-q12 f2-3.1-b16
 3.1.4,102,"Missing or wrong symbols (colon, quotes, brackets) cause a syntax error.",core,yes,f2-3.1.4-q07 f2-3.2.2-q03 f2-3.2.2-q05
-3.1.4,102,Putting syntax in the wrong place is a syntax error.,core,no,
+3.1.4,102,Putting syntax in the wrong place is a syntax error.,core,yes,f2-3.1.4-q13
 3.1.4,102,Wrong indentation is a syntax error.,core,yes,f2-3.2.2-q07
 3.1.4,104,Two checking techniques: desk check and step through.,core,yes,f2-3.1.4-q10
-3.1.4,104,Step through means checking the code one line at a time.,core,no,
+3.1.4,104,Step through means checking the code one line at a time.,core,yes,f2-3.1.4-q18 f2-3.1-b17
 3.1.4,104,Example: a missing comma before round() in print() is a syntax error.,minor,yes,f2-3.1.4-q01
 3.1.4,106,A runtime error makes the program stop suddenly and shows an error message.,core,yes,f2-3.1.4-q08
 3.1.4,106,Dividing by zero causes a runtime error.,core,yes,f2-3.1.4-q03 f2-3.1.4-q08
 3.1.4,106,An operation on two variables of different data types causes a runtime error.,core,yes,f2-3.1.4-q04 f2-3.1.4-q11
 3.1.4,106,"Using a variable, function, module or object that is not defined causes a runtime error.",core,yes,f2-3.1.4-q05 f2-3.2.1-i-q07 f2-3.2-b03
-3.1.4,106,Reading a library value or object attribute that does not exist causes a runtime error.,core,no,
-3.1.4,106,Opening a file that does not exist causes a runtime error.,core,no,
+3.1.4,106,Reading a library value or object attribute that does not exist causes a runtime error.,core,yes,f2-3.1.4-q15
+3.1.4,106,Opening a file that does not exist causes a runtime error.,core,yes,f2-3.1.4-q14 f2-3.1-b16
 3.1.4,107,Example: float(peribadi = 13.50) is wrong; write peribadi = float(13.50).,minor,no,
 3.1.4,109,A logic error does not stop the program and shows no error message.,core,yes,f2-3.1.4-q09 f2-3.1-b10
 3.1.4,109,Logic errors usually come from carelessness.,minor,no,
-3.1.4,109,Calling the wrong variable causes a logic error.,core,no,
-3.1.4,109,Using a whole or decimal number wrongly causes a logic error.,core,no,
-3.1.4,109,Using the wrong operator causes a logic error.,core,no,
-3.1.4,109,A mistake in a boolean expression causes a logic error.,core,yes,f2-3.2.2-q02
+3.1.4,109,Calling the wrong variable causes a logic error.,core,yes,f2-3.1.4-q16 f2-3.1-b16
+3.1.4,109,Using a whole or decimal number wrongly causes a logic error.,core,yes,f2-3.1-b13
+3.1.4,109,Using the wrong operator causes a logic error.,core,yes,f2-3.1.4-q17
+3.1.4,109,A mistake in a boolean expression causes a logic error.,core,yes,f2-3.2.2-q02 f2-3.2-b15
 3.1.4,109,Wrong spacing can cause a logic error.,core,yes,f2-3.2.2-q04 f2-3.2-b04
-3.1.4,110,Multiply and divide are done before add and subtract.,core,yes,f2-3.1.4-q06
+3.1.4,110,Multiply and divide are done before add and subtract.,core,yes,f2-3.1.4-q06 f2-3.1.5-q18 f2-3.1.5-q19 f2-3.1-b18
 3.1.4,111,Brackets make the computer do that part first.,core,yes,f2-3.1.4-q06
-3.1.4,113,A desk check tests the code with a set of sample data.,core,no,
+3.1.4,113,A desk check tests the code with a set of sample data.,core,yes,f2-3.1-b18
 3.1.5,115,Most applications combine several data types.,core,yes,f2-3.1.5-q10
 3.1.5,115,"Racing game: integer for winner position, double or float for time, variable for player name.",minor,yes,f2-3.1.5-q10
-3.1.5,115,"Fashion simulation: double or float for body size, constant for accessory size, variable for clothes name.",minor,no,
+3.1.5,115,"Fashion simulation: double or float for body size, constant for accessory size, variable for clothes name.",minor,yes,f2-3.1.5-q14
 3.1.5,115,"E-mail: integer for age, variable for name.",minor,no,
-3.1.5,116,"Solve in steps: state the problem, draw the flow chart, then write the code in Scratch or Python.",core,no,
-3.1.5,116,Example: comparing each body measurement with its limit gives a boolean value.,minor,no,
-3.2.1(i),121,"The four control structures are sequence, selection, nested and repetition.",core,no,
-3.2.1(i),122,Sequence runs instructions line by line in one flow from top to bottom.,core,yes,f2-3.2.1-i-q06 f2-3.2.1-i-q07 f2-3.2.1-i-q08 f2-3.2.1-i-q10
+3.1.5,116,"Solve in steps: state the problem, draw the flow chart, then write the code in Scratch or Python.",core,yes,f2-3.1.5-q13
+3.1.5,116,Example: comparing each body measurement with its limit gives a boolean value.,minor,yes,f2-3.1.5-q20
+3.2.1(i),121,"The four control structures are sequence, selection, nested and repetition.",core,yes,f2-3.2.1-i-q12
+3.2.1(i),122,Sequence runs instructions line by line in one flow from top to bottom.,core,yes,f2-3.2.1-i-q06 f2-3.2.1-i-q07 f2-3.2.1-i-q08 f2-3.2.1-i-q10 f2-3.2.1-i-q16 f2-3.2-b12
 3.2.1(i),122,Sequence is linear: every statement runs in the order that was set.,core,yes,f2-3.2.1-i-q01 f2-3.2.1-i-q02 f2-3.2.1-i-q03 f2-3.2.1-i-q04 f2-3.2.1-i-q05 f2-3.1.3-i-q10 f2-3.1.3-i-q11
 3.2.1(i),122,Sequence is used to solve simple problems.,core,yes,f2-3.2.1-i-q09
-3.2.1(i),122,Code structure is a programming paradigm and a model that explains the program.,core,no,
-3.2.1(i),122,"Its aims: give explanation, raise quality and save development time.",core,no,
+3.2.1(i),122,Code structure is a programming paradigm and a model that explains the program.,core,yes,f2-3.2.1-i-q14
+3.2.1(i),122,"Its aims: give explanation, raise quality and save development time.",core,yes,f2-3.2.1-i-q13
 3.2.1(i),122,Block structure is one of the mechanisms in code structure.,minor,no,
 3.2.1(i),122,Code is written to make the computer solve problems and help users.,minor,no,
-3.2.1(i),124,"A problem statement identifies the input, process and output.",core,no,
-3.2.1(i),124,"Five steps: problem statement, algorithm, flow chart, coding, output.",core,no,
+3.2.1(i),124,"A problem statement identifies the input, process and output.",core,yes,f2-3.2.1-i-q15
+3.2.1(i),124,"Five steps: problem statement, algorithm, flow chart, coding, output.",core,yes,f2-3.2.1-i-q11
 3.2.1(i),123,"Example: average of two monthly tests by input, process and output.",minor,yes,f2-3.2.1-i-q03
 3.2.1(i),124,Example: area of a triangle = half x base x height.,minor,no,
 3.2.1(ii),127,Selection acts on conditions and makes programs more user-friendly.,core,yes,f2-3.2.1-ii-q03 f2-3.2.1-ii-q11
-3.2.1(ii),127,An interactive program checks conditions and acts on the user's choice.,core,yes,f2-3.2.1-ii-q04
+3.2.1(ii),127,An interactive program checks conditions and acts on the user's choice.,core,yes,f2-3.2.1-ii-q04 f2-3.2.1-ii-q16
 3.2.1(ii),127,"One condition leads to one decision through one, two or many branches.",core,yes,f2-3.2.1-ii-q12
-3.2.1(ii),127,Single selection uses if and has one branch.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q03 f2-3.2.1-ii-q11
-3.2.1(ii),127,Two-way selection (dwipilihan) uses if-else and has two branches.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q05
-3.2.1(ii),127,Multiple selection (pelbagai pilihan) uses if-elif-else and has more branches.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q01 f2-3.2.1-ii-q02 f2-3.2.1-ii-q04 f2-3.2.1-ii-q07
-3.2.1(ii),128,"Example: suggested daily calories by gender and age, checked from the oldest age down.",minor,no,
-3.2.1(iii),136,Nested selection is one selection structure inside another.,core,yes,f2-3.2.1-iii-q06
+3.2.1(ii),127,Single selection uses if and has one branch.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q03 f2-3.2.1-ii-q11 f2-3.2.1-ii-q19 f2-3.2.3-q16 f2-3.2.3-q18 f2-3.2-b14
+3.2.1(ii),127,Two-way selection (dwipilihan) uses if-else and has two branches.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q05 f2-3.2.1-ii-q15 f2-3.2.1-ii-q18 f2-3.2.3-q15 f2-3.2-b18
+3.2.1(ii),127,Multiple selection (pelbagai pilihan) uses if-elif-else and has more branches.,core,yes,f2-3.2.1-ii-q08 f2-3.2.1-ii-q01 f2-3.2.1-ii-q02 f2-3.2.1-ii-q04 f2-3.2.1-ii-q07 f2-3.2.1-ii-q13 f2-3.2.1-ii-q14 f2-3.2.1-ii-q17
+3.2.1(ii),128,"Example: suggested daily calories by gender and age, checked from the oldest age down.",minor,yes,f2-3.2.1-ii-q13
+3.2.1(iii),136,Nested selection is one selection structure inside another.,core,yes,f2-3.2.1-iii-q06 f2-3.2.1-iii-q16 f2-3.2-b12
 3.2.1(iii),136,"Example: comparing a and b gives larger, smaller or equal.",minor,yes,f2-3.2.1-iii-q01 f2-3.2-b06
-3.2.1(iii),137,One branch of the first condition holds a second condition with two more branches.,core,yes,f2-3.2.1-iii-q02 f2-3.2.1-iii-q03 f2-3.2.1-iii-q04 f2-3.2.1-iii-q07 f2-3.2.1-iii-q08 f2-3.2.1-iii-q10
-3.2.1(iii),137,A branch of the second condition can hold yet another condition.,core,no,
-3.2.1(iii),137,The layered shape gives nested selection its name.,minor,no,
-3.2.1(iii),137,"Example: a number is even when number % 2 is zero, otherwise odd.",minor,yes,f2-3.1.5-q08 f2-3.2.1-ii-q05 f2-3.2.1-iii-q05
+3.2.1(iii),137,One branch of the first condition holds a second condition with two more branches.,core,yes,f2-3.2.1-iii-q02 f2-3.2.1-iii-q03 f2-3.2.1-iii-q04 f2-3.2.1-iii-q07 f2-3.2.1-iii-q08 f2-3.2.1-iii-q10 f2-3.2.1-iii-q12 f2-3.2.1-iii-q14 f2-3.2.1-iii-q15 f2-3.2.1-iii-q16 f2-3.2-b16
+3.2.1(iii),137,A branch of the second condition can hold yet another condition.,core,yes,f2-3.2.1-iii-q11
+3.2.1(iii),137,The layered shape gives nested selection its name.,minor,yes,f2-3.2.1-iii-q13
+3.2.1(iii),137,"Example: a number is even when number % 2 is zero, otherwise odd.",minor,yes,f2-3.1.5-q08 f2-3.2.1-ii-q05 f2-3.2.1-iii-q05 f2-3.2-b17
 3.2.1(iii),142,A leap year has 29 days in February and comes every four years.,minor,no,
-3.2.1(iv),143,Repetition makes the computer carry out steps again and again.,core,yes,f2-3.2.1-iv-q06
-3.2.1(iv),143,Repetition keeps code short and saves space.,core,no,
-3.2.1(iv),143,Code with loops is easier to improve than code without loops.,core,no,
+3.2.1(iv),143,Repetition makes the computer carry out steps again and again.,core,yes,f2-3.2.1-iv-q06 f2-3.2-b12
+3.2.1(iv),143,Repetition keeps code short and saves space.,core,yes,f2-3.2.1-iv-q17
+3.2.1(iv),143,Code with loops is easier to improve than code without loops.,core,yes,f2-3.2.1-iv-q18
 3.2.1(iv),143,A variable acts as the counter in a loop.,core,yes,f2-3.2.1-iv-q06 f2-3.2.2-q04 f2-3.2.2-q10
-3.2.1(iv),143,Loops can do maths such as adding lists of numbers or finding an average.,minor,yes,f2-3.2.1-iv-q05 f2-3.2-b05
-3.2.1(iv),143,A loop (gelung) is the code with the condition and the steps to repeat.,core,no,
+3.2.1(iv),143,Loops can do maths such as adding lists of numbers or finding an average.,minor,yes,f2-3.2.1-iv-q05 f2-3.2-b05 f2-3.2.2-q16
+3.2.1(iv),143,A loop (gelung) is the code with the condition and the steps to repeat.,core,yes,f2-3.2.1-iv-q13
 3.2.1(iv),143,One round of a loop is called an iteration (lelaran).,core,yes,f2-3.2.1-iv-q09
 3.2.1(iv),143,The two common repetition structures are UNTUK (for) and SELAGI (while).,core,yes,f2-3.2.1-iv-q08
-3.2.1(iv),143,A for loop is used when the number of iterations is known.,core,yes,f2-3.2.1-iv-q08
-3.2.1(iv),143,A while loop is controlled by a condition and the number of iterations is not known.,core,yes,f2-3.2.1-iv-q08 f2-3.2-b10
+3.2.1(iv),143,A for loop is used when the number of iterations is known.,core,yes,f2-3.2.1-iv-q08 f2-3.2-b13 f2-3.2-b18
+3.2.1(iv),143,A while loop is controlled by a condition and the number of iterations is not known.,core,yes,f2-3.2.1-iv-q08 f2-3.2-b10 f2-3.2-b13
 3.2.1(iv),143,for and while are pretest loops: the condition is tested before each iteration.,core,yes,f2-3.2.1-iv-q12
 3.2.1(iv),145,Python form: for loop variable in [list]: then the statement.,core,yes,f2-3.2.1-iv-q05
-3.2.1(iv),145,The loop variable is made automatically and need not be declared first.,core,no,
-3.2.1(iv),145,"A for loop goes from the first value in the data to the last, then stops.",core,yes,f2-3.2.1-iv-q05 f2-3.2.3-q04 f2-3.2.3-q06
-3.2.1(iv),146,range() sets how many times a for loop repeats.,core,yes,f2-3.2.1-iv-q10 f2-3.2.3-q02 f2-3.2.2-q06
-3.2.1(iv),146,The numbers used in range() are called parameters.,core,no,
-3.2.1(iv),146,"range() parameters must be integers, positive or negative.",core,no,
+3.2.1(iv),145,The loop variable is made automatically and need not be declared first.,core,yes,f2-3.2.1-iv-q16
+3.2.1(iv),145,"A for loop goes from the first value in the data to the last, then stops.",core,yes,f2-3.2.1-iv-q05 f2-3.2.3-q04 f2-3.2.3-q06 f2-3.2.1-iv-q19 f2-3.2.3-q16 f2-3.2-b14 f2-3.2-b16
+3.2.1(iv),146,range() sets how many times a for loop repeats.,core,yes,f2-3.2.1-iv-q10 f2-3.2.3-q02 f2-3.2.2-q06 f2-3.2.3-q17
+3.2.1(iv),146,The numbers used in range() are called parameters.,core,yes,f2-3.2.1-iv-q14
+3.2.1(iv),146,"range() parameters must be integers, positive or negative.",core,yes,f2-3.2.1-iv-q15
 3.2.1(iv),146,"range() can be written in three ways, with one, two or three parameters.",core,yes,f2-3.2.1-iv-q01 f2-3.2.1-iv-q02 f2-3.2.1-iv-q03 f2-3.2.1-iv-q04 f2-3.2-b05 f2-3.2-b09 f2-3.2.3-q03
 3.2.1(iv),147,"Python form: while condition: then the statement, similar to if.",core,yes,f2-3.2.1-iv-q06 f2-3.2.1-iv-q07
-3.2.1(iv),147,The boolean condition decides whether the loop stops or repeats.,core,yes,f2-3.2.1-iv-q06 f2-3.2.1-iv-q07 f2-3.2-b07 f2-3.2.3-q01
+3.2.1(iv),147,The boolean condition decides whether the loop stops or repeats.,core,yes,f2-3.2.1-iv-q06 f2-3.2.1-iv-q07 f2-3.2-b07 f2-3.2.3-q01 f2-3.2.1-iv-q20 f2-3.2.3-q15 f2-3.2-b17
 3.2.1(iv),147,Repeated code must have the same indentation.,minor,yes,f2-3.2.1-ii-q10 f2-3.2.2-q04 f2-3.2-b04
-3.2.1(iv),147,In an infinite loop the steps repeat for ever.,core,yes,f2-3.2.2-q04
+3.2.1(iv),147,In an infinite loop the steps repeat for ever.,core,yes,f2-3.2.2-q04 f2-3.2.2-q15
 3.2.1(iv),147,Ctrl + C stops an infinite loop.,minor,yes,f2-3.2.1-iv-q11
-3.2.1(iv),148,An infinite loop can be corrected into a finite one.,minor,yes,f2-3.2.2-q10
-3.2.1(iv),144,Example: a while loop repeats the login until the id is right.,minor,yes,f2-3.2-b10
-3.2.2,149,Testing is part of developing software.,core,no,
+3.2.1(iv),148,An infinite loop can be corrected into a finite one.,minor,yes,f2-3.2.2-q10 f2-3.2.2-q15
+3.2.1(iv),144,Example: a while loop repeats the login until the id is right.,minor,yes,f2-3.2-b10 f2-3.2.3-q17
+3.2.2,149,Testing is part of developing software.,core,yes,f2-3.2.2-q12
 3.2.2,149,"Code must be tested every time lines are written, changed or deleted.",core,yes,f2-3.2.2-q11
 3.2.2,150,Errors often come from lack of experience and careless typing.,minor,no,
 3.2.2,150,Common error: forgetting the closing bracket with input().,minor,yes,f2-3.2.2-q05
 3.2.2,150,Common error: wrong indentation of else.,minor,yes,f2-3.2.2-q07
 3.2.2,150,An error in a program is called a bug (pepijat).,core,yes,f2-3.2.2-q08
 3.2.2,150,Finding and removing errors is called debugging (penyahpepijat).,core,yes,f2-3.2.2-q08
-3.2.2,153,"A desk check is done with paper and pencil, following sample values through the flow chart.",core,no,
+3.2.2,153,"A desk check is done with paper and pencil, following sample values through the flow chart.",core,yes,f2-3.2.2-q13
 3.2.2,153,Example: testing > 500 before > 800 gives the wrong commission.,minor,yes,f2-3.2.2-q02 f2-3.2-b01
-3.2.2,153,"Example: the commission must be divided by six people, not five.",minor,yes,f2-3.2.2-q09 f2-3.2-b08
+3.2.2,153,"Example: the commission must be divided by six people, not five.",minor,yes,f2-3.2.2-q09 f2-3.2-b08 f2-3.2.2-q18
 3.2.2,156,"Text cannot be changed to float; write float(input(...)), not input(float(...)).",core,yes,f2-3.2.2-q01 f2-3.1-b03 f2-3.1.3-i-q08 f2-3.1.3-i-q04
-3.2.2,156,A syntax error message appears with a red mark on the problem line.,core,no,
+3.2.2,156,A syntax error message appears with a red mark on the problem line.,core,yes,f2-3.2.2-q14
 3.2.2,156,else must end with a colon.,core,yes,f2-3.2.2-q03 f2-3.2.1-ii-q06
 3.2.3,159,Combining control structures gives a more dynamic and complex program.,core,yes,f2-3.2.3-q07 f2-3.2.3-q05 f2-3.2.3-q11 f2-3.2-b02
 3.2.3,159,The main aim of combining is a program with many functions that is fun to use.,core,yes,f2-3.2.3-q07
-3.2.3,159,A program with few functions is seen as stereotyped and users lose interest.,minor,no,
+3.2.3,159,A program with few functions is seen as stereotyped and users lose interest.,minor,yes,f2-3.2.3-q12
 3.2.3,159,"Real programs do things such as sorting, choosing and access control.",minor,no,
 3.2.3,160,"Example: the number guessing game combines while, selection and for.",minor,yes,f2-3.2.3-q08 f2-3.2.3-q01 f2-3.2.3-q02 f2-3.2.3-q10
 3.2.3,164,"Example: in the name guessing game, chances equal the number of letters.",minor,yes,f2-3.2.3-q09
-3.2.3,165,Use the # tag for documentation so team members can understand the program.,minor,no,
+3.2.3,165,Use the # tag for documentation so team members can understand the program.,minor,yes,f2-3.2.3-q13

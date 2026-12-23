@@ -494,7 +494,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun jejak navigasi **breadcrumbs** dari halaman paling umum (induk) ke halaman paling khusus bagi seorang murid yang sedang membuka nota *Subtopik 3.3 CSS*.",
+          "Susun jejak navigasi **breadcrumbs** dari halaman paling umum (induk) ke halaman paling khusus bagi seorang murid yang sedang membuka nota CSS.",
         steps: [
           { id: "s1", text: "Laman Utama" },
           { id: "s2", text: "Tingkatan 5" },

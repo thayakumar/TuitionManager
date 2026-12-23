@@ -1992,6 +1992,52 @@ aside nav a[aria-current="page"]::before,
   color: #0f2942;
 }
 
+/* One world per chapter theme. The plain stage above is the lagoon and the station map. */
+.quest-ocean-stage[data-theme] {
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  background-position: center top;
+}
+@media (max-width: 640px) {
+  .quest-ocean-stage[data-theme] {
+    background-size: 720px auto;
+  }
+}
+.quest-ocean-stage[data-theme="lagoon"] {
+  background-size: 100% 100%, cover, 100% 100%;
+  background-repeat: no-repeat;
+}
+.quest-ocean-stage[data-theme="meadow"] {
+  background-color: #5cb947;
+  background-image: url("/quest-map/bg-meadow.webp");
+}
+.quest-ocean-stage[data-theme="frost"] {
+  background-color: #a5d2ee;
+  background-image: url("/quest-map/bg-frost.webp");
+}
+.quest-ocean-stage[data-theme="candy"] {
+  background-color: #f59ac6;
+  background-image: url("/quest-map/bg-candy.webp");
+}
+.quest-ocean-stage[data-theme="desert"] {
+  background-color: #e8b468;
+  background-image: url("/quest-map/bg-desert.webp");
+}
+.quest-ocean-stage[data-theme="volcano"] {
+  background-color: #3d1a1b;
+  background-image: url("/quest-map/bg-volcano.webp");
+}
+.quest-ocean-stage[data-theme="meadow"] .quest-title-jungle,
+.quest-ocean-stage[data-theme="frost"] .quest-title-jungle,
+.quest-ocean-stage[data-theme="candy"] .quest-title-jungle,
+.quest-ocean-stage[data-theme="desert"] .quest-title-jungle {
+  color: #ffffff;
+}
+.quest-sprite {
+  pointer-events: none;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+}
+
 .quest-ocean-stage ::selection {
   background: #ffd43b;
   color: #4a1800;
@@ -2337,6 +2383,114 @@ aside nav a[aria-current="page"]::before,
     0 5px 0 #a34100,
     0 10px 18px rgba(120, 48, 0, 0.25),
     inset 0 2px 0 rgba(255, 255, 255, 0.65);
+}
+
+/* Every game has its own board. --g is the game colour, --g-deep its shade,
+   --g-soft a tint for panels. Text on --g-deep is always white. */
+[data-game] { --g: #9f3cff; --g-deep: #5b1aa8; --g-soft: #f5edff; --g-art: none; }
+[data-game="recall-blast"] { --g: #ffb703; --g-deep: #8a4300; --g-soft: #fff6d9; --g-art: radial-gradient(circle at 92% 8%, rgba(255, 183, 3, 0.32), transparent 34%); }
+[data-game="odd-one-out"] { --g: #e64980; --g-deep: #9c1c50; --g-soft: #fff0f6; --g-art: radial-gradient(circle at 50% 0, rgba(230, 73, 128, 0.16), transparent 46%); }
+[data-game="group-sort"] { --g: #f08c00; --g-deep: #8f4a00; --g-soft: #fff4e0; --g-art: repeating-linear-gradient(135deg, rgba(240, 140, 0, 0.07) 0 14px, transparent 14px 28px); }
+[data-game="match-up"] { --g: #15aabf; --g-deep: #0a5866; --g-soft: #e3fafc; --g-art: radial-gradient(circle at 0 50%, rgba(21, 170, 191, 0.18), transparent 30%), radial-gradient(circle at 100% 50%, rgba(21, 170, 191, 0.18), transparent 30%); }
+[data-game="bit-flipper"] { --g: #fab005; --g-deep: #3d3a14; --g-soft: #fff9db; --g-art: linear-gradient(rgba(61, 58, 20, 0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(61, 58, 20, 0.06) 1px, transparent 1px); }
+[data-game="conversion-sprint"] { --g: #fa5252; --g-deep: #96221d; --g-soft: #fff0ee; --g-art: repeating-linear-gradient(180deg, transparent 0 54px, rgba(250, 82, 82, 0.12) 54px 57px); }
+[data-game="rank-order"] { --g: #4c6ef5; --g-deep: #26398f; --g-soft: #edf1ff; --g-art: linear-gradient(160deg, rgba(76, 110, 245, 0.14), transparent 42%); }
+[data-game="parsons"] { --g: #7950f2; --g-deep: #43279c; --g-soft: #f3f0ff; --g-art: radial-gradient(rgba(121, 80, 242, 0.14) 1.6px, transparent 2px); }
+[data-game="trace-predict"] { --g: #40c057; --g-deep: #1d5e2b; --g-soft: #ebfbee; --g-art: linear-gradient(rgba(64, 192, 87, 0.13) 1px, transparent 1px); }
+[data-game="bug-hunt"] { --g: #82c91e; --g-deep: #2f4a0b; --g-soft: #f4fce3; --g-art: radial-gradient(circle at 100% 100%, rgba(130, 201, 30, 0.22), transparent 40%); }
+[data-game="code-complete"] { --g: #228be6; --g-deep: #124a7c; --g-soft: #e7f5ff; --g-art: linear-gradient(90deg, rgba(34, 139, 230, 0.12) 0 10px, transparent 10px); }
+[data-game="escape-room"] { --g: #c08a3e; --g-deep: #3b2412; --g-soft: #fbf0dc; --g-art: repeating-linear-gradient(0deg, rgba(59, 36, 18, 0.08) 0 2px, transparent 2px 38px), repeating-linear-gradient(90deg, rgba(59, 36, 18, 0.05) 0 2px, transparent 2px 76px); }
+
+.quest-game-strip {
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  background: var(--g-deep);
+  color: #ffffff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.quest-strip-track::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.85rem;
+  border-top: 3px dashed rgba(255, 255, 255, 0.45);
+}
+
+.quest-token {
+  position: relative;
+  height: 1.85rem;
+  border-radius: 9px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  background: color-mix(in srgb, var(--g-deep) 70%, #000000);
+  color: rgba(255, 255, 255, 0.82);
+}
+.quest-token[aria-current="step"] {
+  border-color: #ffffff;
+  box-shadow: 0 0 0 3px #ffd43b;
+  color: #ffffff;
+}
+.quest-token[data-state="right"] { background: #ffffff; border-color: #ffffff; color: #2b7a12; }
+.quest-token[data-state="part"] { background: #ffe08a; border-color: #ffe08a; color: #7a4300; }
+.quest-token[data-state="miss"] { background: #ffc9c9; border-color: #ffc9c9; color: #a51111; }
+
+.quest-game-board {
+  border-color: var(--g);
+  background:
+    var(--g-art),
+    #fffdf7;
+  box-shadow:
+    0 8px 0 var(--g-deep),
+    0 20px 36px rgba(0, 0, 0, 0.28),
+    inset 0 2px 0 rgba(255, 255, 255, 0.85);
+}
+[data-game="bit-flipper"] .quest-game-board { background-size: 26px 26px, 26px 26px, auto; }
+[data-game="parsons"] .quest-game-board { background-size: 20px 20px, auto; }
+[data-game="trace-predict"] .quest-game-board { background-size: 100% 30px, auto; }
+
+.quest-game-badge { background: var(--g-deep); color: #ffffff; }
+.quest-game-howto { border: 2px solid var(--g); background: var(--g-soft); color: #1f2937; }
+.quest-answer-input { border-color: var(--g-deep); }
+.quest-answer-input:focus-visible { outline-color: var(--g); }
+.quest-scratch { border-color: var(--g-deep); background: var(--g-soft); color: #1f2937; }
+
+/* Code always sits in an editor window. */
+.quest-editor {
+  position: relative;
+  border: 2px solid #0b1220;
+  background: #111a2e;
+  color: #cfeaff;
+}
+.quest-editor::before {
+  content: "";
+  position: absolute;
+  top: 0.8rem;
+  left: 1rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  background: #ff5f57;
+  box-shadow:
+    1rem 0 0 #febc2e,
+    2rem 0 0 #28c840;
+}
+
+/* Ordering: puzzle pieces for code, a staircase for ranking. */
+[data-game="parsons"] .quest-order-row,
+[data-game="code-complete"] .quest-order-row { border-left: 9px solid var(--g); }
+[data-game="parsons"] .quest-order-row:not(:last-child)::after,
+[data-game="code-complete"] .quest-order-row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  bottom: -9px;
+  left: 26px;
+  width: 26px;
+  height: 9px;
+  border-radius: 0 0 8px 8px;
+  background: var(--g);
+}
+[data-game="rank-order"] .quest-order-row { border-left: 9px solid var(--g); }
+@media (min-width: 640px) {
+  [data-game="rank-order"] .quest-order-row { margin-left: calc((var(--step, 0)) * 1.1rem); }
 }
 
 /* Gentle 3D Animations */

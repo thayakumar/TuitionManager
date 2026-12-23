@@ -1,7 +1,6 @@
 "use client";
 
 import { LoaderCircle, Lock } from "lucide-react";
-import type { ThemeId } from "@/lib/review/types";
 
 /** 3D Glossy bevelled star (earned = sunlit gold with specular facet; empty = carved pearl-stone socket). */
 export function Star3D({
@@ -259,44 +258,12 @@ export function TreasureChest3D({
   );
 }
 
-const STATION_ISLAND_ASSETS: Record<number, { src: string; alt: string }> = {
-  1: { src: "/quest-map/island-waterfall.webp", alt: "Pulau Air Terjun Tropika" },
-  2: { src: "/quest-map/island-volcano.webp", alt: "Pulau Gunung Berapi" },
-  3: { src: "/quest-map/island-skullcove.webp", alt: "Pulau Teluk Karang" },
-  4: { src: "/quest-map/island-lighthouse.webp", alt: "Pulau Rumah Api" },
-  5: { src: "/quest-map/island-hut.webp", alt: "Pulau Pondok Pantai" },
-  6: { src: "/quest-map/island-twinbay.webp", alt: "Pulau Lagun Kembar" },
-};
-
-const THEME_ISLAND_FALLBACK: Record<ThemeId, string> = {
-  meadow: "/quest-map/island-waterfall.webp",
-  lagoon: "/quest-map/island-skullcove.webp",
-  frost: "/quest-map/island-lighthouse.webp",
-  candy: "/quest-map/island-hut.webp",
-  desert: "/quest-map/island-twinbay.webp",
-  volcano: "/quest-map/island-volcano.webp",
-};
-
-/**
- * Real 3D Sculpted Tropical Island Sprite for Chapter Stations
- * (replaces flat SVG polygons with high-craft 3D archipelago renders).
- */
-export function IsometricIsland({
-  theme,
-  stationNumber,
-  locked,
-}: {
-  theme: ThemeId;
-  stationNumber?: number;
-  locked: boolean;
-}) {
-  const mapped = stationNumber ? STATION_ISLAND_ASSETS[stationNumber] : undefined;
-  const src = mapped?.src ?? THEME_ISLAND_FALLBACK[theme];
-
+/** Island picture for a chapter station. Every chapter theme has its own island. */
+export function IsometricIsland({ src, locked }: { src: string; locked: boolean }) {
   return (
     <div
       className={`relative flex h-44 w-52 shrink-0 select-none items-center justify-center sm:h-52 sm:w-60 ${
-        locked ? "grayscale-[0.55] opacity-85" : "quest-island-bob"
+        locked ? "" : "quest-island-bob"
       }`}
       aria-hidden="true"
     >
@@ -304,7 +271,9 @@ export function IsometricIsland({
         src={src}
         alt=""
         draggable={false}
-        className="h-full w-full object-contain drop-shadow-[0_14px_18px_rgba(6,52,94,0.34)] transition-transform duration-200 group-hover:scale-[1.04]"
+        className={`h-full w-full object-contain drop-shadow-[0_14px_18px_rgba(6,52,94,0.34)] transition-transform duration-200 group-hover:scale-[1.04] ${
+          locked ? "grayscale-[0.45]" : ""
+        }`}
       />
       {locked && (
         <span className="absolute inset-0 flex items-center justify-center">
@@ -371,7 +340,7 @@ export function QuestCompanion({
           : mood === "happy"
             ? "Tepat sekali! Pemikiran yang mantap!"
             : mood === "coach"
-              ? "Percubaan baik! Semak penerangan di bawah — anda pasti boleh."
+              ? "Percubaan baik! Semak penerangan di bawah. Anda pasti boleh!"
               : "Baca dengan teliti dan fikir langkah demi langkah!"}
       </span>
     </div>

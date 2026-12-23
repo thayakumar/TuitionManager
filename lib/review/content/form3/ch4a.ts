@@ -1459,7 +1459,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berdasarkan 8 rekod `MURID` yang sama (Contoh 4.7, Rajah 4.39 buku teks), berapakah bilangan rekod yang dipaparkan bagi `WHERE Jantina = \"PEREMPUAN\" AND Kaum = \"MELAYU\"`?",
+          "Merujuk Contoh 4.7 (Rajah 4.39 buku teks), diberi 8 rekod `MURID`:\n- SM101: PEREMPUAN, MELAYU\n- SM102: PEREMPUAN, MELAYU\n- SM103: LELAKI, MELAYU\n- SM104: LELAKI, CINA\n- SM105: LELAKI, INDIA\n- SM106: PEREMPUAN, CINA\n- SM107: LELAKI, MELAYU\n- SM108: PEREMPUAN, INDIA\n\nBerapakah bilangan rekod yang dipaparkan bagi `WHERE Jantina = \"PEREMPUAN\" AND Kaum = \"MELAYU\"`?",
         accept: ["2"],
         inputMode: "numeric",
         placeholder: "Taip bilangan rekod...",
@@ -1475,7 +1475,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Berdasarkan 8 rekod `MURID` di atas, berapakah bilangan rekod bagi pertanyaan:\n`SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Kaum = \"CINA\";`?",
+          "Diberi 8 rekod `MURID`:\n- SM101: PEREMPUAN, MELAYU\n- SM102: PEREMPUAN, MELAYU\n- SM103: LELAKI, MELAYU\n- SM104: LELAKI, CINA\n- SM105: LELAKI, INDIA\n- SM106: PEREMPUAN, CINA\n- SM107: LELAKI, MELAYU\n- SM108: PEREMPUAN, INDIA\n\nBerapakah bilangan rekod bagi pertanyaan:\n`SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Kaum = \"CINA\";`?",
         accept: ["1"],
         inputMode: "numeric",
         placeholder: "Taip bilangan rekod...",

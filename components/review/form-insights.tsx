@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { EnglishText } from "@/components/review/english-text";
 import { QuestText } from "@/components/review/quest-text";
 import type { FormInsights } from "@/lib/review/service";
 import type { FormLevel } from "@/lib/review/types";
@@ -53,6 +54,12 @@ export function FormInsightsPanel({ insights, forms }: { insights: FormInsights;
                   <td className="min-w-64 py-2 pr-3">
                     <QuestText text={q.prompt} />
                     <div className="mt-0.5 text-emerald-800">Answer: <QuestText text={q.solution} /></div>
+                    {q.english && (
+                      <EnglishText className="mt-1.5">
+                        <QuestText text={q.english.prompt} />
+                        <div>Answer: <QuestText text={q.english.solution} /></div>
+                      </EnglishText>
+                    )}
                   </td>
                   <td className="py-2 pr-3 tabular-nums">
                     <strong>{q.firstTryWrongPct}%</strong> of {q.students}

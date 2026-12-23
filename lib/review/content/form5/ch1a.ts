@@ -111,7 +111,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "os",
           },
         ],
-        explanation: "Teknologi Rangkaian merangkumi peralihan komputer stand alone kepada LAN, WAN dan Internet serta pertukaran alamat IPv4 kepada IPv6 bagi menyokong peranti IoT. Teknologi Storan merangkumi evolusi cakera keras 5 MB IBM (1956) sehingga storan awan serta penyimpanan data dalam cakera optik dan pemacu pena. Sistem Pengoperasian merangkumi platform Android, iOS dan BlackBerry pada peranti mudah alih serta sistem pengoperasian rangkaian (NOS) pada komputer pelayan. NOS tercipta hasil kemajuan rangkaian, tetapi ia tetap sejenis sistem pengoperasian.",
+        explanation: "Lihat apa yang berubah. Rangkaian ialah cara komputer bersambung dan beralamat, storan ialah tempat data disimpan, manakala sistem pengoperasian ialah perisian yang mengawal peranti.",
       },
       {
         id: "f5-1.1.1-q02",
@@ -161,7 +161,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-cybercrime-perspective",
           },
         ],
-        explanation: "Perspektif Pengguna Persendirian & Institusi merangkumi Kecurian maklumat perbankan melalui e-mel palsu (phishing) serta Pembulian siber, skim cepat kaya dan perjudian dalam talian; manakala Perspektif Keselamatan Negara merangkumi Serangan pengganas siber terhadap sistem kawalan trafik udara serta Sabotaj siber terhadap sistem penjana elektrik dan sistem ketenteraan.",
+        explanation: "Tanya siapa yang menjadi sasaran. Jika mangsanya individu atau institusi, ancaman itu berada dalam perspektif pengguna. Jika sasarannya sistem kerajaan atau kemudahan penting negara, ia menjejaskan keselamatan negara.",
       },
       {
         id: "f5-1.1.1-q03",
@@ -207,7 +207,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "negatif",
           },
         ],
-        explanation: "Kesan Positif (Sistem dalam Talian) merangkumi Urusan pembayaran bil dan pemindahan wang melalui sistem e-perbankan serta Pembelajaran maya abad ke-21 menerusi portal e-pembelajaran; manakala Kesan Negatif (Jenayah Siber) merangkumi Pemasangan malware secara senyap melalui sambungan Wi-Fi awam serta Serangan Distributed Denial-of-Service (DDoS) untuk melumpuhkan pelayan.",
+        explanation: "Sistem dalam talian memudahkan urusan harian seperti membayar, belajar dan berjual beli. Jenayah siber menggunakan teknologi yang sama untuk mencuri, merosakkan atau melumpuhkan sistem orang lain.",
       },
       {
         id: "f5-1.1.1-q04",
@@ -251,7 +251,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-phishing-vs-malware",
           },
         ],
-        explanation: "Serangan Phishing merangkumi Menyamar sebagai organisasi terkenal seperti bank melalui e-mel serta Memperdaya pengguna menyerahkan sendiri nombor kad kredit dan kata laluan; manakala Serangan Malware / Virus merangkumi Program khas yang menjangkiti sistem komputer tanpa diketahui pemiliknya serta Mengurangkan ruang ingatan serta menghapuskan fail selepas lampiran dibuka.",
+        explanation: "Phishing menipu manusia: mangsa sendiri menyerahkan maklumatnya. Malware pula ialah program yang menyerang komputer dan bertindak sendiri selepas masuk ke dalam sistem.",
       },
       {
         id: "f5-1.1.1-q05",
@@ -285,7 +285,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "awan",
           },
         ],
-        explanation: "Storan Fizikal Tradisional merangkumi Cakera keras pertama IBM tahun 1956 yang hanya berkapasiti 5 MB serta Cakera liut (floppy disk) yang perlu dibawa secara fizikal; manakala Storan Awan (Cloud Storage) merangkumi Data disimpan di pelayan Internet dan boleh dicapai di mana-mana sahaja serta Fail yang sama boleh diakses pada bila-bila masa melalui pelbagai peranti berliputan Internet.",
+        explanation: "Storan fizikal mesti berada bersama-sama pengguna dan kapasitinya terhad. Storan awan menyimpan data di pelayan Internet, jadi data boleh dicapai dari mana-mana peranti yang bersambung ke Internet.",
       },
       {
         id: "f5-1.1.1-q06",
@@ -808,7 +808,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Menggunakan ciri fizikal unik pengguna seperti imbasan cap jari atau iris mata",
           },
         ],
-        explanation: "Penyulitan e-mel (Encrypted email) merujuk kepada menyulitkan kandungan maklumat sensitif yang dihantar menerusi mel elektronik; Dua pengesahan (Double verification) merujuk kepada menggabungkan kata laluan dengan lapisan kedua seperti nombor kunci keselamatan; Kata laluan (Password) merujuk kepada lapisan pengesahan utama menggunakan gabungan huruf, simbol dan nombor (8–12 aksara).",
+        explanation: "Setiap langkah melindungi bahagian yang berbeza. Penyulitan melindungi kandungan mesej, manakala kata laluan, dua pengesahan dan biometrik memastikan hanya pengguna yang sah dapat masuk. Biometrik bergantung pada ciri badan, bukan pada apa yang diingati.",
       },
       {
         id: "f5-1.1.3-q02",
@@ -838,7 +838,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Komponen bagi melengkapkan kaedah dua lapisan pengesahan",
           },
         ],
-        explanation: "SafeGmail, Hushmail dan RMail merujuk kepada perkhidmatan penghantaran e-mel secara disulitkan (encrypted email); W#uy4266 merujuk kepada contoh binaan kata laluan kukuh sepanjang 8 aksara; Tarikh lahir dan nombor kad pengenalan merujuk kepada maklumat peribadi yang mesti dielakkan semasa membina kata laluan.",
+        explanation: "`W#uy4266` kukuh kerana mencampurkan huruf besar, huruf kecil, simbol dan nombor. Tarikh lahir dan nombor kad pengenalan mudah diteka, jadi elakkan. Kod kunci tambahan menjadi lapisan kedua jika kata laluan bocor.",
       },
       {
         id: "f5-1.1.3-q03",
@@ -928,7 +928,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Aktiviti rangkaian bernilai tinggi yang memerlukan perlindungan daripada pintasan",
           },
         ],
-        explanation: "infoencrypt dan iSafeguard merujuk kepada penyelesaian laman web bagi penghantaran e-mel yang disulitkan; Nombor kunci keselamatan kedua merujuk kepada penghalang tambahan selepas lapisan kata laluan pertama berjaya dilepasi; Panjang 8 hingga 12 aksara bercampur merujuk kepada menurunkan kebarangkalian penggodam meneka gabungan kata laluan.",
+        explanation: "Kata laluan yang panjang dan bercampur lebih sukar diteka, dan nombor kunci kedua masih menghalang penggodam yang sudah tahu kata laluan itu. E-mel yang disulitkan pula tidak dapat dibaca walaupun dipintas.",
       },
       {
         id: "f5-1.1.3-q06",
@@ -1049,7 +1049,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Rangkaian jalur lebar mudah alih (Wi-Fi) awam terdedah kepada pintasan komunikasi rangkaian dan kemasukan malware oleh penggodam yang berada pada rangkaian yang sama.",
+          "Pada Wi-Fi awam yang tidak disulitkan, penggodam dalam rangkaian yang sama boleh memintas data atau menghantar malware. Elakkan urusan perbankan pada rangkaian seperti ini.",
       },
       {
         id: "f5-1.1.3-q10",
@@ -1412,7 +1412,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-malaysia-cyberlaw",
           },
         ],
-        explanation: "Cetak Rompak (Pencabulan Hak Cipta) merangkumi Menyalin semula dan mengedar perisian komputer atau video digital tanpa kebenaran pemegang hak cipta serta Menerbitkan semula buku atau karya rakaman orang lain bagi mengaut keuntungan haram; manakala Penggodaman (Hacking) merangkumi Memintas komunikasi rangkaian bagi memperoleh data penting pengguna untuk dieksploitasikan serta Menceroboh pangkalan data sistem e-niaga syarikat untuk mencuri maklumat peribadi pelanggan.",
+        explanation: "Cetak rompak ialah menyalin karya orang lain tanpa izin, maka Akta Hak Cipta terpakai. Penggodaman ialah menceroboh sistem atau data tanpa kuasa, maka Akta Jenayah Komputer terpakai.",
       },
       {
         id: "f5-1.1.5-q02",
@@ -1491,7 +1491,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "langkah",
           },
         ],
-        explanation: "Implikasi terhadap Industri Kreatif & Produk Asli merangkumi Syarikat rakaman lagu, perfileman dan penerbitan buku menanggung kerugian besar serta Pengeluaran produk asli semakin berkurang akibat lambakan salinan berkualiti rendah; manakala Tindakan Memelihara Harta Intelek merangkumi Menggunakan perisian persembahan asli atau berlesen sah di sekolah dan pejabat serta Penguatkuasaan bersama KPDNKK dan SKMM terhadap pengedar salinan haram.",
+        explanation: "Bezakan akibat dengan tindakan. Kerugian syarikat dan kurangnya produk asli ialah akibat cetak rompak, manakala penggunaan perisian berlesen dan penguatkuasaan ialah usaha untuk mengurangkannya.",
       },
       {
         id: "f5-1.1.5-q04",
@@ -1531,7 +1531,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "negara",
           },
         ],
-        explanation: "Kesan kepada Pengguna / Pelanggan merangkumi Data peribadi dan maklumat kewangan dieksploitasi selepas rangkaian dipintas penggodam serta Menerima barangan atau perisian cetak rompak yang rendah kualitinya serta berisiko malware; manakala Kesan kepada Pencipta / Syarikat Perisian merangkumi Kehilangan royalti dan modal penyelidikan serta pembangunan (R&D) produk baharu serta Terpaksa menutup operasi perniagaan dalam talian apabila pelanggan hilang kepercayaan; manakala Kesan kepada Negara merangkumi Kemerosotan hasil cukai negara dan pengurangan kemasukan pelaburan asing.",
+        explanation: "Fikirkan siapa yang rugi dahulu. Pengguna kehilangan data atau mendapat barangan yang rendah mutunya, pencipta kehilangan hasil jualan dan pelanggan, manakala negara kehilangan cukai dan pelaburan.",
       },
       {
         id: "f5-1.1.5-q05",
@@ -1567,7 +1567,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-piracy-vs-hacking",
           },
         ],
-        explanation: "Penggunaan Perisian Sah merangkumi Membeli langganan rasmi perisian persembahan mengikut bilangan komputer yang digunakan serta Menggunakan aplikasi dalam talian rasmi seperti Google Slides dengan akaun sah; manakala Kegiatan Cetak Rompak merangkumi Memuat turun perisian berbayar yang telah dipintas kunci lesennya (cracked software) serta Menjual cakera optik berisi koleksi filem dan perisian komersial tanpa izin pemilik hak cipta.",
+        explanation: "Penggunaan sah bermaksud ada kebenaran, sama ada melalui lesen yang dibeli atau akaun rasmi. Perisian yang dipintas kuncinya dan salinan yang dijual tanpa izin tetap melanggar hak cipta, walaupun perisian itu berfungsi.",
       },
       {
         id: "f5-1.1.5-q06",
@@ -1808,7 +1808,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Menjamin tiada penapisan Internet (no censorship of the Internet)",
           },
         ],
-        explanation: "China merujuk kepada menyekat capaian media sosial seperti Facebook menerusi The Great Firewall of China; Malaysia merujuk kepada tiada sekatan terhadap media sosial, namun tiada kebebasan bersuara secara mutlak; Amerika Syarikat merujuk kepada tiada sekatan media sosial dan membenarkan perjudian dalam talian yang sah.",
+        explanation: "Tahap kawalan berbeza mengikut negara: China menyekat media sosial tertentu, manakala Malaysia dan Amerika Syarikat tidak. Walaupun Malaysia menjamin tiada penapisan Internet, pengguna masih tertakluk kepada undang-undang tentang apa yang ditulis.",
       },
       {
         id: "f5-1.1.6-q04",
@@ -1838,7 +1838,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Menjalankan penguatkuasaan bersama melalui bahagian forensik digital",
           },
         ],
-        explanation: "Seksyen 9 Akta Jenayah Komputer 1997 merujuk kepada terpakai walaupun jenayah dilakukan dari luar Malaysia selagi komputer/data berada di Malaysia; Cyber999 (di bawah CyberSecurity Malaysia) merujuk kepada mengurus aduan kecurian identiti, penipuan dan gangguan dalam talian; Akta Hak Cipta (pindaan 1997) merujuk kepada memperluas hak eksklusif pencipta mengikut WIPO Copyright Treaty 1996.",
+        explanation: "Akta menetapkan kesalahan, manakala agensi bertindak ke atasnya. Cyber999 menerima aduan orang awam dan PDRM menyiasat serta menguatkuasakan undang-undang. Seksyen 9 penting kerana jenayah siber boleh dilakukan dari luar negara.",
       },
       {
         id: "f5-1.1.6-q05",
@@ -2122,7 +2122,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Persatuan Industri Komputer dan Multimedia Malaysia (The National ICT Association of Malaysia)",
           },
         ],
-        explanation: "Elemen Mudah Alih merujuk kepada penghasilan aplikasi dan kandungan mudah alih (mobile apps) bagi peranti selain komputer; Elemen Keselamatan Data merujuk kepada didorong pengkomputeran awan dan pemayaan (virtualization) yang memerlukan pakar firewall serta sijil; Elemen Data Raya & Kecerdasan Perniagaan merujuk kepada menterjemah serta menganalisis kuantiti data mentah yang besar kepada maklumat strategik.",
+        explanation: "Tiga elemen ini datang daripada tiga keperluan: aplikasi untuk peranti mudah alih, perlindungan data di awan, dan keupayaan memahami data yang sangat banyak. PIKOM pula bukan elemen, tetapi persatuan yang mewakili industri ini.",
       },
       {
         id: "f5-1.1.7-q04",
@@ -2525,7 +2525,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "beretika",
           },
         ],
-        explanation: "Perlakuan Beretika merangkumi Mempertimbangkan kesan sosial kepada kanak-kanak sebelum menerbitkan aplikasi permainan serta Bertimbang rasa terhadap pengguna komputer baharu dan berbudi bahasa dalam talian; manakala Perlakuan Tidak Beretika merangkumi Membaca e-mel peribadi pekerja atau rakan tanpa pengetahuan mereka serta Menyebarkan maklumat yang diubah suai untuk merosakkan nama baik seseorang.",
+        explanation: "Tanya sama ada tindakan itu menghormati orang lain. Memikirkan kesan kepada pengguna dan membayar lesen ialah tindakan beretika. Membaca e-mel orang tanpa izin menceroboh privasi, dan mengubah maklumat untuk memburukkan nama ialah fitnah.",
       },
       {
         id: "f5-1.1-b08",
@@ -3010,7 +3010,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Menghubungkan komponen dalaman pemproses untuk bertukar-tukar maklumat",
           },
         ],
-        explanation: "Bas Data (Data Bus) merujuk kepada memindahkan data antara pemproses, ingatan utama dan peranti input/output; Bas Alamat (Address Bus) merujuk kepada membawa alamat lokasi data/arahan dalam ingatan utama serta alamat peranti I/O; Bas Kawalan (Control Bus) merujuk kepada membawa isyarat kawalan bagi mengawal operasi keseluruhan sistem komputer.",
+        explanation: "Nama bas menunjukkan apa yang dibawanya: data, alamat atau isyarat kawalan. Bas alamat memberitahu lokasi, kemudian bas data membawa kandungannya. Bas dalaman pula hanya berada di dalam pemproses.",
       },
       {
         id: "f5-1.2.2-q03",
@@ -3040,7 +3040,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Ingatan sementara berkelajuan tinggi di dalam CPU untuk memegang data dan arahan",
           },
         ],
-        explanation: "Unit Aritmetik dan Logik (ALU) merujuk kepada melakukan operasi tambah, tolak, darab, bahagi serta logik DAN, ATAU, TAK, XATAU; Unit Kawalan (Control Unit) merujuk kepada mengandungi penyahkod arahan serta logik pemasaan dan menjana isyarat kawalan; Sistem Jam (Clock System) merujuk kepada cip yang menjana denyutan elektronik pada kadar tetap (hertz) untuk menyeragamkan operasi.",
+        explanation: "ALU mengira dan membandingkan, Unit Kawalan mengarah komponen lain, dan daftar memegang data yang sedang digunakan. Sistem jam memastikan semuanya bergerak mengikut rentak yang sama.",
       },
       {
         id: "f5-1.2.2-q04",
@@ -3070,7 +3070,7 @@ export const checkpoints: Checkpoint[] = [
             right: "1,300,000,000 (1.3 bilion) kitaran mesin sesaat",
           },
         ],
-        explanation: "1 Hz merujuk kepada 1 denyutan atau kitaran mesin sesaat; 1 MHz merujuk kepada 1,000,000 (1 juta) kitaran mesin sesaat; 160 MHz merujuk kepada 160,000,000 (160 juta) kitaran mesin sesaat.",
+        explanation: "Hertz (Hz) ialah bilangan kitaran sesaat. Mega bermaksud juta dan giga bermaksud bilion, jadi 160 MHz = 160 × 1,000,000 dan 1.3 GHz = 1.3 × 1,000,000,000.",
       },
       {
         id: "f5-1.2.2-q05",
@@ -3307,7 +3307,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-linear-vs-pipelining",
           },
         ],
-        explanation: "Pemprosesan Linear merangkumi Juga dikenali sebagai pemprosesan bersiri yang memproses arahan secara berjujukan serta Hanya boleh melakukan satu tugas pada satu masa dan sesuai untuk arahan ringkas sahaja; manakala Pemprosesan Semasa merangkumi Juga dikenali sebagai pemprosesan tidak linear atau pemprosesan selari serta Menggunakan teknik talian paip (pipelining) yang membenarkan fasa arahan bertindih (overlapping).",
+        explanation: "Pemprosesan linear menyiapkan satu arahan sebelum memulakan arahan seterusnya. Pemprosesan semasa menindihkan fasa beberapa arahan, jadi komponen CPU kurang terbiar dan kerja siap lebih cepat.",
       },
       {
         id: "f5-1.2.3-q02",
@@ -3351,7 +3351,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-linear-vs-pipelining",
           },
         ],
-        explanation: "Pelaksanaan Secara Linear (Rajah 1.2.7) merangkumi Jumlah masa menyelesaikan tiga arahan ialah 9 milisaat serta Fasa IF bagi Arahan 2 hanya bermula pada milisaat ke-4 selepas EX Arahan 1 tamat; manakala Pelaksanaan Teknik Talian Paip (Rajah 1.2.8) merangkumi Jumlah masa menyelesaikan tiga arahan hanyalah 5 milisaat serta Pada milisaat ke-2, fasa ID Arahan 1 dan fasa IF Arahan 2 berlaku secara serentak.",
+        explanation: "Secara linear, 3 arahan × 3 fasa = 9 milisaat. Dengan talian paip, arahan pertama mengambil 3 milisaat dan setiap arahan berikutnya hanya menambah 1 milisaat, jadi 3 + 2 = 5 milisaat.",
       },
       {
         id: "f5-1.2.3-q03",
@@ -3389,7 +3389,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-cache-memory",
           },
         ],
-        explanation: "Ingatan Para Tahap 1 (L1 Cache) merangkumi Merupakan sebahagian daripada cip CPU itu sendiri pada tahap paling asas serta Saiz kapasitinya sangat terhad iaitu antara 8 KB hingga 64 KB; manakala Ingatan Para Tahap 2 & Tahap 3 (L2 & L3 Cache) merangkumi Mempunyai kapasiti saiz yang lebih besar berbanding ingatan para Tahap 1 serta Semakin banyak tahap ini disediakan, semakin laju arahan komputer boleh dilaksanakan.",
+        explanation: "Ingatan para yang paling dekat dengan teras CPU ialah yang paling laju tetapi paling kecil, iaitu L1. L2 dan L3 lebih besar dan menyimpan data yang tidak muat dalam L1, jadi CPU kurang perlu menunggu RAM.",
       },
       {
         id: "f5-1.2.3-q04",
@@ -3427,7 +3427,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-linear-vs-pipelining",
           },
         ],
-        explanation: "Kaedah Kerja Linear (Bersiri) merangkumi Menunggu Guni 1 siap dicuci, dikeringkan dan dilipat sepenuhnya sebelum mula mencuci Guni 2 serta Mesin basuh dan pengering sering terbiar kosong menunggu proses lipatan tamat; manakala Kaedah Kerja Talian Paip (Pipelining) merangkumi Sebaik Guni 1 masuk ke mesin pengering, mesin basuh terus mencuci Guni 2 secara serentak serta Menjimatkan keseluruhan masa operasi kerana pencucian, pengeringan dan lipatan bertindih.",
+        explanation: "Tanya sama ada mesin menunggu atau terus bekerja. Dalam kaedah linear, mesin basuh terbiar sehingga satu guni siap sepenuhnya. Dalam talian paip, setiap mesin mengambil guni seterusnya sebaik sahaja ia kosong.",
       },
       {
         id: "f5-1.2.3-q05",
@@ -3448,7 +3448,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c5", text: "Laksana arahan (Execute)", bucket: "ex" },
           { id: "c6", text: "Fasa ketiga yang menyelesaikan operasi arahan", bucket: "ex" },
         ],
-        explanation: "Fasa IF merangkumi Capai arahan (Instruction Fetch) serta Fasa pertama bagi setiap arahan dalam jadual talian paip; manakala Fasa ID merangkumi Nyahkod arahan (Instruction Decode) serta Fasa pertengahan untuk menterjemah operasi arahan; manakala Fasa EX merangkumi Laksana arahan (Execute) serta Fasa ketiga yang menyelesaikan operasi arahan.",
+        explanation: "Urutannya sentiasa IF, ID, EX. Arahan mesti dicapai dari ingatan dahulu, kemudian ditafsirkan maksudnya, barulah boleh dilaksanakan.",
       },
       {
         id: "f5-1.2.3-q06",
@@ -3629,7 +3629,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c5", text: "Bahasa Himpunan (Assembly language)", bucket: "rendah" },
           { id: "c6", text: "Bahasa Mesin (jujukan digit perduaan 0 dan 1)", bucket: "rendah" },
         ],
-        explanation: "Aras Tinggi: Berasaskan Objek & Visual merangkumi Java dan Visual Basic serta Python dan PHP; manakala Aras Tinggi: Bahasa Berstruktur merangkumi C dan PASCAL serta COBOL dan FORTRAN; manakala Bahasa Aras Rendah merangkumi Bahasa Himpunan (Assembly language) serta Bahasa Mesin (jujukan digit perduaan 0 dan 1).",
+        explanation: "Bahasa aras rendah hampir dengan perkakasan, iaitu bahasa mesin dan bahasa himpunan. Yang lain ialah aras tinggi. Bahasa berstruktur menyusun atur cara dalam prosedur, manakala bahasa berasaskan objek menyusunnya dalam objek.",
       },
       {
         id: "f5-1.2.4-q02",
@@ -3725,7 +3725,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-translator-types",
           },
         ],
-        explanation: "Assembler (Penghimpun) merangkumi Menterjemahkan simbol arahan bahasa himpunan seperti LOAD, ADD dan STORE kepada bahasa mesin; manakala Pengkompil (Compiler) merangkumi Menukarkan seluruh kod sumber atur cara aras tinggi kepada kod mesin sekaligus sebelum dilaksanakan serta Contoh perisiannya termasuk DEV C++, Microsoft Visual C dan Turbo C; manakala Pentafsir (Interpreter) merangkumi Menukarkan kod sumber aras tinggi mengikut baris demi baris (satu baris pada satu masa) serta Lebih interaktif semasa ujian baris arahan berbanding pengkompilan penuh.",
+        explanation: "Assembler hanya untuk bahasa himpunan. Bagi bahasa aras tinggi, pengkompil menterjemah semua kod dahulu sebelum atur cara berjalan, manakala pentafsir menterjemah dan melaksanakan sebaris demi sebaris, jadi ralat terus kelihatan.",
       },
       {
         id: "f5-1.2.4-q04",
@@ -3770,7 +3770,7 @@ export const checkpoints: Checkpoint[] = [
             misconception: "mc-f5-1a-assembly-mnemonics",
           },
         ],
-        explanation: "Operasi Aritmetik merangkumi ADD dan SUB (Tambah dan Tolak) serta MUL / MPY dan DIV (Darab dan Bahagi); manakala Fungsi Logik Boolean merangkumi OR, NOT dan AND; manakala Capaian & Simpanan Ingatan merangkumi LOAD (Mencapai data dari ingatan) serta STORE (Menyimpan hasil ke ingatan).",
+        explanation: "ADD, SUB, MUL dan DIV mengira nombor. AND, OR dan NOT memberi jawapan benar atau palsu. LOAD dan STORE tidak mengira apa-apa; kedua-duanya hanya memindahkan data antara ingatan dan daftar.",
       },
       {
         id: "f5-1.2.4-q05",
@@ -3809,7 +3809,7 @@ export const checkpoints: Checkpoint[] = [
             bucket: "rendah",
           },
         ],
-        explanation: "Bahasa Pengaturcaraan Aras Tinggi merangkumi Pernyataan hampir sama dengan bahasa tabii manusia dan mudah dipelajari serta Mempunyai kemudahalihan (portability) yang baik serta menyokong guna semula perisian; manakala Bahasa Pengaturcaraan Aras Rendah merangkumi Pengatur cara wajib memahami seni bina pemproses serta fungsi perkakasan secara mendalam serta Bentuk pernyataan kod mesinnya bergantung pada jenis komputer tertentu.",
+        explanation: "Bahasa aras tinggi direka untuk manusia, jadi mudah dibaca dan boleh digunakan pada pelbagai komputer. Bahasa aras rendah direka mengikut pemproses, jadi pengatur cara mesti tahu perkakasannya dan kod itu terikat pada jenis komputer tertentu.",
       },
       {
         id: "f5-1.2.4-q06",
@@ -4333,7 +4333,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Membawa alamat lokasi data di dalam RAM atau alamat peranti I/O",
           },
         ],
-        explanation: "PC (Program Counter) merujuk kepada menunjuk alamat arahan seterusnya yang bakal dicapai; IR (Instruction Register) merujuk kepada menyimpan arahan terkini untuk dinyahkod oleh Unit Kawalan; ACC (Accumulator) merujuk kepada menyimpan data input dan hasil output bagi operasi ALU.",
+        explanation: "Ikuti perjalanan satu arahan: PC memberi alamatnya, bas alamat membawa alamat itu ke ingatan, IR memegang arahan yang tiba, dan ACC menyimpan hasil kiraan ALU.",
       },
       {
         id: "f5-1.2-b04",
@@ -4363,7 +4363,7 @@ export const checkpoints: Checkpoint[] = [
             right: "Dikompil oleh javac kepada bytecode dan ditafsir baris demi baris dalam JVM",
           },
         ],
-        explanation: "Bahasa Himpunan (Assembly) merujuk kepada diterjemahkan kepada kod mesin menggunakan Assembler; Bahasa C dan COBOL merujuk kepada seluruh kod sumber ditukar sekaligus menggunakan Pengkompil (Compiler); Bahasa Python dan PHP merujuk kepada kod sumber ditukar baris demi baris menggunakan Pentafsir (Interpreter).",
+        explanation: "Pengkompil menterjemah semua kod sekali gus, manakala pentafsir menterjemah sebaris demi sebaris. Java menggunakan kedua-duanya: kod dikompil kepada bytecode dahulu, kemudian JVM mentafsirkannya. Sebab itu atur cara Java boleh berjalan pada pelbagai komputer.",
       },
       {
         id: "f5-1.2-b05",
@@ -4393,7 +4393,7 @@ export const checkpoints: Checkpoint[] = [
           },
           { id: "c5", text: "Pengimbas, papan kekunci, pencetak dan pembesar suara", bucket: "io" },
         ],
-        explanation: "Unit Pemprosesan Pusat (CPU) merangkumi Unit Kawalan, ALU dan Daftar (MAR, MDR, ACC) serta Ingatan para (cache) Tahap 1 bersaiz 8 KB hingga 64 KB pada cip; manakala Unit Ingatan Utama merangkumi RAM yang bersifat meruap apabila bekalan elektrik terputus serta ROM (Ingatan Baca Sahaja) yang menyimpan set arahan secara kekal; manakala Peranti Input & Output merangkumi Pengimbas, papan kekunci, pencetak dan pembesar suara.",
+        explanation: "CPU memproses, ingatan utama menyimpan, dan peranti input atau output berhubung dengan pengguna. Berhati-hati dengan ingatan para: walaupun namanya ingatan, L1 terletak pada cip CPU.",
       },
       {
         id: "f5-1.2-b06",

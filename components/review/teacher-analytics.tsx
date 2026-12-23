@@ -23,6 +23,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { EnglishText } from "@/components/review/english-text";
 import { QuestText } from "@/components/review/quest-text";
 import { TheoryPanel } from "@/components/review/theory-panel";
 import type { TeacherStudentReport } from "@/lib/review/service";
@@ -775,6 +776,17 @@ export function TeacherStudentAnalytics({
                                                       Correct: <QuestText text={w.solution} />
                                                     </div>
                                                   )}
+                                                  {w.english && (
+                                                    <EnglishText className="mt-1.5">
+                                                      <QuestText text={w.english.prompt} />
+                                                      <div>
+                                                        Answered: <QuestText text={w.english.given || "blank"} />
+                                                      </div>
+                                                      <div>
+                                                        Correct: <QuestText text={w.english.solution} />
+                                                      </div>
+                                                    </EnglishText>
+                                                  )}
                                                 </li>
                                               ))}
                                             </ul>
@@ -908,6 +920,15 @@ export function TeacherStudentAnalytics({
                       <pre className="mt-2 overflow-x-auto rounded-sm bg-stone-900 p-2.5 font-mono text-[11px] text-amber-100">
                         <code>{it.code}</code>
                       </pre>
+                    )}
+
+                    {it.english && (
+                      <EnglishText className="mt-2 text-xs">
+                        <QuestText text={it.english.prompt} />
+                        <div>
+                          <strong>Solution:</strong> <QuestText text={it.english.solution} />
+                        </div>
+                      </EnglishText>
                     )}
 
                     <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-muted-foreground">

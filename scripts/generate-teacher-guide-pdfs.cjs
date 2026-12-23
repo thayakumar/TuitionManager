@@ -55,6 +55,7 @@ const {
   extractItemTraps,
 } = load("lib/review/standards.ts");
 const { parseQuestText } = load("lib/review/quest-text.ts");
+const { englishItem } = load("lib/review/english.ts");
 
 function esc(s) {
   return String(s ?? "")
@@ -151,6 +152,18 @@ function crosswordHtml(cp) {
         )
         .join("")}</tbody>
     </table>
+  </div>`;
+}
+
+/** Teacher-only English under the Malay, drawn by the same renderer. */
+function englishHtml(form, item) {
+  const en = englishItem(form, item);
+  if (!en) return "";
+  return `<div class="en-box" lang="en"><span class="en-tag">EN</span>
+    <div class="q-prompt">${fmtInline(en.prompt)}</div>
+    ${renderItemStructureHtml(en)}
+    ${en.kind === "input" ? `<div style="font-family:monospace">${esc(formatItemAnswerKey(en))}</div>` : ""}
+    <div><strong>Explanation:</strong> ${fmtInline(en.explanation)}</div>
   </div>`;
 }
 
@@ -367,6 +380,15 @@ function buildChapterHtml(formLevel, subject, chapter) {
   .sub-label { font-weight: 700; color: #5c4b43; margin-bottom: 3px; }
   .mono, .mono-list { font-family: "SFMono-Regular", Consolas, monospace; margin: 2px 0; padding-left: 18px; }
   .pair-list { margin: 2px 0; padding-left: 16px; }
+  .en-box {
+    border-left: 3px solid #7dd3fc;
+    background: #f5fbff;
+    color: #0c2f46;
+    padding: 5px 9px;
+    margin-top: 7px;
+    font-size: 9pt;
+  }
+  .en-tag { font-size: 7.5pt; font-weight: 700; background: #e0f2fe; color: #0c4a6e; padding: 1px 4px; border-radius: 3px; }
   .key-box {
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
@@ -393,7 +415,7 @@ function buildChapterHtml(formLevel, subject, chapter) {
     <p class="sub">${esc(chapter.blurb)}</p>
     <div class="pills">
       <span class="pill">${chapter.checkpoints.length} Checkpoints (Sub-chapters + Mastery Boss)</span>
-      <span class="pill">${totalQ} Questions &amp; Answer Keys (Bahasa Melayu)</span>
+      <span class="pill">${totalQ} Questions &amp; Answer Keys (Malay and English)</span>
       <span class="pill">Pass Gate: ${PASS_PERCENT}%</span>
     </div>
   </div>
@@ -478,6 +500,7 @@ function buildChapterHtml(formLevel, subject, chapter) {
             <div class="q-prompt">${fmtInline(item.prompt)}</div>
             ${item.code ? `<div class="code-block">${esc(item.code)}</div>` : ""}
             ${renderItemStructureHtml(item)}
+            ${englishHtml(formLevel, item)}
             <div class="key-box">
               <div class="key-line"><strong>Answer Key:</strong> <span style="font-family:monospace">${esc(key)}</span></div>
               <div class="exp-line"><strong>Discussion &amp; Explanation:</strong> ${fmtInline(item.explanation)}</div>

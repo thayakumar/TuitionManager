@@ -493,7 +493,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Penjadualan sumber memerlukan pemantauan pegawai/unit, sistem baris gilir mengikut keutamaan projek (first come first served), pengurusan teliti sumber sedia ada/kewangan, dan penjadualan aktiviti yang seimbang.",
+          "Penjadualan sumber memerlukan pemantauan pegawai/unit, sistem baris gilir mengikut keutamaan projek, pengurusan teliti sumber sedia ada/kewangan, dan penjadualan aktiviti yang seimbang.",
       },
     ],
   },
@@ -776,7 +776,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.1-b04",
         kind: "sort",
         skill: "understand",
-        prompt: "Kelaskan aktiviti penyelesaian masalah berikut kepada Fasa Awal (Langkah 1–4) atau Fasa Pelaksanaan & Semakan (Langkah 5–8).",
+        prompt: "Kelaskan aktiviti penyelesaian masalah berikut mengikut fasa: Analisis & Penjanaan (Langkah 1–4) atau Tindakan & Semakan (Langkah 5–8).",
         buckets: [
           { id: "awal", label: "Fasa Analisis & Penjanaan (Langkah 1–4)" },
           { id: "akhir", label: "Fasa Tindakan & Semakan (Langkah 5–8)" },
