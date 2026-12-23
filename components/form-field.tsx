@@ -9,6 +9,41 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { FORM_LEVELS, parseForm } from "@/lib/review/form-level";
+
+/**
+ * The form decides which Review Quest a student sees, so it is picked from a
+ * list. Free text once read "Part 2" as Form 2. A saved value that is not a
+ * form stays selectable, so editing a phone number never changes it silently.
+ */
+function FormLevelField({ id, label, name, defaultValue, required }: {
+  id: string;
+  label: string;
+  name: string;
+  defaultValue: string;
+  required?: boolean;
+}) {
+  const form = parseForm(defaultValue);
+  const other = defaultValue && !form ? defaultValue : null;
+  return (
+    <div className="field-group">
+      <Label htmlFor={id}>{label}</Label>
+      <select
+        id={id}
+        name={name}
+        defaultValue={form ? `Form ${form}` : (other ?? "")}
+        required={required}
+        className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus-visible:outline-2 focus-visible:outline-ring"
+      >
+        <option value="">Not set</option>
+        {FORM_LEVELS.map((f) => (
+          <option key={f} value={`Form ${f}`}>Form {f}</option>
+        ))}
+        {other && <option value={other}>{other} (no Review Quest)</option>}
+      </select>
+    </div>
+  );
+}
 
 export function Field({
   label,
@@ -68,7 +103,16 @@ export function Field({
     );
   if (name === "duration_minutes")
     return <DurationField defaultValue={Number(defaultValue ?? 60)} />;
-  const listId = name === "grade_level" ? `${fieldId}-forms` : undefined;
+  if (name === "grade_level")
+    return (
+      <FormLevelField
+        id={fieldId}
+        label={label}
+        name={name}
+        defaultValue={String(defaultValue ?? "").trim()}
+        required={required}
+      />
+    );
   return (
     <div className="field-group">
       <Label htmlFor={fieldId}>{label}</Label>
@@ -76,7 +120,6 @@ export function Field({
         id={fieldId}
         name={name}
         type={type}
-        list={listId}
         defaultValue={defaultValue ?? ""}
         required={required}
         step={step}
@@ -84,17 +127,8 @@ export function Field({
         max={max}
         minLength={minLength}
         autoComplete={autoComplete}
-        placeholder={placeholder ?? (name === "grade_level" ? "Form 1 – Form 5" : undefined)}
+        placeholder={placeholder}
       />
-      {listId && (
-        <datalist id={listId}>
-          <option value="Form 1" />
-          <option value="Form 2" />
-          <option value="Form 3" />
-          <option value="Form 4" />
-          <option value="Form 5" />
-        </datalist>
-      )}
     </div>
   );
 }

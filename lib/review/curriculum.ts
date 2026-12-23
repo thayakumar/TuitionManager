@@ -4,29 +4,19 @@ import { form2 } from "./content/form2/index";
 import { form3 } from "./content/form3/index";
 import { form4 } from "./content/form4/index";
 import { form5 } from "./content/form5/index";
+import { crosswordTerms } from "./content/crossword/index";
+import { withCrosswords } from "./crossword";
+
+export { parseForm } from "./form-level";
 
 /** Authored KSSM Computer Science curricula across Forms 1–5 (ASK Tingkatan 1–3 & SK Tingkatan 4–5). */
 const CURRICULA: Partial<Record<FormLevel, Curriculum>> = {
-  1: form1,
-  2: form2,
-  3: form3,
-  4: form4,
-  5: form5,
+  1: withCrosswords(form1, crosswordTerms[1]),
+  2: withCrosswords(form2, crosswordTerms[2]),
+  3: withCrosswords(form3, crosswordTerms[3]),
+  4: withCrosswords(form4, crosswordTerms[4]),
+  5: withCrosswords(form5, crosswordTerms[5]),
 };
-
-/**
- * The student's form comes from their profile's level field ("Form 1",
- * "Tingkatan 2", "F3", "3"). It is read fresh on every request, so moving a
- * student to the next form immediately switches their map while old progress
- * stays stored against the old form.
- */
-export function parseForm(gradeLevel: string | null | undefined): FormLevel | null {
-  if (!gradeLevel) return null;
-  const text = gradeLevel.trim().toLowerCase();
-  const match =
-    text.match(/(?:form|tingkatan|ting\.?|f|t)\s*-?\s*([1-5])\b/) ?? text.match(/^([1-5])$/);
-  return match ? (Number(match[1]) as FormLevel) : null;
-}
 
 export function curriculumFor(form: FormLevel | null): Curriculum | null {
   return form ? (CURRICULA[form] ?? null) : null;

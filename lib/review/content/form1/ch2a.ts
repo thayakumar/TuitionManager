@@ -519,7 +519,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "100₂" },
         ],
         answer: "a",
-        explanation: "Mengikut tatacara ke-5 buku teks (Jadual 2.5): 1₂ + 1₂ + 1₂ = 11₂ (3₁₀), iaitu tulis 1 dan bawa 1 ke lajur sebelah kiri.",
+        explanation: "1₂ + 1₂ = 10₂, dan mengikut tatacara ke-5 buku teks (Jadual 2.5), 10₂ + 1₂ = 11₂ (3₁₀). Maka tulis 1 dan bawa 1 ke lajur sebelah kiri.",
       },
       {
         id: "f1-2.1.4-q03",
@@ -927,7 +927,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         placeholder: "perduaan 8-bit",
-        prompt: "Berdasarkan Praktis Kendiri 2, aksara `'2'` mempunyai kod ASCII `00110010₂` (50). Tambahkan `00000100₂` (4) untuk mendapatkan kod ASCII 8-bit bagi aksara `'6'`.",
+        prompt: "Aksara `'2'` mempunyai kod ASCII `00110010₂` (50). Tambahkan `00000100₂` (4) untuk mendapatkan kod ASCII 8-bit bagi aksara `'6'`.",
         accept: ["00110110"],
         traps: [{ answer: "00000110", misconception: "bin-ascii-digit-vs-value" }],
         explanation: "00110010₂ + 00000100₂ = 00110110₂ (50 + 4 = 54 = '6').",

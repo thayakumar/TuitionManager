@@ -712,7 +712,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Scratch membetulkan formula matematik yang salah secara sendiri" },
         ],
         answer: "a",
-        explanation: "Blok arahan Scratch mempunyai bentuk penyambung khas yang hanya boleh bercantum mengikut padanan sintaks yang sah. Bentuk lekuk blok mengelakkan ralat sintaks, maka ralat yang lazim berlaku dalam Scratch ialah **ralat logik** (serta ralat masa larian seperti pembahagian dengan sifar)!",
+        explanation: "Blok arahan Scratch mempunyai bentuk penyambung khas yang hanya boleh bercantum mengikut padanan sintaks yang sah. Bentuk lekuk blok mengelakkan ralat sintaks, maka ralat yang lazim berlaku dalam Scratch ialah **ralat logik**.",
       },
       {
         id: "f1-4.1.5-q03",
@@ -741,7 +741,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Tiada ralat kerana sebarang nombor dibahagi 0 menghasilkan 0" },
         ],
         answer: "a",
-        explanation: "Pembahagian dengan sifar ketika atur cara sedang dijalankan ialah contoh utama ralat masa larian (buku teks halaman 108).",
+        explanation: "Atur cara gagal ketika sedang berjalan, maka ralat ini ialah ralat masa larian (buku teks halaman 108). Pembahagian dengan sifar ialah satu contoh biasa.",
       },
       {
         id: "f1-4.1.5-q05",
@@ -905,7 +905,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c1", text: "Tersilap mengeja kata kunci PRNT dan bukannya PRINT dalam kod teks", bucket: "syn", misconception: "prog-error-type" },
           { id: "c2", text: "Atur cara terhenti secara tiba-tiba apabila membahagi jumlah markah dengan 0 murid", bucket: "run", misconception: "prog-error-type" },
           { id: "c3", text: "Menggunakan operasi + dan bukannya * semasa mengira luas segi empat tepat", bucket: "log", misconception: "prog-error-type" },
-          { id: "c4", text: "Menggunakan simbol > dan bukannya < menyebabkan diskaun diberikan kepada belian kecil", bucket: "log", misconception: "prog-error-type" },
+          { id: "c4", text: "Menggunakan simbol < dan bukannya > menyebabkan diskaun diberikan kepada belian kecil", bucket: "log", misconception: "prog-error-type" },
         ],
         explanation: "Kesalahan ejaan/tatabahasa = ralat sintaks; kegagalan semasa berjalan (seperti ÷ 0) = ralat masa larian; kesilapan formula/syarat = ralat logik.",
       },

@@ -64,7 +64,7 @@ export default async function EditStudentPage({
                 />
               </div>
               <Field
-                label="Grade / level"
+                label="Form"
                 name="grade_level"
                 defaultValue={student.grade_level ?? ""}
               />

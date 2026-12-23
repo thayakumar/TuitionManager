@@ -1,0 +1,470 @@
+﻿level,textbook_page,point,importance,tested_by_a_question,question_ids
+1.1.1,2,Computational thinking is not thinking about or like a computer; computers cannot think for themselves,minor,no,
+1.1.1,2,"Definition of computational thinking: humans solving problems, helped by machines, using basic computer science concepts",core,no,
+1.1.1,2,"The four processes in order: break down, find the pattern, drop the unimportant, build a model",core,yes,f1-1.1.2-q05 f1-1.1-q11
+1.1.1,2,Two skills needed for computational thinking: logical thinking and building algorithms,core,no,
+1.1.1,2,"Other skills to build: creativity, learning from mistakes, explaining, teamwork",minor,no,
+1.1.1,2,"There are four basic techniques: decomposition, pattern recognition, abstraction and generalisation",core,yes,f1-1.1.1-q01 f1-1.1.1-q10
+1.1.1,2,Decomposition: breaking a complex problem or system into small parts,core,yes,f1-1.1.1-q01 f1-1.1.1-q02 f1-1.1.1-q04 f1-1.1.1-q07 f1-1.1.1-q09 f1-1.1.1-q10 f1-1.1-q01 f1-1.1-q10
+1.1.1,2,"Small parts can be studied, solved or designed separately, so a big problem becomes easy",core,yes,f1-1.1.1-q08
+1.1.1,3,"Staircase example: the problem is split into five parts, one for each step",minor,yes,f1-1.1.1-q03
+1.1.1,3,Pattern recognition: analysing the small parts to find certain patterns,core,yes,f1-1.1.1-q01 f1-1.1.1-q02 f1-1.1.1-q04 f1-1.1.1-q07 f1-1.1.1-q10 f1-1.1-q01 f1-1.1-q07
+1.1.1,3,A pattern is a similarity or shared feature among the smaller problems,core,yes,f1-1.1.1-q10
+1.1.1,4,"Staircase pattern: same number of base bricks, different number of layers",minor,yes,f1-1.1.1-q03
+1.1.1,5,Abstraction: dropping less important aspects and focusing on the important ones,core,yes,f1-1.1.1-q01 f1-1.1.1-q02 f1-1.1.1-q04 f1-1.1.1-q05 f1-1.1.1-q07 f1-1.1.1-q10 f1-1.1-q01 f1-1.1-q10 f1-1.1.4-q03 f1-1.1.4-q07
+1.1.1,5,Important aspects in the staircase: five bricks wide and five steps,minor,yes,f1-1.1.1-q03
+1.1.1,5,Less important aspects in the staircase: brick size and brick material,minor,no,
+1.1.1,5,Generalisation: building a model for the solved problem,core,yes,f1-1.1.1-q01 f1-1.1.1-q02 f1-1.1.1-q04 f1-1.1.1-q06 f1-1.1.1-q07 f1-1.1.1-q10 f1-1.1.5-q06 f1-1.1.5-q11 f1-1.1-q01 f1-1.1-q07
+1.1.1,5,"A model can be a formula, a technique, a rule or a set of steps",core,yes,f1-1.1.1-q01 f1-1.1.5-q03 f1-1.1.5-q06 f1-1.1.5-q07 f1-1.1-q05
+1.1.1,5,A model is built after pattern recognition and abstraction on two or more similar problems,core,yes,f1-1.1.2-q05
+1.1.1,5,The model can be used again to solve other similar problems,core,yes,f1-1.1.5-q01 f1-1.1.5-q02 f1-1.1.5-q05 f1-1.1.5-q06 f1-1.1.5-q08 f1-1.1.5-q10 f1-1.1.5-q12 f1-1.1-q06
+1.1.1,5,"Once a pattern is known, a prediction can be made and a rule created",minor,yes,f1-1.1.3-q02 f1-1.1.3-q04 f1-1.1.3-q06 f1-1.1.3-q08 f1-1.1.3-q10 f1-1.1.3-q12 f1-1.1-q09
+1.1.1,6,Staircase formula: bricks per part = length x width x height,minor,no,
+1.1.1,6,The same formula also gives the volume of a cube or cuboid,minor,no,
+1.1.2,7,"After decomposition, the steps must be put in the proper order",core,yes,f1-1.1.2-q01 f1-1.1.2-q02 f1-1.1.2-q03 f1-1.1.2-q04 f1-1.1.2-q07 f1-1.1.2-q08 f1-1.1.2-q09 f1-1.1.2-q10 f1-1.1-q02
+1.1.2,7,Decomposition helps us explain a process more clearly and prepare a more accurate algorithm,core,no,
+1.1.2,7,"A process can be decomposed by asking questions about it, for example brushing teeth",minor,no,
+1.1.2,8,A big costing task becomes easier when split into smaller cost questions,core,yes,f1-1.1.2-q03 f1-1.1.2-q06
+1.1.2,8,"Later results depend on the small problems solved first, then the total can be found",core,yes,f1-1.1.2-q03 f1-1.1.2-q08 f1-1.1-q02
+1.1.2,8,Building cost = number built x area x cost per square metre,minor,no,
+1.1.3,9,Pattern recognition works between different problems or between small parts of one problem,core,yes,f1-1.1.3-q11
+1.1.3,9,Pattern recognition gives an idea that can solve other problems with similarities,core,yes,f1-1.1.3-q08 f1-1.1.5-q04
+1.1.3,9,Problems with the same pattern are easier because the same method can be used,core,yes,f1-1.1.3-q08 f1-1.1.5-q04
+1.1.3,10,A situation has similarities and differences that must be found to recognise its pattern,core,yes,f1-1.1.3-q01 f1-1.1.3-q03 f1-1.1.3-q05 f1-1.1.3-q07 f1-1.1.3-q09 f1-1.1.3-q11 f1-1.1.3-q13
+1.1.3,9,Example: arranging four pupils by jersey number in ascending order through repeated moves,minor,no,
+1.1.3,10,Sorting pattern: in every step the smaller number goes to the left of its group,minor,no,
+1.1.3,10,Sorting difference: the steps switch between two groups and one group,minor,no,
+1.1.4,11,"Before deciding, identify the important aspects so that the options can be weighed",core,yes,f1-1.1.4-q01 f1-1.1.4-q02 f1-1.1.4-q05 f1-1.1.4-q06 f1-1.1.4-q09 f1-1.1-q03
+1.1.4,11,Important aspects are the factors that affect the wanted result or output,core,yes,f1-1.1.4-q01 f1-1.1.4-q02 f1-1.1.4-q04 f1-1.1.4-q06 f1-1.1.4-q08 f1-1.1.4-q09 f1-1.1.4-q10 f1-1.1-q03
+1.1.4,11,"When sending data online, a computer looks for the route with the fewest obstacles",minor,no,
+1.1.4,11,"Postman task: two important aspects, avoid route A-D and choose the shortest route",minor,no,
+1.1.4,12,"Drop the options that fail the set conditions, then compare those left",core,yes,f1-1.1.4-q05
+1.1.4,12,The best choice meets the conditions and is best on the important aspect (shortest distance),minor,no,
+1.1.5,13,Finding similarities or differences is a basic skill for solving problems and designing algorithms,core,no,
+1.1.5,13,"When similarities or differences are found, the problem can be split into easier small parts",core,no,
+1.1.5,13,"The more patterns we find, the faster and easier the problem is solved",core,yes,f1-1.1.3-q08
+1.1.5,13,Two different situations can share the same solution method,core,yes,f1-1.1.5-q01 f1-1.1.5-q04 f1-1.1.5-q09 f1-1.1-q08
+1.1.5,14,"Packing method: put parcels in by height, tallest first",minor,no,
+1.1.5,14,Packing rule: open a new box only when the used box has no room,minor,no,
+1.1.5,16,"Bus task: groups stay together, so 76 tourists need four 20-seat buses",minor,no,
+1.1.5,16,"Shared pattern of both situations: fill the first space with the largest, then the next largest, and repeat",core,no,
+1.1.5,17,"Mind map: generalisation produces a model, prototype, formula or algorithm",minor,yes,f1-1.1.5-q06
+3.1.1,70,"Recipes, guides and instructions for daily activities are algorithms too",minor,no,
+3.1.1,70,Definition of an algorithm: a procedure stating the actions and their order for solving a problem,core,no,
+3.1.1,70,"In programming, an algorithm states clearly the steps the computer must follow to get the wanted output",core,no,
+3.1.1,70,Writing rule (a): steps are written in a natural language that people understand,core,no,
+3.1.1,70,"Writing rule (b): every step must be described clearly, not vaguely",core,no,
+3.1.1,71,Writing rule (c): the order of the steps must be correct,core,yes,f1-1.1.2-q08 f1-1.1.2-q10 f1-3.1.1-q01 f1-3.1.1-q04 f1-3.1.1-q06 f1-3.1.4-q05 f1-3.1.4-q12 f1-3.1-q04
+3.1.1,71,"Uniform example: changing the order of the steps gives a different, wrong result",minor,no,
+3.1.1,71,Writing rule (d): an algorithm must end within some time and give meaningful output,core,yes,f1-3.1.3-q02
+3.1.1,71,Algorithms can be represented in many ways; programmers mostly use flowcharts and pseudocode,core,no,
+3.1.1,72,"A flowchart uses graphic symbols (lines, arrows, shapes) to show the order of steps",core,yes,f1-3.1-q10
+3.1.1,73,"Lamp test: check plug, socket switch, turn on the lamp, then check the bulb and circuit",minor,yes,f1-3.1.1-q08
+3.1.1,73,"Pseudocode describes the steps of an algorithm in short, compact sentences",core,yes,f1-3.1-q10
+3.1.1,73,Pseudocode is usually written in Malay or English,minor,no,
+3.1.1,73,Indentation makes pseudocode easier to read,core,no,
+3.1.1,73,MULA marks the start at the top and TAMAT marks the end of an algorithm,minor,yes,f1-3.1-q10 f1-3.1.1-q01
+3.1.1,73,Each algorithm has only one start and one end,minor,no,
+3.1.1,73,"A selection control structure splits the flow into two or more branches, depending on a condition",core,yes,f1-3.1.1-q09 f1-3.1.3-q09 f1-3.1-q05
+3.1.1,73,"The three types of selection: single, double and multiple",core,no,
+3.1.1,73,Single selection: one set of actions runs only when the condition is true,core,yes,f1-3.1.1-q04 f1-3.1-q09
+3.1.1,74,"Single selection in pseudocode is written JIKA, action, TAMAT JIKA",core,yes,f1-3.1.1-q04 f1-3.1.4-q10
+3.1.1,74,"YA means the same as BENAR, and TIDAK the same as PALSU",minor,yes,f1-3.1.1-q09
+3.1.1,74,Double selection: choose between two actions depending on whether one condition is met,core,yes,f1-3.1.1-q01 f1-3.1.1-q06 f1-3.1.1-q07
+3.1.1,74,"In double selection, a true condition runs set A and a false one runs set B",core,yes,f1-3.1.1-q01 f1-3.1.1-q06 f1-3.1.1-q07 f1-3.1.3-q03 f1-3.1.4-q09 f1-3.1.4-q11
+3.1.1,75,Pass example: 65 prints Lulus and 39 prints Gagal when the limit is 40,minor,yes,f1-3.1.3-q04 f1-3.1.4-q12
+3.1.1,75,"The sign >= means greater than or equal to, so the limit value itself is included",core,yes,f1-3.1.1-q10 f1-3.1.3-q04 f1-3.1.4-q02 f1-3.1.4-q11
+3.1.1,75,"Relational operators: equal, greater, greater or equal, less, less or equal",core,yes,f1-3.1.1-q03 f1-3.1.1-q10
+3.1.1,76,Multiple selection has more than two different sets of actions,core,yes,f1-3.1.1-q02
+3.1.1,76,"In multiple selection, the action that runs belongs to the condition found true",core,yes,f1-3.1.1-q02 f1-3.1.1-q03 f1-3.1.3-q07
+3.1.1,77,"If no condition is met, the last JIKA TIDAK action runs",core,yes,f1-3.1.1-q02
+3.1.1,74,"Double selection in pseudocode is written JIKA, action A, JIKA TIDAK, action B, TAMAT JIKA",core,yes,f1-3.1.1-q01 f1-3.1.1-q06 f1-3.1.4-q10 f1-3.1.4-q12
+3.1.1,76,"Multiple selection in pseudocode: several JIKA tests, then one JIKA TIDAK and one TAMAT JIKA",core,yes,f1-3.1.1-q02
+3.1.2,79,"UNTUK in pseudocode: UNTUK counter = 1 HINGGA n, action, TAMBAH 1 kepada counter",core,yes,f1-3.1.4-q12 f1-3.1-q04
+3.1.2,80,"SELAGI in pseudocode: SELAGI condition, action, TAMAT SELAGI",core,yes,f1-3.1.4-q05
+3.1.2,81,"ULANG-SEHINGGA in pseudocode: ULANG, action, SEHINGGA condition",core,yes,f1-3.1-q03
+3.1.2,78,A loop is the part of an algorithm with repeated steps,core,yes,f1-3.1.2-q10 f1-3.1.2-q12
+3.1.2,78,Each repeat of a loop is called an iteration,core,yes,f1-3.1.2-q10
+3.1.2,78,"The three common repetition structures: UNTUK, SELAGI and ULANG-SEHINGGA",core,yes,f1-3.1-q05
+3.1.2,79,UNTUK repeats steps a number of times that is fixed in advance,core,yes,f1-3.1.2-q01 f1-3.1.2-q08 f1-3.1.2-q11
+3.1.2,79,"The counter gets its starting value at the top, before the loop",core,no,
+3.1.2,79,The counter goes up by 1 after each round of UNTUK,core,yes,f1-3.1.2-q01 f1-3.1.2-q11
+3.1.2,79,UNTUK stops when the counter goes past the end value,core,yes,f1-3.1.2-q01 f1-3.1.3-q10
+3.1.2,80,SELAGI repeats steps while the tested condition is true,core,yes,f1-3.1.2-q02 f1-3.1.2-q05 f1-3.1.2-q09 f1-3.1-q11
+3.1.2,80,SELAGI tests the condition before the steps in the loop run,core,yes,f1-3.1.2-q04 f1-3.1.2-q06 f1-3.1.4-q05
+3.1.2,80,SELAGI is used when the number of repeats is not known,minor,no,
+3.1.2,81,ULANG-SEHINGGA repeats steps until the tested condition is true,core,yes,f1-3.1.2-q03 f1-3.1-q03
+3.1.2,81,ULANG-SEHINGGA tests the condition after the steps in the loop run,core,yes,f1-3.1.2-q04 f1-3.1.2-q07
+3.1.2,81,"Like SELAGI, UNTUK has its condition at the top and tests it first",minor,no,
+3.1.2,82,The steps in ULANG-SEHINGGA always run at least once,minor,yes,f1-3.1.2-q07
+3.1.2,82,The ULANG-SEHINGGA condition is the opposite of the SELAGI condition,minor,yes,f1-3.1-q03
+3.1.3,83,An error is a mistake that makes an algorithm fail or give wrong output,core,no,
+3.1.3,83,A logic error means the algorithm does not give the wanted output,core,yes,f1-3.1.3-q11
+3.1.3,83,Logic errors come from a wrong step or from steps in the wrong order,core,yes,f1-3.1.3-q01 f1-3.1.3-q02 f1-3.1.3-q03 f1-3.1.3-q05 f1-3.1.3-q07
+3.1.3,83,Logic errors are caused by human mistakes while building the algorithm,core,no,
+3.1.3,83,A finished algorithm must be reviewed to find errors and improve it,core,no,
+3.1.3,83,Review is also called a quality check,minor,no,
+3.1.3,83,The two review techniques: step through and desk check,core,no,
+3.1.3,84,Desk check is a manual technique for checking the logic of each step and of the flow,core,yes,f1-3.1.3-q06
+3.1.3,84,"Manual technique means processing done without a machine, only pen and paper",core,no,
+3.1.3,84,"Desk check procedure: process sample input by hand, following the steps",core,yes,f1-3.1.3-q06 f1-3.1-q02
+3.1.3,84,"In a desk check, the output obtained is compared with the expected output",core,no,
+3.1.3,84,Sample data should be data that the algorithm normally processes,core,no,
+3.1.3,84,Example: comparing m > n to find the larger of two numbers,minor,yes,f1-3.1.3-q03 f1-3.1.4-q07 f1-3.1.4-q08
+3.1.3,85,Improvement example: add a second test so that equal values are handled,minor,no,
+3.1.3,85,"Mean example: mean = total / how many numbers, worked out after the loop",minor,yes,f1-3.1.4-q03
+3.1.3,86,"Step through checks the logic one step at a time, in the order of the algorithm",core,no,
+3.1.3,86,"Unlike desk check, step through does not use sample data",core,no,
+3.1.3,86,"Error example: adding before increasing the number sums 0 to 9, not 1 to 10",minor,no,
+3.1.4,87,All algorithms have steps in a sequential flow,core,no,
+3.1.4,87,Most algorithms combine selection and repetition structures,core,yes,f1-3.1.4-q01 f1-3.1.4-q04 f1-3.1.4-q05 f1-3.1.4-q09 f1-3.1.4-q11 f1-3.1.4-q12 f1-3.1-q02 f1-3.1-q04
+3.1.4,87,"Six steps for producing pseudocode and flowcharts, from identifying the problem to writing and drawing",core,no,
+3.1.4,87,"For a complex problem, decompose it into smaller problems first",minor,no,
+3.1.4,87,"Petrol example: identify the input, process and output before designing the algorithm",minor,no,
+3.1.4,87,Petrol example: repeat the calculation until the quantity reaches 100 litres,minor,no,
+3.1.4,88,Maze example: some tasks have no input data and no output data,minor,no,
+3.1.4,89,Maze example: direction choices sit inside a SELAGI loop until the robot reaches K,minor,no,
+2.1.1,20,The decimal system uses the ten digits 0 to 9.,core,no,
+2.1.1,20,The decimal system is also called Sistem Asas 10 because it has ten digit choices.,core,no,
+2.1.1,20,Value of a decimal digit = digit x its place value.,core,no,
+2.1.1,21,"Decimal place values are 1, 10, 100, 1000 and so on, each ten times the last.",core,yes,f1-2.1.1-q09
+2.1.1,20,Computers represent data as electrical signals: 0 means Off and 1 means On.,core,no,
+2.1.1,20,All data a computer processes must be changed into binary.,core,no,
+2.1.1,20,A transistor is a tiny switch activated by electronic signals; processing circuits contain millions of them.,core,no,
+2.1.1,20,"A computer program is a set of instructions, written as code by a programmer.",core,no,
+2.1.1,20,Instructions are translated into machine code in binary so the processing unit can run them.,core,no,
+2.1.1,20,"Software, music, documents and information are all stored as binary.",minor,no,
+2.1.1,21,"The binary system uses only two digits, 0 and 1.",core,yes,f1-2.1.1-q03 f1-2.1.1-q06
+2.1.1,21,The binary system is also called Sistem Asas 2 because it has two digit choices.,core,no,
+2.1.1,21,"Value of a binary digit = digit x its place value (16, 8, 4, 2, 1).",core,yes,f1-2.1.1-q01 f1-2.1.1-q02 f1-2.1.1-q04 f1-2.1.1-q05 f1-2.1.1-q07 f1-2.1.1-q08 f1-2.1.1-q10
+2.1.1,21,"Counting in binary: 0, 1, 10, 11, 100 and so on.",minor,no,
+2.1.1,22,"Other number systems exist, such as base 16 and base 8.",minor,no,
+2.1.1,33,Adding a 0 at the right end doubles a binary number.,minor,yes,f1-2.1.1-q11
+2.1.2,23,All computers and most electronic devices use binary to store and process data.,minor,no,
+2.1.2,23,"Binary place values are 1, 2, 4, 8, 16, 32; each is twice the one before.",core,yes,f1-2.1.1-q04 f1-2.1.1-q09 f1-2.1.1-q12
+2.1.2,24,"Place values follow base to the power n, with n = 0, 1, 2, 3 and so on.",core,yes,f1-2.1.1-q04 f1-2.1.1-q09 f1-2.1.1-q12
+2.1.2,24,Place values are written starting with 1 at the right-hand end.,core,yes,f1-2.1.2-q03 f1-2.1.2-q04 f1-2.1.2-q07
+2.1.2,24,"To convert binary to decimal, multiply each digit by its place value and add the products.",core,yes,f1-2.1.2-q01 f1-2.1.2-q02 f1-2.1.2-q03 f1-2.1.2-q05 f1-2.1.2-q06 f1-2.1.2-q08 f1-2.1.2-q09 f1-2.1.2-q10 f1-2.1.2-q11 f1-2.1.2-q12 f1-2.1-q02 f1-2.1-q08
+2.1.2,23,"A row of bulbs can show a binary number: lit is 1, unlit is 0.",minor,no,
+2.1.3,25,"Two methods change decimal to binary: divide by 2 using remainders, and take from the remainder.",core,no,
+2.1.3,25,"Divide by 2 repeatedly, writing each quotient and remainder.",core,yes,f1-2.1.3-q04
+2.1.3,26,Stop dividing when the quotient can no longer be divided (reaches 0).,core,yes,f1-2.1.3-q08
+2.1.3,26,Read the remainders from bottom to top to get the binary number.,core,yes,f1-2.1.3-q04
+2.1.3,25,"Take-from-remainder: write 1 where the place value can be subtracted, then repeat to the last column.",core,yes,f1-2.1.3-q01 f1-2.1.3-q02 f1-2.1.3-q03 f1-2.1.3-q05 f1-2.1.3-q06 f1-2.1.3-q07 f1-2.1.3-q09 f1-2.1.3-q10 f1-2.1.3-q11 f1-2.1.3-q12 f1-2.1-q01
+2.1.3,26,A binary number is read from right to left.,minor,yes,f1-2.1.2-q04
+2.1.3,27,Check the converted number by changing it back to decimal.,minor,no,
+2.1.4,28,Binary addition works in the same way as decimal addition.,minor,no,
+2.1.4,29,"Addition rules 1 to 3: 0+0=0, 0+1=1, 1+0=1.",core,yes,f1-2.1.4-q03
+2.1.4,29,Addition rule 4: 1+1=10.,core,yes,f1-2.1.4-q01 f1-2.1.4-q04 f1-2.1.4-q05 f1-2.1-q05
+2.1.4,29,"Addition rule 5: 10+1=11, used when a column has 1+1 and a carried 1.",core,yes,f1-2.1.4-q02 f1-2.1.4-q06 f1-2.1.4-q07 f1-2.1.4-q11
+2.1.4,29,"Column method: line up the digits and add from the right, carrying to the left.",core,yes,f1-2.1.4-q03 f1-2.1.4-q04 f1-2.1.4-q05 f1-2.1.4-q06 f1-2.1.4-q07 f1-2.1.4-q08 f1-2.1.4-q09 f1-2.1.4-q11 f1-2.1.4-q12 f1-2.1-q03 f1-2.1-q05
+2.1.4,38,Check a binary sum by adding the same numbers in decimal.,core,yes,f1-2.1.4-q10
+2.1.5,31,"Binary subtraction uses the borrow method, similar to decimal subtraction.",core,yes,f1-2.1.5-q02 f1-2.1.5-q12
+2.1.5,31,"Subtraction rules 1 to 3: 0-0=0, 1-0=1, 1-1=0.",core,yes,f1-2.1.5-q01 f1-2.1.5-q05 f1-2.1.5-q07 f1-2.1.5-q11
+2.1.5,31,"Subtraction rule 4: 10-1=1, used after borrowing.",core,yes,f1-2.1.5-q02 f1-2.1.5-q05
+2.1.5,32,"After borrowing, the lending column is reduced, also when the borrow crosses zeros.",core,yes,f1-2.1.5-q03 f1-2.1.5-q06 f1-2.1.5-q09 f1-2.1.5-q12
+2.1.5,31,Subtract column by column from the right using the rules.,core,yes,f1-2.1.5-q01 f1-2.1.5-q03 f1-2.1.5-q04 f1-2.1.5-q06 f1-2.1.5-q07 f1-2.1.5-q08 f1-2.1.5-q09 f1-2.1.5-q10 f1-2.1.5-q11 f1-2.1-q04 f1-2.1-q11
+2.1.5,31,Check a binary subtraction by working it out in decimal.,minor,no,
+2.1.6,33,ASCII is a standard code set in which every keyboard character has its own code.,core,yes,f1-2.1.6-q09
+2.1.6,33,ASCII stands for American Standard Code for Information Interchange.,core,yes,f1-2.1.6-q06
+2.1.6,34,"ASCII has 128 characters, enough for English.",core,yes,f1-2.1.6-q06
+2.1.6,34,Most computer systems today use ASCII.,minor,no,
+2.1.6,34,"Other codes exist for languages with their own characters, such as Chinese and Japanese.",minor,no,
+2.1.6,34,"Pressing a key sends its ASCII code to the processing unit, and the character appears on screen.",core,yes,f1-2.1.6-q02 f1-2.1.6-q09
+2.1.6,35,"Letters, digits and symbols each have an 8-bit code in Jadual 2.7 (A is 01000001).",core,yes,f1-2.1.6-q01 f1-2.1.6-q05 f1-2.1.6-q07 f1-2.1.6-q12 f1-2.1-q06 f1-2.1-q07 f1-2.1-q10
+2.1.6,36,Binary addition can be used on ASCII codes to reach the code of another character.,core,yes,f1-2.1.6-q01 f1-2.1.6-q02 f1-2.1.6-q03 f1-2.1.6-q04 f1-2.1.6-q08 f1-2.1-q09
+2.1.6,36,Binary subtraction can be used on ASCII codes to reach another code or a difference.,core,yes,f1-2.1.6-q05 f1-2.1.6-q10 f1-2.1.6-q11
+2.1.6,36,Adding the ASCII codes of two digits: add only the right four bits and keep 0011 (2+5=7).,core,no,
+2.1.6,36,Subtracting the ASCII codes of two digits: subtract only the right four bits and keep 0011 (8-7=1).,core,no,
+2.2.1,39,"The attributes of a digital image are resolution, dimension and colour depth.",core,yes,f1-2.2.1-q01
+2.2.1,39,The attributes of digital audio include sampling rate and bit depth.,core,yes,f1-2.2.1-q01
+2.2.1,40,"A pixel is a small dot, the smallest element of an image on screen or in print.",core,yes,f1-2.2.1-q02 f1-2.2.1-q07
+2.2.1,39,The colour of each pixel is set by a bit pattern of 0s and 1s.,core,no,
+2.2.1,39,The number of bits stored for each pixel is called piksel per bit (bit per pixel).,core,no,
+2.2.1,39,A digital image is a picture captured and stored as bit patterns.,core,no,
+2.2.1,39,"Digital cameras capture photos, and scanners capture printed pictures, as digital images.",minor,no,
+2.2.1,39,"Digital images can be displayed, printed, sent electronically and edited.",minor,no,
+2.2.1,39,"Digital images are stored on hard disks, flash drives, CDs, DVDs and magnetic tape.",minor,no,
+2.2.1,39,Digital audio is a sound signal changed into binary and stored as bit patterns.,core,no,
+2.2.1,39,Digital audio can be sent electronically and edited with audio software.,minor,no,
+2.2.1,40,"Resolution describes how sharp and clear an image is, through its number of pixels.",core,yes,f1-2.2.1-q07
+2.2.1,40,Resolution is measured in dpi (dots per inch).,core,yes,f1-2.2.1-q01
+2.2.1,40,An image at 72 dpi has 72 x 72 = 5184 pixels in every square inch.,minor,no,
+2.2.1,40,"72 dpi is enough for screen display, but printing needs 300 dpi.",core,no,
+2.2.1,40,"In a black and white image, white is 0, black is 1, and each pixel takes 1 bit.",core,yes,f1-2.2.3-q06
+2.2.1,40,Dimensions can also show resolution: 1920 x 1080 is higher than 1280 x 720.,minor,no,
+2.2.1,41,Dimension is the length and width of an image in pixels.,core,yes,f1-2.2.1-q01
+2.2.1,41,Total pixels = length x width in pixels.,core,yes,f1-2.2.1-q08 f1-2.2.3-q01 f1-2.2.3-q02 f1-2.2.3-q05 f1-2.2.3-q11 f1-2.2-q01
+2.2.1,42,Colour depth is the number of bits used to represent one colour in an image.,core,yes,f1-2.2.1-q02 f1-2.2.1-q07
+2.2.1,42,"More colours need more bits, so colour depth is higher.",core,yes,f1-2.2.1-q05 f1-2.2-q07
+2.2.1,42,"Binari means perduaan, and 1 bit is one binary digit.",minor,no,
+2.2.1,42,"2-bit greyscale codes: 00 white, 01 light grey, 10 dark grey, 11 black.",core,yes,f1-2.2.1-q10
+2.2.1,42,An n-bit colour depth can represent 2 to the power n colours.,core,yes,f1-2.2.1-q03 f1-2.2.1-q04 f1-2.2.1-q05 f1-2.2.3-q08 f1-2.2.3-q09 f1-2.2-q07
+2.2.1,43,A 24-bit photo can use 16 777 216 colours.,core,yes,f1-2.2.1-q05
+2.2.1,45,Audio quality depends on sampling rate and bit depth.,core,yes,f1-2.2.4-q08
+2.2.1,45,Sampling rate is the number of samples taken each second by an ADC.,core,yes,f1-2.2.1-q02 f1-2.2.1-q06
+2.2.1,45,Sampling rate is measured in hertz; 1 Hz is one sample per second.,core,yes,f1-2.2.1-q01 f1-2.2.1-q06 f1-2.2.1-q09
+2.2.1,45,A higher sampling rate gives a more accurate wave and better audio quality.,core,no,
+2.2.1,45,8 kHz is clear enough for speech but poor for music.,minor,no,
+2.2.1,46,"Typical sampling rates and uses, such as 11 025 Hz telephone and 44 100 Hz CD.",minor,no,
+2.2.1,46,Bit depth is the number of bits used to represent the level of each audio sample.,core,yes,f1-2.2.4-q08
+2.2.1,46,More bits per sample make digital audio closer to the original analogue sound.,core,yes,f1-2.2.4-q08
+2.2.1,46,Pendigitalan (digitising) is changing analogue audio into digital audio.,core,no,
+2.2.1,46,An ADC takes voltage samples at time intervals and turns each into a binary value.,core,no,
+2.2.1,47,An n-bit audio depth gives 2 to the power n binary values (16 bit gives 65 536).,core,yes,f1-2.2.4-q08
+2.2.1,47,"Bit depth and channels by medium: telephone 8 bit mono, CD 16 bit stereo, DVD 24 bit stereo.",minor,no,
+2.2.2,48,"Images can be saved in many file formats, chosen according to their use.",core,yes,f1-2.2.2-q02 f1-2.2.2-q10 f1-2.2-q05
+2.2.2,48,JPEG stands for Joint Photographic Experts Group.,core,yes,f1-2.2.2-q07
+2.2.2,48,"JPEG suits images with 256 to 16 million colours, such as digital photos.",core,yes,f1-2.2.2-q02 f1-2.2.2-q10
+2.2.2,48,"JPEG data is compressed, so files are small and download quickly.",core,yes,f1-2.2.2-q01 f1-2.2.2-q02 f1-2.2.2-q03 f1-2.2.2-q10
+2.2.2,48,JPEG compression lowers image quality.,core,yes,f1-2.2.2-q03 f1-2.2.2-q07
+2.2.2,48,GIF stands for Graphics Interchange Format.,core,yes,f1-2.2.2-q07
+2.2.2,48,GIF holds up to 256 colours and suits simple drawings and cartoons.,core,yes,f1-2.2.2-q02 f1-2.2.2-q04 f1-2.2.2-q06
+2.2.2,48,GIF is a compressed format.,core,yes,f1-2.2.2-q01 f1-2.2.5-q06
+2.2.2,48,GIF supports animation by keeping several images in one file.,core,yes,f1-2.2.2-q02 f1-2.2.2-q04 f1-2.2.2-q09 f1-2.2-q05
+2.2.2,48,"BMP data cannot be compressed, so files are large and quality is high.",core,yes,f1-2.2.2-q01 f1-2.2.2-q03 f1-2.2.2-q04 f1-2.2.2-q08 f1-2.2.2-q10 f1-2.2.5-q06
+2.2.2,48,TIFF stands for Tagged Image File Format.,core,yes,f1-2.2.2-q07
+2.2.2,48,TIFF is widely used in printing and desktop publishing.,core,yes,f1-2.2.2-q02 f1-2.2-q05
+2.2.2,48,TIFF can be compressed without harming quality.,core,yes,f1-2.2.2-q01 f1-2.2.2-q05 f1-2.2-q05
+2.2.2,49,PNG is another image format that is becoming more popular.,minor,no,
+2.2.2,49,IrfanView is software that can change image file formats.,minor,no,
+2.2.3,50,"Image quality and size are affected by colour depth, resolution and dimension.",core,yes,f1-2.2.3-q03 f1-2.2-q11
+2.2.3,50,"Higher resolution, dimension and colour depth give a clearer, sharper, more detailed image.",core,yes,f1-2.2.3-q03
+2.2.3,50,"Higher resolution or dimension means more pixels, more bits and bytes, and a bigger file.",core,yes,f1-2.2.3-q03 f1-2.2.3-q05 f1-2.2.3-q11 f1-2.2-q11
+2.2.3,50,Higher colour depth means more bits per pixel and a bigger file.,core,yes,f1-2.2.3-q03 f1-2.2.3-q07 f1-2.2.3-q11 f1-2.2-q11
+2.2.3,50,"Reducing resolution, dimension or colour depth changes an image's quality and file size.",core,yes,f1-2.2.3-q09
+2.2.4,53,Kadar kedalaman bit is the number of bits used for each second of playback.,core,yes,f1-2.2.4-q05
+2.2.4,53,Kadar kedalaman bit is measured in bits per second (bps).,core,no,
+2.2.4,53,Bit rate = sampling rate x bit depth x channels.,core,yes,f1-2.2.4-q01 f1-2.2.4-q02 f1-2.2.4-q03 f1-2.2.4-q06 f1-2.2.4-q07 f1-2.2-q08
+2.2.4,53,Mono audio uses one channel and stereo uses two.,core,yes,f1-2.2.4-q04 f1-2.2.4-q12 f1-2.2.1-q02 f1-2.2.1-q07
+2.2.4,53,"In stereo, L is the left channel and R is the right channel.",minor,yes,f1-2.2.4-q11
+2.2.4,53,A higher bit rate gives a larger audio file for the same length.,core,yes,f1-2.2.4-q04 f1-2.2.4-q05 f1-2.2.4-q07
+2.2.4,53,Audacity is an audio editing application.,minor,yes,f1-2.2.5-q11
+2.2.5,55,"Popular audio file formats are WAVE, MP3 and MIDI.",core,yes,f1-2.2.5-q01 f1-2.2-q03
+2.2.5,55,The compression technique affects audio quality and file size; some discard part of the data.,core,yes,f1-2.2.5-q10 f1-2.2-q09
+2.2.5,55,WAV stands for Waveform Audio File Format.,core,no,
+2.2.5,55,WAV was developed by Microsoft and IBM for personal computers.,minor,yes,f1-2.2.5-q12
+2.2.5,55,"WAV data is uncompressed, so WAV files are large.",core,yes,f1-2.2.5-q03 f1-2.2.5-q04 f1-2.2.5-q06 f1-2.2.5-q12
+2.2.5,55,WAV is used for high-quality recordings with high sampling rate and bit depth.,core,yes,f1-2.2.5-q05 f1-2.2.5-q12
+2.2.5,56,MP3 is short for MPEG Layer III.,core,no,
+2.2.5,56,MP3 was developed by the Moving Picture Expert Group (MPEG).,minor,no,
+2.2.5,56,MP3 compresses audio by discarding data people cannot hear.,core,yes,f1-2.2.5-q04 f1-2.2.5-q10
+2.2.5,56,"MP3 files are small, with lower quality than WAV.",core,yes,f1-2.2.5-q03 f1-2.2.5-q04 f1-2.2.5-q05 f1-2.2-q09
+2.2.5,56,MP3 is popular on the Internet and mobile devices because it is small.,minor,yes,f1-2.2.5-q04 f1-2.2-q05
+2.2.5,56,MIDI stands for Musical Instrument Digital Interface.,core,no,
+2.2.5,56,"MIDI stores instructions and musical notes, not sound as bit patterns.",core,yes,f1-2.2.5-q02 f1-2.2.5-q07 f1-2.2.5-q09 f1-2.2-q05
+2.2.5,56,"MIDI files are very small, much smaller than MP3.",core,yes,f1-2.2.5-q02 f1-2.2.5-q03
+2.2.5,56,"MIDI quality can beat WAV if the instructions are complete, but it depends on the playback device.",core,no,
+2.2.5,56,"WAV and MP3 are hard to change to MIDI, but MIDI is easy to change to them.",minor,no,
+2.2.5,56,The track display of an MP3 looks the same as that of a WAV.,minor,no,
+2.2.6,60,The bit is the smallest unit of computer data.,core,yes,f1-2.2.6-q01
+2.2.6,60,1 bait = 8 bit.,core,yes,f1-2.2.6-q02 f1-2.2.6-q06 f1-2.2.6-q07 f1-2.2.6-q09 f1-2.2.3-q06 f1-2.2.3-q12 f1-2.2.4-q05 f1-2.2.4-q09 f1-2.2-q04 f1-2.2-q08
+2.2.6,60,"Order of storage units: bit, bait, KB, MB, GB, TB.",core,yes,f1-2.2.6-q01 f1-2.2.6-q02 f1-2.2.6-q03
+2.2.6,60,"1 KB = 1024 bait, not 1000.",core,yes,f1-2.2.6-q03 f1-2.2.6-q04 f1-2.2.6-q06 f1-2.2.3-q10 f1-2.2-q01 f1-2.2-q02 f1-2.2-q04
+2.2.6,61,"Each unit above the bait is 1024 times the one before (MB, GB, TB).",core,yes,f1-2.2.6-q03 f1-2.2.6-q05 f1-2.2.6-q08 f1-2.2.6-q09 f1-2.2.6-q10 f1-2.2-q04 f1-2.2-q06 f1-2.2-q10
+2.2.6,61,"One bait holds one character, so a 100-bait message has 100 characters.",minor,no,
+2.2.6,61,1 GB holds almost 300 three-minute MP3 songs of about 3 MB each.,minor,yes,f1-2.2.5-q08
+2.2.6,61,1 TB holds almost 100 high-quality DVD films.,minor,no,
+2.2.6,61,Pixels across = inches x dpi; multiply width by length for total pixels.,core,yes,f1-2.2.3-q04
+2.2.6,61,Greyscale image size: total pixels x 1 bait per pixel.,core,yes,f1-2.2.3-q01 f1-2.2.3-q07 f1-2.2.3-q10 f1-2.2.3-q11
+2.2.6,61,"A colour pixel mixes red, green and blue, so it takes 3 bait.",core,yes,f1-2.2.3-q02 f1-2.2.3-q07 f1-2.2.3-q12 f1-2.2-q01
+2.2.6,62,"Audio file size depends on sampling rate, bit depth, channels and duration.",core,yes,f1-2.2.4-q04 f1-2.2.4-q10
+2.2.6,62,Audio file size = sampling rate x bit depth in bait x channels x duration in seconds.,core,yes,f1-2.2.4-q05 f1-2.2.4-q07 f1-2.2.4-q09 f1-2.2.4-q10 f1-2.2-q02 f1-2.2-q08
+2.2.6,62,"One minute of audio grows from speech to CD, DVD and Blu-ray settings.",minor,no,
+2.2.6,62,"BWF is Broadcast Wave Format, used in broadcasting.",minor,no,
+2.2.6,63,"Before using the formula, change kHz to Hz and minutes to seconds.",minor,no,
+2.2.6,63,"Divide by 1024 at each step to go from bait to KB, MB, GB and TB.",core,yes,f1-2.2.6-q05 f1-2.2.6-q07 f1-2.2.6-q10 f1-2.2-q01 f1-2.2-q02
+2.2.6,60,"Side box: the largest photo, Panorama of Mont Blanc, is 365 gigapiksel.",minor,no,
+4.1.1,94,Definition of code (kod arahan): an instruction telling the computer to do a task,core,no,
+4.1.1,94,Code can be stored in memory and reused,minor,no,
+4.1.1,94,Code is written in a computer language that the computer understands,minor,no,
+4.1.1,94,Definition of a program (atur cara): a set of code that solves a task,core,no,
+4.1.1,94,Definition of a variable: memory storage that holds data for later processing,core,no,
+4.1.1,94,"A variable stores three kinds of data: numbers, text and logical values",core,yes,f1-4.1.1-q01
+4.1.1,94,Logical data True or False is called Boolean,core,yes,f1-4.1.1-q01 f1-4.1-q09
+4.1.1,94,Data held in a variable can be processed,core,yes,f1-4.1.1-q03 f1-4.1.1-q09
+4.1.1,94,"Variables take real data at run time, so one program handles different data sets",core,yes,f1-4.1.1-q08
+4.1.1,94,Definition of mathematical operators,core,no,
+4.1.1,95,"Computer symbols for the four operators: +, -, * and /",core,yes,f1-4.1.1-q02 f1-4.1.1-q06 f1-4.1.1-q03 f1-4.1.5-q11
+4.1.1,95,The Scratch variable 'answer' stores what the user types,core,yes,f1-4.1.1-q03 f1-4.1-q07
+4.1.1,95,"Building in Scratch: choose a sprite, choose a block category, drag blocks to the Script Area",minor,no,
+4.1.2,96,Multiple selection: which instructions run depends on conditions,core,yes,f1-4.1.2-q01 f1-4.1.2-q02 f1-4.1.2-q05 f1-4.1.2-q07 f1-4.1.2-q11
+4.1.2,96,"The coding words IF, IF ELSE and IF ELSE IF ELSE control selection",core,yes,f1-4.1.2-q04 f1-4.1-q06
+4.1.2,96,IF gives single selection (pilihan tunggal),core,yes,f1-4.1.2-q08 f1-4.1.2-q10 f1-4.1-q08
+4.1.2,96,IF ELSE gives two-way selection (dwipilihan),core,yes,f1-4.1-q06 f1-4.1.2-q03 f1-4.1.2-q09
+4.1.2,96,IF ELSE IF ELSE gives multiple selection (pelbagai pilihan),core,yes,f1-4.1.2-q04 f1-4.1.2-q01 f1-4.1.2-q05
+4.1.2,96,Real example: a navigation app chooses a route by condition,minor,yes,f1-4.1.2-q09
+4.1.2,97,"When no condition is met, the last ELSE branch runs",core,yes,f1-4.1.2-q07 f1-4.1.2-q11
+4.1.2,97,Reading a multiple selection flowchart with Ya and Tidak branches,core,no,
+4.1.2,97,"Reading multiple selection pseudocode (JIKA, JIKA TIDAK, TAMAT JIKA)",core,no,
+4.1.3,99,"Definition of repetition, also called a loop (gelung)",core,no,
+4.1.3,99,A loop repeats an action until a condition is met,core,yes,f1-4.1.3-q05 f1-4.1.3-q04 f1-4.1.3-q09 f1-4.1.5-q07
+4.1.3,99,Real example: a driver circles until a parking space is free,minor,no,
+4.1.3,101,The forever block repeats without stopping,core,yes,f1-4.1.3-q06
+4.1.3,101,The repeat block repeats a set number of times,core,yes,f1-4.1.3-q06 f1-4.1.3-q01 f1-4.1.3-q02 f1-4.1.3-q07 f1-4.1.3-q08 f1-4.1.4-q07 f1-4.1.5-q05 f1-4.1-q01 f1-4.1-q06 f1-4.1-q11
+4.1.3,101,The repeat until block repeats until its condition is true,core,yes,f1-4.1.3-q06 f1-4.1.3-q04 f1-4.1.3-q05 f1-4.1.3-q09 f1-4.1.5-q07 f1-4.1-q06
+4.1.4,102,The five phases of program development in order,core,yes,f1-4.1.4-q01 f1-4.1.4-q02 f1-4.1.4-q09 f1-4.1-q03
+4.1.4,102,"Analysis phase: interview the client and set input, process and output",core,yes,f1-4.1.4-q04 f1-4.1.4-q02 f1-4.1.4-q05 f1-4.1.4-q06 f1-4.1-q10
+4.1.4,102,"Design phase: write pseudocode, draw a flowchart and design the GUI",core,yes,f1-4.1.4-q03 f1-4.1.4-q02 f1-4.1-q10
+4.1.4,102,Pseudocode is written in natural human language,core,no,
+4.1.4,102,Pseudocode leaves out detail: variables are not declared and functions not stated,core,no,
+4.1.4,102,Pseudocode has no standard format but must have MULA and TAMAT,core,no,
+4.1.4,102,"A flowchart uses standard symbols, each with its own meaning",core,no,
+4.1.4,102,A flowchart shows the logic flow with symbols joined by directed lines,core,no,
+4.1.4,102,Definition of a graphical user interface (GUI),core,yes,f1-4.1.4-q10
+4.1.4,102,The interface must be user friendly,minor,no,
+4.1.4,102,Coding phase: turn pseudocode into code using a programming language,core,yes,f1-4.1.4-q02 f1-4.1.4-q09
+4.1.4,102,"Examples of programming languages: Visual Basic, Java, Visual C++",minor,no,
+4.1.4,102,"Testing and debugging phase: test the program, find and fix errors",core,yes,f1-4.1.5-q08 f1-4.1.4-q02
+4.1.4,103,Documentation phase produces two kinds: internal and external,core,yes,f1-4.1.4-q08 f1-4.1.4-q02
+4.1.4,103,Internal documentation helps other programmers and clients maintain the program,core,yes,f1-4.1.4-q08
+4.1.4,103,External documentation (user manual) tells end users how to use the program,core,yes,f1-4.1.4-q08
+4.1.4,103,"Worked example: plan a multiplication quiz with random numbers, a loop and selection",minor,no,
+4.1.4,104,"Steps to create a variable in Scratch: Scripts, Data, Make a Variable",minor,no,
+4.1.4,104,Hiding a variable keeps the answer off the screen,minor,no,
+4.1.4,104,The user's answer is compared with a stored variable to mark it right or wrong,minor,no,
+4.1.4,105,Documentation is a report of the whole development process,minor,no,
+4.1.4,106,One part of a program can call the next part to start,minor,no,
+4.1.5,108,Effects of errors: the program stops suddenly or gives wrong output,core,no,
+4.1.5,108,"Errors can happen in the algorithm, pseudocode, flowchart or code",core,no,
+4.1.5,108,"Three types of error: syntax, logic and run time",core,yes,f1-4.1.5-q01 f1-4.1-q02
+4.1.5,108,Syntax error: wrong syntax or format while coding,core,yes,f1-4.1.5-q01 f1-4.1-q02
+4.1.5,108,Example of a syntax error: typing dotcom instead of .com,minor,no,
+4.1.5,108,Logic error: the program runs but gives unwanted output,core,yes,f1-4.1.5-q12 f1-4.1.5-q03 f1-4.1.5-q09 f1-4.1.5-q11 f1-4.1-q02 f1-4.1-q04
+4.1.5,108,Run time error: happens while the program is running,core,yes,f1-4.1.5-q04 f1-4.1-q02
+4.1.5,108,"Causes of run time errors: malware, program flaw, bug, too little memory",core,no,
+4.1.5,108,The book calls a syntax error a semantic error too; it can crash or hang,minor,no,
+4.1.5,108,"GIGO (garbage in, garbage out) is linked to logic errors",minor,no,
+4.1.5,108,Desk check: reread the code in a discussion to find errors,core,no,
+4.1.5,108,"Steps to find errors: check, compare with the algorithm, fix, run again and repeat",core,no,
+4.1.5,109,Step through technique for finding errors,core,no,
+4.1.5,110,Why documentation matters when fixing or improving a program,minor,yes,f1-4.1.4-q08
+4.2.1,111,HTML stands for HyperText Markup Language,core,yes,f1-4.2.1-q11
+4.2.1,111,Tim Berners-Lee developed HTML in 1990,minor,no,
+4.2.1,111,HTML helps Internet users communicate on the World Wide Web,minor,no,
+4.2.1,111,W3C supervises HTML and monitors the WWW,core,no,
+4.2.1,111,HTML is used to build web pages,core,no,
+4.2.1,111,A web browser reads HTML files,core,yes,f1-4.2.2-q02 f1-4.2.9-q10
+4.2.1,111,HTML needs no special software; Notepad is enough,core,yes,f1-4.2.2-q02
+4.2.1,111,HTML files are saved with .html or .htm,core,yes,f1-4.2.1-q12 f1-4.2-q08
+4.2.1,112,Definition of a storyboard,core,yes,f1-4.2.1-q01
+4.2.1,112,A storyboard is a set of ordered graphics for animation or interactive media,minor,no,
+4.2.1,112,A storyboard gives a visual picture so the programmer works in an orderly way,core,yes,f1-4.2.1-q03
+4.2.1,112,A storyboard shows the interface design and layout of each screen,core,yes,f1-4.2.1-q02 f1-4.2.1-q05
+4.2.1,112,A storyboard sets the navigation flow,core,yes,f1-4.2.1-q06 f1-4.2.1-q02
+4.2.1,112,Draw the storyboard before building the web page,core,yes,f1-4.2.1-q03 f1-4.2.1-q09 f1-4.2-q08 f1-4.2.10-q06
+4.2.1,112,"Benefits of a storyboard: number of pages, flow, structure and content are known early",core,yes,f1-4.2.1-q03
+4.2.1,113,Linear structure: each page goes only forward or back,core,no,
+4.2.1,113,Wheel structure: visitors must return to the main page before the next page,core,no,
+4.2.1,113,Branch structure: the main page links to others through a menu system,core,no,
+4.2.1,113,Hierarchy structure: top-down links starting from the main page,core,yes,f1-4.2.1-q08
+4.2.1,113,"Storyboarding uses decomposition, pattern recognition and abstraction",minor,yes,f1-4.2.1-q07
+4.2.1,113,"Questions to answer while sketching, such as the message and visitor comfort",minor,no,
+4.2.1,114,"Steps before sketching: gather information, order from general to specific, set titles, plan links",core,no,
+4.2.1,114,"Look of the page: colour scheme and the type, size and colour of text",core,yes,f1-4.2.1-q02
+4.2.1,114,Check that information on the Internet is valid,minor,no,
+4.2.1,115,"In a storyboard, images and text areas are only sketched and labelled",core,yes,f1-4.2.1-q05
+4.2.2,116,HTML uses instructions called tags,core,yes,f1-4.2.2-q08
+4.2.2,116,Tags are not case sensitive,core,no,
+4.2.2,116,Tags are written inside angle brackets,core,no,
+4.2.2,116,Tags come in pairs,core,yes,f1-4.2.2-q07 f1-4.2-q10
+4.2.2,116,Opening tag and closing tag; the closing tag has a slash,core,yes,f1-4.2.2-q02 f1-4.2.2-q04 f1-4.2.2-q07 f1-4.2.3-q04 f1-4.2.5-q09 f1-4.2.9-q05
+4.2.2,117,The html tags mark the start and end of the program,core,yes,f1-4.2.2-q01 f1-4.2.2-q05
+4.2.2,117,The head tags mark the head section,core,yes,f1-4.2.2-q01
+4.2.2,117,The title tags put text on the browser tab,core,yes,f1-4.2.2-q01 f1-4.2.2-q03 f1-4.2.2-q05 f1-4.2.2-q10 f1-4.2.9-q03 f1-4.2-q04
+4.2.2,117,The body tags hold all page content,core,yes,f1-4.2.2-q01 f1-4.2.3-q08 f1-4.2.9-q11
+4.2.2,117,"Order of the basic tags: title inside head, body after head",core,yes,f1-4.2.2-q06 f1-4.2.2-q09 f1-4.2.3-q12
+4.2.2,118,The p tags show content as one paragraph,core,yes,f1-4.2.2-q02 f1-4.2.2-q05 f1-4.2.2-q10
+4.2.2,118,Steps to save the Notepad file as a web page and open it,minor,yes,f1-4.2-q08
+4.2.3,119,Definition of paragraph headings: show text at a set size,core,yes,f1-4.2.3-q01 f1-4.2.3-q02
+4.2.3,119,Six heading sizes from largest to smallest,core,yes,f1-4.2.3-q01 f1-4.2.3-q02 f1-4.2.3-q03 f1-4.2.3-q06 f1-4.2.3-q11 f1-4.2-q09
+4.2.3,119,Headings are used for titles or in the main part of the page,core,yes,f1-4.2.3-q08
+4.2.3,119,Headings show the structure of the page clearly,core,yes,f1-4.2.3-q05 f1-4.2.3-q09
+4.2.3,119,"Use Heading 1 for the main title, then Heading 2 and so on",core,yes,f1-4.2.3-q09 f1-4.2.3-q10 f1-4.2.3-q12
+4.2.3,119,Headings make reading easier by breaking up the text,core,yes,f1-4.2.3-q05
+4.2.4,121,"Banner, frame and menu attract visitors",minor,no,
+4.2.4,121,Shape and position of a banner,core,no,
+4.2.4,121,"A banner can be static, animated or a link",core,no,
+4.2.4,121,Banners are usually used to advertise a product,core,no,
+4.2.4,121,Early banners had only text and graphics; now also animation and sound,minor,no,
+4.2.4,122,Definition of a banner: a web banner that can act as the page title,core,no,
+4.2.4,123,How to code a banner with an image inside it,core,yes,f1-4.2.4-q05
+4.2.4,124,Definition of a frame: it divides the page into sections,core,yes,f1-4.2.4-q02 f1-4.2.4-q03
+4.2.4,121,Frames make navigation easier,core,no,
+4.2.4,124,"Frames can be horizontal, vertical or a mix",core,yes,f1-4.2.4-q08
+4.2.4,124,rows makes horizontal frames,core,yes,f1-4.2.4-q02 f1-4.2.4-q09 f1-4.2.4-q08
+4.2.4,124,cols makes vertical frames,core,yes,f1-4.2.4-q03 f1-4.2.4-q09 f1-4.2-q05
+4.2.4,124,Percentages set frame size; an asterisk shares the width equally,core,yes,f1-4.2.4-q03 f1-4.2.4-q02 f1-4.2.4-q09
+4.2.4,125,Each frame can load another HTML page with frame name and src,core,yes,f1-4.2.4-q02 f1-4.2.4-q08
+4.2.4,126,Definition of a menu: quick links to parts of a site,core,no,
+4.2.4,121,Purpose of a menu: easier navigation between pages,core,no,
+4.2.4,126,Four types of HTML menu,core,yes,f1-4.2.4-q06 f1-4.2.4-q10
+4.2.4,126,Static links menu: a bar with a list of hypertext links,core,no,
+4.2.4,126,Drop-down menu: a box of choices appears on click,core,yes,f1-4.2.4-q10
+4.2.4,126,Multilevel menu: each choice can open more choices,core,no,
+4.2.4,126,Floating menu: stays still while the page scrolls,core,yes,f1-4.2.4-q06
+4.2.4,126,The nav tag marks navigation links,core,yes,f1-4.2.4-q01 f1-4.2.10-q05
+4.2.4,126,The ul tag makes an unordered list,core,yes,f1-4.2.4-q04 f1-4.2.4-q01 f1-4.2.5-q12
+4.2.4,126,The li tag marks a list item,core,yes,f1-4.2.4-q04 f1-4.2.4-q01 f1-4.2.5-q12
+4.2.5,128,Text and image links make a page interactive and dynamic,core,yes,f1-4.2.10-q01
+4.2.5,128,"Links are navigation tools within a page, a site or between sites",core,yes,f1-4.2.5-q01 f1-4.2.5-q07
+4.2.5,128,Purpose of a text link: helps understand the destination page,core,no,
+4.2.5,128,Purpose of an image link: gives a picture of the destination page,core,no,
+4.2.5,128,The a tag makes text and image links,core,yes,f1-4.2.5-q01 f1-4.2.5-q02 f1-4.2.5-q05 f1-4.2.5-q07 f1-4.2.5-q09 f1-4.2-q01 f1-4.2-q06
+4.2.5,130,Internal link: joins one part of a page to another part of the same page,minor,no,
+4.2.6,130,"Three common image formats: GIF, JPEG and PNG",core,no,
+4.2.6,130,"GIF is cross-platform, so it suits the World Wide Web",core,no,
+4.2.6,130,Weakness of GIF: only 256 colours,core,no,
+4.2.6,130,GIF images can be stored together to give animation,core,no,
+4.2.6,130,Weaknesses of JPEG: not on every system; compression lowers quality,core,no,
+4.2.6,130,JPEG shows the full 16.7 million colours,core,no,
+4.2.6,130,PNG stands for Portable Network Graphics; compressed bitmap with the same quality,core,no,
+4.2.6,130,PNG is like GIF but cannot animate,core,no,
+4.2.6,131,Definition of image copyright and who holds it,core,no,
+4.2.6,131,Using an image without permission breaks copyright and is a crime,core,no,
+4.2.6,131,Check copyright before downloading and using an image,minor,no,
+4.2.6,124,img src means image source and names the image file,core,yes,f1-4.2.6-q01 f1-4.2.6-q11 f1-4.2.9-q01 f1-4.2-q02 f1-4.2-q01
+4.2.6,124,The file name alone works only when image and HTML share a folder,core,yes,f1-4.2.6-q04 f1-4.2.6-q09 f1-4.2.10-q09
+4.2.6,124,"For an image elsewhere on the computer, give the full path",core,yes,f1-4.2.6-q04
+4.2.6,124,"For an image on a website, give its URL",core,yes,f1-4.2.6-q12
+4.2.6,131,img is an empty tag with attributes only and no closing tag,core,yes,f1-4.2.6-q06 f1-4.2.5-q09
+4.2.6,131,alt shows text when the image cannot be shown,core,yes,f1-4.2.6-q02 f1-4.2.6-q05 f1-4.2-q01
+4.2.6,131,"style, width and height set the image size",core,yes,f1-4.2.6-q07 f1-4.2.6-q08 f1-4.2.6-q03
+4.2.6,131,Image size is given in pixels,minor,no,
+4.2.6,131,"Two ways to set size: the style attribute, or width and height",core,yes,f1-4.2.6-q03
+4.2.6,132,The image goes between the body tags,minor,yes,f1-4.2.6-q10 f1-4.2.9-q11
+4.2.7,133,Other names for a pull-down menu,core,no,
+4.2.7,133,Definition of a pull-down menu: a list that appears on click,core,yes,f1-4.2.4-q10
+4.2.7,133,It makes choosing one item from a long list easier,core,yes,f1-4.2.7-q07
+4.2.7,133,The select tag creates the pull-down menu,core,yes,f1-4.2.7-q01 f1-4.2.7-q02 f1-4.2.7-q03 f1-4.2.7-q06 f1-4.2.7-q08 f1-4.2-q01
+4.2.7,133,The option tag inside select lists each choice,core,yes,f1-4.2.7-q01 f1-4.2.7-q02 f1-4.2.7-q03 f1-4.2.7-q08 f1-4.2.7-q09
+4.2.7,133,It prevents wrong entries and spelling mistakes,core,yes,f1-4.2.7-q07
+4.2.8,135,Purpose of a comment space: visitors give feedback,core,yes,f1-4.2.8-q01
+4.2.8,135,Comments go to the website administrator,core,no,
+4.2.8,135,The form and textarea tags go inside body,core,yes,f1-4.2.8-q12
+4.2.8,135,A textarea holds unlimited characters,core,no,
+4.2.8,135,cols and rows set the textarea size,core,yes,f1-4.2.8-q04
+4.2.8,136,The form tag provides a space for user input,core,yes,f1-4.2.8-q10 f1-4.2-q03
+4.2.8,136,The textarea tag takes long text of many lines,core,yes,f1-4.2.8-q03 f1-4.2.8-q02 f1-4.2-q01
+4.2.8,136,The input tag with type submit sends what the user typed,core,yes,f1-4.2.8-q08 f1-4.2.8-q11 f1-4.2.8-q02 f1-4.2.7-q06
+4.2.9,137,Unexpected output means the program has an error,core,no,
+4.2.9,138,Finding and fixing errors is a continuous cycle of steps,core,yes,f1-4.2.9-q08
+4.2.9,138,Common HTML errors: syntax errors and tags in the wrong place,core,yes,f1-4.2.9-q11 f1-4.2.9-q09 f1-4.2.9-q01
+4.2.9,138,Effect of a syntax error: the browser cannot run the code,core,yes,f1-4.2.9-q01 f1-4.2.9-q03
+4.2.9,138,Syntax errors include spelling and punctuation mistakes,core,yes,f1-4.2.9-q01 f1-4.2-q02 f1-4.1-q02
+4.2.9,138,The comment tag is written <!-- ... -->,core,yes,f1-4.2.9-q04 f1-4.2.9-q02 f1-4.2.9-q06 f1-4.2-q07 f1-4.2-q11
+4.2.9,138,Text inside a comment tag is not shown in the browser,core,yes,f1-4.2.8-q09 f1-4.2-q04 f1-4.2.9-q04 f1-4.2.9-q06
+4.2.9,138,Comments make fixing errors easier,core,yes,f1-4.2.9-q12
+4.2.10,139,Definition of a domain,core,no,
+4.2.10,139,On the Internet a domain is defined by its Internet Protocol (IP) address,core,yes,f1-4.2.10-q08
+4.2.10,139,A domain name identifies one or more IP addresses,core,yes,f1-4.2.10-q02 f1-4.2.10-q04
+4.2.10,139,A domain name is used in a URL to identify a web page,core,yes,f1-4.2.10-q02
+4.2.10,139,Definition of a website: a collection of WWW files,core,yes,f1-4.2.10-q03
+4.2.10,139,The main page of a website is the homepage,core,yes,f1-4.2.10-q02 f1-4.2.10-q03 f1-4.2.1-q04
+4.2.10,139,The homepage links to the other pages in the site,core,yes,f1-4.2.10-q02
+4.2.10,139,Definition of an interactive web page,core,yes,f1-4.2.10-q01 f1-4.2.10-q10
+4.2.10,139,"Ways visitors interact: comments, links, audio and video",core,yes,f1-4.2.10-q01
+4.2.10,141,"Features to include: banner, menu, frame, comment space and pull-down menu",core,yes,f1-4.2.10-q10 f1-4.2.10-q05
+4.2.10,140,"Steps to build an interactive page, from topic and storyboard to testing",core,yes,f1-4.2.10-q06 f1-4.2-q08
+4.2.10,141,Users and programmers both test the site and report on it,minor,no,
+4.2.10,143,Register a website and upload the finished pages,minor,no,

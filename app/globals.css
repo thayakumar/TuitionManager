@@ -1974,7 +1974,8 @@ aside nav a[aria-current="page"]::before,
 
 .quest-ocean-stage {
   position: relative;
-  overflow: hidden;
+  /* clip, not hidden: hidden would stop the crossword clue bar from sticking. */
+  overflow: clip;
   border-radius: 28px;
   padding: 20px;
   background-color: #1696d4;

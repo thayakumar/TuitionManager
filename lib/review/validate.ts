@@ -1,5 +1,6 @@
-import type { Checkpoint, Item } from "./types";
-import { GAMES, MAX_PLAY_SECONDS, MIN_PLAY_SECONDS, SECONDS_PER_KIND } from "./games";
+import type { Checkpoint, CrosswordWord, Item } from "./types";
+import { GAMES, SECONDS_PER_KIND } from "./games";
+import { gridLetters } from "./crossword";
 import { inputMatchOptions, normInput } from "./engine";
 
 /**
@@ -174,9 +175,6 @@ export function validateCheckpoints(
     if (!cp.title?.trim() || !cp.titleMs?.trim() || !cp.objective?.trim()) errors.push(`${cp.id}: missing title/titleMs/objective`);
     if (!Number.isInteger(cp.draw) || cp.draw < 5) errors.push(`${cp.id}: draw must be an integer >= 5`);
     if (cp.items.length < cp.draw + 2) errors.push(`${cp.id}: pool (${cp.items.length}) must be at least draw + 2 (${cp.draw + 2})`);
-    const seconds = estimateSeconds(cp);
-    if (seconds < MIN_PLAY_SECONDS || seconds > MAX_PLAY_SECONDS)
-      errors.push(`${cp.id}: estimated ${seconds}s is outside ${MIN_PLAY_SECONDS}-${MAX_PLAY_SECONDS}s (adjust draw or item mix)`);
     for (const item of cp.items) {
       if (seenItemIds.has(item.id)) errors.push(`duplicate item id ${item.id}`);
       seenItemIds.add(item.id);
@@ -185,6 +183,32 @@ export function validateCheckpoints(
     }
     const skills = new Set(cp.items.map((i) => i.skill));
     if (cp.items.length >= 10 && skills.size < 2) errors.push(`${cp.id}: use at least two skills so the teacher sees depth, not just recall`);
+  }
+  return errors;
+}
+
+/** Problems in one form's crossword terms, keyed by leaf level code. */
+export function validateCrosswordTerms(
+  terms: Readonly<Record<string, readonly CrosswordWord[]>>,
+  leafCodes: ReadonlySet<string>,
+): string[] {
+  const errors: string[] = [];
+  const ids = new Set<string>();
+  for (const [code, words] of Object.entries(terms)) {
+    if (!leafCodes.has(code)) errors.push(`crossword ${code}: not a leaf level of this form`);
+    const answers = new Set<string>();
+    for (const w of words) {
+      const letters = gridLetters(w.answer);
+      if (ids.has(w.id)) errors.push(`crossword: duplicate word id ${w.id}`);
+      ids.add(w.id);
+      if (!/^[A-Z]+( [A-Z]+)*$/.test(w.answer)) errors.push(`${w.id}: answer must be capitals A-Z with single spaces`);
+      if (letters.length < 3 || letters.length > 18) errors.push(`${w.id}: answer has ${letters.length} letters (3 to 18 allowed)`);
+      if (answers.has(letters)) errors.push(`${w.id}: ${w.answer} appears twice in ${code}`);
+      answers.add(letters);
+      if (!w.clue?.trim() || !w.clueEn?.trim() || !w.answerEn?.trim()) errors.push(`${w.id}: clue, clueEn and answerEn are required`);
+      if (gridLetters(w.clue).includes(letters)) errors.push(`${w.id}: the clue contains the answer`);
+      if (!Number.isInteger(w.page) || w.page < 1) errors.push(`${w.id}: needs the textbook page`);
+    }
   }
   return errors;
 }

@@ -1,6 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   serverExternalPackages: ["@libsql/client"],
+  // The guides are read from disk by their authorised route, so ship them with it.
+  outputFileTracingIncludes: { "/teacher-guides/[file]": ["./teacher-guides/*.pdf"] },
   async headers() {
     return [
       {

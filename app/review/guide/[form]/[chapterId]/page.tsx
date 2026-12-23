@@ -13,6 +13,7 @@ import {
 import type { FormLevel, Item } from "@/lib/review/types";
 import { Button } from "@/components/ui/button";
 import { PrintButton } from "@/components/print-button";
+import { CrosswordKey } from "@/components/review/crossword-key";
 import { QuestText } from "@/components/review/quest-text";
 
 export const dynamic = "force-dynamic";
@@ -218,7 +219,7 @@ export default async function ChapterTeacherGuidePage({
             {totalQuestions} Questions with Full Answer Keys
           </span>
           <span className="rounded-full bg-black/20 px-3 py-1">
-            Pass Gate: {PASS_PERCENT}% • Target 5–8 min / checkpoint
+            Pass Gate: {PASS_PERCENT}%
           </span>
         </div>
       </header>
@@ -262,6 +263,7 @@ export default async function ChapterTeacherGuidePage({
                     </td>
                     <td className="py-2 pr-3 whitespace-nowrap tabular-nums">
                       {cp.items.length} (draws {cp.draw})
+                      {cp.crossword ? ` + ${cp.crossword.words.length} crossword words` : ""}
                     </td>
                     <td className="py-2 text-muted-foreground">
                       {std.standardPembelajaranMs}
@@ -345,6 +347,8 @@ export default async function ChapterTeacherGuidePage({
                 </div>
               </div>
             </div>
+
+            {cp.crossword && <CrosswordKey checkpoint={cp} />}
 
             {/* Every Question in the Checkpoint */}
             <div className="space-y-4">

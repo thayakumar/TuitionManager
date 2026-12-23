@@ -647,7 +647,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2.4-q11",
         kind: "mcq",
         skill: "understand",
-        prompt: "Apakah maksud huruf `L` dan `R` pada paparan gelombang audio stereo dalam perisian Audacity (Rajah 2.14)?",
+        prompt: "Apakah maksud huruf `L` dan `R` pada paparan gelombang audio stereo (Rajah 2.14 buku teks)?",
         options: [
           { id: "a", text: "Saluran audio Left (Kiri) dan Right (Kanan)" },
           { id: "b", text: "Aras bunyi Loud (Kuat) dan Rendah (Perlahan)" },

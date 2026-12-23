@@ -20,13 +20,16 @@ import {
   type CheckpointProgressSummary,
 } from "./engine";
 import { GAMES, PASS_PERCENT } from "./games";
+import { gridLetters, isCrosswordItemId, itemMarks, roundMarks } from "./crossword";
 import type {
+  Checkpoint,
   ClientItem,
   Confidence,
   Curriculum,
   FormLevel,
   GradeResult,
   ItemResponse,
+  RoundItem,
   Skill,
   ThemeId,
 } from "./types";
@@ -84,6 +87,42 @@ type ResponseRow = {
   time_ms: number;
   answered_at: string;
 };
+
+/** Every question a round on this level can contain, crossword included. */
+function roundItems(checkpoint: Checkpoint): RoundItem[] {
+  return checkpoint.crossword ? [...checkpoint.items, checkpoint.crossword] : checkpoint.items;
+}
+
+/**
+ * Rounds that count as a try. A round the student restarted counts as soon as
+ * one question was answered: otherwise restarting after a few wrong answers
+ * would hide them. A round the app itself retired (its questions were changed)
+ * has its question list emptied and never counts.
+ */
+function countedRounds(rounds: readonly AttemptRow[]): AttemptRow[] {
+  return rounds.filter(
+    (a) =>
+      a.status === "completed" ||
+      (a.status === "abandoned" && Number(a.duration_ms) > 0 && a.item_ids_json !== "[]"),
+  );
+}
+
+/** Score of a counted round. Unanswered questions of a restarted round earn nothing. */
+function roundScore(a: AttemptRow): number {
+  if (a.score_pct !== null) return Number(a.score_pct);
+  return Math.floor((Number(a.points_earned) / Number(a.points_max)) * 100);
+}
+
+/** Tries and playing time up to and including the first pass, or null when not passed yet. */
+function passJourney(rounds: readonly AttemptRow[]): { tries: number; timeMs: number } | null {
+  const counted = countedRounds(rounds);
+  const at = counted.findIndex((a) => a.status === "completed" && roundScore(a) >= PASS_PERCENT);
+  if (at < 0) return null;
+  return {
+    tries: at + 1,
+    timeMs: counted.slice(0, at + 1).reduce((sum, a) => sum + (Number(a.duration_ms) || 0), 0),
+  };
+}
 
 function safeStudentId(value: unknown): number {
   const n = Number(value);
@@ -208,11 +247,13 @@ async function buildCurriculumProgress(
       maxStars += 3;
       const list = byCp.get(cp.id) ?? [];
       const completed = list.filter((a) => a.status === "completed");
+      const counted = countedRounds(list);
+      const journey = passJourney(list);
       const inProg = list.find((a) => a.status === "in_progress") ?? null;
       const bestScore = completed.length
         ? Math.max(...completed.map((a) => a.score_pct ?? 0))
         : null;
-      const firstScore = completed.length ? (completed[0].score_pct ?? 0) : null;
+      const firstScore = counted.length ? roundScore(counted[0]) : null;
       const lastScore = completed.length
         ? (completed[completed.length - 1].score_pct ?? 0)
         : null;
@@ -253,7 +294,11 @@ async function buildCurriculumProgress(
         gameTagline: g.tagline,
         gameIcon: g.icon,
         draw: cp.draw,
-        attempts: completed.length,
+        attempts: counted.length,
+        restarts: counted.length - completed.length,
+        triesToPass: journey?.tries ?? null,
+        timeToPassMs: journey?.timeMs ?? null,
+        crosswordWords: cp.crossword?.words.length ?? 0,
         bestScore,
         firstScore,
         lastScore,
@@ -418,7 +463,7 @@ export async function startOrResumeCheckpoint(
     throw new ReviewError(403, "That checkpoint does not belong to your Form.", "WRONG_FORM_CHECKPOINT");
   }
   const { chapter, checkpoint } = located;
-  const poolMap = new Map(checkpoint.items.map((i) => [i.id, i]));
+  const poolMap = new Map(roundItems(checkpoint).map((i) => [i.id, i]));
 
   return withTransaction(async (tx) => {
     const completedRows = (
@@ -472,8 +517,9 @@ export async function startOrResumeCheckpoint(
     if (activeRow) {
       const ids: string[] = JSON.parse(String(activeRow.item_ids_json));
       if (!ids.length || ids.some((id) => !poolMap.has(id))) {
+        // Retired by the app, not by the student: see countedRounds.
         await tx.execute({
-          sql: "UPDATE review_attempts SET status = 'abandoned' WHERE id = ?",
+          sql: "UPDATE review_attempts SET status = 'abandoned', item_ids_json = '[]' WHERE id = ?",
           args: [activeRow.id],
         });
         activeRow = undefined;
@@ -515,6 +561,8 @@ export async function startOrResumeCheckpoint(
         missedIds,
         seenIds,
       );
+      if (checkpoint.crossword) chosenIds.push(checkpoint.crossword.id);
+      const marks = roundMarks(chosenIds);
       const ins = await tx.execute({
         sql: `INSERT INTO review_attempts(
           student_id, form_level, checkpoint_id, curriculum_version, attempt_number,
@@ -528,7 +576,7 @@ export async function startOrResumeCheckpoint(
           nextNum,
           JSON.stringify(chosenIds),
           seed,
-          chosenIds.length,
+          marks,
           now,
         ],
       });
@@ -544,7 +592,7 @@ export async function startOrResumeCheckpoint(
         seed,
         score_pct: null,
         points_earned: 0,
-        points_max: chosenIds.length,
+        points_max: marks,
         passed: 0,
         duration_ms: 0,
         started_at: now,
@@ -640,10 +688,7 @@ export async function submitCheckpointAnswer(input: {
   if (!activeForm) {
     throw new ReviewError(400, "Your Form level is not configured.", "FORM_NOT_SET");
   }
-  const boundedTimeMs = Math.max(
-    0,
-    Math.min(300_000, Math.round(Number(input.timeMs) || 0)),
-  );
+  const reportedTimeMs = Math.max(0, Math.round(Number(input.timeMs) || 0));
   const confidence: Confidence | null =
     input.confidence === "sure" || input.confidence === "unsure"
       ? input.confidence
@@ -689,8 +734,8 @@ export async function submitCheckpointAnswer(input: {
       ? findCheckpoint(baseCurriculum, String(attempt.checkpoint_id))
       : null;
     const item =
-      checkpoint.items.find((i) => i.id === input.itemId) ??
-      baseLocated?.checkpoint.items.find((i) => i.id === input.itemId);
+      roundItems(checkpoint).find((i) => i.id === input.itemId) ??
+      (baseLocated ? roundItems(baseLocated.checkpoint) : []).find((i) => i.id === input.itemId);
     if (!item) {
       throw new ReviewError(404, "Question definition missing.", "ITEM_MISSING");
     }
@@ -713,12 +758,30 @@ export async function submitCheckpointAnswer(input: {
       if (attempt.status !== "in_progress") {
         throw new ReviewError(409, "This attempt is already completed.", "ALREADY_COMPLETED");
       }
+      if (item.kind === "crossword" && input.response?.kind === "crossword") {
+        // Keep only this grid's words, so the stored answer stays small and clean.
+        const typed = input.response.words ?? {};
+        input.response = {
+          kind: "crossword",
+          words: Object.fromEntries(
+            item.words.map((w) => [w.id, String(typed[w.id] ?? "").toUpperCase().replace(/[^A-Z_]/g, "").slice(0, 24)]),
+          ),
+        };
+      }
       try {
         graded = gradeItem(item, input.response, chapter.misconceptions);
       } catch (e) {
         throw new ReviewError(400, e instanceof Error ? e.message : "Invalid answer format");
       }
       const now = new Date().toISOString();
+      // The browser reports the time, so cap it: per question, and never more
+      // than has really passed since the round started. A crossword takes longer.
+      const roundAgeMs = Math.max(0, Date.parse(now) - Date.parse(String(attempt.started_at)));
+      const boundedTimeMs = Math.min(
+        reportedTimeMs,
+        item.kind === "crossword" ? 3_600_000 : 300_000,
+        Number.isFinite(roundAgeMs) ? Math.max(500, roundAgeMs) : 300_000,
+      );
       await tx.execute({
         sql: `INSERT INTO review_item_responses(
           attempt_id, student_id, form_level, checkpoint_id, item_id, position,
@@ -745,15 +808,21 @@ export async function submitCheckpointAnswer(input: {
 
     const totals = (
       await tx.execute({
-        sql: "SELECT COUNT(*) AS cnt, COALESCE(SUM(score), 0) AS pts, COALESCE(SUM(time_ms), 0) AS dur FROM review_item_responses WHERE attempt_id = ?",
+        sql: "SELECT item_id, score, time_ms FROM review_item_responses WHERE attempt_id = ?",
         args: [attemptId],
       })
-    ).rows[0];
-    const answeredCount = Number(totals?.cnt ?? 0);
-    const pointsEarned = Math.round(Number(totals?.pts ?? 0) * 100) / 100;
-    const durationMs = Number(totals?.dur ?? 0);
-    const pointsMax = itemIds.length;
-    const isComplete = answeredCount >= pointsMax;
+    ).rows;
+    const answeredCount = totals.length;
+    const pointsEarned =
+      Math.round(
+        totals.reduce(
+          (sum, r) => sum + Number(r.score) * itemMarks(String(r.item_id), itemIds),
+          0,
+        ) * 100,
+      ) / 100;
+    const durationMs = totals.reduce((sum, r) => sum + (Number(r.time_ms) || 0), 0);
+    const pointsMax = roundMarks(itemIds);
+    const isComplete = answeredCount >= itemIds.length;
 
     if (isComplete && attempt.status === "in_progress") {
       const scorePct = Math.round((pointsEarned / pointsMax) * 100);
@@ -897,16 +966,25 @@ export type TeacherOverviewRow = {
   accuracyPct: number | null;
   studyDurationMs: number;
   struggleCount: number;
+  /** Questions whose latest answer is "sure" but wrong. */
   blindSpotCount: number;
+  /** Latest crossword result per level: does the student remember the terms? */
+  theoryPct: number | null;
+  /** Latest result on questions that need more than recall. */
+  understandingPct: number | null;
   lastActiveAt: string | null;
 };
+
+function asPercent(value: number | null | undefined): number | null {
+  return value === null || value === undefined ? null : Math.round(Number(value) * 100);
+}
 
 export async function getTeacherReviewOverview(): Promise<{
   students: TeacherOverviewRow[];
   availableForms: FormLevel[];
 }> {
   await requireAdminActor();
-  const [students, attemptAgg, respAgg] = await Promise.all([
+  const [students, attemptAgg, respAgg, latestAgg, crosswordRows] = await Promise.all([
     queryAll<StudentRow>(
       "SELECT id, name, grade_level, active FROM students ORDER BY active DESC, name ASC",
     ),
@@ -926,6 +1004,7 @@ export async function getTeacherReviewOverview(): Promise<{
               MAX(completed_at) AS last_at
        FROM review_attempts
        WHERE status = 'completed'
+          OR (status = 'abandoned' AND duration_ms > 0 AND item_ids_json <> '[]')
        GROUP BY student_id, form_level, checkpoint_id`,
     ),
     queryAll<{
@@ -933,14 +1012,41 @@ export async function getTeacherReviewOverview(): Promise<{
       form_level: number;
       total_q: number;
       correct_q: number;
-      blind_spots: number;
     }>(
       `SELECT student_id, form_level,
               COUNT(*) AS total_q,
-              COALESCE(SUM(correct), 0) AS correct_q,
-              COALESCE(SUM(CASE WHEN confidence = 'sure' AND correct = 0 THEN 1 ELSE 0 END), 0) AS blind_spots
+              COALESCE(SUM(correct), 0) AS correct_q
        FROM review_item_responses
+       WHERE item_id NOT LIKE '%-xw'
        GROUP BY student_id, form_level`,
+    ),
+    // Only the latest answer to each question says what the student knows now.
+    queryAll<{
+      student_id: number;
+      form_level: number;
+      blind_spots: number;
+      understanding: number | null;
+    }>(
+      `SELECT student_id, form_level,
+              COALESCE(SUM(CASE WHEN item_id NOT LIKE '%-xw' AND confidence = 'sure' AND correct = 0 THEN 1 ELSE 0 END), 0) AS blind_spots,
+              AVG(CASE WHEN item_id NOT LIKE '%-xw' AND skill <> 'recall' THEN score END) AS understanding
+       FROM (
+         SELECT student_id, form_level, item_id, skill, score, correct, confidence,
+                ROW_NUMBER() OVER (PARTITION BY student_id, form_level, item_id ORDER BY answered_at DESC, id DESC) AS newest
+         FROM review_item_responses
+       )
+       WHERE newest = 1
+       GROUP BY student_id, form_level`,
+    ),
+    // Oldest first: a word can also be asked by the boss level, and its last answer counts.
+    queryAll<ResponseRow>(
+      `SELECT * FROM (
+         SELECT *, ROW_NUMBER() OVER (PARTITION BY student_id, form_level, item_id ORDER BY answered_at DESC, id DESC) AS newest
+         FROM review_item_responses
+         WHERE item_id LIKE '%-xw'
+       )
+       WHERE newest = 1
+       ORDER BY answered_at, id`,
     ),
   ]);
 
@@ -968,6 +1074,9 @@ export async function getTeacherReviewOverview(): Promise<{
     const rq = form
       ? respAgg.find((r) => Number(r.student_id) === s.id && Number(r.form_level) === form)
       : undefined;
+    const now = form
+      ? latestAgg.find((r) => Number(r.student_id) === s.id && Number(r.form_level) === form)
+      : undefined;
     const accuracyPct =
       rq && Number(rq.total_q) > 0
         ? Math.round((Number(rq.correct_q) / Number(rq.total_q)) * 100)
@@ -988,7 +1097,14 @@ export async function getTeacherReviewOverview(): Promise<{
       accuracyPct,
       studyDurationMs,
       struggleCount,
-      blindSpotCount: Number(rq?.blind_spots ?? 0),
+      blindSpotCount: Number(now?.blind_spots ?? 0),
+      theoryPct: curriculum
+        ? theoryReport(
+            curriculum,
+            crosswordRows.filter((r) => Number(r.student_id) === s.id && Number(r.form_level) === form),
+          ).theoryPct
+        : null,
+      understandingPct: asPercent(now?.understanding),
       lastActiveAt,
     };
   });
@@ -1060,6 +1176,37 @@ export type ItemDeepDive = {
   }>;
 };
 
+/**
+ * Theory recall (crossword) against understanding (questions that need more than
+ * recall). Kept apart because a student can memorise every term and still not
+ * be able to use one.
+ */
+export type TheoryReport = {
+  /** Latest crossword answer per word. */
+  theoryPct: number | null;
+  /** Each word's very first answer. */
+  theoryFirstTryPct: number | null;
+  wordsKnown: number;
+  wordsAsked: number;
+  wordsInForm: number;
+  understandingPct: number | null;
+  understandingQuestions: number;
+  verdict: "memorises" | "understands" | "secure" | "developing" | null;
+  /** Words whose latest answer is wrong, most missed first. */
+  weakWords: Array<{
+    wordId: string;
+    code: string;
+    page: number;
+    answer: string;
+    answerEn: string;
+    clue: string;
+    clueEn: string;
+    timesWrong: number;
+    timesAsked: number;
+    lastTyped: string;
+  }>;
+};
+
 export type TeacherStudentReport = {
   student: {
     id: number;
@@ -1080,6 +1227,8 @@ export type TeacherStudentReport = {
     totalStars: number;
     maxStars: number;
     completedAttempts: number;
+    /** Rounds the student restarted after answering at least one question. */
+    restartedAttempts: number;
     inProgressAttempts: number;
     firstTryPassRatePct: number | null;
     avgNormalisedGainPct: number | null;
@@ -1115,6 +1264,9 @@ export type TeacherStudentReport = {
         gameName: string;
         objective: string;
         normalisedGainPct: number | null;
+        /** Latest crossword on this level, and latest score on its other questions. */
+        theoryPct: number | null;
+        questionsPct: number | null;
         attemptHistory: Array<{
           id: number;
           attemptNumber: number;
@@ -1126,12 +1278,111 @@ export type TeacherStudentReport = {
           durationMs: number;
           startedAt: string;
           completedAt: string | null;
+          answered: number;
+          total: number;
+          /** What went wrong in this round. */
+          wrong: Array<{ itemId: string; prompt: string; given: string; solution: string }>;
         }>;
       }
     >;
   }>;
   items: ItemDeepDive[];
+  theory: TheoryReport;
 };
+
+const EMPTY_THEORY: TheoryReport = {
+  theoryPct: null,
+  theoryFirstTryPct: null,
+  wordsKnown: 0,
+  wordsAsked: 0,
+  wordsInForm: 0,
+  understandingPct: null,
+  understandingQuestions: 0,
+  verdict: null,
+  weakWords: [],
+};
+
+const THEORY_STRONG = 80;
+const UNDERSTANDING_STRONG = 70;
+
+function theoryReport(
+  curriculum: Curriculum,
+  responses: readonly ResponseRow[],
+): TheoryReport {
+  const words = new Map<string, { code: string; word: NonNullable<Checkpoint["crossword"]>["words"][number] }>();
+  for (const chapter of curriculum.chapters)
+    for (const cp of chapter.checkpoints)
+      if (!cp.boss) for (const word of cp.crossword?.words ?? []) words.set(word.id, { code: cp.code, word });
+
+  // A word's history runs through its own level and the boss level.
+  const history = new Map<string, string[]>();
+  const latestQuestion = new Map<string, number>();
+  for (const r of responses) {
+    if (!isCrosswordItemId(r.item_id)) {
+      if (r.skill !== "recall") latestQuestion.set(r.item_id, Number(r.score));
+      continue;
+    }
+    const typed = (JSON.parse(String(r.response_json)) as Extract<ItemResponse, { kind: "crossword" }>).words ?? {};
+    const asked =
+      curriculum.chapters
+        .flatMap((c) => c.checkpoints)
+        .find((cp) => cp.crossword?.id === r.item_id)?.crossword?.words ?? [];
+    for (const w of asked) {
+      const list = history.get(w.id) ?? [];
+      list.push(gridLetters(typed[w.id]));
+      history.set(w.id, list);
+    }
+  }
+
+  let known = 0;
+  let firstKnown = 0;
+  const weakWords: TheoryReport["weakWords"] = [];
+  for (const [id, typed] of history) {
+    const found = words.get(id);
+    if (!found) continue;
+    const { word, code } = found;
+    const target = gridLetters(word.answer);
+    if (typed[0] === target) firstKnown++;
+    if (typed[typed.length - 1] === target) known++;
+    else
+      weakWords.push({
+        wordId: id,
+        code,
+        page: word.page,
+        answer: word.answer,
+        answerEn: word.answerEn,
+        clue: word.clue,
+        clueEn: word.clueEn,
+        timesWrong: typed.filter((t) => t !== target).length,
+        timesAsked: typed.length,
+        lastTyped: typed[typed.length - 1],
+      });
+  }
+  weakWords.sort((a, b) => b.timesWrong - a.timesWrong || a.code.localeCompare(b.code));
+
+  const asked = known + weakWords.length;
+  const theoryPct = asked ? Math.round((known / asked) * 100) : null;
+  const understandingPct = latestQuestion.size
+    ? Math.round(([...latestQuestion.values()].reduce((a, b) => a + b, 0) / latestQuestion.size) * 100)
+    : null;
+  let verdict: TheoryReport["verdict"] = null;
+  if (theoryPct !== null && understandingPct !== null) {
+    const recalls = theoryPct >= THEORY_STRONG;
+    const applies = understandingPct >= UNDERSTANDING_STRONG;
+    verdict = recalls ? (applies ? "secure" : "memorises") : applies ? "understands" : "developing";
+  }
+  return {
+    theoryPct,
+    theoryFirstTryPct: asked ? Math.round((firstKnown / asked) * 100) : null,
+    wordsKnown: known,
+    wordsAsked: asked,
+    wordsInForm: words.size,
+    understandingPct,
+    understandingQuestions: latestQuestion.size,
+    verdict,
+    weakWords,
+  };
+}
 
 const SKILL_LABELS: Record<Skill, string> = {
   recall: "Recall (Facts & Terms)",
@@ -1195,6 +1446,7 @@ export async function getTeacherStudentReviewReport(
       misconceptions: [],
       chapters: [],
       items: [],
+      theory: EMPTY_THEORY,
     };
   }
 
@@ -1213,6 +1465,16 @@ export async function getTeacherStudentReviewReport(
       [sid, viewingForm] as InValue[],
     ),
   ]);
+
+  // The crossword is reported on its own (see TheoryReport), so it never mixes
+  // into question accuracy, skills or calibration.
+  const questionResponses = allResponses.filter((r) => !isCrosswordItemId(r.item_id));
+  const responsesByAttempt = new Map<number, typeof allResponses>();
+  for (const r of allResponses) {
+    const list = responsesByAttempt.get(Number(r.attempt_id)) ?? [];
+    list.push(r);
+    responsesByAttempt.set(Number(r.attempt_id), list);
+  }
 
   const baseCurr = curriculumFor(viewingForm);
   const idxMap = baseCurr ? itemIndex(baseCurr) : new Map();
@@ -1253,25 +1515,36 @@ export async function getTeacherStudentReviewReport(
       checkpoints: ch.checkpoints.map((cp) => {
         const rawCp = rawChapter.checkpoints.find((x) => x.id === cp.checkpointId)!;
         const list = attemptsByCp.get(cp.checkpointId) ?? [];
-        const comp = list.filter((a) => a.status === "completed");
+        const comp = countedRounds(list);
         let normalisedGainPct: number | null = null;
         if (comp.length >= 1) {
           cpsAttempted++;
-          if ((comp[0].score_pct ?? 0) >= PASS_PERCENT) cpsPassedFirstTry++;
+          if (passJourney(list)?.tries === 1) cpsPassedFirstTry++;
         }
         if (comp.length >= 2) {
-          const pre = comp[0].score_pct ?? 0;
-          const post = Math.max(...comp.map((a) => a.score_pct ?? 0));
+          const pre = roundScore(comp[0]);
+          const post = Math.max(...comp.map(roundScore));
           if (pre < 100) {
             normalisedGainPct = Math.round(((post - pre) / (100 - pre)) * 100);
             gains.push(normalisedGainPct);
           }
         }
+        const latestScores = new Map<string, number>();
+        for (const a of list)
+          for (const r of responsesByAttempt.get(Number(a.id)) ?? [])
+            latestScores.set(r.item_id, Number(r.score));
+        const crosswordScore = rawCp.crossword ? latestScores.get(rawCp.crossword.id) : undefined;
+        const questionScores = [...latestScores].filter(([id]) => !isCrosswordItemId(id)).map(([, v]) => v);
+        const known = new Map(roundItems(rawCp).map((i) => [i.id, i]));
         return {
           ...cp,
           objective: rawCp.objective,
           normalisedGainPct,
-          attemptHistory: list.map((a) => ({
+          theoryPct: asPercent(crosswordScore),
+          questionsPct: questionScores.length
+            ? asPercent(questionScores.reduce((x, y) => x + y, 0) / questionScores.length)
+            : null,
+          attemptHistory: list.filter((a) => a.item_ids_json !== "[]").map((a) => ({
             id: Number(a.id),
             attemptNumber: Number(a.attempt_number),
             status: a.status,
@@ -1282,6 +1555,22 @@ export async function getTeacherStudentReviewReport(
             durationMs: Number(a.duration_ms),
             startedAt: a.started_at,
             completedAt: a.completed_at,
+            answered: responsesByAttempt.get(Number(a.id))?.length ?? 0,
+            total: (JSON.parse(String(a.item_ids_json)) as string[]).length,
+            wrong: (responsesByAttempt.get(Number(a.id)) ?? [])
+              .filter((r) => Number(r.correct) !== 1)
+              .map((r) => {
+                const item = known.get(r.item_id) ?? idxMap.get(r.item_id)?.item;
+                if (!item)
+                  return { itemId: r.item_id, prompt: "(question no longer in the bank)", given: "", solution: "" };
+                const response = JSON.parse(String(r.response_json)) as ItemResponse;
+                return {
+                  itemId: r.item_id,
+                  prompt: item.prompt,
+                  given: describeResponse(item, response),
+                  solution: gradeItem(item, response, rawChapter.misconceptions).solution,
+                };
+              }),
           })),
         };
       }),
@@ -1307,21 +1596,13 @@ export async function getTeacherStudentReviewReport(
   }
 
   const byItem = new Map<string, Array<ResponseRow & { attempt_number: number }>>();
-  for (const r of allResponses) {
+  for (const r of questionResponses) {
     const ok = Number(r.correct) === 1;
-    if (r.confidence === "sure" || r.confidence === "unsure") {
-      calibration.totalWithConfidence++;
-      if (r.confidence === "sure" && ok) calibration.sureCorrect++;
-      else if (r.confidence === "sure" && !ok) calibration.sureWrong++;
-      else if (r.confidence === "unsure" && ok) calibration.unsureCorrect++;
-      else calibration.unsureWrong++;
-    }
     const sk = (r.skill as Skill) in SKILL_LABELS ? (r.skill as Skill) : "apply";
     const bucket = skillAcc.get(sk)!;
     bucket.attempts++;
     if (ok) bucket.correct++;
     bucket.timeSum += Number(r.time_ms) || 0;
-    if (r.confidence === "sure" && !ok) bucket.blindSpots++;
 
     const arr = byItem.get(r.item_id) ?? [];
     arr.push(r);
@@ -1358,6 +1639,13 @@ export async function getTeacherStudentReviewReport(
     const firstCorrectIdx = timeline.findIndex((t) => Number(t.correct) === 1);
     const attemptsToFirstCorrect = firstCorrectIdx >= 0 ? firstCorrectIdx + 1 : null;
     const currentlyMastered = Number(latest.correct) === 1;
+    if (skBucket && !currentlyMastered && latest.confidence === "sure") skBucket.blindSpots++;
+    // Latest answer only: a mistake the student has since fixed is not a blind spot.
+    if (latest.confidence === "sure" || latest.confidence === "unsure") {
+      calibration.totalWithConfidence++;
+      if (latest.confidence === "sure") calibration[currentlyMastered ? "sureCorrect" : "sureWrong"]++;
+      else calibration[currentlyMastered ? "unsureCorrect" : "unsureWrong"]++;
+    }
     const wrongAttempts = timeline.filter((t) => Number(t.correct) === 0).length;
 
     let latestMisconceptionTag: string | null = null;
@@ -1559,8 +1847,25 @@ export async function getTeacherStudentReviewReport(
     });
   }
 
-  const totalAnswered = allResponses.length;
-  const totalCorrect = allResponses.filter((r) => Number(r.correct) === 1).length;
+  const theory = theoryReport(curriculum, allResponses);
+  if (theory.verdict === "memorises") {
+    recommendations.unshift({
+      severity: "focus",
+      title: `Knows the terms (${theory.theoryPct}%) but struggles to use them (${theory.understandingPct}%)`,
+      detail: "High crossword score, low score on questions that need more than recall. This is memorising, not understanding.",
+      action: "Ask for an example of each term from daily life, then work through one question together before the next round.",
+    });
+  } else if (theory.verdict === "understands") {
+    recommendations.unshift({
+      severity: "focus",
+      title: `Can apply ideas (${theory.understandingPct}%) but forgets the terms (${theory.theoryPct}%)`,
+      detail: "Understands the topic but would lose marks where the exam asks for the textbook term or definition.",
+      action: `Drill the weak words below${theory.weakWords[0] ? `, starting with ${theory.weakWords[0].answer}` : ""}.`,
+    });
+  }
+
+  const totalAnswered = questionResponses.length;
+  const totalCorrect = questionResponses.filter((r) => Number(r.correct) === 1).length;
 
   return {
     student: {
@@ -1584,6 +1889,7 @@ export async function getTeacherStudentReviewReport(
       totalStars: mapView.totalStars,
       maxStars: mapView.maxStars,
       completedAttempts: completedAttempts.length,
+      restartedAttempts: countedRounds(allAttempts).length - completedAttempts.length,
       inProgressAttempts: inProgressAttempts.length,
       firstTryPassRatePct: cpsAttempted
         ? Math.round((cpsPassedFirstTry / cpsAttempted) * 100)
@@ -1603,5 +1909,120 @@ export async function getTeacherStudentReviewReport(
     misconceptions,
     chapters,
     items,
+    theory,
   };
+}
+
+/** One question's record across every student of a form. */
+export type HardQuestion = {
+  itemId: string;
+  code: string;
+  chapterNumber: number;
+  prompt: string;
+  solution: string;
+  students: number;
+  firstTryWrongPct: number;
+  stillWrong: number;
+  /** Average tries before the first correct answer, over students who got there. */
+  avgTriesToCorrect: number | null;
+};
+
+export type FormInsights = {
+  form: FormLevel;
+  studentsPlayed: number;
+  hardest: HardQuestion[];
+  weakestWords: Array<{ wordId: string; code: string; page: number; answer: string; answerEn: string; clue: string; students: number; missedPct: number }>;
+};
+
+/** Class view for one form: which questions and which terms trip up the most students. */
+export async function getTeacherFormInsights(form: FormLevel): Promise<FormInsights> {
+  await requireAdminActor();
+  const curriculum = await loadEffectiveCurriculum(form);
+  if (!curriculum) return { form, studentsPlayed: 0, hardest: [], weakestWords: [] };
+  const rows = await queryAll<ResponseRow>(
+    "SELECT * FROM review_item_responses WHERE form_level = ? ORDER BY answered_at ASC, id ASC",
+    [form],
+  );
+  const index = itemIndex(curriculum);
+  const timelines = new Map<string, Map<number, ResponseRow[]>>();
+  for (const r of rows) {
+    const students = timelines.get(r.item_id) ?? new Map<number, ResponseRow[]>();
+    const list = students.get(Number(r.student_id)) ?? [];
+    list.push(r);
+    students.set(Number(r.student_id), list);
+    timelines.set(r.item_id, students);
+  }
+
+  const hardest: HardQuestion[] = [];
+  for (const [itemId, students] of timelines) {
+    const meta = index.get(itemId);
+    if (!meta) continue;
+    const runs = [...students.values()];
+    const firstWrong = runs.filter((t) => Number(t[0].correct) !== 1).length;
+    if (!firstWrong) continue;
+    const tries = runs
+      .map((t) => t.findIndex((r) => Number(r.correct) === 1))
+      .filter((i) => i >= 0)
+      .map((i) => i + 1);
+    const sample = runs[0][0];
+    hardest.push({
+      itemId,
+      code: meta.checkpoint.code,
+      chapterNumber: meta.chapter.number,
+      prompt: meta.item.prompt,
+      solution: gradeItem(meta.item, JSON.parse(String(sample.response_json)) as ItemResponse, {}).solution,
+      students: runs.length,
+      firstTryWrongPct: Math.round((firstWrong / runs.length) * 100),
+      stillWrong: runs.filter((t) => Number(t[t.length - 1].correct) !== 1).length,
+      avgTriesToCorrect: tries.length
+        ? Math.round((tries.reduce((a, b) => a + b, 0) / tries.length) * 10) / 10
+        : null,
+    });
+  }
+  // More students missing it outranks one student missing it.
+  hardest.sort(
+    (a, b) =>
+      b.students * b.firstTryWrongPct - a.students * a.firstTryWrongPct ||
+      b.stillWrong - a.stillWrong ||
+      a.itemId.localeCompare(b.itemId),
+  );
+
+  const byStudent = new Map<number, ResponseRow[]>();
+  for (const r of rows) {
+    const list = byStudent.get(Number(r.student_id)) ?? [];
+    list.push(r);
+    byStudent.set(Number(r.student_id), list);
+  }
+  const askedBy = new Map<string, Set<number>>();
+  const missedBy = new Map<string, FormInsights["weakestWords"][number] & { missed: number }>();
+  for (const [studentId, list] of byStudent) {
+    for (const w of theoryReport(curriculum, list).weakWords) {
+      const entry = missedBy.get(w.wordId) ?? {
+        wordId: w.wordId, code: w.code, page: w.page, answer: w.answer, answerEn: w.answerEn, clue: w.clue,
+        students: 0, missedPct: 0, missed: 0,
+      };
+      entry.missed++;
+      missedBy.set(w.wordId, entry);
+    }
+    for (const r of list) {
+      if (!isCrosswordItemId(r.item_id)) continue;
+      for (const id of Object.keys(
+        (JSON.parse(String(r.response_json)) as Extract<ItemResponse, { kind: "crossword" }>).words ?? {},
+      )) {
+        const set = askedBy.get(id) ?? new Set<number>();
+        set.add(studentId);
+        askedBy.set(id, set);
+      }
+    }
+  }
+  const weakestWords = [...missedBy.values()]
+    .map(({ missed, ...w }) => {
+      const students = Math.max(missed, askedBy.get(w.wordId)?.size ?? 0);
+      return { ...w, students, missedPct: Math.round((missed / students) * 100), missed };
+    })
+    .sort((a, b) => b.missed - a.missed || b.missedPct - a.missedPct || a.code.localeCompare(b.code))
+    .slice(0, 20)
+    .map(({ missed: _missed, ...w }) => w);
+
+  return { form, studentsPlayed: byStudent.size, hardest: hardest.slice(0, 25), weakestWords };
 }

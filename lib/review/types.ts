@@ -5,7 +5,7 @@
  * has an ordered list of checkpoints: one per leaf subtopic (e.g. 2.1.3) plus a
  * section "boss" checkpoint (e.g. 2.1) that interleaves everything in that
  * section. Every checkpoint plays exactly one game, drawing `draw` items from
- * its item pool so retries are not pure memorisation.
+ * its item pool so retries are not pure memorisation, then a theory crossword.
  *
  * Answers live only on the server. The client receives `ClientItem`s that have
  * every answer key stripped (see lib/review/engine.ts).
@@ -132,6 +132,27 @@ export type BinaryItem = ItemBase & {
   target: number;
 };
 
+/** One theory term. Students see only the Malay; the English is for the teacher's view. */
+export type CrosswordWord = {
+  /** Stable and unique, e.g. "f1-1.1.1-w03". It reaches the browser, so it must not hint at the answer. */
+  id: string;
+  /** The textbook's term in capitals, A-Z and single spaces: "TEKNIK LERAIAN". */
+  answer: string;
+  clue: string;
+  answerEn: string;
+  clueEn: string;
+  /** Printed textbook page that teaches the term. */
+  page: number;
+};
+
+/**
+ * Theory crossword that closes a round. Not part of `Checkpoint.items`: it is
+ * attached from lib/review/content/crossword and never drawn from the pool.
+ * Partial credit = correct words / words.
+ */
+export type CrosswordItem = ItemBase & { kind: "crossword"; words: CrosswordWord[] };
+
+/** A question from a level's pool (everything except the closing crossword). */
 export type Item =
   | McqItem
   | MultiItem
@@ -143,6 +164,9 @@ export type Item =
   | BinaryItem;
 
 export type ItemKind = Item["kind"];
+
+/** Anything a round can contain. */
+export type RoundItem = Item | CrosswordItem;
 
 export type Checkpoint = {
   /** Namespaced and stable: "f1-1.1.3" or boss "f1-1.1". */
@@ -158,9 +182,11 @@ export type Checkpoint = {
   game: GameId;
   /** What the student must show, in teacher language. */
   objective: string;
-  /** Items drawn per attempt. Validator keeps estimated play time within 5-8 minutes. */
+  /** Items drawn per attempt, before the crossword. */
   draw: number;
   items: Item[];
+  /** Theory crossword that closes every round. Absent until the form's terms are written. */
+  crossword?: CrosswordItem;
 };
 
 export type Chapter = {
@@ -187,7 +213,30 @@ export type Curriculum = {
 
 // ---------- client-safe shapes (no answers) ----------
 
+export type ClientCrosswordEntry = {
+  id: string;
+  number: number;
+  dir: "across" | "down";
+  row: number;
+  col: number;
+  /** Letters to fill in, without spaces. */
+  length: number;
+  /** Letters per word of the term: TEKNIK LERAIAN -> [6, 7]. */
+  parts: number[];
+  clue: string;
+};
+
 export type ClientItem =
+  | {
+      id: string;
+      kind: "crossword";
+      skill: Skill;
+      prompt: string;
+      code?: string;
+      rows: number;
+      cols: number;
+      entries: ClientCrosswordEntry[];
+    }
   | (Omit<McqItem, "answer" | "explanation" | "options"> & { options: { id: string; text: string }[] })
   | (Omit<MultiItem, "answer" | "explanation" | "options"> & {
       options: { id: string; text: string }[];
@@ -209,7 +258,8 @@ export type ItemResponse =
   | { kind: "sort"; placement: Record<string, string> } // cardId -> bucketId
   | { kind: "input"; value: string }
   | { kind: "bug"; line: number }
-  | { kind: "binary"; value: string }; // e.g. "00101101"
+  | { kind: "binary"; value: string } // e.g. "00101101"
+  | { kind: "crossword"; words: Record<string, string> }; // wordId -> letters typed
 
 export type Confidence = "sure" | "unsure";
 
@@ -220,4 +270,6 @@ export type GradeResult = {
   /** Human-readable correct answer for feedback. */
   solution: string;
   explanation: string;
+  /** Crossword only: the result of each word. */
+  words?: Record<string, { correct: boolean; answer: string }>;
 };

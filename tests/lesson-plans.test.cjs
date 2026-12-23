@@ -231,7 +231,7 @@ test("per-student Form 1–5 lesson plans filter completed subchapters out of su
 
     // Review Quest /review page renders the 2-tab ReviewSubnav (Students | Question Bank) without stacking 5 guide cards above roster
     const ReviewPage = f.load("app/review/page.tsx").default;
-    const reviewHtml = renderToStaticMarkup(await ReviewPage());
+    const reviewHtml = renderToStaticMarkup(await ReviewPage({ searchParams: Promise.resolve({}) }));
     assert.ok(reviewHtml.includes('aria-label="Review Quest sections"'));
     assert.ok(reviewHtml.includes(">Students</a>"));
     assert.ok(reviewHtml.includes(">Question Bank</a>"));

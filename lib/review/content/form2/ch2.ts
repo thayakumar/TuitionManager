@@ -60,7 +60,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "s3", text: "Jika (x < 0), setkan tanda = -" },
           { id: "s4", text: "Jika tidak: Jika (x == 0), setkan tanda = 0" },
           { id: "s5", text: "    Jika tidak, setkan tanda = +" },
-          { id: "s6", text: "Paparkan tanda & Tamat" },
+          { id: "s6", text: "Tamat" },
         ],
         misconception: "alg2-outer-else-confused",
         explanation:
@@ -71,7 +71,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun pseudokod sistem kehadiran biometrik sekolah yang turut menyokong murid OKU tanpa ibu jari kanan (Aktiviti 2.1 buku teks).",
+          "Susun pseudokod sistem kehadiran biometrik sekolah yang turut menyokong murid OKU tanpa ibu jari kanan (contoh penyelesaian bagi Aktiviti 2.2 buku teks).",
         steps: [
           { id: "s1", text: "Mula & kenal pasti status murid di pengimbas" },
           { id: "s2", text: "Jika murid mempunyai ibu jari kanan" },
@@ -343,7 +343,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Apakah TIGA komponen penting dalam rangka umum struktur kawalan ulangan `for` (Rajah 2.12 buku teks)?",
+          "Apakah TIGA komponen penting dalam rangka umum struktur kawalan ulangan `for` (Rajah 2.11 buku teks)?",
         options: [
           { id: "a", text: "Nilai awal pembilang, ujian syarat pembilang dan kemas kini pembilang" },
           { id: "b", text: "Isytihar pemalar, cetak mesej ralat dan tamatkan atur cara" },
@@ -638,19 +638,18 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-2.1.3-q01",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun pseudokod mesin pembuat capati automatik Nadira (Contoh Subtopik 2.1.3 buku teks) yang menggabungkan jujukan, pilihan dan ulangan.",
+        prompt: "Susun algoritma mesin pembuat capati Nadira mengikut buku teks (Rajah 2.19 dan 2.20) yang menggabungkan jujukan, pilihan dan ulangan.",
         steps: [
-          { id: "s1", text: "Mula & masukkan tepung, air, garam dan minyak ke dalam mesin" },
-          { id: "s2", text: "Tekan butang 'Mula' dan uli bahan sehingga menjadi adunan" },
-          { id: "s3", text: "Selagi adunan masih ada:" },
-          { id: "s4", text: "    Bentukkan bebola doh, leperkan dan masak kepingan capati" },
-          { id: "s5", text: "    Jika capati masak sekata, keluarkan ke dulang hidangan; Jika tidak, masak lagi 10 saat" },
-          { id: "s6", text: "Paparkan 'Semua capati siap dimasak' & Tamat" },
+          { id: "s1", text: "Mula. Sediakan bahan, masukkan ke dalam mesin dan hidupkan mesin" },
+          { id: "s2", text: "Semak bahan: jika ada, mula mengadun; jika tidak, paparkan mesej 'Sila masukkan bahan'" },
+          { id: "s3", text: "Ulang mengadun bahan sehingga adunan sebati" },
+          { id: "s4", text: "Selagi adunan masih ada, terus membuat capati" },
+          { id: "s5", text: "Adunan habis: paparkan jumlah capati yang dihasilkan" },
+          { id: "s6", text: "Semak jumlah capati: jika mencukupi, matikan mesin; jika tidak, sediakan bahan semula" },
+          { id: "s7", text: "Tamat" },
         ],
         misconception: "alg2-for-vs-while",
-        explanation:
-          "Persediaan bahan ialah jujukan, `Selagi adunan masih ada` ialah ulangan `while`, dan semakan `masak sekata` di dalamnya ialah pilihan.",
+        explanation: "Menyediakan bahan ialah jujukan, `Selagi adunan masih ada` ialah ulangan, manakala semakan bahan dan semakan jumlah capati ialah pilihan (halaman 66 dan 67).",
       },
       {
         id: "f2-2.1.3-q02",
@@ -710,16 +709,14 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-2.1.3-q05",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun langkah pembangunan algoritma penyelesaian masalah kompleks mengikut buku teks Subtopik 2.1.3.",
+        prompt: "Susun langkah menghasilkan pseudokod dan carta alir bagi masalah kompleks, mengikut Subtopik 2.1.3 buku teks.",
         steps: [
-          { id: "s1", text: "Leraikan masalah kompleks kepada masalah kecil melalui penyiasatan input, proses dan output" },
-          { id: "s2", text: "Rangka draf algoritma menggabungkan struktur jujukan, pilihan dan ulangan yang sesuai" },
-          { id: "s3", text: "Murnikan langkah algoritma dan lukis perwakilan carta alir yang lengkap" },
-          { id: "s4", text: "Lakukan semakan meja dengan data ujian untuk mengesan dan membaiki sebarang ralat logik" },
+          { id: "s1", text: "Penyiasatan: tentukan input yang diperlukan, proses yang terlibat dan output yang dihasilkan" },
+          { id: "s2", text: "Mendraf algoritma dan melakukan semakan semula" },
+          { id: "s3", text: "Memurnikan langkah-langkah algoritma" },
+          { id: "s4", text: "Menulis pseudokod dan melukis carta alir daripada algoritma yang telah dimurnikan" },
         ],
-        explanation:
-          "Buku teks menekankan penyiasatan (leraian), draf algoritma, pemurnian langkah serta pengujian semakan meja.",
+        explanation: "Buku teks (halaman 65 hingga 67): Langkah 1 Penyiasatan, Langkah 2 Mendraf algoritma dan melakukan semakan semula, Langkah 3 Memurnikan langkah algoritma. Selepas itu barulah pseudokod ditulis dan carta alir dilukis.",
       },
       {
         id: "f2-2.1.3-q06",
@@ -774,7 +771,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam algoritma permainan matematik 60 saat (Aktiviti 2.3 buku teks), kombinasi struktur kawalan yang manakah paling tepat?",
+          "Dalam algoritma permainan matematik 60 saat (Aktiviti 2.4 buku teks), kombinasi struktur kawalan yang manakah paling tepat?",
         options: [
           { id: "a", text: "Gelung `while masa_baki > 0` dengan pilihan `Jika jawapan == betul` di dalamnya" },
           { id: "b", text: "Struktur pilihan `Jika masa == 60` sahaja tanpa sebarang gelung ulangan", misconception: "alg2-for-vs-while" },
@@ -899,7 +896,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "log", label: "Ralat Logik" },
         ],
         cards: [
-          { id: "c1", text: "Kesilapan ejaan kata kunci bahasa pengaturcaraan yang memaparkan mesej ralat sebelum jalanan", bucket: "syn" },
+          { id: "c1", text: "Kesilapan ejaan kata kunci bahasa pengaturcaraan yang menyebabkan mesej ralat dipaparkan", bucket: "syn" },
           { id: "c2", text: "Atur cara terhenti secara tiba-tiba semasa diuji kerana pembahagian dengan sifar", bucket: "run", misconception: "alg2-error-type-mix" },
           { id: "c3", text: "Atur cara terhenti tiba-tiba kerana memori komputer tidak mencukupi", bucket: "run", misconception: "alg2-error-type-mix" },
           { id: "c4", text: "Atur cara berjalan lancar tanpa mesej ralat tetapi memaparkan luas segi empat menggunakan formula perimeter", bucket: "log", misconception: "alg2-error-type-mix" },

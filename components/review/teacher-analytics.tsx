@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuestText } from "@/components/review/quest-text";
+import { TheoryPanel } from "@/components/review/theory-panel";
 import type { TeacherStudentReport } from "@/lib/review/service";
 import type { FormLevel } from "@/lib/review/types";
 
@@ -56,6 +57,9 @@ function fmtDate(iso: string | null | undefined): string {
 
 type ItemFilter = "all" | "unresolved" | "retries" | "blindspots";
 
+/** Questions rendered at a time in the log; the rest load with one button. */
+const LOG_PAGE = 60;
+
 export function TeacherStudentAnalytics({
   initialReport,
 }: {
@@ -69,6 +73,7 @@ export function TeacherStudentAnalytics({
   const [busyUnlock, setBusyUnlock] = useState<string | null>(null);
   const [loadingFormTab, setLoadingFormTab] = useState<FormLevel | null>(null);
   const [itemFilter, setItemFilter] = useState<ItemFilter>("all");
+  const [shownItems, setShownItems] = useState(LOG_PAGE);
   const [error, setError] = useState<string | null>(null);
 
   const studentId = report.student.id;
@@ -261,7 +266,7 @@ export function TeacherStudentAnalytics({
               : "Assign a Form Level Above"}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Form 1 Asas Sains Komputer (all 4 chapters, 42 checkpoints) is live right now. Set the student to Form 1 above to view and unlock checkpoints.
+            All five forms are ready. Choose the student&apos;s form above to open their map and unlock levels.
           </p>
         </section>
       ) : (
@@ -318,6 +323,8 @@ export function TeacherStudentAnalytics({
               <div className="mt-1 text-xs text-muted-foreground">
                 Across {report.overview.completedAttempts} completed round
                 {report.overview.completedAttempts === 1 ? "" : "s"}
+                {report.overview.restartedAttempts > 0 &&
+                  `, ${report.overview.restartedAttempts} restarted midway`}
               </div>
             </div>
 
@@ -402,7 +409,7 @@ export function TeacherStudentAnalytics({
                 </h2>
               </div>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Separates solid mastery from lucky guesses and entrenched blind spots.
+                Counts the latest answer to each question. Separates solid mastery from lucky guesses and entrenched blind spots.
               </p>
 
               <div className="mt-4 grid grid-cols-2 gap-2.5">
@@ -454,6 +461,8 @@ export function TeacherStudentAnalytics({
             </section>
           </div>
 
+          <TheoryPanel report={report} />
+
           {/* 3. Cognitive Skill Profile + Misconceptions Detected */}
           <div className="grid gap-5 lg:grid-cols-12">
             <section
@@ -464,7 +473,7 @@ export function TeacherStudentAnalytics({
                 Cognitive Skill Breakdown
               </h2>
               <p className="mt-0.5 text-xs text-muted-foreground">
-                Compare recall vs tracing, debugging, and problem analysis.
+                Compare recall vs tracing, debugging, and problem analysis. The crossword is not counted here.
               </p>
 
               <div className="mt-4 space-y-3">
@@ -637,12 +646,36 @@ export function TeacherStudentAnalytics({
                           <div className="flex flex-wrap items-center gap-4 tabular-nums">
                             <div>
                               <div className="text-[11px] text-muted-foreground">Attempts</div>
-                              <div className="font-bold text-foreground">{cp.attempts}</div>
+                              <div className="font-bold text-foreground">
+                                {cp.attempts}
+                                {cp.restarts > 0 && (
+                                  <span className="font-medium text-amber-800"> ({cp.restarts} restarted)</span>
+                                )}
+                              </div>
                             </div>
+                            <div>
+                              <div className="text-[11px] text-muted-foreground">Took to pass</div>
+                              <div className="font-bold text-foreground">
+                                {cp.triesToPass !== null
+                                  ? `${cp.triesToPass} ${cp.triesToPass === 1 ? "try" : "tries"}, ${fmtDuration(cp.timeToPassMs)}`
+                                  : "—"}
+                              </div>
+                            </div>
+                            {cp.crosswordWords > 0 && (
+                              <div>
+                                <div className="text-[11px] text-muted-foreground">Terms / Questions</div>
+                                <div className="font-bold text-foreground">
+                                  {cp.theoryPct !== null ? `${cp.theoryPct}%` : "—"} /{" "}
+                                  {cp.questionsPct !== null ? `${cp.questionsPct}%` : "—"}
+                                </div>
+                              </div>
+                            )}
                             <div>
                               <div className="text-[11px] text-muted-foreground">1st → Best</div>
                               <div className="font-bold text-foreground">
-                                {cp.firstScore !== null ? `${cp.firstScore}% → ${cp.bestScore}%` : "—"}
+                                {cp.firstScore !== null
+                                  ? `${cp.firstScore}% → ${cp.bestScore !== null ? `${cp.bestScore}%` : "not finished"}`
+                                  : "—"}
                               </div>
                             </div>
                             <div>
@@ -690,16 +723,23 @@ export function TeacherStudentAnalytics({
                                     <th className="py-1 pr-3">Score</th>
                                     <th className="py-1 pr-3">Points</th>
                                     <th className="py-1 pr-3">Time Taken</th>
-                                    <th className="py-1">Completed</th>
+                                    <th className="py-1 pr-3">Completed</th>
+                                    <th className="py-1">Got wrong</th>
                                   </tr>
                                 </thead>
                                 <tbody>
                                   {cp.attemptHistory.map((a) => (
-                                    <tr key={a.id} className="border-b border-border/50 last:border-0">
+                                    <tr key={a.id} className="border-b border-border/50 align-top last:border-0">
                                       <td className="py-1.5 pr-3 font-mono font-semibold">
                                         #{a.attemptNumber}
                                       </td>
-                                      <td className="py-1.5 pr-3 capitalize">{a.status}</td>
+                                      <td className="py-1.5 pr-3">
+                                        {a.status === "completed"
+                                          ? "Completed"
+                                          : a.status === "abandoned"
+                                            ? `Restarted after ${a.answered} of ${a.total}`
+                                            : `In progress (${a.answered} of ${a.total})`}
+                                      </td>
                                       <td className="py-1.5 pr-3 font-bold tabular-nums">
                                         {a.scorePct !== null ? `${a.scorePct}%` : "—"}
                                         {a.passed ? " (Pass)" : ""}
@@ -710,8 +750,36 @@ export function TeacherStudentAnalytics({
                                       <td className="py-1.5 pr-3 tabular-nums">
                                         {fmtDuration(a.durationMs)}
                                       </td>
-                                      <td className="py-1.5 text-muted-foreground">
+                                      <td className="py-1.5 pr-3 text-muted-foreground">
                                         {fmtDate(a.completedAt ?? a.startedAt)}
+                                      </td>
+                                      <td className="min-w-64 py-1.5">
+                                        {a.wrong.length === 0 ? (
+                                          <span className="text-muted-foreground">
+                                            {a.answered ? "Nothing" : "—"}
+                                          </span>
+                                        ) : (
+                                          <details>
+                                            <summary className="cursor-pointer font-semibold text-red-800">
+                                              {a.wrong.length} question{a.wrong.length === 1 ? "" : "s"}
+                                            </summary>
+                                            <ul className="mt-1 space-y-1.5">
+                                              {a.wrong.map((w) => (
+                                                <li key={w.itemId} className="rounded border border-border bg-background p-2">
+                                                  <QuestText text={w.prompt} />
+                                                  <div className="mt-0.5 text-red-800">
+                                                    Answered: <QuestText text={w.given || "blank"} />
+                                                  </div>
+                                                  {w.solution && (
+                                                    <div className="text-emerald-800">
+                                                      Correct: <QuestText text={w.solution} />
+                                                    </div>
+                                                  )}
+                                                </li>
+                                              ))}
+                                            </ul>
+                                          </details>
+                                        )}
                                       </td>
                                     </tr>
                                   ))}
@@ -764,7 +832,10 @@ export function TeacherStudentAnalytics({
                   <button
                     key={key}
                     type="button"
-                    onClick={() => setItemFilter(key)}
+                    onClick={() => {
+                      setItemFilter(key);
+                      setShownItems(LOG_PAGE);
+                    }}
                     className={`cursor-pointer rounded-md px-2.5 py-1.5 text-xs font-semibold transition-colors duration-150 ${
                       itemFilter === key
                         ? "bg-primary text-primary-foreground"
@@ -783,7 +854,7 @@ export function TeacherStudentAnalytics({
               </p>
             ) : (
               <div className="mt-4 space-y-3">
-                {filteredItems.slice(0, 60).map((it) => (
+                {filteredItems.slice(0, shownItems).map((it) => (
                   <article
                     key={it.itemId}
                     className="rounded-md border border-border bg-background p-3.5 text-xs"
@@ -883,6 +954,16 @@ export function TeacherStudentAnalytics({
                     </details>
                   </article>
                 ))}
+                {filteredItems.length > shownItems && (
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShownItems((n) => n + LOG_PAGE)}
+                  >
+                    Show {Math.min(LOG_PAGE, filteredItems.length - shownItems)} more of {filteredItems.length}
+                  </Button>
+                )}
               </div>
             )}
           </section>

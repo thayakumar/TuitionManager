@@ -487,7 +487,7 @@ export function StudentQuest({
                             ? `Terbaik ${cp.bestScore}%`
                             : cp.inProgressAttemptId
                               ? "Sambung Cabaran!"
-                              : "Mula! (5–8 min)"}
+                              : "Mula!"}
                       </span>
                     </span>
                   </button>

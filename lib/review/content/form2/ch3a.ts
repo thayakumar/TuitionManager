@@ -492,7 +492,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1.2-q01",
         "kind": "multi",
         "skill": "analyse",
-        "prompt": "Pilih SEMUA nama pengecam pemboleh ubah yang SAH mengikut syarat penamaan dalam Python.",
+        "prompt": "Pilih SEMUA nama pengecam pemboleh ubah yang SAH mengikut syarat penamaan dalam Python. Garis bawah `_` dibenarkan, seperti `jum_buku` dalam kod buku teks.",
         "options": [
           {
             "id": "a",
@@ -554,7 +554,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1.2-q03",
         "kind": "multi",
         "skill": "analyse",
-        "prompt": "Pilih SEMUA nama pengecam yang TIDAK SAH (akan mencetuskan ralat sintaks) dalam Python.",
+        "prompt": "Pilih SEMUA nama pengecam yang TIDAK SAH (akan mencetuskan ralat sintaks) dalam Python. Garis bawah `_` dibenarkan, seperti `jum_buku` dalam kod buku teks.",
         "options": [
           {
             "id": "a",
@@ -672,7 +672,7 @@ export const checkpoints: Checkpoint[] = [
           "a",
           "b"
         ],
-        "explanation": "Nama pengecam hendaklah bermakna serta menggunakan garis bawah (_) untuk memisahkan perkataan tanpa ruang kosong atau simbol khas."
+        "explanation": "Nama pengecam hendaklah bermakna serta menggunakan garis bawah (_) untuk memisahkan perkataan tanpa ruang kosong atau simbol khas lain. Peraturan pada halaman 91 buku teks hanya menyebut huruf dan digit, tetapi kod buku teks sendiri menggunakan garis bawah, contohnya `jum_buku` (halaman 110)."
       },
       {
         "id": "f2-3.1.2-q07",
@@ -2182,7 +2182,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1.5-q10",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Merujuk Jadual 3.10 buku teks, bagi sebuah **permainan perlumbaan kereta**, padanan jenis data manakah yang paling tepat?",
+        "prompt": "Bagi sebuah **permainan perlumbaan kereta** (contoh aplikasi dalam Jadual 3.10 buku teks), padanan jenis data manakah yang paling tepat?",
         "options": [
           {
             "id": "a",
@@ -2501,7 +2501,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b09",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Pintu 9 — Antara pengecam berikut, yang manakah SAH digunakan dalam Python?",
+        "prompt": "Pintu 9 — Antara pengecam berikut, yang manakah SAH digunakan dalam Python? Garis bawah `_` dibenarkan, seperti `jum_buku` dalam kod buku teks.",
         "options": [
           {
             "id": "a",

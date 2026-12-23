@@ -392,7 +392,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.1-ii-q04",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Berdasarkan mesin layan diri minuman RM2 (halaman 113 buku teks), apakah nilai ` mesej` jika `wang = 5`?\n\n```python\nif wang == 1:\n    mesej = \"Tidak cukup\"\nelif wang == 2:\n    mesej = \"Terima kasih\"\nelif wang == 5:\n    mesej = \"Ada baki\"\nprint(mesej)\n```",
+        "prompt": "Berdasarkan mesin layan diri minuman RM2 (Contoh 3.17, halaman 100 buku teks), apakah nilai `mesej` jika `wang = 5`?\n\n```python\nif wang == 1:\n    mesej = \"Tidak cukup\"\nelif wang == 2:\n    mesej = \"Terima kasih\"\nelif wang == 5:\n    mesej = \"Ada baki\"\nprint(mesej)\n```",
         "accept": [
           "Ada baki"
         ],
@@ -1408,7 +1408,7 @@ export const checkpoints: Checkpoint[] = [
         "options": [
           {
             "id": "a",
-            "text": "Pepijat (bug); proses membaikinya ialah penyahpepijatan (debugging)"
+            "text": "Pepijat (bug); proses membaikinya ialah penyahpepijat (debugging)"
           },
           {
             "id": "b",
@@ -1427,7 +1427,7 @@ export const checkpoints: Checkpoint[] = [
           }
         ],
         "answer": "a",
-        "explanation": "Kesilapan dalam kod atur cara digelar pepijat (bug), manakala proses mengesan dan membaikinya dipanggil penyahpepijatan (debugging)."
+        "explanation": "Kesilapan dalam kod atur cara digelar pepijat (bug), manakala proses mencari dan menghapuskannya dipanggil penyahpepijat (debugging), juga ditulis penyahpepijatan."
       },
       {
         "id": "f2-3.2.2-q09",

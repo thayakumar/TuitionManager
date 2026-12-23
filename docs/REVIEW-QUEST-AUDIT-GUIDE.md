@@ -61,7 +61,7 @@ An auditing agent should inspect the repository in the following order:
 | `lib/review/types.ts` | Canonical TypeScript discriminated-union definitions for all 8 question kinds (`McqItem`, `MultiItem`, `OrderItem`, `MatchItem`, `SortItem`, `InputItem`, `BugItem`, `BinaryItem`), `Skill`, `GameId`, `Checkpoint`, `Chapter`, `Curriculum`, client-safe answer-stripped `ClientItem`, and `GradeResult`. |
 | `lib/review/games.ts` | Definitions of all 12 game modes (`GAMES`), research citations, allowed `ItemKind[]` per game mode, `SECONDS_PER_KIND` timing weights, `PASS_PERCENT = 80`, `MIN_PLAY_SECONDS = 300`, and `MAX_PLAY_SECONDS = 480`. |
 | `lib/review/validate.ts` | Deterministic structural & pedagogical validator (`validateCheckpoints`, `estimateSeconds`) enforcing item-pool sizing, play-time bounds, unique IDs, valid answer references, non-contradictory traps, misconception key integrity, and multi-skill diversity. |
-| `lib/review/engine.ts` | Deterministic Mulberry32 PRNG (`rng`), adaptive item selection (`selectAttemptItems`: missed → unseen → mastered), answer-key stripping (`toClientItem`), exact & partial-credit grader (`gradeItem`), input normalizer (`normInput`), star thresholds (`starsForScore`), and sequential unlock logic (`computeUnlockMap`). |
+| `lib/review/engine.ts` | Deterministic Mulberry32 PRNG (`rng`), adaptive item selection (`selectAttemptItems`: unseen → missed → mastered), answer-key stripping (`toClientItem`), exact & partial-credit grader (`gradeItem`), input normalizer (`normInput`), star thresholds (`starsForScore`), and sequential unlock logic (`computeUnlockMap`). |
 | `lib/review/standards.ts` | Verbatim KSSM DSKP *Standard Kandungan* and *Standard Pembelajaran* mappings (`FORM1_STANDARDS` through `FORM5_STANDARDS`) + `measuring` competency statements for all **247** checkpoints, plus `formatItemAnswerKey` and `extractItemTraps` for Teacher's Guides. |
 | `lib/review/curriculum.ts` | Top-level registry mapping Form `1..5` to `form1..form5`, grade-level parser (`parseForm`), and O(1) item/checkpoint lookup helpers (`findCheckpoint`, `itemIndex`). |
 | `lib/review/bank.ts` | Live SQLite overlay (`review_bank_items` table, `loadEffectiveCurriculum`) allowing tutors to create, edit, soft-delete, or restore questions in production via `/review/bank` without mutating the static TypeScript baseline. |
@@ -119,7 +119,7 @@ Large chapters are split into logical sub-files (`ch1a.ts`, `ch1b.ts`, etc.) and
 - `app/review/page.tsx` & `app/review/[studentId]/page.tsx` — Tutor Roster & Student Learner Intelligence dashboard.
 - `app/review/bank/page.tsx` & `components/review/question-bank-manager.tsx` — Live Question Bank Studio for browsing, filtering, creating, editing, and restoring items.
 - `app/review/guide/[form]/[chapterId]/page.tsx` — Scroll- & print-ready Teacher's Discussion Guide showing every question, answer key, teaching explanation, and misconception trap table.
-- `scripts/generate-teacher-guide-pdfs.cjs` & `public/teacher-guides/Form{1..5}-Bab*-Teachers-Guide.pdf` — All 17 generated A4 PDF Teacher's Guides.
+- `scripts/generate-teacher-guide-pdfs.cjs` & `teacher-guides/Form{1..5}-Bab*-Teachers-Guide.pdf` — All 17 generated A4 PDF Teacher's Guides.
 - `tests/review-quest.test.cjs` — Comprehensive automated test suite validating every Form 1–5 checkpoint, item schema, answer key, partial-credit grader, adaptive item draw, and SQLite bank override.
 
 ---
@@ -227,7 +227,7 @@ Every chapter defines `misconceptions: Record<string, string>` mapping short keb
 4. **Adaptive Anti-Memorisation Pool Draw & Pacing Invariants**:
    - Every checkpoint enforces `items.length >= draw + 2` and `draw >= 5`.
    - On retries, `selectAttemptItems()` partitions the pool into **previously missed items → unseen items → previously mastered items**, shuffling within each tier and shuffling the final drawn set so retries target weaknesses without ever presenting identical question or option orders.
-   - `estimateSeconds(cp)` enforces `300s <= avg(SECONDS_PER_KIND) * draw <= 480s` (5 to 8 minutes per checkpoint).
+   - `validateCrosswordTerms()` checks every closing-crossword term: letters only, 3 to 18 long, a clue that does not contain the answer, English for the teacher, a textbook page and a unique id. There is no time limit on a level.
 5. **Question Text Formatting (`lib/review/quest-text.ts`)**:
    - Prompts, options, steps, pairs, cards and explanations are rendered with light markdown in the player, the teacher analytics, the web guide and the printable PDFs: `**bold**`, `` `inline code` ``, fenced code blocks (indentation kept) and `\n` line breaks. Python's `**` power operator in plain text is left alone.
    - LaTeX is not rendered, so the validator rejects `$...\command...$` in any student-facing text; write maths in Unicode (`⌈√n⌉`, `×`, `≤`, `π`).
@@ -374,7 +374,7 @@ Review Quest's game design is grounded directly in the evidence synthesis in `CS
 | `bit-flipper` | **Bit Flipper** | 2 | 24 | `binary`, `input`, `mcq` | Activity #2 *Binary Speed Round* (L1306–L1321); *Form 1 DSKP Map* (L1042–L1050) | Manipulating MSB-first $2^n$ switches makes place values concrete before abstract base conversion; detects `bin-weights-reversed`. |
 
 Additional cross-cutting mechanisms from the Toolkit implemented in `lib/review/engine.ts` and `lib/review/service.ts`:
-- **Spaced / Distributed Retrieval** (Cepeda et al., 2006; Toolkit L80, L107–L120): checkpoints are short (5–8 min) and retried across weekly tutoring sessions; `selectAttemptItems()` prioritises previously missed items first.
+- **Spaced / Distributed Retrieval** (Cepeda et al., 2006; Toolkit L80, L107–L120): levels are short and retried across weekly tutoring sessions; `selectAttemptItems()` draws questions the student has never seen first, then missed ones, then mastered ones.
 - **Metacognition & Confidence Calibration** (Toolkit L189–L196, L723, L1511, L1614): every item collects `"sure"` (*Yakin*) vs `"unsure"` (*Kurang pasti*), surfacing high-confidence wrong answers as entrenched misconceptions on the tutor dashboard.
 - **Immediate Explanatory Feedback** (Toolkit L197–L204): every single item renders a 1–3 sentence Bahasa Melayu teaching `explanation` immediately upon submission, whether right or wrong.
 
@@ -401,7 +401,7 @@ Imagine a subject teacher inspecting Review Quest checkpoint by checkpoint and a
 Every leaf checkpoint is built as a **multi-angle item pool** (typically 10–12 items, drawing 6–10 per attempt) rather than a single static worksheet:
 1. **Anchor + Transfer balance**: Across the corpus, **756 items (28.2%)** anchor directly to named textbook figures, tables, worked examples, or exercises (`hlm.`, `Rajah`, `Jadual`, `Contoh`, `Aktiviti`) to verify fidelity to what the textbook teaches; **496 items (18.5%)** present formal code/pseudocode/SQL/markup/truth-table notation matching UASA & SPM exam representations; the rest embed concepts in fresh Malaysian contexts (school canteens, clubs, retail discounts, exam marks) so students must transfer the rule rather than recite a textbook paragraph.
 2. **Enforced skill diversity**: `lib/review/validate.ts` rejects any checkpoint with ≥ 10 items that tests only one `Skill` level. A checkpoint therefore layers foundational `recall`/`understand` items alongside procedural `apply`/`trace`/`debug`/`analyse` items.
-3. **Anti-memorisation redraw**: Because `items.length >= draw + 2` and `selectAttemptItems()` orders **missed → unseen → mastered**, a second attempt pulls fresh items from the pool while resurfacing the exact concepts the student previously missed.
+3. **Anti-memorisation redraw**: Because `items.length >= draw + 2` and `selectAttemptItems()` orders **unseen → missed → mastered**, a second attempt pulls every fresh item from the pool first, then resurfaces the questions the student missed.
 
 ### Q2. "What exactly were you testing, and what learning objective were you measuring?"
 Every checkpoint maps 1-to-1 to a verbatim KPM KSSM **Standard Pembelajaran** in [`lib/review/standards.ts`](../lib/review/standards.ts) (`FORM1_STANDARDS`–`FORM5_STANDARDS`), paired with an explicit `measuring` competency statement and `checkpoint.objective`. Each individual question then targets one slice of that standard at a declared `skill` level — visible at the top of every card in `docs/review-quest-audit/`.
@@ -419,8 +419,8 @@ Format selection follows the **Game Selection Framework** (Toolkit Part 9, L1630
 ### Q4. "Why did you write *those* specific wrong answers (distractors and traps)?"
 Randomly invented wrong options only tell a teacher *"the student got 0"*. Instead, **2,245 / 2,684 items (83.6%)** attach at least one of **378 chapter-scoped misconception tags** to plausible wrong choices (`Choice.misconception`), predictable wrong typed answers (`InputItem.traps`), look-alike bug lines (`BugItem.lineTraps`), commonly misfiled sort cards (`SortItem.cards[].misconception`), misordered steps (`OrderItem.misconception`), wrongly matched pairs (`MatchItem.pairs[].misconception`), or reversed binary place values (`bin-weights-reversed`, counted only where the target's bits are not a palindrome, so a reversal can be told apart). When a student makes a mistake, the engine records **which misconception fired** — and combined with their `"sure"` / `"unsure"` rating, distinguishes *"confidently holds a false rule"* from *"honestly unsure and guessed"*.
 
-### Q5. "Why enforce 5–8 minutes (`300s–480s`) and an 80% pass gate?"
-1. **Session fit**: 5–8 minutes fits the Toolkit's 5-minute warm-up and 10-minute recap templates (Toolkit Part 8, L1577–L1629) for 1:1 online tuition without causing screen fatigue.
+### Q5. "Why an 80% pass gate, and what does the crossword do?"
+1. **Theory crossword**: every Form 1 and Form 2 level closes with a crossword of all its textbook theory terms, and a boss level repeats every term of its section. It is worth at least a quarter of the marks, so a level cannot be passed by skipping it or by memorising terms alone. Time is recorded but never limited (`docs/REVIEW-QUEST-PLAN.md`).
 2. **Mastery before moving on**: `PASS_PERCENT = 80` (with 1–3 stars and sequential unlocking) ensures students demonstrate reliable mastery on leaf subtopics before facing the interleaved section Boss Gate, while tutors retain manual unlock overrides in `/review/[studentId]` when differentiation is needed.
 
 ### Q6. "If my student gets a question wrong, what should I do next?"

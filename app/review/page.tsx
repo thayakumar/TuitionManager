@@ -5,7 +5,8 @@ import {
   Clock,
 } from "lucide-react";
 import { requireAdminPage } from "@/lib/auth";
-import { getTeacherReviewOverview } from "@/lib/review/service";
+import { getTeacherFormInsights, getTeacherReviewOverview } from "@/lib/review/service";
+import { FormInsightsPanel } from "@/components/review/form-insights";
 import { PageHeader } from "@/components/page-header";
 import { ReviewSubnav } from "@/components/review/review-subnav";
 
@@ -18,9 +19,20 @@ function fmtDuration(ms: number): string {
   return `${m}m`;
 }
 
-export default async function AdminReviewOverviewPage() {
+export default async function AdminReviewOverviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ form?: string }>;
+}) {
   await requireAdminPage();
-  const { students } = await getTeacherReviewOverview();
+  const { students, availableForms } = await getTeacherReviewOverview();
+  // Show the asked-for form, else the first one anybody has played.
+  const asked = Number((await searchParams).form);
+  const form =
+    availableForms.find((f) => f === asked) ??
+    students.find((s) => s.form && s.completedAttempts > 0)?.form ??
+    availableForms[0];
+  const insights = await getTeacherFormInsights(form);
 
   return (
     <div className="space-y-6">
@@ -41,6 +53,7 @@ export default async function AdminReviewOverviewPage() {
                 <th className="px-4 py-3 font-semibold">Form</th>
                 <th className="px-4 py-3 font-semibold">Mastery</th>
                 <th className="px-4 py-3 font-semibold">Accuracy</th>
+                <th className="px-4 py-3 font-semibold">Terms / Understanding</th>
                 <th className="px-4 py-3 font-semibold">Rounds & Time</th>
                 <th className="px-4 py-3 font-semibold">Signals</th>
                 <th className="px-4 py-3 text-right font-semibold">Action</th>
@@ -49,7 +62,7 @@ export default async function AdminReviewOverviewPage() {
             <tbody className="divide-y divide-border">
               {students.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-8 text-center text-muted-foreground">
+                  <td colSpan={8} className="px-4 py-8 text-center text-muted-foreground">
                     No students yet. Add a student to start tracking Review Quest progress.
                   </td>
                 </tr>
@@ -98,6 +111,10 @@ export default async function AdminReviewOverviewPage() {
                     </td>
                     <td className="px-4 py-3.5 font-semibold tabular-nums">
                       {s.accuracyPct !== null ? `${s.accuracyPct}%` : "—"}
+                    </td>
+                    <td className="whitespace-nowrap px-4 py-3.5 tabular-nums">
+                      {s.theoryPct !== null ? `${s.theoryPct}%` : "—"} /{" "}
+                      {s.understandingPct !== null ? `${s.understandingPct}%` : "—"}
                     </td>
                     <td className="px-4 py-3.5 text-xs tabular-nums text-muted-foreground">
                       <div>
@@ -149,6 +166,8 @@ export default async function AdminReviewOverviewPage() {
           </table>
         </div>
       </section>
+
+      <FormInsightsPanel insights={insights} forms={availableForms} />
     </div>
   );
 }

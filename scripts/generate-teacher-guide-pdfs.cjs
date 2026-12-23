@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generate clean, scroll- & discussion-ready Chapter Teacher's Guide PDFs for
- * Form 1 Asas Sains Komputer (`public/teacher-guides/Form1-Bab{1..4}-Teachers-Guide.pdf`).
+ * Forms 1 to 5 (`teacher-guides/Form{n}-Bab{n}-Teachers-Guide.pdf`).
  */
 const fs = require("node:fs");
 const os = require("node:os");
@@ -45,11 +45,7 @@ function load(file) {
   return m.exports;
 }
 
-const { form1 } = load("lib/review/content/form1/index.ts");
-const { form2 } = load("lib/review/content/form2/index.ts");
-const { form3 } = load("lib/review/content/form3/index.ts");
-const { form4 } = load("lib/review/content/form4/index.ts");
-const { form5 } = load("lib/review/content/form5/index.ts");
+const { curriculumFor } = load("lib/review/curriculum.ts");
 const { GAMES, PASS_PERCENT } = load("lib/review/games.ts");
 const {
   standardForCheckpoint,
@@ -136,6 +132,26 @@ function renderItemStructureHtml(item) {
     default:
       return "";
   }
+}
+
+/** The closing crossword's key: Malay as students see it, English beside it. */
+function crosswordHtml(cp) {
+  const words = cp.crossword?.words ?? [];
+  if (!words.length) return "";
+  if (cp.boss)
+    return `<div class="q-card"><strong>Closing crossword:</strong> repeats all ${words.length} theory words of the levels in this section. See each level for the words, clues and textbook pages.</div>`;
+  return `<div class="q-card" style="page-break-inside:auto">
+    <strong>Closing crossword: ${words.length} theory words (students see Malay only)</strong>
+    <table style="margin-top:6px">
+      <thead><tr><th>Answer</th><th>Clue (Malay)</th><th>English</th><th>Page</th></tr></thead>
+      <tbody>${words
+        .map(
+          (w) =>
+            `<tr style="page-break-inside:avoid"><td style="font-family:monospace;font-weight:700">${esc(w.answer)}</td><td>${esc(w.clue)}</td><td><strong>${esc(w.answerEn)}:</strong> ${esc(w.clueEn)}</td><td>${w.page}</td></tr>`,
+        )
+        .join("")}</tbody>
+    </table>
+  </div>`;
 }
 
 function buildChapterHtml(formLevel, subject, chapter) {
@@ -378,7 +394,7 @@ function buildChapterHtml(formLevel, subject, chapter) {
     <div class="pills">
       <span class="pill">${chapter.checkpoints.length} Checkpoints (Sub-chapters + Mastery Boss)</span>
       <span class="pill">${totalQ} Questions &amp; Answer Keys (Bahasa Melayu)</span>
-      <span class="pill">Pass Gate: ${PASS_PERCENT}% • 5–8 min / checkpoint</span>
+      <span class="pill">Pass Gate: ${PASS_PERCENT}%</span>
     </div>
   </div>
 
@@ -475,20 +491,20 @@ function buildChapterHtml(formLevel, subject, chapter) {
             </div>
           </div>`;
         })
-        .join("")}`;
+        .join("")}${crosswordHtml(cp)}`;
     })
     .join("")}
 </body>
 </html>`;
 }
 
-const outDir = path.resolve(root, "public", "teacher-guides");
+const outDir = path.resolve(root, "teacher-guides");
 fs.mkdirSync(outDir, { recursive: true });
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
 
 const formFilterArg = process.argv.find((a) => a.startsWith("--form="));
 const formFilter = formFilterArg ? Number(formFilterArg.split("=")[1]) : null;
-const targetCurricula = [form1, form2, form3, form4, form5].filter(
+const targetCurricula = [1, 2, 3, 4, 5].map(curriculumFor).filter(
   (c) => formFilter === null || c.form === formFilter,
 );
 

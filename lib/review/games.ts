@@ -128,7 +128,7 @@ export const GAMES: Record<GameId, GameInfo> = {
   },
 };
 
-/** Estimated seconds per item kind, used to keep a checkpoint within 5-8 minutes. */
+/** Estimated seconds per item kind, for the validator's play-time column. There is no time limit. */
 export const SECONDS_PER_KIND: Record<ItemKind, number> = {
   mcq: 30,
   multi: 40,
@@ -141,5 +141,3 @@ export const SECONDS_PER_KIND: Record<ItemKind, number> = {
 };
 
 export const PASS_PERCENT = 80;
-export const MIN_PLAY_SECONDS = 300;
-export const MAX_PLAY_SECONDS = 480;

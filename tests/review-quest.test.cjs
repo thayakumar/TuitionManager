@@ -16,6 +16,7 @@ function fixture() {
   const cache = new Map();
   const auth = {
     verifyAdminSession: async () => role === "admin",
+    verifyBrowserAdminSession: async () => role === "admin",
     getStudentSession: async () => (role === "student" ? studentId : null),
     createAdminSession: async () => "tok",
     destroyAdminSession: async () => {},
@@ -86,14 +87,17 @@ function fixture() {
   const validator = load("lib/review/validate.ts");
   const engine = load("lib/review/engine.ts");
   const standards = load("lib/review/standards.ts");
-  const form1 = load("lib/review/content/form1/index.ts").form1;
-  const form2 = load("lib/review/content/form2/index.ts").form2;
-  const form3 = load("lib/review/content/form3/index.ts").form3;
-  const form4 = load("lib/review/content/form4/index.ts").form4;
-  const form5 = load("lib/review/content/form5/index.ts").form5;
+  const form1 = curriculumMod.curriculumFor(1);
+  const form2 = curriculumMod.curriculumFor(2);
+  const form3 = curriculumMod.curriculumFor(3);
+  const form4 = curriculumMod.curriculumFor(4);
+  const form5 = curriculumMod.curriculumFor(5);
 
   return {
     db,
+    load,
+    crossword: load("lib/review/crossword.ts"),
+    crosswordTerms: load("lib/review/content/crossword/index.ts").crosswordTerms,
     service,
     bank,
     curriculumMod,
@@ -127,8 +131,23 @@ function fixture() {
   };
 }
 
+/** Every item a round on this level can hold, closing crossword included. */
+function poolOf(checkpoint) {
+  const items = checkpoint.crossword ? [...checkpoint.items, checkpoint.crossword] : checkpoint.items;
+  return new Map(items.map((i) => [i.id, i]));
+}
+
+function crosswordResponse(item, pick = () => true) {
+  return {
+    kind: "crossword",
+    words: Object.fromEntries(item.words.map((w, i) => [w.id, pick(w, i) ? w.answer.replace(/ /g, "") : "SALAH"])),
+  };
+}
+
 function correctResponseFor(rawItem) {
   switch (rawItem.kind) {
+    case "crossword":
+      return crosswordResponse(rawItem);
     case "mcq":
       return { kind: "mcq", choice: rawItem.answer };
     case "multi":
@@ -159,6 +178,8 @@ function correctResponseFor(rawItem) {
 
 function wrongResponseFor(rawItem) {
   switch (rawItem.kind) {
+    case "crossword":
+      return crosswordResponse(rawItem, () => false);
     case "mcq": {
       const wrong =
         rawItem.options.find((o) => o.id !== rawItem.answer && o.misconception) ||
@@ -205,7 +226,7 @@ function wrongResponseFor(rawItem) {
   }
 }
 
-test("Form 1 ASK question bank validates all 42 checkpoints within 5–8 minutes with zero duplicate IDs", () => {
+test("Form 1 ASK question bank validates all 42 checkpoints with zero duplicate IDs", () => {
   const f = fixture();
   try {
     const seen = new Set();
@@ -225,6 +246,8 @@ test("Form 1 ASK question bank validates all 42 checkpoints within 5–8 minutes
     assert.equal(f.curriculumMod.parseForm("Tingkatan 3"), 3);
     assert.equal(f.curriculumMod.parseForm("F5"), 5);
     assert.equal(f.curriculumMod.parseForm("Year 9"), null);
+    // These once read as Form 2, 3 and 1 from the last letter before the number.
+    for (const text of ["Part 2", "student 3", "Adult 1", "Gift 4", ""]) assert.equal(f.curriculumMod.parseForm(text), null, text);
   } finally {
     f.close();
   }
@@ -294,7 +317,8 @@ test("sequential 80% gate locks checkpoints until cleared, strips answers from c
 
     // Start 1.1.1 and verify client items contain NO answer keys or explanations
     const session1 = await f.service.startOrResumeCheckpoint(1, "f1-1.1.1");
-    assert.equal(session1.items.length, 7);
+    assert.equal(session1.items.length, 8, "seven questions and the closing crossword");
+    assert.equal(session1.items.at(-1).kind, "crossword");
     for (const ci of session1.items) {
       assert.equal("answer" in ci, false);
       assert.equal("explanation" in ci, false);
@@ -302,7 +326,7 @@ test("sequential 80% gate locks checkpoints until cleared, strips answers from c
     }
 
     const rawCp1 = f.form1.chapters[0].checkpoints[0];
-    const pool = new Map(rawCp1.items.map((i) => [i.id, i]));
+    const pool = poolOf(rawCp1);
 
     // Attempt #1: purposely fail (get only 2/7 right < 80%) with 1 high-confidence wrong blind spot
     let lastRes = null;
@@ -374,7 +398,7 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
     f.as("student", 1);
     const s1 = await f.service.startOrResumeCheckpoint(1, "f1-2.1.2");
     const rawCp = f.form1.chapters[1].checkpoints.find((c) => c.id === "f1-2.1.2");
-    const pool = new Map(rawCp.items.map((i) => [i.id, i]));
+    const pool = poolOf(rawCp);
 
     // Answer every question wrong (using misconception traps where available) with "sure" on first item
     for (let i = 0; i < s1.items.length; i++) {
@@ -411,7 +435,11 @@ test("teacher learner-intelligence report captures retries-to-correct, blind spo
     assert.equal(report.overview.passedCheckpoints, 1);
     assert.equal(report.overview.completedAttempts, 2);
     assert.equal(report.overview.avgNormalisedGainPct, 100);
-    assert(report.overview.calibration.sureWrong >= 1);
+    assert.equal(
+      report.overview.calibration.sureWrong,
+      report.items.filter((i) => i.blindSpot).length,
+      "calibration counts the latest answer, so it agrees with the question log",
+    );
     assert(report.misconceptions.length >= 1);
 
     const retriedItems = report.items.filter(
@@ -497,7 +525,7 @@ test("Form 2 (Tingkatan 2) ASK question bank validates all 36 checkpoints in Bah
 
     const session = await f.service.startOrResumeCheckpoint(3, "f2-1.1.1");
     const rawCp = f.form2.chapters[0].checkpoints[0];
-    const pool = new Map(rawCp.items.map((i) => [i.id, i]));
+    const pool = poolOf(rawCp);
     let last = null;
     for (const ci of session.items) {
       last = await f.service.submitCheckpointAnswer({
@@ -585,7 +613,7 @@ test("Form 3 (Tingkatan 3) ASK question bank validates all 45 checkpoints in Bah
 
     const session3 = await f.service.startOrResumeCheckpoint(2, "f3-1.1.1-i");
     const rawCp3 = f.form3.chapters[0].checkpoints[0];
-    const pool3 = new Map(rawCp3.items.map((i) => [i.id, i]));
+    const pool3 = poolOf(rawCp3);
     let last3 = null;
     for (const ci of session3.items) {
       last3 = await f.service.submitCheckpointAnswer({
@@ -682,7 +710,7 @@ test("Form 4 (Tingkatan 4) Sains Komputer question bank validates all 65 checkpo
 
     const session4 = await f.service.startOrResumeCheckpoint(4, "f4-1.1.1");
     const rawCp4 = f.form4.chapters[0].checkpoints[0];
-    const pool4 = new Map(rawCp4.items.map((i) => [i.id, i]));
+    const pool4 = poolOf(rawCp4);
     let last4 = null;
     for (const ci of session4.items) {
       last4 = await f.service.submitCheckpointAnswer({
@@ -780,7 +808,7 @@ test("Form 5 (Tingkatan 5) Sains Komputer question bank validates all 59 checkpo
 
     const session5 = await f.service.startOrResumeCheckpoint(5, "f5-1.1.1");
     const rawCp5 = f.form5.chapters[0].checkpoints[0];
-    const pool5 = new Map(rawCp5.items.map((i) => [i.id, i]));
+    const pool5 = poolOf(rawCp5);
     let last5 = null;
     for (const ci of session5.items) {
       last5 = await f.service.submitCheckpointAnswer({
@@ -1096,4 +1124,255 @@ test("order items accept listed alternative orders, match pairs record misconcep
   assert.equal(blocks[1].lang, "python");
   assert.equal(blocks[1].text, "for i in range(2):\n    print(i)");
   assert.equal(questTextPlain("Nilai **`x`**"), "Nilai x");
+});
+
+/** Play one round. `score(item, index)` says whether to answer correctly. */
+async function playRound(f, studentId, checkpoint, score, options = {}) {
+  const pool = poolOf(checkpoint);
+  const session = await f.service.startOrResumeCheckpoint(studentId, checkpoint.id, { forceRestart: !!options.restart });
+  const items = session.items.slice(0, options.stopAfter ?? session.items.length);
+  let last = null;
+  for (const [index, ci] of items.entries()) {
+    const raw = pool.get(ci.id);
+    last = await f.service.submitCheckpointAnswer({
+      studentId,
+      attemptId: session.attemptId,
+      itemId: ci.id,
+      response: score(raw, index) ? correctResponseFor(raw) : wrongResponseFor(raw),
+      confidence: options.confidence ?? "sure",
+      timeMs: 5_000,
+    });
+  }
+  return { session, last };
+}
+
+test("theory crosswords: valid terms, solvable grids, and a boss that repeats every term of its section", () => {
+  const f = fixture();
+  try {
+    let grids = 0;
+    for (const form of [1, 2, 3, 4, 5]) {
+      const curriculum = f.curriculumMod.curriculumFor(form);
+      const levels = curriculum.chapters.flatMap((c) => c.checkpoints);
+      const leaves = levels.filter((c) => !c.boss);
+      const terms = f.crosswordTerms[form];
+      assert.deepEqual(f.validator.validateCrosswordTerms(terms, new Set(leaves.map((c) => c.code))), []);
+      if (Object.keys(terms).length) {
+        for (const leaf of leaves) assert(leaf.crossword?.words.length >= 4, `Form ${form} ${leaf.code} needs a crossword`);
+      }
+      for (const cp of levels) {
+        if (!cp.crossword) continue;
+        grids++;
+        if (cp.boss) {
+          const section = f.crossword.sectionOf(cp.code);
+          const inSection = leaves.filter((l) => f.crossword.sectionOf(l.code) === section).flatMap((l) => l.crossword.words);
+          const letters = (list) => [...new Set(list.map((w) => f.crossword.gridLetters(w.answer)))].sort();
+          assert.deepEqual(letters(cp.crossword.words), letters(inSection), `boss ${cp.code} must hold every term of its section`);
+          assert.equal(cp.crossword.words.length, letters(inSection).length, `boss ${cp.code} asks each term once`);
+        }
+        for (const seed of [1, 987654321]) {
+          const layout = f.crossword.layoutCrossword(cp.crossword.words, seed);
+          assert.deepEqual(layout, f.crossword.layoutCrossword(cp.crossword.words, seed), "a resumed round shows the same grid");
+          assert.equal(new Set(layout.words.map((w) => w.id)).size, cp.crossword.words.length);
+          const text = new Map(cp.crossword.words.map((w) => [w.id, f.crossword.gridLetters(w.answer)]));
+          const cells = new Map();
+          for (const w of layout.words)
+            [...text.get(w.id)].forEach((ch, i) => {
+              const at = `${w.row + (w.dir === "down" ? i : 0)},${w.col + (w.dir === "across" ? i : 0)}`;
+              assert(!cells.has(at) || cells.get(at) === ch, `${cp.id}: two letters in one square`);
+              cells.set(at, ch);
+            });
+          // Every run of two or more letters must be a real word, or the clues would not match the grid.
+          let runs = 0;
+          for (const [r, c] of [[0, 1], [1, 0]])
+            for (const at of cells.keys()) {
+              const [row, col] = at.split(",").map(Number);
+              if (!cells.has(`${row - r},${col - c}`) && cells.has(`${row + r},${col + c}`)) runs++;
+            }
+          assert.equal(runs, cp.crossword.words.length, `${cp.id}: stray letters touch in the grid`);
+        }
+      }
+    }
+    assert(grids > 0);
+  } finally {
+    f.close();
+  }
+});
+
+test("the crossword closes the round, never sends answers, counts towards 80% and cannot be skipped or carry a round alone", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    for (let n = 1; n <= 20; n++) {
+      const marks = f.crossword.crosswordMarks(n);
+      assert(n / (n + marks) < 0.8, `${n} questions alone must stay under 80%`);
+      assert(marks / (n + marks) <= 0.5, `${n}: the crossword must not outweigh the questions`);
+    }
+    const [first, second] = f.form1.chapters[0].checkpoints;
+    f.as("student", 1);
+    const skipped = await playRound(f, 1, first, (item) => item.kind !== "crossword");
+    const sent = skipped.session.items.at(-1);
+    assert.equal(sent.kind, "crossword");
+    assert(!/"answer|answerEn|clueEn|"words"/.test(JSON.stringify(sent)));
+    for (const w of first.crossword.words) assert(!JSON.stringify(sent).includes(`"${w.answer}"`));
+    assert.equal(sent.entries.length, first.crossword.words.length);
+    assert.equal(skipped.last.summary.passed, false, "all questions right but no crossword is not a pass");
+    assert.equal(skipped.last.summary.scorePct, 70, "7 questions + 3 crossword marks");
+    assert.deepEqual(
+      Object.values(skipped.last.result.words).map((w) => w.correct),
+      first.crossword.words.map(() => false),
+    );
+
+    const memorised = await playRound(f, 1, first, (item) => item.kind === "crossword");
+    assert.equal(memorised.last.summary.scorePct, 30);
+    assert.equal(memorised.last.summary.passed, false);
+
+    // Junk keys are dropped before the answer is stored.
+    const session = await f.service.startOrResumeCheckpoint(1, first.id);
+    await f.service.submitCheckpointAnswer({
+      studentId: 1, attemptId: session.attemptId, itemId: first.crossword.id, confidence: null, timeMs: 1,
+      response: { kind: "crossword", words: { [first.crossword.words[0].id]: "a".repeat(500), junk: "x" } },
+    });
+    const stored = await f.db.queryOne("SELECT response_json FROM review_item_responses WHERE attempt_id = ?", [session.attemptId]);
+    const words = JSON.parse(stored.response_json).words;
+    assert.equal("junk" in words, false);
+    assert.equal(words[first.crossword.words[0].id].length, 24);
+
+    const passed = await playRound(f, 1, first, () => true, { restart: true });
+    assert.equal(passed.last.summary.scorePct, 100);
+    assert.equal(passed.last.summary.nextCheckpoint.checkpointId, second.id);
+  } finally {
+    f.close();
+  }
+});
+
+test("teacher sees theory recall apart from understanding, and memorising alone is called out", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const [first] = f.form1.chapters[0].checkpoints;
+    f.as("student", 1);
+    await playRound(f, 1, first, (item) => item.kind === "crossword");
+    f.as("admin");
+    const memoriser = await f.service.getTeacherStudentReviewReport(1);
+    assert.equal(memoriser.theory.theoryPct, 100);
+    assert.equal(memoriser.theory.understandingPct < 70, true);
+    assert.equal(memoriser.theory.verdict, "memorises");
+    assert.match(memoriser.recommendations[0].title, /Knows the terms/);
+    assert.equal(memoriser.items.some((i) => i.kind === "crossword"), false, "the crossword stays out of the question log");
+    assert.equal(memoriser.overview.overallItemAccuracyPct, 0, "and out of question accuracy");
+
+    // Second round: one word goes wrong. Its teacher row is bilingual with the textbook page.
+    f.as("student", 1);
+    const missedWord = first.crossword.words[0];
+    const session = await f.service.startOrResumeCheckpoint(1, first.id);
+    const pool = poolOf(first);
+    for (const ci of session.items) {
+      const raw = pool.get(ci.id);
+      await f.service.submitCheckpointAnswer({
+        studentId: 1, attemptId: session.attemptId, itemId: ci.id, confidence: "sure", timeMs: 100,
+        response: raw.kind === "crossword" ? crosswordResponse(raw, (w) => w.id !== missedWord.id) : correctResponseFor(raw),
+      });
+    }
+    f.as("admin");
+    const later = await f.service.getTeacherStudentReviewReport(1);
+    assert.deepEqual(later.theory.weakWords.map((w) => w.wordId), [missedWord.id]);
+    assert.equal(later.theory.weakWords[0].answerEn, missedWord.answerEn);
+    assert.equal(later.theory.weakWords[0].page, missedWord.page);
+    assert.equal(later.theory.weakWords[0].lastTyped, "SALAH");
+    assert.equal(later.theory.weakWords[0].timesAsked, 2);
+    const row = (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1);
+    assert.equal(row.understandingPct, later.theory.understandingPct);
+    assert.equal(row.theoryPct, later.theory.theoryPct, "the list and the report count words the same way");
+
+    // A second level with a different number of words, all wrong: averages per level and per word now differ.
+    f.as("student", 1);
+    const second = f.form1.chapters[0].checkpoints[1];
+    await playRound(f, 1, second, (item) => item.kind !== "crossword");
+    f.as("admin");
+    const [listed, detailed] = [
+      (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1),
+      await f.service.getTeacherStudentReviewReport(1),
+    ];
+    const asked = first.crossword.words.length + second.crossword.words.length;
+    assert.equal(detailed.theory.theoryPct, Math.round(((first.crossword.words.length - 1) / asked) * 100));
+    assert.equal(listed.theoryPct, detailed.theory.theoryPct);
+
+    const insights = await f.service.getTeacherFormInsights(1);
+    assert.equal(insights.studentsPlayed, 1);
+    assert(insights.hardest.length > 0);
+    assert(insights.weakestWords.some((w) => w.wordId === missedWord.id));
+    f.as("student", 1);
+    await assert.rejects(() => f.service.getTeacherFormInsights(1), /Tutor access required/);
+  } finally {
+    f.close();
+  }
+});
+
+test("restarting a round counts as a try, blind spots clear once fixed, and retries put unseen questions first", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const [first] = f.form1.chapters[0].checkpoints;
+    f.as("student", 1);
+    await playRound(f, 1, first, () => false, { stopAfter: 5 });
+    f.as("admin");
+    const before = (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1);
+    assert.equal(before.blindSpotCount, 5);
+
+    f.as("student", 1);
+    await playRound(f, 1, first, () => true, { restart: true });
+    await f.service.startOrResumeCheckpoint(1, first.id);
+    await f.service.startOrResumeCheckpoint(1, first.id, { forceRestart: true }); // nothing answered: not a try
+
+    f.as("admin");
+    const report = await f.service.getTeacherStudentReviewReport(1);
+    const cp = report.chapters[0].checkpoints[0];
+    assert.equal(cp.attempts, 2);
+    assert.equal(cp.restarts, 1);
+    assert.equal(cp.firstScore, 0);
+    assert.equal(cp.bestScore, 100);
+    assert.equal(cp.triesToPass, 2);
+    assert(cp.timeToPassMs > 0);
+    assert.equal(report.overview.firstTryPassRatePct, 0, "a restart is not a first-try pass");
+    assert.equal(report.overview.restartedAttempts, 1);
+    assert.equal(cp.attemptHistory[0].wrong.length, 5);
+    assert(cp.attemptHistory[0].wrong.every((w) => w.prompt && w.given && w.solution));
+    const after = (await f.service.getTeacherReviewOverview()).students.find((s) => s.studentId === 1);
+    assert.equal(after.blindSpotCount, report.items.filter((i) => i.blindSpot).length);
+    assert(after.blindSpotCount < before.blindSpotCount);
+
+    // Unseen questions come before missed ones, and missed ones before mastered ones.
+    const pool = Array.from({ length: 12 }, (_, i) => ({ id: `q${i}` }));
+    for (let seed = 1; seed < 40; seed++) {
+      const drawn = f.engine.selectAttemptItems(pool, 6, seed, new Set(["q0", "q1", "q2"]), new Set(["q0", "q1", "q2", "q3", "q4", "q5", "q6", "q7"]));
+      for (const id of ["q8", "q9", "q10", "q11"]) assert(drawn.includes(id), `unseen ${id} must be drawn`);
+      assert.equal(drawn.filter((id) => ["q0", "q1", "q2"].includes(id)).length, 2);
+    }
+  } finally {
+    f.close();
+  }
+});
+
+test("teacher guides hold answer keys: outside public/, and only a real teacher session can open them", async () => {
+  const f = fixture();
+  try {
+    assert.equal(fs.existsSync(path.join(root, "public", "teacher-guides")), false);
+    const { GET } = f.load("app/teacher-guides/[file]/route.ts");
+    const open = (file) => GET(new Request("http://x/"), { params: Promise.resolve({ file }) });
+    f.as("student", 1);
+    assert.equal((await open("Form1-Bab1-Teachers-Guide.pdf")).status, 403);
+    f.as("nobody");
+    assert.equal((await open("Form1-Bab1-Teachers-Guide.pdf")).status, 403);
+    f.as("admin");
+    const ok = await open("Form1-Bab1-Teachers-Guide.pdf");
+    assert.equal(ok.status, 200);
+    assert.equal(ok.headers.get("cache-control"), "private, no-store");
+    assert.equal(Buffer.from(await ok.arrayBuffer()).subarray(0, 5).toString(), "%PDF-");
+    for (const file of ["../package.json", "Form9-Bab1-Teachers-Guide.pdf", "Form1-Bab9-Teachers-Guide.pdf"])
+      assert.equal((await open(file)).status, 404, file);
+    const curriculum = [1, 2, 3, 4, 5].flatMap((n) => f.curriculumMod.curriculumFor(n).chapters.map((c) => `Form${n}-Bab${c.number}-Teachers-Guide.pdf`));
+    for (const file of curriculum) assert(fs.existsSync(path.join(root, "teacher-guides", file)), file);
+  } finally {
+    f.close();
+  }
 });

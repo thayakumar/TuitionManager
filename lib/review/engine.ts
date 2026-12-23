@@ -4,32 +4,18 @@ import type {
   GradeResult,
   Item,
   ItemResponse,
+  RoundItem,
 } from "./types";
 import { PASS_PERCENT } from "./games";
+import { clientCrossword, gridLetters } from "./crossword";
+import { rng, shuffleWith } from "./random";
 
-/** Mulberry32 deterministic PRNG for reproducible shuffles per attempt. */
-export function rng(seed: number): () => number {
-  let state = seed >>> 0 || 1;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let t = Math.imul(state ^ (state >>> 15), 1 | state);
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-export function shuffleWith<T>(items: readonly T[], rand: () => number): T[] {
-  const out = [...items];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+export { rng, shuffleWith };
 
 /**
- * Draw `count` items for a new attempt, prioritising unseen or previously
- * missed items before already-mastered items while keeping order varied.
+ * Draw `count` items for a new attempt. Questions the student has never seen
+ * come first, so a retry tests the topic and not the answers just shown. Then
+ * come missed questions, then mastered ones.
  */
 export function selectAttemptItems(
   pool: readonly Item[],
@@ -48,17 +34,25 @@ export function selectAttemptItems(
     else mastered.push(item);
   }
   const ordered = [
-    ...shuffleWith(missed, rand),
     ...shuffleWith(unseen, rand),
+    ...shuffleWith(missed, rand),
     ...shuffleWith(mastered, rand),
   ].slice(0, Math.min(count, pool.length));
   return shuffleWith(ordered, rand).map((i) => i.id);
 }
 
 /** Strip every answer key and diagnostic tag before sending an item to the client. */
-export function toClientItem(item: Item, seed: number): ClientItem {
+export function toClientItem(item: RoundItem, seed: number): ClientItem {
   const rand = rng(seed);
   switch (item.kind) {
+    case "crossword":
+      return {
+        id: item.id,
+        kind: "crossword",
+        skill: item.skill,
+        prompt: item.prompt,
+        ...clientCrossword(item, seed),
+      };
     case "mcq":
       return {
         id: item.id,
@@ -209,8 +203,18 @@ export function normInput(raw: string, opts: InputMatchOptions = {}): string {
   return s;
 }
 
-export function describeResponse(item: Item, response: ItemResponse): string {
+export function describeResponse(item: RoundItem, response: ItemResponse): string {
   switch (item.kind) {
+    case "crossword": {
+      if (response.kind !== "crossword") return "—";
+      const wrong = item.words.filter(
+        (w) => gridLetters(response.words?.[w.id]) !== gridLetters(w.answer),
+      );
+      if (!wrong.length) return "All words correct";
+      return wrong
+        .map((w) => `${w.answer} → ${gridLetters(response.words?.[w.id]) || "(empty)"}`)
+        .join(", ");
+    }
     case "mcq": {
       if (response.kind !== "mcq") return "—";
       return item.options.find((o) => o.id === response.choice)?.text ?? response.choice;
@@ -260,7 +264,7 @@ export function describeResponse(item: Item, response: ItemResponse): string {
 }
 
 export function gradeItem(
-  item: Item,
+  item: RoundItem,
   response: ItemResponse,
   chapterMisconceptions: Record<string, string> = {},
 ): GradeResult {
@@ -268,6 +272,26 @@ export function gradeItem(
     throw new Error(`Expected response kind "${item.kind}", received "${response.kind}"`);
   }
   switch (item.kind) {
+    case "crossword": {
+      const r = response as Extract<ItemResponse, { kind: "crossword" }>;
+      const words: NonNullable<GradeResult["words"]> = {};
+      let hits = 0;
+      for (const w of item.words) {
+        const ok = gridLetters(r.words?.[w.id]) === gridLetters(w.answer);
+        if (ok) hits++;
+        words[w.id] = { correct: ok, answer: w.answer };
+      }
+      const correct = hits === item.words.length;
+      return {
+        // Floor, so a missing word can never round up to a full score.
+        score: correct ? 1 : Math.floor((hits / item.words.length) * 100) / 100,
+        correct,
+        misconception: null,
+        solution: `${hits} / ${item.words.length}`,
+        explanation: item.explanation,
+        words,
+      };
+    }
     case "mcq": {
       const r = response as Extract<ItemResponse, { kind: "mcq" }>;
       const picked = item.options.find((o) => o.id === r.choice);
@@ -429,7 +453,13 @@ export function starsForScore(bestScore: number | null): 0 | 1 | 2 | 3 {
 
 export type CheckpointProgressSummary = {
   checkpointId: string;
+  /** Rounds that count as a try, including restarted ones. */
   attempts: number;
+  restarts: number;
+  /** Tries and total playing time up to the first pass; null until passed. */
+  triesToPass: number | null;
+  timeToPassMs: number | null;
+  crosswordWords: number;
   bestScore: number | null;
   firstScore: number | null;
   lastScore: number | null;

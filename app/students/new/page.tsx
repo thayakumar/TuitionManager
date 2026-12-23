@@ -46,7 +46,7 @@ export default async function NewStudentPage() {
                   />
                 </div>
                 <Field
-                  label="Grade / level"
+                  label="Form"
                   name="grade_level"
                   placeholder="e.g. Form 4"
                 />

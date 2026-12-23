@@ -9,7 +9,7 @@ styles/SHADCN-LICENSE.md
 
 # Generated static assets, icons, audit dossiers & test binary fixtures
 docs/review-quest-audit/
-public/teacher-guides/
+teacher-guides/
 public/quest-map/
 public/*.png
 public/*.svg

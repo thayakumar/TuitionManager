@@ -102,7 +102,7 @@ export function AddStudentDialog({ trigger }: { trigger?: React.ReactNode }) {
                   placeholder="e.g. Mathematics"
                 />
                 <Field
-                  label="Grade / level"
+                  label="Form"
                   name="grade_level"
                   placeholder="e.g. Form 4"
                 />

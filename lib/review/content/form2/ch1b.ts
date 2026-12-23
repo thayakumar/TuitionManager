@@ -1241,7 +1241,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam Aktiviti 1.20 buku teks, murid diminta menukarkan ayat `Saya suka` kepada kod ASCII perenambelasan. Berapakah jumlah pasangan digit perenambelasan yang terhasil?",
+          "Perkataan `Saya suka` (sebahagian daripada ayat dalam Aktiviti 1.20 buku teks) ditukarkan kepada kod ASCII perenambelasan. Berapakah jumlah pasangan digit perenambelasan yang terhasil?",
         options: [
           { id: "a", text: "9 pasangan digit (satu bagi setiap aksara)" },
           { id: "b", text: "8 pasangan digit kerana ruang kosong tiada kod ASCII", misconception: "hex-space-ignored" },

@@ -28,6 +28,13 @@ import {
   VictoryConfetti,
 } from "./quest-art";
 import { questSfx } from "@/lib/review/sfx";
+import {
+  CrosswordBoard,
+  cellsFromWords,
+  emptySquares,
+  wordsFromCells,
+  type CrosswordCells,
+} from "@/components/review/crossword-board";
 import { QuestText } from "@/components/review/quest-text";
 import type {
   ActiveSessionPayload,
@@ -55,6 +62,29 @@ function formatDuration(ms: number): string {
   const m = Math.floor(totalSec / 60);
   const s = totalSec % 60;
   return m > 0 ? `${m}m ${String(s).padStart(2, "0")}s` : `${s}s`;
+}
+
+/** Unfinished crosswords survive a closed tab: boss grids can take a while. */
+function draftKey(attemptId: number): string {
+  return `review-crossword-${attemptId}`;
+}
+
+function readDraft(attemptId: number): CrosswordCells {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(draftKey(attemptId)) ?? "{}");
+    return saved && typeof saved === "object" ? (saved as CrosswordCells) : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeDraft(attemptId: number, cells: CrosswordCells | null) {
+  try {
+    if (cells) window.localStorage.setItem(draftKey(attemptId), JSON.stringify(cells));
+    else window.localStorage.removeItem(draftKey(attemptId));
+  } catch {
+    // Private browsing or full storage: the crossword still works, without a draft.
+  }
 }
 
 export function GamePlayer({
@@ -98,6 +128,8 @@ export function GamePlayer({
   const [inputValue, setInputValue] = useState<string>("");
   const [bugLine, setBugLine] = useState<number | null>(null);
   const [bitsValue, setBitsValue] = useState<string>("");
+  const [crosswordCells, setCrosswordCells] = useState<CrosswordCells>({});
+  const [confirmGaps, setConfirmGaps] = useState(false);
 
   const itemStartRef = useRef<number>(Date.now());
 
@@ -121,6 +153,7 @@ export function GamePlayer({
     setSwapPick(null);
     setMatchLeft(null);
     setSortPick(null);
+    setConfirmGaps(false);
 
     const prev = session.answered[currentItem.id]?.response;
     switch (currentItem.kind) {
@@ -148,6 +181,13 @@ export function GamePlayer({
         break;
       case "bug":
         setBugLine(prev?.kind === "bug" ? prev.line : null);
+        break;
+      case "crossword":
+        setCrosswordCells(
+          prev?.kind === "crossword"
+            ? cellsFromWords(currentItem, prev.words)
+            : readDraft(session.attemptId),
+        );
         break;
       case "binary":
         setBitsValue(
@@ -185,6 +225,10 @@ export function GamePlayer({
           : null;
       case "bug":
         return bugLine !== null ? { kind: "bug", line: bugLine } : null;
+      case "crossword":
+        return Object.keys(crosswordCells).length > 0
+          ? { kind: "crossword", words: wordsFromCells(item, crosswordCells) }
+          : null;
       case "binary":
         return bitsValue.length === item.bits
           ? { kind: "binary", value: bitsValue }
@@ -194,11 +238,20 @@ export function GamePlayer({
 
   const readyToSubmit = currentItem ? buildResponse(currentItem) !== null : false;
 
-  async function handleCheck(confidence: Confidence) {
+  /** `null` when the student did not say how sure they are (Enter key, crossword). */
+  async function handleCheck(confidence: Confidence | null) {
     if (!currentItem || savedAnswer || submitting) return;
     const response = buildResponse(currentItem);
     if (!response) {
       setError("Sila lengkapkan jawapan anda di atas sebelum menyemak.");
+      return;
+    }
+    if (
+      currentItem.kind === "crossword" &&
+      !confirmGaps &&
+      emptySquares(currentItem, crosswordCells) > 0
+    ) {
+      setConfirmGaps(true);
       return;
     }
     setSubmitting(true);
@@ -222,6 +275,7 @@ export function GamePlayer({
         throw new Error(data.error || "Gagal menghantar jawapan anda.");
       }
 
+      if (currentItem.kind === "crossword") writeDraft(session.attemptId, null);
       const nextStreak = data.result.correct ? streak + 1 : 0;
       setStreak(nextStreak);
       if (data.result.correct) {
@@ -277,6 +331,9 @@ export function GamePlayer({
     }
   }
 
+  const crosswordScore = session.items
+    .filter((it) => it.kind === "crossword")
+    .map((it) => session.answered[it.id]?.result.score)[0];
   const answeredCount = Object.keys(session.answered).length;
   const totalCount = session.items.length;
   const allAnswered = answeredCount >= totalCount;
@@ -352,8 +409,8 @@ export function GamePlayer({
             </div>
             <div className="rounded-xl border-2 border-amber-300 bg-white/95 p-3 shadow-2xs">
               <div className="text-xs font-bold text-amber-900">Mata</div>
-              <div className="mt-1 text-2xl font-extrabold tabular-nums text-slate-900">
-                {summary.pointsEarned} / {summary.pointsMax}
+              <div className="mt-1 whitespace-nowrap text-lg font-extrabold leading-8 tabular-nums text-slate-900 sm:text-2xl">
+                {Math.round(summary.pointsEarned * 10) / 10} / {summary.pointsMax}
               </div>
             </div>
             <div className="rounded-xl border-2 border-amber-300 bg-white/95 p-3 shadow-2xs">
@@ -363,6 +420,13 @@ export function GamePlayer({
               </div>
             </div>
           </div>
+
+          {crosswordScore !== undefined && (
+            <p className="relative z-10 mt-3 text-center text-sm font-medium text-slate-700">
+              Teka silang kata: <strong>{Math.round(crosswordScore * 100)}%</strong> istilah betul.
+              Ia menyumbang sekurang-kurangnya suku markah tahap ini.
+            </p>
+          )}
 
           {error && (
             <p role="alert" className="mt-4 rounded-md bg-red-50 p-3 text-sm text-red-800">
@@ -533,7 +597,7 @@ export function GamePlayer({
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 rounded-full border border-purple-200 bg-purple-50 px-3 py-0.5 text-xs font-extrabold text-purple-900">
               <Sparkles size={13} aria-hidden="true" />
-              {session.game.name}
+              {currentItem.kind === "crossword" ? "Teka Silang Kata" : session.game.name}
             </span>
             <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-bold text-amber-950">
               {SKILL_LABELS_BM[currentItem.skill] ?? currentItem.skill}
@@ -938,7 +1002,7 @@ export function GamePlayer({
                 onKeyDown={(e) => {
                   if (e.key === "Enter" && readyToSubmit && !savedAnswer) {
                     e.preventDefault();
-                    void handleCheck("sure");
+                    void handleCheck(null);
                   }
                 }}
                 placeholder={currentItem.placeholder ?? "Taip jawapan anda…"}
@@ -989,6 +1053,19 @@ export function GamePlayer({
                 );
               })}
             </div>
+          )}
+
+          {currentItem.kind === "crossword" && (
+            <CrosswordBoard
+              item={currentItem}
+              cells={crosswordCells}
+              result={savedAnswer?.result}
+              onChange={(cells) => {
+                setCrosswordCells(cells);
+                setConfirmGaps(false);
+                writeDraft(session.attemptId, cells);
+              }}
+            />
           )}
 
           {currentItem.kind === "binary" && (
@@ -1058,7 +1135,28 @@ export function GamePlayer({
         )}
 
         {/* Butang Semak 3D ATAU Maklum Balas Pengajaran */}
-        {!savedAnswer ? (
+        {!savedAnswer && currentItem.kind === "crossword" ? (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#d4a373]/50 pt-4">
+            <span className="text-xs font-bold text-[#7c3415]" role="status">
+              {confirmGaps
+                ? `Masih ada ${emptySquares(currentItem, crosswordCells)} kotak kosong. Tekan sekali lagi untuk hantar.`
+                : "Kemajuan anda disimpan pada peranti ini."}
+            </span>
+            <button
+              type="button"
+              disabled={!readyToSubmit || submitting}
+              onClick={() => handleCheck(null)}
+              className="quest-3d-btn quest-3d-btn-primary inline-flex cursor-pointer items-center gap-1.5 px-5 py-2.5 text-xs font-extrabold disabled:cursor-not-allowed disabled:opacity-45 sm:text-sm"
+            >
+              {submitting ? (
+                <LoaderCircle size={15} className="animate-spin" aria-hidden="true" />
+              ) : (
+                <CheckCircle2 size={15} aria-hidden="true" />
+              )}
+              {confirmGaps ? "Hantar Juga" : "Semak Teka Silang Kata"}
+            </button>
+          </div>
+        ) : !savedAnswer ? (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t-2 border-[#d4a373]/50 pt-4">
             <span className="text-xs font-bold text-[#7c3415]">
               Sudah sedia? Kunci jawapan anda:
@@ -1160,8 +1258,14 @@ function FeedbackBanner({
           </div>
           {!result.correct && (
             <p className="text-xs sm:text-sm">
-              <span className="font-bold">Jawapan Sebenar: </span>
-              <span className="font-mono font-semibold"><QuestText text={result.solution} /></span>
+              {result.words ? (
+                <span className="font-bold">{result.solution} istilah betul. Semak yang merah di atas.</span>
+              ) : (
+                <>
+                  <span className="font-bold">Jawapan Sebenar: </span>
+                  <span className="font-mono font-semibold"><QuestText text={result.solution} /></span>
+                </>
+              )}
             </p>
           )}
           <p className="text-xs leading-relaxed sm:text-sm">
