@@ -53,6 +53,39 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Door 11: Based on the electricity bill tariff in Activity 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), how much is the total bill for the use of **150 kWh**?",
     explanation: "Since `150 <= 200`, the whole 150 kWh is calculated at the rate of RM0.218: `150 × 0.218 = RM32.70`.",
   },
+  "f3-1.1-b12": {
+    prompt: "Door 12: Area of a trapezium = 0.5 × (a + b) × t. With the values below the area should be `50.0`, but the program shows `62.0`. Click the line with the **logic error**.",
+    explanation: "Without brackets, Python works out `0.5 * 4.0 + 6.0 * 10.0 = 62.0`. The correct code is `luas = 0.5 * (a + b) * t`.",
+  },
+  "f3-1.1-b13": {
+    prompt: "Door 13: A program works out a home's water payment. Sort each task by computational thinking technique.",
+    buckets: { lerai: "Decomposition", corak: "Pattern recognition", skala: "Abstraction", itlak: "Generalisation" },
+    cards: { c1: "Notice that both of these calculations use the meter reading", c2: "Pick the meter reading and the rate as the important information", c3: "Ignore the house address because it does not affect the payment", c4: "Split the problem into finding the water used and finding the payment", c5: "Write pseudocode that can be used for any house" },
+    explanation: "Decomposition breaks up the problem, pattern recognition finds similarities, abstraction picks what is important, and generalisation builds a solution that can be used again.",
+  },
+  "f3-1.1-b14": {
+    prompt: "Door 14: What value does this program display (with the decimal point)?",
+    explanation: "`12.5 * 4 = 50.0`, then `50.0 - 5 = 45.0`. The final value of `bayaran` is shown by `print()`.",
+  },
+  "f3-1.1-b15": {
+    prompt: "Door 15: Choose ALL the correct statements about **runtime errors**.",
+    options: { a: "The program runs to the end but its answer is wrong", b: "The error message states the line of code that is wrong", c: "It can happen when the data does not suit the instruction", d: "Its main cause is a documentation phase that was skipped", e: "The program stops suddenly while it is running" },
+    explanation: "A runtime error stops the program suddenly, and its error message states the wrong line. A wrong answer without stopping is a logic error.",
+  },
+  "f3-1.1-b16": {
+    prompt: "Door 16: Match each phase with the result obtained at the end of that phase.",
+    pairs: { p1: { left: "Problem analysis", right: "A list of input, process and output" }, p2: { left: "Program design", right: "Pseudocode and flowchart" }, p3: { left: "Coding", right: "Complete Python code" }, p4: { left: "Testing and debugging", right: "A program that is free of errors" }, p5: { left: "Documentation", right: "Library document and user guide" } },
+    explanation: "Each phase produces something that the next phase uses, from the list of input, process and output through to the documentation.",
+  },
+  "f3-1.1-b17": {
+    prompt: "Door 17: This program stops at the last line with a `TypeError`. Which correction shows the age properly?",
+    explanation: "The `+` symbol only joins a string with a string, but `umur` is a `float`. A comma separates text and a value of a different data type.",
+  },
+  "f3-1.1-b18": {
+    prompt: "Door 18: Mr Tan's shop program works correctly. But his workers do not know how to install it and the new programmer does not understand the code. Which phase was not completed?",
+    options: { a: "Coding phase", b: "Program design phase", c: "Documentation phase", d: "Testing and debugging phase" },
+    explanation: "A user guide helps the workers install the program, and internal documentation helps the new programmer understand the code. Both are prepared in the documentation phase.",
+  },
   "f3-1.1.1-i-q01": {
     prompt: "Referring to the problem of building a program to calculate the area and perimeter of a rectangular football field (page 3 of the textbook), separate the following items into Input, Process and Output.",
     buckets: { pr: "Process" },
@@ -107,6 +140,44 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The students' body weight (kg) and height (m)", b: "Shoe colour and school bag brand", c: "The class teacher's name and the number of classroom windows", d: "The version of the word processing software" },
     explanation: "For the BMI calculation, the inputs needed are the students' body weight (kg) and height measurement (m).",
   },
+  "f3-1.1.1-i-q11": {
+    prompt: "What does **computational thinking** mean?",
+    options: { a: "A thinking process to solve problems with basic computer science concepts", b: "The skill of typing code quickly without first planning the solution to the problem", c: "The ability of a computer to solve every problem without human help", d: "A way of memorising syntax so that a program has no errors" },
+    explanation: "Computational thinking is a thinking process for solving problems by people, with the help of machines or by both together, using basic computer science concepts.",
+  },
+  "f3-1.1.1-i-q12": {
+    prompt: "Aiman wants to build a program that works out the cost of a school camp. Which action shows problem solving by computational thinking?",
+    options: { a: "Guessing the total cost first, then changing the figure until it looks reasonable", b: "Separating the cost of food, tents and buses, then solving each one step by step", c: "Typing all the code at once, and only then thinking about the problem to be solved", d: "Copying a friend's program without checking what the school camp needs" },
+    explanation: "Computational thinking breaks a problem into smaller components and looks for the solution systematically, not by guessing.",
+  },
+  "f3-1.1.1-i-q13": {
+    prompt: "Who is responsible for and involved in the phases of program development?",
+    options: { a: "End user", b: "Hardware technician", c: "Software developer", d: "Network administrator" },
+    explanation: "The software developer is involved from the problem analysis phase to the documentation phase. The end user only uses the finished program.",
+  },
+  "f3-1.1.1-i-q14": {
+    prompt: "A program works out parking fees at RM2 an hour. Member card holders get RM1 off. Sort each item into Input, Process or Output.",
+    buckets: { in: "Input", pr: "Process", out: "Output" },
+    cards: { c1: "The total payment shown on the screen", c2: "The number of hours typed by the user", c3: "Member card status (yes or no) that is typed in", c4: "The number of hours multiplied by RM2", c5: "RM1 is taken off a member's payment" },
+    explanation: "Data typed by the user is input, the calculation is the process, and the total shown is the output.",
+  },
+  "f3-1.1.1-i-q15": {
+    prompt: "Two big problems have been decomposed. Put each small problem under the matching big problem.",
+    buckets: { ujian: "Class test marks program", kantin: "Canteen sales program" },
+    cards: { c1: "Work out the average mark of all pupils", c2: "Count the pupils who passed", c3: "Find the highest mark", c4: "Work out the customer's change", c5: "Work out the total price of the food bought" },
+    explanation: "Decomposition breaks a big problem into small parts that are easier to solve. Each small part must help to solve its big problem.",
+  },
+  "f3-1.1.1-i-q16": {
+    prompt: "Sort each task into the correct phase of program development.",
+    buckets: { analisis: "Problem Analysis Phase", kod: "Coding Phase", dok: "Documentation Phase" },
+    cards: { c1: "Observing how the customer works", c2: "Identifying the system and software needs", c3: "Deciding who the target users are", c4: "Choosing a programming language", c5: "Writing code from the flowchart", c6: "Preparing a guide for the end user" },
+    explanation: "The analysis phase studies the problem and the users. The programming language is chosen and the code is written in the coding phase. The guide is prepared in the documentation phase.",
+  },
+  "f3-1.1.1-i-q17": {
+    prompt: "A programmer sits at a shop counter for a day and notes how the cashier works. He asks nothing. Which method does he use to find out what the customer needs?",
+    options: { a: "Observation", b: "Interview", c: "Questionnaire", d: "Debugging" },
+    explanation: "Watching and noting without asking is observation. An interview needs a conversation and a questionnaire needs written questions.",
+  },
   "f3-1.1.1-ii-q01": {
     prompt: "Rearrange the lines of pseudocode for calculating the area and perimeter of a rectangular football field (Figure 1.5 in the textbook).",
     steps: { s1: "Start", s2: "Enter length, width", s3: "Calculate football field area = length × width", s4: "Calculate football field perimeter = (length + width) × 2", s5: "Display football field area, football field perimeter", s6: "End" },
@@ -157,6 +228,41 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Because each symbol shape represents a particular type of action", b: "Because the Python interpreter scans the flowchart drawing directly", c: "So that the file size of the library documentation becomes smaller", d: "To avoid the need to write any instruction code" },
     explanation: "Each geometric symbol in a flowchart has a specific universal meaning (terminal, input/output, process or condition) so that the logic flow is understood accurately before coding.",
   },
+  "f3-1.1.1-ii-q11": {
+    prompt: "What is the benefit of recognising patterns in the small problems during the design phase?",
+    options: { a: "The flowchart and pseudocode need not be prepared after that", b: "The small problems no longer need to be solved", c: "The program is guaranteed to be free of all types of error", d: "The solution to the problem can be found more efficiently" },
+    explanation: "When a shared pattern is found, the same solution can be used again. So the solution is found more efficiently.",
+  },
+  "f3-1.1.1-ii-q12": {
+    prompt: "What is the term for a problem solution arranged **step by step** that can be written as pseudocode or a flowchart?",
+    options: { a: "Documentation", b: "Variable", c: "Algorithm", d: "User interface" },
+    explanation: "An algorithm solves a problem step by step. Pseudocode and flowcharts are two ways to show it.",
+  },
+  "f3-1.1.1-ii-q13": {
+    prompt: "Arrange the pseudocode that works out the area of a triangle (area = 0.5 × base × height).",
+    steps: { s1: "Start", s2: "Enter base, height", s3: "Calculate area = 0.5 × base × height", s4: "Display area", s5: "End" },
+    explanation: "Pseudocode begins with Start, takes the input, does the calculation, displays the result and finishes with End.",
+  },
+  "f3-1.1.1-ii-q14": {
+    prompt: "Arrange the flowchart symbols from top to bottom for the algorithm that finds the average of two numbers.",
+    steps: { s1: "Capsule shape: Start", s2: "Parallelogram: Enter nombor1, nombor2", s3: "Rectangle: Calculate jumlah = nombor1 + nombor2", s4: "Rectangle: Calculate purata = jumlah ÷ 2", s5: "Parallelogram: Display purata", s6: "Capsule shape: End" },
+    explanation: "The total (jumlah) must be found first because the average (purata) uses it. Input and output use a parallelogram, while calculations use a rectangle.",
+  },
+  "f3-1.1.1-ii-q15": {
+    prompt: "In a flowchart, inside which symbol should the step `Kira luas = panjang × lebar` be drawn?",
+    options: { a: "Parallelogram", b: "Rectangle", c: "Capsule shape", d: "Diamond shape" },
+    explanation: "A rectangle is used for a process such as a calculation. A parallelogram is for input and output, and a capsule is for Start and End.",
+  },
+  "f3-1.1.1-ii-q16": {
+    prompt: "Farah designs a program that works out the cost of painting a rectangular wall. Which information should be **left out** through abstraction?",
+    options: { a: "The length of the wall", b: "The height of the wall", c: "The price of paint per square metre", d: "The age of the building" },
+    explanation: "Abstraction leaves out the less important aspects. The cost depends only on the length, the height and the price of paint, so the age of the building is not needed.",
+  },
+  "f3-1.1.1-ii-q17": {
+    prompt: "First small problem: floor area = length × width. Second small problem: room volume = length × width × height. What is the same pattern in both?",
+    options: { a: "They need length and width", b: "They need the height", c: "They use addition", d: "They give answers of the same value" },
+    explanation: "Pattern recognition looks for similarities between small problems. Length and width are used in both formulas, while height is only used for the volume.",
+  },
   "f3-1.1.1-iii-q01": {
     prompt: "Referring to Figure 1.8 in the textbook, complete the data type function so that a decimal measurement of the length of the football field can be received from the user:\n\n`panjang = ____(input(\"Masukkan panjang: \"))`",
     explanation: "All the variables for the football field measurements are declared using the `float` data type so that they can accept decimal values.",
@@ -203,6 +309,41 @@ export const english: Record<string, ItemEnglish> = {
   "f3-1.1.1-iii-q11": {
     prompt: "Arrange the lines of Python code to calculate the total surface area of a closed cylinder (L = 2πj² + 2πjt) according to the coding phase.",
     explanation: "The constant `pi` and the inputs `j` and `t` must be available (in any order, although the constant is usually declared first) before the surface area formula is calculated, and the output is printed last of all.",
+  },
+  "f3-1.1.1-iii-q12": {
+    prompt: "In the football field code, the variables `panjang` and `lebar` are the same pattern. Why is the **value** of these variables seen as a different pattern?",
+    options: { a: "Each value must use a different data type", b: "The user may enter any value", c: "The value is chosen by the Python interpreter itself", d: "The value is written in a different language" },
+    explanation: "The same variables are used every time, but their values depend on what the user enters.",
+  },
+  "f3-1.1.1-iii-q13": {
+    prompt: "Abstraction is used while writing code. Which set lists the important aspects to consider?",
+    options: { a: "Interviews, questionnaires, observation and target users", b: "User guide, library document, date and programmer's name", c: "Variables, input code, formulas and output code", d: "Editor colour, font size, folder name and computer brand" },
+    explanation: "During coding, abstraction stresses the correct variables, the input code, the formulas and the output code.",
+  },
+  "f3-1.1.1-iii-q14": {
+    prompt: "The user enters `6` for the length and `2.5` for the width. What value does this code display (with the decimal point)?",
+    explanation: "Both inputs are changed to `float`, so `6.0 * 2.5` gives `15.0`.",
+  },
+  "f3-1.1.1-iii-q15": {
+    prompt: "Complete the Python function that shows a prompt message and takes a value from the user:\n\n`tinggi = float(____(\"Masukkan tinggi: \"))`",
+    explanation: "The `input()` function shows the prompt message and waits for the user to type a value. `float()` then changes the value to a decimal number.",
+  },
+  "f3-1.1.1-iii-q16": {
+    prompt: "Complete the Python function in the output part so that the total payment is shown on the screen:\n\n`____(\"Jumlah bayaran ialah RM\", jumlah)`",
+    explanation: "The `print()` function shows text and the value of a variable in the output part.",
+  },
+  "f3-1.1.1-iii-q17": {
+    prompt: "Arrange the Python code that works out a ticket payment after RM5 off, in the order input, process and output.",
+    explanation: "The input comes first. `jumlah` is worked out before `bayaran` because the reduction is taken from the total, and the output comes last. The two input lines may swap places.",
+  },
+  "f3-1.1.1-iii-q18": {
+    prompt: "Which statement about Python and IDLE is correct?",
+    options: { a: "Python is a language, IDLE is programming software", b: "IDLE is a language, Python is programming software", c: "Both of them are different programming languages", d: "Both of them are types of flowchart in the design phase" },
+    explanation: "In the coding phase, the programmer chooses a programming language such as Python and programming software such as Pyscripter or IDLE.",
+  },
+  "f3-1.1.1-iii-q19": {
+    prompt: "The formula for the perimeter of a rectangle is (length + width) × 2. Which Python line writes this formula correctly?",
+    explanation: "Python uses `*` to multiply. The brackets are needed so that the length and width are added first before multiplying by 2.",
   },
   "f3-1.1.1-iv-q01": {
     prompt: "Referring to Figure 1.10 in the textbook, click the line of code that contains a **syntax error** because one closing bracket `)` is missing.",
@@ -254,6 +395,58 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Who is the creator of the Python programming language, as stated on page 8 of the textbook?",
     explanation: "Guido van Rossum is the creator of the Python programming language.",
   },
+  "f3-1.1.1-iv-q12": {
+    prompt: "What does **debugging** mean?",
+    options: { a: "The process of writing comments in the code", b: "The process of turning pseudocode into code", c: "The process of finding and fixing errors", d: "The process of identifying what the customer needs" },
+    explanation: "Debugging is the process of finding errors in a program and fixing them.",
+  },
+  "f3-1.1.1-iv-q13": {
+    prompt: "What is the main purpose of testing the code?",
+    options: { a: "To find out what the customer needs before the program is designed", b: "To make sure the program works well and its output is correct", c: "To prepare an installation guide for the end user to use", d: "To shorten the code so that the file is small" },
+    explanation: "Testing makes sure the program works well and shows the correct output. The other tasks belong to different phases.",
+  },
+  "f3-1.1.1-iv-q14": {
+    prompt: "The code below has no spelling or punctuation mistakes. While the program is running, the user types the word `lima`, not a number. What happens?",
+    options: { a: "A syntax error, because the word was typed by the user", b: "A logic error, because the program shows a wrong answer", c: "No error, because the word turns into 5", d: "A runtime error, because the data does not suit the instruction" },
+    explanation: "`float()` needs a number. The data `lima` does not suit the instruction, so a runtime error happens while the program is running.",
+  },
+  "f3-1.1.1-iv-q15": {
+    prompt: "What is the sign that a **runtime error** has happened?",
+    options: { a: "The program stops suddenly and an error message appears", b: "The program keeps running but the output shown is wrong", c: "The program cannot start because the syntax of its code is wrong", d: "The program fixes the wrong code and keeps running" },
+    explanation: "A runtime error makes the program stop suddenly and show an error message. Wrong output without stopping is a logic error.",
+  },
+  "f3-1.1.1-iv-q16": {
+    prompt: "The program stops and shows the message below. Where should the programmer check the code first?",
+    options: { a: "The first line, because code is read from the top", b: "Line 13, as stated in the message", c: "All the comment lines, because the message is a comment", d: "The last line, because the output is always printed there" },
+    explanation: "A runtime error message states the line where the code is wrong, here `line 13`. The programmer can go straight to that line.",
+  },
+  "f3-1.1.1-iv-q17": {
+    prompt: "In debugging, which aspects does abstraction stress?",
+    options: { a: "Interviews, questionnaires and observation of the customer", b: "Pseudocode, flowchart and the user interface of the program", c: "Language syntax, ways to trace errors and program logic", d: "Date, programmer's name and software price" },
+    explanation: "To debug, a programmer needs to know the syntax of the programming language, how to trace errors or their position, and the logic of the program.",
+  },
+  "f3-1.1.1-iv-q18": {
+    prompt: "The Python interpreter runs code line by line. What happens after the user enters `5`?",
+    options: { a: "`Mula` is shown, then an error message appears", b: "An error message appears before `Mula` is shown", c: "`Mula` and `Tamat` are shown, then an error message appears", d: "`Mula`, the result and `Tamat` are shown without any error" },
+    explanation: "The second line runs first, so `Mula` is shown. The third line joins a string with a `float`, so the program stops before it reaches `Tamat`.",
+  },
+  "f3-1.1.1-iv-q19": {
+    prompt: "The Python 3.6 interpreter stops and marks the third line (`lebar`) in red. Where is the syntax error really?",
+    options: { a: "On the `lebar` line, because that line is red", b: "On the `luas` line, below the red line", c: "On the comment line, because `#` is not allowed", d: "On the `panjang` line, above the red line" },
+    explanation: "The `panjang` line is missing one bracket `)`. The interpreter only notices it on the next line, so the syntax error is above the line marked red.",
+  },
+  "f3-1.1.1-iv-q20": {
+    prompt: "Click the line that triggers a **runtime error** when this average mark program is run.",
+    explanation: "`bilangan` is 0, so the third line divides by zero. Division by zero is a cause of runtime errors.",
+  },
+  "f3-1.1.1-iv-q21": {
+    prompt: "This program should **subtract** a RM10 discount from a price of RM50, but `60.0` is shown. Click the line with the **logic error**.",
+    explanation: "The discount must be subtracted, `harga - diskaun`. The wrong `+` operator gives wrong output without any error message.",
+  },
+  "f3-1.1.1-iv-q22": {
+    prompt: "Click the line with a **syntax error** because one quotation mark is missing.",
+    explanation: "Text in `print()` must open and close with quotation marks: `print(\"Jumlah:\", jumlah)`. The opening quotation mark is missing.",
+  },
   "f3-1.1.1-v-q01": {
     prompt: "Match each type of documentation in the Documentation Phase (Table 1.6 in the textbook) with its purpose, target or description.",
     pairs: { p1: { left: "Internal Documentation", right: "A reference for new programmers in the organisation to understand the code and make maintenance easier" }, p2: { left: "Library Documentation", right: "Gives information on the software, hardware, algorithm and instruction code of the program" }, p3: { left: "User Guide", right: "Gives the steps for downloading, installing and running the program to end users" }, p4: { left: "External Documentation", right: "Documentation outside the source code, which is divided into library documentation and the user guide" } },
@@ -303,6 +496,34 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Which of the following information is contained in the **Library Documentation** but is usually NOT needed by ordinary users in the User Guide?",
     options: { a: "Pseudocode, flowchart and source code", b: "The name and purpose of the program developed", c: "Operating system requirements", d: "The steps for installing and launching the software" },
     explanation: "Referring to page 22 of the textbook, the algorithm (pseudocode and flowchart) and the source code are included in the Library Documentation for technical reference and maintenance.",
+  },
+  "f3-1.1.1-v-q11": {
+    prompt: "This program works out the volume of a box. Match each line of code with the comment that best explains it.",
+    explanation: "A good comment explains what a piece of code means. This helps programmers remember the code and maintain the program.",
+  },
+  "f3-1.1.1-v-q12": {
+    prompt: "Why is the important information in internal documentation different from the information in a user guide?",
+    options: { a: "Because they are written in different programming languages", b: "Because the user guide must be written before the analysis phase starts", c: "Because the people who will use them are different", d: "Because internal documentation can only be stored as a video" },
+    explanation: "The information needed depends on who will use it. A programmer needs to understand the code, while an end user needs to know how to use the program.",
+  },
+  "f3-1.1.1-v-q13": {
+    prompt: "Six months ago Devi wrote a program. Now she has forgotten what some parts of the code mean, and her friend does not understand them either. What should she write inside the code?",
+    options: { a: "A guide to installing the program", b: "Comments on the code segments", c: "A questionnaire for the customer", d: "Extra variables" },
+    explanation: "Comments help a programmer remember and help other programmers understand the code. This makes the program easier to maintain.",
+  },
+  "f3-1.1.1-v-q14": {
+    prompt: "Siti's group has decided on the important information for their user guide. Now they produce the real guide. Which technique are they using?",
+    options: { a: "Decomposition", b: "Abstraction", c: "Pattern recognition", d: "Generalisation" },
+    explanation: "Deciding on the important information is abstraction. After that, the real documentation is produced through generalisation.",
+  },
+  "f3-1.1.1-v-q15": {
+    prompt: "Decomposition is used on the big problem \"Preparing documentation\". Which breakdown is correct?",
+    options: { a: "Internal, and external (library document and user guide)", b: "External, and internal (library document and user guide)", c: "Syntax errors, and logic errors (with runtime errors)", d: "Pseudocode, and flowchart (with the user interface)" },
+    explanation: "Documentation is broken down into internal and external documentation. External documentation is made up of the library document and the user guide.",
+  },
+  "f3-1.1.1-v-q16": {
+    prompt: "The first line of this code should be a one-line comment. Which line should replace it?",
+    explanation: "In Python, a one-line comment begins with the symbol `#`. Three quotation marks `\"\"\"` are used at the start and the end of a comment longer than one line.",
   },
   "f3-1.1.2-q01": {
     prompt: "Referring to the Sample Report (pages 19–22 of the textbook), separate the following excerpts of report content according to the correct program development phase.",
@@ -358,6 +579,39 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Word processing software", b: "Digital audio editing software", c: "Antivirus scanning software", d: "File compression software only" },
     explanation: "Computer Practice 1.1 on page 24 specifies the use of word processing software to produce the Library Documentation, the User Guide and the complete report.",
   },
+  "f3-1.1.2-q11": {
+    prompt: "Besides showing how computational thinking techniques are used, what can pupils learn when they make a report?",
+    options: { a: "How to install computer hardware", b: "How to encrypt a secret message", c: "How to manage information systematically", d: "How to draw a user interface" },
+    explanation: "A report is arranged in an orderly way that follows a format. So pupils learn how to manage information systematically.",
+  },
+  "f3-1.1.2-q12": {
+    prompt: "Arif's group writes the Phase 2 report for a program that works out the area of a football field. What must be listed in the **Abstraction** part?",
+    options: { a: "The length and width values and the area formula", b: "The big problem and all the small problems", c: "The pseudocode from Start to End", d: "The team's name and the colour of the grass" },
+    explanation: "Abstraction decides the important aspects, which are the length and width values and the formula area = length × width. The pseudocode is written in the generalisation part.",
+  },
+  "f3-1.1.2-q13": {
+    prompt: "A Phase 2 report compares two small problems: finding the **area** and finding the **perimeter** of a rectangular garden. Sort each detail.",
+    buckets: { sama: "Similarity", beza: "Difference" },
+    cards: { c1: "The formula (length + width) × 2", c2: "The formula length × width", c3: "The length of the garden is needed", c4: "The width of the garden is needed" },
+    explanation: "Both small problems use the same variables, length and width. Their formulas are different.",
+  },
+  "f3-1.1.2-q14": {
+    prompt: "Sort each statement from two Phase 1 reports into Big problem or Small problem.",
+    buckets: { besar: "Big problem", kecil: "Small problem" },
+    cards: { c1: "Work out how long the bicycle is rented", c2: "Building a program that manages the sales of a bookshop", c3: "Work out the total price of the books bought", c4: "Work out the payment for the rental time", c5: "Work out the book buyer's change", c6: "Building a program that manages bicycle rentals" },
+    explanation: "In the Phase 1 report, decomposition lists the big problem, building the whole program, and the small problems, the calculations that make it up.",
+  },
+  "f3-1.1.2-q15": {
+    prompt: "A Phase 4 report lists the important things to check. Sort each one into the part being tested.",
+    buckets: { isytihar: "Variable declaration", proses: "Process code", output: "Output code" },
+    cards: { c1: "The formula used is correct", c2: "The display format is as required", c3: "The result shown is accurate", c4: "The order of the calculations is logical", c5: "The data type chosen is correct", c6: "An initial value has been given" },
+    explanation: "Declarations are checked for data type, name and initial value. Process code is checked for formula and logic, while the output must be accurate and in the right format.",
+  },
+  "f3-1.1.2-q16": {
+    prompt: "Four groups explain their projects to the teacher. Which group makes a proper **report**?",
+    options: { a: "The group that hands in only the code without any explanation", b: "The group that talks at random about the problems it had", c: "The group that shows pictures of its members and its team name", d: "The group that writes the result of each phase in a set format" },
+    explanation: "Reporting means telling about something in an orderly and planned way that follows a certain format.",
+  },
   "f3-1.1.3-q01": {
     prompt: "Arrange the five phases of program development in the order in which a mini project is carried out, from beginning to end.",
     steps: { s1: "Problem Analysis", s2: "Program Design", s3: "Coding", s4: "Testing and Debugging", s5: "Documentation" },
@@ -406,6 +660,35 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "For a mini project that calculates the total surface area of a closed cylinder (2πj² + 2πjt) and its volume (πj²t), what is the similarity in the input pattern of the two formulas?",
     options: { a: "Both use the constant π and the inputs radius and height", b: "Both need only the inputs length and width, without the radius", c: "Both produce output values that are always the same", d: "Neither of them involves a multiplication operation" },
     explanation: "Through pattern recognition, both cylinder calculations share the constant `pi` and the input variables `jejari` (j) and `tinggi` (t).",
+  },
+  "f3-1.1.3-q11": {
+    prompt: "How are program development projects usually done?",
+    options: { a: "Alone only", b: "By the end user only", c: "In groups", d: "By a computer without people" },
+    explanation: "Program development projects are usually done in groups. That is why the mini project is also done in a group.",
+  },
+  "f3-1.1.3-q12": {
+    prompt: "Mei Ling's group builds a program that changes a Celsius temperature to Fahrenheit. Arrange their work by the phases of program development.",
+    steps: { s1: "Decide that the Celsius temperature is the input and Fahrenheit the output", s2: "Draw the flowchart of the temperature conversion", s3: "Type the Python code from that flowchart", s4: "Test the code with several temperatures and fix the errors", s5: "Prepare the user guide for the finished program" },
+    explanation: "The order of the phases is problem analysis, program design, coding, testing and debugging, then documentation.",
+  },
+  "f3-1.1.3-q13": {
+    prompt: "Ravi's group designs a program for the cost of a carpet and the cost of edging in a room. Arrange their work in the order decomposition, pattern recognition, abstraction and generalisation.",
+    steps: { s1: "Separate the problem into finding the carpet cost and finding the edging cost", s2: "Notice that both calculations need the length and width of the room", s3: "Leave out the carpet colour and keep only the measurements, prices and formulas", s4: "Write the pseudocode and draw the flowchart for the full solution" },
+    explanation: "Decomposition breaks up the problem, pattern recognition finds similarities, abstraction picks what is important, and generalisation produces the solution.",
+  },
+  "f3-1.1.3-q14": {
+    prompt: "The mini project code has been typed and it runs. But its answer is different from the group's manual calculation. What is the best action?",
+    options: { a: "Go straight on to write the user guide for the program", b: "Find the error, fix the code, then test again", c: "Interview the customer again about what is needed", d: "Change the manual calculation to match the program" },
+    explanation: "Wrong output shows that there is a logic error. In the testing and debugging phase, errors are found and fixed before the documentation is made.",
+  },
+  "f3-1.1.3-q15": {
+    prompt: "Farid's mini project works out the cost of a carpet: `kos = panjang * lebar * harga`. He tests the program with length 4, width 3 and price 20. What is the cost if the program is correct?",
+    explanation: "`4 * 3 * 20 = 240`. A manual calculation with sample data helps the group confirm that the output of the program is correct.",
+  },
+  "f3-1.1.3-q16": {
+    prompt: "Your group's mini project is finished. The Resource Centre teacher wants to install and use it without help. Which document should you give?",
+    options: { a: "The user guide", b: "The comments in the code", c: "The Phase 1 report", d: "A list of syntax errors" },
+    explanation: "The user guide explains how to install and use the program to the end user.",
   },
   "f3-2.1-b01": {
     prompt: "Door 1: Match each cipher method with its correct encryption mechanism.",
@@ -458,6 +741,38 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Door 11: The ciphertext `NVHVQ` uses Reverse cipher based on letters (`A↔Z, B↔Y, ..., M↔N`). What is its plaintext?",
     explanation: "Referring to Table 2.1 in the textbook: `N`↔`M`, `V`↔`E`, `H`↔`S`, `V`↔`E`, `Q`↔`J` gives `MESEJ`.",
   },
+  "f3-2.1-b12": {
+    prompt: "Door 12: This message was encrypted with the Caesar Cipher, `K = 4`.\nPlain: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nCipher: `W X Y Z A B C D E F G H I J K L M N O P Q R S T U V`\nDecrypt `NWLWP LWCE`.",
+    explanation: "Read the letters in the cipher row and take the letters above them: `NWLWP`→`RAPAT`, `LWCE`→`PAGI`.",
+  },
+  "f3-2.1-b13": {
+    prompt: "Door 13: Each card shows a plaintext and its ciphertext. Sort them by type of cipher.",
+    buckets: { sub: "Substitution cipher", tra: "Transposition cipher" },
+    explanation: "In a transposition cipher, the same letters only change position. In a substitution cipher, the plaintext letters are replaced by other letters.",
+  },
+  "f3-2.1-b14": {
+    prompt: "Door 14: Choose ALL the correct statements about **symmetric key ciphers**.",
+    options: { a: "Encryption and decryption use the same key", b: "The Caesar Cipher and the Rail Fence Cipher belong to this type", c: "A public key is used for encryption", d: "Only the receiver has the key", e: "Its key must be kept secret" },
+    explanation: "A symmetric key cipher uses one secret key shared by the sender and the receiver. All classical ciphers belong to this type.",
+  },
+  "f3-2.1-b15": {
+    prompt: "Door 15: Arrange the decryption steps for the **Rail Fence Cipher**.",
+    steps: { s1: "Build the table: rows from the key, columns from the number of letters", s2: "Mark the cells to form a zig-zag pattern", s3: "Fill the ciphertext letters into the marked cells, row by row", s4: "Read the letters along the zig-zag pattern", s5: "Put in the spaces between the words" },
+    explanation: "The table and the zig-zag marks must be ready first so that the letters go into the right cells. The message is then read along the zig-zag, and you put in the spaces yourself.",
+  },
+  "f3-2.1-b16": {
+    prompt: "Door 16: The word `SUNGAI` is encrypted in four ways. Match each ciphertext with its method.",
+    pairs: { p1: { right: "Reverse cipher by word" }, p2: { right: "Reverse cipher by alphabet (A swapped with Z)" }, p3: { right: "Caesar Cipher (the letter A becomes X)" }, p4: { right: "Rail Fence Cipher with two rows" } },
+    explanation: "Check the letter `A` first: `Z` shows reversal by alphabet and `X` shows the Caesar Cipher. The other two still use the original letters, either from back to front or in a zig-zag.",
+  },
+  "f3-2.1-b17": {
+    prompt: "Door 17: With the Caesar Cipher `K = 3`, `AKU` becomes `XHR`. Faiz uses the `K = 2` table by mistake, where `Y` in the cipher row is read as `A`. What does he get?",
+    explanation: "The `K = 2` table moves each cipher letter two places forward: `X`→`Z`, `H`→`J`, `R`→`T`. Without the right key, the message has no meaning.",
+  },
+  "f3-2.1-b18": {
+    prompt: "Door 18: A message of 23 letters is encrypted with **Columnar Transposition**. Its key is `RAJIN`. After all the letters are filled in, how many empty cells must be filled with other letters?",
+    explanation: "The key has 5 letters, so `23 ÷ 5 = 4.6` is rounded up to 5 rows. The table has `5 × 5 = 25` cells, so `25 - 23 = 2` cells are empty.",
+  },
   "f3-2.1.1-q01": {
     prompt: "Referring to Figure 2.1 in the textbook, match the four important data security services of cryptography with their descriptions.",
     pairs: { p1: { left: "Confidentiality", right: "Protects the secrecy of information so that it is not known by any party other than the legitimate recipient" }, p2: { left: "Authentication", right: "Identifies the identity of the sender and the recipient involved in a communication" }, p3: { left: "Integrity", right: "Identifies and prevents any alteration of data by a third party" }, p4: { left: "Non-repudiation", right: "Proves that the sender and the recipient cannot deny sending or receiving the information" } },
@@ -507,6 +822,36 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Which statement is CORRECT according to the fact note on page 30 of the textbook?",
     options: { a: "Cryptography covers more than encryption alone", b: "Cryptography is only the process of deleting old files", c: "Cryptography has existed only since the invention of the smartphone", d: "Cryptography is not used at all in Internet banking" },
     explanation: "Although it is often considered the same as encryption, cryptography actually covers all aspects of information security, including authentication, integrity and non-repudiation.",
+  },
+  "f3-2.1.1-q11": {
+    prompt: "What does **cryptography** mean?",
+    options: { a: "The study of secrecy techniques for data communication", b: "The study of ways to speed up Internet access", c: "The study of building computer hardware", d: "The study of website design" },
+    explanation: "Cryptography is the study of secrecy techniques, also known as data communication security.",
+  },
+  "f3-2.1.1-q12": {
+    prompt: "What is the main purpose for which cryptography was created?",
+    options: { a: "To make files smaller so that they can be sent quickly", b: "To correct syntax errors in a program", c: "To delete old data from computer storage", d: "To protect information from being exposed and intercepted" },
+    explanation: "Cryptography protects information so that it is not exposed to other parties or intercepted by them.",
+  },
+  "f3-2.1.1-q13": {
+    prompt: "Which statement about the history of cryptography is correct?",
+    options: { a: "Cryptography existed only after computers and the Internet were invented", b: "People long ago used it to work out sales income", c: "People have long used it to keep messages private", d: "Cryptography was first used after social media became popular" },
+    explanation: "Since long ago, people have used cryptography to keep messages private, well before computers existed.",
+  },
+  "f3-2.1.1-q14": {
+    prompt: "Match each question about message security with the cryptography service that answers it.",
+    pairs: { p1: { left: "\"Can other people read this message?\"", right: "Confidentiality" }, p2: { left: "\"Who is really communicating with me?\"", right: "Authentication" }, p3: { left: "\"Has the content of this message been changed?\"", right: "Integrity" }, p4: { left: "\"Can he say that he never sent it?\"", right: "Non-repudiation" } },
+    explanation: "Confidentiality stops others from reading, authentication identifies the parties, integrity detects changes, and non-repudiation prevents denial.",
+  },
+  "f3-2.1.1-q15": {
+    prompt: "A school uses an online system. Match each event with the cryptography service involved.",
+    pairs: { p1: { left: "Only the counsellor can read the counselling report", right: "Confidentiality" }, p2: { left: "The system makes sure the person logging in really is Teacher Lim", right: "Authentication" }, p3: { left: "The system detects that the canteen account balance was changed", right: "Integrity" }, p4: { left: "The book supplier cannot deny receiving the order", right: "Non-repudiation" } },
+    explanation: "Confidentiality limits who can read, authentication identifies people, integrity detects changes to data, and non-repudiation prevents denial.",
+  },
+  "f3-2.1.1-q16": {
+    prompt: "A cheat sends an email and pretends to be the headmaster. Which cryptography service helps the receiver identify the real sender?",
+    options: { a: "Confidentiality", b: "Authentication", c: "Integrity", d: "Non-repudiation" },
+    explanation: "Authentication identifies the parties in a communication. In this way, impersonation can be prevented.",
   },
   "f3-2.1.2-q01": {
     prompt: "Referring to Figure 2.2 in the textbook, separate the following characteristics into **Symmetric Key Cipher** or **Asymmetric Key Cipher**.",
@@ -563,6 +908,38 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The ciphertext stays in a meaningless form and cannot be decrypted to the original message", b: "The ciphertext turns into plaintext by itself after 5 minutes", c: "The sender's computer will switch off", d: "The message can be read straight away as usual" },
     explanation: "Without the correct decryption key, the third party sees only a meaningless string of cipher characters.",
   },
+  "f3-2.1.2-q11": {
+    prompt: "What is meant by a **classical cipher**?",
+    options: { a: "A cipher that uses a public key and a private key", b: "A cipher made by computers for pictures and videos", c: "A cipher that the receiver cannot decrypt", d: "A cipher made long ago for written text" },
+    explanation: "Classical ciphers were made long ago and were used to encrypt and decrypt written text.",
+  },
+  "f3-2.1.2-q12": {
+    prompt: "The growth of computer technology has made very complex ciphers possible. What is the advantage of these ciphers over classical ciphers?",
+    options: { a: "They can encrypt any form of data", b: "They can encrypt written text only", c: "They do not need any algorithm", d: "They need not be decrypted by the receiver" },
+    explanation: "Classical ciphers were used for written text. Complex ciphers made with computers can encrypt any form of data.",
+  },
+  "f3-2.1.2-q13": {
+    prompt: "Lina and Kumar use a symmetric key cipher. Their classmates have found out their secret key. What can they do?",
+    options: { a: "Tell the key to the whole class", b: "Generate a new secret key", c: "Send their messages as plaintext", d: "Use the old key for encryption only" },
+    explanation: "The key must be kept secret. In a symmetric key cipher, the sender and the receiver can generate a new secret key.",
+  },
+  "f3-2.1.2-q14": {
+    prompt: "Which flow shows the steps of **decryption** correctly?",
+    options: { a: "Plaintext → key and encryption algorithm → ciphertext", b: "Ciphertext → key and encryption algorithm → ciphertext", c: "Ciphertext → key and decryption algorithm → plaintext", d: "Plaintext → key and decryption algorithm → ciphertext" },
+    explanation: "Decryption starts with the ciphertext. The key and the decryption algorithm turn it into plaintext that the receiver can read.",
+  },
+  "f3-2.1.2-q15": {
+    prompt: "Sort each description into Classical cipher or Modern cipher.",
+    buckets: { klasik: "Classical cipher", moden: "Modern cipher" },
+    cards: { c1: "Used for written text", c2: "Complex and involves mathematics", c3: "Caesar Cipher is an example", c4: "Uses a public key and a private key", c5: "Created long ago" },
+    explanation: "All classical ciphers are symmetric key ciphers for written text. Modern ciphers are complex, involve mathematics and use a public key and a private key.",
+  },
+  "f3-2.1.2-q16": {
+    prompt: "Sort each action into Encryption or Decryption.",
+    buckets: { sulit: "Encryption", nyah: "Decryption" },
+    cards: { c1: "The receiver gets back a message that can be read", c2: "The sender produces text that has no meaning", c3: "Ravi changes `GNATAD` back to `DATANG`", c4: "Aina changes `SELAMAT` to `TAMALES`" },
+    explanation: "Encryption turns plaintext into ciphertext that has no meaning. Decryption turns the ciphertext back into plaintext.",
+  },
   "f3-2.1.3-i-q01": {
     prompt: "Encrypt the word `BUKU` using the **word-based Reverse cipher** (reverse the order of the letters).",
     explanation: "Word-based reversal turns `B-U-K-U` around from back to front to become `UKUB`.",
@@ -616,6 +993,40 @@ export const english: Record<string, ItemEnglish> = {
   "f3-2.1.3-i-q12": {
     prompt: "What is the result of encrypting `JAGA KEBERSIHAN KELAS` using the Reverse cipher based on the **whole message** (Example 2.6 in the textbook)?",
     explanation: "Reversing the whole message from the last character `'S'` in `KELAS` to `'J'` in `JAGA` produces `SALEK NAHISREBEK AGAJ`.",
+  },
+  "f3-2.1.3-i-q13": {
+    prompt: "Use the **Reverse cipher by alphabet**:\nPlain: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nCipher: `Z Y X W V U T S R Q P O N M L K J I H G F E D C B A`\nWhat is the ciphertext for `PADI`?",
+    explanation: "Find each letter in the plain row, then take the letter below it: `P`→`K`, `A`→`Z`, `D`→`W`, `I`→`R`.",
+  },
+  "f3-2.1.3-i-q14": {
+    prompt: "Your friend uses the **Reverse cipher by alphabet** to write the name of a state: `NVOZPZ`.\nPlain: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nCipher: `Z Y X W V U T S R Q P O N M L K J I H G F E D C B A`\nDecrypt the name of the state.",
+    explanation: "Find each letter in the cipher row and read the letter above it: `N`→`M`, `V`→`E`, `O`→`L`, `Z`→`A`, `P`→`K`, `Z`→`A`.",
+  },
+  "f3-2.1.3-i-q15": {
+    prompt: "A club captain wants to encrypt `KELAB CATUR` with the **Reverse cipher by word**. What is the ciphertext?",
+    explanation: "The letters inside each word are reversed, but the words stay in place: `KELAB`→`BALEK`, `CATUR`→`RUTAC`.",
+  },
+  "f3-2.1.3-i-q16": {
+    prompt: "You receive the note `KOSE APMUJ`. It was encrypted with the **Reverse cipher by whole message**. What is the original message?",
+    explanation: "Read the ciphertext from the last letter to the first to get `JUMPA ESOK`.",
+  },
+  "f3-2.1.3-i-q17": {
+    prompt: "In the **Reverse cipher by alphabet**, the first letter from the front is swapped with the first letter from the back, the second with the second from the back, and so on. What is the cipher letter for `H`?",
+    explanation: "`H` is the 8th letter from the front. The 8th letter from the back is `S` (`Z Y X W V U T S`).",
+  },
+  "f3-2.1.3-i-q18": {
+    prompt: "The message `RUMAH BIRU` is encrypted to `URIB HAMUR`. Which type of Reverse cipher is used?",
+    options: { a: "By the whole message", b: "By each word", c: "By the order of the alphabet A to Z", d: "By the value of a key K" },
+    explanation: "The ciphertext starts with the last letter of the message, and the order of the words is also turned round. That is reversal by the whole message.",
+  },
+  "f3-2.1.3-i-q19": {
+    prompt: "The plaintext `SUKAN HARI INI` is encrypted with the **Reverse cipher by word**. Which ciphertext is correct?",
+    explanation: "Each word is reversed in its own place: `SUKAN`→`NAKUS`, `HARI`→`IRAH`, `INI`→`INI`.",
+  },
+  "f3-2.1.3-i-q20": {
+    prompt: "The word `KATAK` is encrypted with the **Reverse cipher by word**. Why does the result not protect the message?",
+    options: { a: "Its letters turn into geometric symbols", b: "Its key is too short for five letters", c: "Its spelling stays the same after reversing", d: "A five-letter word cannot be reversed" },
+    explanation: "`KATAK` reads the same from the front and from the back. So its ciphertext is the same as its plaintext.",
   },
   "f3-2.1.3-ii-q01": {
     prompt: "According to the textbook's Caesar Cipher table (Figure 2.7, the row of cipher letters is shifted `K = 5` places to the right:\nPlain: `A B C D E F G H I ...`\nCipher: `V W X Y Z A B C D ...`),\nwhat is the ciphertext for the word `BIJAK`?",
@@ -671,6 +1082,41 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "26 letters (A to Z)", b: "Only 16 letters", c: "Only 20 letters", d: "36 characters including numbers by default" },
     explanation: "The `#` grid without dots (A–I = 9), the `#` grid with dots (J–R = 9), the `X` cross without dots (S–V = 4), and the `X` cross with dots (W–Z = 4) add up to 26 letters; the 0–9 variation is an addition by Thomas Hunter II.",
   },
+  "f3-2.1.3-ii-q13": {
+    prompt: "A substitution cipher replaces one **unit** of plaintext with another unit of text. What can be one unit?",
+    options: { a: "One table row, one column or one cell", b: "One letter, a pair of letters or a group of letters", c: "One file, one folder or one drive", d: "One type of key, either public or private" },
+    explanation: "One unit need not be one letter. A unit can be one letter, a pair of letters or a group of letters.",
+  },
+  "f3-2.1.3-ii-q14": {
+    prompt: "What tool did Julius Caesar use to match letters in the Caesar Cipher?",
+    options: { a: "An Enigma machine with a keyboard", b: "A telegraph with a code of dots and dashes", c: "A geometric grid with dots", d: "A wheel device with 26 letters" },
+    explanation: "Julius Caesar used a wheel device with letters on the inside and the outside. The inner part is turned so that its letters line up with the outer letters.",
+  },
+  "f3-2.1.3-ii-q15": {
+    prompt: "Thomas Hunter II made a variation of the Pigpen Cipher. What was added in that variation?",
+    options: { a: "The numbers 0 to 9", b: "A public key", c: "Emoji symbols", d: "Greek letters" },
+    explanation: "The usual Pigpen Cipher stands for the letters A to Z. Thomas Hunter II's variation also includes the numbers 0 to 9.",
+  },
+  "f3-2.1.3-ii-q16": {
+    prompt: "Use this Caesar Cipher table with `K = 4`:\nPlain: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nCipher: `W X Y Z A B C D E F G H I J K L M N O P Q R S T U V`\nEncrypt `PASAR`.",
+    explanation: "Find the letter in the plain row, then take the letter below it: `P`→`L`, `A`→`W`, `S`→`O`, `A`→`W`, `R`→`N`.",
+  },
+  "f3-2.1.3-ii-q17": {
+    prompt: "Use this Caesar Cipher table with `K = 6`:\nPlain: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nCipher: `U V W X Y Z A B C D E F G H I J K L M N O P Q R S T`\nDecrypt `EYXUC` to find out the meeting place.",
+    explanation: "Find the letter in the cipher row, then read the letter above it: `E`→`K`, `Y`→`E`, `X`→`D`, `U`→`A`, `C`→`I`.",
+  },
+  "f3-2.1.3-ii-q18": {
+    prompt: "In the Caesar Cipher, the alphabet is shifted K places to the **right**. Below is the start of a table:\nPlain: `A B C D E F G H I`\nCipher: `S T U V W X Y Z A`\nWhat is the value of K?",
+    explanation: "The letter `A` in the cipher row is below `I`, which is 8 places to the right of where it started. So `K = 8`.",
+  },
+  "f3-2.1.3-ii-q19": {
+    prompt: "The first grid of the **Pigpen Cipher** is filled as below, without dots.\n`A | B | C`\n`D | E | F`\n`G | H | I`\nA symbol has a line on the **left** and at the **bottom** only. Which letter does it stand for?",
+    explanation: "The cell `C` is in the top right corner of the grid. It is only bordered by the line on its left and the line below it.",
+  },
+  "f3-2.1.3-ii-q20": {
+    prompt: "In a Caesar Cipher with `K = 1`, the alphabet is shifted one place to the right, so `B` is replaced by `A` and `A` is replaced by `Z`. What is the ciphertext for `BOLA`?",
+    explanation: "Each letter is replaced by the letter before it: `B`→`A`, `O`→`N`, `L`→`K`, `A`→`Z`.",
+  },
   "f3-2.1.3-iii-q01": {
     prompt: "In **Columnar Transposition**, if the word `TIKAR` is chosen as the key (Example 2.6 in the textbook), what is the sequence of column numbers based on A–Z alphabetical order? (Separate them with commas, for example: `2,4,3,1`)",
     explanation: "Arrange the letters `T-I-K-A-R` in alphabetical order: `A`(1), `I`(2), `K`(3), `R`(4), `T`(5). So the sequence of numbers under `T, I, K, A, R` is `5, 2, 3, 1, 4`.",
@@ -723,6 +1169,44 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is done if there are empty cells in the last row of the table during **Columnar Transposition** encryption?",
     options: { a: "They are filled with filler letters such as X, T or Z", b: "The entire last row is deleted straight away", c: "The empty cells are left as they are and skipped when reading the columns", d: "The encryption is cancelled because it is not valid" },
     explanation: "Referring to Example 2.3 on page 40 of the textbook, empty cells in the last row are filled with any filler letters so that the table is full before it is read vertically.",
+  },
+  "f3-2.1.3-iii-q13": {
+    prompt: "In a transposition cipher, the positions of the plaintext letters are changed without changing the letters. What is this change of position called?",
+    options: { a: "Replacing (substitution)", b: "Fixing errors (debugging)", c: "Mixing (scrambling)", d: "Proving identity (authentication)" },
+    explanation: "The change of letter positions is known as scrambling. Replacing letters happens in a substitution cipher.",
+  },
+  "f3-2.1.3-iii-q14": {
+    prompt: "Hafiz encrypts a message with **Columnar Transposition** using the key `KOMPUTER`. How many **columns** are in his table?",
+    explanation: "The number of letters in the key sets the number of columns. `KOMPUTER` has 8 letters, so the table has 8 columns.",
+  },
+  "f3-2.1.3-iii-q15": {
+    prompt: "Nurul receives a **Columnar Transposition** ciphertext of 20 letters with the key `RAJIN`. How does she find the number of columns for decryption?",
+    options: { a: "Count the letters in the key, which is 5", b: "Count the letters in the ciphertext, which is 20", c: "Divide 20 by 5, which is 4", d: "Guess numbers until the message can be read" },
+    explanation: "The receiver counts the letters in the key word. `RAJIN` has 5 letters, so the table has 5 columns, while `20 ÷ 5 = 4` is the number of rows.",
+  },
+  "f3-2.1.3-iii-q16": {
+    prompt: "You receive the **Rail Fence Cipher** ciphertext `MNANAADKNIKIT` with key = 3. How many **columns** must the decryption table have?",
+    explanation: "The number of columns equals the number of letters in the ciphertext, which is 13. The key 3 is the number of rows.",
+  },
+  "f3-2.1.3-iii-q17": {
+    prompt: "Encrypt `PASAR MALAM` with **Columnar Transposition**. The two empty cells have been filled with `X`.\nKey: `L I M A` (column numbers `3 2 4 1`)\nFirst row: `P A S A`\nSecond row: `R M A L`\nThird row: `A M X X`\nType the ciphertext, read from top to bottom, starting with column 1.",
+    explanation: "Column 1 is `ALX`, column 2 `AMM`, column 3 `PRA` and column 4 `SAX`. Join them in order of the column numbers.",
+  },
+  "f3-2.1.3-iii-q18": {
+    prompt: "Decrypt `NRABGAUAY`, which was encrypted with **Columnar Transposition**. The key `S U P` gives the column numbers `2 3 1`, and the table has 3 rows.",
+    explanation: "Column 1 (under `P`) is filled with `NRA`, column 2 (under `S`) with `BGA` and column 3 (under `U`) with `UAY`. Read across: `BUN`, `GAR`, `AYA`.",
+  },
+  "f3-2.1.3-iii-q19": {
+    prompt: "Encrypt `DATANG PETANG` with the **Rail Fence Cipher**, key = 3. Spaces are ignored.\nFirst row of the zig-zag pattern: `D . . . N . . . T . . .`",
+    explanation: "The first row is `DNT`, the second row `AAGEAG` and the third row `TPN`. Join them row by row.",
+  },
+  "f3-2.1.3-iii-q20": {
+    prompt: "The word `JOHAN` is chosen as the key for **Columnar Transposition**. Number its columns by alphabetical order A to Z. (Separate with commas, from left to right)",
+    explanation: "In alphabetical order: `A`=1, `H`=2, `J`=3, `N`=4, `O`=5. So `J O H A N` becomes `3,5,2,1,4`.",
+  },
+  "f3-2.1.3-iii-q21": {
+    prompt: "The plaintext `RIMAU` is encrypted with a **transposition cipher**. Which ciphertext could be the result?",
+    explanation: "A transposition cipher only changes the positions of letters. Only `RMUIA` has the same letters as `RIMAU`, which are R, I, M, A and U.",
   },
   "f3-2.1.4-q01": {
     prompt: "Select ALL the cipher methods that **use a key** during encryption and decryption according to the comparison table on pages 46–47 of the textbook.",
@@ -780,6 +1264,44 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Three of the cipher methods use a number or word key, while ONE method uses the border lines of a geometric grid as its key. Which is the different one?",
     explanation: "Pigpen Cipher uses a key in the form of the border lines of a grid of geometric symbols, unlike number keys (Caesar, Rail Fence) or word keys (Columnar).",
   },
+  "f3-2.1.4-q13": {
+    prompt: "Choose ALL the correct statements about the **Rail Fence Cipher**.",
+    options: { a: "It uses a key, which is the number of rows", b: "The letters of its ciphertext are the same as those of the plaintext", c: "Each letter is replaced by a geometric symbol", d: "The message is written backwards without using a key", e: "Its number of rows is hard to guess" },
+    explanation: "The Rail Fence Cipher rearranges the letters in a zig-zag pattern. Its key is the number of rows, and the plaintext letters can still be seen in the ciphertext.",
+  },
+  "f3-2.1.4-q14": {
+    prompt: "Choose ALL the statements that are **strengths** of the Caesar Cipher.",
+    options: { a: "Its encryption uses a key", b: "Plaintext letters are replaced by other letters", c: "Its number of rows is hard to guess", d: "Plaintext letters are replaced by symbols", e: "The numbers on its columns are hard to guess" },
+    explanation: "The Caesar Cipher uses a key and replaces letters with other letters. Columns and rows belong to transposition ciphers, while symbols belong to the Pigpen Cipher.",
+  },
+  "f3-2.1.4-q15": {
+    prompt: "Choose ALL the features that the Caesar Cipher and Columnar Transposition **share**.",
+    options: { a: "Both of them use a key", b: "Both of them put letters into a table with columns", c: "Both of them are classical ciphers", d: "Both of them replace letters with other letters", e: "The sender and the receiver use the same key" },
+    explanation: "Both are classical ciphers with a symmetric key. Only the Caesar Cipher replaces letters, and only Columnar Transposition puts letters into a table with columns.",
+  },
+  "f3-2.1.4-q16": {
+    prompt: "Abu writes a diary with the **Pigpen Cipher**. His brother finds the table of symbols that Abu drew. Why is the diary no longer safe?",
+    options: { a: "Geometric symbols turn into letters when kept for too long", b: "His brother can try each shift value K one by one", c: "The message is easy to decrypt once the symbols are known", d: "His brother can reverse the symbols from back to front" },
+    explanation: "The weakness of the Pigpen Cipher is that its messages are easy to decrypt if someone knows which letter each symbol stands for.",
+  },
+  "f3-2.1.4-q17": {
+    prompt: "Mei does not know the key, but she tries `K = 1`, `K = 2`, `K = 3` and so on until the message can be read. Which cipher's weakness does she use?",
+    explanation: "The key of the Caesar Cipher can be guessed by trial and error because K is the number of letter shifts.",
+  },
+  "f3-2.1.4-q18": {
+    prompt: "A pupil finds the note `ASAIB TAPMET` and can read it at once. Which weakness of the Reverse cipher does this show?",
+    options: { a: "Other people can easily guess its number of table rows", b: "Its table of symbols is easy to find in a book", c: "Its letter shift is too small for the message", d: "The message can be read just by reversing it" },
+    explanation: "The note is `TEMPAT BIASA` written from the back. The Reverse cipher is easy to decrypt because the message only has to be reversed.",
+  },
+  "f3-2.1.4-q19": {
+    prompt: "Cipher X uses a word as its key. Its column numbers are hard to guess, but the letters of its ciphertext are the same as those of the plaintext. What is cipher X?",
+    explanation: "Columns numbered from a key word are a feature of Columnar Transposition. The Rail Fence Cipher uses the number of rows as its key.",
+  },
+  "f3-2.1.4-q20": {
+    prompt: "The ciphertext `HTNUA` contains all the letters of `HUTAN`. Which pair of methods has this weakness?",
+    options: { a: "Caesar Cipher and Pigpen Cipher", b: "Rail Fence Cipher and Columnar Transposition", c: "Caesar Cipher and Rail Fence Cipher", d: "Pigpen Cipher and Columnar Transposition" },
+    explanation: "Both transposition ciphers only change the positions of letters. So the plaintext letters are still found in the ciphertext.",
+  },
   "f3-2.1.5-q01": {
     prompt: "Referring to pages 48–50 of the textbook, sort the following cipher methods according to their suitability for the **Message Confidentiality Level**.",
     buckets: { rendah: "Low Confidentiality Level", tinggi: "Medium & High Confidentiality Level" },
@@ -834,6 +1356,37 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Keeping the value of the key K secret from other people", b: "Putting up the value of the key K on the students' notice board", c: "Using the key K = 0 so that the letters do not change", d: "Deleting the names of the prefects from the computer" },
     explanation: "As a symmetric key cipher, the security of Caesar Cipher depends on keeping the key K secret among the authorised parties only.",
   },
+  "f3-2.1.5-q11": {
+    prompt: "Two friends want to encrypt the time of their chess game. The message is not very important and must be written quickly before class starts. Which method is the most suitable?",
+    explanation: "The secrecy level of this message is low and time is short. The Reverse cipher is easy to do without a key.",
+  },
+  "f3-2.1.5-q12": {
+    prompt: "A club secretary wants to encrypt the name of a file that holds the list of winners before the closing ceremony. Its secrecy level is **medium**. Which choice is the most suitable?",
+    options: { a: "Caesar Cipher, because this method needs a key", b: "Reverse cipher, because this method does not use a key", c: "Plaintext, because only a file name is sent", d: "Pseudocode, because club members can read it" },
+    explanation: "For medium secrecy, a method with a key such as the Caesar Cipher or the Rail Fence Cipher is suitable.",
+  },
+  "f3-2.1.5-q13": {
+    prompt: "Four pupils choose a cipher. Sort each choice into Suitable or Less suitable.",
+    buckets: { ya: "Suitable", tidak: "Less suitable" },
+    cards: { c1: "Low secrecy: Pigpen Cipher", c2: "High secrecy: Reverse cipher", c3: "Low secrecy: Reverse cipher", c4: "High secrecy: Columnar Transposition" },
+    explanation: "The Reverse cipher and the Pigpen Cipher suit low secrecy. A message of high secrecy needs a method that is harder to break into, such as Columnar Transposition.",
+  },
+  "f3-2.1.5-q14": {
+    prompt: "Sort each item: must it be considered when choosing a cipher?",
+    buckets: { perlu: "Must be considered", tak: "Not relevant" },
+    cards: { c1: "The time available to encrypt the message", c2: "The colour of the pen the sender uses", c3: "The secrecy level of the message", c4: "The age of the receiver's mobile phone", c5: "The strengths and weaknesses of the cipher" },
+    explanation: "The choice of a cipher depends on the situation, such as the secrecy level and the time available, and on the strengths and weaknesses of the method.",
+  },
+  "f3-2.1.5-q15": {
+    prompt: "A company wants to send the secret formula of its product to a factory. Why is Columnar Transposition more suitable than the Reverse cipher?",
+    options: { a: "It is quicker to write without a table", b: "It allows anyone at all to read it", c: "It changes the formula into a picture", d: "It has a key and is complicated to decrypt" },
+    explanation: "A message of high secrecy needs a method that has a key and is complicated to decrypt, so that others find it hard to break into.",
+  },
+  "f3-2.1.5-q16": {
+    prompt: "Teacher Aida has to send three messages: a clean-up schedule, the name of the prefect list file and a confidential financial report. What is the best way to choose a cipher?",
+    options: { a: "Use the Reverse cipher for all three of the messages", b: "Choose a method by the length of the receiver's name", c: "Choose a method by the secrecy level of each message", d: "Send all three messages as plaintext only" },
+    explanation: "Each message has a different secrecy level. The sender chooses a cipher by the secrecy level of the message.",
+  },
   "f3-2.1.6-q01": {
     prompt: "Referring to Example 2.10 in the textbook (Safri's new cipher method uses keys `1` to `6`), if `kunci (k) = 5` is chosen (Uji Minda 2.7 on page 52), what is the sequence of the 6 key numbers in the base table? (Separate with commas, example: `2,3,4,5,6,1`)",
     explanation: "The base table starts with the chosen value of `k`, which is `5`, followed by `6`, and then wraps around to `1, 2, 3, 4`.",
@@ -882,6 +1435,39 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "If a message is encrypted with **(1) Caesar Cipher** followed by **(2) Rail Fence Cipher**, arrange the correct steps for the recipient to **decrypt** the message.",
     steps: { s1: "Receive the ciphertext and both keys (the Rail Fence row key and the Caesar shift key)", s2: "Do the Rail Fence Cipher decryption first to restore the order of the letter positions", s3: "Do the Caesar Cipher decryption on that result to restore the original letters", s4: "Read the plaintext that has been fully restored" },
     explanation: "Decryption of a layered cipher must be done in the reverse order of its encryption process (decrypt the outer Rail Fence layer first, then the inner Caesar layer).",
+  },
+  "f3-2.1.6-q12": {
+    prompt: "The Internet, smartphones and debit cards make life easier, but they can give intruders a chance. Which list shows information at risk of intrusion?",
+    options: { a: "Public holiday dates, state names and prayer timetables", b: "Email passwords, debit card PINs and company secrets", c: "Phone colour, computer screen size and keyboard brand", d: "Textbook titles, capital city names and the daily weather forecast" },
+    explanation: "Passwords, debit card PINs, personal information and company secrets are important information that can be broken into through digital facilities.",
+  },
+  "f3-2.1.6-q13": {
+    prompt: "Mrs Rohana keeps customer data on her shop's computer. Which way protects the content of the data if a hacker steals the file?",
+    options: { a: "Renaming the file with the name of her shop", b: "Keeping two copies of the file on the same computer", c: "Changing the background colour of the file so it is hard to read", d: "Encrypting the data with a complex cipher" },
+    explanation: "Ciphers protect important information from being hacked. A complex cipher makes it hard for others to break into the information.",
+  },
+  "f3-2.1.6-q14": {
+    prompt: "Hana says, \"All my files are encrypted, so I do not need any other cyber security steps.\" Why is her statement not quite right?",
+    options: { a: "Ciphers are only one of the cyber security methods", b: "Ciphers cannot be used on digital data", c: "Ciphers only protect messages written by hand", d: "Ciphers can only be made by computer experts" },
+    explanation: "Ciphers help to protect data, but they are only one of the cyber security methods that keep data and computer systems safe.",
+  },
+  "f3-2.1.6-q15": {
+    prompt: "Zul makes his own cipher: each letter is changed to its position in the alphabet (`A = 1`, `B = 2`, ..., `Z = 26`), then the number is **multiplied by 2**. What is the code for `BAS`? (Separate each number with a hyphen `-`)",
+    explanation: "`B` = 2, `A` = 1 and `S` = 19. After multiplying by 2, the result is `4-2-38`.",
+  },
+  "f3-2.1.6-q16": {
+    prompt: "A new cipher uses the key numbers 1 to 6. Its base table starts with the chosen key, followed by the next numbers up to 6, then starts again from 1. If the chosen key is `4`, what is the order of the six numbers? (Separate with commas)",
+    explanation: "Start with 4, go on to 6, then start again from 1: `4,5,6,1,2,3`.",
+  },
+  "f3-2.1.6-q17": {
+    prompt: "Aina makes a two-step cipher. To encrypt, she reverses the word, then changes each letter to its position number (`A = 1` to `Z = 26`). Arrange what the receiver does to get the original message from the code `14-1-11-9`.",
+    steps: { s1: "Separate the code into the numbers 14, 1, 11 and 9", s2: "Change the numbers to letters: N, A, K, I", s3: "Reverse the order of the letters", s4: "Read the original message: IKAN" },
+    explanation: "Decryption is done in the opposite order to encryption. The numbers are changed to letters first, then the order of the letters is reversed.",
+  },
+  "f3-2.1.6-q18": {
+    prompt: "A group uses the Rail Fence Cipher for its project. The key number is written on the whiteboard and another group sees it. What is the result?",
+    options: { a: "Their messages turn into plaintext by themselves", b: "The other group can easily decrypt their messages", c: "The other group cannot build the zig-zag table", d: "Nobody can read their messages any more" },
+    explanation: "The secret of the Rail Fence Cipher is the key number used to build its table. If the secret leaks, the information can be decrypted easily.",
   },
   "f3-3.1-b01": {
     prompt: "Door 1: Sort the following characteristics or formulas into the correct algorithm.",
@@ -935,6 +1521,40 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "When `i >= n`, that is when all items have been checked without a match", b: "As soon as the first item `L0` is not the same as `T`", c: "Every time `Li == T` is No, before `i` is increased by 1 and the loop repeats", d: "When `Li == T` is Yes" },
     explanation: "The not found message can only be displayed after the whole list (`i = 0` to `n - 1`) has been checked and `i` reaches `n`.",
   },
+  "f3-3.1-b12": {
+    prompt: "Door 12: Match each term with its meaning.",
+    pairs: { p1: { left: "Algorithm", right: "An ordered set of steps to reach a result" }, p2: { left: "Pseudocode", right: "Representation of steps in language that can be understood" }, p3: { left: "Flowchart", right: "Representation of steps in graphic form" }, p4: { left: "Pattern recognition", right: "A technique to identify the features, structure, input and output of a problem" } },
+    explanation: "An algorithm is the set of steps itself, while pseudocode and a flowchart are two ways to represent it. Pattern recognition identifies the features of a problem so that similar problems can be compared.",
+  },
+  "f3-3.1-b13": {
+    prompt: "Door 13: Select ALL the correct roles of the variables.",
+    options: { a: "`temp`: holds data for a while when two items are swapped (bubble sort)", b: "`m`: the number of items in the list (binary search)", c: "`nB`: the number of buckets needed (bucket sort)", d: "`T`: the value of the item searched for (linear search)", e: "`j`: the value of the largest item (bubble sort)" },
+    explanation: "`temp` holds data for a while, `nB` stands for the number of buckets and `T` for the value searched for. `m` is the position of the middle item and `j` in bubble sort is the position of an item.",
+  },
+  "f3-3.1-b14": {
+    prompt: "Door 14: The list `[3, 1, 6, 2]` is sorted in **ascending** order using bubble sort. How many **swaps** happen in the first pass only?",
+    explanation: "3 > 1 is swapped, 3 and 6 are not swapped, and 6 > 2 is swapped. The list becomes [1, 3, 2, 6] after two swaps.",
+  },
+  "f3-3.1-b15": {
+    prompt: "Door 15: This linear search always displays \"Item tiada dalam senarai\", even though the value `T` really is in the list. Click the line with the error.",
+    explanation: "`i` should start at 0, the position of the first item. When `i` starts at `n`, the condition `i < n` is false at once and no item is checked.",
+  },
+  "f3-3.1-b16": {
+    prompt: "Door 16: Is the technique in each of these situations suitable? Separate the situations.",
+    buckets: { ya: "Suitable", tidak: "Not suitable" },
+    cards: { c1: "Linear search to find one name among 8 random names", c2: "Binary search straight away on 2,000 random numbers", c3: "Bubble sort to sort 6 quiz marks", c4: "Bucket sort to sort 5,000 sales records", c5: "Bucket sort without sorting the items inside each bucket", c6: "Binary search on 2,000 numbers already sorted in ascending order" },
+    explanation: "Binary search needs an ascending list and bucket sort needs another sort inside each bucket. Linear search and bubble sort suit few items, while bucket sort suits many items.",
+  },
+  "f3-3.1-b17": {
+    prompt: "Door 17: Binary search looks for `b = 41` in `L = [3, 8, 14, 20, 27, 35, 41, 50, 58, 66, 79]`. Put the steps that happen in order.",
+    steps: { s1: "Set i = 0 and j = 10", s2: "m = 5, L5 = 35; 41 is larger, so i = 6", s3: "m = 8, L8 = 58; 41 is smaller, so j = 7", s4: "m = 6, L6 = 41; equal to b", s5: "Display 'Item ada dalam senarai' and leave the loop" },
+    explanation: "The search starts with i = 0 and j = 10. Item 35 is too small, so i = 6; item 58 is too large, so j = 7; finally m = 6.5 is read as 6 and 41 is found.",
+  },
+  "f3-3.1-b18": {
+    prompt: "Door 18: A shop has 400 receipts that are not in order. The owner wants all receipts above RM500, then wants them arranged from the highest value. Which combination is suitable?",
+    options: { a: "Binary search, then sort in descending order", b: "Linear search, then sort in ascending order", c: "Binary search, without any sorting", d: "Linear search, then sort in descending order" },
+    explanation: "The receipts are not in order and many must be picked, so every receipt is checked with linear search. The chosen receipts are then sorted in descending order so that the highest value comes first.",
+  },
   "f3-3.1.1-q01": {
     prompt: "Sort the following characteristics into the **Linear Search** or **Binary Search** method (pages 63–68 of the textbook).",
     cards: { c1: "Items in the list do NOT need to be sorted first", c2: "Checks one by one starting from the first item in the list", c3: "Suitable for lists with a small number of items", c4: "Items in the list MUST be sorted in ascending order first", c5: "Compares the search item with the item in the middle of the list (two-way decision)", c6: "More efficient and time-saving for lists with many items" },
@@ -983,6 +1603,46 @@ export const english: Record<string, ItemEnglish> = {
   "f3-3.1.1-q10": {
     prompt: "Cikgu Indra needs to arrange a list of names of 150 Form 3 students according to their percentage exam marks (Uji Kendiri 3.1 Question 3). Which sorting technique is most suitable?",
     explanation: "This task is sorting (sort), so linear search and binary search are not suitable. Among the sort techniques, bubble sort is suitable for small lists, while bucket sort is more efficient for lists with many items such as 150 mark records (distributed by grade/tens ranges).",
+  },
+  "f3-3.1.1-q11": {
+    prompt: "What is meant by an **algorithm**?",
+    options: { a: "The final result displayed after a program has finished running", b: "A series of clear steps to produce the wanted output", c: "A list of items arranged in ascending or descending order", d: "The language a programmer uses to write code" },
+    explanation: "An algorithm is a series of clear steps or actions. They must be carried out to produce the wanted output; it is not the output itself and not a programming language.",
+  },
+  "f3-3.1.1-q12": {
+    prompt: "Developing an algorithm involves building the steps to solve a problem. According to the textbook, developing an algorithm is which technique?",
+    options: { a: "Sorting", b: "Pattern recognition", c: "Error detection", d: "Generalisation" },
+    explanation: "The textbook states that developing an algorithm is a generalisation (pengitlakan) technique. It involves building the steps to solve a problem.",
+  },
+  "f3-3.1.1-q13": {
+    prompt: "Separate these statements: which are **benefits** of studying and developing algorithms, and which are **not**?",
+    buckets: { ya: "Benefit of studying algorithms", bukan: "Not a benefit" },
+    cards: { c1: "Understanding how a computer processes a sequence of actions", c2: "Learning to write algorithms that are tidy and easy to understand", c3: "Learning to write algorithms efficiently", c4: "Learning to improve an algorithm", c5: "Programs can be built without any steps", c6: "An algorithm need not be checked after it is written" },
+    explanation: "The textbook lists four benefits: understanding how a computer processes a sequence of actions, writing algorithms that are tidy and easy to understand, writing them efficiently, and improving algorithms. Programs still need algorithms and still need checking.",
+  },
+  "f3-3.1.1-q14": {
+    prompt: "A list contains 5,000 unsorted names. Why does linear search take a long time for a list like this?",
+    options: { a: "The names have to be checked one by one", b: "The list has to be sorted before the search starts", c: "The search must start with the name in the middle of the list", d: "The names must first be separated into several buckets" },
+    explanation: "Linear search checks every item in the list, starting with the first. The more items there are, the more checks may be needed, so this technique is not very efficient for a long list.",
+  },
+  "f3-3.1.1-q15": {
+    prompt: "Farah wants to use bucket sort. According to the textbook, what does the number of buckets needed depend on?",
+    options: { a: "The value of the first item and of the last item in the list", b: "The direction of the sort, ascending or descending", c: "The programmer and the number of items in the list", d: "The number of searches to be made after the sort" },
+    explanation: "The number of buckets is not fixed. It depends on the programmer and on the number of items in the list to be sorted.",
+  },
+  "f3-3.1.1-q16": {
+    prompt: "Each situation below works like one technique. Match the situation to its technique.",
+    cards: { c1: "Opening the first drawer, the second and so on until the key is found", c2: "Checking each bag on the rack from left to right until your own bag is found", c3: "Looking at the file in the middle of an ordered shelf, then ignoring half the shelf", c4: "Comparing the heights of two pupils side by side and swapping their places", c5: "Separating eggs into containers by weight range, then ordering the eggs in each container" },
+    explanation: "Look at how it works: checking one by one is linear search, starting in the middle and ignoring half is binary search, comparing two neighbours is bubble sort, and separating into groups first is bucket sort.",
+  },
+  "f3-3.1.1-q17": {
+    prompt: "Search and sort only happen when there is what?",
+    options: { a: "A list or a database", b: "Whole numbers or decimal numbers", c: "Buckets or a range of values", d: "Items already sorted in ascending order" },
+    explanation: "Search gets an item from a list and sort arranges the items in a list. So both only happen when there is a list or a database.",
+  },
+  "f3-3.1.1-q18": {
+    prompt: "Given the list `[8, 15, 23, 42, 57]`. Which item is at **index 3**?",
+    explanation: "An index fixes the position of each item and starts at 0. So index 0 is 8, index 1 is 15, index 2 is 23 and index 3 is 42.",
   },
   "f3-3.1.2-i-q01": {
     prompt: "Referring to Figure 3.3 in the textbook, arrange the lines of the **linear search** pseudocode to find the search value `T` in a list `L` that has `n = 10` items.",
@@ -1033,6 +1693,44 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "When does the worst case (the maximum number of checks) happen in the **linear search** algorithm?",
     options: { a: "The item is at the end of the list or is not in the list", b: "The item is at index 0, the first item in the list", c: "The item is exactly in the middle of a list that is already sorted in ascending order", d: "The list has already been sorted in ascending order before the search starts" },
     explanation: "If the item is at the end of the list or does not exist, linear search has to check all `n` items one by one.",
+  },
+  "f3-3.1.2-i-q11": {
+    prompt: "Which pair describes **pseudocode** and a **flowchart** correctly?",
+    options: { a: "Pseudocode: graphic form; flowchart: understandable language", b: "Pseudocode: a sorted list of data; flowchart: graphic form", c: "Pseudocode: understandable language; flowchart: graphic form", d: "Pseudocode: understandable language; flowchart: the program output" },
+    explanation: "Both represent an algorithm. Pseudocode uses language that can be understood, while a flowchart uses graphic form.",
+  },
+  "f3-3.1.2-i-q12": {
+    prompt: "Algorithms also exist in daily activities such as cooking. Which of these is an **algorithm** for cooking noodles?",
+    options: { a: "The noodles, water, vegetables, pot and spoon needed", b: "Boil water, add the noodles, then drain", c: "A bowl of noodles that is ready to eat", d: "Wanting to cook tasty noodles quickly" },
+    explanation: "An algorithm is an ordered set of steps to reach a wanted result. A list of ingredients, an aim and a result are not sets of steps.",
+  },
+  "f3-3.1.2-i-q13": {
+    prompt: "Rina writes a correct algorithm, but her friend carries out the steps in the wrong order. What is likely to happen?",
+    options: { a: "The output stays the same because all the steps were done", b: "The wrong steps are put back in order automatically", c: "The algorithm turns into a sort algorithm", d: "The output obtained is not what was wanted" },
+    explanation: "An algorithm is an ordered set of steps. If the steps are not followed correctly, the result or output may not be what was wanted.",
+  },
+  "f3-3.1.2-i-q14": {
+    prompt: "Why must pseudocode and a flowchart be built before solving a problem in computing?",
+    options: { a: "The program built does not need testing any more", b: "The steps are clear and errors are easier to find", c: "The list of data will be sorted before the search starts", d: "The computer no longer needs to process any data" },
+    explanation: "Pseudocode and flowcharts make the set of steps clear and easy to understand. Building them also makes errors easier to find if the output is wrong.",
+  },
+  "f3-3.1.2-i-q15": {
+    prompt: "Teacher Aiman wants to display **all** marks of 90 and above from list `L`. Put the pseudocode in order.",
+    steps: { s1: "Set list L = [98, 76, 90, 78, 64]", s2: "Set n = 5 and i = 0", s4: "    If Li >= 90, display Li", s5: "    Calculate i = i + 1", s6: "End" },
+    explanation: "The index starts at 0 and each mark is checked before `i` goes up by 1. The loop does not stop when one mark is found, because every mark of 90 and above must be displayed.",
+  },
+  "f3-3.1.2-i-q16": {
+    prompt: "The linear search pseudocode starts with `i = 0` and looks for `T = 16` in `L = [23, 7, 41, 16, 9, 38]`. What is the value of `i` when the message \"Item ada dalam senarai\" is displayed?",
+    explanation: "`i` goes up by 1 each time the item is not equal to `T`: 23 (i = 0), 7 (i = 1), 41 (i = 2), then 16 is found at i = 3. The search stops there.",
+  },
+  "f3-3.1.2-i-q17": {
+    prompt: "The linear search pseudocode uses the loop `for i < n` with `i = 0` at the start. The list has 8 items and the value `T` is **not** in the list. What is the value of `i` when the loop ends?",
+    explanation: "All items from index 0 to 7 are checked. After the last item, `i` becomes 8, so the condition `i < n` is no longer true and the message \"Item tiada dalam senarai\" is displayed.",
+  },
+  "f3-3.1.2-i-q18": {
+    prompt: "Almost all programming languages already supply search and sort in their libraries. Why do pupils still need to learn to build the algorithms?",
+    options: { a: "So that the programming language library can be deleted", b: "To understand how problems can be solved", c: "Because the search and sort in the library cannot be used", d: "Because a computer cannot process data in a list" },
+    explanation: "By learning to build algorithms, pupils understand how problems can be solved and how a computer processes data. This knowledge can be used for other similar problems.",
   },
   "f3-3.1.2-ii-q01": {
     prompt: "Referring to Figure 3.6 in the textbook, if a list `L` contains `n = 26` items (`A` to `Z`) and the first index is `i = 0`, what is the starting value of the last index `j` (`j = n - 1`)?",
@@ -1087,6 +1785,40 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The message 'Item is in the list' is displayed and the search ends", b: "The value of `j` is updated to `m - 1` and the loop continues", c: "The value of `i` is updated to `m + 1` and the loop continues", d: "All the items are sorted again using bubble sort" },
     explanation: "When the search item `b` is the same as the middle item `Lm`, the search has succeeded, so the message is displayed and the algorithm ends.",
   },
+  "f3-3.1.2-ii-q13": {
+    prompt: "In the binary search pseudocode (Rajah 3.6), what do the variables `m`, `b` and `i` stand for?",
+    options: { a: "`m`: value searched for; `b`: position of the middle item; `i`: number of items", b: "`m`: number of items in the list; `b`: number of buckets; `i`: value searched for", c: "`m`: position of the middle item; `b`: value searched for; `i`: position of an item", d: "`m`: position of the last item; `b`: value of the first item; `i`: value searched for" },
+    explanation: "`m` stands for the position of the middle item, `b` for the value being searched for and `i` for the position of an item in the list. The number of items is `n`.",
+  },
+  "f3-3.1.2-ii-q14": {
+    prompt: "Complete the keyword of the repetition structure used in the binary search pseudocode:\n\n`____ i <= j`",
+    explanation: "The binary search pseudocode uses a `while` loop. The steps inside it repeat as long as the loop condition is true.",
+  },
+  "f3-3.1.2-ii-q15": {
+    prompt: "When writing pseudocode, when does **indentation** become very important?",
+    options: { a: "When many control structures are used", b: "When the list contains only a few items", c: "When all the items in the list are numbers", d: "When the pseudocode has only one output" },
+    explanation: "Indentation shows which steps belong under a control structure. When many control structures are used, it is hard to see which step belongs to which structure without it.",
+  },
+  "f3-3.1.2-ii-q16": {
+    prompt: "Binary search looks for `b = 63` in `L = [4, 9, 15, 22, 30, 41, 56, 63, 78]`. The first middle item checked is 30. What is the **second** middle item checked?",
+    explanation: "Because 63 > 30, i = 5 and j stays 8. The new middle index is (5 + 8)/2 = 6.5, read as 6, and the item at index 6 is 56.",
+  },
+  "f3-3.1.2-ii-q17": {
+    prompt: "A sorted list has 16 items. Binary search starts with `i = 0` and `j` at the last index. What is the first value of `m`?",
+    explanation: "The last index is 16 - 1 = 15. So m = (0 + 15)/2 = 7.5, and the computer reads it as the lower whole number, 7.",
+  },
+  "f3-3.1.2-ii-q18": {
+    prompt: "The list `[Aina, Chong, Devi, Farid, Hana, Kumar, Siti]` is sorted alphabetically. Binary search looks for **Chong** and the first middle item is Farid. Which names are left for the next search?",
+    explanation: "Chong comes before Farid in the alphabet, so Farid and every name after it are ignored. The names left are Aina, Chong and Devi.",
+  },
+  "f3-3.1.2-ii-q19": {
+    prompt: "Binary search looks for `b = 36` in `L = [11, 24, 36, 47, 58]`. How many items must be compared with `b` before the search stops?",
+    explanation: "The first middle index is (0 + 4)/2 = 2 and L2 = 36. The search item equals the middle item, so the search stops after only one comparison.",
+  },
+  "f3-3.1.2-ii-q20": {
+    prompt: "Which list can be searched **straight away** with binary search, without any sorting first?",
+    explanation: "Binary search needs the items in the list to be sorted in ascending order already. Only one list has every item larger than the one before it.",
+  },
   "f3-3.1.3-i-q01": {
     prompt: "Referring to Figure 3.10 in the textbook, arrange the three steps for swapping positions (`swap`) between `L[j]` and `L[j+1]` using a temporary variable `temp`. (`L[j+1]` is the item at index `j + 1`, that is the item to the right of `L[j]`.)",
     explanation: "The original value of `L[j]` is first stored in `temp`, then `L[j]` is filled with the value of `L[j+1]`, and finally `L[j+1]` takes the original value from `temp`.",
@@ -1135,6 +1867,44 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "For a list `L` that has `n = 6` items, what is the maximum number of passes of the outer loop `for i < n - 1`?",
     options: { a: "5 passes", b: "6 passes", c: "3 passes", d: "12 passes" },
     explanation: "`n - 1 = 6 - 1 = 5`. The index `i` runs from `0` to `4`, which is 5 passes.",
+  },
+  "f3-3.1.3-i-q11": {
+    prompt: "Which of these is an example of **sort** in computing?",
+    options: { a: "Copying all the files into another folder", b: "Getting one file named Laporan", c: "Deleting the records of pupils who have moved", d: "Arranging the files in a folder by date" },
+    explanation: "Sort refers to arranging data such as names, numbers, records and files in a certain order. Copying, opening or deleting files does not put anything in order.",
+  },
+  "f3-3.1.3-i-q12": {
+    prompt: "A list of 800 club members contains some names that were entered twice. Why is it good to sort the list before the duplicate data is removed?",
+    options: { a: "The repeated names are easier to find", b: "Sorting deletes the repeated names", c: "Sorting reduces the number of club members", d: "The repeated names are changed into numbers" },
+    explanation: "Once data is sorted, repeated data sits side by side. It is easier to find so that it can be removed or merged; sorting itself does not delete it.",
+  },
+  "f3-3.1.3-i-q13": {
+    prompt: "In the bubble sort pseudocode (Rajah 3.10), what do `i` and `j` stand for?",
+    options: { a: "`i`: position of an item; `j`: number of iterations", b: "`i`: number of iterations; `j`: position of an item", c: "`i`: number of items; `j`: temporary value", d: "`i`: value searched for; `j`: number of items" },
+    explanation: "`i` stands for the number of iterations that happen in the loop, while `j` stands for the position of an item in list `L`. That is why `Lj` and the item after it are compared.",
+  },
+  "f3-3.1.3-i-q14": {
+    prompt: "An ascending bubble sort has compared every pair of neighbouring items in the list, and **no swap** happened. What can be concluded?",
+    options: { a: "The list is sorted and can be displayed", b: "The list is in descending order", c: "The largest item is still at the start of the list", d: "The variable temp was not declared first" },
+    explanation: "If no more swaps happen, every item is already in the right order. The sorted list can be displayed.",
+  },
+  "f3-3.1.3-i-q15": {
+    prompt: "The list `[9, 4, 7, 1]` is sorted in **ascending** order using bubble sort. Put the states of the list in order from start to finish, after each full pass.",
+    explanation: "Each pass moves the largest remaining item to the right: 9 first, then 7, then 4. After three passes all the items are in ascending order.",
+  },
+  "f3-3.1.3-i-q16": {
+    prompt: "The list `[2, 6, 4, 9, 5]` is sorted in **descending** order using bubble sort. Put the comparisons of the **first pass** in order.",
+    steps: { s1: "2 < 6, swap: [6, 2, 4, 9, 5]", s2: "2 < 4, swap: [6, 4, 2, 9, 5]", s3: "2 < 9, swap: [6, 4, 9, 2, 5]", s4: "2 < 5, swap: [6, 4, 9, 5, 2]" },
+    explanation: "For descending order, two items swap if the first is smaller than the second. Item 2 is smaller than each neighbour, so it moves all the way to the right.",
+  },
+  "f3-3.1.3-i-q17": {
+    prompt: "Which repetition structure repeats a statement for a number of times that has been **fixed**?",
+    explanation: "The `for` structure repeats a statement a fixed number of times. Bubble sort uses it because the number of iterations is known from the number of items.",
+  },
+  "f3-3.1.3-i-q18": {
+    prompt: "Why is this sorting technique called **bubble** sort?",
+    options: { a: "The list is split in two like a bubble", b: "Each item is kept in a separate bubble", c: "Equal items disappear like bursting bubbles", d: "Items move like bubbles that float up" },
+    explanation: "Items swap places until they are in the right order, like light bubbles that float to the surface of water. The name bubble sort comes from this idea.",
   },
   "f3-3.1.3-ii-q01": {
     prompt: "Referring to Figure 3.12 in the textbook, arrange the five algorithm steps of the **bucket sort** process in the correct order.",
@@ -1185,6 +1955,39 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In the bucket sort pseudocode (Figure 3.13), what is done when `Baldi[j]` is found to be **empty**?",
     options: { a: "That bucket is not sorted; `j = j + 1` is carried out straight away", b: "The algorithm stops because an empty bucket is a run-time error", c: "All the other buckets are also emptied before being combined", d: "The value 0 is forced into that bucket" },
     explanation: "Step 12.1 states `Jika Baldi[j] kosong: Kira j = j + 1` to go straight on to check the next bucket.",
+  },
+  "f3-3.1.3-ii-q11": {
+    prompt: "In the bucket sort pseudocode (Rajah 3.13), what do `nB`, `j` and `i` stand for?",
+    options: { a: "`nB`: position of a bucket; `j`: number of buckets; `i`: number of items", b: "`nB`: number of buckets; `j`: position of a bucket; `i`: position of an item", c: "`nB`: number of items; `j`: position of an item; `i`: position of a bucket", d: "`nB`: number of buckets; `j`: position of an item; `i`: position of a bucket" },
+    explanation: "`nB` stands for the number of buckets needed, `j` for the position of a bucket and `i` for the position of an item in the list. So the loop `j < nB` visits buckets, not items.",
+  },
+  "f3-3.1.3-ii-q12": {
+    prompt: "The items `[35, 12, 58, 27, 44, 9]` are put into three buckets: Bucket 1 (1 to 20), Bucket 2 (21 to 40) and Bucket 3 (41 to 60). Which items are in **Bucket 2** right after all the items are put in?",
+    options: { a: "12 and 9", b: "35 and 27", c: "35, 27 and 44", d: "58 and 44" },
+    explanation: "Each item goes into the bucket whose range covers its value. Only 35 and 27 lie between 21 and 40.",
+  },
+  "f3-3.1.3-ii-q13": {
+    prompt: "The list of masses `[72, 15, 48, 33, 90, 26, 61]` is sorted in **ascending** order with bucket sort using three buckets. Put the steps in order.",
+    steps: { s1: "Create three buckets and set the ranges 1 to 30, 31 to 60 and 61 to 90", s2: "Put the items in: [15, 26], [48, 33] and [72, 90, 61]", s3: "Sort each bucket: [15, 26], [33, 48] and [61, 72, 90]", s4: "Join the items from all the buckets into senaraiBaharu[ ]", s5: "Display [15, 26, 33, 48, 61, 72, 90]" },
+    explanation: "Bucket sort prepares the buckets and ranges first, then puts the items in, sorts each bucket and finally joins all the buckets before the list is displayed.",
+  },
+  "f3-3.1.3-ii-q14": {
+    prompt: "Using the formula nB = √n rounded up, how many buckets are needed for a list of **40 items**?",
+    options: { a: "6", b: "20", c: "40", d: "7" },
+    explanation: "√40 is about 6.32. Rounded up it is 7, so 7 buckets are needed.",
+  },
+  "f3-3.1.3-ii-q15": {
+    prompt: "In the bucket sort pseudocode, where are the items joined after all the buckets are sorted, before the result is displayed?",
+    explanation: "The items from each bucket are joined and put into `senaraiBaharu[ ]`. This is the list displayed, because it holds the sorted items.",
+  },
+  "f3-3.1.3-ii-q16": {
+    prompt: "Just before the loop `for j < nB` starts, the buckets hold `Baldi[0] = [8, 3, 6]`, `Baldi[1] = [ ]` and `Baldi[2] = [25, 21]`. Which buckets will be **sorted** in that loop?",
+    options: { a: "`Baldi[1]` only", b: "`Baldi[0]` only", c: "`Baldi[0]` and `Baldi[2]`", d: "`Baldi[0]`, `Baldi[1]` and `Baldi[2]`" },
+    explanation: "Each bucket is checked to see if it is empty. Baldi[1] is empty, so it is skipped; the buckets that are not empty, Baldi[0] and Baldi[2], are sorted.",
+  },
+  "f3-3.1.3-ii-q17": {
+    prompt: "The list `[14, 7, 11, 2]` is sorted in ascending order with two buckets: Bucket 1 (1 to 8) and Bucket 2 (9 to 16). If the **second sort** inside each bucket is not done, what list results after joining?",
+    explanation: "The first sort only separates the items by range: [7, 2] and [14, 11]. Without the second sort inside the buckets, joining gives [7, 2, 14, 11], which is not fully in order.",
   },
   "f3-3.1.4-i-q01": {
     prompt: "Referring to Example 3.11 in the textbook (Melanie's pseudocode only checks the first value again and again without stopping), click the line that causes `i` never to increase to the next item.",
@@ -1241,6 +2044,37 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "No error message is displayed, so you have to trace the flow of values yourself", b: "The translator marks the logic error line in red", c: "The program stops straight away before it can display any output", d: "Logic errors only appear after the program is installed on another computer" },
     explanation: "A program with a logic error still runs without an error message, but its output is wrong. Without automatic hints, the programmer has to trace the flow of values using sample data through a step-by-step desk check.",
   },
+  "f3-3.1.4-i-q12": {
+    prompt: "The pseudocode and flowchart written by Faiz contain errors. What is the effect on the program developed from them?",
+    options: { a: "The errors fix themselves while the program runs", b: "The program is still correct because pseudocode is only a sketch", c: "The list of data in the program turns into a flowchart", d: "The wanted output cannot be produced" },
+    explanation: "A program is developed from the pseudocode and flowchart. If there are errors in them, the program cannot give the wanted output.",
+  },
+  "f3-3.1.4-i-q13": {
+    prompt: "When must the finished pseudocode and flowchart be checked, and why?",
+    options: { a: "After the program is tested, so that the wrong output can be displayed", b: "Before the algorithm is built, so that the list can be sorted in order", c: "Before the program is tested, so that errors can be found and fixed", d: "After the program is used, so that the pseudocode need not be fixed" },
+    explanation: "Pseudocode and flowcharts must be checked before the program is tested. This way all errors can be found and fixed early.",
+  },
+  "f3-3.1.4-i-q14": {
+    prompt: "This linear search should stop when an item equals the search value `T`, but it does not find `T = 17` even though 17 is in the list. Click the line with the error.",
+    explanation: "Every item must be compared with the search value `T`. That line compares the item with `n`, the number of items, so the condition should be `Li == T`.",
+  },
+  "f3-3.1.4-i-q15": {
+    prompt: "Melanie's program keeps checking only the first item when that item is not the search value. Click the line that causes this problem.",
+    explanation: "The `Jika tidak` line only repeats the check without changing `i`, so the first item is checked again every time. The line should calculate `i = i + 1` so that the next item is checked.",
+  },
+  "f3-3.1.4-i-q16": {
+    prompt: "When the value `T` is not in the list, the message \"Item tiada dalam senarai\" is never displayed. Click the line with the error.",
+    explanation: "After all the items are checked, `i` equals `n`. So the condition for that message should be `i >= n`, not `i < n`.",
+  },
+  "f3-3.1.4-i-q17": {
+    prompt: "This segment is inside the binary search loop. The middle position `m` it works out is always wrong. Click the line with the error.",
+    explanation: "The middle index is found with the formula `m = (i + j)/2`. Taking `j` away from `i` does not give the position in the middle of the list.",
+  },
+  "f3-3.1.4-i-q18": {
+    prompt: "This linear search pseudocode was written to find and display the value 8. Which of these is **NOT** an error in this pseudocode?",
+    options: { a: "The search value `T` is not entered", b: "List `L` is not sorted yet", c: "The variable `n` is what is displayed", d: "The value of `i` is not increased by 1" },
+    explanation: "The three errors are that the search value `T` is not entered, `n` is displayed instead of `T`, and `i` is not increased by 1. Linear search does not need a sorted list, so the order of the list is not an error.",
+  },
   "f3-3.1.4-ii-q01": {
     prompt: "Referring to Example 3.12 in the textbook: Soon Huat wants to sort `[11, 5, 77, 8, 44, 7]` in **ascending order**, but the output obtained is `77, 44, 11, 8, 7, 5` (descending). Click the line that has the error.",
     lines: { "0": "Set i = 0, temp = 0", "2": "    Set j = 0", "4": "        If L[j] < L[j+1]", "6": "        Calculate j = j + 1", "7": "    Calculate i = i + 1" },
@@ -1296,6 +2130,35 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Go straight to `j = j + 1` without passing through the process `Isih item` (sort items)", b: "Carry out `Isih item` (sort items) on the empty bucket again and again", c: "Go back to `MULA` (start)", d: "Delete `senaraiBaharu[]`" },
     explanation: "Referring to Figure 3.14 in the textbook, the `Ya` branch of `Baldi[j] kosong?` skips `Isih item` and goes straight to increasing `j = j + 1`.",
   },
+  "f3-3.1.4-ii-q12": {
+    prompt: "Madam Rita wants to sort the prices `[12, 30, 8, 25]` in **descending** order, but the output obtained is `8, 12, 25, 30`. Click the line with the error.",
+    explanation: "The output obtained is ascending, which differs from the wanted output. For descending order, items swap if the first is smaller, so the condition should be `L[j] < L[j+1]`.",
+  },
+  "f3-3.1.4-ii-q13": {
+    prompt: "The first pass of this bubble sort runs correctly, but the outer loop never ends and the list is not displayed. Click the line with the error.",
+    explanation: "The outer loop depends on `i`. The line after the inner loop increases `j` instead of `i`, so `i` stays 0 and the condition `i < n - 1` is always true.",
+  },
+  "f3-3.1.4-ii-q14": {
+    prompt: "After the swap, both items have the same value, the original value of `L[j+1]`. Click the line with the error.",
+    explanation: "`temp` should hold the value of `L[j]` before `L[j]` is given a new value. Here `temp` holds `L[j+1]`, so the original value of `L[j]` is lost.",
+  },
+  "f3-3.1.4-ii-q15": {
+    prompt: "This bucket sort pseudocode sorts 15 names using 4 buckets (`n = 15`, `nB = 4`). Only 4 names are put into the buckets. Click the line with the error.",
+    explanation: "The first loop puts every item into a bucket, so it must repeat while `i < n`. Using `nB` makes the loop stop after 4 items.",
+  },
+  "f3-3.1.4-ii-q16": {
+    prompt: "After this bucket sort is run, only the items from the **first** bucket are still not in order. Click the line with the error.",
+    explanation: "The position of the first bucket is 0. When `j` starts at 1, `Baldi[0]` is never checked or sorted, so the line should be `Setkan j = 0`.",
+  },
+  "f3-3.1.4-ii-q17": {
+    prompt: "Nurul's bucket sort flowchart joins the items into `senaraiBaharu[ ]`, then goes straight to TAMAT. When it is tested, no list is displayed. What is the right correction?",
+    options: { a: "Add the step Setkan `j = 0` just before the TAMAT symbol", b: "Remove the step Isih item so that the flowchart is shorter", c: "Change the condition `j < nB` to `j < n` in the second loop", d: "Add the step Papar `senaraiBaharu[ ]` before TAMAT" },
+    explanation: "After the items are joined, the sorted list must be displayed before the program ends. This output step is missing from Nurul's flowchart.",
+  },
+  "f3-3.1.4-ii-q18": {
+    prompt: "A bubble sort pseudocode swaps two neighbouring items when `L[j] < L[j+1]`. What is the output for the list `[14, 3, 20, 8]`?",
+    explanation: "The condition `L[j] < L[j+1]` moves the smaller item to the right, so the list ends up in descending order. For ascending order the condition must be `L[j] > L[j+1]`.",
+  },
   "f3-3.1.5-q01": {
     prompt: "Referring to the Double Bubble Map in Figure 3.27 (page 101 of the textbook), sort the following characteristics into **Search Algorithms only**, **Similarities of Both**, or **Sort Algorithms only**.",
     buckets: { search: "Search Algorithms Only", sama: "Similarities of Both", sort: "Sort Algorithms Only" },
@@ -1349,6 +2212,37 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Linear search can be used on random lists and binary search on sorted lists, while sort aims to arrange random lists", b: "Binary search only works on unsorted lists, while sort only rearranges lists that are already sorted", c: "Linear search and binary search both need a sorted list, so sort must always be done first", d: "Bubble sort deletes lists that have been sorted, so sort can only be used on random lists" },
     explanation: "The search family covers both cases (linear for unsorted, binary for sorted), whereas sort aims to change an unsorted list into a sorted list.",
   },
+  "f3-3.1.5-q11": {
+    prompt: "What is done in the **pattern recognition** technique?",
+    options: { a: "Identifying the features, structure, input and output of a problem", b: "Changing complete pseudocode into a tested program", c: "Deleting repeated data found in a list", d: "Finding errors in pseudocode with the desk checking technique" },
+    explanation: "Pattern recognition is a technique to identify the features, structure, and the form of input and output in a problem. The pattern is then compared with similar problems.",
+  },
+  "f3-3.1.5-q12": {
+    prompt: "A programmer identifies and understands the pattern of the problem to be solved. How does this understanding help?",
+    options: { a: "The program can be developed without an algorithm", b: "All problems will have the same output", c: "It is easy to build an efficient algorithm", d: "The pseudocode built is sure to be free of errors" },
+    explanation: "When the pattern of a problem is understood, it is easier for the programmer to build an efficient and effective algorithm. The algorithm must still be built and checked.",
+  },
+  "f3-3.1.5-q13": {
+    prompt: "Each line of pseudocode below is the typical pattern of one technique. Match the line to its technique.",
+    cards: { c1: "If Li == T", c2: "Calculate j = m - 1", c3: "Calculate i = m + 1", c5: "If Lj > Lj + 1", c6: "If Baldi[j] is empty", c7: "Display senaraiBaharu[ ]" },
+    explanation: "Linear search compares `Li` with `T` one by one, binary search changes `j` or `i` based on `m`, bubble sort swaps `Lj` with its neighbour, and bucket sort works with buckets.",
+  },
+  "f3-3.1.5-q14": {
+    prompt: "An algorithm takes the input `[9, 4, 6]` and displays the output `[4, 6, 9]`. Based on the pattern of its input and output, which algorithm is it?",
+    options: { a: "Search, because both use a list", b: "Sort, because all the items are put in order", c: "Search, because item 4 is found at the start of the list", d: "Sort, because a search value has been entered" },
+    explanation: "The output is all the original items in ascending order, and no search value is entered. This is the pattern of a sort algorithm.",
+  },
+  "f3-3.1.5-q15": {
+    prompt: "Hana has built an algorithm to find a member number in a list. Now she needs to find a book code in another list, a problem with the same pattern. What is the most suitable action?",
+    options: { a: "Build a sort algorithm because the data is book codes", b: "Write a new algorithm without looking at the old one", c: "Reuse that search algorithm", d: "Change the list of book codes into a flowchart" },
+    explanation: "When two problems have the same pattern, an existing solution can be reused or used as the base for a better algorithm.",
+  },
+  "f3-3.1.5-q16": {
+    prompt: "Recognise the pattern of each problem. Is its solution like **search** or like **sort**?",
+    buckets: { search: "Search pattern", sort: "Sort pattern" },
+    cards: { c1: "Deciding whether Aina was present based on the attendance list", c2: "Preparing a price list from cheap to expensive", c3: "Getting Siva's phone number from the member list", c4: "Listing participants from youngest to oldest", c5: "Checking whether item code 305 is in stock", c6: "Displaying the class marks from highest to lowest" },
+    explanation: "A problem that needs one certain item from a list has the search pattern. A problem that needs all items listed in order has the sort pattern.",
+  },
   "f3-3.1.6-q01": {
     prompt: "Referring to Example 3.13 in the textbook (fishermen catching fish at sea, Figure 3.28), arrange the steps of the combined **search followed by sort** algorithm.",
     steps: { s1: "Haul the net with the fish catch up onto the boat", s2: "Search for quality fish that have market value and put them into a basket", s3: "If a fish is not of good quality, release it back into the sea", s4: "Sort the quality fish in the basket by type" },
@@ -1398,6 +2292,36 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The cards are not sorted and many different cards need to be found, not one value", b: "Binary search cannot compare two-digit numbers", c: "100 cards is too few, because binary search is only suitable for more than 1,000 items", d: "Binary search must start from the last card, not the middle card" },
     explanation: "The list of cards is not sorted and the search condition cuts across various tens ranges (`5, 15, ..., 50–59, ..., 95`), which makes linear search the right choice.",
   },
+  "f3-3.1.6-q11": {
+    prompt: "A librarian wants a list of books **not yet returned**, arranged from the earliest loan date. The loan records are not in order. Put the suitable combined search and sort algorithm in order.",
+    steps: { s1: "Get the records of all book loans", s2: "Check the records one by one with linear search to find books not yet returned", s3: "Store the records found in a new list", s4: "Sort that new list by loan date with bubble sort", s5: "Display the sorted list" },
+    explanation: "The records are not in order, so linear search is used to pick the loans concerned. Only the chosen records are sorted, and then the list is displayed.",
+  },
+  "f3-3.1.6-q12": {
+    prompt: "The random list `[34, 7, 19, 50, 28, 41, 12]` must be sorted first, then the number **12** is searched for with binary search. Put the steps that happen in order.",
+    steps: { s1: "Sort the list into [7, 12, 19, 28, 34, 41, 50]", s2: "Compare 12 with the middle item 28", s3: "Ignore 28 and all the items to its right", s4: "Compare 12 with the new middle item, 12", s5: "Display the message that the item is in the list" },
+    explanation: "Binary search needs an ascending list, so the sort is done first. The first middle item is 28; 12 is smaller, so the search goes on in [7, 12, 19], whose middle item is 12.",
+  },
+  "f3-3.1.6-q13": {
+    prompt: "Kamal uses binary search straight away to look for 5 in the list `[40, 5, 22, 13, 31]`. The number 5 is not found even though it is in the list. What is the right correction?",
+    options: { a: "Sort the list in ascending order before the binary search", b: "Sort the list in ascending order after the binary search ends", c: "Sort the list in descending order before the binary search", d: "Repeat the same binary search twice" },
+    explanation: "Kamal's list is still random. Binary search only suits a list already sorted in ascending order, so the sort must be done before the search.",
+  },
+  "f3-3.1.6-q14": {
+    prompt: "A clinic sorts 2,000 patient records by identity card number, then uses search each time a patient comes. What is the benefit of combining these two techniques?",
+    options: { a: "Records typed wrongly will correct themselves", b: "Patient records need not be kept in a list", c: "The clinic does not need an algorithm to find records", d: "Getting a record is faster and easier" },
+    explanation: "Combining search and sort makes solving the problem faster and easier. The records must still be kept and the algorithm is still needed.",
+  },
+  "f3-3.1.6-q15": {
+    prompt: "3,000 random serial numbers must be sorted once, then searched many times. Which combination of techniques best suits a list with many items?",
+    options: { a: "Binary search, then bucket sort", b: "Bubble sort, then linear search", c: "Bucket sort, then binary search", d: "Linear search, then bubble sort" },
+    explanation: "Bucket sort and binary search suit lists with many items. The sort must be done first because binary search needs an ascending list.",
+  },
+  "f3-3.1.6-q16": {
+    prompt: "A fishing net holds 50 fish and 18 of them are of good quality. The algorithm is: find the quality fish, release the others into the sea, then sort the fish by type. How many fish must be **sorted**?",
+    options: { a: "50", b: "32", c: "68", d: "18" },
+    explanation: "The search is done first, followed by the sort. The fish that are not of good quality have been released, so only the 18 quality fish are sorted.",
+  },
   "f3-3.1.7-q01": {
     prompt: "Referring to Example 3.14 in the textbook (Naresh looks for a book in the category `513.2 Operasi` using the Dewey Decimal system DDC, Figure 3.30), arrange the steps of his combined **binary search and linear search**.",
     steps: { s1: "Use binary search on the DDC chart (more than 900 ordered labels) to find the main shelf 500 Pure Science", s2: "Use linear search on the first shelf of 500 to get section 510 Mathematics", s3: "Use binary search on the range 510–519 to find the middle section 513 Arithmetic", s4: "Use linear search on subsection 513 to get the shelf 513.2 Operations and the reference book" },
@@ -1446,6 +2370,36 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In Activity 3.13 (postman Matthew Lucas), what is the **bucket** criterion at the first stage and what is the **order** criterion at the second stage?",
     options: { a: "Buckets: odd or even house numbers; order: ascending house numbers", b: "Buckets: street names; order: recipients' names in alphabetical order", c: "Buckets: ascending house numbers; order: odd or even", d: "Buckets: house number ranges 1–50 and 51–100; order: descending house numbers" },
     explanation: "Houses on the left/right of a road are usually divided into odd and even numbers (buckets), followed by a route of ascending numbers along the lane.",
+  },
+  "f3-3.1.7-q11": {
+    prompt: "In the DDC system, 513.2 Operasi (Operations) is under 513 Aritmetik (Arithmetic), 513 is under 510 Matematik (Mathematics), and 510 is under 500 Sains Tulen (Pure Sciences). What form does a classification system like this take?",
+    options: { a: "Hierarchy", b: "Random", c: "Two-way choice", d: "Side by side" },
+    explanation: "DDC is a classification system in the form of a hierarchy. Each main class is broken down into more specific sections below it.",
+  },
+  "f3-3.1.7-q12": {
+    prompt: "Adila sorts the clinic's patient files by year of birth with bucket sort. Why was this technique chosen for the first step?",
+    options: { a: "All the patient files are already in alphabetical order", b: "The patients are of many different ages", c: "Only one patient file has to be found by Adila", d: "The patient names need not be put in order in each box" },
+    explanation: "Bucket sort was chosen because the patients are of many different ages. The files can be put into several boxes by year, and the names in each box are sorted afterwards.",
+  },
+  "f3-3.1.7-q13": {
+    prompt: "A hotel has 4 floors. The rooms on Floor 2 are numbered 201 to 250 in ascending order. Put in order the combination of **two search techniques** to find room 245.",
+    steps: { s1: "Check the floor signs one by one until Floor 2 is found", s2: "Look at the number of the room in the middle of the row on Floor 2", s3: "Ignore the middle room and those before it because 245 is larger", s4: "Repeat with the rooms that are left until room 245 is found" },
+    explanation: "There are few floors, so linear search suits. The room numbers are many and in ascending order, so binary search is used, starting in the middle.",
+  },
+  "f3-3.1.7-q14": {
+    prompt: "A courier company wants to arrange 300 parcels by state, and by ascending weight within each state. Put the suitable combination of **two sort techniques** in order.",
+    steps: { s1: "Prepare one space for each state", s2: "Check the state written on each parcel", s3: "Put the parcels into the space of the matching state (bucket sort)", s4: "Sort the parcels in each space by ascending weight (bubble sort)" },
+    explanation: "Bucket sort separates the parcels by state first. Then bubble sort arranges the parcels by weight inside each space.",
+  },
+  "f3-3.1.7-q15": {
+    prompt: "A stadium has 5 entrances labelled with letters that are not in order. Inside there are 4,000 seats numbered in ascending order. Which combination of search techniques is most suitable for finding Pintu C (Gate C) and seat 2750?",
+    options: { a: "Linear search for the gate, binary search for the seat", b: "Binary search for the gate, linear search for the seat", c: "Bucket sort for the gate, bubble sort for the seat", d: "Binary search for the gate, binary search for the seat" },
+    explanation: "Linear search suits a list with few items that is not in order. Binary search suits a list with many items that is already in ascending order.",
+  },
+  "f3-3.1.7-q16": {
+    prompt: "Naresh is looking for a book at the shelf labelled 500 Sains Tulen (Pure Sciences). Why does he use **linear search** to find section 510 Matematik (Mathematics)?",
+    options: { a: "The section is in the middle of the shelves", b: "The labels on the shelf must be sorted first", c: "The section is on the first shelf", d: "The section has over 900 labels" },
+    explanation: "Section 510 is on the first shelf of label 500. If the search starts from the beginning, the section is found quickly, so linear search is enough.",
   },
   "f3-4.1-b01": {
     prompt: "Door 1: Match each relational database term with its definition.",
@@ -1497,6 +2451,41 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Door 11: Which Microsoft Access object is used to extract data from two related tables before it is generated into a formatted report?",
     options: { a: "Query", b: "Form with a subform", c: "Table", d: "Report" },
     explanation: "A Query is used to access and combine information from several tables before it is generated through the Report Wizard. A table only stores data, a form (including a subform) is used for data entry, and a report is the final result that displays the data.",
+  },
+  "f3-4.1-b12": {
+    prompt: "Door 12: Match each term with its meaning.",
+    pairs: { p1: { left: "Syntax", right: "Rules on how to write commands" }, p2: { left: "Query", right: "A request to get the data that is stored" }, p3: { right: "A diagram that shows entities and their relationships" }, p4: { right: "Software for building and managing databases" } },
+    explanation: "Syntax is the rules of the language, a query asks the database, an ERD is the entity relationship diagram, and a DBMS is the software.",
+  },
+  "f3-4.1-b13": {
+    prompt: "Door 13: Sort these features into **Primary Key** or **Foreign Key**.",
+    buckets: { p: "Primary Key", a: "Foreign Key" },
+    cards: { c1: "Identifies each record in its own table", c2: "Its value cannot repeat or be empty", c3: "Only one in a table", c4: "Can accept several empty (null) values", c5: "Is the primary key of another table", c6: "Can be more than one in a table" },
+    explanation: "A primary key identifies records, so its value must be unique and not empty. A foreign key only refers to another table's primary key, so its rules are looser.",
+  },
+  "f3-4.1-b14": {
+    prompt: "Door 14: How many records are chosen by `WHERE Kategori = \"MINUMAN\" AND Harga < 3`?",
+    accept: ["2", "2 records", "two"],
+    explanation: "Both criteria must be true: M2 (2.50) and M5 (1.80) are drinks that cost less than 3. M1 is a drink, but 3.00 is not less than 3.",
+  },
+  "f3-4.1-b15": {
+    prompt: "Door 15: Pak Din's bicycle shop wants to build a rental database. Put the building steps in order.",
+    steps: { s1: "Decide the purpose: record bicycle rentals quickly", s2: "Decide the entities: `BASIKAL` and `SEWAAN`", s3: "Decide the attributes of each entity", s4: "Decide the keys, relationships and cardinality", s5: "Produce the database by building tables, forms, queries and reports" },
+    explanation: "The purpose comes first, then the entities, their attributes and the relationships. Only after this planning is the database produced.",
+  },
+  "f3-4.1-b16": {
+    prompt: "Door 16: The manager wants the **most expensive stationery in the top row**, but this query shows the cheapest first. Click the line that must be fixed.",
+    explanation: "`ASC` sorts in ascending order, so low prices come first. Change it to `DESC` to show the highest price at the top.",
+  },
+  "f3-4.1-b17": {
+    prompt: "Door 17: Choose ALL the correct statements about **forms** in Microsoft Access.",
+    options: { a: "A form can be built from two related tables", b: "A form's name must be the same as its table's name", c: "The Columnar layout shows records one at a time", d: "Data can only be entered through a form, not a table", e: "A form works as a user interface" },
+    explanation: "A form is an interface for entering and changing data. Its name can differ from the table's name, and data can still be typed straight into the table.",
+  },
+  "f3-4.1-b18": {
+    prompt: "Door 18: The **Cascade Update Related Fields** box is ticked for the relationship of `AHLI` with `PINJAMAN`. In the table `AHLI`, the `ID_Ahli` value `A05` is changed to `A50`. What happens in `PINJAMAN`?",
+    options: { a: "Every `A05` record is deleted from the table", b: "The value `A05` stays because the table is separate", c: "Every `A05` also changes to `A50`", d: "The value `A05` becomes empty until it is typed again" },
+    explanation: "Cascade Update changes the foreign key automatically when the primary key changes. Deleting records is the job of Cascade Delete Related Records.",
   },
   "f3-4.1.1-q01": {
     prompt: "Referring to Figure 4.5 in the textbook, sort the following characteristics into **File System** or **Database System**.",
@@ -1552,6 +2541,38 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is the name of the first database system, introduced in 1960 by IBM to help American Airlines manage flight bookings?",
     explanation: "The fact on page 115 states that the SABRE System was introduced in 1960 by IBM together with American Airlines. IBM IMS is a DBMS developed later for the Apollo space programme, SAPS is a school examination analysis system, and Oracle Database is a more modern DBMS.",
   },
+  "f3-4.1.1-q11": {
+    prompt: "Puan Salmah keeps pupils' information on paper files in a cabinet. She then moves everything into computer files. What changes about **data access**?",
+    options: { a: "Access that was quick takes longer", b: "Access that took long becomes quick", c: "Access does not change because the data is the same", d: "Access needs a large storage space" },
+    explanation: "In a manual file system, getting to the data takes a long time. In an electronic file system, access takes a short time.",
+  },
+  "f3-4.1.1-q12": {
+    prompt: "What are the **two ways** of managing data in an organisation?",
+    options: { a: "Database administrator and database analyst", b: "SQL and English", c: "Collecting data and making reports", d: "File system and database system" },
+    explanation: "An organisation manages data with a file system (manual or electronic) or with a database system.",
+  },
+  "f3-4.1.1-q13": {
+    prompt: "Sort these statements about database systems into **function**, **advantage** or **example**.",
+    buckets: { f: "Function", k: "Advantage", e: "Example" },
+    cards: { c1: "Build an efficient data processing system", c2: "Integrate collections of data", c3: "Avoid repeated data", c4: "Protect data integrity", c5: "Keep data secure", c6: "Goods inventory system in a supermarket", c7: "School Examination Analysis System (SAPS)" },
+    explanation: "A function is the job of the system (processing and integrating data). An advantage is the benefit gained. An example is a real system that uses one.",
+  },
+  "f3-4.1.1-q14": {
+    prompt: "A database **integrates** the collections of data inside it. What is the purpose?",
+    options: { a: "To ease data storage, processing, access and security", b: "To make more copies of the same data so each department has its own files", c: "To limit data sharing so that only one party can use it", d: "To move computer data into paper files in a cabinet" },
+    explanation: "Integrated data is easier to store, process, access and keep secure. That is why a database is more than electronic files.",
+  },
+  "f3-4.1.1-q15": {
+    prompt: "Sort these statements about **SQL** into **True** or **False**.",
+    buckets: { b: "True", p: "False" },
+    cards: { c1: "Short and easy to read", c2: "Has a limited set of commands", c3: "A high-level programming language", c4: "Can be used to store data", c5: "Its keywords must be written in capital letters", c6: "Has no particular syntax at all", c7: "Software for building tables, like Microsoft Access" },
+    explanation: "SQL is a fourth-generation high-level language that is short, easy to read and has a limited set of commands. It has its own syntax but is not case-sensitive.",
+  },
+  "f3-4.1.1-q16": {
+    prompt: "Which database was used in the **Apollo moon landing project**?",
+    options: { b: "School Examination Analysis System (SAPS)", d: "Goods inventory system" },
+    explanation: "IMS was introduced in 1968 and used in the Apollo landing project. SABRE was used for American Airlines flight booking data.",
+  },
   "f3-4.1.2-q01": {
     prompt: "Referring to Example 4.3 (school canteen environment, Figure 4.10 in the textbook), sort the following items into **Entity** or **Attribute**.",
     buckets: { entiti: "Entity", atribut: "Attribute" },
@@ -1604,6 +2625,36 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In relational database software, the term **column** in a table is also known as:",
     options: { a: "A field, which represents one attribute", b: "A record, which represents one row of data", c: "A primary key, which identifies each record", d: "An entity, which represents the whole table" },
     explanation: "Each column in a table is called a field and represents one attribute of the entity. A row is a record, the whole table is an entity, and the primary key is only one special field.",
+  },
+  "f3-4.1.2-q11": {
+    prompt: "Dr. Lim wants to build a database for his clinic. The entities `PESAKIT`, `DOKTOR` and `UBAT` exist in the clinic. What is the clinic, the place the database is built for, called?",
+    options: { a: "Attribute", b: "Cardinality", c: "Environment", d: "Record" },
+    explanation: "Entities exist in an environment, which is the place where the database is or where we want to build the database.",
+  },
+  "f3-4.1.2-q12": {
+    prompt: "A badminton club records information about its members, coaches and the courts that are booked. Sort these items into **Entity** or **Attribute**.",
+    buckets: { e: "Entity", a: "Attribute" },
+    explanation: "Members, coaches and courts are people or places whose data is kept, so they are entities. Phone number, experience, rental rate and date of birth only describe those entities.",
+  },
+  "f3-4.1.2-q13": {
+    prompt: "Which one suits being an **entity** in a public library's database, and why?",
+    options: { a: "`AHLI`, because data about each member can be collected and stored", b: "`Nama_Ahli`, because every library member surely has a name", c: "`Tarikh_Pinjam`, because the date changes each time a book is borrowed", d: "`Harga_Buku`, because its value is written as a number" },
+    explanation: "An entity is a group of people, places or things whose data can be collected and stored. Name, date and price are attributes because they only describe an entity.",
+  },
+  "f3-4.1.2-q14": {
+    prompt: "The table `KERETA` has 5 columns and 12 rows of records. How many attributes and records are in the table?",
+    options: { a: "12 attributes and 5 records", b: "60 attributes and 12 records", c: "5 attributes and 60 records", d: "5 attributes and 12 records" },
+    explanation: "Each column (field) represents one attribute and each row is one record. So 5 columns = 5 attributes and 12 rows = 12 records.",
+  },
+  "f3-4.1.2-q15": {
+    prompt: "In an ERD, the rectangle `KERETA` is joined to three ovals: `No_Plat`, `Jenama` and `Warna`. What does the sketch mean?",
+    options: { a: "The attribute `KERETA` has three entities", b: "The entity `KERETA` has three attributes", c: "The table `KERETA` has only three records", d: "The entity `KERETA` is related to three other entities" },
+    explanation: "In an ERD, an entity is drawn as a rectangle and an attribute as an oval. Three ovals mean three attributes of `KERETA`.",
+  },
+  "f3-4.1.2-q16": {
+    prompt: "Based on the table `HAIWAN` below, sort the items into **Entity**, **Attribute** or **Record**.",
+    buckets: { e: "Entity", a: "Attribute", r: "Record" },
+    explanation: "The whole table stands for one entity. The column names are attributes. One full row, such as `H02, Kucing, 3`, is one record.",
   },
   "f3-4.1.3-q01": {
     prompt: "Select ALL the TRUE statements about the **Primary Key** according to Figure 4.11 and page 123 of the textbook.",
@@ -1665,6 +2716,45 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "In `BUKU`, `ID_Murid` is a foreign key", b: "In `BUKU`, `ID_Murid` is a primary key", c: "Each table can have more than one primary key", d: "The primary key `ID_Murid` in `MURID` can be repeated" },
     explanation: "In the table `BUKU`, `ID_Murid` is a foreign key. Foreign key values can be repeated to represent a student who borrows more than one book. A primary key, on the other hand, must be unique and there is only one for each table.",
   },
+  "f3-4.1.3-q13": {
+    prompt: "Farah builds the entity `UBAT` with the attributes `Nama_Ubat`, `Harga` and `Tarikh_Luput` without setting any key. What **must** be corrected?",
+    options: { a: "The entity must have a foreign key", b: "The attribute `Harga` must become another entity", c: "The attribute `Tarikh_Luput` must be left empty", d: "The entity must have a primary key" },
+    explanation: "Every entity needs a primary key to identify each of its records. A foreign key is needed only to link related entities.",
+  },
+  "f3-4.1.3-q14": {
+    prompt: "Where is the **foreign** key usually placed in a table?",
+    options: { a: "In the first field on the left of the table", b: "In the second field, after the primary key", c: "In the last field on the right of the table", d: "In the first record at the top of the table" },
+    explanation: "Usually the primary key is in the first field on the left and the foreign key is in the second field after it.",
+  },
+  "f3-4.1.3-q15": {
+    prompt: "Two entities are related through `Kod_Kelab`:\n- `KELAB (Kod_Kelab, Nama_Kelab, Hari_Perjumpaan)`\n- `PESERTA (No_Peserta, Kod_Kelab, Nama, Tingkatan)`\nChoose ALL the correct statements.",
+    options: { a: "`Kod_Kelab` is the primary key of `KELAB`", b: "`Nama` is the primary key of `PESERTA`", c: "`No_Peserta` is the primary key of `PESERTA`", d: "`Kod_Kelab` is a foreign key in `PESERTA`", e: "`No_Peserta` is a foreign key in `KELAB`" },
+    explanation: "`Kod_Kelab` is unique in `KELAB`, so it is the primary key there. When `Kod_Kelab` appears in `PESERTA`, it becomes a foreign key that links the two entities.",
+  },
+  "f3-4.1.3-q16": {
+    prompt: "Check the data in the table `BARANG` below. Which field suits the **primary key** best?",
+    explanation: "Only `No_Siri` has a different value for every record. `Nama`, `Jenama` and `Rak` have repeated values, so they cannot identify a single record.",
+  },
+  "f3-4.1.3-q17": {
+    prompt: "In the table `PEMAIN (No_Jersi, Nama)`, `No_Jersi` is the primary key and the table already has jersey numbers 7, 9 and 10. Choose ALL the new records that **cannot** be entered.",
+    options: { c: "`(empty), Lina`" },
+    explanation: "Numbers 9 and 7 are already used, so the values repeat. Lina's record has no jersey number, but a primary key cannot be empty (null).",
+  },
+  "f3-4.1.3-q18": {
+    prompt: "`ID_Tetamu` is the primary key of the table `TETAMU` and `No_Bilik` is the primary key of the table `BILIK`. How many **foreign** keys are in the table `TEMPAHAN (No_Tempahan, ID_Tetamu, No_Bilik, Tarikh)`?",
+    options: { a: "Two, namely `ID_Tetamu` and `No_Bilik`", b: "One, namely `No_Tempahan` only", c: "One, because a table can only have one foreign key", d: "None, because a foreign key must be unique" },
+    explanation: "A foreign key is the primary key of another table. `ID_Tetamu` and `No_Bilik` both fit, and a table can have more than one foreign key.",
+  },
+  "f3-4.1.3-q19": {
+    prompt: "The table `PESANAN` does not store `ID_Pelanggan`, the primary key of the table `PELANGGAN`. What is the effect?",
+    options: { a: "The records of the two tables cannot be linked", b: "The table `PELANGGAN` cannot store new records", c: "The table `PESANAN` cannot have a primary key", d: "The table `PELANGGAN` loses all of its primary keys" },
+    explanation: "A foreign key links records of related tables. Without `ID_Pelanggan` in `PESANAN`, we cannot tell which customer an order belongs to.",
+  },
+  "f3-4.1.3-q20": {
+    prompt: "Compare the primary key with the foreign key. Choose ALL the correct statements.",
+    options: { a: "A foreign key can accept empty (null) values", b: "A primary key can accept several empty (null) values", c: "A table can have more than one foreign key", d: "Primary key values can repeat in the same table" },
+    explanation: "A primary key must be unique and cannot be empty. A foreign key can be empty, and a table can have more than one of them.",
+  },
   "f3-4.1.4-q01": {
     prompt: "Referring to Table 4.2, Example 4.5 and Uji Kendiri 4.1 in the textbook, sort each of the following entity relationship situations into **One to One (1:1)** or **One to Many (1:M)**.",
     cards: { c1: "A principal manages only one school", c2: "A class teacher manages only one class", c3: "A citizen owns one Malaysian International Passport", c4: "A student borrows many books from the library", c5: "A student registers for more than one sports event", c6: "A teacher checks many folios handed in by students" },
@@ -1717,6 +2807,34 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`ID_Murid` from `MURID` becomes a foreign key in `BUKU`", b: "All the book titles are stored in one field of the table `MURID`", c: "`ID_Buku` from `BUKU` becomes a foreign key in `MURID`", d: "`ID_Murid` becomes the primary key in the table `BUKU`" },
     explanation: "In a `1:M` relationship, the primary key on the `1` side (`MURID.ID_Murid`) becomes a foreign key on the `M` side (`BUKU.ID_Murid`). If `ID_Buku` is placed in `MURID`, a student can only be linked to one book; `ID_Murid`, on the other hand, cannot be the primary key of `BUKU` because it is repeated.",
   },
+  "f3-4.1.4-q11": {
+    prompt: "A diagram of how entities are related is known as an **ERD**. What is the full name of ERD?",
+    explanation: "ERD is Entity Relationship Diagram. It shows the entities, the attributes and the relationships between entities in a database.",
+  },
+  "f3-4.1.4-q12": {
+    prompt: "Study the data in the two tables below. Each coach trains one team. What is the cardinality between `JURULATIH` and `PASUKAN`, and what is the evidence?",
+    options: { a: "1:1, because each table has three records and two fields", b: "1:1, because each record matches only one record", c: "1:M, because `Kod_Pasukan` is written in both tables", d: "1:M, because there are three coaches for three teams" },
+    explanation: "In a 1:1 relationship, each record in one table relates to only one record in the other table, and the other way round. Having the same number of records or fields is not the evidence.",
+  },
+  "f3-4.1.4-q13": {
+    prompt: "Sort these record matches between tables into **1:1** or **1:M**.",
+    cards: { c1: "One `PENGETUA` record matches only one `SEKOLAH` record", c2: "One `KETUA_KELAS` record matches only one `KELAS` record", c3: "One `KELAS` record matches 30 `MURID` records", c4: "One `PENERBIT` record matches five `BUKU` records", c5: "One `PELANGGAN` record matches many `PESANAN` records" },
+    explanation: "1:1 means one record relates to only one record. 1:M means one record can relate to one or more records in the other table.",
+  },
+  "f3-4.1.4-q14": {
+    prompt: "One teacher can write many questions, but each question is written by only one teacher. Which ERD is correct? (`< >` stands for the diamond.)",
+    explanation: "Put 1 beside `GURU` because each question has only one teacher, and M beside `SOALAN` because one teacher writes many questions. The diamond holds the verb, not 1 or M.",
+  },
+  "f3-4.1.4-q15": {
+    prompt: "You are drawing an ERD for the entities `DOKTOR` and `PESAKIT`. Which word suits the inside of the **diamond** between them?",
+    options: { b: "treats", c: "foreign key" },
+    explanation: "The diamond stands for the relationship, and a relationship is named with a verb: a doctor **treats** patients. `ID_Pesakit` and `Nama_Doktor` are attributes, so they go in ovals.",
+  },
+  "f3-4.1.4-q16": {
+    prompt: "The table `LAGU` below stores `ID_Penyanyi` as a foreign key. Each song has one singer. What is the cardinality of `PENYANYI` to `LAGU`?",
+    options: { a: "1:1, because each `ID_Lagu` appears only once", b: "1:1, because each song has only one title", c: "M:N, because the table has more than one column", d: "1:M, because `S01` appears in several `LAGU` records" },
+    explanation: "One singer (`S01`) relates to three song records, while each song has only one singer. So the relationship is one to many (1:M).",
+  },
   "f3-4.1.5-q01": {
     prompt: "Referring to Table 4.3 in the textbook, match the four main database objects in Microsoft Access with their uses.",
     pairs: { p1: { left: "Table", right: "Stores the data of an entity in columns (fields/attributes) and rows (records)" }, p2: { left: "Query", right: "Requests and accesses particular data from one or more tables" }, p3: { left: "Form", right: "A user interface that makes it easier to enter, display and change data" }, p4: { left: "Report", right: "Provides a formatted presentation of data from tables or queries for printing" } },
@@ -1765,6 +2883,36 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Referring to Figure 4.15 in the textbook, what is the correct order of planning steps before producing the table, form, query and report objects for the `SisMaP` system?",
     options: { a: "Purpose → Entities → Attributes → Relationships and cardinality → Produce the database", b: "Purpose → Attributes → Entities → Relationships and cardinality → Produce the database", c: "Entities → Attributes → Purpose → Relationships and cardinality → Produce the database", d: "Purpose → Entities → Attributes → Produce the database → Relationships and cardinality" },
     explanation: "Figure 4.15 outlines 5 ordered steps: purpose → entities → attributes → relationships/cardinality → building the database. The purpose determines the entities needed, attributes can only be determined after the entities have been identified, and relationships are planned before the database is produced.",
+  },
+  "f3-4.1.5-q11": {
+    prompt: "DBMS software such as Microsoft Access comes with various software tools. What are these tools for?",
+    options: { a: "To build, manage and maintain databases", b: "To replace data with a new programming language", c: "To turn all relational tables into paper files", d: "To calculate a company's profit and loss percentage" },
+    explanation: "A DBMS is database management system software. Its tools make it easier to build, manage and maintain relational databases.",
+  },
+  "f3-4.1.5-q12": {
+    prompt: "Hana builds a table in Microsoft Access with the attributes in the order `Nama_Pelawat`, `No_Pas`, `Tarikh`. Only `No_Pas` has unique values. What happens and what should Hana do?",
+    options: { a: "`No_Pas` becomes the primary key at once because it is unique; Hana need not do anything", b: "`Tarikh` becomes the primary key because it is the last attribute; click Enforce Referential Integrity", c: "`Nama_Pelawat` becomes the primary key; choose `No_Pas` and click Primary Key", d: "`Nama_Pelawat` becomes the primary key and can never be changed; delete the table" },
+    explanation: "Access automatically makes the first attribute the primary key, but you can set another field. Choose the unique attribute, then click Primary Key.",
+  },
+  "f3-4.1.5-q13": {
+    prompt: "Match each action in Microsoft Access with its result.",
+    pairs: { p1: { left: "Click **Blank database**", right: "A new empty database is started" }, p2: { left: "Click **Table** on the Create tab", right: "A new table is built" }, p3: { left: "Click **Show Table**", right: "The list of tables to link is shown" }, p4: { left: "Drag `ID_Ahli` onto `ID_Ahli` in another table", right: "The Edit Relationships window is shown" } },
+    explanation: "Blank database starts the database file, Table builds a table, Show Table picks the tables, and dragging the shared attribute opens the Edit Relationships window.",
+  },
+  "f3-4.1.5-q14": {
+    prompt: "A company needs 40 entities in one database. Is this allowed?",
+    options: { a: "No, a database can only have two entities", b: "No, the limit is 10 entities for each database", c: "Yes, the number of entities depends on the need", d: "Yes, but all the entities must be kept in one table" },
+    explanation: "There is no maximum number of entities in a database because it depends on what is needed. Each entity has its own table.",
+  },
+  "f3-4.1.5-q15": {
+    prompt: "Match each description with the correct database term.",
+    pairs: { p1: { left: "A set of attributes", right: "Record" }, p2: { left: "A set of records", right: "Entity" }, p3: { left: "A column in a table", right: "Field" }, p4: { left: "Software for building databases" } },
+    explanation: "Several attributes form a record, and several records form an entity. A table column is called a field, and a database is built with DBMS software.",
+  },
+  "f3-4.1.5-q16": {
+    prompt: "The field `No_Telefon` will store data such as `012-345 6789`. Why does the data type **Short Text** suit it better than **Number**?",
+    options: { a: "Number stores numerals only, not the symbol `-`", b: "Number only makes counters automatically", c: "Short Text can store up to one gigabyte", d: "Short Text is a special data type for time and date" },
+    explanation: "Number stores numeric values only, but this phone number has a `-` sign. Short Text stores up to 255 characters, so it fits.",
   },
   "f3-4.1.6-q01": {
     prompt: "Referring to Figure 4.25 in the textbook, arrange the steps to produce `BORANG MURID` (the student form) using the **Form Wizard** in Microsoft Access.",
@@ -1816,6 +2964,34 @@ export const english: Record<string, ItemEnglish> = {
     options: { c: "Empty (no value)" },
     explanation: "In Microsoft Access, a field with the data type `Number` is given a default value of zero (`0`).",
   },
+  "f3-4.1.6-q11": {
+    prompt: "Which form layout is matched **correctly** with what it shows?",
+    options: { a: "Columnar: all records in the form of a table", b: "Datasheet: records shown one at a time", c: "Justified: all records in the form of a data sheet", d: "Tabular: all records in the form of a table" },
+    explanation: "Tabular shows all records as a table. Columnar shows records one at a time, Datasheet shows a data sheet, and Justified arranges fields in block rows.",
+  },
+  "f3-4.1.6-q12": {
+    prompt: "Encik Raju wants his form to show all records as a **data sheet**. Which layout should he choose in Form Wizard?",
+    explanation: "The Datasheet layout shows all records as a data sheet. Outline is a layout for reports, not for forms.",
+  },
+  "f3-4.1.6-q13": {
+    prompt: "On Mei Ling's form, all fields are arranged in **block rows** with fixed left and right margins. Which layout did she choose?",
+    explanation: "Justified arranges all fields in block rows that have fixed left and right margins.",
+  },
+  "f3-4.1.6-q14": {
+    prompt: "What are the **two ways** to enter data into a database?",
+    options: { a: "Through a query or through a report", b: "Straight into a table or through a form", c: "Through a report or straight onto an ERD", d: "Straight into the primary key or the foreign key" },
+    explanation: "Data can be typed straight into a table (Datasheet View) or entered through a form. A query gets data and a report presents it.",
+  },
+  "f3-4.1.6-q15": {
+    prompt: "Nadia wants to build `BORANG GURU` that shows **three fields only** with the **Justified** layout. Put her steps in Microsoft Access in order.",
+    steps: { s1: "Click the Create tab, then Form Wizard", s2: "Choose the table `GURU` as the source of the fields", s3: "Move each wanted field with the `>` button, then click Next", s4: "Choose the Justified radio button, then click Next", s5: "Type the name `BORANG GURU` and click Finish" },
+    explanation: "Form Wizard moves from the table, to the fields, to the layout and finally the form name. The `>` button is used because only some fields are needed.",
+  },
+  "f3-4.1.6-q16": {
+    prompt: "`BORANG PELANGGAN` is built from the table `PELANGGAN`. The bottom of the form shows a record count of 40. What does it mean?",
+    options: { a: "The table `PELANGGAN` has 40 fields", b: "The form has been opened 40 times", c: "The table `PELANGGAN` has 40 records", d: "Only 40 more records can be added on the form" },
+    explanation: "The record count shown on a form is the same as the number of records in its source table.",
+  },
   "f3-4.1.7-q01": {
     prompt: "Complete the special character symbol in the following SQL statement to access **all the attributes** of the entity `MURID` (Example 2 on page 151 of the textbook):\n\n`SELECT ____ FROM MURID;`",
     explanation: "The asterisk symbol (`*`) after `SELECT` accesses all the attributes (fields) in the table.",
@@ -1863,6 +3039,39 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Referring to Figure 4.36 in the textbook, arrange the steps for running and saving an SQL query as `PERTANYAAN 1` in Microsoft Access.",
     steps: { s1: "Open Query Design and change the view to SQL View", s2: "Type the statement SELECT * FROM MURID;", s3: "Click the Run (!) button to display the data access results", s4: "Right-click on the Query1 tab, choose Save and name it PERTANYAAN 1" },
     explanation: "After typing the code in SQL View, click Run to test the output before saving it with a meaningful name.",
+  },
+  "f3-4.1.7-q12": {
+    prompt: "SQL has a particular **syntax** that must be followed. What does syntax mean?",
+    options: { a: "Rules about which commands can be used and how to write them", b: "The list of records shown after a query is run", c: "Software used to build and manage databases", d: "A group of tables linked by primary and foreign keys" },
+    explanation: "Syntax sets which commands can be used and how to write them so that the DBMS understands and carries them out.",
+  },
+  "f3-4.1.7-q13": {
+    prompt: "The table `AHLI` has the fields `ID_Ahli`, `Nama`, `Umur` and `Kelas` and 5 records. How many columns and rows of data does the query below show?",
+    options: { a: "2 columns and 5 rows", b: "4 columns and 5 rows", c: "2 columns and 2 rows", d: "5 columns and 2 rows" },
+    explanation: "`SELECT Nama, Kelas` chooses only two attributes, so there are 2 columns. There is no `WHERE` to filter, so all five records are shown.",
+  },
+  "f3-4.1.7-q14": {
+    prompt: "Suresh types an SQL statement to **ask** the database and get the data stored in it. What is the object he makes called?",
+    options: { a: "Report", b: "Form", c: "Query", d: "Foreign key" },
+    explanation: "A query is a question put to a relational database in a query language to get the data and information stored in it.",
+  },
+  "f3-4.1.7-q15": {
+    prompt: "Fill in the **two missing SQL keywords** so that the food is sorted from the highest price to the lowest.",
+    explanation: "`ORDER BY` sorts the data by the named field. `DESC` at the end sets a descending order.",
+  },
+  "f3-4.1.7-q16": {
+    prompt: "The table `BUAH` stores five fruit names. Put the fruit names in the **output** order (from top to bottom) of the query below.",
+    explanation: "`DESC` sorts from Z to A, so R, P, M, D, B. With `ASC` the order would be reversed.",
+  },
+  "f3-4.1.7-q17": {
+    prompt: "How many **sort fields** can be used in the `ORDER BY` clause?",
+    options: { a: "Exactly one field, the primary key", b: "One or more than one field", c: "Exactly two fields, `ASC` and `DESC`", d: "All the fields in the table, with no choice" },
+    explanation: "`ORDER BY` can sort by one or more sort fields. `ASC` and `DESC` are sort directions, not fields.",
+  },
+  "f3-4.1.7-q18": {
+    prompt: "Aina writes `SELECT * FROM BUKU` without the `;` symbol at the end. Which comment is the most accurate?",
+    options: { a: "Wrong, because `;` is required to show all attributes", b: "It is allowed, because `;` is used only with `ORDER BY`", c: "Wrong, because `;` closes the `*` symbol", d: "It is allowed, but writing `;` is good practice" },
+    explanation: "The last line of an SQL statement does not have to end with `;`, but writing it is good programming practice.",
   },
   "f3-4.1.8-q01": {
     prompt: "Referring to Example 4.6 (Figures 4.37 & 4.38 in the textbook), given 8 `MURID` records:\n- SM101: PEREMPUAN, MELAYU\n- SM102: PEREMPUAN, MELAYU\n- SM103: LELAKI, MELAYU\n- SM104: LELAKI, CINA\n- SM105: LELAKI, INDIA\n- SM106: PEREMPUAN, CINA\n- SM107: LELAKI, MELAYU\n- SM108: PEREMPUAN, INDIA\n\nHow many records are displayed for `WHERE Jantina = \"PEREMPUAN\" OR Kaum = \"MELAYU\"`?",
@@ -1917,6 +3126,43 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "X returns a number of records greater than or equal to Y", b: "Y returns a number of records greater than or equal to X", c: "X and Y always return exactly the same records", d: "X always returns more records than Y" },
     explanation: "The result of `AND` is a subset of the result of `OR`: every record that meets both conditions certainly meets at least one condition. The numbers can be equal (for example if all the LELAKI (male) students are INDIA (Indian) and all the INDIA students are male), but Y is never more than X. So X is not necessarily more, and the two are not necessarily the same.",
   },
+  "f3-4.1.8-q13": {
+    prompt: "What is **another name** for logical operators in SQL?",
+    options: { a: "Arithmetic operators", b: "Boolean operators", c: "Sort operators", d: "Comparison operators" },
+    explanation: "Logical operators are also known as boolean operators because their expressions give a boolean value, TRUE or FALSE.",
+  },
+  "f3-4.1.8-q14": {
+    prompt: "Which list contains **only** SQL logical operators?",
+    explanation: "The SQL logical operators are `OR`, `AND`, `EQV`, `NOT` and `XOR`. `ASC` and `DESC` are sort directions, while `SELECT`, `FROM` and `WHERE` are clauses.",
+  },
+  "f3-4.1.8-q15": {
+    prompt: "Based on the table `BUKU` below, how many records are chosen by `WHERE Jenis = \"NOVEL\" OR Bahasa = \"MELAYU\"`?",
+    accept: ["5", "5 records", "five"],
+    explanation: "With `OR`, one true criterion is enough: B1, B3, B4, B5 and B6 are chosen. Only B2 (comic, English) meets neither criterion.",
+  },
+  "f3-4.1.8-q16": {
+    prompt: "Based on the table `KASUT` below, which records are chosen by `WHERE Warna = \"HITAM\" AND Saiz = 7`?",
+    options: { a: "K2 and K5", b: "K1, K2, K3 and K5", c: "K1 and K3 only", d: "K2, K3 and K5" },
+    explanation: "`AND` needs both criteria to be true together. Only K2 and K5 are black **and** size 7.",
+  },
+  "f3-4.1.8-q17": {
+    prompt: "What are logical operators such as `OR` and `AND` used for in the `WHERE` clause?",
+    options: { a: "To sort records in ascending or descending order", b: "To choose the attributes to be shown", c: "To combine two or more criteria", d: "To name the table to be accessed" },
+    explanation: "Logical operators combine several criteria into one boolean expression that is TRUE or FALSE for each record.",
+  },
+  "f3-4.1.8-q18": {
+    prompt: "For one record, criterion P is TRUE and criterion Q is FALSE. What is the boolean value of `P OR Q`? Type BENAR or PALSU.",
+    accept: ["TRUE"],
+    explanation: "`OR` gives TRUE if either criterion is true. The result is FALSE only when both P and Q are FALSE.",
+  },
+  "f3-4.1.8-q19": {
+    prompt: "A hotel manager wants a list of rooms whose type is `DELUXE` **or** that are on floor 5. Which clause is correct?",
+    explanation: "Each criterion is written in full (attribute = value) and joined with `OR` in the `WHERE` clause. `AND` would only give deluxe rooms that are on floor 5.",
+  },
+  "f3-4.1.8-q20": {
+    prompt: "A coach wants pupils who are **both**: male and older than 15. Fill in the missing operator.",
+    explanation: "Both criteria must be met together, so use `AND`. With `OR`, a 16-year-old girl would be chosen too.",
+  },
   "f3-4.1.9-q01": {
     prompt: "Referring to Figure 4.40 in the textbook, arrange the steps for generating a report using the **Report Wizard** in Microsoft Access.",
     steps: { s1: "On the menu bar, click the Create tab and choose Report Wizard", s2: "Choose the source query or table and click >> to select fields into Selected Fields", s3: "Determine the grouping level/order of the fields and choose the sort field (Ascending or Descending)", s4: "Choose the layout (Stepped/Block/Outline) and the page orientation (Portrait/Landscape)", s5: "Enter the report title and click Finish" },
@@ -1967,6 +3213,36 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "A Form is for entering and updating data; a Report is for presentation and printing", b: "A Form is for presentation and printing; a Report is for entering and updating data", c: "A Form is for filtering records with SQL; a Report is for storing data permanently", d: "Forms and Reports are both used for entering and updating data" },
     explanation: "A Form makes it easier for users to input/edit records, while a Report formats the results of data/queries for neat display and printing.",
   },
+  "f3-4.1.9-q11": {
+    prompt: "According to the textbook (page 162), in Report Wizard, after the fields are chosen, the `>` and `<` icons can be clicked. What do these icons set?",
+    options: { a: "The arrangement of the fields shown in the report", b: "The ascending or descending order of the records", c: "The report orientation, upright or sideways", d: "The name of the report to be saved in the database" },
+    explanation: "The `>` and `<` icons set how the fields are arranged in the report. Records are sorted with Ascending or Descending in the next step. Note: on the real Access screen, these icons also set the grouping levels.",
+  },
+  "f3-4.1.9-q12": {
+    prompt: "A teacher wants the marks report to start with the **highest** mark. What should be done at the sorting step of Report Wizard?",
+    options: { a: "Choose the field `Markah`, then click Ascending", b: "Choose the field `Nama`, then click Descending", c: "Choose the Block layout, then click Ascending", d: "Choose the field `Markah`, then click Descending" },
+    explanation: "Descending sorts from large values to small. The sort field must be `Markah` because the report is ordered by marks.",
+  },
+  "f3-4.1.9-q13": {
+    prompt: "Kumar's report has many columns and does not fit an upright page. At which step of Report Wizard can Kumar set the report format so that the page is sideways?",
+    options: { a: "When choosing the report's sort field", b: "When choosing Layout and Orientation", c: "When choosing the source table or query", d: "When typing the report name and clicking Finish" },
+    explanation: "The report format is set at the Layout and Orientation step. Orientation decides whether the page is upright or sideways.",
+  },
+  "f3-4.1.9-q14": {
+    prompt: "Jason wants a report `JUALAN MEI` sorted by date. Put Jason's steps in **Report Wizard** in order.",
+    steps: { s1: "Choose the query `JUALAN` as the source of the report", s2: "Click `>>` to choose all the fields, then Next", s3: "Choose the field `Tarikh` and click Ascending to sort", s4: "Choose the report's Layout and Orientation", s5: "Enter the name `JUALAN MEI` and click Finish" },
+    explanation: "The order is data source, fields, sorting, format, then the report name. A sort field can only be chosen after the report's fields are chosen.",
+  },
+  "f3-4.1.9-q15": {
+    prompt: "A report must show customer names from the table `PELANGGAN` and the amount paid from the table `PESANAN`. What must be done **first**?",
+    options: { a: "Delete the table `PESANAN` so that one source table is left", b: "Build an empty form for every field in the report", c: "Change the primary key of `PELANGGAN` to the amount paid", d: "Make a query that gets the data from both tables" },
+    explanation: "When the information comes from several tables, make a query first. The report is then generated from that query.",
+  },
+  "f3-4.1.9-q16": {
+    prompt: "A shop manager wants the stock list **printed** in an attractive format for a meeting. Which database object suits this best?",
+    options: { a: "Form", b: "Report", c: "Table", d: "Relationships" },
+    explanation: "A report sets the data in an attractive and informative format for printing and screen display. A form is better for entering data.",
+  },
   "f3-4.2-b01": {
     prompt: "Classify each of the following calls or definitions as a Built-in Function, User-defined Function or Procedure.",
     cards: { c1: "`sum(markah)` and `round(purata, 2)` from the Python library", c3: "`def papar_menu(): print(\"1. Tambah  2. Keluar\")` (no return)", c4: "`abs(peratus)` and `min(senarai_masa)`" },
@@ -2015,6 +3291,39 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In `def semak(n):`, if `n` is an even number the function returns `\"Genap\"`, but for an odd number it returns `None`. What is the cause?",
     options: { a: "There is no `return` for the odd case, so Python returns the default value `None`.", b: "The modulus operator `%` cannot be used inside the body of a function.", c: "The string `\"Genap\"` cannot be returned by a `return` statement in Python.", d: "The parameter `n` must be named `nombor` so that the `if` condition can be evaluated." },
     explanation: "When `n` is odd (`n % 2 == 0` is `False`), execution reaches the end of the function without meeting any `return`, so Python implicitly returns `None`. It is fixed by adding the branch `else: return \"Ganjil\"`.",
+  },
+  "f3-4.2-b12": {
+    prompt: "Classify each situation under the correct type of error.",
+    buckets: { s: "Syntax error", m: "Runtime error", l: "Logic error" },
+    cards: { c1: "The `:` is missing at the end of the line `def kira(x)`", c2: "A line is written `print \"Hai\"` without brackets", c3: "The program stops while trying to divide by zero", c4: "The program runs, then stops suddenly because of a certain input", c5: "The average is worked out with the wrong divisor but there is no error message", c6: "`semak()` shows `Salah` for a correct answer until the program ends" },
+    explanation: "A syntax error breaks the rules of the language. A runtime error stops the program while it is running. A logic error does not stop the program, but the output is wrong.",
+  },
+  "f3-4.2-b13": {
+    prompt: "Match each phase of program development with its activity.",
+    pairs: { p1: { left: "Problem Analysis", right: "Identify the input, process and output" }, p2: { left: "Program Design", right: "Sketch the flowchart and the user interface" }, p3: { left: "Coding", right: "Write instructions that follow the language's syntax" }, p4: { left: "Testing and Debugging", right: "Trace and fix errors" } },
+    explanation: "Analysis understands the problem, design plans the solution, coding writes the program, and testing makes sure the program is free of errors.",
+  },
+  "f3-4.2-b14": {
+    prompt: "The function `kira_luas` has been tested and is free of errors, but this program causes a `NameError`. Click the line that must be fixed.",
+    explanation: "In the main program there is no variable called `l`; that name is a parameter of the function. The correct arguments are `kira_luas(panjang, lebar)`.",
+  },
+  "f3-4.2-b15": {
+    prompt: "The function below works out a parking charge. Type the output of this program.",
+    explanation: "`kira_caj(5)` returns 3 + (5 - 2) * 2 = 9. `kira_caj(1)` returns 3 because 1 <= 2. The total is 9 + 3 = 12.",
+  },
+  "f3-4.2-b16": {
+    prompt: "Choose **all** the correct statements about built-in functions and user-defined functions.",
+    options: { a: "A built-in function's name can be changed as the programmer likes", b: "The source code of a user-defined function can be seen and changed", c: "Both have a name and a function body", d: "A user-defined function can be named `if` or `def`", e: "Built-in functions already exist in the programming language's library" },
+    explanation: "Built-in functions are ready-made and their names cannot be changed. User-defined functions are written by you, so the code can be changed, but the name must not clash with a keyword.",
+  },
+  "f3-4.2-b17": {
+    prompt: "Order the lines so that the program prints the cubes of 1, 2 and 3. Define the function first.",
+    explanation: "The function is defined at the start of the program and `hasil` is worked out before it is returned. The `for` loop then calls the function for each number.",
+  },
+  "f3-4.2-b18": {
+    prompt: "A bookshop program has two subtasks: (i) work out the total payment to be used in the discount calculation, (ii) show the receipt on the screen. Which choice of sub-programs suits best?",
+    options: { d: "(i) parameter, (ii) argument" },
+    explanation: "The total payment must be returned for the next calculation, so use a function. Showing a receipt returns no value, so a procedure suits better.",
   },
   "f3-4.2.1-q01": {
     prompt: "Classify each of the following subprogram characteristics as either Function or Procedure according to the KSSM programming concept.",
@@ -2070,6 +3379,36 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "To make the structure of the instruction code neater, more organised and modular.", b: "To allow the same subprogram to be reused again and again without rewriting the code.", c: "To make debugging and maintaining the program easier.", d: "To prevent the programmer from using selection and repetition control structures." },
     explanation: "Functions and procedures can combine sequence, selection and repetition structures inside them; their purpose is modularity, code reuse and ease of maintenance.",
   },
+  "f3-4.2.1-q11": {
+    prompt: "The problem of building a canteen system is split into sub-problems: take orders, work out payment and print the receipt. What is this process called and what is its purpose?",
+    options: { a: "Decomposition, so that the problem is easier to solve", b: "Documentation, so that the problem is fully recorded", c: "Debugging, so that errors in the code can be traced", d: "Coding, so that the problem is written in Python" },
+    explanation: "Decomposition splits a big problem into several sub-problems. Each one looks less complicated and its algorithm is easier to produce.",
+  },
+  "f3-4.2.1-q12": {
+    prompt: "During the coding phase, what are the algorithms for the **main task** and the **small tasks** translated into?",
+    options: { a: "Main task: main program; small tasks: function or procedure", b: "Main task: function or procedure; small tasks: main program", c: "Main task: parameters and arguments; small tasks: main program", d: "Main task: built-in function; small tasks: flowcharts of subtasks" },
+    explanation: "The main task becomes the main program. Each small task becomes a sub-program (function or procedure) that the main program calls.",
+  },
+  "f3-4.2.1-q13": {
+    prompt: "Sort these features of Python sub-programs into **Function only**, **Procedure only** or **Both**.",
+    buckets: { f: "Function only", p: "Procedure only", k: "Both" },
+    cards: { c1: "Returns one or several values to the caller", c2: "The result it works out can be kept in a variable", c3: "Returns only the default value `None`", c4: "Has its own explicit name", c5: "Carries out instructions for one specific task", c6: "Can be used again and again in other programs" },
+    explanation: "Both sub-programs have their own name, carry out one specific task and can be reused. The difference is that a function returns values while a procedure returns only `None`.",
+  },
+  "f3-4.2.1-q14": {
+    prompt: "The procedure `menu()` shows a list of choices without receiving any argument. Is this allowed?",
+    options: { a: "No, a procedure must receive one argument or more", b: "No, a list of choices can only be shown by a function", c: "Yes, a procedure need not receive arguments", d: "Yes, but `menu()` must return the list of choices" },
+    explanation: "A procedure does not have to receive input (arguments). `menu()` can carry out its task directly, which is to show the list of choices.",
+  },
+  "f3-4.2.1-q15": {
+    prompt: "In a game, the player's profile window is shown each time the profile button is clicked. Why does a **procedure** suit this button?",
+    options: { a: "The task returns a new profile to the caller", b: "The task repeats but does not return a value", c: "The task can be carried out only once", d: "The task works out the player's balance after a purchase" },
+    explanation: "A procedure suits a task that is carried out again and again without returning a value, such as showing a profile window.",
+  },
+  "f3-4.2.1-q16": {
+    prompt: "When the function below is called, which value does the parameter `l` receive?",
+    explanation: "The arguments `5, 2, 3` are sent to the parameters `p, l, t` by position. So `p` receives 5, `l` receives 2 and `t` receives 3.",
+  },
   "f3-4.2.2-q01": {
     prompt: "Trace the Python code below (based on Example 4.8 in the textbook) and state the output displayed.",
     explanation: "The built-in function `sum()` adds up all the elements in the list: 87 + 70 + 80 + 78 = 315.",
@@ -2121,6 +3460,40 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Because the special calculation of the quantity of each type of cake × its unit price is not available as a built-in function.", b: "Because the built-in function `sum()` is not allowed to be used together with the function `print()` in the same program.", c: "Because Python forbids a list of cake prices from being used in the main program.", d: "Because a user-defined function does not need the keyword `return` to return the total price." },
     explanation: "`sum()` only adds up existing values, whereas the shop needs to multiply the quantity of each type of cake by its unit price. A special calculation like this is not available as a built-in function, so the programmer writes their own user-defined function.",
   },
+  "f3-4.2.2-q13": {
+    prompt: "Aiman writes `print(max(6, 9))` without any `import` line, and his program runs correctly. Why?",
+    options: { a: "`max` was written by Aiman himself in the program", b: "Some built-in functions can be used directly", c: "Python has no library files for any function", d: "No function, including `random`, ever needs `import`" },
+    explanation: "Python has a group of built-in functions such as `print()` and `max()` that can be used directly. Functions in other libraries, such as `random`, must be named first at the top of the program.",
+  },
+  "f3-4.2.2-q14": {
+    prompt: "Which name suits best to replace `xyz` for the user-defined function below?",
+    explanation: "A user-defined function needs a descriptive name that reflects its task. This function turns metres into centimetres, so `tukar_ke_cm` is the clearest.",
+  },
+  "f3-4.2.2-q15": {
+    prompt: "Which name **cannot** be given to a user-defined function in Python?",
+    explanation: "The name of a user-defined function must not clash with the keywords of the language. `while` is Python's keyword for a loop.",
+  },
+  "f3-4.2.2-q16": {
+    prompt: "Lina wants to change the **source code** of one of the functions in the program below. Which function can she change?",
+    explanation: "`kira_gaji` is a user-defined function, so its source code can be seen and changed. `sum`, `round` and `print` are built-in functions whose source code cannot be seen.",
+  },
+  "f3-4.2.2-q17": {
+    prompt: "Compare a built-in function with a user-defined function. What do they have **in common**?",
+    options: { a: "Written by the programmer for a special task", b: "Comes together with the programming language", c: "Has a name, a function body and a return statement", d: "Its source code can be seen and modified" },
+    explanation: "Both types of function have a name (header), a function body (instructions) and a return statement. What differs is who wrote them and whether the source code can be seen.",
+  },
+  "f3-4.2.2-q18": {
+    prompt: "State the output of the code segment below.",
+    explanation: "`sum(masa)` is 12 + 9 + 15 + 11 = 47 and `max(masa)` is 15. So 47 - 15 = 32.",
+  },
+  "f3-4.2.2-q19": {
+    prompt: "The user-defined function below works out a taxi fare. What output is shown?",
+    explanation: "The argument 6 is received by the parameter `km`. The function works out 3 + 6 * 2 = 3 + 12 = 15 and returns it to `print()`.",
+  },
+  "f3-4.2.2-q20": {
+    prompt: "The code below finds the contestant with the highest mark. What is its output?",
+    explanation: "`max(markah)` returns 91 and `markah.index(91)` returns index 1. Indexes start from 0, so `nama[1]` is `Mei`.",
+  },
   "f3-4.2.3-q01": {
     prompt: "Fill in the Python keyword used to start the definition of a `function` or `procedure`.",
     explanation: "In Python, both functions and procedures are defined using the lowercase keyword `def`.",
@@ -2167,6 +3540,38 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Arrange the following lines of code to write a *procedure* for a verse of the song *Chan Mali Chan* and call it twice so that the program displays the output below (the `kambing` (goat) verse first, followed by the `itik` (duck) verse).",
     explanation: "The procedure `korus(haiwan)` is defined first with two indented `print` lines following the output order of each verse, then called with the argument `\"kambing\"` first and `\"itik\"` after that so that the verses are displayed in the required order.",
   },
+  "f3-4.2.3-q12": {
+    prompt: "Which pair of **function name** and **task** follows good naming practice?",
+    options: { a: "`cetak_resit`: works out the user's age", b: "`semak_umur`: adds up the prices of goods", c: "`abc`: turns a temperature into Fahrenheit", d: "`kira_purata`: works out the average mark" },
+    explanation: "A function's name should reflect the special task it does. Only `kira_purata` tells what it really does.",
+  },
+  "f3-4.2.3-q13": {
+    prompt: "The procedure `garis` has no parameter at all. Write the complete **first line** of its definition.",
+    explanation: "A definition starts with `def`, followed by the procedure's name and brackets. With no parameter the brackets are left empty, and the line ends with a colon.",
+  },
+  "f3-4.2.3-q14": {
+    prompt: "Line 5 calls `tajuk()`. After the procedure **has finished**, which line is carried out next?",
+    options: { a: "Line 1", b: "Line 6", c: "Line 4", d: "Line 5" },
+    explanation: "Once a procedure has finished, the program goes on at the line after the call. The call is on line 5, so line 6 is carried out next.",
+  },
+  "f3-4.2.3-q15": {
+    prompt: "Order these lines so that the function `kira_bayaran` is defined first and then called for 3 tickets at RM4 each.",
+    explanation: "The function is defined at the start of the program. `jumlah` must be worked out before it is returned, and the returned value is kept in `bayaran` before it is printed.",
+  },
+  "f3-4.2.3-q16": {
+    prompt: "The function below returns **two values**. What is the output of this code?",
+    explanation: "`julat(8, 3, 11)` returns 3 and 11 in that order. So `kecil` is 3, `besar` is 11, and 11 - 3 = 8.",
+  },
+  "f3-4.2.3-q17": {
+    prompt: "The function below cannot be run. What must be fixed?",
+    options: { a: "The `:` on line 1 must be removed from the definition", b: "The parameter `tahun` on line 1 must be put in quotation marks", c: "The keyword `def` must be put on line 3 together with `return`", d: "Lines 2 and 3 must be indented from the left margin" },
+    explanation: "The function body starts on the line after the function name and must be indented from the left margin. Without the indent, Python cannot tell which lines form the body.",
+  },
+  "f3-4.2.3-q18": {
+    prompt: "Cikgu Tan must print the same certificate for 30 pupils; only the name differs. Why is the procedure `cetak_sijil(nama)` better than typing the certificate code 30 times?",
+    options: { a: "The procedure returns the pupil's name to the caller", b: "Typing time is saved and there are fewer errors", c: "Python allows `print` to be written only once", d: "The procedure need not be called for each pupil" },
+    explanation: "The certificate code is written only once, then the procedure is called with a different name as the argument. This saves typing time, cuts errors and keeps the code neat.",
+  },
   "f3-4.2.4-q01": {
     prompt: "Arrange the lines of code to form the *function* `dptPilihanPengguna()` in *Kalkulator Bermenu_2.py* (Example 4.13 in the textbook), which validates an input of 1 to 5.",
     explanation: "The variable `noPilihan` is set to 0 so that the `while` loop asks for input until the user enters a valid number 1..5, then `return noPilihan` returns it.",
@@ -2210,6 +3615,39 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.2.4-q10": {
     prompt: "Trace the complete code below and determine the output displayed.",
     explanation: "`ganda(4)` returns 8 and `ganda(3)` returns 6; `hasil = 8 + 6 = 14`. The procedure `papar(\"Jumlah:\", 14)` prints `Jumlah: 14`.",
+  },
+  "f3-4.2.4-q11": {
+    prompt: "Put the **five phases of program development** in the correct order.",
+    steps: { s1: "Problem Analysis", s2: "Program Design", s3: "Coding", s4: "Testing and Debugging", s5: "Documentation" },
+    explanation: "The problem is analysed first, then the solution is designed and coded. After the program is tested and fixed, the documentation is completed.",
+  },
+  "f3-4.2.4-q12": {
+    prompt: "Zikri wants to build a zoo ticket price program. He writes: the input is age, the process is deciding the price, the output is the ticket price. Which phase is Zikri in?",
+    options: { a: "Coding", b: "Documentation", c: "Problem Analysis", d: "Testing and Debugging" },
+    explanation: "In the problem analysis phase, we identify the problem and its input, process and output before designing a solution.",
+  },
+  "f3-4.2.4-q13": {
+    prompt: "Which group is doing activities of the **program design phase**?",
+    options: { a: "Group A: writing pseudocode and drawing a flowchart", b: "Group B: identifying the input, process and output of the problem", c: "Group C: writing functions and procedures in Python", d: "Group D: tracing and fixing errors in a function" },
+    explanation: "The design phase covers the algorithm, pseudocode, flowchart and user interface. B is problem analysis, C is coding, and D is testing and debugging.",
+  },
+  "f3-4.2.4-q14": {
+    prompt: "In the pseudocode below, the steps that ask for two numbers are written again for each operation. Which improvement makes it more compact and **modular**?",
+    options: { a: "Separate those steps into one sub-pseudocode", b: "Delete those steps from both operations", c: "Move those steps to the end of the pseudocode after Tamat", d: "Copy those steps once more for each new operation" },
+    explanation: "The repeated set of statements is separated into one sub-pseudocode, for example `dptDuaNombor`, and called when needed. The pseudocode becomes better organised, compact, neat and modular.",
+  },
+  "f3-4.2.4-q15": {
+    prompt: "Lina's program design is ready. What must she identify during the **coding phase**?",
+    options: { a: "The problem that the program is to solve", b: "The shape of the flowchart and the user interface", c: "The correct syntax and the input data type", d: "The sub-problems that come from decomposition" },
+    explanation: "In the coding phase we identify the syntax for functions, procedures, input, process and output, and the input data type. The other choices belong to the analysis or design phase.",
+  },
+  "f3-4.2.4-q16": {
+    prompt: "What is the output when the procedure below is called?",
+    explanation: "The first argument is 3, so `jenisOperator == 3` is true and `a * b` is printed: 6 * 4 = 24.",
+  },
+  "f3-4.2.4-q17": {
+    prompt: "Order this program: define the **function** `dptUmur` first, then the **procedure** `cetakUmur`, and finally the main program that calls both.",
+    explanation: "`dptUmur` returns a value, so it is a function. `cetakUmur` only shows information, so it is a procedure. `nilai` must be obtained before it is sent to `cetakUmur`.",
   },
   "f3-4.2.5-q01": {
     prompt: "Based on Example 4.16 in the textbook (calculating the volume of a pyramid), click the line that triggers a `NameError` when this function is tested.",
@@ -2258,6 +3696,58 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "After the error in Example 4.16 is fixed to become the code below, what output is printed?",
     explanation: "`(1/3) * (6 * 6) * 5 = (1/3) * 36 * 5 = 12 * 5 = 60.0`.",
   },
+  "f3-4.2.5-q12": {
+    prompt: "What are the terms for a **programming error** and for the **process of tracing** such errors?",
+    options: { a: "Error: debugging; tracing errors: bug", b: "Error: bug; tracing errors: coding", c: "Error: syntax; tracing errors: documentation", d: "Error: bug; tracing errors: debugging" },
+    explanation: "A programming error is called a bug. The process of tracing errors is called debugging.",
+  },
+  "f3-4.2.5-q13": {
+    prompt: "Hafiz has finished writing his ticket sales program. Why must he still test it and fix errors?",
+    options: { a: "A tested program no longer needs input", b: "A good program must be free of errors", c: "Testing replaces the problem analysis phase", d: "Python only runs programs that have documentation" },
+    explanation: "Testing and fixing errors is an important phase of program development because a good program must be free of errors.",
+  },
+  "f3-4.2.5-q14": {
+    prompt: "What are the **three categories** of programming errors?",
+    options: { a: "Syntax error, parameter error and argument error", b: "Input error, process error and data output error", c: "Logic error, flowchart error and pseudocode error", d: "Syntax error, runtime error and logic error" },
+    explanation: "Errors are divided into syntax errors, runtime errors and logic errors.",
+  },
+  "f3-4.2.5-q15": {
+    prompt: "Like the Malay language, a programming language has **grammar, laws and rules** that control how it is used. What is the term for this set of rules?",
+    options: { a: "Syntax", b: "Algorithm", c: "Argument", d: "Pseudocode" },
+    explanation: "Syntax is the grammar, laws and rules of a programming language. Code that breaks them causes a syntax error.",
+  },
+  "f3-4.2.5-q16": {
+    prompt: "Click the line that contains a **syntax error** in this receipt program.",
+    explanation: "The data printed by `print` must be inside brackets: `print(\"Jumlah: RM\", jumlah)`. Without the brackets, the line breaks Python's rules.",
+  },
+  "f3-4.2.5-q17": {
+    prompt: "What happens when the Python interpreter meets a line of code with a **syntax error**?",
+    options: { a: "The line is skipped and the next line is carried out", b: "The line is fixed automatically without any error message", c: "The program stops and an error message is shown", d: "The program runs to the end but gives wrong output" },
+    explanation: "The interpreter does not understand a line that breaks the syntax. The program stops and the error message points to the problem line. Wrong output without stopping is a sign of a logic error.",
+  },
+  "f3-4.2.5-q18": {
+    prompt: "Two pupils test the function `tiga_kali` in different ways. What is the output of each way?",
+    options: { a: "Way A prints 15; Way B prints `None`", b: "Way A prints `h`; Way B prints 15", c: "Both ways print 15", d: "Both ways print only 5" },
+    explanation: "Way A keeps the returned value in `h` before printing it. Way B prints the returned value directly. Both test the same function and give 15.",
+  },
+  "f3-4.2.5-q19": {
+    prompt: "Devi's program contains the function `kira_luas`, which has an error. Which checking order is **systematic**?",
+    options: { a: "Test the function → fix its error → test the main program → test the function call", b: "Test the main program → test the function call → test the function → fix its error", c: "Fix its error → test the function call → test the function → test the main program", d: "Test the function call → test the function → test the main program → fix its error" },
+    explanation: "The function is tested and fixed first until it is free of errors. Only then is the main program tested, and last the statement that calls the function.",
+  },
+  "f3-4.2.5-q20": {
+    prompt: "The syntax of Kavita's program is correct and the program starts running. When the user enters `0`, the program **stops suddenly** with an error message. What type of error is this?",
+    options: { a: "Syntax error", b: "Logic error", c: "Documentation error", d: "Runtime error" },
+    explanation: "A runtime error appears while the program is running and stops it suddenly. A syntax error is found at a wrongly written line, and a logic error does not stop the program.",
+  },
+  "f3-4.2.5-q21": {
+    prompt: "A customer pays RM50 for goods worth RM35. The program shows `Baki: RM 85` with no error message, but the real change is RM15. Click the line with the **logic error**.",
+    explanation: "Change is the payment minus the price, so the line should be `baki = bayar - harga`. Logic errors are hard to spot because the program still runs with no error message.",
+  },
+  "f3-4.2.5-q22": {
+    prompt: "The secret code is the integer `7`. Even when the user types `7`, the program still shows `Salah`. Click the line that must be changed so that the input is compared as an **integer**.",
+    explanation: "`input()` gives data of type `str`, so `\"7\" == 7` is false. Change the line to `teka = int(input(\"Teka nombor: \"))`.",
+  },
   "f3-4.2.6-q01": {
     prompt: "Based on Example 4.19 in the textbook (*Peratus Keuntungan dan Kerugian Tarmini*, Tarmini's Percentage of Profit and Loss), complete the line `harga = ...` in the function `inputPengguna` so that the price input is returned as a decimal number.",
     explanation: "The price of goods in Ringgit Malaysia involves sen (decimal points), so `float(input())` is used to convert the input string into a decimal number.",
@@ -2303,5 +3793,48 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.2.6-q11": {
     prompt: "Arrange the main program of *Peratus Keuntungan dan Kerugian* (Percentage of Profit and Loss) so that it calls `inputPengguna` twice and makes the decision correctly.",
     explanation: "The main program gets `h1` and `h2` through the function `inputPengguna()` (the order of these two input lines can be swapped because each prompt names its price), checks the case `h1 == h2`, and if they are different calls the procedure `kiraPeratus(h1, h2)`.",
+  },
+  "f3-4.2.6-q12": {
+    prompt: "Encik Ismail maintains a program written by someone else. What is the advantage if the program is organised in a systematic, logical and **modular** way?",
+    options: { a: "The program need not be tested after it is changed", b: "The task of each module is easy to identify", c: "All errors in the program are fixed automatically", d: "Functions can be used without being defined first" },
+    explanation: "A systematic, logical and modular structure makes it easy for programmers and maintainers to identify the task of each structure or module.",
+  },
+  "f3-4.2.6-q13": {
+    prompt: "Siva splits the water bill problem into three small parts: get the meter reading, work out the payment, and show the bill. Which technique and phase are involved?",
+    options: { a: "Decomposition technique, testing and debugging phase", b: "Pattern recognition technique, documentation phase", c: "Pattern recognition technique, problem analysis phase", d: "Decomposition technique, problem analysis phase" },
+    explanation: "In the problem analysis phase, the decomposition technique splits a problem into small parts such as input, process and output that are easier to manage.",
+  },
+  "f3-4.2.6-q14": {
+    prompt: "During the design phase, Tarmini looks for a **pattern** in the two formulas below. Which pattern is correct?",
+    options: { a: "Both formulas divide the price difference by the selling price", b: "Both formulas need the cost price and the selling price", c: "The profit formula needs one input, the loss formula two inputs", d: "The loss formula need not be multiplied by 100" },
+    explanation: "Both calculations use the same inputs (cost price and selling price) and divide by the cost price. This pattern lets one procedure do both.",
+  },
+  "f3-4.2.6-q15": {
+    prompt: "Mei Hua wants to build a program that works out the attendance percentage. Put her work in order from start to end.",
+    steps: { s1: "Split the problem into input, process and output parts", s2: "Prepare an algorithm that solves the problem", s3: "Translate the algorithm into pseudocode or a flowchart", s4: "Code the functions and procedures, then test until free of errors", s5: "Code the main program that calls those sub-programs", s6: "Test the complete program with several sets of data" },
+    explanation: "The algorithm is prepared after the analysis, then translated into pseudocode or a flowchart. During coding, sub-programs are built and tested before the main program.",
+  },
+  "f3-4.2.6-q16": {
+    prompt: "In a bus booking program, which process should become a **function** or **procedure** so that the solution is simpler and more modular?",
+    options: { a: "Showing a welcome message at the start of the program, done once", b: "Giving `jumlah` the starting value 0, done once", c: "Asking for and checking a seat number, done 8 times", d: "Showing a thank-you message before the end, done once" },
+    explanation: "A repeated process should become a function or procedure so that its code is written only once and called when needed.",
+  },
+  "f3-4.2.6-q17": {
+    prompt: "You are about to code the function `kira_diskaun(harga)`. What should be decided **before** coding it?",
+    options: { a: "The function's input data type, process and output", b: "The complete, error-free code of the main program", c: "The error message that the interpreter will show", d: "The built-in function whose name will be changed" },
+    explanation: "First decide the input data type received by the parameter, the process and the output. For example, `harga` is a float, the process works out the discount, and the output is the discount value.",
+  },
+  "f3-4.2.6-q18": {
+    prompt: "Which set of test data makes the testing of the procedure below **the most complete**?",
+    options: { a: "5, 0 and -4", b: "5, 9 and 12", c: "0, 0 and 0", d: "-4, -8 and -9" },
+    explanation: "A procedure must be tested with a variety of situations. The set `5, 0, -4` tests all three branches: above, at and below freezing. The other sets test only one branch.",
+  },
+  "f3-4.2.6-q19": {
+    prompt: "The program below works out the total ticket price for a family. What is its output?",
+    explanation: "Ages 8 and 12 are below 13, so RM5 each. Ages 40 and 35 are RM10 each. Total: 5 + 10 + 5 + 10 = 30.",
+  },
+  "f3-4.2.6-q20": {
+    prompt: "Complete the keyword so that this discount program **can be used again and again** as long as the user types `Y`.",
+    explanation: "The whole code is put in a `while` loop so that the program can be used again and again without being started again. With `if`, the code would run only once.",
   },
 };

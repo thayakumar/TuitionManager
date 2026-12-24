@@ -1163,11 +1163,9 @@ test("theory crosswords: valid terms, solvable grids, and a boss that repeats ev
       const leaves = levels.filter((c) => !c.boss);
       const terms = f.crosswordTerms[form];
       assert.deepEqual(f.validator.validateCrosswordTerms(terms, new Set(leaves.map((c) => c.code))), []);
-      if (Object.keys(terms).length) {
-        for (const leaf of leaves) assert(leaf.crossword?.words.length >= 4, `Form ${form} ${leaf.code} needs a crossword`);
-      }
+      for (const leaf of leaves) assert(leaf.crossword?.words.length >= 4, `Form ${form} ${leaf.code} needs a crossword`);
       for (const cp of levels) {
-        if (!cp.crossword) continue;
+        assert(cp.crossword, `${cp.id} needs a crossword`);
         grids++;
         if (cp.boss) {
           const section = f.crossword.sectionOf(cp.code);
@@ -1199,7 +1197,23 @@ test("theory crosswords: valid terms, solvable grids, and a boss that repeats ev
         }
       }
     }
-    assert(grids > 0);
+    assert.equal(grids, 247, "every level of every form closes with a crossword");
+  } finally {
+    f.close();
+  }
+});
+
+test("every level holds two full rounds, so a retry can always bring new questions", () => {
+  const f = fixture();
+  try {
+    const short = [1, 2, 3, 4, 5].flatMap((form) =>
+      f.curriculumMod
+        .curriculumFor(form)
+        .chapters.flatMap((c) => c.checkpoints)
+        .filter((cp) => cp.items.length < 2 * cp.draw)
+        .map((cp) => `${cp.id}: ${cp.items.length} questions, a round draws ${cp.draw}`),
+    );
+    assert.deepEqual(short, []);
   } finally {
     f.close();
   }
