@@ -255,6 +255,14 @@ function locateCheckpoints(cur, pages, offset) {
       last = start;
       starts.push({ cp, start, source });
     });
+    // A section opens before its first numbered heading: its first level starts where the section does.
+    starts.forEach((s, i) => {
+      const section = (code) => code.split(".").slice(0, 2).join(".");
+      const opens = secStart(s.cp.code);
+      const before = starts[i - 1];
+      if (before && section(before.cp.code) === section(s.cp.code)) return;
+      if (opens && opens < s.start && opens >= (before?.start ?? 0)) s.start = opens;
+    });
     chapterStarts.push({ ch, starts });
   }
   chapterStarts.forEach(({ ch, starts }, ci) => {
