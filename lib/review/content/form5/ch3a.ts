@@ -499,7 +499,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f5-3a-queue-lifo",
         explanation:
-          "Dalam struktur giliran FIFO menggunakan `push()` dan `shift()`, data dimasukkan dari belakang satu persatu dan nilai terawal (`5`) dikeluarkan dari bahagian hadapan menggunakan `shift()`.",
+          "Dalam struktur giliran FIFO menggunakan `push()` dan `shift()`, data dimasukkan dari belakang satu per satu dan nilai terawal (`5`) dikeluarkan dari bahagian hadapan menggunakan `shift()`.",
       },
       {
         id: "f5-3.1.2-q06",
