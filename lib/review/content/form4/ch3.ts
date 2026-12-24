@@ -524,7 +524,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "p5", left: "Item bernilai positif dan negatif", right: "Memberi gambaran penerimaan produk yang seimbang" },
         ],
         explanation:
-          "Skala Likert mengukur tahap persetujuan secara berperingkat: skala 5 ialah Amat Setuju dan skala 4 ialah Setuju. Skor min sesuatu item ialah jumlah skor dibahagi bilangan responden, dan gabungan item positif serta negatif memberi gambaran yang seimbang. Pada borang, maksud setiap angka mesti dinyatakan dengan jelas; susunan yang lazim ialah 1 = Sangat Tidak Setuju, 2 = Tidak Setuju, 3 = Tidak Pasti, 4 = Setuju dan 5 = Amat Setuju.",
+          "Skala Likert mengukur tahap persetujuan secara berperingkat: skala 5 ialah Amat Setuju dan skala 4 ialah Setuju. Skor min sesuatu item ialah jumlah skor dibahagi bilangan responden, dan gabungan item positif serta negatif memberi gambaran yang seimbang. Buku teks (hlm. 322) menggunakan 3 = Tidak Setuju, 2 = Sangat Tidak Setuju dan 1 = Tidak Pasti. Borang lain boleh menggunakan susunan yang berbeza, jadi maksud setiap angka mesti dinyatakan dengan jelas.",
       },
       {
         id: "f4-3.1.2-q04",

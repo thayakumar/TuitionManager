@@ -976,7 +976,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         misconception: "mc-f4-1c-subprogram-param-order",
         explanation:
-          "Data input (`getNama()` dan `getMarkah()`) mesti diperoleh terlebih dahulu sebelum gred dapat diproses oleh `setGred()`, dan akhir sekali kesemua maklumat dipaparkan oleh `paparInfo()`. Kedua-dua prosedur input diletakkan dalam satu langkah kerana ia tidak bergantung antara satu sama lain.",
+          "Data input (`getNama()` dan `getMarkah()`) mesti diperoleh terlebih dahulu sebelum gred dapat diproses oleh `setGred()`, dan akhir sekali kesemua maklumat dipaparkan oleh `paparInfo()`. `getNama()` dipanggil sebelum `getMarkah()` kerana `getMarkah()` memaparkan nama murid semasa meminta markah.",
       },
       {
         id: "f4-1.6.4-q02",
@@ -1575,9 +1575,10 @@ export const checkpoints: Checkpoint[] = [
             text: "Ujian Penerimaan — dijalankan oleh pengguna sistem untuk memastikan kehendak pengguna dipenuhi",
           },
         ],
+        altOrders: [["s1", "s2", "s4", "s3"]],
         misconception: "mc-f4-1c-sdlc-testing-types",
         explanation:
-          "Pengujian berkembang daripada unit individu (Ujian Sendiri), keseluruhan sistem (Ujian Sistem), gabungan dengan sistem sedia ada (Ujian Integrasi), sehinggalah pengesahan oleh pengguna sebenar (Ujian Penerimaan). Dalam buku teks, Ujian Integrasi bermaksud menguji sistem baharu bersama sistem sedia ada, maka ia dijalankan selepas sistem baharu diuji secara keseluruhan.",
+          "Pengujian berkembang daripada unit individu (Ujian Sendiri), keseluruhan sistem (Ujian Sistem), gabungan dengan sistem sedia ada (Ujian Integrasi), sehinggalah pengesahan oleh pengguna sebenar (Ujian Penerimaan). Buku teks (hlm. 174) menyatakan Ujian Penerimaan dijalankan semasa Ujian Integrasi, maka mana-mana satu daripada dua ujian terakhir ini boleh disusun dahulu.",
       },
       {
         id: "f4-1.7.1-q05",
@@ -1899,18 +1900,18 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p2",
-            left: "Input kuantiti barang dan harga seunit",
+            left: "Input kuantiti (kg) dan harga sekilogram bagi satu barang",
             right: "Dimasukkan oleh pengguna menerusi dua komponen JTextField berasingan",
           },
           {
             id: "p3",
-            left: "Butang 'Hitung Jumlah'",
-            right: "Komponen JButton yang mendarab kuantiti dengan harga seunit apabila diklik",
+            left: "Butang 'JUMLAH'",
+            right: "Komponen JButton yang mendarab kuantiti dengan harga setiap barang lalu mencampurkan hasilnya",
           },
           {
             id: "p4",
-            left: "Butang 'Set Semula'",
-            right: "Komponen JButton yang mengosongkan semua ruang input dan paparan jumlah",
+            left: "Butang 'RESET'",
+            right: "Komponen JButton yang mengosongkan semua ruang input dan paparan harga",
           },
         ],
         explanation:
@@ -2113,12 +2114,12 @@ export const checkpoints: Checkpoint[] = [
           {
             id: "p1",
             left: "Ralat Sintaks",
-            right: "Penggunaan objek atau aksara yang tidak dikenali serta kesilapan ejaan nama pemboleh ubah",
+            right: "Penggunaan objek atau aksara yang tidak dikenali serta pengisytiharan jenis data",
           },
           {
             id: "p2",
             left: "Ralat Masa Larian",
-            right: "Pengisytiharan jenis data atau input tidak serasi yang menyebabkan program terhenti semasa dijalankan",
+            right: "Input bilangan jam atau kadar sejam yang menyebabkan program terhenti semasa dijalankan",
           },
           {
             id: "p3",

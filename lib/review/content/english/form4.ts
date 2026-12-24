@@ -1704,7 +1704,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.6.4-q01": {
     prompt: "Arrange the subprograms inside `main()` in the correct logical order to read a student's name and marks, determine the grade, and finally display the student's complete information.",
     steps: { s6: "} // end of main" },
-    explanation: "The input data (`getNama()` and `getMarkah()`) must be obtained first before the grade can be processed by `setGred()`, and lastly all the information is displayed by `paparInfo()`. The two input procedures are placed in one step because they do not depend on each other.",
+    explanation: "The input data (`getNama()` and `getMarkah()`) must be obtained first before the grade can be processed by `setGred()`, and lastly all the information is displayed by `paparInfo()`. `getNama()` is called before `getMarkah()` because `getMarkah()` displays the student's name when it asks for the marks.",
   },
   "f4-1.6.4-q02": {
     prompt: "Arrange the lines of code for the procedure `paparSenarai`, which receives an integer array as a parameter and prints all its elements using a `for` loop.",
@@ -1759,7 +1759,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.7-b03": {
     prompt: "Match each category of error or check in Table 1.23 (Staff Salary Calculation Checklist) with an example of its checklist item.",
-    pairs: { p1: { left: "Syntax Error", right: "Use of unrecognised objects or characters and spelling mistakes in variable names" }, p2: { left: "Run-time Error", right: "Incompatible data type declaration or input that causes the program to stop while running" }, p3: { left: "Logic Error", right: "Checking whether the staff salary output matches the actual calculation formula" }, p4: { left: "Test Script", right: "Written to automate the testing of system modules that needs to be repeated many times" } },
+    pairs: { p1: { left: "Syntax Error", right: "Use of unrecognised objects or characters and data type declarations" }, p2: { left: "Run-time Error", right: "Input for the number of hours or the hourly rate that causes the program to stop while running" }, p3: { left: "Logic Error", right: "Checking whether the staff salary output matches the actual calculation formula" }, p4: { left: "Test Script", right: "Written to automate the testing of system modules that needs to be repeated many times" } },
     explanation: "The checklist for the Testing and Debugging phase makes sure that the code is free from syntax errors, run-time errors and logic errors, whereas a test script automates repeated tests.",
   },
   "f4-1.7-b04": {
@@ -1819,7 +1819,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.7.1-q04": {
     prompt: "Based on the textbook's description of each type of testing, arrange the following four **types of testing** for software from testing the smallest unit to the final confirmation by the system users.",
     steps: { s1: "Self Test (Unit): makes sure that each unit in the system works", s2: "System Test: tests the system as a whole after the individual units have been tested", s3: "Integration Test: makes sure that the new system can work together with existing systems", s4: "Acceptance Test: carried out by the system users to make sure that user requirements are met" },
-    explanation: "Testing progresses from individual units (Self Test), to the whole system (System Test), to the combination with existing systems (Integration Test), and finally to confirmation by the real users (Acceptance Test). In the textbook, Integration Test means testing the new system together with existing systems, so it is carried out after the new system has been tested as a whole.",
+    explanation: "Testing progresses from individual units (Self Test), to the whole system (System Test), to the combination with existing systems (Integration Test), and finally to confirmation by the real users (Acceptance Test). The textbook (page 174) says the Acceptance Test is carried out during the Integration Test, so either of these last two tests can be placed first.",
   },
   "f4-1.7.1-q05": {
     prompt: "Arrange the steps for filling in an **IPO Analysis Chart** when analysing the staff salary calculation problem according to the solution method in Example 65 of the textbook.",
@@ -1873,7 +1873,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.7.2-q05": {
     prompt: "For the GUI application of the *Al Rahmat* grocery shop (Summative Exercise Question 5), which calculates the total price of goods, match each form element with the correct component or process.",
-    pairs: { p1: { left: "The shop title 'KEDAI RUNCIT AL RAHMAT'", right: "Displayed using a JLabel component at the top of the JFrame" }, p2: { left: "Input of the item quantity and price per unit", right: "Entered by the user through two separate JTextField components" }, p3: { left: "The 'Hitung Jumlah' (Calculate Total) button", right: "A JButton component that multiplies the quantity by the price per unit when clicked" }, p4: { left: "The 'Set Semula' (Reset) button", right: "A JButton component that clears all the input spaces and the total display" } },
+    pairs: { p1: { left: "The shop title 'KEDAI RUNCIT AL RAHMAT'", right: "Displayed using a JLabel component at the top of the JFrame" }, p2: { left: "Input of the quantity (kg) and price per kilogram for one item", right: "Entered by the user through two separate JTextField components" }, p3: { left: "The 'JUMLAH' (Total) button", right: "A JButton component that multiplies the quantity by the price of each item and adds up the results" }, p4: { left: "The 'RESET' button", right: "A JButton component that clears all the input spaces and the price display" } },
     explanation: "The GUI design separates the title/label display (`JLabel`), entry of changeable data (`JTextField`), and the trigger for calculating or resetting (`JButton`).",
   },
   "f4-1.7.2-q06": {
@@ -3109,7 +3109,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-3.1.2-q03": {
     prompt: "Match each element of a Likert Scale (1932) questionnaire with its meaning or role.",
     pairs: { p1: { left: "Scale 5", right: "Strongly Agree, which is the highest level of agreement" }, p2: { left: "Scale 4", right: "Agree" }, p3: { left: "Purpose of the Likert Scale", right: "Measures the user's level of agreement in graded steps" }, p4: { left: "Mean score for one item", right: "The total score of all respondents divided by the number of respondents" }, p5: { left: "Positive and negative items", right: "Give a balanced picture of product acceptance" } },
-    explanation: "The Likert Scale measures the level of agreement in graded steps: scale 5 is Strongly Agree and scale 4 is Agree. The mean score of an item is the total score divided by the number of respondents, and a combination of positive and negative items gives a balanced picture. On the form, the meaning of each number must be stated clearly; the usual arrangement is 1 = Strongly Disagree, 2 = Disagree, 3 = Not Sure, 4 = Agree and 5 = Strongly Agree.",
+    explanation: "The Likert Scale measures the level of agreement in graded steps: scale 5 is Strongly Agree and scale 4 is Agree. The mean score of an item is the total score divided by the number of respondents, and a combination of positive and negative items gives a balanced picture. The textbook (page 322) uses 3 = Disagree, 2 = Strongly Disagree and 1 = Not Sure. Other forms may use a different arrangement, so the meaning of each number must be stated clearly.",
   },
   "f4-3.1.2-q04": {
     prompt: "Match the items in the usability questionnaire form for a social network application (Table 3.1) with the basic principle being evaluated.",
