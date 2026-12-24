@@ -1824,9 +1824,8 @@ export async function getTeacherStudentReviewReport(
       severity: "focus",
       checkpointCode: blindSpotItems[0].checkpointCode,
       title: `${blindSpotItems.length} high-confidence error${blindSpotItems.length > 1 ? "s" : ""} ("I'm sure" + wrong)`,
-      detail: `Student answered confidently yet incorrectly on ${blindSpotItems
+      detail: `Student answered confidently yet incorrectly on ${[...new Set(blindSpotItems.map((i) => i.checkpointCode))]
         .slice(0, 3)
-        .map((i) => i.checkpointCode)
         .join(", ")} — a classic sign of an entrenched misconception rather than a slip.`,
       action: "Ask the student to predict & justify their answer out loud before showing why the rule differs.",
     });
