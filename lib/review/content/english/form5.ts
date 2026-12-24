@@ -2688,7 +2688,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Screen resolution refers to the number of horizontal × vertical pixels (for example a 19\" monitor `1440×900` and a 22\" one `1680×1050`); the higher the resolution, the more pixels and visual space can be displayed.",
   },
   "f5-3.3.1-q07": {
-    prompt: "An education portal wants to make sure its text content is friendly to people with visual disabilities (OKU). Based on the **Typography** principle (p. 281), which facility must the website's text design support?",
+    prompt: "An education portal wants to make sure its text content is friendly to people with visual disabilities (OKU). Based on the **Typography** principle (p. 279), which facility must the website's text design support?",
     options: { a: "Real text that is compatible with screen readers (*text-to-speech*) and *Braille Keyboards*.", b: "Converting all text paragraphs into graphic image files without a description attribute.", c: "Using light grey text on a white background so that users' eyes are not dazzled.", d: "Adding fast blinking animation to every main heading to attract attention." },
     explanation: "Well-structured HTML text allows assistive technologies for people with disabilities, such as *text-to-speech* and *Braille Keyboards*, to read web page content accurately.",
   },
@@ -2705,15 +2705,15 @@ export const english: Record<string, ItemEnglish> = {
   "f5-3.3.1-q10": {
     prompt: "What is the main purpose of using the techniques of *drop shadow*, white space (*white space*) and bold text (*bold*) on a web page?",
     options: { a: "To give **emphasis** so that users' attention is focused on the most important information.", b: "To save space so that more content can be fitted onto one web page.", c: "To decorate every part of the page equally so that no element stands out more than another.", d: "To speed up page loading time because bold text and shadows need less data." },
-    explanation: "In Figure 3.3.2, *drop shadow*, texture/lighting, white space and `bold`/`italic`/colour/`border` formatting are techniques under the **Emphasis of Information** principle.",
+    explanation: "According to the textbook (p. 277), *drop shadow*, texture/lighting, white space and `bold`/`italic`/colour/`border` formatting are techniques under the **Emphasis of Information** principle.",
   },
   "f5-3.3.2-q01": {
-    prompt: "Based on Figure 3.3.13 (p. 286), arrange the **four main processes** of designing a web application framework in the correct order.",
+    prompt: "Based on Figure 3.3.13 (p. 283), arrange the **four main processes** of designing a web application framework in the correct order.",
     steps: { s1: "Content / information structuring", s2: "Page structuring", s3: "Interface design (wireframe)", s4: "Navigation design" },
     explanation: "Application framework design starts with content/information structuring, followed by page structuring (site diagram), interface design (wireframe), and finally navigation design.",
   },
   "f5-3.3.2-q02": {
-    prompt: "Arrange the steps for carrying out the **Content / Information Structuring** phase (pp. 287–288) from start to finish.",
+    prompt: "Arrange the steps for carrying out the **Content / Information Structuring** phase (pp. 284–285) from start to finish.",
     steps: { s1: "Gathering input and target users' needs through interviews, questionnaires or surveys", s2: "Forming an inventory of the website's information and functions (for example the zoom in and shopping cart functions)", s3: "Classifying the information according to a suitable scheme (alphabetical, chronological, category, hierarchy, spatial or magnitude)" },
     explanation: "Developers gather user input first, list all the content/functions in an information inventory, then classify the information according to the scheme in Table 3.3.1.",
   },
@@ -2733,7 +2733,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "**Sequential** page structuring arranges pages in one chronological line or linear narrative from the first step to the last step.",
   },
   "f5-3.3.2-q06": {
-    prompt: "Based on Table 3.3.1 (p. 288), which information classification scheme is most suitable for arranging a directory of post office branches by state and district on a map of Malaysia?",
+    prompt: "Based on Table 3.3.1 (p. 285), which information classification scheme is most suitable for arranging a directory of post office branches by state and district on a map of Malaysia?",
     options: { a: "*Spatial* (Geographical) Classification", b: "Chronological Classification", c: "Order of Magnitude Classification", d: "Random Classification Without Categories" },
     explanation: "In Table 3.3.1, *spatial* or geographical classification arranges information based on physical location, space or region such as states and districts.",
   },
@@ -2749,8 +2749,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f5-3.3.2-q09": {
     prompt: "What is the difference in function between the navigation components **breadcrumbs** and **site map (sitemap)**?",
-    options: { a: "*Breadcrumbs* show the path to the current page, while a *sitemap* lists all the pages in the website.", b: "*Breadcrumbs* only work on a PHP server, while a *sitemap* only works in JavaScript.", c: "*Breadcrumbs* list all the pages in the website, while a *sitemap* shows the user's path to the current page.", d: "Both work the same way, that is, they list the main menu links at the top of each page." },
-    explanation: "*Breadcrumbs* help users know their current position in the site hierarchy (for example `Utama > Produk > Buku`), while a *sitemap* provides a complete index of all the website's pages.",
+    options: { a: "*Breadcrumbs* show the path to the current page, while a *sitemap* lists links to related pages.", b: "*Breadcrumbs* only work on a PHP server, while a *sitemap* only works in JavaScript.", c: "*Breadcrumbs* list links to related pages, while a *sitemap* shows the user's path to the current page.", d: "Both work the same way, that is, they list the main menu links at the top of each page." },
+    explanation: "*Breadcrumbs* help users know their current position in the site hierarchy (for example `Utama > Produk > Buku`), while a *sitemap* lists links to related pages for users to visit (p. 289).",
   },
   "f5-3.3.2-q10": {
     prompt: "A news site arranges its article archive by publication date from January to December. Based on Table 3.3.1, what information classification scheme is used?",
@@ -2758,7 +2758,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Arranging information by time order or date of events (such as news archives and historical timelines) is known as **chronological** classification.",
   },
   "f5-3.3.3-q01": {
-    prompt: "Complete the HTML tag for the main heading (**the largest and most important heading level**) on a web page (p. 296).",
+    prompt: "Complete the HTML tag for the main heading (**the largest and most important heading level**) on a web page (p. 292).",
     explanation: "HTML provides six heading levels from `<h1>` (largest/most important size) to `<h6>` (smallest size).",
   },
   "f5-3.3.3-q02": {
@@ -2766,7 +2766,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The `<br>` tag is an *empty element* (no closing tag `</br>`) that moves the text after it down to a new line.",
   },
   "f5-3.3.3-q03": {
-    prompt: "Based on the textbook example (p. 298), complete the attribute name in the `<img>` tag to specify the location of the image file `logo.png`.",
+    prompt: "Based on the textbook example (p. 295), complete the attribute name in the `<img>` tag to specify the location of the image file `logo.png`.",
     explanation: "The `<img>` tag uses the attribute `src` (*source*) to refer to the address or name of the image file to be displayed.",
   },
   "f5-3.3.3-q04": {
@@ -2778,7 +2778,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The element `<iframe src=\"pertama.html\"></iframe>` (*inline frame*) embeds and displays another HTML document inside a frame area of the current web page.",
   },
   "f5-3.3.3-q06": {
-    prompt: "Complete the name of the HTML5 semantic element (p. 297) that works as an introductory container for the logo, site title or navigation links at the top of a document.",
+    prompt: "Complete the name of the HTML5 semantic element (p. 293) that works as an introductory container for the logo, site title or navigation links at the top of a document.",
     explanation: "The element `<header>...</header>` is inside `<body>` to hold the page's introductory content such as the logo, author name and navigation links (different from `<head>`, which stores the document metadata).",
   },
   "f5-3.3.3-q07": {
@@ -2807,7 +2807,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The HTML *heading* level number is inversely proportional to its size: `<h1>` is the largest and main one, followed by `<h2>`, `<h3>`, `<h4>`, `<h5>` and `<h6>`, the smallest.",
   },
   "f5-3.3.4-q01": {
-    prompt: "Match each method of writing CSS (pp. 303–306) with its syntax or implementation feature.",
+    prompt: "Match each method of writing CSS (pp. 299–302) with its syntax or implementation feature.",
     pairs: { p1: { right: "Stored in a separate `.css` file and linked with `<link rel=\"stylesheet\" type=\"text/css\" href=\"style1.css\">`" }, p2: { right: "Written inside the tag pair `<style>...</style>` in the same HTML document" }, p3: { right: "Written directly on an HTML element using the attribute `style=\"...\"` and has the highest priority" } },
     explanation: "CSS can be written as External (`<link ... href=\"style1.css\">`), Internal (`<style>...</style>`) or Inline (`<h1 style=\"color: blue;\">`, which overrides the other two methods if they conflict).",
   },
@@ -2817,24 +2817,24 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The four CSS position modes in the textbook are `static` (default), `fixed` (stays in the viewport while scrolling), `relative` (shift from the original position) and `absolute` (measured from the origin `(0,0)`).",
   },
   "f5-3.3.4-q03": {
-    prompt: "Match the CSS text and font styling properties (pp. 307–309) with their display effects.",
+    prompt: "Match the CSS text and font styling properties (pp. 303–308) with their display effects.",
     pairs: { p1: { right: "Aligns text to the centre horizontally" }, p2: { right: "Adds a black shadow effect to the text characters" }, p3: { right: "Sets the character typeface to Arial Black" }, p4: { right: "Displays text in slanted (italic) form" } },
     explanation: "*Text* styling uses `color`, `text-align` and `text-shadow`, while *Font* styling uses `font-family`, `font-size` and `font-style`.",
   },
   "f5-3.3.4-q04": {
-    prompt: "Match the CSS background and border properties (*Borders*, pp. 310–315) with their functions.",
+    prompt: "Match the CSS background and border properties (*Borders*, pp. 309–326) with their functions.",
     pairs: { p1: { right: "Colours the element's background light green" }, p2: { right: "Sets an image file as the background of the page or element" }, p3: { right: "Draws a dashed border line" }, p4: { right: "Sets the border line thickness to 5 pixels" } },
     explanation: "Backgrounds are styled with `background-color` or `background-image: url(...)`, while borders are styled with `border-style` (`solid`/`dashed`), `border-width` and `border-color`.",
   },
   "f5-3.3.4-q05": {
-    prompt: "Match the HTML elements and CSS table properties (*Tables*, pp. 312–314) with their roles.",
+    prompt: "Match the HTML elements and CSS table properties (*Tables*, pp. 313–324) with their roles.",
     pairs: { p1: { left: "<tr>, <th> and <td>", right: "Build table rows, table header cells and table data cells" }, p2: { right: "Combines the double border lines of table cells into one single line" }, p3: { right: "Gives inner spacing between the cell's text content and its border line" } },
-    explanation: "HTML tables are built using `<tr>`, `<th>` and `<td>`, while the CSS `border-collapse: collapse;` joins the cell border lines and `padding` adds inner space to the cells.",
+    explanation: "HTML tables are built using `<tr>`, `<th>` and `<td>`, while the CSS `border-collapse: collapse;` joins the cell border lines and `padding` adds inner space to the cells. Note: the textbook (p. 323) calls `padding` the distance between cells, but the space is really inside each cell.",
   },
   "f5-3.3.4-q06": {
     prompt: "An HTML document loads `style1.css`, which sets `h1 { color: green; }`, has `<style> h1 { color: red; } </style>` inside `<head>`, and writes `<h1 style=\"color: blue;\">Tajuk</h1>` inside `<body>`. What colour is the text `Tajuk` displayed in by the web browser?",
     options: { a: "Blue (`blue`), because *Inline Style* has the highest priority compared with other styles.", b: "Green (`green`), because *External Style Sheet* always overrides all other styles.", c: "Red (`red`), because *Internal Style Sheet* always overrides *Inline Style*.", d: "Default black, because a CSS conflict cancels all the colour rules." },
-    explanation: "According to the CSS *cascading* rules in the textbook (p. 306), **Inline Style** has the highest priority compared with Internal Style Sheet and External Style Sheet. When all three styles set the colour of `<h1>` at the same time, the *inline* style `blue` is used.",
+    explanation: "According to the CSS *cascading* rules in the textbook (p. 302), **Inline Style** has the highest priority compared with Internal Style Sheet and External Style Sheet. When all three styles set the colour of `<h1>` at the same time, the *inline* style `blue` is used.",
   },
   "f5-3.3.4-q07": {
     prompt: "Which HTML syntax is correct for linking an external CSS file named `gaya.css` to an HTML document?",
@@ -2852,7 +2852,7 @@ export const english: Record<string, ItemEnglish> = {
   "f5-3.3.4-q10": {
     prompt: "Why is an element's border line not visible if someone only writes `border-width: 5px; border-color: red;` without setting `border-style`?",
     options: { a: "The default value of `border-style` is `none`, so a line type such as `solid` must be stated.", b: "Because `border-color` only accepts hexadecimal codes such as `#FF0000`, not the colour name `red`.", c: "Because `border-width` must be written in the unit `%`, not `px`, before it is displayed.", d: "Because border properties are only displayed on `<table>` elements, not on other elements." },
-    explanation: "In CSS *Borders* (p. 315), the `border-style` property (such as `solid` or `dashed`) must be stated because its default value is `none`; without it, `border-width` and `border-color` are not drawn. The order in which these properties are written in a CSS rule is not important.",
+    explanation: "The `border-style` property (such as `solid` or `dashed`) must be stated because its default value in CSS is `none`; without it, `border-width` and `border-color` are not drawn. The textbook example (p. 324) writes all three properties together. The order in which these properties are written in a CSS rule is not important.",
   },
   "f5-3.3.5-q01": {
     prompt: "Based on the JavaScript data validation example in the textbook, complete the built-in function that checks whether the value `teksnombor` is **not a number** (*Not-a-Number*).",
@@ -2956,12 +2956,12 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`LogMasuk.php` sends the login information to `JenisPengguna.php`, which verifies that the account exists and then separates the redirects between `Admin.php` (Administrator) and `Pengguna.php` (ordinary User).",
   },
   "f5-3.3.7-q02": {
-    prompt: "Arrange the lines of PHP code in `JenisPengguna.php` (p. 350) to verify the login and redirect the user according to their role.",
+    prompt: "Arrange the lines of PHP code in `JenisPengguna.php` (p. 352) to verify the login and redirect the user according to their role.",
     steps: { s6: "else { echo \"Wrong Username or Password\"; }" },
     explanation: "`JenisPengguna.php` counts the number of matching rows with `mysqli_num_rows($hasil)`; if `> 0`, it checks `$row['JENISPENGGUNA'] == 'Pentadbir'` to choose between `Admin.php` and `Pengguna.php`, while if it is `0` it displays a login error.",
   },
   "f5-3.3.7-q03": {
-    prompt: "Arrange the HTML form elements in `LogMasuk.php` (p. 349) so that the password is protected while it is being typed and is sent securely to `JenisPengguna.php`.",
+    prompt: "Arrange the HTML form elements in `LogMasuk.php` (p. 351) so that the password is protected while it is being typed and is sent securely to `JenisPengguna.php`.",
     steps: { s2: "  Username: <input type=\"text\" name=\"namapengguna\"><br>", s3: "  Password: <input type=\"password\" name=\"katalaluan\"><br>", s4: "  <input type=\"submit\" value=\"Log In\">" },
     explanation: "The login form uses `method=\"POST\"` so that the password is not exposed in the URL, and `<input type=\"password\">` so that the characters typed are hidden as dots/asterisks. The username and password boxes can be arranged in any order.",
   },
@@ -2970,8 +2970,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "When the administrator presses the *Hapus Rekod* (Delete Record) link (`Padam.php?namapengguna=...`), the script reads `$_GET['namapengguna']`, runs `DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = '$namaP'`, and returns to `Admin.php`. Reading `$_GET['namapengguna']` can be done before, between or after the two connection steps, as long as it is before the `DELETE` query.",
   },
   "f5-3.3.7-q05": {
-    prompt: "Arrange the lines of PHP code in `Pengguna.php` (p. 353) to display the profile information of an ordinary user who has just logged in.",
-    steps: { s5: "echo \"Welcome, \" . $row[\"NAMA\"];" },
+    prompt: "Arrange the lines of PHP code for `Pengguna.php` so that the page displays the name of an ordinary user who has just logged in, as in Figure 3.3.88(b) (p. 352).",
+    steps: { s5: "echo \"System User :\" . $row[\"NAMAPENGGUNA\"];" },
     explanation: "`Pengguna.php` receives the parameter `namapengguna` from the `JenisPengguna.php` redirect, makes a `SELECT` query specifically for that user only, and displays the permitted information. Reading `$_GET` and making the connection can be written in any order because both are only needed at the `SELECT` query.",
   },
   "f5-3.3.7-q06": {

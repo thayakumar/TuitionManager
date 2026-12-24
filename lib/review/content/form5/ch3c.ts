@@ -317,7 +317,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Sebuah portal pendidikan ingin memastikan kandungan teksnya mesra golongan Orang Kurang Upaya (OKU) penglihatan. Berdasarkan prinsip **Typography** (hlm. 281), kemudahan manakah yang perlu disokong oleh reka bentuk teks laman web tersebut?",
+          "Sebuah portal pendidikan ingin memastikan kandungan teksnya mesra golongan Orang Kurang Upaya (OKU) penglihatan. Berdasarkan prinsip **Typography** (hlm. 279), kemudahan manakah yang perlu disokong oleh reka bentuk teks laman web tersebut?",
         options: [
           {
             id: "a",
@@ -430,7 +430,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Dalam Rajah 3.3.2, *drop shadow*, tekstur/cahaya, ruang putih serta pemformatan `bold`/`italic`/warna/`border` merupakan teknik di bawah prinsip **Penekanan Maklumat**.",
+          "Menurut buku teks (hlm. 277), *drop shadow*, tekstur/cahaya, ruang putih serta pemformatan `bold`/`italic`/warna/`border` merupakan teknik di bawah prinsip **Penekanan Maklumat**.",
       },
     ],
   },
@@ -454,7 +454,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "recall",
         prompt:
-          "Berdasarkan Rajah 3.3.13 (hlm. 286), susun **empat proses utama** mereka bentuk kerangka aplikasi laman web mengikut urutan yang betul.",
+          "Berdasarkan Rajah 3.3.13 (hlm. 283), susun **empat proses utama** mereka bentuk kerangka aplikasi laman web mengikut urutan yang betul.",
         steps: [
           { id: "s1", text: "Penstrukturan kandungan / maklumat" },
           { id: "s2", text: "Penstrukturan halaman" },
@@ -470,7 +470,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "understand",
         prompt:
-          "Susun langkah melaksanakan fasa **Penstrukturan Kandungan / Maklumat** (hlm. 287–288) dari awal hingga akhir.",
+          "Susun langkah melaksanakan fasa **Penstrukturan Kandungan / Maklumat** (hlm. 284–285) dari awal hingga akhir.",
         steps: [
           {
             id: "s1",
@@ -542,7 +542,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Berdasarkan Jadual 3.3.1 (hlm. 288), skema pengelasan maklumat manakah paling sesuai digunakan untuk menyusun direktori cawangan pejabat pos mengikut negeri dan daerah di atas peta Malaysia?",
+          "Berdasarkan Jadual 3.3.1 (hlm. 285), skema pengelasan maklumat manakah paling sesuai digunakan untuk menyusun direktori cawangan pejabat pos mengikut negeri dan daerah di atas peta Malaysia?",
         options: [
           {
             id: "a",
@@ -636,7 +636,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           {
             id: "a",
-            text: "*Breadcrumbs* menunjukkan laluan ke halaman semasa, manakala *sitemap* menyenaraikan semua halaman dalam tapak web.",
+            text: "*Breadcrumbs* menunjukkan laluan ke halaman semasa, manakala *sitemap* menyenaraikan pautan laman web yang berkaitan.",
           },
           {
             id: "b",
@@ -644,7 +644,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c",
-            text: "*Breadcrumbs* menyenaraikan semua halaman dalam tapak web, manakala *sitemap* menunjukkan laluan pengguna ke halaman semasa.",
+            text: "*Breadcrumbs* menyenaraikan pautan laman web yang berkaitan, manakala *sitemap* menunjukkan laluan pengguna ke halaman semasa.",
             misconception: "mc-f5-3c-page-structure-type",
           },
           {
@@ -654,7 +654,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "*Breadcrumbs* membantu pengguna mengetahui kedudukan semasa mereka dalam hierarki laman (contohnya `Utama > Produk > Buku`), manakala *sitemap* menyediakan indeks lengkap keseluruhan halaman tapak web.",
+          "*Breadcrumbs* membantu pengguna mengetahui kedudukan semasa mereka dalam hierarki laman (contohnya `Utama > Produk > Buku`), manakala *sitemap* menyenaraikan pautan laman web yang berkaitan untuk dilayari oleh pengguna (hlm. 289).",
       },
       {
         id: "f5-3.3.2-q10",
@@ -694,7 +694,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Lengkapkan tag HTML bagi tajuk utama (**heading peringkat paling besar dan paling penting**) pada halaman web (hlm. 296).",
+          "Lengkapkan tag HTML bagi tajuk utama (**heading peringkat paling besar dan paling penting**) pada halaman web (hlm. 292).",
         code: "<__>Selamat Datang ke Portal Sains Komputer</h1>",
         accept: ["h1", "H1"],
         placeholder: "Nama tag heading...",
@@ -726,7 +726,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan contoh buku teks (hlm. 298), lengkapkan nama atribut pada tag `<img>` untuk menentukan lokasi fail gambar `logo.png`.",
+          "Berdasarkan contoh buku teks (hlm. 295), lengkapkan nama atribut pada tag `<img>` untuk menentukan lokasi fail gambar `logo.png`.",
         code: '<img ___="logo.png" style="width:128px;height:128px;">',
         accept: ["src", "SRC"],
         placeholder: "Atribut sumber imej...",
@@ -774,7 +774,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Lengkapkan nama elemen semantik HTML5 (hlm. 297) yang berfungsi sebagai bekas pengenalan bagi memuatkan logo, tajuk laman atau pautan navigasi di bahagian atas dokumen.",
+          "Lengkapkan nama elemen semantik HTML5 (hlm. 293) yang berfungsi sebagai bekas pengenalan bagi memuatkan logo, tajuk laman atau pautan navigasi di bahagian atas dokumen.",
         code: "<______>\n  <h1>Kelab Sains Komputer</h1>\n</header>",
         accept: ["header", "HEADER"],
         placeholder: "Nama tag pengenalan...",
@@ -915,7 +915,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Padankan setiap kaedah penulisan CSS (hlm. 303–306) dengan sintaks atau ciri pelaksanaannya.",
+          "Padankan setiap kaedah penulisan CSS (hlm. 299–302) dengan sintaks atau ciri pelaksanaannya.",
         pairs: [
           {
             id: "p1",
@@ -972,7 +972,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "recall",
         prompt:
-          "Padankan sifat penggayaan teks dan fon CSS (hlm. 307–309) dengan kesan paparannya.",
+          "Padankan sifat penggayaan teks dan fon CSS (hlm. 303–308) dengan kesan paparannya.",
         pairs: [
           {
             id: "p1",
@@ -1003,7 +1003,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "apply",
         prompt:
-          "Padankan sifat CSS latar belakang dan sempadan (*Borders*, hlm. 310–315) dengan fungsinya.",
+          "Padankan sifat CSS latar belakang dan sempadan (*Borders*, hlm. 309–326) dengan fungsinya.",
         pairs: [
           {
             id: "p1",
@@ -1034,7 +1034,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "apply",
         prompt:
-          "Padankan elemen HTML dan sifat CSS jadual (*Tables*, hlm. 312–314) dengan peranannya.",
+          "Padankan elemen HTML dan sifat CSS jadual (*Tables*, hlm. 313–324) dengan peranannya.",
         pairs: [
           {
             id: "p1",
@@ -1053,7 +1053,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Jadual HTML dibina menggunakan `<tr>`, `<th>` dan `<td>`, manakala CSS `border-collapse: collapse;` mencantumkan garisan sempadan sel dan `padding` menambah ruang dalaman sel.",
+          "Jadual HTML dibina menggunakan `<tr>`, `<th>` dan `<td>`, manakala CSS `border-collapse: collapse;` mencantumkan garisan sempadan sel dan `padding` menambah ruang dalaman sel. Nota: buku teks (hlm. 323) menyebut `padding` sebagai jarak di antara medan, tetapi ruang itu sebenarnya berada di dalam setiap sel.",
       },
       {
         id: "f5-3.3.4-q06",
@@ -1084,7 +1084,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Mengikut aturan *cascading* CSS dalam buku teks (hlm. 306), **Inline Style** mempunyai keutamaan tertinggi berbanding Internal Style Sheet dan External Style Sheet. Apabila ketiga-tiga gaya menetapkan warna `<h1>` serentak, gaya *inline* `blue` yang digunakan.",
+          "Mengikut aturan *cascading* CSS dalam buku teks (hlm. 302), **Inline Style** mempunyai keutamaan tertinggi berbanding Internal Style Sheet dan External Style Sheet. Apabila ketiga-tiga gaya menetapkan warna `<h1>` serentak, gaya *inline* `blue` yang digunakan.",
       },
       {
         id: "f5-3.3.4-q07",
@@ -1188,7 +1188,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Dalam CSS *Borders* (hlm. 315), sifat `border-style` (seperti `solid` atau `dashed`) mesti dinyatakan kerana nilai lalainya ialah `none`; tanpanya, `border-width` dan `border-color` tidak dilukis. Tertib penulisan sifat-sifat ini di dalam peraturan CSS tidak penting.",
+          "Sifat `border-style` (seperti `solid` atau `dashed`) mesti dinyatakan kerana nilai lalainya dalam CSS ialah `none`; tanpanya, `border-width` dan `border-color` tidak dilukis. Contoh buku teks (hlm. 324) menulis ketiga-tiga sifat itu bersama-sama. Tertib penulisan sifat-sifat ini di dalam peraturan CSS tidak penting.",
       },
     ],
   },
@@ -1746,7 +1746,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod PHP di dalam `JenisPengguna.php` (hlm. 350) untuk mengesahkan log masuk dan melencongkan pengguna mengikut peranan.",
+          "Susun baris kod PHP di dalam `JenisPengguna.php` (hlm. 352) untuk mengesahkan log masuk dan melencongkan pengguna mengikut peranan.",
         steps: [
           {
             id: "s1",
@@ -1773,7 +1773,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun elemen borang HTML di dalam `LogMasuk.php` (hlm. 349) supaya kata laluan terlindung semasa ditaip dan dihantar secara selamat ke `JenisPengguna.php`.",
+          "Susun elemen borang HTML di dalam `LogMasuk.php` (hlm. 351) supaya kata laluan terlindung semasa ditaip dan dihantar secara selamat ke `JenisPengguna.php`.",
         steps: [
           { id: "s1", text: '<form action="JenisPengguna.php" method="POST">' },
           { id: "s2", text: '  Nama Pengguna: <input type="text" name="namapengguna"><br>' },
@@ -1795,7 +1795,7 @@ export const checkpoints: Checkpoint[] = [
         steps: [
           { id: "s1", text: "$namaP = $_GET['namapengguna'];" },
           { id: "s2", text: '$con = mysqli_connect("localhost", "root", "");' },
-          { id: "s3", text: 'mysqli_select_db($con, "dbPengguna");' },
+          { id: "s3", text: 'mysqli_select_db($con, "dbPelajar");' },
           {
             id: "s4",
             text: 'mysqli_query($con, "DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = \'$namaP\'");',
@@ -1815,16 +1815,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun baris kod PHP di dalam `Pengguna.php` (hlm. 353) untuk memaparkan maklumat profil milik pengguna biasa yang baru sahaja log masuk.",
+          "Susun baris kod PHP bagi `Pengguna.php` supaya laman ini memaparkan nama pengguna biasa yang baru sahaja log masuk, seperti Rajah 3.3.88(b) (hlm. 352).",
         steps: [
           { id: "s1", text: "$nama = $_GET['namapengguna'];" },
-          { id: "s2", text: '$con = mysqli_connect("localhost", "root", ""); mysqli_select_db($con, "dbPengguna");' },
+          { id: "s2", text: '$con = mysqli_connect("localhost", "root", ""); mysqli_select_db($con, "dbPelajar");' },
           {
             id: "s3",
             text: '$hasil = mysqli_query($con, "SELECT * FROM PENGGUNA WHERE NAMAPENGGUNA = \'$nama\'");',
           },
           { id: "s4", text: "$row = mysqli_fetch_array($hasil);" },
-          { id: "s5", text: 'echo "Selamat Datang, " . $row["NAMA"];' },
+          { id: "s5", text: 'echo "Pengguna Sistem :" . $row["NAMAPENGGUNA"];' },
         ],
         altOrders: [["s2", "s1", "s3", "s4", "s5"]],
         misconception: "mc-f5-3c-auth-role-redirect",
