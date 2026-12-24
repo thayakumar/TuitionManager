@@ -2390,7 +2390,10 @@ export function formatItemAnswerKey(item: Item): string {
         )
         .join("   ");
     case "input":
-      return `Accepted: ${item.accept.join("  or  ")}${item.caseSensitive ? "  (case must match)" : ""}`;
+      // A Boolean expression can be typed in dozens of equal ways: show the first few.
+      return `Accepted: ${(item.accept.length > 8 ? item.accept.slice(0, 4) : item.accept).join("  or  ")}${
+        item.accept.length > 8 ? `  (+${item.accept.length - 4} other ways to write it)` : ""
+      }${item.caseSensitive ? "  (case must match)" : ""}`;
     case "bug":
       return `Line ${item.answer + 1}: ${item.lines[item.answer]}`;
     case "binary": {
