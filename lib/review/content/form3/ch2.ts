@@ -1141,7 +1141,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Pilih SEMUA sebab mengapa seorang pengirim perlu membandingkan kekuatan dan kelemahan kaedah sifer sebelum menghantar mesej sulit (halaman 45 buku teks).",
+          "Pilih SEMUA sebab mengapa seorang pengirim perlu membandingkan kekuatan dan kelemahan kaedah sifer sebelum menghantar mesej sulit (buku teks hlm. 45 hingga 50).",
         options: [
           { id: "a", text: "Memastikan mesej sulit yang dihantar selamat dan tidak mudah diceroboh" },
           { id: "b", text: "Memastikan mesej sulit tersebut boleh dinyahsulit semula dengan betul oleh penerima" },
@@ -1223,14 +1223,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Apakah kelebihan utama kaedah **Reverse cipher** walaupun tahap keselamatannya rendah?",
         options: [
-          { id: "a", text: "Pantas digunakan tanpa perlu menghafal kunci" },
+          { id: "a", text: "Mudah dan cepat digunakan" },
           { id: "b", text: "Sesuai melindungi transaksi kewangan bank pusat", misconception: "mc-f3-21-pemilihan" },
           { id: "c", text: "Tidak boleh dinyahsulit oleh sesiapa pun", misconception: "mc-f3-21-reverse" },
           { id: "d", text: "Menggunakan dua kunci awam dan persendirian", misconception: "mc-f3-21-proses-kunci" },
         ],
         answer: "a",
         explanation:
-          "Kekuatan Reverse cipher ialah ia amat mudah serta cepat untuk menyulit dan menyahsulit tanpa menghafal kunci, sesuai apabila masa terhad dan tahap kerahsiaan rendah.",
+          "Kekuatan Reverse cipher ialah ia mudah dan cepat digunakan, jadi ia sesuai apabila masa terhad dan tahap kerahsiaan rendah. Kelemahannya, ia tidak menggunakan kunci, maka mesejnya mudah dinyahsulit.",
       },
       {
         id: "f3-2.1.4-q12",
@@ -1300,10 +1300,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "c2", text: "Pesanan ringkas menu makanan tengah hari antara adik-beradik", bucket: "rendah", misconception: "mc-f3-21-pemilihan" },
           { id: "c3", text: "Cikgu Faizal menyulitkan nama fail senarai pengawas terpilih sebelum hari perhimpunan", bucket: "sederhana", misconception: "mc-f3-21-pemilihan" },
           { id: "c4", text: "Pegawai bank menghantar status pendapatan suku tahunan kepada ibu pejabat bank", bucket: "tinggi", misconception: "mc-f3-21-pemilihan" },
-          { id: "c5", text: "Puan Aminah menyimpan fail induk semua kata laluan Wi-Fi sekolah (Aktiviti 2.5)", bucket: "tinggi", misconception: "mc-f3-21-pemilihan" },
+          { id: "c5", text: "Seorang pegawai menghantar maklumat yang diklasifikasikan sebagai terlalu sulit", bucket: "tinggi", misconception: "mc-f3-21-pemilihan" },
         ],
         explanation:
-          "Nota ulang kaji harian berkerahsiaan rendah, nama fail pengawas berkerahsiaan sederhana, manakala laporan kewangan bank dan senarai kata laluan rangkaian berkerahsiaan tinggi.",
+          "Nota ulang kaji harian berkerahsiaan rendah, nama fail pengawas berkerahsiaan sederhana, manakala status pendapatan bank dan maklumat yang terlalu sulit berkerahsiaan tinggi.",
       },
       {
         id: "f3-2.1.5-q03",

@@ -747,7 +747,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Caesar Cipher and Pigpen Cipher are Substitution ciphers, while Rail Fence and Columnar are Transposition ciphers.",
   },
   "f3-2.1.4-q06": {
-    prompt: "Select ALL the reasons why a sender needs to compare the strengths and weaknesses of cipher methods before sending an encrypted message (page 45 of the textbook).",
+    prompt: "Select ALL the reasons why a sender needs to compare the strengths and weaknesses of cipher methods before sending an encrypted message (textbook pages 45 to 50).",
     options: { a: "To make sure the encrypted message sent is safe and not easily intruded upon", b: "To make sure the encrypted message can be decrypted correctly by the recipient", c: "To match the complexity of the cipher with the level of confidentiality and the time available", d: "To change the font size of the plaintext so that it looks colourful" },
     explanation: "Comparing cipher methods balances the level of security against intrusion, the recipient's ability to decrypt and the time constraints.",
   },
@@ -773,8 +773,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f3-2.1.4-q11": {
     prompt: "What is the main advantage of the **Reverse cipher** method even though its level of security is low?",
-    options: { a: "It is quick to use without having to memorise a key", b: "It is suitable for protecting the financial transactions of a central bank", c: "It cannot be decrypted by anyone", d: "It uses two keys, public and private" },
-    explanation: "The strength of Reverse cipher is that it is very easy and quick to encrypt and decrypt without memorising a key, which is suitable when time is limited and the level of confidentiality is low.",
+    options: { a: "It is easy and quick to use", b: "It is suitable for protecting the financial transactions of a central bank", c: "It cannot be decrypted by anyone", d: "It uses two keys, public and private" },
+    explanation: "The strength of Reverse cipher is that it is easy and quick to use, so it suits situations where time is limited and the level of confidentiality is low. Its weakness is that it does not use a key, so its messages are easy to decrypt.",
   },
   "f3-2.1.4-q12": {
     prompt: "Three of the cipher methods use a number or word key, while ONE method uses the border lines of a geometric grid as its key. Which is the different one?",
@@ -789,8 +789,8 @@ export const english: Record<string, ItemEnglish> = {
   "f3-2.1.5-q02": {
     prompt: "Sort each of the following communication situations into **Low**, **Medium** or **High Confidentiality Level** (Examples 2.7, 2.8 and 2.9 in the textbook).",
     buckets: { rendah: "Low Confidentiality", sederhana: "Medium Confidentiality", tinggi: "High Confidentiality" },
-    cards: { c1: "Salim sends a note about this afternoon's revision time to a classmate", c2: "A short message about the lunch menu between siblings", c3: "Cikgu Faizal encrypts the file name of the list of selected prefects before assembly day", c4: "A bank officer sends the quarterly income status to the bank's headquarters", c5: "Puan Aminah keeps a master file of all the school Wi-Fi passwords (Activity 2.5)" },
-    explanation: "Daily revision notes have low confidentiality, the name of the prefect file has medium confidentiality, while bank financial reports and lists of network passwords have high confidentiality.",
+    cards: { c1: "Salim sends a note about this afternoon's revision time to a classmate", c2: "A short message about the lunch menu between siblings", c3: "Cikgu Faizal encrypts the file name of the list of selected prefects before assembly day", c4: "A bank officer sends the quarterly income status to the bank's headquarters", c5: "An officer sends information that is classified as top secret" },
+    explanation: "Daily revision notes have low confidentiality, the name of the prefect file has medium confidentiality, while the bank's income status and top secret information have high confidentiality.",
   },
   "f3-2.1.5-q03": {
     prompt: "Sort the following considerations for choosing a cipher method according to whether they support choosing **Reverse Cipher** or **Columnar Transposition**.",
