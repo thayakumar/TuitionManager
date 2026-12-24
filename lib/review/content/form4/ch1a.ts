@@ -935,13 +935,13 @@ export const checkpoints: Checkpoint[] = [
         ],
         cards: [
           { id: "c1", text: "Tahun kelahiran yang dimasukkan oleh pengguna", bucket: "input", misconception: "mc-f4-1a-ipo-confused" },
-          { id: "c2", text: "Data tahun semasa daripada sistem komputer", bucket: "input", misconception: "mc-f4-1a-ipo-confused" },
+          { id: "c2", text: "Mendapatkan tahun semasa daripada sistem komputer", bucket: "proses", misconception: "mc-f4-1a-ipo-confused" },
           { id: "c3", text: "Menghitung umur = tahun_semasa - tahun_kelahiran", bucket: "proses", misconception: "mc-f4-1a-ipo-confused" },
           { id: "c4", text: "Menolak nilai tahun lahir daripada tahun semasa", bucket: "proses" },
           { id: "c5", text: "Nilai umur pengguna yang dipaparkan pada skrin", bucket: "output", misconception: "mc-f4-1a-ipo-confused" },
         ],
         explanation:
-          "Dalam analisis IPO pengiraan umur, tahun_kelahiran (dan tahun_semasa) ialah Input, ungkapan penolakan ialah Proses, manakala nilai umur yang terpapar di skrin ialah Output.",
+          "Pengguna hanya memasukkan tahun_kelahiran, jadi itulah Input. Mendapatkan tahun_semasa daripada sistem komputer dan menolak kedua-dua tahun ialah langkah Proses. Nilai umur yang terpapar di skrin ialah Output.",
       },
       {
         id: "f4-1.2.1-q02",
@@ -1398,7 +1398,7 @@ export const checkpoints: Checkpoint[] = [
           "1": "mc-f4-1a-ipo-confused",
         },
         explanation:
-          "Tanpa kurungan, hanya `m3` dibahagikan dengan 3 (`m3 / 3`) terlebih dahulu. Baris ke-3 mesti ditulis sebagai `purata = (m1 + m2 + m3) / 3`.",
+          "Dalam Java, bahagi dibuat sebelum tambah. Tanpa kurungan, hanya `m3` dibahagikan dengan 3 (`m3 / 3`). Baris ke-3 mesti ditulis sebagai `purata = (m1 + m2 + m3) / 3`.",
       },
       {
         id: "f4-1.2.3-q05",
@@ -3181,7 +3181,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Manakah penyataan Java yang sah untuk mengisytiharkan tiga pemboleh ubah bertipe `double` serentak dalam satu baris seperti contoh pada halaman 65 buku teks?",
+          "Manakah penyataan Java yang sah untuk mengisytiharkan tiga pemboleh ubah bertipe `double` serentak dalam satu baris seperti contoh pada halaman 66 buku teks?",
         options: [
           { id: "a", text: "`double s = 0.123, t = 1.1, u = s + t;`" },
           { id: "b", text: "`double s = 0.123; double, t = 1.1; u = s + t;`", misconception: "mc-f4-1a-java-syntax-literal" },
@@ -3386,7 +3386,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Tanpa tanda kurung pada `(berat1 + berat2 + berat3)`, hanya `berat3` akan dibahagikan dengan `3.0` terlebih dahulu kerana pembahagian mempunyai keutamaan lebih tinggi daripada penambahan.",
+          "Dalam Java, bahagi dibuat sebelum tambah. Tanpa kurungan pada `(berat1 + berat2 + berat3)`, hanya `berat3` dibahagikan dengan `3.0`.",
       },
       {
         id: "f4-1.3.5-q10",
@@ -3440,7 +3440,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam Latihan Formatif 1.3 Soalan 8 (hlm. 72), mengapakah jenis data `double` lebih sesuai berbanding `int` untuk menyimpan hasil pembahagian dua nombor dalam sebuah atur cara am?",
+          "Dalam Latihan Formatif 1.3 Soalan 8 (hlm. 73), mengapakah jenis data `double` lebih sesuai berbanding `int` untuk menyimpan hasil pembahagian dua nombor dalam sebuah atur cara am?",
         options: [
           {
             id: "a",
@@ -3623,7 +3623,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "debug",
         prompt:
-          "Merujuk Latihan Formatif 1.3 Soalan 9 (`purataBerat`, hlm. 73), mengapakah baris `Scanner input = new (System.in);` mencetuskan ralat sintaks?",
+          "Merujuk Latihan Formatif 1.3 Soalan 9 (`purataBerat`, hlm. 74), mengapakah baris `Scanner input = new (System.in);` mencetuskan ralat sintaks?",
         options: [
           {
             id: "a",
@@ -3917,7 +3917,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Dalam Latihan Formatif 1.3 Soalan 3 (hlm. 72), pasangan jenis data Java manakah yang paling tepat untuk mewakili `Nama murid`, `Jantina ('L'/'P')`, `Markah bulat`, dan `Purata markah`?",
+          "Dalam Latihan Formatif 1.3 Soalan 3 (hlm. 73), pasangan jenis data Java manakah yang paling tepat untuk mewakili `Nama murid`, `Jantina ('L'/'P')`, `Markah bulat`, dan `Purata markah`?",
         options: [
           { id: "a", text: "`String`, `char`, `int`, `double`" },
           { id: "b", text: "`char`, `String`, `boolean`, `int`", misconception: "mc-f4-1a-datatype-mismatch" },
@@ -3966,14 +3966,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Sebuah bilik mempunyai luas dinding keseluruhan `L_dinding`, sebuah pintu berkeluasan `L_pintu` dan dua buah tingkap yang masing-masing berkeluasan `L_tingkap` (Kerja Individu 18). Manakah ungkapan Java yang tepat bagi mengira luas dinding yang perlu dicat (tidak termasuk pintu dan dua tingkap)?",
         options: [
-          { id: "a", text: "`L_dinding - (L_pintu + 2 * L_tingkap)`" },
-          { id: "b", text: "`L_dinding - L_pintu + 2 * L_tingkap`", misconception: "mc-f4-1a-operator-precedence" },
+          { id: "a", text: "`L_dinding - (L_pintu + (2 * L_tingkap))`" },
+          { id: "b", text: "`L_dinding - L_pintu + (2 * L_tingkap)`", misconception: "mc-f4-1a-operator-precedence" },
           { id: "c", text: "`(L_dinding - L_pintu) * 2 - L_tingkap`", misconception: "mc-f4-1a-operator-precedence" },
-          { id: "d", text: "`L_dinding / (L_pintu + 2 * L_tingkap)`", misconception: "mc-f4-1a-operator-precedence" },
+          { id: "d", text: "`L_dinding / (L_pintu + (2 * L_tingkap))`", misconception: "mc-f4-1a-operator-precedence" },
         ],
         answer: "a",
         explanation:
-          "Jumlah keluasan bukaan ialah `(L_pintu + 2 * L_tingkap)`; tanpa tanda kurung, `+ 2 * L_tingkap` akan ditambah kepada dinding dan bukannya ditolak.",
+          "Jumlah keluasan bukaan ialah `(L_pintu + (2 * L_tingkap))`; tanpa kurungan luar, `(2 * L_tingkap)` akan ditambah kepada dinding dan bukannya ditolak.",
       },
     ],
   },

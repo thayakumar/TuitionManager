@@ -269,8 +269,8 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2.1-q01": {
     prompt: "A piece of software asks for the user's year of birth to calculate and display their age. Separate the following elements according to an Input-Process-Output (IPO) analysis.",
     buckets: { proses: "Process" },
-    cards: { c1: "The year of birth entered by the user", c2: "The current year data from the computer system", c3: "Calculating umur = tahun_semasa - tahun_kelahiran", c4: "Subtracting the year of birth from the current year", c5: "The user's age displayed on the screen" },
-    explanation: "In the IPO analysis of the age calculation, tahun_kelahiran (and tahun_semasa) are the Input, the subtraction expression is the Process, while the age displayed on the screen is the Output.",
+    cards: { c1: "The year of birth entered by the user", c2: "Getting the current year from the computer system", c3: "Calculating umur = tahun_semasa - tahun_kelahiran", c4: "Subtracting the year of birth from the current year", c5: "The user's age displayed on the screen" },
+    explanation: "The user only enters tahun_kelahiran (year of birth), so that is the Input. Getting tahun_semasa (current year) from the computer system and subtracting the two years are Process steps. The age displayed on the screen is the Output.",
   },
   "f4-1.2.1-q02": {
     prompt: "Classify the following algorithm instruction words into the Input node group or the Output node group.",
@@ -382,7 +382,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.2.3-q04": {
     prompt: "This algorithm calculates the average of three test marks, but produces a value much larger than the actual marks. Tap the line that contains the expression precedence error.",
-    explanation: "Without brackets, only `m3` is divided by 3 (`m3 / 3`) first. Line 3 must be written as `purata = (m1 + m2 + m3) / 3`.",
+    explanation: "In Java, division is done before addition. Without brackets, only `m3` is divided by 3 (`m3 / 3`). Line 3 must be written as `purata = (m1 + m2 + m3) / 3`.",
   },
   "f4-1.2.3-q05": {
     prompt: "The condition for being eligible to apply for a driving licence is to be aged 17 years and above. However, when tested with the input `17`, the algorithm displays `Tidak dibenarkan` (Not allowed). Tap the faulty line.",
@@ -609,7 +609,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The declaration `string namaMurid = 'Aisyah';` has two Java syntax errors: `string` is written in lowercase (it should be `String`) and the string uses single quotes (it should be double quotes `\"Aisyah\"`). The other three declarations are valid: the constant `final int`, the literal `48.5f` ending in `f` for `float`, and the lowercase literal `true` for `boolean`.",
   },
   "f4-1.3-b09": {
-    prompt: "In Formative Exercise 1.3 Question 3 (page 72), which set of Java data types is the most accurate for representing `Student name`, `Gender ('L'/'P')`, `Whole number mark`, and `Average mark`?",
+    prompt: "In Formative Exercise 1.3 Question 3 (page 73), which set of Java data types is the most accurate for representing `Student name`, `Gender ('L'/'P')`, `Whole number mark`, and `Average mark`?",
     options: { d: "`String`, `boolean`, `char`, `float` without a suffix" },
     explanation: "A student's name is a `String`, a one-character gender code is `char`, a whole mark is an integer `int`, while an average mark with decimals is `double`.",
   },
@@ -620,7 +620,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.3-b11": {
     prompt: "A room has a total wall area of `L_dinding`, one door with an area of `L_pintu` and two windows that each have an area of `L_tingkap` (Individual Work 18). Which Java expression is correct for calculating the wall area to be painted (not including the door and two windows)?",
-    explanation: "The total area of the openings is `(L_pintu + 2 * L_tingkap)`; without brackets, `+ 2 * L_tingkap` would be added to the wall instead of subtracted.",
+    explanation: "The total area of the openings is `(L_pintu + (2 * L_tingkap))`; without the outer brackets, `(2 * L_tingkap)` would be added to the wall instead of subtracted.",
   },
   "f4-1.3.1-q01": {
     prompt: "According to Table 1.6 in the Form 4 Computer Science textbook, what is the computer memory capacity (in **bytes**) of one variable of data type `int` (Integer)?",
@@ -814,7 +814,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "A variable declared with `final` is a constant; any attempt to assign a new value to it is rejected by the Java compiler (`cannot assign a value to final variable`).",
   },
   "f4-1.3.4-q09": {
-    prompt: "Which Java statement is valid for declaring three variables of type `double` at once in one line, like the example on page 65 of the textbook?",
+    prompt: "Which Java statement is valid for declaring three variables of type `double` at once in one line, like the example on page 66 of the textbook?",
     explanation: "Several variables of the same data type can be declared and initialised at once by separating them with commas `,` and ending with `;`.",
   },
   "f4-1.3.4-q10": {
@@ -861,7 +861,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.3.5-q09": {
     prompt: "A student wants to calculate the average of three marks `berat1`, `berat2` and `berat3` in Java. Which arithmetic statement is free of operator precedence logic errors?",
-    explanation: "Without brackets around `(berat1 + berat2 + berat3)`, only `berat3` will be divided by `3.0` first, because division has higher precedence than addition.",
+    explanation: "In Java, division is done before addition. Without brackets around `(berat1 + berat2 + berat3)`, only `berat3` is divided by `3.0`.",
   },
   "f4-1.3.5-q10": {
     prompt: "Based on Table 1.8 in the textbook, which is the correct matching of mathematical operation symbols with Java programming notation?",
@@ -874,7 +874,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "When the `+` operator begins with a `String` on the left without brackets, Java joins `10` and `20` as text (`1020`); the brackets `(10 + 20)` force the mathematical addition to be done first (`30`).",
   },
   "f4-1.3.5-q12": {
-    prompt: "In Formative Exercise 1.3 Question 8 (page 72), why is the data type `double` more suitable than `int` for storing the result of dividing two numbers in a general program?",
+    prompt: "In Formative Exercise 1.3 Question 8 (page 73), why is the data type `double` more suitable than `int` for storing the result of dividing two numbers in a general program?",
     options: { a: "Because the decimal part of the division result is lost if it is stored as `int`.", b: "Because the data type `int` does not allow the use of the `/` operator in Java.", c: "Because `double` uses less memory space (1 bit) than `int`.", d: "Because `double` can store error message text directly." },
     explanation: "The result of dividing two numbers often contains a fractional part that is truncated if stored as `int`. The real number data type `double` preserves decimal precision for division operations such as `7.0 / 2 = 3.5`.",
   },
@@ -908,7 +908,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`Scanner` makes a program interactive because the user is free to enter different values through the keyboard every time the program is run, without editing the source code again.",
   },
   "f4-1.3.6-q08": {
-    prompt: "Referring to Formative Exercise 1.3 Question 9 (`purataBerat`, page 73), why does the line `Scanner input = new (System.in);` trigger a syntax error?",
+    prompt: "Referring to Formative Exercise 1.3 Question 9 (`purataBerat`, page 74), why does the line `Scanner input = new (System.in);` trigger a syntax error?",
     options: { a: "The class name `Scanner` is missing after the keyword `new`.", b: "`System.in` needs to be replaced with `System.out` because this object displays input.", c: "The keyword `new` does not exist in Java; objects are created without any keyword.", d: "An object variable is not allowed to be named `input`." },
     explanation: "Creating a `Scanner` object must mention the class constructor after `new`, that is `Scanner input = new Scanner(System.in);`.",
   },

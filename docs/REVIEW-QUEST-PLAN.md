@@ -1,6 +1,6 @@
 # Review Quest: plan and progress
 
-Last updated: 23 December 2026. Update the status table when something changes.
+Last updated: 24 December 2026. Update the status table when something changes.
 
 ## Where we are
 
