@@ -2527,7 +2527,7 @@ export const checkpoints: Checkpoint[] = [
           "4": "mc-f5-3b-validation-logic",
         },
         explanation:
-          "Nombor murid disimpan dalam pemboleh ubah `$noM` pada baris pertama, tetapi baris ke-7 mencetak `$noP` yang tidak pernah ditakrifkan, maka medan tersembunyi `nomurid` dihantar kosong dan klausa `WHERE NOMURID = ''` tidak sepadan dengan sebarang rekod. Ia mesti mencetak `<?php print $noM; ?>` (atau `$row['NOMURID']`).",
+          "Nombor murid disimpan dalam pemboleh ubah `$noM` pada baris pertama, tetapi baris ke-7 mencetak `$noP` yang tidak pernah ditakrifkan, maka medan tersembunyi `nomurid` dihantar kosong dan klausa `WHERE NOMURID = ''` tidak sepadan dengan sebarang rekod. Ia mesti mencetak `<?php print $noM; ?>` (atau `$row['NOMURID']`). Buku teks hlm. 272 juga tercetak `$noP`; itu kesilapan cetak.",
       },
       {
         id: "f5-3.2.10-q05",
@@ -2550,7 +2550,7 @@ export const checkpoints: Checkpoint[] = [
           "1": "mc-f5-3b-mysqli-sequence",
         },
         explanation:
-          "Baris ke-3 menggunakan `$nomurid` yang tidak pernah diumpukkan di dalam gelung, maka nilainya kosong. Baris itu sepatutnya mengambil nombor murid terus daripada rekod: `$lnk = \"<a href='Kemaskini.php?nomurid=\" . $row['NOMURID'] . \"'>Kemaskini</a>\";`.",
+          "Baris ke-3 menggunakan `$nomurid` yang tidak pernah diumpukkan di dalam gelung, maka nilainya kosong. Buku teks hlm. 270 juga mempunyai kesilapan ini. Baris itu sepatutnya mengambil nombor murid terus daripada rekod: `$lnk = \"<a href='Kemaskini.php?nomurid=\" . $row['NOMURID'] . \"'>Kemaskini</a>\";`.",
       },
       {
         id: "f5-3.2.10-q06",
@@ -2574,7 +2574,7 @@ export const checkpoints: Checkpoint[] = [
           "5": "mc-f5-3b-mysqli-sequence",
         },
         explanation:
-          "Baris ke-7 mengeja angka `1` (`mysq1i_close`) dan bukannya huruf kecil `l`! Ejaan fungsi PHP yang betul ialah `mysqli_close($con);`.",
+          "Baris ke-7 mengeja angka `1` (`mysq1i_close`) dan bukannya huruf kecil `l`! Ejaan fungsi PHP yang betul ialah `mysqli_close($con);`. Buku teks hlm. 263 juga tersilap cetak di sini.",
       },
       {
         id: "f5-3.2.10-q07",
@@ -2940,7 +2940,7 @@ export const checkpoints: Checkpoint[] = [
           "6": "mc-f5-3b-query-action-vs-select",
         },
         explanation:
-          "Dalam borang `DaftarAhli.php`, elemen pilihan dinamakan `<select name=\"jenis\">`. Maka baris ke-6 mesti membaca `$_POST['jenis']` dan bukannya `$_POST['Ahli']`.",
+          "Dalam borang `DaftarAhli.php`, elemen pilihan dinamakan `<select name=\"jenis\">`. Maka baris ke-6 mesti membaca `$_POST['jenis']` dan bukannya `$_POST['Ahli']`. Buku teks hlm. 263 juga tersilap cetak di sini.",
       },
       {
         id: "f5-3.2-b08",

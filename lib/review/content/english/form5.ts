@@ -1162,12 +1162,12 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "All four concepts cover the basics of ERD modelling and normalisation up to `3NF`.",
   },
   "f5-2.1-b03": {
-    prompt: "Referring to Activity 6 Question 7 (p. 111, table `PRODUK`): three `'MEJA KOMPUTER'` records are priced at `375` (`P02`), `500` (`P04`), and `120` (`P10`) respectively. What value is returned by `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? Give the answer to 2 decimal places.",
+    prompt: "Referring to Activity 6 Question 7 (p. 112, table `PRODUK`): three `'MEJA KOMPUTER'` records are priced at `375` (`P02`), `500` (`P04`), and `120` (`P10`) respectively. What value is returned by `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? Give the answer to 2 decimal places.",
     explanation: "`(375 + 500 + 120) / 3 = 995 / 3 = 331.67`.",
   },
   "f5-2.1-b04": {
     prompt: "Complete the SQL statement to remove only the `Pekerjaan` field from the structure of the `TETAMU` table (Activity 3 Question 3, p. 88) without deleting the table.",
-    explanation: "The format on page 85 for removing one field from a table structure is `ALTER TABLE nama_jadual DROP nama_medan;`.",
+    explanation: "The format on page 86 for removing one field from a table structure is `ALTER TABLE nama_jadual DROP nama_medan;`.",
   },
   "f5-2.1-b05": {
     prompt: "A student wants to update the address of customer number `'1100'` only, but the statement accidentally changes the address of **all the customers** in the table! Click the line that contains the error/missing clause.",
@@ -1251,7 +1251,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "One patient can be treated by many doctors and one doctor can treat many patients. When both entities can be related to more than one record of the partner entity, the maximum cardinality is many-to-many (`M:N`), not `1:1` or `1:M` from either side.",
   },
   "f5-2.1.2-q01": {
-    prompt: "Arrange the steps for mapping an Entity Relationship Diagram (ERD) to a relational schema according to Figure 2.1.9 of the textbook (p. 70).",
+    prompt: "Arrange the steps for mapping an Entity Relationship Diagram (ERD) to a relational schema (textbook pp. 69 and 70).",
     steps: { s1: "Convert each entity in the ERD into a relation (table) name", s2: "Convert each attribute of the entity into a field name in the table", s3: "Underline the unique attribute chosen as the primary key for each relation", s4: "Determine the foreign keys (dashed underline) based on the 1:1, 1:M or M:N relationship type" },
     explanation: "Mapping an ERD to a relational schema converts entities into table names and attributes into fields, marks the primary keys, and places the foreign keys according to cardinality.",
   },
@@ -1261,7 +1261,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Normalisation moves in stages: a `0NF` table that has repeating groups is turned into `1NF` (atomic values and a combined primary key), then `2NF` removes partial dependencies, and `3NF` removes transitive dependencies.",
   },
   "f5-2.1.2-q03": {
-    prompt: "Arrange the steps for forming Second Normal Form (`2NF`) as outlined in the Did You Know section on page 75 of the textbook.",
+    prompt: "Arrange the steps for forming Second Normal Form (`2NF`) based on page 75 of the textbook.",
     steps: { s1: "Make sure the table is already in First Normal Form (1NF)", s2: "Examine tables that have a combined primary key (candidate keys such as NoBarang and IDMurid)", s3: "Check whether each non-key attribute depends fully on both keys or on only one of the keys", s4: "Move attributes that have a partial dependency into a new table together with the key that determines them" },
     explanation: "`2NF` focuses on removing partial dependencies in `1NF` tables that have a composite/combined primary key.",
   },
@@ -1321,7 +1321,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "To change an existing field name to a new field name in MySQL, the statement `ALTER TABLE ... CHANGE nama_lama nama_baharu jenis(saiz)` is used (old name, new name, type(size)).",
   },
   "f5-2.1.3-q06": {
-    prompt: "Based on Example 6 (p. 87), complete the SQL DDL statement to delete the whole structure of the table `barang` from the database.",
+    prompt: "Based on Example 6 (p. 88), complete the SQL DDL statement to delete the whole structure of the table `barang` from the database.",
     explanation: "`DROP TABLE nama_jadual;` deletes the whole structure and table from the database, unlike `DELETE`, which only deletes record rows.",
   },
   "f5-2.1.3-q07": {
@@ -1363,7 +1363,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "In an `UPDATE` statement, the keyword `SET` states the new value to be set in the target field.",
   },
   "f5-2.1.4-q05": {
-    prompt: "Referring to Activity 4 Question 2 (p. 95), the hotel wants to increase the `Harga` (price) rate of every room in the table `BILIK` (room) by `10%` (that is, multiply by `1.10`). Complete the calculation expression on the right of the `=`.",
+    prompt: "Referring to Activity 4 Question 2 (p. 96), the hotel wants to increase the `Harga` (price) rate of every room in the table `BILIK` (room) by `10%` (that is, multiply by `1.10`). Complete the calculation expression on the right of the `=`.",
     explanation: "A 10% increase is calculated by multiplying the current value `Harga * 1.10` or adding `Harga * 0.1` to `Harga` (without a `WHERE` clause so that all rooms are updated at the same time). `10%` is not a valid SQL expression, while `Harga + 10` only adds RM10 and not 10%.",
   },
   "f5-2.1.4-q06": {
@@ -1371,14 +1371,14 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The clause `WHERE Kuantiti < 25` filters the individual records to be updated; without `WHERE`, all the records in the table will be increased by 10 units.",
   },
   "f5-2.1.4-q07": {
-    prompt: "What is the effect of executing the statement `DELETE FROM BARANG;` **without** any `WHERE` clause (Example 8(b), p. 92)?",
+    prompt: "What is the effect of executing the statement `DELETE FROM BARANG;` **without** any `WHERE` clause (Example 8(b), p. 93)?",
     options: { a: "All the records in `BARANG` are deleted but the table structure remains.", b: "The structure of the table `BARANG` is deleted completely from the database, like `DROP TABLE`.", c: "Only the first record in the table `BARANG` is deleted.", d: "No records are deleted and MySQL displays a syntax error." },
-    explanation: "The reminder on page 92 stresses that `DELETE FROM BARANG;` deletes all the data rows but keeps the table structure, while `DROP TABLE` deletes the table structure.",
+    explanation: "The reminder on page 93 stresses that `DELETE FROM BARANG;` deletes all the data rows but keeps the table structure, while `DROP TABLE` deletes the table structure.",
   },
   "f5-2.1.4-q08": {
-    prompt: "When inserting data into a MySQL table using `INSERT INTO`, for which data types **must** the values be enclosed in single quotation marks `' '` (p. 89)?",
+    prompt: "When inserting data into a MySQL table using `INSERT INTO`, for which data types **must** the values be enclosed in single quotation marks `' '` (p. 90)?",
     options: { a: "`CHAR`, `VARCHAR` and `DATE`", b: "`INT` and `DOUBLE` only", c: "Table names and the keyword `VALUES`", d: "No data in SQL needs single quotation marks" },
-    explanation: "The textbook (p. 89) states that all string and date type data such as `CHAR`, `VARCHAR` and `DATE` must be inserted using single quotation marks `'...'`.",
+    explanation: "The textbook (p. 90) states that all string and date type data such as `CHAR`, `VARCHAR` and `DATE` must be inserted using single quotation marks `'...'`.",
   },
   "f5-2.1.4-q09": {
     prompt: "Referring to Enrichment Exercise 2 Question 10(e) (p. 121), which SQL statement is correct for updating `KodKawasan` (area code) from `'615'` to `'610'` in the table `PELANGGAN` (customer)?",
@@ -1389,11 +1389,11 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The order of the SQL update syntax is `UPDATE nama_jadual` → `SET medan = nilai_baharu` → `WHERE syarat;` (table name, field = new value, condition).",
   },
   "f5-2.1.4-q11": {
-    prompt: "Referring to Activity 4 Question 3 (p. 95), arrange the SQL statement to delete the booking records of customers who checked in on `'2016-11-01'` from the table `TEMPAHAN` (booking).",
+    prompt: "Referring to Activity 4 Question 3 (p. 96), arrange the SQL statement to delete the booking records of customers who checked in on `'2016-11-01'` from the table `TEMPAHAN` (booking).",
     explanation: "The order of the SQL record deletion syntax starts with the keyword `DELETE`, followed by the table clause `FROM TEMPAHAN`, and the condition clause `WHERE TarikhMasuk = '2016-11-01';`.",
   },
   "f5-2.1.5-q01": {
-    prompt: "Complete the shorthand symbol in the `SELECT` statement (Example 10(a), pp. 96–97) to display **all the fields** in the table `PRODUK`.",
+    prompt: "Complete the shorthand symbol in the `SELECT` statement (Example 10(a), pp. 97–98) to display **all the fields** in the table `PRODUK`.",
     explanation: "The asterisk symbol `*` in `SELECT * FROM PRODUK;` represents all the fields (columns) in the table.",
   },
   "f5-2.1.5-q02": {
@@ -1419,14 +1419,14 @@ export const english: Record<string, ItemEnglish> = {
   "f5-2.1.5-q07": {
     prompt: "If someone writes `SELECT Nama, Harga FROM PRODUK ORDER BY Harga;` without stating `ASC` or `DESC`, how is the query result sorted?",
     options: { a: "Sorted in ascending order from the lowest price to the highest price.", b: "Sorted in descending order from the highest price to the lowest price.", c: "MySQL displays a syntax error because `ASC` must be written every time.", d: "All prices that are the same are combined and added up." },
-    explanation: "Page 99 states that `ORDER BY` basically sorts data in ascending order by default.",
+    explanation: "Page 100 states that `ORDER BY` basically sorts data in ascending order by default.",
   },
   "f5-2.1.5-q08": {
     prompt: "Referring to Activity 5 Question 6 (p. 102), which SQL statement is correct for displaying all the information of products made of `'NYATUH'` wood **or** `'JATI'` wood?",
     explanation: "One record row only has one type of wood at a time; to display both groups of products, nyatuh wood and teak (jati) wood, the `WHERE` conditions are connected with `OR`.",
   },
   "f5-2.1.5-q09": {
-    prompt: "Of the three basic clauses `SELECT`, `FROM` and `WHERE` in Table 2.1.13 (p. 95), which clause is **optional**?",
+    prompt: "Of the three basic clauses `SELECT`, `FROM` and `WHERE` in Table 2.1.13 (p. 96), which clause is **optional**?",
     options: { a: "`WHERE`, because it only filters records", b: "`SELECT`, because the table name in `FROM` is already enough", c: "`FROM`, because the field names in `SELECT` are already enough", d: "All three, `SELECT`, `FROM` and `WHERE`, are optional" },
     explanation: "`SELECT` (the fields displayed) and `FROM` (the source table) must be stated when retrieving data, while `WHERE` is optional because it is only needed to filter certain records (without it, all records are displayed).",
   },
@@ -1439,42 +1439,42 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`WHERE` must come before `GROUP BY`, and `ORDER BY` is always in the very last position.",
   },
   "f5-2.1.6-q01": {
-    prompt: "Referring to the table `PRODUK` (Activity 6, p. 111): there are `10` product rows (`P01` to `P10`). What single value is returned by `SELECT COUNT(NoProduk) FROM PRODUK;`?",
+    prompt: "Referring to the table `PRODUK` (Activity 6, p. 112): there are `10` product rows (`P01` to `P10`). What single value is returned by `SELECT COUNT(NoProduk) FROM PRODUK;`?",
     explanation: "The `COUNT` function counts the number of record rows in a table; there are 10 product records from `P01` to `P10`.",
   },
   "f5-2.1.6-q02": {
-    prompt: "In the table `PRODUK` (p. 111), there are two `'MEJA MAKAN'` (dining table) records: `P03` (`Harga = 800`, `Kuantiti = 500`, `JATI`) and `P09` (`Harga = 300`, `Kuantiti = 200`, `GETAH`). What is the output of the Activity 6 Question 2 query below?",
+    prompt: "In the table `PRODUK` (p. 112), there are two `'MEJA MAKAN'` (dining table) records: `P03` (`Harga = 800`, `Kuantiti = 500`, `JATI`) and `P09` (`Harga = 300`, `Kuantiti = 200`, `GETAH`). What is the output of the Activity 6 Question 2 query below?",
     explanation: "`SUM(Kuantiti)` adds up the values of the field `Kuantiti` for both `'MEJA MAKAN'` records: `500 + 200 = 700`.",
   },
   "f5-2.1.6-q03": {
-    prompt: "In the table `PRODUK` (p. 111), there are three `'KERUSI'` (chair) records with the prices `60` (`P06`), `100` (`P07`) and `110` (`P08`). What three values in a row (format `min,maks,purata`, that is, min, max, average) are returned by the following Activity 6 Question 3 query?",
+    prompt: "In the table `PRODUK` (p. 112), there are three `'KERUSI'` (chair) records with the prices `60` (`P06`), `100` (`P07`) and `110` (`P08`). What three values in a row (format `min,maks,purata`, that is, min, max, average) are returned by the following Activity 6 Question 3 query?",
     explanation: "The lowest price `MIN` is `60`, the highest price `MAX` is `110`, and the average `AVG` is `(60 + 100 + 110) / 3 = 270 / 3 = 90`.",
   },
   "f5-2.1.6-q04": {
-    prompt: "In the table `PRODUK` (p. 111), the three `'MEJA KOMPUTER'` (computer desk) records have the quantities `1000` (`P02`), `500` (`P04`) and `1000` (`P10`). What is the output of `SELECT SUM(Kuantiti) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';` (Activity 6 Question 8)?",
+    prompt: "In the table `PRODUK` (p. 112), the three `'MEJA KOMPUTER'` (computer desk) records have the quantities `1000` (`P02`), `500` (`P04`) and `1000` (`P10`). What is the output of `SELECT SUM(Kuantiti) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';` (Activity 6 Question 8)?",
     explanation: "The total quantity of the three `'MEJA KOMPUTER'` records is `1000 + 500 + 1000 = 2500`.",
   },
   "f5-2.1.6-q05": {
-    prompt: "Based on Example 13(b) (Figure 2.1.62, p. 104), which SQL keyword is used to give the temporary column name (alias) `JumlahBarang` to the result of `SUM(Kuantiti)`?",
+    prompt: "Based on Example 13(b) (Figure 2.1.62, p. 105), which SQL keyword is used to give the temporary column name (alias) `JumlahBarang` to the result of `SUM(Kuantiti)`?",
     explanation: "The expression `AS` renames the output column heading of an aggregate function to a more meaningful name such as `JumlahBarang` (total items).",
   },
   "f5-2.1.6-q06": {
-    prompt: "Based on Example 19 (p. 110) and Activity 6 Question 5, which clause must be used after `GROUP BY JenisKayu` to filter so that only groups with `COUNT(*) > 1` are displayed?",
+    prompt: "Based on Example 19 (p. 111) and Activity 6 Question 5, which clause must be used after `GROUP BY JenisKayu` to filter so that only groups with `COUNT(*) > 1` are displayed?",
     explanation: "The `WHERE` clause cannot filter the results of aggregate function groups; instead, `HAVING` is used after `GROUP BY` to filter groups of data.",
   },
   "f5-2.1.6-q07": {
-    prompt: "In the table `PRODUK` (p. 111), the number of products by `JenisKayu` (wood type) is: `GETAH` (5 products), `JATI` (2 products), `NYATUH` (2 products) and `LAPIS` (1 product). How many wood type rows are displayed by the query `SELECT JenisKayu, COUNT(*) FROM PRODUK GROUP BY JenisKayu HAVING COUNT(*) > 1;`?",
+    prompt: "In the table `PRODUK` (p. 112), the number of products by `JenisKayu` (wood type) is: `GETAH` (5 products), `JATI` (2 products), `NYATUH` (2 products) and `LAPIS` (1 product). How many wood type rows are displayed by the query `SELECT JenisKayu, COUNT(*) FROM PRODUK GROUP BY JenisKayu HAVING COUNT(*) > 1;`?",
     explanation: "`LAPIS` has only `1` product (not more than 1), so only `3` wood type groups (`GETAH`, `JATI`, `NYATUH`) are displayed.",
   },
   "f5-2.1.6-q08": {
     prompt: "What is the main difference between the aggregate functions `COUNT(Kuantiti)` and `SUM(Kuantiti)`?",
     options: { a: "`COUNT` counts the number of records that have a `Kuantiti` value; `SUM` adds up the `Kuantiti` values.", b: "`COUNT` adds up the `Kuantiti` values; `SUM` counts the number of records that have a `Kuantiti` value.", c: "`COUNT` finds the largest `Kuantiti` value; `SUM` finds the average `Kuantiti` value.", d: "`COUNT` can only be used with `DELETE`, while `SUM` is used with `UPDATE`." },
-    explanation: "Table 2.1.14 (p. 102) states that `COUNT` counts the number of records, while `SUM` returns the total of the numeric values in a certain field. `COUNT(Kuantiti)` counts records whose `Kuantiti` field is not empty (not `NULL`), while `COUNT(*)` counts all records. Finding the largest value is the job of `MAX` and the average is the job of `AVG`.",
+    explanation: "Table 2.1.14 (p. 103) states that `COUNT` counts the number of records, while `SUM` returns the total of the numeric values in a certain field. `COUNT(Kuantiti)` counts records whose `Kuantiti` field is not empty (not `NULL`), while `COUNT(*)` counts all records. Finding the largest value is the job of `MAX` and the average is the job of `AVG`.",
   },
   "f5-2.1.6-q09": {
     prompt: "Why does the statement `SELECT IDMurid, COUNT(*) FROM BARANG WHERE COUNT(*) > 2 GROUP BY IDMurid;` trigger an error in SQL?",
     options: { a: "Because the condition `COUNT(*) > 2` must be written in `HAVING`, not `WHERE`.", b: "Because aggregate functions such as `COUNT(*)` cannot be listed in the `SELECT` clause.", c: "Because the `GROUP BY` clause must be written before the `WHERE` clause.", d: "Because the number `2` must be written in single quotation marks `'2'`." },
-    explanation: "Page 110 explains that `WHERE` cannot be used to specify aggregate function groups; group conditions must use `HAVING`, which is placed after `GROUP BY`. `COUNT(*)` can be listed in `SELECT`, `WHERE` is always written before `GROUP BY`, and numbers do not need quotation marks.",
+    explanation: "Page 111 explains that `WHERE` cannot be used to specify aggregate function groups; group conditions must use `HAVING`, which is placed after `GROUP BY`. `COUNT(*)` can be listed in `SELECT`, `WHERE` is always written before `GROUP BY`, and numbers do not need quotation marks.",
   },
   "f5-2.1.6-q10": {
     prompt: "Referring to Enrichment Exercise 2 Question 10(b) (p. 121, table `PELANGGAN`), which SQL statement is correct for listing the total sales cost (`Jumlah`) of all customers **for each area** (`KodKawasan`)?",
@@ -1495,7 +1495,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Developing an anomaly-free SQL database must start with normalisation to `3NF` before creating the database and tables, inserting data and running queries.",
   },
   "f5-2.1.7-q02": {
-    prompt: "Arrange the normalisation process for the School Sports Records (Table 2.1.15 to Table 2.1.18, pp. 112–113) until `3NF` is reached.",
+    prompt: "Arrange the normalisation process for the School Sports Records (Table 2.1.15 to Table 2.1.18, pp. 113–114) until `3NF` is reached.",
     steps: { s1: "Identify the repeating attributes on the participant/event form and set the combined primary key (IDPeserta, NoAcara)", s2: "Separate the partial dependencies into the tables PESERTA(IDPeserta, ...), ACARA(NoAcara, NamaAcara) and KEDUDUKAN(IDPeserta, NoAcara, Pingat)", s3: "Identify the transitive dependency in the table PESERTA, where Kategori (Under 15/18) depends on Kelas", s4: "Form a new table KATEGORI_PESERTA to separate the relationship between Kategori and Kelas" },
     explanation: "The repeating attributes are identified and the combined primary key is set first (`1NF`). Table 2.1.17 (`2NF`) then splits `PESERTA`, `KEDUDUKAN` and `ACARA`, while Table 2.1.18 (`3NF`) identifies the transitive dependency `Kategori ↔ Kelas` and separates it into `KATEGORI_PESERTA`.",
   },
@@ -1532,9 +1532,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Both relationships, `ASRAMA (1) - (M) BILIK` and `BILIK (1) - (M) PELAJAR`, are one-to-many, so the primary key of the `1` side is placed as a foreign key on the `M` side.",
   },
   "f5-2.1.7-q10": {
-    prompt: "In phpMyAdmin (p. 114), what important thing must be checked before typing the statement `CREATE TABLE PESERTA (...)` in the `SQL` tab and pressing `Go`?",
+    prompt: "In phpMyAdmin (p. 115), what important thing must be checked before typing the statement `CREATE TABLE PESERTA (...)` in the `SQL` tab and pressing `Go`?",
     options: { a: "The `sukan` database has been selected first in the left panel.", b: "The MySQL module in the XAMPP Control Panel has been turned off first.", c: "All the MySQL system databases have been deleted first.", d: "The statement `DELETE FROM PESERTA` has been run first." },
-    explanation: "Step 2 on page 114 reminds users to click the database name `sukan` first before opening the SQL tab, so that the table is created in the correct database. MySQL must keep running, the system databases do not need to be deleted, and `DELETE FROM` cannot be run on a table that does not exist yet.",
+    explanation: "Step 2 on page 115 reminds users to click the database name `sukan` first before opening the SQL tab, so that the table is created in the correct database. MySQL must keep running, the system databases do not need to be deleted, and `DELETE FROM` cannot be run on a table that does not exist yet.",
   },
   "f5-3.1-b01": {
     prompt: "Key 1: Separate each of the following statements into **Characteristic/Task of Client-side Scripting (JavaScript)** or **Limitation/Not a Task of Client-side Scripting**.",
@@ -2072,7 +2072,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f5-3.2-b07": {
     prompt: "Key 7: The club member registration script `ProsesDaftar.php` below fails to save the membership type chosen on the form `DaftarAhli.php`. Press the line that contains the error.",
-    explanation: "In the form `DaftarAhli.php`, the choice element is named `<select name=\"jenis\">`. So line 6 must read `$_POST['jenis']` and not `$_POST['Ahli']`.",
+    explanation: "In the form `DaftarAhli.php`, the choice element is named `<select name=\"jenis\">`. So line 6 must read `$_POST['jenis']` and not `$_POST['Ahli']`. The textbook has the same printing mistake on page 263.",
   },
   "f5-3.2-b08": {
     prompt: "Key 8: This text file reading script `Biodata.php` never enters the `while` loop at all even though the file `Biodata.txt` has 50 student records! Press the line that causes the loop to be skipped.",
@@ -2564,16 +2564,16 @@ export const english: Record<string, ItemEnglish> = {
   "f5-3.2.10-q04": {
     prompt: "Study the `Kemaskini.php` code below (the connection `$con` was made earlier). The form is displayed with the correct student name, but after the teacher changes the name and presses the Simpan (Save) button, `ProsesKemaskini.php` does not update any record. Press the line that causes this problem.",
     lines: { "8": "  <input type=\"submit\" value=\"Save\">" },
-    explanation: "The student number is stored in the variable `$noM` on the first line, but line 7 prints `$noP`, which was never defined, so the hidden field `nomurid` is sent empty and the clause `WHERE NOMURID = ''` does not match any record. It must print `<?php print $noM; ?>` (or `$row['NOMURID']`).",
+    explanation: "The student number is stored in the variable `$noM` on the first line, but line 7 prints `$noP`, which was never defined, so the hidden field `nomurid` is sent empty and the clause `WHERE NOMURID = ''` does not match any record. It must print `<?php print $noM; ?>` (or `$row['NOMURID']`). The textbook also prints `$noP` on page 272; that is a printing mistake.",
   },
   "f5-3.2.10-q05": {
     prompt: "In `Senarai.php`, each table row displays the student number and name correctly, but every Kemaskini (Update) link opens `Kemaskini.php?nomurid=` without a student number. Press the wrong line.",
     lines: { "2": "    $lnk = \"<a href='Kemaskini.php?nomurid=$nomurid'>Update</a>\";" },
-    explanation: "Line 3 uses `$nomurid`, which was never assigned inside the loop, so its value is empty. The line should take the student number directly from the record: `$lnk = \"<a href='Kemaskini.php?nomurid=\" . $row['NOMURID'] . \"'>Kemaskini</a>\";`.",
+    explanation: "Line 3 uses `$nomurid`, which was never assigned inside the loop, so its value is empty. The textbook has the same mistake on page 270. The line should take the student number directly from the record: `$lnk = \"<a href='Kemaskini.php?nomurid=\" . $row['NOMURID'] . \"'>Kemaskini</a>\";`.",
   },
   "f5-3.2.10-q06": {
     prompt: "This `ProsesKemaskini.php` script is stopped by the fatal error `Call to undefined function`. Press the line that causes the error.",
-    explanation: "Line 7 spells it with the digit `1` (`mysq1i_close`) and not the lowercase letter `l`! The correct spelling of the PHP function is `mysqli_close($con);`.",
+    explanation: "Line 7 spells it with the digit `1` (`mysq1i_close`) and not the lowercase letter `l`! The correct spelling of the PHP function is `mysqli_close($con);`. The textbook has the same printing mistake on page 263.",
   },
   "f5-3.2.10-q07": {
     prompt: "The student record is not updated by `ProsesKemaskini.php` and `mysqli_query()` returns `false`. Press the wrong line.",

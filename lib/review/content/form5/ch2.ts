@@ -237,7 +237,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun langkah-langkah memetakan Rajah Hubungan Entiti (ERD) kepada skema hubungan mengikut Rajah 2.1.9 buku teks (hlm. 70).",
+          "Susun langkah-langkah memetakan Rajah Hubungan Entiti (ERD) kepada skema hubungan (buku teks hlm. 69 dan 70).",
         steps: [
           { id: "s1", text: "Tukarkan setiap entiti dalam ERD menjadi nama hubungan (jadual)" },
           { id: "s2", text: "Tukarkan setiap atribut bagi entiti tersebut menjadi nama medan dalam jadual" },
@@ -269,7 +269,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun langkah membentuk Bentuk Penormalan Kedua (`2NF`) seperti yang digariskan dalam ruangan Tahukah Anda pada halaman 75 buku teks.",
+          "Susun langkah membentuk Bentuk Penormalan Kedua (`2NF`) berdasarkan halaman 75 buku teks.",
         steps: [
           { id: "s1", text: "Pastikan jadual sudah berada dalam Bentuk Penormalan Pertama (1NF)" },
           { id: "s2", text: "Periksa jadual yang mempunyai kunci primer gabungan (kunci calon seperti NoBarang dan IDMurid)" },
@@ -494,7 +494,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan Contoh 6 (hlm. 87), lengkapkan pernyataan SQL DDL bagi menghapuskan keseluruhan struktur jadual `barang` daripada pangkalan data.",
+          "Berdasarkan Contoh 6 (hlm. 88), lengkapkan pernyataan SQL DDL bagi menghapuskan keseluruhan struktur jadual `barang` daripada pangkalan data.",
         code: "____ TABLE barang;",
         accept: ["DROP"],
         placeholder: "Kata kunci hapus jadual...",
@@ -686,7 +686,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Merujuk Aktiviti 4 Soalan 2 (hlm. 95), pihak hotel ingin menaikkan kadar `Harga` setiap bilik dalam jadual `BILIK` sebanyak `10%` (iaitu darab `1.10`). Lengkapkan ungkapan pengiraan di sebelah kanan `=`.",
+          "Merujuk Aktiviti 4 Soalan 2 (hlm. 96), pihak hotel ingin menaikkan kadar `Harga` setiap bilik dalam jadual `BILIK` sebanyak `10%` (iaitu darab `1.10`). Lengkapkan ungkapan pengiraan di sebelah kanan `=`.",
         code: "UPDATE BILIK\nSET Harga = ____________;",
         accept: [
           "Harga * 1.1",
@@ -738,7 +738,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Apakah kesan melaksanakan pernyataan `DELETE FROM BARANG;` **tanpa** sebarang klausa `WHERE` (Contoh 8(b), hlm. 92)?",
+          "Apakah kesan melaksanakan pernyataan `DELETE FROM BARANG;` **tanpa** sebarang klausa `WHERE` (Contoh 8(b), hlm. 93)?",
         options: [
           {
             id: "a",
@@ -762,14 +762,14 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Peringatan pada halaman 92 menegaskan `DELETE FROM BARANG;` memadamkan semua baris data tetapi mengekalkan struktur jadual, manakala `DROP TABLE` menghapuskan struktur jadual.",
+          "Peringatan pada halaman 93 menegaskan `DELETE FROM BARANG;` memadamkan semua baris data tetapi mengekalkan struktur jadual, manakala `DROP TABLE` menghapuskan struktur jadual.",
       },
       {
         id: "f5-2.1.4-q08",
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Semasa menyisipkan data ke dalam jadual MySQL menggunakan `INSERT INTO`, jenis data manakah yang nilainya **wajib** diapit dengan tanda petik tunggal `' '` (hlm. 89)?",
+          "Semasa menyisipkan data ke dalam jadual MySQL menggunakan `INSERT INTO`, jenis data manakah yang nilainya **wajib** diapit dengan tanda petik tunggal `' '` (hlm. 90)?",
         options: [
           { id: "a", text: "`CHAR`, `VARCHAR`, dan `DATE`" },
           { id: "b", text: "`INT` dan `DOUBLE` sahaja", misconception: "mc-f5-2-mysql-datatypes" },
@@ -778,7 +778,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Buku teks (hlm. 89) menyatakan setiap data bertipe rentetan dan tarikh seperti `CHAR`, `VARCHAR`, dan `DATE` perlu disisipkan menggunakan tanda petik tunggal `'...'`.",
+          "Buku teks (hlm. 90) menyatakan setiap data bertipe rentetan dan tarikh seperti `CHAR`, `VARCHAR`, dan `DATE` perlu disisipkan menggunakan tanda petik tunggal `'...'`.",
       },
       {
         id: "f5-2.1.4-q09",
@@ -816,7 +816,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Merujuk Aktiviti 4 Soalan 3 (hlm. 95), susun pernyataan SQL untuk memadamkan rekod tempahan pelanggan yang mendaftar masuk pada `'2016-11-01'` daripada jadual `TEMPAHAN`.",
+          "Merujuk Aktiviti 4 Soalan 3 (hlm. 96), susun pernyataan SQL untuk memadamkan rekod tempahan pelanggan yang mendaftar masuk pada `'2016-11-01'` daripada jadual `TEMPAHAN`.",
         steps: [
           { id: "s1", text: "DELETE" },
           { id: "s2", text: "FROM TEMPAHAN" },
@@ -847,7 +847,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Lengkapkan simbol singkatan dalam pernyataan `SELECT` (Contoh 10(a), hlm. 96–97) untuk memaparkan **semua medan** dalam jadual `PRODUK`.",
+          "Lengkapkan simbol singkatan dalam pernyataan `SELECT` (Contoh 10(a), hlm. 97–98) untuk memaparkan **semua medan** dalam jadual `PRODUK`.",
         code: "SELECT _ FROM PRODUK;",
         accept: ["*"],
         placeholder: "Simbol semua medan...",
@@ -950,7 +950,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Halaman 99 menyatakan pada asasnya `ORDER BY` mengisih data mengikut susunan menaik secara lalai.",
+          "Halaman 100 menyatakan pada asasnya `ORDER BY` mengisih data mengikut susunan menaik secara lalai.",
       },
       {
         id: "f5-2.1.5-q08",
@@ -973,7 +973,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Antara tiga klausa asas `SELECT`, `FROM`, dan `WHERE` dalam Jadual 2.1.13 (hlm. 95), klausa manakah yang bersifat **pilihan** (opsyenal)?",
+          "Antara tiga klausa asas `SELECT`, `FROM`, dan `WHERE` dalam Jadual 2.1.13 (hlm. 96), klausa manakah yang bersifat **pilihan** (opsyenal)?",
         options: [
           { id: "a", text: "`WHERE`, kerana ia hanya menapis rekod" },
           { id: "b", text: "`SELECT`, kerana nama jadual dalam `FROM` sudah mencukupi", misconception: "mc-f5-2-sql-sublanguages" },
@@ -1038,7 +1038,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk jadual `PRODUK` (Aktiviti 6, hlm. 111): terdapat `10` baris produk (`P01` hingga `P10`). Apakah nilai tunggal yang dipulangkan oleh `SELECT COUNT(NoProduk) FROM PRODUK;`?",
+          "Merujuk jadual `PRODUK` (Aktiviti 6, hlm. 112): terdapat `10` baris produk (`P01` hingga `P10`). Apakah nilai tunggal yang dipulangkan oleh `SELECT COUNT(NoProduk) FROM PRODUK;`?",
         accept: ["10"],
         placeholder: "Nilai output...",
         traps: [
@@ -1053,7 +1053,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Dalam jadual `PRODUK` (hlm. 111), terdapat dua rekod `'MEJA MAKAN'`: `P03` (`Harga = 800`, `Kuantiti = 500`, `JATI`) dan `P09` (`Harga = 300`, `Kuantiti = 200`, `GETAH`). Apakah output bagi pertanyaan Aktiviti 6 Soalan 2 di bawah?",
+          "Dalam jadual `PRODUK` (hlm. 112), terdapat dua rekod `'MEJA MAKAN'`: `P03` (`Harga = 800`, `Kuantiti = 500`, `JATI`) dan `P09` (`Harga = 300`, `Kuantiti = 200`, `GETAH`). Apakah output bagi pertanyaan Aktiviti 6 Soalan 2 di bawah?",
         code: "SELECT SUM(Kuantiti) FROM PRODUK\nWHERE Nama = 'MEJA MAKAN';",
         accept: ["700"],
         placeholder: "Jumlah kuantiti...",
@@ -1069,7 +1069,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Dalam jadual `PRODUK` (hlm. 111), terdapat tiga rekod `'KERUSI'` dengan harga `60` (`P06`), `100` (`P07`), dan `110` (`P08`). Apakah tiga nilai berturut-turut (format `min,maks,purata`) yang dipulangkan oleh pertanyaan Aktiviti 6 Soalan 3 berikut?",
+          "Dalam jadual `PRODUK` (hlm. 112), terdapat tiga rekod `'KERUSI'` dengan harga `60` (`P06`), `100` (`P07`), dan `110` (`P08`). Apakah tiga nilai berturut-turut (format `min,maks,purata`) yang dipulangkan oleh pertanyaan Aktiviti 6 Soalan 3 berikut?",
         code: "SELECT MIN(Harga), MAX(Harga), AVG(Harga)\nFROM PRODUK\nWHERE Nama = 'KERUSI';",
         accept: ["60,110,90", "60, 110, 90", "60,110,90.0"],
         placeholder: "min,maks,purata",
@@ -1085,7 +1085,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Dalam jadual `PRODUK` (hlm. 111), tiga rekod `'MEJA KOMPUTER'` mempunyai kuantiti `1000` (`P02`), `500` (`P04`), dan `1000` (`P10`). Apakah output bagi `SELECT SUM(Kuantiti) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';` (Aktiviti 6 Soalan 8)?",
+          "Dalam jadual `PRODUK` (hlm. 112), tiga rekod `'MEJA KOMPUTER'` mempunyai kuantiti `1000` (`P02`), `500` (`P04`), dan `1000` (`P10`). Apakah output bagi `SELECT SUM(Kuantiti) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';` (Aktiviti 6 Soalan 8)?",
         accept: ["2500"],
         placeholder: "Jumlah kuantiti...",
         traps: [
@@ -1100,7 +1100,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan Contoh 13(b) (Rajah 2.1.62, hlm. 104), apakah kata kunci SQL yang digunakan untuk memberikan nama lajur sementara (alias) `JumlahBarang` kepada hasil `SUM(Kuantiti)`?",
+          "Berdasarkan Contoh 13(b) (Rajah 2.1.62, hlm. 105), apakah kata kunci SQL yang digunakan untuk memberikan nama lajur sementara (alias) `JumlahBarang` kepada hasil `SUM(Kuantiti)`?",
         code: "SELECT SUM(Kuantiti) __ JumlahBarang\nFROM BARANG;",
         accept: ["AS"],
         placeholder: "Kata kunci alias...",
@@ -1116,7 +1116,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Berdasarkan Contoh 19 (hlm. 110) dan Aktiviti 6 Soalan 5, klausa apakah yang wajib digunakan selepas `GROUP BY JenisKayu` untuk menapis supaya hanya kumpulan yang mempunyai `COUNT(*) > 1` sahaja dipaparkan?",
+          "Berdasarkan Contoh 19 (hlm. 111) dan Aktiviti 6 Soalan 5, klausa apakah yang wajib digunakan selepas `GROUP BY JenisKayu` untuk menapis supaya hanya kumpulan yang mempunyai `COUNT(*) > 1` sahaja dipaparkan?",
         code: "SELECT JenisKayu, COUNT(*)\nFROM PRODUK\nGROUP BY JenisKayu\n______ COUNT(*) > 1;",
         accept: ["HAVING"],
         placeholder: "Klausa penapis kumpulan...",
@@ -1132,7 +1132,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Dalam jadual `PRODUK` (hlm. 111), bilangan produk mengikut `JenisKayu` ialah: `GETAH` (5 produk), `JATI` (2 produk), `NYATUH` (2 produk), dan `LAPIS` (1 produk). Berapakah bilangan baris jenis kayu yang dipaparkan oleh pertanyaan `SELECT JenisKayu, COUNT(*) FROM PRODUK GROUP BY JenisKayu HAVING COUNT(*) > 1;`?",
+          "Dalam jadual `PRODUK` (hlm. 112), bilangan produk mengikut `JenisKayu` ialah: `GETAH` (5 produk), `JATI` (2 produk), `NYATUH` (2 produk), dan `LAPIS` (1 produk). Berapakah bilangan baris jenis kayu yang dipaparkan oleh pertanyaan `SELECT JenisKayu, COUNT(*) FROM PRODUK GROUP BY JenisKayu HAVING COUNT(*) > 1;`?",
         accept: ["3"],
         placeholder: "Bilangan baris output...",
         traps: [
@@ -1171,7 +1171,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Jadual 2.1.14 (hlm. 102) menetapkan `COUNT` menghitung bilangan rekod, manakala `SUM` mengembalikan jumlah nilai angka medan tertentu. `COUNT(Kuantiti)` mengira rekod yang medan `Kuantiti`nya tidak kosong (bukan `NULL`), manakala `COUNT(*)` mengira semua rekod. Mencari nilai terbesar ialah tugas `MAX` dan purata ialah tugas `AVG`.",
+          "Jadual 2.1.14 (hlm. 103) menetapkan `COUNT` menghitung bilangan rekod, manakala `SUM` mengembalikan jumlah nilai angka medan tertentu. `COUNT(Kuantiti)` mengira rekod yang medan `Kuantiti`nya tidak kosong (bukan `NULL`), manakala `COUNT(*)` mengira semua rekod. Mencari nilai terbesar ialah tugas `MAX` dan purata ialah tugas `AVG`.",
       },
       {
         id: "f5-2.1.6-q09",
@@ -1202,7 +1202,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Halaman 110 menjelaskan `WHERE` tidak boleh digunakan untuk menentukan kumpulan fungsi agregat; syarat kumpulan wajib menggunakan `HAVING` yang diletakkan selepas `GROUP BY`. `COUNT(*)` boleh disenaraikan dalam `SELECT`, `WHERE` sentiasa ditulis sebelum `GROUP BY`, dan nombor tidak perlu tanda petik.",
+          "Halaman 111 menjelaskan `WHERE` tidak boleh digunakan untuk menentukan kumpulan fungsi agregat; syarat kumpulan wajib menggunakan `HAVING` yang diletakkan selepas `GROUP BY`. `COUNT(*)` boleh disenaraikan dalam `SELECT`, `WHERE` sentiasa ditulis sebelum `GROUP BY`, dan nombor tidak perlu tanda petik.",
       },
       {
         id: "f5-2.1.6-q10",
@@ -1290,7 +1290,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Susun proses penormalan Rekod Sukan Sekolah (Jadual 2.1.15 hingga Jadual 2.1.18, hlm. 112–113) sehingga mencapai `3NF`.",
+          "Susun proses penormalan Rekod Sukan Sekolah (Jadual 2.1.15 hingga Jadual 2.1.18, hlm. 113–114) sehingga mencapai `3NF`.",
         steps: [
           { id: "s1", text: "Kenal pasti atribut berulang pada borang peserta/acara dan tetapkan kunci primer gabungan (IDPeserta, NoAcara)" },
           { id: "s2", text: "Pisahkan kebergantungan separa kepada jadual PESERTA(IDPeserta, ...), ACARA(NoAcara, NamaAcara) dan KEDUDUKAN(IDPeserta, NoAcara, Pingat)" },
@@ -1465,7 +1465,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Dalam phpMyAdmin (hlm. 114), apakah perkara penting yang mesti dipastikan sebelum menaip pernyataan `CREATE TABLE PESERTA (...)` pada tab `SQL` dan menekan `Go`?",
+          "Dalam phpMyAdmin (hlm. 115), apakah perkara penting yang mesti dipastikan sebelum menaip pernyataan `CREATE TABLE PESERTA (...)` pada tab `SQL` dan menekan `Go`?",
         options: [
           {
             id: "a",
@@ -1489,7 +1489,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Langkah 2 pada halaman 114 mengingatkan pengguna supaya mengklik nama pangkalan data `sukan` dahulu sebelum membuka tab SQL, supaya jadual dicipta di dalam pangkalan data yang betul. MySQL mesti terus berjalan, pangkalan data sistem tidak perlu dihapuskan, dan `DELETE FROM` tidak boleh dijalankan pada jadual yang belum wujud.",
+          "Langkah 2 pada halaman 115 mengingatkan pengguna supaya mengklik nama pangkalan data `sukan` dahulu sebelum membuka tab SQL, supaya jadual dicipta di dalam pangkalan data yang betul. MySQL mesti terus berjalan, pangkalan data sistem tidak perlu dihapuskan, dan `DELETE FROM` tidak boleh dijalankan pada jadual yang belum wujud.",
       },
     ],
   },
@@ -1548,7 +1548,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Aktiviti 6 Soalan 7 (hlm. 111, jadual `PRODUK`): tiga rekod `'MEJA KOMPUTER'` masing-masing berharga `375` (`P02`), `500` (`P04`), dan `120` (`P10`). Apakah nilai yang dipulangkan oleh `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? Beri jawapan hingga 2 tempat perpuluhan.",
+          "Merujuk Aktiviti 6 Soalan 7 (hlm. 112, jadual `PRODUK`): tiga rekod `'MEJA KOMPUTER'` masing-masing berharga `375` (`P02`), `500` (`P04`), dan `120` (`P10`). Apakah nilai yang dipulangkan oleh `SELECT AVG(Harga) FROM PRODUK WHERE Nama = 'MEJA KOMPUTER';`? Beri jawapan hingga 2 tempat perpuluhan.",
         accept: ["331.67", "331.667", "331.6667"],
         placeholder: "Purata harga (2 t.p.)...",
         traps: [
@@ -1572,7 +1572,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "REMOVE", misconception: "mc-f5-2-alter-modify-change" },
         ],
         explanation:
-          "Format halaman 85 bagi menghapuskan satu medan daripada struktur jadual ialah `ALTER TABLE nama_jadual DROP nama_medan;`.",
+          "Format halaman 86 bagi menghapuskan satu medan daripada struktur jadual ialah `ALTER TABLE nama_jadual DROP nama_medan;`.",
       },
       {
         id: "f5-2.1-b05",
