@@ -36,6 +36,13 @@ if (!files.length) {
   console.error("Pass one or more content files.");
   process.exit(2);
 }
+/** A chapter split over ch1a.ts, ch1b.ts, ... shares its misconceptions, as the form's index.ts merges them. */
+function chapterMisconceptions(file) {
+  const dir = path.dirname(path.resolve(root, file));
+  const chapter = path.basename(file).match(/^ch\d+/)?.[0];
+  const parts = chapter ? fs.readdirSync(dir).filter((name) => new RegExp(`^${chapter}[a-z]?\\.ts$`).test(name)) : [];
+  return Object.assign({}, ...parts.map((name) => load(path.join(dir, name)).misconceptions));
+}
 let failed = false;
 const seen = new Set();
 for (const file of files) {
@@ -45,7 +52,7 @@ for (const file of files) {
     failed = true;
     continue;
   }
-  const errors = validateCheckpoints(mod.checkpoints, mod.misconceptions, seen);
+  const errors = validateCheckpoints(mod.checkpoints, { ...chapterMisconceptions(file), ...mod.misconceptions }, seen);
   for (const cp of mod.checkpoints)
     console.log(`${cp.id.padEnd(12)} ${String(cp.game).padEnd(18)} pool=${String(cp.items.length).padStart(2)} draw=${String(cp.draw).padStart(2)} ~${estimateSeconds(cp)}s`);
   if (errors.length) {
