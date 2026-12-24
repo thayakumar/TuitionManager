@@ -270,10 +270,10 @@ export const checkpoints: Checkpoint[] = [
           { id: "p1", left: "Get TAK DAN", right: "Get DAN diikuti Get TAK" },
           { id: "p2", left: "Get TAK ATAU", right: "Get ATAU diikuti Get TAK" },
           { id: "p3", left: "Get XATAU (Eksklusif ATAU)", right: "Get DAN, TAK dan ATAU yang membentuk A.B' + A'.B" },
-          { id: "p4", left: "Get XTAKATAU (Eksklusif TAK-ATAU)", right: "Get XATAU diikuti Get TAK, setara dengan A.B + A'.B'" },
+          { id: "p4", left: "Get XTAKATAU (Eksklusif TAK-ATAU)", right: "Get DAN, TAK dan TAK ATAU, setara dengan A.B + A'.B'" },
         ],
         explanation:
-          "TAK DAN ialah DAN yang outputnya disongsangkan, dan TAK ATAU ialah ATAU yang outputnya disongsangkan. XATAU dibina daripada get DAN, TAK dan ATAU sebagai `A.B' + A'.B` (output 1 apabila input berbeza). XTAKATAU ialah XATAU yang outputnya disongsangkan, iaitu `A.B + A'.B'` (output 1 apabila input sama).",
+          "TAK DAN ialah DAN yang outputnya disongsangkan, dan TAK ATAU ialah ATAU yang outputnya disongsangkan. XATAU dibina daripada get DAN, TAK dan ATAU sebagai `A.B' + A'.B` (output 1 apabila input berbeza). XTAKATAU dibina daripada get DAN, TAK dan TAK ATAU. Outputnya ialah songsangan XATAU, iaitu `A.B + A'.B'` (output 1 apabila input sama).",
       },
       {
         id: "f5-1.3.2-q03",
@@ -310,7 +310,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "analyse",
         prompt:
-          "Berdasarkan Latihan Pengukuhan 1.3 Soalan 2 (hlm. 54), padankan rangkaian get asas di sebelah kiri dengan satu simbol get kombinasi yang setara di sebelah kanan.",
+          "Berdasarkan Jadual 1.3.3 (hlm. 41) dan Latihan Pengukuhan 1.3 Soalan 3 (hlm. 54), padankan rangkaian get asas di sebelah kiri dengan satu simbol get kombinasi yang setara di sebelah kanan.",
         pairs: [
           { id: "p1", left: "Output Get DAN disambung terus ke input Get TAK", right: "Setara dengan satu simbol Get TAK DAN" },
           { id: "p2", left: "Output Get ATAU disambung terus ke input Get TAK", right: "Setara dengan satu simbol Get TAK ATAU" },
@@ -350,7 +350,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Menurut ruangan Tahukah Anda (hlm. 41), jumlah input bagi semua get logik ialah dua atau lebih kecuali get TAK (penyongsang) yang mempunyai satu input sahaja.",
+          "Menurut ruangan Tahukah Anda (hlm. 42), jumlah input bagi semua get logik ialah dua atau lebih kecuali get TAK (penyongsang) yang mempunyai satu input sahaja.",
       },
       {
         id: "f5-1.3.2-q08",
@@ -998,16 +998,16 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam Latihan Pengayaan 1 Soalan 8 (hlm. 57), sebuah litar menerima 3 input: `A` dan `B` masuk ke Get TAK DAN menghasilkan `P`, manakala `B` dan `C` masuk ke Get TAK ATAU menghasilkan `Q`. Akhirnya `P` dan `Q` masuk ke Get DAN menghasilkan `X`. Apakah ungkapan Boolean bagi `X`?",
+          "Dalam Latihan Pengayaan 1 Soalan 8 (hlm. 57), sebuah litar menerima 3 input: `A` dan `B` masuk ke Get TAK DAN menghasilkan `P`, manakala `C` masuk ke Get TAK menghasilkan `Q`. Akhirnya `P`, input `B` dan `Q` masuk ke satu Get DAN menghasilkan `X`. Apakah ungkapan Boolean bagi `X`?",
         options: [
-          { id: "a", text: "`X = (A · B)' · (B + C)'`" },
-          { id: "b", text: "`X = (A + B)' + (B · C)'`", misconception: "mc-f5-1b-and-vs-or-boolean" },
-          { id: "c", text: "`X = (A' · B') + (B' + C')`", misconception: "mc-f5-1b-nand-nor-invert" },
-          { id: "d", text: "`X = ((A · B) · (B + C))'`", misconception: "mc-f5-1b-circuit-trace-order" },
+          { id: "a", text: "`X = (A · B)' · B · C'`" },
+          { id: "b", text: "`X = (A · B)' + B + C'`", misconception: "mc-f5-1b-and-vs-or-boolean" },
+          { id: "c", text: "`X = A' · B' · B · C'`", misconception: "mc-f5-1b-nand-nor-invert" },
+          { id: "d", text: "`X = ((A · B) · B · C)'`", misconception: "mc-f5-1b-circuit-trace-order" },
         ],
         answer: "a",
         explanation:
-          "`P = (A · B)'` daripada get TAK DAN, `Q = (B + C)'` daripada get TAK ATAU, dan kedua-duanya didarabkan oleh get DAN terakhir menjadi `X = (A · B)' · (B + C)'`.",
+          "`P = (A · B)'` daripada get TAK DAN dan `Q = C'` daripada get TAK. Get DAN terakhir menggabungkan `P`, `B` dan `Q` menjadi `X = (A · B)' · B · C'`.",
       },
       {
         id: "f5-1.3.5-q10",
@@ -1109,7 +1109,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Jadual 1.3.7 buku teks (hlm. 50) bagi ungkapan `F = A'B' + AB + AB'`, apakah nilai output `F` apabila `A = 0` dan `B = 1`?",
+          "Merujuk Jadual 1.3.7 buku teks (hlm. 51) bagi ungkapan `F = A'B' + AB + AB'`, apakah nilai output `F` apabila `A = 0` dan `B = 1`?",
         accept: ["0"],
         placeholder: "0 atau 1...",
         traps: [{ answer: "1", misconception: "mc-f5-1b-statement-to-boolean" }],
@@ -1133,12 +1133,12 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Aktiviti 5(b) buku teks (hlm. 51): `Q = (A' · B') + (A · B)`. Nyatakan nilai `Q` apabila `A = 0` dan `B = 0`.",
+          "Merujuk Aktiviti 5(b) buku teks (hlm. 51): `Q = (A' · B') + (A · B)'`. Nyatakan nilai `Q` apabila `A = 0` dan `B = 0`.",
         accept: ["1"],
         placeholder: "0 atau 1...",
         traps: [{ answer: "0", misconception: "mc-f5-1b-statement-to-boolean" }],
         explanation:
-          "Apabila `A = 0, B = 0`: `A' = 1` dan `B' = 1`, menjadikan `A' · B' = 1 · 1 = 1` manakala `A · B = 0`. Maka `Q = 1 + 0 = 1`.",
+          "Apabila `A = 0, B = 0`: `A' = 1` dan `B' = 1`, menjadikan `A' · B' = 1 · 1 = 1`. `A · B = 0`, jadi `(A · B)' = 1`. Maka `Q = 1 + 1 = 1`.",
       },
       {
         id: "f5-1.3.6-q07",
@@ -1242,7 +1242,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Merujuk Contoh 6 buku teks (hlm. 51, Sistem Penggera): siren `F` akan berbunyi (`1`) jika `(A = ON DAN B = ON)` ATAU `(A = OFF DAN B = OFF)` iaitu `F = A·B + A'·B'`. Adakah siren berbunyi (`1`) atau senyap (`0`) apabila suis `A = 0 (OFF)` dan `B = 0 (OFF)`?",
+          "Merujuk Contoh 6 buku teks (hlm. 52, Sistem Penggera): siren `F` akan berbunyi (`1`) jika `(A = ON DAN B = ON)` ATAU `(A = OFF DAN B = OFF)` iaitu `F = A·B + A'·B'`. Adakah siren berbunyi (`1`) atau senyap (`0`) apabila suis `A = 0 (OFF)` dan `B = 0 (OFF)`?",
         accept: ["1"],
         placeholder: "0 atau 1...",
         traps: [{ answer: "0", misconception: "mc-f5-1b-statement-to-boolean" }],
@@ -1357,7 +1357,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Ruangan Tahukah Anda (hlm. 51) menerangkan bahawa persamaan Boolean memudahkan pengubahsuaian saiz litar melalui penggantian get; output `1, 0, 0, 1` adalah setara sepenuhnya dengan satu get `XTAKATAU`.",
+          "Ruangan Tahukah Anda (hlm. 52) menerangkan bahawa persamaan Boolean memudahkan pengubahsuaian saiz litar melalui penggantian get; output `1, 0, 0, 1` adalah setara sepenuhnya dengan satu get `XTAKATAU`.",
       },
       {
         id: "f5-1.3.7-q10",
@@ -1420,7 +1420,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Ruangan Tahukah Anda (hlm. 51) menekankan bahawa ungkapan Boolean membolehkan litar asas (DAN, TAK, ATAU) dipermudah atau digantikan dengan get kombinasi (TAK DAN / TAK ATAU) yang lebih kompak tetapi menghasilkan output yang sama.",
+          "Ruangan Tahukah Anda (hlm. 52) menekankan bahawa ungkapan Boolean membolehkan litar asas (DAN, TAK, ATAU) dipermudah atau digantikan dengan get kombinasi (TAK DAN / TAK ATAU) yang lebih kompak tetapi menghasilkan output yang sama.",
       },
     ],
   },

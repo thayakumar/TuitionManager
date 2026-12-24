@@ -854,8 +854,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f5-1.3.2-q02": {
     prompt: "Match each combination logic gate in Table 1.3.3 (p. 41) with the gate construction that produces it.",
-    pairs: { p1: { left: "NAND gate", right: "AND gate followed by a NOT gate" }, p2: { left: "NOR gate", right: "OR gate followed by a NOT gate" }, p3: { left: "XOR gate (Exclusive OR)", right: "AND, NOT and OR gates that form A.B' + A'.B" }, p4: { left: "XNOR gate (Exclusive NOR)", right: "XOR gate followed by a NOT gate, equivalent to A.B + A'.B'" } },
-    explanation: "NAND is AND with its output inverted, and NOR is OR with its output inverted. XOR is built from AND, NOT and OR gates as `A.B' + A'.B` (output 1 when the inputs are different). XNOR is XOR with its output inverted, namely `A.B + A'.B'` (output 1 when the inputs are the same).",
+    pairs: { p1: { left: "NAND gate", right: "AND gate followed by a NOT gate" }, p2: { left: "NOR gate", right: "OR gate followed by a NOT gate" }, p3: { left: "XOR gate (Exclusive OR)", right: "AND, NOT and OR gates that form A.B' + A'.B" }, p4: { left: "XNOR gate (Exclusive NOR)", right: "AND, NOT and NOR gates, equivalent to A.B + A'.B'" } },
+    explanation: "NAND is AND with its output inverted, and NOR is OR with its output inverted. XOR is built from AND, NOT and OR gates as `A.B' + A'.B` (output 1 when the inputs are different). XNOR is built from AND, NOT and NOR gates. Its output is XOR inverted, namely `A.B + A'.B'` (output 1 when the inputs are the same).",
   },
   "f5-1.3.2-q03": {
     prompt: "Match each combination gate with the visual feature of its IEEE/ANSI symbol that sets it apart.",
@@ -868,7 +868,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "KSSM classifies 7 logic gates into 3 basic logic gates (NOT, AND, OR) and 4 combination logic gates (NAND, NOR, XOR, XNOR).",
   },
   "f5-1.3.2-q05": {
-    prompt: "Based on Reinforcement Exercise 1.3 Question 2 (p. 54), match the series of basic gates on the left with one equivalent combination gate symbol on the right.",
+    prompt: "Based on Table 1.3.3 (p. 41) and Reinforcement Exercise 1.3 Question 3 (p. 54), match the series of basic gates on the left with one equivalent combination gate symbol on the right.",
     pairs: { p1: { left: "The output of an AND gate connected directly to the input of a NOT gate", right: "Equivalent to one NAND gate symbol" }, p2: { left: "The output of an OR gate connected directly to the input of a NOT gate", right: "Equivalent to one NOR gate symbol" }, p3: { left: "The output of an XOR gate connected directly to the input of a NOT gate", right: "Equivalent to one XNOR gate symbol" }, p4: { left: "Two NOT gates connected in series on one input line A", right: "The final output returns to the original value of A" } },
     explanation: "Connecting a NOT gate to the output of AND, OR or XOR inverts the output to become NAND, NOR and XNOR; two inverters in series, on the other hand, cancel the inversion (`(A')' = A`).",
   },
@@ -880,7 +880,7 @@ export const english: Record<string, ItemEnglish> = {
   "f5-1.3.2-q07": {
     prompt: "Which logic gate is the only gate that can accept only **one single input**?",
     options: { a: "NOT gate", b: "AND gate", c: "NOR gate", d: "XOR gate" },
-    explanation: "According to the Did You Know section (p. 41), the number of inputs for all logic gates is two or more, except the NOT gate (inverter), which has only one input.",
+    explanation: "According to the Did You Know section (p. 42), the number of inputs for all logic gates is two or more, except the NOT gate (inverter), which has only one input.",
   },
   "f5-1.3.2-q08": {
     prompt: "What is the function of the **small circle** symbol at the tip of the output nose on the symbols for the `TAK` (NOT), `TAK DAN` (NAND), `TAK ATAU` (NOR) and `XTAKATAU` (XNOR) gates?",
@@ -1037,8 +1037,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The output of Gate 2 is `(A' + B)` and the output of Gate 3 is `(A · B)'`. Because Gate 4 is a NOR gate, the two outputs are added (`+`) and the whole result is barred (`'`).",
   },
   "f5-1.3.5-q09": {
-    prompt: "In Enrichment Exercise 1 Question 8 (p. 57), a circuit receives 3 inputs: `A` and `B` enter a NAND gate to produce `P`, while `B` and `C` enter a NOR gate to produce `Q`. Finally, `P` and `Q` enter an AND gate to produce `X`. What is the Boolean expression for `X`?",
-    explanation: "`P = (A · B)'` from the NAND gate, `Q = (B + C)'` from the NOR gate, and both are multiplied by the last AND gate to become `X = (A · B)' · (B + C)'`.",
+    prompt: "In Enrichment Exercise 1 Question 8 (p. 57), a circuit receives 3 inputs: `A` and `B` enter a NAND gate to produce `P`, while `C` enters a NOT gate to produce `Q`. Finally, `P`, the input `B` and `Q` enter one AND gate to produce `X`. What is the Boolean expression for `X`?",
+    explanation: "`P = (A · B)'` from the NAND gate and `Q = C'` from the NOT gate. The last AND gate combines `P`, `B` and `Q` into `X = (A · B)' · B · C'`.",
   },
   "f5-1.3.5-q10": {
     prompt: "Arrange the steps for deriving the Boolean expression for the circuit in Figure 1.3.3 (p. 48) in order from the input to the final output.",
@@ -1063,7 +1063,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Step 2 in the textbook (p. 50) explains that three gates are involved: two NOT gates to produce `A'` and `B'`, and one AND gate to connect `(A' DAN B')` (A' AND B').",
   },
   "f5-1.3.6-q04": {
-    prompt: "Referring to Table 1.3.7 of the textbook (p. 50) for the expression `F = A'B' + AB + AB'`, what is the value of output `F` when `A = 0` and `B = 1`?",
+    prompt: "Referring to Table 1.3.7 of the textbook (p. 51) for the expression `F = A'B' + AB + AB'`, what is the value of output `F` when `A = 0` and `B = 1`?",
     explanation: "When `A = 0, B = 1`: `A'B' = 1·0 = 0`, `AB = 0·1 = 0`, and `AB' = 0·0 = 0`. So `F = 0 + 0 + 0 = 0`.",
   },
   "f5-1.3.6-q05": {
@@ -1071,8 +1071,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "When `A = 1` and `B = 1`: the condition `(A = 0 ATAU B = 0)` is false (`0`), and the condition `(A = 1 DAN B = 0)` is also false (`0`). So `F = 0`.",
   },
   "f5-1.3.6-q06": {
-    prompt: "Referring to Activity 5(b) of the textbook (p. 51): `Q = (A' · B') + (A · B)`. State the value of `Q` when `A = 0` and `B = 0`.",
-    explanation: "When `A = 0, B = 0`: `A' = 1` and `B' = 1`, making `A' · B' = 1 · 1 = 1` while `A · B = 0`. So `Q = 1 + 0 = 1`.",
+    prompt: "Referring to Activity 5(b) of the textbook (p. 51): `Q = (A' · B') + (A · B)'`. State the value of `Q` when `A = 0` and `B = 0`.",
+    explanation: "When `A = 0, B = 0`: `A' = 1` and `B' = 1`, making `A' · B' = 1 · 1 = 1`. `A · B = 0`, so `(A · B)' = 1`. So `Q = 1 + 1 = 1`.",
   },
   "f5-1.3.6-q07": {
     prompt: "Given the logic statement: `Output F = 1 jika (A = 0 DAN B = 1) ATAU (A = 1 DAN B = 0)` (jika = if, DAN = AND, ATAU = OR). Which Boolean expression represents this statement correctly?",
@@ -1099,7 +1099,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Each `DAN` (AND) condition is built as an AND gate branch (with a NOT gate for inputs that are 0), then combined through an OR gate and tested in a truth table. The two branches do not depend on each other, so either the first or the second condition can be translated first.",
   },
   "f5-1.3.7-q01": {
-    prompt: "Referring to Example 6 of the textbook (p. 51, Alarm System): siren `F` will sound (`1`) if `(A = ON DAN B = ON)` OR `(A = OFF DAN B = OFF)` (DAN = AND), that is, `F = A·B + A'·B'`. Does the siren sound (`1`) or stay silent (`0`) when switch `A = 0 (OFF)` and `B = 0 (OFF)`?",
+    prompt: "Referring to Example 6 of the textbook (p. 52, Alarm System): siren `F` will sound (`1`) if `(A = ON DAN B = ON)` OR `(A = OFF DAN B = OFF)` (DAN = AND), that is, `F = A·B + A'·B'`. Does the siren sound (`1`) or stay silent (`0`) when switch `A = 0 (OFF)` and `B = 0 (OFF)`?",
     explanation: "When both `A = 0` and `B = 0`, the term `A'·B' = 1 · 1 = 1`, so `F = 0 + 1 = 1` (the siren sounds).",
   },
   "f5-1.3.7-q02": {
@@ -1134,7 +1134,7 @@ export const english: Record<string, ItemEnglish> = {
   "f5-1.3.7-q09": {
     prompt: "Look at the Example 6 Alarm System (`F = A·B + A'·B'`), which gives the output `1, 0, 0, 1` for `(0,0), (0,1), (1,0), (1,1)`. If an engineer wants to replace the whole circuit with **one single combination gate** to save chip size, which gate should be chosen?",
     options: { a: "XNOR gate (Exclusive NOR)", b: "XOR gate (Exclusive OR)", c: "NAND gate", d: "NOR gate" },
-    explanation: "The Did You Know section (p. 51) explains that Boolean equations make it easier to modify the size of a circuit by replacing gates; the output `1, 0, 0, 1` is fully equivalent to one `XTAKATAU` (XNOR) gate.",
+    explanation: "The Did You Know section (p. 52) explains that Boolean equations make it easier to modify the size of a circuit by replacing gates; the output `1, 0, 0, 1` is fully equivalent to one `XTAKATAU` (XNOR) gate.",
   },
   "f5-1.3.7-q10": {
     prompt: "A bank safe can only be opened (`F = 1`) when the Manager presses the approval switch (`M = 1`) **AND** at least one of two cashiers (`J1 = 1` **OR** `J2 = 1`) confirms the key. Which Boolean expression is correct?",
@@ -1148,7 +1148,7 @@ export const english: Record<string, ItemEnglish> = {
   "f5-1.3.7-q12": {
     prompt: "Why do computer engineers write the Boolean expression first when designing an integrated circuit for a control system?",
     options: { a: "So that the circuit can be simplified or replaced with equivalent gates without changing the output.", b: "Because a silicon chip can only work after the truth table paper is inserted into the plastic casing.", c: "So that all the logic gates can be removed and replaced with resistors only.", d: "To change the computer's binary system to a decimal system." },
-    explanation: "The Did You Know section (p. 51) stresses that Boolean expressions allow basic circuits (AND, NOT, OR) to be simplified or replaced with combination gates (NAND / NOR) that are more compact but produce the same output.",
+    explanation: "The Did You Know section (p. 52) stresses that Boolean expressions allow basic circuits (AND, NOT, OR) to be simplified or replaced with combination gates (NAND / NOR) that are more compact but produce the same output.",
   },
   "f5-2.1-b01": {
     prompt: "Classify each of the following SQL commands as Data Definition Language (DDL), Data Manipulation Language (DML) or Data Control Language (DCL).",
