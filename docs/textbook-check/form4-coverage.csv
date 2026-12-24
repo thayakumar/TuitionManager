@@ -1,0 +1,1063 @@
+﻿level,textbook_page,point,importance,tested_by_a_question,question_ids
+1.1.1,3,"Four reasons a strategy is needed: thinking skills, self-learning, developing concepts, two-way communication",core,yes,f4-1.1.1-q05 f4-1.1.1-q06
+1.1.1,3,Definition of problem solving: studying the details of a problem to get a solution,core,yes,f4-1.1.1-q12 f4-1.1-b12
+1.1.1,3,What computational thinking is for: understand a complex problem and build a sensible solution,core,yes,f4-1.1.1-q13 f4-1.1-b12
+1.1.1,4,The four computational thinking techniques by name,core,yes,f4-1.1.1-q01 f4-1.1.1-q02
+1.1.1,4,"Leraian: break a problem into smaller, controlled parts",core,yes,f4-1.1.1-q01 f4-1.1.1-q02 f4-1.1.1-q03 f4-1.1.1-q10 f4-1.1-b01 f4-1.1.1-q15 f4-1.1-b14 f4-1.1-b15
+1.1.1,5,Pengecaman corak: find similarities between and within problems,core,yes,f4-1.1.1-q01 f4-1.1.1-q02 f4-1.1.1-q03 f4-1.1-b01 f4-1.1.1-q15 f4-1.1-b15
+1.1.1,5,"Shared features are the pattern; colour, bell or wheel size are specific features",core,yes,f4-1.1.1-q02 f4-1.1-b08
+1.1.1,6,Peniskalaan: keep general features and ignore specific ones,core,yes,f4-1.1.1-q01 f4-1.1.1-q02 f4-1.1.1-q03 f4-1.1.1-q07 f4-1.1-b01 f4-1.1-b08 f4-1.1.1-q15 f4-1.1-b15
+1.1.1,6,Without abstraction the solution becomes inaccurate,core,yes,f4-1.1.1-q08
+1.1.1,6,"Model: a representation or general idea of the problem, formed after abstraction",core,yes,f4-1.1.1-q04
+1.1.1,7,Algoritma: a step-by-step plan or set of rules to solve a problem,core,yes,f4-1.1.1-q01 f4-1.1.1-q02 f4-1.1.1-q03 f4-1.1-b01 f4-1.1.1-q15 f4-1.1-b12 f4-1.1-b15
+1.1.1,7,In an algorithm every instruction is identified and carried out in the planned order,core,yes,f4-1.1.1-q14
+1.1.1,7,"An algorithm is the starting point of program design, as a flowchart or pseudocode",core,yes,f4-1.1-b06
+1.1.1,7,Founder of computational thinking,minor,yes,f4-1.1.1-q04
+1.1.1,8,Planning is computational thinking; following step-by-step instructions is programming (Waze example),core,yes,f4-1.1.1-q09
+1.1.1,4,Malaysia was the first ASEAN country to put computational thinking in the school curriculum,minor,no,
+1.1.1,9,Careers that come from programming skills,minor,no,
+1.1.2,10,"Three features of effective problem solving: cost, time, resources",core,yes,f4-1.1.2-q01 f4-1.1-b03 f4-1.1-b09 f4-1.1-b11
+1.1.2,10,Definition of cost,core,yes,f4-1.1.2-q01 f4-1.1-b03 f4-1.1.2-q12
+1.1.2,10,Questions a project committee asks about cost,minor,yes,f4-1.1.2-q15
+1.1.2,10,"Direct cost: for project activities, such as project workers' pay",minor,yes,f4-1.1.2-q02 f4-1.1-b02 f4-1.1-b07
+1.1.2,10,"Indirect cost: security, telephone bills",minor,yes,f4-1.1.2-q02 f4-1.1-b02
+1.1.2,10,Normal-duration project: done within the given time and cost,core,yes,f4-1.1.2-q05 f4-1.1-b17
+1.1.2,10,Crashing cost: maximum effort to finish in the shortest time,core,yes,f4-1.1.2-q05 f4-1.1-b02 f4-1.1-b17
+1.1.2,10,Crashing cost rises when project time falls,core,yes,f4-1.1.2-q05 f4-1.1.2-q06 f4-1.1-b07 f4-1.1.2-q16
+1.1.2,10,Time feature: the project is finished within the set time,core,yes,f4-1.1.2-q01 f4-1.1.2-q12
+1.1.2,10,Late activities raise the cost,core,yes,f4-1.1-b07 f4-1.1-b17
+1.1.2,10,"Finishing in a very short time costs more, for example by adding workers",core,yes,f4-1.1.2-q05 f4-1.1-b07 f4-1.1.2-q16
+1.1.2,10,Gantt chart: a planning schedule that shows the progress of all activities over time,core,yes,f4-1.1.2-q03 f4-1.1-b11
+1.1.2,10,"How to read a Gantt chart: activities left, time on top, bar length is start to end",core,yes,f4-1.1.2-q03 f4-1.1-b07 f4-1.1.2-q13
+1.1.2,11,Five facts a Gantt chart shows at a glance,core,yes,f4-1.1.2-q07 f4-1.1.2-q03 f4-1.1-b13
+1.1.2,10,"PERT chart: a tool to manage, schedule and coordinate project activities; shows task order",minor,yes,f4-1.1.2-q03 f4-1.1-b02
+1.1.2,10,PERT chart finds the minimum and maximum time of activities,minor,yes,f4-1.1.2-q03 f4-1.1-b02
+1.1.2,12,Definition of resources,core,yes,f4-1.1.2-q01 f4-1.1.2-q04 f4-1.1.2-q12
+1.1.2,12,"Three kinds of resources: financial, human, technology",core,yes,f4-1.1.2-q04 f4-1.1-b16
+1.1.2,12,Resource planning is management's job and aims for the best result,core,yes,f4-1.1.2-q11
+1.1.2,12,Careful planning avoids wasting resources,minor,yes,f4-1.1.2-q17
+1.1.2,12,"Lack of resources delays the project, then raises cost",core,yes,f4-1.1.2-q08 f4-1.1-b07 f4-1.1.2-q14
+1.1.2,12,Resource scheduling prevents shortages,core,yes,f4-1.1.2-q09 f4-1.1.2-q10 f4-1.1-b11
+1.1.2,12,"Four steps of resource scheduling, including monitoring officer and priority queue",core,yes,f4-1.1.2-q10 f4-1.1.2-q14
+1.1.3,14,The generic model has eight processes in a fixed order,core,yes,f4-1.1.3-q01 f4-1.1.3-q06 f4-1.1-b04 f4-1.1-b05 f4-1.1-b10 f4-1.1.3-q13 f4-1.1.3-q16
+1.1.3,14,The steps used depend on the type of problem,minor,yes,f4-1.1.3-q11
+1.1.3,14,Meaning of generik,minor,yes,f4-1.1.3-q12
+1.1.3,14,Programming helps pupils think creatively and innovatively,minor,yes,f4-1.1.3-q17
+1.1.3,14,"Step 1, collect and analyse data on cause and scope",core,yes,f4-1.1.3-q02 f4-1.1.3-q04 f4-1.1.3-q05 f4-1.1.3-q06 f4-1.1.3-q09 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q13 f4-1.1.3-q16
+1.1.3,14,"Step 2, decide the main problem, then the second one",core,yes,f4-1.1.3-q02 f4-1.1.3-q04 f4-1.1.3-q05 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q13 f4-1.1.3-q16
+1.1.3,15,"Step 3, generate ideas and remove obstacles",core,yes,f4-1.1.3-q02 f4-1.1.3-q04 f4-1.1-b04 f4-1.1-b05 f4-1.1-b10 f4-1.1.3-q13 f4-1.1.3-q16
+1.1.3,15,"Step 4, generate a solution plan",core,yes,f4-1.1.3-q02 f4-1.1.3-q10 f4-1.1-b04 f4-1.1-b10
+1.1.3,15,"Step 5, decide the action by choosing the best idea",core,yes,f4-1.1.3-q03 f4-1.1.3-q04 f4-1.1.3-q05 f4-1.1.3-q07 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q13 f4-1.1.3-q14 f4-1.1.3-q16
+1.1.3,15,"Step 6, carry out the solution with chosen tools and techniques",core,yes,f4-1.1.3-q03 f4-1.1.3-q04 f4-1.1.3-q05 f4-1.1.3-q10 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q13
+1.1.3,15,"Step 7, evaluate; if not satisfactory look for another action",core,yes,f4-1.1.3-q03 f4-1.1.3-q04 f4-1.1.3-q05 f4-1.1.3-q08 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q13 f4-1.1.3-q16
+1.1.3,15,"Step 8, improve the solution where it still falls short",core,yes,f4-1.1.3-q03 f4-1.1.3-q05 f4-1.1.3-q08 f4-1.1-b04 f4-1.1-b05 f4-1.1.3-q15 f4-1.1.3-q16
+1.1.3,17,"The chosen action depends on cost, time and resources",minor,yes,f4-1.1.3-q07
+1.1.3,15,Another model: creative problem solving by Osborn and Parnes,minor,no,
+1.2.1,20,Definition of algorithm as a set of instructions,core,yes,f4-1.1.1-q01
+1.2.1,20,An algorithm can be refined by adding detail,core,yes,f4-1.2.1-q07
+1.2.1,21,Three must-have features of an algorithm,core,yes,f4-1.2.1-q06
+1.2.1,22,"Everyday examples of algorithms: recipes, manuals, directions",minor,yes,f4-1.2.1-q17
+1.2.1,22,"Five steps to produce an algorithm: analyse, write general steps, check clarity, refine, end with output",core,yes,f4-1.2.1-q11 f4-1.2-b13
+1.2.1,22,The last instruction must give the required output; this is the algorithm's limit,core,yes,f4-1.2.1-q12 f4-1.2-b13
+1.2.1,22,Definition of a computer,core,yes,f4-1.2.1-q13
+1.2.1,22,All computer programs are software that make the hardware work,minor,no,
+1.2.1,22,A program is an algorithm written in a programming language,core,yes,f4-1.2.1-q10 f4-1.1-b06
+1.2.1,22,"Software works as Input, Process, Output",core,yes,f4-1.2.1-q01 f4-1.2.1-q05 f4-1.2.1-q09
+1.2.1,22,"Input: numbers, characters, words, sound or pictures entered by the user",core,yes,f4-1.2.1-q01 f4-1.2.1-q05 f4-1.2.1-q19
+1.2.1,23,Process: changes input with a formula or logic,core,yes,f4-1.2.1-q01 f4-1.2.1-q05 f4-1.2.1-q19
+1.2.1,23,Output: the value shown on screen,core,yes,f4-1.2.1-q01 f4-1.2.1-q05 f4-1.2.1-q09 f4-1.2.1-q19
+1.2.1,23,IPO analysis is done before writing an algorithm,core,yes,f4-1.2.1-q14
+1.2.1,23,"Steps of an IPO analysis for input, process and output",core,yes,f4-1.2.1-q01 f4-1.2.1-q05 f4-1.2.1-q19
+1.2.1,24,An algorithm is an abstract solution built on basic instructions,minor,no,
+1.2.1,24,A process that basic instructions cannot describe may not suit a computer,minor,yes,f4-1.2.1-q18
+1.2.1,24,Two ways to represent an algorithm: pseudocode and flowchart,core,yes,f4-1.2.1-q04 f4-1.1-b06
+1.2.1,24,Pseudocode: control structures in everyday language with line numbers,core,yes,f4-1.2.1-q04 f4-1.2-b16
+1.2.1,24,Pseudocode is not a programming language,core,yes,f4-1.2.1-q15 f4-1.2-b16
+1.2.1,24,Five steps to write pseudocode,core,yes,f4-1.2.2-q01
+1.2.1,24,Flowchart: graphic symbols stand for the instructions,core,yes,f4-1.2.1-q04
+1.2.1,25,A flowchart is made of nodes and connecting lines,core,yes,f4-1.2.1-q04
+1.2.1,25,Terminal symbol marks the start and the end,core,yes,f4-1.2.1-q03
+1.2.1,25,Input/Output symbol (parallelogram),core,yes,f4-1.2.1-q03 f4-1.2-b18
+1.2.1,25,Process symbol (rectangle),core,yes,f4-1.2.1-q03 f4-1.2-b18
+1.2.1,25,Connector symbol (small circle),core,yes,f4-1.2.1-q04 f4-1.2-b18
+1.2.1,25,"Decision symbol (rhombus): one arrow in, two arrows out",core,yes,f4-1.2.1-q03 f4-1.2-b18
+1.2.1,25,Arrow shows the flow of activity,core,yes,f4-1.2.1-q04
+1.2.1,26,Steps to draw a flowchart from Mula to Tamat,core,yes,f4-1.2.1-q16
+1.2.1,26,Arrows must touch the nodes or the flowchart is incomplete,minor,yes,f4-1.2.1-q08
+1.2.1,26,Flowcharts were first introduced by Frank Gilbreth in 1921,minor,no,
+1.2.2,27,The three control structures,core,yes,f4-1.2-b02
+1.2.2,27,Sequence: carries out instructions one by one,core,yes,f4-1.2-b02 f4-1.2.2-q01 f4-1.2.2-q16
+1.2.2,27,A different order can give a different output,core,yes,f4-1.2.3-q07
+1.2.2,29,Interactive input: the user types the data,core,yes,f4-1.2.2-q09 f4-1.3.6-q07
+1.2.2,29,Variable: memory space set aside to receive and store data,core,yes,f4-1.2.2-q11
+1.2.2,29,Assignment gives the variable the same value on every run,core,yes,f4-1.2.2-q09
+1.2.2,29,In an assignment the right-hand value is stored in the left-hand variable,core,yes,f4-1.2.4-q04 f4-1.2.4-q11 f4-1.3.5-q08 f4-1.2.4-q19
+1.2.2,30,Arithmetic operators and their meanings (Jadual 1.2),core,yes,f4-1.3.5-q10
+1.2.2,30,Why * and / are used for multiply and divide,minor,yes,f4-1.2.2-q13
+1.2.2,31,Usual words in input nodes and in output nodes,core,yes,f4-1.2.1-q02
+1.2.2,32,Selection: lets software decide based on a condition,core,yes,f4-1.2-b02 f4-1.2.2-q02
+1.2.2,32,Only one of two branches runs; the other is ignored,core,yes,f4-1.2.4-q05 f4-1.2.5-q03 f4-1.2.5-q10 f4-1.2-b08 f4-1.2.4-q16 f4-1.2.5-q17
+1.2.2,33,A condition is a logical expression that gives Benar or Palsu,core,yes,f4-1.2.2-q12
+1.2.2,33,What relational operators do,core,yes,f4-1.2.2-q07 f4-1.2-b06
+1.2.2,33,The six relational operators and their meanings,core,yes,f4-1.2.2-q08 f4-1.2.2-q07 f4-1.2-b06 f4-1.2.2-q12
+1.2.2,34,Writing a logical expression for a minimum value,core,yes,f4-1.2.2-q07 f4-1.2.3-q05 f4-1.2.2-q14 f4-1.2.5-q20
+1.2.2,34,JIKA with MULA_JIKA and TAMAT_JIKA holds the Benar block,core,yes,f4-1.2.2-q02 f4-1.2.2-q03 f4-1.2.5-q10 f4-1.2.2-q14
+1.2.2,34,JIKA_TIDAK holds the Palsu block,core,yes,f4-1.2.2-q02 f4-1.2.2-q03 f4-1.2.5-q03 f4-1.2.5-q10 f4-1.2.2-q14
+1.2.2,35,Selection flowchart: rhombus with one arrow in and Benar/Palsu arrows out to different blocks,core,yes,f4-1.2.1-q03
+1.2.2,38,"Modulo finds the remainder; even gives 0, odd gives 1",minor,yes,f4-1.2.2-q03 f4-1.2.5-q04 f4-1.3.5-q07
+1.2.2,39,Repetition: repeat a block until a stop condition or a set count,core,yes,f4-1.2.2-q04 f4-1.2.2-q05 f4-1.2-b02
+1.2.2,39,SELAGI with MULA_SELAGI and TAMAT_SELAGI syntax,core,yes,f4-1.2.2-q04 f4-1.2.2-q05 f4-1.2.2-q10 f4-1.2.2-q15
+1.2.2,39,Benar repeats the block; Palsu skips it,core,yes,f4-1.2.5-q11 f4-1.2.5-q05 f4-1.2.4-q07 f4-1.2.2-q15 f4-1.2.4-q15 f4-1.2.4-q20 f4-1.2.5-q16 f4-1.2.5-q19 f4-1.2-b14 f4-1.2-b15
+1.2.2,40,In a repetition flowchart the Benar arrow turns back to the condition,core,yes,f4-1.2.2-q06 f4-1.2-b02
+1.2.2,40,Using a counter to repeat a set number of times,core,yes,f4-1.2.2-q04 f4-1.2.2-q10 f4-1.2.4-q06 f4-1.2-b03 f4-1.2.2-q15 f4-1.2-b14
+1.2.3,43,Test the algorithm before coding because fixing code is slower and costs more,core,yes,f4-1.2.3-q08 f4-1.2-b11
+1.2.3,43,Goal of testing: correct logic and a more efficient algorithm,core,yes,f4-1.2.3-q12
+1.2.3,43,"Four features of a tested algorithm: easy to understand, complete, efficient, meets design criteria",core,yes,f4-1.2.3-q13
+1.2.3,43,An algorithm with errors leads to a program with errors,core,yes,f4-1.2-b11
+1.2.3,44,Syntax error: careless use of the programming language,core,yes,f4-1.2-b01 f4-1.2.3-q09 f4-1.2-b17
+1.2.3,44,The compiler finds syntax errors automatically,core,yes,f4-1.2-b01
+1.2.3,44,Algorithm errors do not cause syntax errors,core,yes,f4-1.2.3-q09 f4-1.2-b11
+1.2.3,44,Logic error: the software does not do what it should,core,yes,f4-1.2-b01 f4-1.2.3-q02 f4-1.2-b05
+1.2.3,44,"Logic error type 1, wrong function (wrong expression)",core,yes,f4-1.2.3-q02 f4-1.2.3-q20 f4-1.2-b17
+1.2.3,44,"Logic error type 2, incomplete function",core,yes,f4-1.2.3-q03 f4-1.2-b17
+1.2.3,44,"Logic error type 3, inexact output from an unsuitable data type or wrong assignment",core,yes,f4-1.2.3-q14
+1.2.3,44,Run-time error: appears when the program runs,core,yes,f4-1.2.3-q11 f4-1.2-b01 f4-1.2.3-q15
+1.2.3,44,"Signs of a run-time error: cannot start, very slow, not responding",core,yes,f4-1.2.3-q15 f4-1.2-b17
+1.2.3,44,"Causes of run-time errors: wrong order, empty variable, divide by zero, endless loop",core,yes,f4-1.2.3-q06 f4-1.2.3-q07 f4-1.2.3-q11 f4-1.2-b17
+1.2.3,45,Desk-checking: manual testing with paper and pencil,core,yes,f4-1.2-b01 f4-1.2.3-q08
+1.2.3,45,The four steps of testing an algorithm,core,yes,f4-1.2-b04
+1.2.3,45,"Output Dijangka is found by hand, without the algorithm",core,yes,f4-1.2-b04 f4-1.2.5-q09
+1.2.3,45,Output Diperoleh is what the algorithm gives,core,yes,f4-1.2-b04 f4-1.2.5-q09
+1.2.3,46,Number of columns in the test table,core,yes,f4-1.2.3-q10 f4-1.2.3-q16
+1.2.3,46,"What each column holds: line number, variables, I/O",core,yes,f4-1.2.3-q10 f4-1.2.4-q12 f4-1.2.4-q18
+1.2.3,46,The table has as many rows as the algorithm has lines,core,yes,f4-1.2.3-q16
+1.2.3,46,If outputs match the algorithm may be error free; repeat with other inputs,core,yes,f4-1.2.5-q12 f4-1.2.5-q09
+1.2.3,47,"Fix 'hard to understand': use simple, short, consistent language",core,yes,f4-1.2.3-q17 f4-1.2-b12
+1.2.3,47,Fix 'incomplete': add lines for the missing function,core,yes,f4-1.2.3-q03 f4-1.2-b12
+1.2.3,47,Fix 'not efficient': remove unused statements,core,yes,f4-1.2-b10 f4-1.2.3-q19 f4-1.2-b12
+1.2.3,47,"If a selection always gives the same result, drop a branch and use sequence",core,yes,f4-1.2-b10
+1.2.3,47,"If a loop condition is always Palsu, check whether the loop is needed",core,yes,f4-1.2.3-q18
+1.2.3,47,"If a loop condition is always Benar, check how the variable is updated",core,yes,f4-1.2.3-q06 f4-1.2.3-q21
+1.2.3,47,"Fix 'does not meet criteria': check expressions, line order and assignments",core,yes,f4-1.2.3-q01 f4-1.2.3-q02 f4-1.2.3-q07 f4-1.2-b05 f4-1.2.3-q20 f4-1.2-b12
+1.2.3,47,Checklist of six things to check when fixing an algorithm,minor,no,
+1.2.3,49,null: a text variable that has no value yet,minor,yes,f4-1.2.4-q08
+1.2.4,51,A variable's value is not fixed; any line may change it,core,yes,f4-1.2.4-q01 f4-1.2.4-q02 f4-1.2.4-q03 f4-1.2.4-q10 f4-1.2-b07 f4-1.2.4-q14 f4-1.2.4-q16 f4-1.2.4-q17 f4-1.2.4-q18 f4-1.2.4-q19 f4-1.2.4-q20
+1.2.4,51,A variable table is used to trace values at each stage,core,yes,f4-1.2.4-q12 f4-1.2.4-q09 f4-1.2.4-q15
+1.2.4,51,"Steps to build the trace table: numbered rows, I/O column, one column per variable",core,yes,f4-1.2.4-q13
+1.2.4,51,How a percentage increase is written: z = z * 0.25 + z,minor,yes,f4-1.2.4-q01 f4-1.2.4-q02 f4-1.2.4-q17
+1.2.4,51,All values are cleared at the last line,core,yes,f4-1.2.4-q09
+1.2.5,52,Output is the variable's value at the moment PAPAR runs,core,yes,f4-1.2.5-q08 f4-1.2.5-q01 f4-1.2.5-q02 f4-1.2-b07 f4-1.2.5-q18
+1.2.5,52,Comparing with the expected output is the only way to confirm output,core,yes,f4-1.2.5-q09
+1.2.5,52,Expected output is worked out by hand,core,yes,f4-1.2-b04 f4-1.2.5-q15
+1.2.5,52,Correct output equals the expected output,core,yes,f4-1.2.5-q09
+1.2.5,53,"Steps to check output: variables, test data, expected result, table, compare",core,yes,f4-1.2.5-q13
+1.2.5,53,Work out the output of an algorithm for given inputs,core,yes,f4-1.2.5-q01 f4-1.2.5-q02 f4-1.2.5-q03 f4-1.2.5-q04 f4-1.2.5-q05 f4-1.2.5-q06 f4-1.2.5-q07 f4-1.2-b08 f4-1.2.5-q14 f4-1.2.5-q15 f4-1.2.5-q16 f4-1.2.5-q17 f4-1.2.5-q19 f4-1.2-b15
+1.2.5,53,Test again with different inputs to be sure,core,yes,f4-1.2.5-q12 f4-1.2.5-q09 f4-1.2.5-q20
+1.2.6,54,Every line of an algorithm can be turned into code,core,yes,f4-1.2.6-q08 f4-1.2.6-q10
+1.2.6,54,Algorithms are universal and not tied to one language,core,yes,f4-1.2.6-q07
+1.2.6,54,"Names of common programming languages: Visual Basic, Java, C#",core,yes,f4-1.2.6-q12
+1.2.6,54,Other popular programming languages,minor,yes,f4-1.2.6-q13
+1.2.6,54,Mula becomes public static void main,core,yes,f4-1.2.6-q02 f4-1.2.6-q10 f4-1.2.6-q11 f4-1.2.6-q14 f4-1.2.6-q19
+1.2.6,54,PAPAR becomes System.out.print or println,core,yes,f4-1.2.6-q01 f4-1.2-b09 f4-1.2.6-q10 f4-1.2.6-q11 f4-1.2.6-q16 f4-1.2.6-q18 f4-1.2.6-q19
+1.2.6,54,INPUT becomes a Scanner reading statement,core,yes,f4-1.2.6-q03 f4-1.2.6-q10 f4-1.2.6-q15 f4-1.2.6-q17 f4-1.2.6-q19
+1.2.6,54,Tamat becomes the closing brace,core,yes,f4-1.2.6-q09 f4-1.2.6-q10 f4-1.2.6-q19
+1.3.1,57,Definition of data type,core,yes,f4-1.3.1-q13
+1.3.1,57,int uses 4 bait,core,yes,f4-1.3.1-q01 f4-1.3.1-q06 f4-1.3.1-q07 f4-1.3.1-q11 f4-1.3-b02 f4-1.3-b13
+1.3.1,57,Smallest and largest int value,core,yes,f4-1.3.1-q14
+1.3.1,57,float uses 4 bait,core,yes,f4-1.3.1-q05 f4-1.3.1-q18 f4-1.3.1-q20
+1.3.1,57,double uses 8 bait,core,yes,f4-1.3.1-q02 f4-1.3.1-q06 f4-1.3.1-q11 f4-1.3-b02 f4-1.3.1-q18 f4-1.3.1-q19 f4-1.3.1-q20 f4-1.3-b13
+1.3.1,57,char holds one character in 2 bait,core,yes,f4-1.3.1-q03 f4-1.3.1-q06 f4-1.3.1-q07 f4-1.3.1-q17 f4-1.3.1-q18 f4-1.3-b13
+1.3.1,57,String has no length limit and uses more than 10 bait,core,yes,f4-1.3.1-q10
+1.3.1,57,boolean uses 1 bit,core,yes,f4-1.3.1-q04
+1.3.1,57,Two classes of data type: primitive and non-primitive,core,yes,f4-1.3.1-q12 f4-1.3.1-q08 f4-1.3-b01
+1.3.1,58,"Primitive data: most basic form, also called unstructured data",core,yes,f4-1.3.1-q12
+1.3.1,58,"Non-primitive data: a combination of basic values, also called structured data",core,yes,f4-1.3.1-q12 f4-1.3.1-q08
+1.3.1,58,"Tree of data types: String and Array are non-primitive, the rest primitive",core,yes,f4-1.3.1-q08 f4-1.3-b01 f4-1.3-b18
+1.3.1,58,"The integer group holds byte, short, int and long",core,yes,f4-1.3.1-q15 f4-1.3-b18
+1.3.1,58,The operating system uses the data type to decide what is stored in memory,core,yes,f4-1.3.1-q16
+1.3.1,58,Choosing the right data type saves memory,core,yes,f4-1.3.1-q09 f4-1.3.1-q11
+1.3.1,59,Memory is measured in bait,minor,yes,f4-1.3.1-q07
+1.3.2,59,Suitable data types help avoid syntax errors,core,yes,f4-1.3.2-q04
+1.3.2,59,The data type shows what kind of data a variable holds,core,yes,f4-1.3.2-q02 f4-1.3.2-q05 f4-1.3-b09
+1.3.2,60,Integer: a number with no fraction or decimal,core,yes,f4-1.3.2-q01 f4-1.3.2-q02 f4-1.3.2-q04 f4-1.3.2-q05 f4-1.3.2-q13 f4-1.3.2-q15 f4-1.3.2-q16 f4-1.3-b12
+1.3.2,60,Real number: has a decimal point or fraction; float or double,core,yes,f4-1.3.2-q01 f4-1.3.2-q02 f4-1.3.2-q05 f4-1.3.2-q07 f4-1.3.5-q12 f4-1.3-b05 f4-1.3.2-q13 f4-1.3.2-q15 f4-1.3.2-q16 f4-1.3.4-q19 f4-1.3-b12
+1.3.2,60,double is used for large decimal numbers,core,yes,f4-1.3.2-q11
+1.3.2,61,"Character and string: spaces, text, words or symbols",core,yes,f4-1.3.2-q01 f4-1.3.2-q02
+1.3.2,61,String is the type for text,core,yes,f4-1.3.2-q01 f4-1.3.4-q02 f4-1.3-b08 f4-1.3-b09 f4-1.2.6-q15 f4-1.3.2-q13
+1.3.2,61,char uses single quotes and String uses double quotes (shown in code),core,yes,f4-1.3.2-q09 f4-1.3.2-q03 f4-1.3.2-q04 f4-1.3.4-q04 f4-1.3-b08 f4-1.3.2-q14 f4-1.3.6-q17 f4-1.3-b12
+1.3.2,61,Boolean: a choice of true or false,core,yes,f4-1.3.2-q05 f4-1.3.2-q03 f4-1.3.2-q10 f4-1.3.4-q05 f4-1.3.2-q13 f4-1.3.2-q14 f4-1.3.4-q18 f4-1.3-b12
+1.3.2,57,Definition of a comment,minor,yes,f4-1.3.2-q12
+1.3.2,57,Three ways to write a comment in Java,minor,yes,f4-1.3.2-q08 f4-1.3.2-q12
+1.3.3,62,Scope: the area where a variable or constant can validly be used,core,yes,f4-1.3.3-q11
+1.3.3,62,Two scopes: global and local,core,yes,f4-1.3.3-q01 f4-1.3.3-q02 f4-1.3.3-q03 f4-1.3.3-q14
+1.3.3,63,Global variable is declared outside any function,core,yes,f4-1.3.3-q01 f4-1.3.3-q02 f4-1.3.3-q03 f4-1.3.3-q14 f4-1.3.3-q15
+1.3.3,63,Global variable can be used in any function,core,yes,f4-1.3.3-q01 f4-1.3.3-q04 f4-1.3.3-q05 f4-1.3.3-q15 f4-1.3.3-q16
+1.3.3,63,Global variable lasts to the end of the program,core,yes,f4-1.3.3-q12
+1.3.3,62,Memory for the variable is released when the procedure ends,core,yes,f4-1.3.3-q13
+1.3.3,63,Global variable is called static in Java,minor,yes,f4-1.3.3-q09 f4-1.3.3-q01
+1.3.3,62,Local variable works only in the subprogram where it is declared,core,yes,f4-1.3.3-q01 f4-1.3.3-q02 f4-1.3.3-q03 f4-1.3.3-q05 f4-1.3.3-q14
+1.3.3,63,Local variable cannot be used outside its function,core,yes,f4-1.3.3-q01 f4-1.3.3-q04 f4-1.3.3-q10 f4-1.3.3-q15 f4-1.3-b15
+1.3.3,63,"If names are the same, the local variable is used",core,yes,f4-1.3.3-q06 f4-1.3.3-q07 f4-1.3-b03 f4-1.3.3-q15 f4-1.3.3-q16
+1.3.3,63,Two functions may use the same local variable name,core,yes,f4-1.3.3-q08 f4-1.3.3-q15
+1.3.4,56,Variables and constants must be declared before use,core,yes,f4-1.3.4-q10 f4-1.3.4-q11 f4-1.3.4-q20 f4-1.3-b16 f4-1.3-b17
+1.3.4,56,"Variable: temporary storage for numbers, text and objects",core,yes,f4-1.3.4-q12
+1.3.4,56,A variable holds no value after the program ends,core,yes,f4-1.2.4-q09 f4-1.3-b17
+1.3.4,56,A variable's value may change but its name stays,core,yes,f4-1.3.4-q13 f4-1.3-b17
+1.3.4,56,"A variable's name should match what it stores, such as kosKasut",core,yes,f4-1.3.4-q14
+1.3.4,56,The computer uses the variable name to find its value in memory,minor,yes,f4-1.3.4-q17
+1.3.4,57,Constant: a value that stays fixed while the program runs,core,yes,f4-1.3.4-q08 f4-1.3-b06 f4-1.3-b01 f4-1.3-b17
+1.3.4,57,"Examples of values suited to constants: Pi, days in a week, hours in a day",minor,yes,f4-1.3.4-q01
+1.3.4,57,The declared type must match the value,core,yes,f4-1.3.2-q04 f4-1.3.4-q02
+1.3.4,64,"Three processes: declaration, initialisation and assigning a value",core,yes,f4-1.3.4-q15
+1.3.4,64,"Identifier: the name of an object, variable, constant, procedure or function",minor,yes,f4-1.3.4-q06
+1.3.4,64,"A variable's type sets its size, memory layout and allowed operations",core,yes,f4-1.3.4-q16
+1.3.4,64,A declaration needs a data type and a variable name,core,yes,f4-1.3.4-q10 f4-1.3.4-q02
+1.3.4,65,Syntax to declare and assign in one line,core,yes,f4-1.3.4-q07 f4-1.3.4-q02 f4-1.3.4-q04 f4-1.3.4-q05 f4-1.3.4-q18
+1.3.4,65,"Declare first, then assign the value on its own line",core,yes,f4-1.3.4-q10 f4-1.2.6-q11 f4-1.3.4-q20
+1.3.4,66,Several variables of one type can be declared in one line,minor,yes,f4-1.3.4-q09
+1.3.4,67,A float value ends with f,minor,yes,f4-1.3.4-q03 f4-1.3.2-q03 f4-1.3-b08 f4-1.3.4-q19
+1.3.4,67,A constant is declared with final,core,yes,f4-1.3.4-q01 f4-1.3.4-q08 f4-1.3-b01 f4-1.3-b08 f4-1.3-b16
+1.3.5,68,Assignment statement gives a value to a variable using =,core,yes,f4-1.3.5-q08 f4-1.3.5-q14 f4-1.3.5-q19 f4-1.3.5-q20
+1.3.5,68,One statement can assign the same value to several variables,core,yes,f4-1.3.5-q02 f4-1.3.5-q15
+1.3.5,68,"Arithmetic statement: uses add, subtract, multiply or divide",core,yes,f4-1.3.5-q03 f4-1.3.5-q10 f4-1.3.5-q18
+1.3.5,68,The book's rule that arithmetic is read from left to right only,core,no,
+1.3.5,68,Use brackets for the operation that must be done first,core,yes,f4-1.2.3-q04 f4-1.3.5-q01 f4-1.3.5-q05 f4-1.3.5-q06 f4-1.3.5-q09 f4-1.3-b11 f4-1.3.5-q13 f4-1.3.5-q17 f4-1.3.5-q18 f4-1.3-b14 f4-1.5-b14
+1.3.5,69,"Java signs for the four operations: +, -, *, /",core,yes,f4-1.3.5-q10 f4-1.3.5-q03 f4-1.3.5-q16 f4-1.3.5-q17
+1.3.5,69,A variable can be updated with its own old value,core,yes,f4-1.3.5-q03 f4-1.3.5-q02 f4-1.3-b03 f4-1.3.5-q15 f4-1.3.5-q16 f4-1.3.5-q19 f4-1.5-b14
+1.3.6,70,"Two kinds of program: values fixed in the code, or typed in while running",core,yes,f4-1.3.6-q07
+1.3.6,70,Import Scanner at the top of the program,core,yes,f4-1.3.6-q01 f4-1.3.6-q10 f4-1.3-b07 f4-1.3.6-q12 f4-1.3.6-q19
+1.3.6,70,Create a Scanner object that reads the keyboard,core,yes,f4-1.3.6-q05 f4-1.3.6-q08 f4-1.3.6-q10 f4-1.3.6-q11 f4-1.3.6-q13 f4-1.3.6-q19
+1.3.6,70,nextInt() reads a whole number,core,yes,f4-1.3.6-q02 f4-1.3.6-q11 f4-1.3.6-q14 f4-1.3.6-q15 f4-1.3.6-q19 f4-1.3-b14
+1.3.6,71,next() reads text,core,yes,f4-1.3.6-q03 f4-1.3.6-q11 f4-1.3.6-q16
+1.3.6,71,println shows text joined with a variable's value,core,yes,f4-1.3.6-q11 f4-1.3.6-q10 f4-1.2.6-q16 f4-1.3.6-q15
+1.3.6,71,No typing is needed when values are already in the program,minor,yes,f4-1.3.6-q07 f4-1.3.6-q18
+1.3.6,70,Worked example: area of a triangle from two typed inputs,minor,yes,f4-1.3.6-q06
+1.1.1,2,"Definition of a problem: a doubt, unwanted situation, challenge or opportunity in life",core,yes,f4-1.1.1-q11 f4-1.1-b12
+1.1.1,2,Decision-making skill is needed to plan problem solving strategies,minor,yes,f4-1.1.1-q16
+1.1.1,2,"A programmer understands the solution first, then turns it into an algorithm",core,yes,f4-1.1-b06 f4-1.1-b18
+1.1.1,2,The CPU is the part that carries out instructions,core,yes,f4-1.1.1-q04 f4-1.1-b06
+1.1.1,2,Sintaks: exact rules a computer needs to carry out instructions correctly,core,yes,f4-1.1.1-q04 f4-1.1-b06
+1.2.6,2,Worked example: a full Java program that shows Hello Malaysia,minor,yes,f4-1.2.6-q11
+1.4.1(i),78,if-else runs one block when the condition is true and the other block when it is false,core,yes,f4-1.4.1-i-q01 f4-1.4.1-i-q04
+1.4.1(i),78,A condition gives a Boolean result: Ya (Benar) or Tidak (Palsu),core,yes,f4-1.4.1-i-q11
+1.4.1(i),78,Syntax of if-else: if (condition) { ... } else { ... },core,yes,f4-1.4.1-i-q19
+1.4.1(i),78,Flowchart of if-else: one decision with a Benar path and a Palsu path that meet again,core,yes,f4-1.4.1-i-q20
+1.4.1(i),78,"Everyday questions can be written as Boolean conditions, such as egg temperature within 37 to 39",minor,yes,f4-1.4.2-q09 f4-1.4-b04
+1.4.1(i),79,if-else-if tries a new condition when the earlier one is false,core,yes,f4-1.4.1-i-q02 f4-1.4.1-i-q07 f4-1.4-b11
+1.4.1(i),79,"In if-else-if, once a condition is true only its statement runs and the rest are not tested",core,yes,f4-1.4.1-i-q05 f4-1.4.1-i-q09 f4-1.4-b05 f4-1.4-b11 f4-1.4.1-i-q23
+1.4.1(i),79,The last else in if-else-if runs when every condition is false,core,yes,f4-1.4.1-i-q22
+1.4.1(i),79,Flowchart of if-else-if: each Tidak path leads to the next condition,core,yes,f4-1.4.1-i-q23
+1.4.1(i),80,Range decisions such as grades are written as ordered if-else-if conditions,minor,yes,f4-1.4.1-i-q02 f4-1.4.1-i-q12
+1.4.1(ii),80,Weakness of if-else-if: many repeated statements for many decisions cause confusion,core,yes,f4-1.4.1-ii-q12
+1.4.1(ii),80,switch-case is used to overcome the weakness of if-else-if and is easier to understand,core,yes,f4-1.4.1-ii-q13
+1.4.1(ii),80,switch-case matches one test value with several case candidates,core,yes,f4-1.4.1-ii-q01 f4-1.4.1-ii-q11 f4-1.4.1-ii-q13 f4-1.4-b12
+1.4.1(ii),80,Post office counters as a picture of switch-case: input is matched with a candidate,minor,yes,f4-1.4.1-ii-q18
+1.4.1(ii),81,"The switch test can be a number, a letter or a string",core,yes,f4-1.4.1-ii-q08 f4-1.4.1-ii-q19
+1.4.1(ii),81,"When the test equals a case value, the statements after that case run",core,yes,f4-1.4.1-ii-q05 f4-1.4.1-ii-q11 f4-1.4-b02 f4-1.4.1-ii-q15 f4-1.4.1-ii-q19
+1.4.1(ii),81,break leaves the switch block,core,yes,f4-1.4.1-ii-q02 f4-1.4.1-ii-q07 f4-1.4-b07 f4-1.4.1-ii-q16
+1.4.1(ii),81,"Without break, the statements of the next case also run",core,yes,f4-1.4.1-ii-q04 f4-1.4-b02 f4-1.4.1-ii-q16 f4-1.4-b15
+1.4.1(ii),81,default is an optional extra step in switch,core,yes,f4-1.4.1-ii-q09
+1.4.1(ii),81,default runs when no case value matches,core,yes,f4-1.4.1-ii-q03 f4-1.4-b02 f4-1.4-b07 f4-1.4.1-ii-q17
+1.4.1(ii),81,default guarantees that at least one statement runs,core,yes,f4-1.4.1-ii-q14
+1.4.1(ii),81,"Syntax of switch-case: switch (test), case blocks with break, then default",core,yes,f4-1.4.1-ii-q01 f4-1.4.1-ii-q06 f4-1.4.1-ii-q10
+1.4.1(ii),81,"Flow of switch-case: each case is checked in turn, and default is reached last",core,yes,f4-1.4.1-ii-q11 f4-1.4.1-ii-q17
+1.4.1(ii),82,switch-case can turn a month number into the month name,minor,yes,f4-1.4.1-ii-q15
+1.4.2,84,Conditions use two categories of operators: relational and logical,core,yes,f4-1.4.2-q13 f4-1.4-b16
+1.4.2,84,A relational operator compares two values and gives a Boolean result,core,yes,f4-1.4.2-q01 f4-1.4-b08
+1.4.2,84,A logical operator joins Boolean expressions into a more complex condition,core,yes,f4-1.4.2-q14
+1.4.2,84,Relational operators are also called operator bandingan,minor,yes,f4-1.4.2-q17
+1.4.2,84,"A comparison has three parts: variable, comparison operator and condition value",core,yes,f4-1.4.2-q15
+1.4.2,84,A variable holds the value assigned to it when or after it is declared,minor,yes,f4-1.5.3-q04 f4-1.5.3-q07 f4-1.5.3-q10 f4-1.5.3-q16 f4-1.5.3-q20
+1.4.2,84,Meaning of == (equal) and != (not equal),core,yes,f4-1.4.2-q08
+1.4.2,84,"Meaning of >, >=, < and <=",core,yes,f4-1.4.2-q09 f4-1.4.2-q12 f4-1.4.1-i-q03 f4-1.4.1-i-q06 f4-1.4-b08
+1.4.2,86,"if-else-if with > and == sorts a number into positive, zero or negative",minor,yes,f4-1.4.2-q18
+1.4.2,86,Two or more conditions can be tested together by joining them with logical operators,core,yes,f4-1.4.2-q02 f4-1.4.2-q06 f4-1.4-b09
+1.4.2,86,"The three common logical operators are AND, OR and NOT",core,yes,f4-1.4.2-q16
+1.4.2,87,AND needs every condition to be true,core,yes,f4-1.4.2-q02 f4-1.4.2-q09 f4-1.4.2-q11 f4-1.4-b04 f4-1.4.2-q20 f4-1.4.2-q21
+1.4.2,87,AND is written && in Java,core,yes,f4-1.4.2-q09 f4-1.4-b04 f4-1.4.2-q20
+1.4.2,87,"If one condition is false, AND gives false (Jadual 1.10)",core,yes,f4-1.4.2-q02 f4-1.4.2-q11 f4-1.4-b05 f4-1.4-b08
+1.4.2,87,Side box: & and | are the Boolean logic AND and OR operators,minor,no,
+1.4.2,88,OR needs only one condition to be true,core,yes,f4-1.4.2-q03 f4-1.4.2-q10 f4-1.4-b04 f4-1.4-b13
+1.4.2,88,OR is written || in Java,core,yes,f4-1.4.2-q07
+1.4.2,88,OR is false only when both conditions are false,core,yes,f4-1.4-b08 f4-1.4.2-q19
+1.4.2,88,"Memory tip: AND wants all correct, OR wants just one correct",minor,no,
+1.4.2,88,NOT changes a Boolean value to its opposite (Jadual 1.12),core,yes,f4-1.4.2-q04 f4-1.4.2-q05 f4-1.4.2-q12 f4-1.4-b07 f4-1.4-b08 f4-1.4.2-q21
+1.4.2,88,NOT is written ! and placed before the condition,core,yes,f4-1.4.2-q04 f4-1.4-b07 f4-1.4.2-q21
+1.4.2,89,Adding NOT to markah >= 40 changes the check from pass to fail,minor,yes,f4-1.4.2-q12
+1.4.2,90,Relational and logical operators can be combined in a selection structure,core,yes,f4-1.4.2-q02 f4-1.4.2-q03 f4-1.4.2-q06 f4-1.4.2-q09 f4-1.4-b13
+1.4.2,90,Fever check joins two relational tests with OR,minor,yes,f4-1.4.2-q03
+1.4.3,91,Repetition runs a set number of times or until a condition is no longer true,core,yes,f4-1.4.3-q05
+1.4.3,91,Two types of repetition: counter-based and condition-based,core,yes,f4-1.4.3-q01 f4-1.4.3-q05
+1.4.3,91,An air conditioner is a daily example of condition-based repetition,minor,yes,f4-1.4.3-q05
+1.4.3,92,A for loop repeats a set number of times,core,yes,f4-1.4.3-q01 f4-1.4.3-q05 f4-1.4-b12 f4-1.5.3-q18
+1.4.3,92,The for loop is controlled by a counter that starts at an index number such as 0 or 1,core,yes,f4-1.4.3-q02
+1.4.3,92,The increment is usually 1 but can be set to another value,core,yes,f4-1.4.3-q06
+1.4.3,92,Syntax of for: for (pemula; penamat; penambah) { block },core,yes,f4-1.4.3-q01 f4-1.4.3-q02
+1.4.3,92,pemula declares the counter with its starting value,core,yes,f4-1.4.3-q02 f4-1.4.3-q17
+1.4.3,92,penamat is the condition that stops the loop,core,yes,f4-1.4.3-q02 f4-1.4.3-q17
+1.4.3,92,penambah updates the counter on every round,core,yes,f4-1.4.3-q02 f4-1.4.3-q17 f4-1.5.3-q18
+1.4.3,92,"Flowchart of for: set counter, check condition, run block, update counter",core,yes,f4-1.4.3-q11
+1.4.3,93,Order of steps when a for loop runs,minor,yes,f4-1.4.3-q02 f4-1.4.3-q11
+1.4.3,93,A running total is built by adding the counter inside the loop,minor,yes,f4-1.5.3-q06 f4-1.4-b01 f4-1.4-b17
+1.4.3,93,i % 2 inside a loop picks odd or even numbers,minor,yes,f4-1.4-b01 f4-1.4.4-q06
+1.4.3,95,while tests the condition before the block runs,core,yes,f4-1.4.3-q01 f4-1.4.3-q07 f4-1.4.3-q15 f4-1.4-b18
+1.4.3,95,"When the while condition is not met, the loop stops and control moves to the next line",core,yes,f4-1.4.3-q04 f4-1.4.3-q09 f4-1.4.3-q15
+1.4.3,95,Syntax of while: while (condition) { block },core,yes,f4-1.4.3-q01 f4-1.4-b17
+1.4.3,95,"Flowchart of while: condition first, then the block, then back to the condition",core,yes,f4-1.4.3-q12 f4-1.4-b15
+1.4.3,96,The flow arrow returns to the condition so that it is tested again and again,core,yes,f4-1.4.3-q13
+1.4.3,96,"The value in the condition must be updated in the loop, or it stays true forever",core,yes,f4-1.4.3-q03 f4-1.4-b03 f4-1.4-b17
+1.4.3,96,Order of steps when a while loop runs,minor,no,
+1.4.3,97,A while loop can ask for a password again until it matches the record,minor,yes,f4-1.4.3-q05 f4-1.4-b09
+1.4.3,98,An infinite loop repeats without end because its condition stays true,minor,yes,f4-1.4.3-q03
+1.4.3,98,Avoid an infinite loop by updating the condition inside the block,minor,yes,f4-1.4.3-q03
+1.4.3,98,break with an if can stop an infinite loop,minor,yes,f4-1.4.3-q14
+1.4.3,99,do-while tests the condition after the block runs,core,yes,f4-1.4.3-q01 f4-1.4.3-q07 f4-1.4.3-q16 f4-1.4-b18
+1.4.3,99,do-while guarantees that the block runs at least once,core,yes,f4-1.4.3-q01 f4-1.4.3-q04 f4-1.4-b05 f4-1.4.3-q16 f4-1.4-b12 f4-1.4-b18
+1.4.3,99,Flowchart of do-while: block comes before the condition; the Benar arrow returns above the block,core,yes,f4-1.4.3-q12
+1.4.3,99,Order of steps when a do-while loop runs,minor,yes,f4-1.4.3-q07
+1.4.3,100,Java form of do-while: do { ... } while (test);,core,yes,f4-1.4.3-q08 f4-1.4.4-q10
+1.4.3,100,do-while with a counter can repeat a fixed number of times,minor,yes,f4-1.4-b06
+1.4.3,101,do-while can repeat a program while the user answers Ya,minor,yes,f4-1.4.3-q05
+1.4.3,101,continue skips to the next round of the loop,minor,yes,f4-1.4.3-q10 f4-1.4-b07
+1.4.3,101,break leaves the loop,minor,yes,f4-1.4-b07 f4-1.4.3-q14
+1.4.3,101,finally makes sure the code runs even if an unexpected exception happens,minor,no,
+1.4.4,102,++ and -- are commonly used as counters in loops,core,yes,f4-1.4.4-q06 f4-1.4.4-q10 f4-1.4-b03 f4-1.4-b16
+1.4.4,102,Increment (++) raises the value of a variable,core,yes,f4-1.4.4-q06 f4-1.4.4-q07
+1.4.4,102,Decrement (--) lowers the value of a variable,core,yes,f4-1.4.4-q01 f4-1.4.4-q10
+1.4.4,102,"i = i + 1, i += 1 and i++ mean the same",minor,yes,f4-1.4.4-q07
+1.4.4,102,i += n adds n to i (Jadual 1.13),core,yes,f4-1.4.4-q01 f4-1.4.1-ii-q05
+1.4.4,103,i -= n takes n away from i (Jadual 1.14),core,yes,f4-1.4.3-q09 f4-1.4-b01 f4-1.4.4-q15
+1.4.4,103,++i and --i change the value before it is used in the expression,minor,yes,f4-1.4.4-q09 f4-1.4.4-q18
+1.4.4,103,i++ and i-- change the value after it is used in the expression,minor,yes,f4-1.4.4-q02 f4-1.4.4-q09
+1.4.4,103,Math.random() is a Java sub-program that generates random numbers,core,yes,f4-1.4.4-q12
+1.4.4,103,Math.random() uses the system time as its seed,core,yes,f4-1.4.4-q13 f4-1.4-b15
+1.4.4,103,Math.random() gives a number between 0 and 1,core,yes,f4-1.4.4-q04 f4-1.4.4-q14
+1.4.4,103,Random whole number 1 to n: (int)(Math.random() * n) + 1,core,yes,f4-1.4.4-q03 f4-1.4.4-q08 f4-1.4-b05 f4-1.4.4-q14
+1.4.4,104,A Boolean variable can control repetition as a flag,core,yes,f4-1.4.4-q05 f4-1.4.4-q11 f4-1.4-b09 f4-1.4.4-q16 f4-1.4-b14
+1.4.4,104,The flag is set to True to go on and False to stop,core,yes,f4-1.4.4-q05 f4-1.4.4-q16 f4-1.4-b14
+1.4.4,106,An extra counter is declared outside the loop as int with starting value 0,core,yes,f4-1.4.4-q11 f4-1.4.4-q17
+1.4.4,106,The counter is raised or lowered inside the loop body with ++ or --,core,yes,f4-1.4.4-q06 f4-1.4.4-q11
+1.4.4,106,The condition for changing a counter is tested with switch-case or if-else,core,yes,f4-1.4.4-q06
+1.5.1,113,"Three types of errors: syntax, runtime and logic",core,yes,f4-1.5.1-q06
+1.5.1,113,Syntax errors come from grammar mistakes such as wrong spelling or punctuation,core,yes,f4-1.5.1-q01 f4-1.5.1-q03 f4-1.5.1-q10 f4-1.5.1-q12
+1.5.1,113,Syntax errors also come from using unknown objects or characters,core,yes,f4-1.5.4-q10 f4-1.5.1-q12
+1.5.1,113,A missing closing brace is a syntax error,minor,yes,f4-1.5.1-q01 f4-1.5.2-q08
+1.5.1,114,Leaving out the data type when declaring a variable is a syntax error,core,yes,f4-1.5.1-q03 f4-1.5.2-q03 f4-1.5.1-q16
+1.5.1,115,A runtime error is found while the program is running,core,yes,f4-1.5.1-q02 f4-1.5.1-q04 f4-1.5-b11 f4-1.5.1-q15
+1.5.1,115,Runtime errors happen when the program tries an impossible arithmetic operation,core,yes,f4-1.5.1-q09 f4-1.5.1-q04
+1.5.1,115,Runtime error cause: calculating with non-numerical data,core,yes,f4-1.5.1-q01 f4-1.5.1-q04 f4-1.5.1-q12
+1.5.1,115,Runtime error cause: dividing by 0,core,yes,f4-1.5.1-q01 f4-1.5.1-q04 f4-1.5.1-q05 f4-1.5.1-q09 f4-1.5-b05 f4-1.5-b11 f4-1.5.1-q12 f4-1.5.1-q15 f4-1.5.2-q14
+1.5.1,115,Runtime error cause: square root of a negative number,core,yes,f4-1.5.1-q11
+1.5.1,117,A logic error means the program does not work as intended,core,yes,f4-1.5.1-q01 f4-1.5.1-q03 f4-1.5.1-q04 f4-1.5.1-q08 f4-1.5.2-q06 f4-1.5.1-q12 f4-1.5-b12
+1.5.1,117,"The compiler cannot, or rarely can, detect a logic error",core,yes,f4-1.5.1-q02 f4-1.5.1-q07 f4-1.5.1-q13
+1.5.1,117,"Only the programmer can detect a logic error, from the output",core,yes,f4-1.5.1-q02 f4-1.5.1-q13
+1.5.1,117,"To find a logic error, check calculation, text and spacing in the output",core,yes,f4-1.5.1-q04 f4-1.5.2-q11 f4-1.5.1-q14 f4-1.5.2-q18
+1.5.1,117,"A wrong formula, such as + in place of -, is a logic error",minor,yes,f4-1.5.1-q01 f4-1.5-b01 f4-1.5-b05 f4-1.5.2-q15
+1.5.2,113,Meaning of the message insert } to complete ClassBody,minor,yes,f4-1.5.2-q08
+1.5.2,114,Meaning of the message cannot be resolved to a variable,minor,yes,f4-1.5.2-q02 f4-1.5.2-q03 f4-1.5.2-q09 f4-1.5-b05 f4-1.5.2-q13
+1.5.2,116,Meaning of the message ArithmeticException: / by zero,minor,yes,f4-1.5.2-q04 f4-1.5-b05 f4-1.5.1-q02 f4-1.5.2-q14
+1.5.2,119,The compiler detects the errors and shows an error message,core,yes,f4-1.5.1-q02
+1.5.2,119,Meaning of the message insert ; to complete BlockStatements,core,yes,f4-1.5.2-q01 f4-1.5-b02 f4-1.5-b05 f4-1.5.2-q12
+1.5.2,119,"Repair steps for syntax errors: check the declarations, then check that all punctuation is complete",core,yes,f4-1.5.2-q01 f4-1.5.2-q03 f4-1.5.2-q16 f4-1.5-b13
+1.5.2,120,A variable must be used with the same spelling and letter case as declared,core,yes,f4-1.5.2-q02 f4-1.5.2-q09 f4-1.5.2-q10 f4-1.5-b05 f4-1.5.1-q05 f4-1.5.2-q13 f4-1.5-b16
+1.5.2,120,Every complete program line ends with ;,core,yes,f4-1.5.2-q01 f4-1.5-b02 f4-1.5-b09 f4-1.5.1-q05 f4-1.5.2-q12 f4-1.5-b16
+1.5.2,120,A program free of syntax errors can run and still give a wrong answer,core,yes,f4-1.5.2-q11 f4-1.5-b11 f4-1.5-b13
+1.5.2,120,"When the output is wrong, check the formula to find the logic error",core,yes,f4-1.5.2-q05 f4-1.5.2-q11 f4-1.5-b01 f4-1.5-b09 f4-1.5.2-q15 f4-1.5-b13
+1.5.2,121,Logic errors are hard to detect early and usually show when the output is not as expected,core,yes,f4-1.5.1-q07
+1.5.2,121,\n makes a line space and starts a new line of text,minor,yes,f4-1.5-b08 f4-1.5.2-q17
+1.5.3,122,Variables store input data and output data,core,yes,f4-1.5.3-q08 f4-1.5.3-q14 f4-1.5-b18
+1.5.3,122,"Variables help the computer receive, send and process input",core,yes,f4-1.5.3-q13
+1.5.3,122,"The processor turns the input value into a new value, the output",core,yes,f4-1.5.3-q01 f4-1.5.3-q02 f4-1.5.3-q03 f4-1.5.3-q05 f4-1.5.3-q11 f4-1.5-b03 f4-1.5-b04 f4-1.5.3-q15 f4-1.5-b18
+1.5.3,122,Identify input and output variables and their values (circle area),core,yes,f4-1.5.3-q01 f4-1.5.3-q08 f4-1.5.3-q14 f4-1.5.3-q15 f4-1.5.3-q19
+1.5.3,123,Identify input and output variables and their values (bus tickets),minor,yes,f4-1.5.3-q02
+1.5.3,123,"DecimalFormat(""#.00"") sets the number of decimal places",minor,yes,f4-1.5.3-q09 f4-1.5-b08 f4-1.5.3-q17
+1.5.4,111,Best practice is a technique or method proven by experience or study,core,yes,f4-1.5.4-q13 f4-1.5-b12
+1.5.4,111,Programming best practice means following the usual practices to write a good program,core,yes,f4-1.5.4-q14
+1.5.4,112,"Four factors of readable code: indentation, data type, meaningful variables, comments",core,yes,f4-1.5.4-q12 f4-1.5.4-q04 f4-1.5-b17
+1.5.4,112,Consistent indentation from start to end makes code easy to read,core,yes,f4-1.5.4-q04 f4-1.5.4-q08 f4-1.5-b06
+1.5.4,112,"Choose a suitable data type to save resources, such as integer for whole numbers",core,yes,f4-1.5.4-q04 f4-1.5.4-q07 f4-1.5-b06 f4-1.4-b10 f4-1.5.4-q19
+1.5.4,112,A variable name must not start with a number,core,yes,f4-1.5.4-q02 f4-1.5-b06 f4-1.5-b09 f4-1.5.4-q17 f4-1.5-b16
+1.5.4,112,A variable name has no spaces; use an underscore or join the words,core,yes,f4-1.5.4-q03 f4-1.5.4-q17
+1.5.4,112,A variable name must not be a Java keyword,core,yes,f4-1.5.4-q05 f4-1.5.4-q17
+1.5.4,112,Variable names are case sensitive,core,yes,f4-1.5.4-q11
+1.5.4,112,"Use clear, meaningful names, not unclear short forms or letters such as x and y",core,yes,f4-1.5.4-q04 f4-1.5.4-q09 f4-1.5-b06
+1.5.4,112,Reserved words such as print and value cannot be variable names,minor,no,
+1.5.4,112,"Comments should be clear, two to three short lines, and explain what the code does",core,yes,f4-1.5.4-q04 f4-1.5.4-q12 f4-1.5.4-q20
+1.5.4,124,"Good style has three parts: comments, meaningful variable names and comfortable indentation",core,yes,f4-1.5.4-q04 f4-1.5-b06 f4-1.5.4-q21
+1.5.4,125,Definition of a comment: a marker the programmer makes in a program,core,yes,f4-1.5.4-q15 f4-1.5-b12
+1.5.4,125,Each programming language has its own code for comments,minor,yes,f4-1.5.4-q01
+1.5.4,125,A comment line without the comment symbols causes a syntax error,core,yes,f4-1.5.4-q06 f4-1.5.4-q10 f4-1.5-b15
+1.5.4,125,"Java has three comment styles: //, /* */ and /** */",core,yes,f4-1.5.4-q01
+1.5.4,125,The compiler ignores text from // to the end of the same line,core,yes,f4-1.5.4-q06 f4-1.5.4-q18
+1.5.4,125,The compiler ignores text between /* and */ even across lines,core,yes,f4-1.5.4-q06 f4-1.5.4-q10 f4-1.5.4-q18
+1.5.4,125,/** */ is a documentation comment,core,yes,f4-1.5-b10
+1.5.4,126,Variable names should be short and meaningful,core,yes,f4-1.5.4-q09 f4-1.5-b06
+1.5.4,126,Definition of indentation: a way of writing a program that makes it easier to read,core,yes,f4-1.5.4-q08
+1.5.4,126,Indented text starts several character positions in from the margin,core,yes,f4-1.5.4-q16 f4-1.5-b12
+1.5.4,126,tapak and tinggi are better names than p and q for a triangle,minor,yes,f4-1.5.4-q04 f4-1.5.4-q21
+1.4.1(i),75,"Three types of control structure: sequence, selection and repetition",core,yes,f4-1.4.1-i-q13
+1.4.1(i),75,Sequence control runs the program in order and has no variations,core,yes,f4-1.4.1-i-q14 f4-1.4-b15
+1.4.1(i),75,A branching structure lets a decision be made; a repeating structure runs the same step many times,core,yes,f4-1.4.1-i-q15
+1.4.1(i),75,"Each selection or repetition form has strengths and weaknesses, so match it to the problem",minor,yes,f4-1.4-b12
+1.4.1(i),76,Selection control is a mechanism that lets a decision be made automatically,core,yes,f4-1.4.1-i-q16
+1.4.1(i),76,An ATM uses selection: the choice entered decides which screen is shown,minor,yes,f4-1.4.1-i-q16
+1.4.1(i),76,A statement about the computer making a decision is called a Boolean conditional statement,core,yes,f4-1.4.1-i-q17
+1.4.1(i),76,A Boolean condition compares with relational or logical operators and gives a boolean result,core,yes,f4-1.4.1-i-q11
+1.4.1(i),77,The boolean data type has only two values: True or False,core,yes,f4-1.4.1-i-q11
+1.4.1(i),77,"George Boole developed Boolean, a system based on two opposite values",minor,no,
+1.4.1(i),77,"Forms of selection control: if, if-else, if-else-if and switch-case",core,yes,f4-1.4.1-i-q18
+1.4.1(i),77,A single if runs its statements only when the condition is true,core,yes,f4-1.4.1-i-q03 f4-1.4.1-i-q06 f4-1.4.1-i-q08
+1.4.1(i),77,Flowchart of if: only the Benar path has a process; otherwise go straight to Tamat,core,yes,f4-1.4.1-i-q21
+1.6.1,129,Data must be stored in variables before it can be processed,core,yes,f4-1.6.1-q12
+1.6.1,129,Instructions and variables are kept in a source code file,minor,no,
+1.6.1,129,"Good code is easy to write, read and update",minor,no,
+1.6.1,129,Variables can be split into small groups called arrays,core,yes,f4-1.6.1-q22
+1.6.1,130,"Algorithm versus data structure: one processes data, the other stores it in order",core,yes,f4-1.6-b10
+1.6.1,130,Definition of data structure,core,yes,f4-1.6-b10
+1.6.1,130,"Kinds of data structure: array, vector, linked list, stack, queue",minor,no,
+1.6.1,130,Unorganised data makes access and processing inefficient,minor,no,
+1.6.1,130,Definition of an array: many values kept in indexed memory,core,yes,f4-1.6.1-q09
+1.6.1,130,Definition of a variable: a reserved memory slot,core,yes,f4-1.6.1-q13 f4-1.6-b12
+1.6.1,130,A simple variable holds one value at a time,core,yes,f4-1.6.1-q09 f4-1.6.1-q15 f4-1.6-b17
+1.6.1,131,Java syntax to declare a simple variable,core,yes,f4-1.6.1-q14
+1.6.1,131,A variable can be declared and given a value in one statement,minor,no,
+1.6.1,131,Arrays are the best way to process very large data,minor,no,
+1.6.1,132,Simple variables are uneconomical for large amounts of data,core,yes,f4-1.6.1-q15 f4-1.6-b17
+1.6.1,132,Arrays can be one or two dimensional,minor,no,
+1.6.1,132,The data items in an array are called elements,core,yes,f4-1.6.1-q16 f4-1.6-b12
+1.6.1,132,An array holds elements of one data type only,core,yes,f4-1.6.1-q09 f4-1.6-b06
+1.6.1,132,"Two-line array declaration: name first, then size",core,yes,f4-1.6.1-q01 f4-1.6.1-q10 f4-1.6-b06
+1.6.1,132,Square brackets [] show that a variable is an array,core,yes,f4-1.6-b06
+1.6.1,133,Keyword new sets the array size,core,yes,f4-1.6.1-q01 f4-1.6.1-q10
+1.6.1,133,The name declaration must come before the size line,core,yes,f4-1.6.1-q10 f4-1.6.1-q24
+1.6.1,133,Array index starts at zero,core,yes,f4-1.6.1-q02 f4-1.6.1-q03 f4-1.6.1-q04 f4-1.6-b11 f4-1.6.1-q23
+1.6.1,133,Empty int array cells hold 0,core,yes,f4-1.6.1-q06 f4-1.6-b08
+1.6.1,134,The index is used to find and update each cell (hostel room analogy),core,yes,f4-1.6.1-q17 f4-1.6-b17
+1.6.1,134,Assigning values one element at a time by index,core,yes,f4-1.6.1-q10 f4-1.6.1-q23 f4-1.6.1-q24
+1.6.1,134,Array elements sit side by side in one memory block,core,yes,f4-1.6.1-q09 f4-1.6-b17
+1.6.1,134,"Parts of an array memory diagram: name, elements, index",core,yes,f4-1.6.1-q18
+1.6.1,135,Initial value assignment is done in the declaration,core,yes,f4-1.6.1-q07 f4-1.6.1-q11 f4-1.6-b06
+1.6.1,135,No size in [] when initial values are given,core,yes,f4-1.6.1-q07 f4-1.6-b06
+1.6.1,135,Array size is set automatically by the number of values in braces,core,yes,f4-1.6.1-q07
+1.6.1,136,More data can be added to an array without new variable names,core,yes,f4-1.6.1-q19 f4-1.6-b17
+1.6.1,136,Separate variables are stored at different memory addresses,core,yes,f4-1.6.1-q20 f4-1.6-b17
+1.6.1,136,Scattered data makes access slower,minor,no,
+1.6.1,136,Syntax to call an element: name[index],core,yes,f4-1.6.1-q02 f4-1.6.1-q03 f4-1.6-b11 f4-1.6.1-q23 f4-1.6.1-q24 f4-1.6-b16
+1.6.1,137,An index outside the array gives a run-time error,core,yes,f4-1.6.1-q08 f4-1.6.1-q04 f4-1.6-b01
+1.6.1,137,A non-integer index gives a syntax error,core,yes,f4-1.6.1-q21 f4-1.6-b13
+1.6.1,138,Printing all elements of arrays with a for loop,core,yes,f4-1.6.1-q11
+1.6.1,139,Empty String array cells hold null,minor,yes,f4-1.6-b08
+1.6.2,129,Groups of instructions are called only when needed,minor,no,
+1.6.2,140,Modularisation: related code lines are grouped into modules,core,yes,f4-1.6.2-q14
+1.6.2,140,Each module is shorter and has one purpose,core,yes,f4-1.6.2-q14
+1.6.2,140,"Long code files are hard to write, read, revise and update",minor,no,
+1.6.2,141,Definition of a sub-program (method),core,yes,f4-1.6.2-q13 f4-1.6-b12
+1.6.2,141,"A sub-program can take input, process data and show information",core,yes,f4-1.6.2-q15
+1.6.2,141,Advantages of using modules,core,yes,f4-1.6-b05
+1.6.2,141,A sub-program has a header and a body,core,yes,f4-1.6.2-q16
+1.6.2,141,"Header parts: keyword, return type, name, parameter container",core,yes,f4-1.6-b07
+1.6.2,142,static lets a method be used directly without an object,core,yes,f4-1.6.2-q09 f4-1.6-b07
+1.6.2,142,void is used when no data is returned,core,yes,f4-1.6-b02
+1.6.2,142,Naming rule for a sub-program,core,yes,f4-1.6.2-q17 f4-1.6-b14
+1.6.2,142,"Parameter container: brackets, empty when there is no parameter",core,yes,f4-1.6.2-q18
+1.6.2,142,Definition of a parameter,core,yes,f4-1.6-b07 f4-1.6.2-q10 f4-1.6-b12
+1.6.2,142,The body starts with { and ends with },core,yes,f4-1.6.2-q16 f4-1.6-b14
+1.6.2,142,A statement is one line of code ending with a semicolon,core,yes,f4-1.6.2-q19 f4-1.6-b12 f4-1.6-b14
+1.6.2,142,Statements run from top to bottom,core,yes,f4-1.6.2-q20
+1.6.2,142,"main() is special: compulsory, can stand alone, holds first and last statements",core,yes,f4-1.6.2-q05
+1.6.2,143,public is the access scope of a method,core,yes,f4-1.6.2-q21
+1.6.2,143,"main() returns no data, so it uses void",core,yes,f4-1.6.3-q02
+1.6.2,143,main() must have the String array parameter args,minor,no,
+1.6.2,143,Statements may only be written inside a sub-program,core,yes,f4-1.6.2-q22 f4-1.6-b14
+1.6.2,143,A method must be inside the class body,core,yes,f4-1.6.2-q23 f4-1.6-b14
+1.6.2,144,Indentation helps match pairs of braces,minor,no,
+1.6.2,144,Every opening brace needs a closing brace,minor,no,
+1.6.2,144,Writing a new sub-program is called defining it,core,yes,f4-1.6.2-q24
+1.6.2,144,A new method is written outside main() but inside the class,minor,yes,f4-1.6.2-q23
+1.6.2,145,java.util.Scanner reads user input,core,yes,f4-1.6.2-q25
+1.6.2,145,"Scanner methods nextInt, nextDouble, next and nextLine",minor,yes,f4-1.6.2-q11
+1.6.2,146,static means the method belongs to the class,minor,yes,f4-1.6.2-q09
+1.6.2,146,Caller and called sub-programs,core,yes,f4-1.6.2-q26
+1.6.2,146,A method must be defined before it can be called,core,yes,f4-1.6.2-q27
+1.6.2,146,"Control moves to the called method, then returns to main()",core,yes,f4-1.6.3-q06 f4-1.6-b15
+1.6.2,147,"The program starts and ends in main(), the main module",core,yes,f4-1.6.2-q05
+1.6.2,149,A scanner declared in the class body is shared by all methods,minor,no,
+1.6.2,149,Output order follows the order of calls in main(),core,yes,f4-1.6.2-q02
+1.6.2,149,Parameter (argument) receives values from the caller,core,yes,f4-1.6.2-q01 f4-1.6.2-q03
+1.6.2,149,Java cannot change the value of an actual parameter,minor,yes,f4-1.6.2-q04
+1.6.2,149,Formal parameter versus actual parameter,core,yes,f4-1.6.2-q10
+1.6.2,150,Parameters are declared inside the method's brackets like variables,core,yes,f4-1.6-b07
+1.6.2,150,No limit on the number of parameters,minor,no,
+1.6.2,151,Values are given to parameters in order,core,yes,f4-1.6.2-q01 f4-1.6.2-q03 f4-1.6-b16
+1.6.2,151,"Values sent must match in type, order and number",core,yes,f4-1.6.2-q08
+1.6.2,151,Parameter names must be unique within a method,minor,yes,f4-1.6-b18
+1.6.2,152,All methods return control; some also return data,core,yes,f4-1.6.3-q06 f4-1.6-b15
+1.6.2,152,A method that returns data ends with a return statement,core,yes,f4-1.6.2-q06 f4-1.6.2-q03 f4-1.6.2-q07 f4-1.6.3-q13 f4-1.6.4-q16
+1.6.2,152,Four forms in which data can be returned,core,yes,f4-1.6.2-q28
+1.6.2,152,A method returns only one type of data,core,yes,f4-1.6.2-q29
+1.6.2,153,The return type in the header shows the type of data returned,core,yes,f4-1.6-b07 f4-1.6-b02
+1.6.2,153,Methods that return data usually have the prefix get,minor,yes,f4-1.6-b19
+1.6.2,153,The returned value must match the declared return type,core,yes,f4-1.6.2-q12 f4-1.6.3-q13
+1.6.3,154,The two types of sub-program are procedure and function,core,yes,f4-1.6.3-q01 f4-1.6.3-q02
+1.6.3,154,Procedure and function are alike: both return control,core,yes,f4-1.6.3-q06 f4-1.6.3-q17
+1.6.3,154,A procedure returns no data and uses void,core,yes,f4-1.6.3-q01 f4-1.6.3-q02 f4-1.6.3-q08 f4-1.6.3-q13 f4-1.6.3-q16 f4-1.6.3-q17
+1.6.3,154,A function returns data with a return statement,core,yes,f4-1.6.3-q01 f4-1.6.3-q02 f4-1.6.3-q09 f4-1.6.3-q14 f4-1.6.3-q16 f4-1.6.3-q17 f4-1.6-b16
+1.6.3,154,"Call syntax: function result goes into a variable, procedure is called alone",core,yes,f4-1.6.3-q05 f4-1.6.3-q01 f4-1.6.3-q14 f4-1.6.3-q17 f4-1.6-b15
+1.6.3,155,When to choose a function,core,yes,f4-1.6.3-q03 f4-1.6.3-q15
+1.6.3,155,When to choose a procedure,core,yes,f4-1.6.3-q03 f4-1.6.3-q17
+1.6.3,155,A function returns one type of data at a time,minor,no,
+1.6.3,155,Common mistake: not catching the returned data,core,yes,f4-1.6.3-q10 f4-1.6.3-q05
+1.6.3,156,Utility functions are built into Java,core,yes,f4-1.6.3-q11
+1.6.3,157,Math.sqrt returns the square root,core,yes,f4-1.6.3-q04 f4-1.6.3-q09 f4-1.6-b04 f4-1.6.3-q12 f4-1.6.3-q18
+1.6.3,157,Math.floor returns the nearest integer that is not larger,core,yes,f4-1.6.3-q04 f4-1.6.3-q07
+1.6.3,157,Math.round rounds to the nearest integer,core,yes,f4-1.6.3-q04 f4-1.6-b04 f4-1.6.3-q12
+1.6.3,157,Math.max returns the larger number,core,yes,f4-1.6.3-q04 f4-1.6.3-q12 f4-1.6.3-q18
+1.6.3,157,Math.min returns the smaller number,core,yes,f4-1.6.3-q04 f4-1.6-b11 f4-1.6.3-q12 f4-1.6.3-q18
+1.6.3,158,A returned value can be printed directly with println,minor,yes,f4-1.6.3-q05
+1.6.4,159,A modular program: main() calls several procedures,core,yes,f4-1.6.4-q01
+1.6.4,160,The example is a console program,minor,no,
+1.6.4,160,Global variables can be read and written by all methods,core,yes,f4-1.6.4-q10 f4-1.6.4-q19
+1.6.4,160,Methods must be called in logical order,core,yes,f4-1.6.4-q01
+1.6.4,160,A global variable's memory ends when the program ends,core,yes,f4-1.6.4-q11
+1.6.4,161,setGred() uses if-else to choose the grade,minor,no,
+1.6.4,161,"A function can return only one value, so arrays carry many values",core,yes,f4-1.6.4-q12
+1.6.4,161,An array sends many values as one parameter,core,yes,f4-1.6.4-q13
+1.6.4,161,The method header must declare an array parameter,core,yes,f4-1.6.4-q06 f4-1.6.4-q02 f4-1.6.4-q05 f4-1.6.4-q09
+1.6.4,161,A for loop is used to go through array elements,core,yes,f4-1.6.4-q02 f4-1.6.4-q03 f4-1.6.4-q04 f4-1.6-b09 f4-1.6.4-q16 f4-1.6.4-q18
+1.6.4,161,"Ten elements need ten loops, index 0 to 9",minor,yes,f4-1.6.4-q03
+1.6.4,162,Array elements can be changed directly by any method,core,yes,f4-1.6.4-q07 f4-1.6-b03 f4-1.6.4-q17 f4-1.6.4-q18
+1.6.4,162,A changed array need not be returned to the caller,core,yes,f4-1.6.4-q07 f4-1.6.4-q17
+1.6.4,163,Math.random() gives a random decimal between 0.0 and 1.0,core,yes,f4-1.6.4-q14
+1.6.4,163,Expression for random whole numbers from 1 to 10,core,yes,f4-1.6.4-q08 f4-1.6.4-q03 f4-1.6.4-q15
+1.6.4,163,(int) keeps only the integer part,minor,yes,f4-1.6.4-q08 f4-1.6.4-q15
+1.6.4,164,"Sending an array differs from sending an ordinary variable, which has two copies",core,yes,f4-1.6.4-q07 f4-1.6.2-q04
+1.7.1,168,SDLC meaning and other name,core,yes,f4-1.7.1-q11
+1.7.1,168,"SDLC describes planning, designing, testing and implementing software",core,yes,f4-1.7.1-q12
+1.7.1,168,SDLC helps track project progress,minor,no,
+1.7.1,168,"SDLC models: waterfall, RAD, iterative, spiral, agile",core,yes,f4-1.7.1-q13 f4-1.7-b12
+1.7.1,168,Hybrid model combines several models,core,yes,f4-1.7-b11
+1.7.1,168,"Waterfall is the earliest model, easy to understand and manage",minor,yes,f4-1.7-b19
+1.7.1,168,The five waterfall phases in order,core,yes,f4-1.7.1-q01 f4-1.7.1-q02 f4-1.7-b04 f4-1.7.1-q17
+1.7.1,168,One phase must finish before the next begins,core,yes,f4-1.7.1-q10 f4-1.7-b19
+1.7.1,168,The waterfall model cannot go back to an earlier phase,core,yes,f4-1.7.1-q14 f4-1.7-b19
+1.7.1,168,Implementation phase splits work into units and takes longest,core,yes,f4-1.7.1-q06
+1.7.1,169,Definition of the problem analysis phase,core,yes,f4-1.7-b04
+1.7.1,169,"IPO analysis: input, process, output",core,yes,f4-1.7.1-q02 f4-1.7-b05
+1.7.1,169,"Key phrases that point to input, process or output",minor,no,
+1.7.1,169,"Fill the IPO chart from output, to formula, to input",core,yes,f4-1.7.1-q05
+1.7.1,169,Design phase finds the best solution and answers 'how',core,yes,f4-1.7.1-q15
+1.7.1,170,Definition of pseudocode,core,yes,f4-1.7.1-q16 f4-1.7-b14
+1.7.1,170,Definition of a flowchart,core,yes,f4-1.7.1-q16 f4-1.7-b14
+1.7.1,170,Algorithm is the first step of the design phase,core,yes,f4-1.7.1-q17
+1.7.1,170,Logical design: abstract specification of what the system does,core,yes,f4-1.7.1-q07 f4-1.7-b13
+1.7.1,170,"Physical design: real specification of hardware, design and procedures",core,yes,f4-1.7.1-q18 f4-1.7-b13
+1.7.1,171,Purpose of the implementation phase,core,yes,f4-1.7.1-q19
+1.7.1,171,Coding turns the program specification into source code,core,yes,f4-1.7.1-q20 f4-1.7-b14
+1.7.1,171,Compiling turns source code into executable code,core,yes,f4-1.7-b10 f4-1.7.1-q20 f4-1.7-b14
+1.7.1,171,Interviews and questionnaires gather information in the analysis phase,minor,no,
+1.7.1,172,Staff pay program: pay = hourly rate x hours,minor,yes,f4-1.7-b09 f4-1.7.1-q24 f4-1.7-b15 f4-1.7-b16
+1.7.1,173,Purposes of the testing and debugging phase,core,yes,f4-1.7-b06
+1.7.1,173,Code review is done to find errors,core,yes,f4-1.7.1-q21
+1.7.1,173,"Three levels of review: own, peer, project team",core,yes,f4-1.7.1-q03
+1.7.1,173,Programmers use the log to correct errors,minor,yes,f4-1.7-b17
+1.7.1,173,"Three error types: syntax, logic, run-time",core,yes,f4-1.7-b03
+1.7.1,174,Own (unit) testing checks each unit,core,yes,f4-1.7.1-q04
+1.7.1,174,System testing checks the whole system after unit tests,core,yes,f4-1.7.1-q04
+1.7.1,174,Integration testing checks work with the existing system,core,yes,f4-1.7.1-q08 f4-1.7.1-q04
+1.7.1,174,Acceptance testing is done by users during integration testing,core,yes,f4-1.7.1-q04
+1.7.1,174,A test script automates repeated tests,core,yes,f4-1.7-b03
+1.7.1,174,"Checklist sorts checks into syntax, run-time and logic errors",core,yes,f4-1.7-b03
+1.7.1,174,API: definition and how components interact,core,yes,f4-1.7.1-q09
+1.7.1,174,Examples of APIs and the waiter analogy,minor,no,
+1.7.1,175,Documentation: definition,core,yes,f4-1.7.1-q22
+1.7.1,175,What documentation contains,core,yes,f4-1.7-b07
+1.7.1,175,Who uses the documentation as reference,core,yes,f4-1.7.1-q23
+1.7.1,175,Gantt chart sets deadlines for each stage,core,yes,f4-1.7.1-q09 f4-1.7-b07 f4-1.7-b18
+1.7.1,175,Output of one phase is the input of the next,core,yes,f4-1.7.1-q10
+1.7.2,177,Definition of a graphical user interface (GUI),core,yes,f4-1.7.2-q06 f4-1.7.2-q15
+1.7.2,177,Main GUI features: pointer and visual icons,core,yes,f4-1.7.2-q06 f4-1.7.2-q15
+1.7.2,177,Steps to create an application follow the SDLC phases,core,yes,f4-1.7.2-q03 f4-1.7.2-q14
+1.7.2,178,IPO analysis for the area program,minor,yes,f4-1.7.2-q03 f4-1.7.2-q12
+1.7.2,178,"Design step: pseudocode, then flowchart",core,yes,f4-1.7.2-q03 f4-1.7-b01
+1.7.2,178,Pseudocode for choosing an object and finding its area,minor,yes,f4-1.7-b01 f4-1.7.2-q17
+1.7.2,180,"Swing Controls used for the interface: Label, Button, TextField",core,yes,f4-1.7.2-q01 f4-1.7.2-q05
+1.7.2,180,"jButton gives the choices Kira, Reset, Keluar",core,yes,f4-1.7.2-q09 f4-1.7.2-q01 f4-1.7.2-q11
+1.7.2,180,jLabel labels and shows output,core,yes,f4-1.7.2-q01 f4-1.7.2-q11
+1.7.2,180,jTextField takes input data,core,yes,f4-1.7.2-q01 f4-1.7.2-q11
+1.7.2,181,How to change the border of the interface,minor,no,
+1.7.2,182,The interface is built on a JFrame in Java NetBeans,core,yes,f4-1.7.2-q01 f4-1.7.2-q03 f4-1.7.2-q11
+1.7.2,182,"Code behind Kira: read text, convert, compute, show with setText",core,yes,f4-1.7.2-q02 f4-1.7.2-q08 f4-1.7-b02 f4-1.7-b08
+1.7.2,182,Radio buttons in a ButtonGroup allow only one choice (picture),minor,no,
+1.7.2,183,"Testing step: enter input, check output, fix, test again",core,yes,f4-1.7.2-q03 f4-1.7.2-q13 f4-1.7-b17
+1.7.2,183,Documentation step covers every phase,core,yes,f4-1.7.2-q03 f4-1.7.2-q16
+1.7.2,192,JOptionPane can show output in a dialog box,minor,yes,f4-1.7.2-q04
+3.1.1,315,Definition of design,core,yes,f4-3.1.1-q05 f4-3.1.1-q16 f4-3.1-b12
+3.1.1,315,Definition of interaction,core,yes,f4-3.1.1-q05 f4-3.1.1-q16 f4-3.1-b12
+3.1.1,315,Interaction design lets users communicate with a product,core,yes,f4-3.1.1-q11 f4-3.1-b12
+3.1.1,315,Design must consider users of many ages and settings,minor,yes,f4-3.1.1-q12
+3.1.1,319,"Early computers: experts only, large, expensive, for industry and research",core,yes,f4-3.1.1-q03 f4-3.1.1-q15
+3.1.1,319,"Computers today: small, easy to get, used without intensive training",core,yes,f4-3.1.1-q03
+3.1.1,319,Definition of human-computer interaction,core,yes,f4-3.1.1-q06 f4-3.1.1-q05
+3.1.1,319,"Interaction should be clear, intuitive and natural",core,yes,f4-3.1.1-q07 f4-3.1.1-q03 f4-3.1.1-q14
+3.1.1,319,Folder icon copies a real office folder,minor,yes,f4-3.1.1-q07
+3.1.1,319,"The first mouse prototype: 1964, wooden, one button",minor,no,
+3.1.1,319,"Reason 1: market demand for usable, safe products",core,yes,f4-3.1.1-q02 f4-3.1.1-q09 f4-3.1-b03 f4-3.1-b13
+3.1.1,319,Reason 2: higher productivity,core,yes,f4-3.1.1-q02 f4-3.1.1-q04 f4-3.1-b03 f4-3.1.1-q13 f4-3.1-b13
+3.1.1,319,Reason 3: lower after-sales cost,core,yes,f4-3.1.1-q01 f4-3.1.1-q09 f4-3.1-b03 f4-3.1.1-q13 f4-3.1-b13
+3.1.1,319,Reason 4: lower development cost,core,yes,f4-3.1.1-q01 f4-3.1.1-q08 f4-3.1.1-q13 f4-3.1-b13
+3.1.1,320,Reason 5: expands human activity and experience,core,yes,f4-3.1.1-q04 f4-3.1.1-q09 f4-3.1-b03 f4-3.1-b13
+3.1.1,320,Reason 6: social computing,core,yes,f4-3.1.1-q02 f4-3.1.1-q10 f4-3.1.1-q04 f4-3.1.1-q17
+3.1.2,315,"Usability goals: easy to learn, effective, satisfying",core,yes,f4-3.1-b05 f4-3.1-b12 f4-3.1-b15
+3.1.2,315,Instagram is an example that reaches usability,minor,no,
+3.1.2,315,There are five principles of interaction design,core,yes,f4-3.1.2-q01
+3.1.2,316,"Consistency: elements, look and function stay the same",core,yes,f4-3.1.2-q01 f4-3.1.2-q10 f4-3.1-b01 f4-3.1-b04 f4-3.1.2-q14 f4-3.1-b17
+3.1.2,316,Close button position in Windows and MacBook,minor,yes,f4-3.1.2-q02
+3.1.2,316,Perceivability: interaction buttons are easy to notice,core,yes,f4-3.1.2-q01 f4-3.1-b01 f4-3.1-b04 f4-3.1.2-q14
+3.1.2,316,Users need time to find new Facebook buttons,minor,yes,f4-3.1.2-q02
+3.1.2,317,Learnability: easy to learn and remember,core,yes,f4-3.1.2-q01 f4-3.1.2-q02 f4-3.1-b04 f4-3.1.2-q14
+3.1.2,317,Predictability: users can guess what will happen,core,yes,f4-3.1.2-q01 f4-3.1.2-q02 f4-3.1-b08 f4-3.1.2-q14
+3.1.2,318,Feedback: meaningful response to the user,core,yes,f4-3.1.2-q01 f4-3.1.2-q06 f4-3.1-b01 f4-3.1-b04 f4-3.1.2-q14 f4-3.1-b18
+3.1.2,318,No feedback causes repeated actions and errors,core,yes,f4-3.1-b10
+3.1.2,318,'Loading' message is an example of feedback,minor,yes,f4-3.1.2-q02
+3.1.2,318,Designers use feedback to improve the design,core,yes,f4-3.1.2-q11
+3.1.2,318,The five principles work together in a system,minor,no,
+3.1.2,320,Products are evaluated so that they satisfy users,core,yes,f4-3.1.2-q12
+3.1.2,320,Methods for evaluating an interactive product,core,yes,f4-3.1-b06
+3.1.2,320,Know the product's purpose before evaluating it,core,yes,f4-3.1-b11 f4-3.1-b14
+3.1.2,321,Questionnaire items are grouped by the five principles,core,yes,f4-3.1.2-q04
+3.1.2,322,"Analyse Ya and Tidak answers, then write a conclusion",core,yes,f4-3.1.2-q05 f4-3.1.2-q15 f4-3.1-b14
+3.1.2,322,Two things to plan in a questionnaire: questions and answer choices,core,yes,f4-3.1.2-q13
+3.1.2,322,Likert scale (1932) measures how far users agree,core,yes,f4-3.1.2-q03 f4-3.1.2-q05 f4-3.1-b16
+3.1.2,322,Meaning of the Likert numbers 5 to 1,core,yes,f4-3.1.2-q03
+3.1.2,322,"Guttman scale (1944) gives clear, firm data with Ya/Tidak",core,yes,f4-3.1.2-q05 f4-3.1.2-q07 f4-3.1-b07 f4-3.1-b16
+3.1.2,323,At least five questions for each criterion,core,yes,f4-3.1.2-q08 f4-3.1.2-q16
+3.1.2,323,Questions cover positive and negative values,core,yes,f4-3.1.2-q09 f4-3.1-b02 f4-3.1.2-q03
+3.1.2,323,Features of a good questionnaire,core,yes,f4-3.1.2-q09 f4-3.1-b02 f4-3.1-b09
+3.1.2,323,Questions to avoid,core,yes,f4-3.1-b02 f4-3.1-b09
+3.1.2,323,End a questionnaire with a closing line and thanks,minor,yes,f4-3.1-b02 f4-3.1-b14
+3.1.2,342,"Goals of evaluation: robustness, effect on users, specific problems",minor,no,
+3.2.1,326,"A user interface should be friendly, easy, fun and flexible",minor,no,
+3.2.1,326,Examples of interactive products,minor,no,
+3.2.1,326,Four basic activities of the interaction design process,core,yes,f4-3.2.1-q01 f4-3.2-b01
+3.2.1,326,Design is repeated until it meets users' needs,core,yes,f4-3.2.1-q07 f4-3.2-b17
+3.2.1,327,Requirements step: know target users and goals,core,yes,f4-3.2.1-q05 f4-3.2.1-q02
+3.2.1,327,Methods for finding user requirements,core,yes,f4-3.2.1-q05
+3.2.1,327,Designers also study existing products,minor,no,
+3.2.1,327,Problems when design is not given attention,core,yes,f4-3.2.1-q10
+3.2.1,328,"Importance of user interface design: navigation, free movement, content support",minor,no,
+3.2.1,328,Definition of alternative design,core,yes,f4-3.2.1-q11 f4-3.2-b12
+3.2.1,328,"Sources of alternative designs: other products, inspiration, creativity",core,yes,f4-3.2.1-q12
+3.2.1,328,Storyboard shows the product's work flow,core,yes,f4-3.2.1-q13 f4-3.2-b12
+3.2.1,328,Conceptual design: what the product can do,core,yes,f4-3.2-b04 f4-3.2-b18
+3.2.1,328,"Physical design: colour, audio, images, menus, icons",core,yes,f4-3.2-b04 f4-3.2.1-q06 f4-3.2-b18
+3.2.1,328,Definition of an interaction prototype,core,yes,f4-3.2.1-q14 f4-3.2-b12
+3.2.1,328,A prototype gets user feedback before release,core,yes,f4-3.2.1-q15
+3.2.1,328,Paper prototypes are faster and cheaper,core,yes,f4-3.2.1-q09
+3.2.1,329,Definition of evaluation,core,yes,f4-3.2.1-q16 f4-3.2-b12
+3.2.1,329,"Evaluation criteria: number of mistakes, appeal, match with needs",core,yes,f4-3.2.1-q17 f4-3.2-b14
+3.2.1,329,Maximum user involvement raises acceptance,minor,no,
+3.2.1,329,Definition of interaction design,core,yes,f4-3.2.1-q18
+3.2.1,329,"Three keywords: user focus, agreed goals, iteration",core,yes,f4-3.2.1-q19
+3.2.1,329,"Iteration cannot be avoided, as the first design has mistakes",core,yes,f4-3.2.1-q07 f4-3.2.1-q19 f4-3.2-b12
+3.2.1,330,Main and extra functions of the two-number program,minor,yes,f4-3.2.1-q08 f4-3.2.1-q04 f4-3.2.2-q03 f4-3.2.2-q04 f4-3.2.1-q22 f4-3.2-b13
+3.2.1,330,Make at least two alternative designs,core,yes,f4-3.2.1-q02 f4-3.2-b01 f4-3.2.1-q21
+3.2.1,331,Sketches are demonstrated so users can choose,minor,no,
+3.2.1,332,Users choose and comment; comments improve the design,core,yes,f4-3.2.1-q02 f4-3.2.2-q05 f4-3.2.1-q21 f4-3.2-b17
+3.2.1,333,Final evaluation is done on the improved product,core,yes,f4-3.2.1-q20 f4-3.2.1-q21
+3.2.1,334,Three steps for building an evaluation instrument,core,yes,f4-3.2.1-q03
+3.2.1,334,Questions stay within the screen's scope and functions,core,yes,f4-3.2-b10 f4-3.2.1-q03
+3.2.1,334,Criteria for screen design and user interactivity,minor,no,
+3.2.1,342,"Recap flow: storyboard, navigation, controls, user manual",minor,no,
+3.2.2,335,Definition of a prototype,core,yes,f4-3.2.2-q11
+3.2.2,335,"Prototypes can be paper, electronic, video simulation or cardboard",core,yes,f4-3.2.2-q12
+3.2.2,335,A prototype gives real experience of using the product,minor,no,
+3.2.2,335,NetBeans is a Java platform for building screen prototypes,core,yes,f4-3.2.2-q13
+3.2.2,335,Purposes of a prototype,core,yes,f4-3.2-b05
+3.2.2,335,"Step 1: jForm, panel, title, background colour",core,yes,f4-3.2.2-q01 f4-3.2-b02 f4-3.2-b03 f4-3.2.2-q14
+3.2.2,336,Step 2: drag and drop jLabel and change its text,core,yes,f4-3.2.2-q01 f4-3.2-b03 f4-3.2.2-q14
+3.2.2,336,Step 3: add jTextField and clear its text,core,yes,f4-3.2.2-q01 f4-3.2.2-q02 f4-3.2-b16
+3.2.2,336,The editable setting locks the answer box,core,yes,f4-3.2.2-q06 f4-3.2.2-q02 f4-3.2-b09 f4-3.2-b02 f4-3.2-b03 f4-3.2.2-q15
+3.2.2,336,"JLabel shows short text, small icons, or both",minor,yes,f4-3.2.2-q10 f4-3.2.2-q18
+3.2.2,337,Step 4: resize the text fields to match the storyboard,core,yes,f4-3.2.2-q01
+3.2.2,337,Step 5: add and label the jButton controls,core,yes,f4-3.2.2-q01 f4-3.2-b03 f4-3.2.2-q18
+3.2.2,337,"Four kinds of jButton: empty, icon, text, text and icon",minor,no,
+3.2.2,337,Two types of information display,core,yes,f4-3.2.2-q07
+3.2.2,337,Static information does not change,core,yes,f4-3.2.2-q07 f4-3.2.2-q16
+3.2.2,337,Dynamic information changes during interaction,core,yes,f4-3.2.2-q07 f4-3.2-b11 f4-3.2.2-q16
+3.2.2,338,Do not overuse colour or give meaning by colour alone,core,yes,f4-3.2.2-q09
+3.2.2,338,Text and control sizes are adjusted after user evaluation,minor,yes,f4-3.2.2-q17
+3.2.2,333,Changes made to Alternative 2 after user comments,minor,yes,f4-3.2.2-q05
+3.2.3,339,Definition of quantitative evaluation,core,yes,f4-3.2.3-q08 f4-3.2.3-q19
+3.2.3,339,Results are given as numbers or percentages,core,yes,f4-3.2.3-q08 f4-3.2.3-q03 f4-3.2.3-q04 f4-3.2.3-q02 f4-3.2-b07 f4-3.2.3-q14 f4-3.2.3-q15 f4-3.2.3-q19 f4-3.2.3-q21 f4-3.2-b15
+3.2.3,339,"Data come from number of users and their satisfaction, by survey or interview",core,yes,f4-3.2.3-q13
+3.2.3,332,Percentage choosing each alternative design,minor,yes,f4-3.2.3-q01 f4-3.2.3-q17
+3.2.3,339,Average of the percentages gives the overall result,core,yes,f4-3.2.3-q05 f4-3.2-b08 f4-3.2.3-q16 f4-3.2.3-q21
+3.2.3,340,Two types of evaluation: quantitative and heuristic,core,yes,f4-3.2.3-q07 f4-3.2.3-q18
+3.2.3,340,Heuristic evaluation: rules built up by trial and error,core,yes,f4-3.2.3-q07 f4-3.2.3-q18
+3.2.3,340,Nielsen's ten heuristics are often used,minor,yes,f4-3.2.3-q07 f4-3.2.3-q18
+3.2.3,340,A pie chart compares the answers graphically,core,yes,f4-3.2.3-q12
+3.2.3,340,Improvements are still suggested so the program keeps up to date,core,yes,f4-3.2.3-q10 f4-3.2.3-q20
+3.2.3,340,"Suggested improvements: more operations, pastel colours, choice buttons",minor,yes,f4-3.2-b06 f4-3.2.3-q09 f4-3.2.3-q11
+2.1.1,194,"Data are raw facts about a thing, event, person or entity, as words, numbers or pictures",core,yes,f4-2.1.1-q01
+2.1.1,194,"Information is the result of collecting, processing and analysing data, used to make decisions",core,yes,f4-2.1.1-q01 f4-2.1-b09 f4-2.1-b14
+2.1.1,194,"Data become information through three steps: collect, store, process",minor,yes,f4-2.1-b14
+2.1.1,194,"Large amounts of data are hard to manage: errors, repeats and incomplete updates",minor,no,
+2.1.1,195,"Data management evolved in three stages: manual processing, file processing, database system",core,yes,f4-2.1.1-q05 f4-2.1-b09
+2.1.1,195,"Data in memory are lost when power is cut, so save them on the hard disk",minor,yes,f4-2.1.1-q10
+2.1.1,195,Data must be stored systematically to keep integrity and be easy to reach,minor,no,
+2.1.1,195,"Manual processing uses human labour, files and cabinets, with no computer",core,yes,f4-2.1.1-q05 f4-2.1-b09
+2.1.1,195,"Weaknesses of manual processing: much labour, large space and slow searching",core,yes,f4-2.1.1-q05
+2.1.1,195,File processing stores documents as digital files handled by the operating system and applications,core,yes,f4-2.1-b09
+2.1.1,196,Weakness of file processing: copies in different files are hard to detect and updating is slow,core,yes,f4-2.1.1-q05
+2.1.1,196,A database system is a software system that manages databases,core,yes,f4-2.1-b09
+2.1.1,196,A database is a collection of related logical data whose structure makes retrieval and updating easy,core,yes,f4-2.1.1-q05
+2.1.1,196,A database system stores much data in far smaller space than file processing,core,yes,f4-2.1.1-q05
+2.1.1,196,"Features of modern database systems: data separate from applications, less duplication, query language, security, many views",minor,yes,f4-2.1.1-q05 f4-2.1-b02
+2.1.1,197,"A database is a collection of data in a standard format, built for efficient sharing by many users",core,yes,f4-2.1.1-q11
+2.1.1,197,A standard format lets data be stored and retrieved from any hardware and information system,core,yes,f4-2.1.1-q09
+2.1.1,197,Stored data can be reused by different users through different systems for different purposes,core,yes,f4-2.1.1-q09
+2.1.1,197,"Database storage is efficient because its format and structure suit systematic storage and fast, flexible access",minor,no,
+2.1.1,197,High specification server hardware also makes database access efficient,minor,no,
+2.1.1,197,The database stores data; the connected computer systems interpret it into information,core,yes,f4-2.1-b09
+2.1.1,197,"Three data qualities a database must manage: integrity, consistency and redundancy",core,yes,f4-2.1.1-q02
+2.1.1,197,"Everyday uses of databases: government, university, airline tickets, supermarket",minor,no,
+2.1.1,198,"Data integrity means completeness, accuracy and validity of data through its whole life cycle",core,yes,f4-2.1.1-q06
+2.1.1,198,"For integrity, input must be accurate and must also follow the set rules",core,yes,f4-2.1.1-q12
+2.1.1,198,Entity integrity: a table has at least one attribute that is unique for each record,core,yes,f4-2.1.1-q03 f4-2.1-b05 f4-2.1.1-q12 f4-2.1.1-q17
+2.1.1,198,Referential integrity: records in two tables are linked through a shared attribute with the same value,core,yes,f4-2.1.1-q03 f4-2.3.1-q09 f4-2.3-b01 f4-2.1.1-q17
+2.1.1,198,"If there is no link between records, the shared attribute is left empty",minor,yes,f4-2.1.1-q17
+2.1.1,198,Domain integrity: attribute values must be correct for the problem domain,core,yes,f4-2.1.1-q02 f4-2.1.1-q03 f4-2.1.1-q17
+2.1.1,198,Corrupt data is data changed unintentionally from its original value; weak integrity causes it,core,yes,f4-2.1.1-q13
+2.1.1,198,Integrity aims to prevent unintended changes and errors in data entry,core,yes,f4-2.1.1-q14 f4-2.1.1-q16
+2.1.1,198,Example: a repeated registration number breaks integrity and should be refused,minor,yes,f4-2.1.1-q02 f4-2.1-b05
+2.1.1,199,"Data consistency means uniform data, which affects how reliable the data is",core,yes,f4-2.1.1-q02 f4-2.1.1-q08
+2.1.1,199,"To keep consistency, every stored copy must be updated carefully",core,yes,f4-2.1.1-q08 f4-2.1-b01
+2.1.1,199,Importance of consistency: data obtained can be trusted and not questioned,core,yes,f4-2.1.1-q15 f4-2.1.1-q16
+2.1.1,199,Example: updating only one of two copies loses consistency,minor,yes,f4-2.1.1-q02
+2.1.1,199,Data redundancy is duplicated data caused by repeated copies in different locations,core,yes,f4-2.1.1-q02 f4-2.1-b01 f4-2.1-b12
+2.1.1,199,Recognise redundant records in a table (same IC and name repeated),minor,yes,f4-2.1.1-q02
+2.1.1,200,"Redundancy uses extra storage, so it must be minimised",core,yes,f4-2.1.1-q07 f4-2.1.1-q16 f4-2.1-b17
+2.1.1,200,Updating redundant data takes much time and may be incomplete,core,yes,f4-2.1.1-q07 f4-2.1-b17
+2.1.1,200,Redundancy can make data corrupt (no longer usable) and the database less efficient,core,yes,f4-2.1.1-q16 f4-2.1-b17
+2.1.1,200,"Aims of avoiding redundancy: no needless growth, no inconsistent, inefficient or corrupt data",core,yes,f4-2.1.1-q07
+2.1.2,202,"A database model is the conceptual arrangement of a database, a way to define and use its data",core,yes,f4-2.1.2-q11
+2.1.2,202,"Four database models: hierarchical, network, relational and object-oriented",core,yes,f4-2.1.2-q01
+2.1.2,202,The relational model is the most popular and most used model,core,yes,f4-2.1.2-q02 f4-2.1.2-q08
+2.1.2,203,"The hierarchical model is the earliest model, from the 1950s",core,yes,f4-2.1.2-q02
+2.1.2,203,The hierarchical model was often used in IBM information management systems,minor,yes,f4-2.1.2-q16
+2.1.2,203,The hierarchical model arranges data in a tree structure,core,yes,f4-2.1.2-q01 f4-2.1.2-q05
+2.1.2,203,The hierarchical model suits one parent with one or more children,core,yes,f4-2.1.2-q01 f4-2.1.2-q02
+2.1.2,203,The hierarchical model does not support many parents to many children,core,yes,f4-2.1.2-q04 f4-2.1.2-q06 f4-2.1-b16
+2.1.2,203,Read parent and child entities from a hierarchy diagram,minor,yes,f4-2.1.2-q12
+2.1.2,203,A record grid shows attribute names on top and their data below,minor,no,
+2.1.2,204,The hash symbol # marks the primary key in a record diagram,minor,yes,f4-2.1.2-q04 f4-2.1.2-q13
+2.1.2,204,Arrows link records and point to the primary key attribute,minor,yes,f4-2.1.2-q13
+2.1.2,205,The network model has several record types connected through pointers,core,yes,f4-2.1.2-q01 f4-2.1.2-q05
+2.1.2,205,The network model overcomes weaknesses of the hierarchical model,core,yes,f4-2.1.2-q02 f4-2.1.2-q07
+2.1.2,205,In the network model a child entity can have more than one parent,core,yes,f4-2.1.2-q01 f4-2.1.2-q05 f4-2.1.2-q07
+2.1.2,205,The network model supports many-to-many relationships,core,yes,f4-2.1.2-q07 f4-2.1-b03 f4-2.1-b13
+2.1.2,205,"The network model lets some searches be done directly, unlike the hierarchical model",minor,yes,f4-2.1.2-q14
+2.1.2,205,Edgar F. Codd of IBM proposed the relational database idea,minor,yes,f4-2.1.2-q04 f4-2.1.2-q16
+2.1.2,205,Larry Ellison built the Oracle database on Codd's idea,minor,yes,f4-2.1.2-q16
+2.1.2,206,The relational model arranges data in tables of columns and rows,core,yes,f4-2.1.2-q01 f4-2.1.2-q08 f4-2.1-b18
+2.1.2,206,"The relational model is often used because it is easy to build, use and manage",core,yes,f4-2.1.2-q02 f4-2.1.2-q08 f4-2.1-b18
+2.1.2,206,Advantage of the relational model: the database structure need not be stated beforehand,core,yes,f4-2.1.2-q02
+2.1.2,206,"In the relational model, tables are joined through primary keys and foreign keys",core,yes,f4-2.1.2-q05 f4-2.1-b10 f4-2.2-b11
+2.1.2,207,The object-oriented model is a newer method that stores object definitions reusable by software,core,yes,f4-2.1.2-q01 f4-2.1.2-q02 f4-2.1.2-q16
+2.1.2,207,"Like the network model, the object-oriented model can represent many-to-many relationships",core,yes,f4-2.1-b03
+2.1.2,207,A class describes the state of a real object entity,core,yes,f4-2.1.2-q03 f4-2.1.2-q17
+2.1.2,207,Attributes are data representing the properties of the object,core,yes,f4-2.1.2-q03 f4-2.1.2-q17
+2.1.2,207,A method describes the behaviour of an object; also called a procedure or function,core,yes,f4-2.1.2-q03 f4-2.1.2-q09 f4-2.1.2-q17
+2.1.2,207,Objects in a class are class instances,core,yes,f4-2.1.2-q03 f4-2.1.2-q17
+2.1.2,207,Each instance has its own values but shares attribute names and methods,minor,yes,f4-2.1.2-q03 f4-2.1.2-q15
+2.1.2,208,Weakness of the network model: adding new relationships is difficult,core,yes,f4-2.1.2-q04
+2.1.2,209,The object-oriented model suits databases with complex relationships between objects,core,yes,f4-2.1.2-q02 f4-2.1.2-q10
+2.1.2,209,The object-oriented model has the best search performance,core,yes,f4-2.1.2-q02 f4-2.1.2-q10
+2.1.3,209,"An environment is the organisation where a database is designed, developed and used",core,yes,f4-2.1-b06
+2.1.3,209,"Four database design components: entity, attribute, relationship set and cardinality",core,yes,f4-2.1-b07
+2.1.3,209,"Environments and their database systems: university, public library, supermarket",minor,no,
+2.1.3,209,"Conditions for an entity class (protected, not declared final, can extend entities)",minor,no,
+2.1.3,210,Each relational table represents one type of entity,core,yes,f4-2.1.3-q07
+2.1.3,210,Each record is one entity instance and holds a set of attribute values,core,yes,f4-2.1.3-q07 f4-2.1.3-q15
+2.1.3,210,Every record in one table has the same kinds of attribute,minor,no,
+2.1.3,210,"An entity is a unique, identifiable object in an environment, such as a person, place or thing",core,yes,f4-2.1.3-q06
+2.1.3,210,An object with no data to store is not suitable as an entity,core,yes,f4-2.1.3-q10
+2.1.3,210,The entity symbol is a rectangle holding the entity name,core,yes,f4-2.2.2-q01 f4-2.2.2-q08 f4-2.2-b05
+2.1.3,210,"Entity names are common nouns, never proper nouns",core,yes,f4-2.1.3-q02 f4-2.1.3-q16
+2.1.3,211,Attributes are the descriptive data that explain the features of an entity,core,yes,f4-2.1.3-q01 f4-2.1.3-q07 f4-2.1-b15
+2.1.3,211,"In a table, attributes are the columns and the column name is the attribute name",core,yes,f4-2.1.3-q07 f4-2.1.3-q15
+2.1.3,211,The attribute symbol is an oval joined to its entity by a straight line,core,yes,f4-2.2.2-q01 f4-2.2.2-q05 f4-2.2-b05
+2.1.3,211,A simple attribute has a small value that cannot be divided further,minor,yes,f4-2.1.3-q05
+2.1.3,211,"A composite attribute is made by combining simple attributes, such as a full name",minor,yes,f4-2.1.3-q05
+2.1.3,211,"A derived attribute is obtained from another attribute, such as age from birth date",minor,yes,f4-2.1.3-q05
+2.1.3,211,"A single-valued attribute holds one value, such as an IC number",minor,yes,f4-2.1.3-q14
+2.1.3,211,"A multivalued attribute holds several values, such as phone numbers",minor,yes,f4-2.1.3-q05 f4-2.1.3-q14
+2.1.3,212,A relationship is a link between entities; it is an action written as a verb,core,yes,f4-2.1.3-q01 f4-2.1.3-q04 f4-2.1-b08 f4-2.1-b15
+2.1.3,212,The subject entity is the doer that carries out the relationship,core,yes,f4-2.1.3-q04 f4-2.1-b15
+2.1.3,212,The object entity receives the effect of the relationship,core,yes,f4-2.1.3-q04 f4-2.1-b15
+2.1.3,212,A relationship set is a collection of subject-object entity pairs with the same relationship,core,yes,f4-2.1.3-q11
+2.1.3,212,"Syntax of a relationship set: subject entity, relationship, object entity",core,yes,f4-2.1.3-q04 f4-2.1.3-q08 f4-2.1-b08
+2.1.3,212,"Tell entity instances (Adam, Geografi) from their entity type (Murid, Mata pelajaran)",minor,yes,f4-2.1.3-q02 f4-2.1.3-q08 f4-2.1-b11 f4-2.1-b15
+2.1.3,213,A complete connected diagram also shows the attributes of the entities,minor,yes,f4-2.1.3-q17
+2.1.3,213,Cardinality states how many entities can be linked to another entity through a relationship set,core,yes,f4-2.1.3-q12
+2.1.3,213,Cardinality is written above both lines joining the entities to the relationship,core,yes,f4-2.2.2-q01 f4-2.2-b05
+2.1.3,213,Cardinality depends on user requirements,minor,no,
+2.1.3,214,1:1 links one entity with one other entity (citizen and identity card),core,yes,f4-2.1.3-q03 f4-2.1-b04 f4-2.1.3-q13
+2.1.3,214,1:M links one entity with more than one other entity (pupil and clubs),core,yes,f4-2.1.3-q03 f4-2.1-b11 f4-2.1.3-q13
+2.1.3,214,M:N links many entities with many others (customers and goods),core,yes,f4-2.1.3-q03 f4-2.1.3-q13 f4-2.1-b15
+2.1.3,214,"In tables, cardinality limits how many rows of table B link to a row of table A",core,yes,f4-2.1.3-q09
+2.1.3,215,"Four database careers: data administrator, database administrator, database designer, application developer",minor,yes,f4-2.1-b06
+2.2.1,218,The relational model effectively overcomes data redundancy and inconsistency,core,yes,f4-2.2.1-q13
+2.2.1,219,Special columns act as logical links between tables; this is relational data integrity,core,yes,f4-2.2.1-q10
+2.2.1,219,Accessibility means sharing data with different users,minor,yes,f4-2.2.1-q14
+2.2.1,219,A relational key is a special attribute used to maintain relational data integrity,core,yes,f4-2.2.1-q10
+2.2.1,219,There are two relational keys: primary key and foreign key,core,yes,f4-2.2.1-q10
+2.2.1,219,A primary key is an attribute or attribute combination with a unique value for every record,core,yes,f4-2.2.1-q01 f4-2.2.1-q06 f4-2.2.1-q12 f4-2.4-b10 f4-2.2.1-q15 f4-2.2-b18
+2.2.1,219,A primary key cannot be null and cannot repeat,core,yes,f4-2.2.1-q01 f4-2.2.1-q15 f4-2.2.1-q16 f4-2.2-b12
+2.2.1,219,A name is a poor primary key because names can repeat,core,yes,f4-2.2.1-q02 f4-2.2.1-q07
+2.2.1,219,A primary key value is fixed and does not change,core,yes,f4-2.2.1-q01 f4-2.2.1-q12
+2.2.1,220,Importance: old records do not overlap with new records,core,yes,f4-2.2.1-q03 f4-2.2.1-q20
+2.2.1,220,"Importance: gives each record a unique identity, so data stay intact",core,yes,f4-2.2.1-q03 f4-2.2.1-q20
+2.2.1,220,Importance: avoids repeated records and saves storage space,core,yes,f4-2.2.1-q03
+2.2.1,220,Importance: makes searching for and accessing records easy,core,yes,f4-2.2.1-q03 f4-2.2.1-q20
+2.2.1,220,A foreign key is an attribute holding the primary key value of a target table,core,yes,f4-2.2.1-q05 f4-2.2-b02 f4-2.2.1-q17 f4-2.2.1-q19
+2.2.1,220,"To link two tables, add the target table's primary key as a foreign key",core,yes,f4-2.2.1-q04 f4-2.2.1-q11 f4-2.2.3-q03 f4-2.2.3-q04 f4-2.2.1-q18
+2.2.1,221,Identify primary and foreign keys in given tables (PINJAMAN and PEMINJAM),core,yes,f4-2.2.1-q04 f4-2.2.1-q09 f4-2.2.1-q11
+2.2.1,221,"A foreign key may accept null values, a primary key may not",minor,yes,f4-2.2.1-q05 f4-2.2.1-q08 f4-2.2.1-q19
+2.2.1,221,A table has only one primary key but may have many foreign keys,minor,yes,f4-2.2.1-q05 f4-2.2.1-q08 f4-2.2.1-q19
+2.2.2,222,An ERD is a graphical technique for modelling data,core,yes,f4-2.2.2-q06 f4-2.2.2-q17
+2.2.2,222,An ERD is at the concept level and not tied to any DBMS,core,yes,f4-2.2.2-q06
+2.2.2,222,"Basic ERD components: entity, relationship and attribute",core,yes,f4-2.2.2-q01
+2.2.2,222,"An entity is something that has data to store, labelled with a noun",core,yes,f4-2.2.2-q11 f4-2.2.2-q17
+2.2.2,222,The ERD entity symbol is a rectangle with the entity name in the middle,core,yes,f4-2.2.2-q01 f4-2.2.2-q08 f4-2.2-b05 f4-2.2-b17
+2.2.2,222,"People, objects and places are physical entities; concepts and events are abstract",core,yes,f4-2.2.2-q12 f4-2.2.2-q13
+2.2.2,222,"Five common entity types with examples: person, place, object, event, concept",minor,yes,f4-2.2.2-q02 f4-2.2.2-q12 f4-2.2.2-q13
+2.2.2,222,A relationship links two entities and is labelled with a verb,core,yes,f4-2.2.2-q08 f4-2.2.2-q17
+2.2.2,222,The ERD relationship symbol is a rhombus,core,yes,f4-2.2.2-q01 f4-2.2.2-q05 f4-2.2.2-q08 f4-2.2-b05 f4-2.2-b15
+2.2.2,223,"Read an ERD as a sentence: subject entity, verb, object entity",minor,yes,f4-2.2.2-q04
+2.2.2,223,An attribute is a feature or property of an entity,core,yes,f4-2.2.2-q14 f4-2.2.2-q17
+2.2.2,223,The ERD attribute symbol is an ellipse,core,yes,f4-2.2.2-q01 f4-2.2.2-q05 f4-2.2-b05 f4-2.2-b15
+2.2.2,223,"Three kinds of ERD: conceptual, logical and physical",minor,yes,f4-2.2.2-q10
+2.2.2,223,"Steps for drawing an ERD: identify data, group it into entities, find links between entities",core,yes,f4-2.2.2-q07
+2.2.2,223,"Turn a statement into an ERD: find the entities, find the relationship, draw the symbols",core,yes,f4-2.2.2-q05
+2.2.2,224,Cardinality shows the quantity of entities in a relationship,core,yes,f4-2.2.2-q15 f4-2.2.2-q17
+2.2.2,224,"Label an ERD with the right cardinality: 1:1, 1:M or M:N",core,yes,f4-2.2.2-q04 f4-2.2.2-q09 f4-2.2.2-q16 f4-2.2-b17
+2.2.3,225,Design consideration: hold data that are complete and needed only,core,yes,f4-2.2.3-q09 f4-2.2.3-q18
+2.2.3,225,"Design consideration: use a suitable model, such as the popular relational model",core,yes,f4-2.2.3-q09
+2.2.3,225,"Design consideration: make storing, searching and updating easy",core,yes,f4-2.2.3-q09
+2.2.3,225,"After the ERD, the next step is to produce the relation set (schema)",core,yes,f4-2.2-b09
+2.2.3,225,A relation set is the set of attributes in a relational table,core,yes,f4-2.2.3-q13
+2.2.3,225,A relation set can be stated in two formats: text statement and graphic representation,core,yes,f4-2.2.3-q12
+2.2.3,225,A strong entity exists without depending on another entity,minor,yes,f4-2.2.2-q03
+2.2.3,225,A weak entity depends on another entity,minor,yes,f4-2.2.2-q03
+2.2.3,225,An associative entity occurs together with one or many other entity types,minor,yes,f4-2.2.2-q03
+2.2.3,226,"Text format of a schema: ENTITY NAME(attribute1<KP>, attribute2, ...)",core,yes,f4-2.2.3-q06 f4-2.2.3-q10 f4-2.2.3-q15 f4-2.2.3-q16 f4-2.2.3-q17
+2.2.3,226,The primary key attribute is marked <KP>,core,yes,f4-2.2.3-q01 f4-2.2-b04 f4-2.2.3-q15 f4-2.2.3-q16 f4-2.2.3-q17 f4-2.2-b15
+2.2.3,226,The foreign key attribute is marked <KA>,core,yes,f4-2.2.3-q02 f4-2.2-b04
+2.2.3,226,Graphic representation uses a one-row table with the entity name above it,core,yes,f4-2.2.3-q11 f4-2.2-b15
+2.2.3,226,The number of columns in the graphic form equals the number of attributes,minor,yes,f4-2.2.3-q14
+2.2.3,226,A relation set holds the same details as its ERD; convert one into the other,core,yes,f4-2.2.3-q08 f4-2.2.3-q11 f4-2.2-b01
+2.2.3,227,"An ERD suits sketching entities, attributes and relationships",core,yes,f4-2.2.3-q07 f4-2.2-b15
+2.2.3,227,A relation set suits analysis where entity structures are edited repeatedly,core,yes,f4-2.2.3-q07 f4-2.2-b15
+2.2.3,227,A weak relationship shows a weak link between entities,minor,no,
+2.2.4,227,Every attribute in a table depends on the primary key attribute,core,yes,f4-2.2.4-q11
+2.2.4,227,Analysing dependency lets a table be split to cut redundancy without harming referential integrity,core,yes,f4-2.2.4-q07
+2.2.4,227,Full functional dependency: attributes depend on all the key attributes,core,yes,f4-2.2.4-q03 f4-2.2.4-q06 f4-2.2.4-q12 f4-2.2.4-q15 f4-2.2.4-q16
+2.2.4,227,Partial functional dependency: attributes depend on only one of the key attributes,core,yes,f4-2.2.4-q03 f4-2.2.4-q05 f4-2.2.4-q12 f4-2.2.4-q13 f4-2.2.4-q15 f4-2.2-b14
+2.2.4,227,Transitive functional dependency: attributes depend on another ordinary (non-key) attribute,core,yes,f4-2.2.4-q03 f4-2.2.4-q08 f4-2.2.4-q12 f4-2.2.4-q14 f4-2.2.4-q15 f4-2.2-b13
+2.2.4,228,Recognise full dependency in a table (return date depends on book code and pupil ID),core,yes,f4-2.2.4-q01 f4-2.2.4-q02 f4-2.2.4-q04 f4-2.2.4-q09 f4-2.2.4-q16
+2.2.4,229,Recognise partial dependency in a table (book name depends on book code only),core,yes,f4-2.2.4-q01 f4-2.2.4-q02 f4-2.2.4-q04 f4-2.2.4-q13
+2.2.4,229,Recognise transitive dependency in a table (pupil name and phone number),core,yes,f4-2.2.4-q01 f4-2.2.4-q02 f4-2.2.4-q04 f4-2.2.4-q08 f4-2.2.4-q14
+2.2.4,229,Two other kinds of functional dependency: single and trivial,minor,yes,f4-2.2.4-q10
+2.2.5,218,Wide tables tend to repeat the same attribute values in many rows,core,yes,f4-2.2.5-q11
+2.2.5,218,Normalisation splits a wide table into smaller tables to prevent redundancy and loss of consistency,core,yes,f4-2.2-b02
+2.2.5,230,"A new table is usually unnormalised, called 0NF",core,yes,f4-2.2.5-q01 f4-2.2.5-q07
+2.2.5,230,"0NF tables store much redundant data and risk integrity, so they are not suitable for use",core,yes,f4-2.2.5-q12
+2.2.5,230,0NF columns are not atomic because several attributes share one column,core,yes,f4-2.2.5-q01 f4-2.2.5-q07
+2.2.5,230,Normalisation analyses tables by keys and functional dependency to reduce duplicate data,core,yes,f4-2.2.5-q06
+2.2.5,230,Normalisation usually splits a 0NF table into two or more normalised tables,core,yes,f4-2.2-b02
+2.2.5,232,"Normalisation has three stages in order: 1NF, 2NF and 3NF",core,yes,f4-2.2.5-q01 f4-2.2-b09
+2.2.5,232,0NF to 1NF: make columns atomic and give the table a primary key,core,yes,f4-2.2.5-q01 f4-2.2-b07 f4-2.4.1-q06 f4-2.4-b08 f4-2.2.5-q15 f4-2.2-b16
+2.2.5,232,Atomicity is reached by using one column for each attribute,core,yes,f4-2.2.5-q03
+2.2.5,232,"A relational schema shows the structure of a table, name in capitals and attributes in brackets",core,yes,f4-2.2.3-q06
+2.2.5,232,The 1NF schema holds all attributes of the original table,minor,no,
+2.2.5,233,1NF to 2NF: remove partial functional dependency,core,yes,f4-2.2.5-q01 f4-2.2-b07 f4-2.2.4-q03 f4-2.4-b08 f4-2.2-b16
+2.2.5,233,Procedure to 2NF: find the partially dependent group and separate it into a new schema,core,yes,f4-2.2.5-q02 f4-2.2.5-q03 f4-2.2.5-q05 f4-2.4.1-q01 f4-2.2.5-q15 f4-2.2-b12
+2.2.5,233,Brackets mark a repeating group of data in a schema,minor,yes,f4-2.2.5-q16
+2.2.5,233,The separated key stays in the original table and becomes a foreign key as well,core,yes,f4-2.2.5-q02 f4-2.2.3-q05 f4-2.4.1-q01
+2.2.5,234,A table stays in 1NF as long as it has partial dependency,core,yes,f4-2.2-b03 f4-2.2-b08 f4-2.4.1-q07 f4-2.2-b14
+2.2.5,235,2NF to 3NF: remove transitive functional dependency,core,yes,f4-2.2.5-q01 f4-2.2-b07 f4-2.2.4-q03 f4-2.4-b08 f4-2.2-b16
+2.2.5,235,2NF is usually enough; 3NF is needed only when transitive dependency exists,core,yes,f4-2.2.5-q13
+2.2.5,235,Transitive dependency is hidden because it is between ordinary attributes,minor,yes,f4-2.2-b13
+2.2.5,235,Procedure to 3NF: move the transitive attributes to a new schema and leave a foreign key,core,yes,f4-2.2.5-q02 f4-2.2.5-q04 f4-2.2.5-q05 f4-2.2-b06 f4-2.4.1-q04 f4-2.4-b04 f4-2.2.5-q15 f4-2.2.5-q17
+2.2.5,235,"There are normal forms higher than 3NF, such as BCNF",minor,yes,f4-2.2.5-q10
+2.2.5,236,Normal forms are the stages of converting an unnormalised schema to schemas meeting set criteria,core,yes,f4-2.2.5-q14
+2.2.5,236,1NF issue: the table still has both full and partial dependency,core,yes,f4-2.2-b03
+2.2.5,236,"2NF criteria: no partial dependency, full dependency only, every table has a primary key",core,yes,f4-2.2-b04 f4-2.2-b08
+2.2.5,236,2NF issue: transitive dependency may still exist,core,yes,f4-2.2-b08 f4-2.4-b01
+2.2.5,236,3NF criteria: no partial and no transitive dependency,core,yes,f4-2.2.5-q08 f4-2.2.5-q09 f4-2.2-b08
+2.3.1,240,"A database is an integrated collection of data records, files or database objects",core,yes,f4-2.3.1-q11
+2.3.1,240,"A database is like a filing cabinet for storing, arranging, updating and searching records",minor,no,
+2.3.1,240,"A DBMS is a software package for developing, using and maintaining databases",core,yes,f4-2.3.1-q12
+2.3.1,240,"Examples of DBMS: Microsoft Access, Microsoft SQL, MySQL and Oracle SQL",core,yes,f4-2.3.1-q13
+2.3.1,240,Microsoft Access is good for learning databases because it has a graphical user interface,core,yes,f4-2.3.1-q14
+2.3.1,241,"Other tasks a DBMS can do: business network, storage of media, virtual office, complex data, websites",minor,yes,f4-2.3-b16
+2.3.1,241,Order of activities in developing a relational database,core,yes,f4-2.3.1-q15 f4-2.3-b12
+2.3.1,241,A relational table describes the logical structure of data as a combination of attributes,core,yes,f4-2.3.1-q16
+2.3.1,242,"In a table each row is a record, and its information is arranged in attributes (fields)",core,yes,f4-2.3.1-q16
+2.3.1,242,"A new table gets the automatic name Table1, changed by clicking Save",minor,no,
+2.3.1,243,"Design View is where attribute names, data types and descriptions are set",core,yes,f4-2.3.1-q02 f4-2.3.1-q06 f4-2.3-b07
+2.3.1,243,"Datasheet View is the original mode, where each row is a record and data are typed",core,yes,f4-2.3.1-q02 f4-2.3.1-q06
+2.3.1,243,"Text data type: text or text with numbers, up to 255 characters, can be sorted",minor,yes,f4-2.3.1-q01 f4-2.3.1-q08 f4-2.3.1-q10 f4-2.3.1-q20
+2.3.1,243,"Memo data type: long text up to 65,535 characters, cannot be sorted or indexed",minor,yes,f4-2.3.1-q03 f4-2.3.1-q08 f4-2.3.1-q20
+2.3.1,243,"Number data type can be processed with arithmetic, unlike numbers stored as Text",minor,yes,f4-2.3.1-q01 f4-2.3.1-q07 f4-2.4-b06 f4-2.3.1-q20
+2.3.1,243,Date/Time data type is for dates and times,minor,yes,f4-2.3.1-q01 f4-2.3.1-q03 f4-2.3.1-q20
+2.3.1,243,Every table needs a primary key; choose the attribute and click the primary key icon,core,yes,f4-2.3.1-q02 f4-2.3.1-q16 f4-2.3.1-q19
+2.3.1,243,"Access automatically picks the first attribute as primary key, and the developer can change it",minor,yes,f4-2.3.1-q19
+2.3.1,244,Add a new table with the Create tab and the Table icon,core,yes,f4-2.3.1-q17 f4-2.3.2-q11 f4-2.3-b13
+2.3.1,245,"Build a table from a schema: choose attribute names, suitable data types and the primary key",core,yes,f4-2.3.1-q03 f4-2.3.1-q05
+2.3.1,248,The linking attribute between two tables is the foreign key,core,yes,f4-2.3.1-q04 f4-2.3-b01 f4-2.3.4-q09
+2.3.1,248,Link tables in Relationships by dragging the key from table to table,core,yes,f4-2.3.1-q18
+2.3.1,248,Ticking all check boxes shows the cardinality symbols on the relationship,minor,yes,f4-2.3.1-q04
+2.3.2,249,Forms display the data of each record in a layout that is easier to understand,core,yes,f4-2.3.2-q06 f4-2.3.2-q14
+2.3.2,249,Forms collect data to be stored as records,core,yes,f4-2.3.2-q06 f4-2.3.5-q08 f4-2.3-b08
+2.3.2,249,Forms validate data through form features,core,yes,f4-2.3.2-q06
+2.3.2,249,"Generate a form automatically: choose the table, then Create tab and Form icon",core,yes,f4-2.3.2-q01 f4-2.3.2-q11 f4-2.3-b13
+2.3.2,249,An automatically generated form looks plain and has little information,minor,yes,f4-2.3.2-q13
+2.3.2,250,"The Format tab changes font, text size, alignment, background colour and logo",core,yes,f4-2.3.2-q01 f4-2.3.2-q15 f4-2.3.2-q17
+2.3.2,250,Save the edited form with a suitable name; it appears in the All Tables panel,minor,yes,f4-2.3.2-q01
+2.3.2,251,Close a form by right click Close; open it again with right click Open,minor,yes,f4-2.3.2-q03 f4-2.3.2-q16
+2.3.2,251,Next record and Previous record buttons move through the records in a form,core,yes,f4-2.3.2-q03 f4-2.3.3-q01 f4-2.3.2-q12
+2.3.2,251,Layout View is used to change the design of a form,core,yes,f4-2.3.2-q05 f4-2.3.2-q09 f4-2.3.3-q03 f4-2.3.2-q11 f4-2.3.2-q17
+2.3.3,252,A form can also be used to add new records to a table,core,yes,f4-2.3.3-q06 f4-2.3.3-q07 f4-2.3-b02
+2.3.3,252,Last record goes to the end of the records in the form,core,yes,f4-2.3.3-q01 f4-2.3.3-q14
+2.3.3,252,New (blank) record gives an empty form for new data,core,yes,f4-2.3.3-q01 f4-2.3.3-q06 f4-2.3.3-q14
+2.3.3,252,"Save the data by right clicking the form tab and choosing Save, then Close",minor,yes,f4-2.3.3-q01
+2.3.3,253,A form opened to view data cannot be edited; open it in Layout View to edit,core,yes,f4-2.3.3-q03 f4-2.3.2-q05 f4-2.3.2-q17
+2.3.3,253,Split form shows both the form and the table,core,yes,f4-2.3.3-q05 f4-2.3.2-q07
+2.3.3,253,Multiple items form shows several records in one form,core,yes,f4-2.3.3-q05 f4-2.3.2-q08
+2.3.3,253,Form design creates a custom form with chosen records from one or more tables,core,yes,f4-2.3.3-q05 f4-2.3.2-q10 f4-2.3.3-q15
+2.3.3,255,"Data validation makes sure data are in a suitable format and a logical range, for data integrity",core,yes,f4-2.3.3-q09 f4-2.3.3-q16
+2.3.3,255,A Validation Rule validates the data entered for each attribute,core,yes,f4-2.3.3-q04
+2.3.3,255,A Validation Rule is a boolean expression with the result True or False only,core,yes,f4-2.3.3-q04 f4-2.3.3-q11 f4-2.3.3-q12
+2.3.3,255,"If the rule gives False, Access does not save the input and prompts for a new value",core,yes,f4-2.3.3-q04 f4-2.3.3-q08 f4-2.3.3-q11 f4-2.3.3-q12
+2.3.3,255,Attribute Validation Rule makes data in the attribute follow the input criteria,minor,yes,f4-2.3.3-q02 f4-2.3.3-q13
+2.3.3,255,Record Validation Rule compares two or more attributes in the same table,minor,yes,f4-2.3.3-q02 f4-2.3.3-q10 f4-2.3.3-q13
+2.3.4,255,Why queries are needed: databases hold very many records but users need only some data,minor,yes,f4-2.3.4-q17
+2.3.4,256,A query is a Microsoft Access object used to search the database,core,yes,f4-2.3.4-q12 f4-2.3-b18
+2.3.4,256,A query can use one table or several combined tables,core,yes,f4-2.3.4-q06 f4-2.3-b07 f4-2.3-b08 f4-2.3.4-q18 f4-2.3-b17
+2.3.4,256,Two ways to make a query: Query Wizard and Query Design,core,yes,f4-2.3.4-q13
+2.3.4,256,Query Wizard makes a query by following instructions in a dialog window,core,yes,f4-2.3.4-q11
+2.3.4,257,"Query Wizard steps: open it, choose the table, choose attributes, repeat, save",core,yes,f4-2.3.4-q11
+2.3.4,258,Save a query with a name that explains its use,minor,yes,f4-2.3.4-q19
+2.3.4,258,Query Design combines tables and picks the attributes to show in the query panel,core,yes,f4-2.3.4-q10 f4-2.3-b07
+2.3.4,258,"Rows of the query panel: field, table, sort, show and criteria",core,yes,f4-2.3.4-q01 f4-2.3.4-q08 f4-2.3.4-q15 f4-2.3.4-q20
+2.3.4,259,Query Design: add tables by double clicking them in the Show Table dialog,core,yes,f4-2.3.4-q10 f4-2.3.4-q16
+2.3.4,259,Adding tables shows an Access ERD with all attributes and primary keys,minor,no,
+2.3.4,260,Query Design: double click an attribute to add it to the query panel,core,yes,f4-2.3.4-q10 f4-2.3.4-q16
+2.3.4,261,A criterion is a specific attribute value used as the search condition,core,yes,f4-2.3.4-q01 f4-2.3.4-q15 f4-2.3.4-q16 f4-2.3.5-q16 f4-2.3-b17 f4-2.3-b18
+2.3.4,261,The criterion <Date() on the return date shows loans that are already late,core,yes,f4-2.3.4-q02 f4-2.3.5-q04 f4-2.3-b04 f4-2.3.4-q14
+2.3.4,261,Run a query with the Run icon in the Design tab to see its result,core,yes,f4-2.3.4-q10 f4-2.3.4-q16
+2.3.4,262,A search can use two or more criteria,core,yes,f4-2.3.4-q03 f4-2.3.4-q05 f4-2.3.4-q07 f4-2.3-b04 f4-2.3-b05
+2.3.5,262,A report can be generated from a query,core,yes,f4-2.3.5-q01 f4-2.3.5-q07 f4-2.3-b02 f4-2.3.5-q14 f4-2.3.5-q16
+2.3.5,262,A report publishes data in a format that is easier to understand,core,yes,f4-2.3.5-q06 f4-2.3.5-q08 f4-2.3-b08 f4-2.3.5-q12
+2.3.5,262,"Uses of reports: meetings, helping organisations decide, helping publication",core,yes,f4-2.3.5-q06 f4-2.3-b08 f4-2.3.5-q13
+2.3.5,262,"Steps: click the query in All Tables, Create tab, Report icon; the report is generated automatically",core,yes,f4-2.3.5-q01 f4-2.3.5-q04 f4-2.3.5-q11 f4-2.3.5-q14 f4-2.3-b13
+2.3.5,262,Report presentation can be changed manually in Design View,core,yes,f4-2.3.5-q01 f4-2.3.5-q10 f4-2.3-b02 f4-2.3.5-q11
+2.3.5,264,"Print Preview (Home tab, View) shows how the report will look when printed",core,yes,f4-2.3.5-q03 f4-2.3-b08 f4-2.3.5-q11 f4-2.3.5-q15
+2.3.5,264,Click the Print icon to print a report,minor,yes,f4-2.3.5-q03 f4-2.3.5-q11
+2.3.6,264,A macro is a series of Access commands run automatically when data are entered or a button is pressed,core,yes,f4-2.3.6-q06 f4-2.3-b18
+2.3.6,264,Macros make database automation and user interaction easier,core,yes,f4-2.3.6-q06
+2.3.6,264,A macro can be a macro object or be placed inside a form or report component,core,yes,f4-2.3.6-q11
+2.3.6,265,Create a macro with the Create tab and the Macro icon,core,yes,f4-2.3.6-q01 f4-2.3.6-q16 f4-2.3-b13
+2.3.6,265,Macro Builder has an empty table where the macros to be used are placed,core,yes,f4-2.3.6-q12
+2.3.6,266,"Macro actions include beep, close database, find record, open form, report, query or table",core,yes,f4-2.3.6-q09 f4-2.3-b14
+2.3.6,266,The Arguments column holds the arguments of an action; not every action needs one,core,yes,f4-2.3.6-q13
+2.3.6,266,The Comment column holds notes for the developer,core,yes,f4-2.3.6-q14 f4-2.3-b15
+2.3.6,266,Test a macro with the Run command in the Design tab,core,yes,f4-2.3.6-q01 f4-2.3.6-q05 f4-2.3.6-q16
+2.3.6,266,The MsgBox action shows a message box to the user,core,yes,f4-2.3.6-q15 f4-2.3.6-q16 f4-2.3-b14
+2.3.6,268,"A form has three data modes: Read-Only, Edit and Add",core,yes,f4-2.3.6-q07 f4-2.3-b06
+2.3.6,268,The OpenForm action opens a form,core,yes,f4-2.3.6-q01 f4-2.3-b14
+2.3.6,269,Data Mode Add opens a new blank form,core,yes,f4-2.3.6-q01 f4-2.3-b06
+2.3.6,269,The View argument sets how a form is seen; choose Form to view the form,minor,yes,f4-2.3.6-q01
+2.3.6,270,The GoToControl action moves the cursor to a named control,core,yes,f4-2.3.6-q05 f4-2.3-b03 f4-2.3-b14 f4-2.3-b18
+2.3.6,271,The control name argument must be in square brackets,minor,yes,f4-2.3.6-q05 f4-2.3-b03
+2.3.6,273,A combo box in a form shows attribute values from a table to choose from,core,yes,f4-2.3.2-q04 f4-2.3-b08 f4-2.3-b09
+2.3.6,273,A query can take its criteria from user input in a form (parameter criteria),core,yes,f4-2.3.5-q05 f4-2.3.6-q10 f4-2.3-b09
+2.3.6,273,A command button in a form calls a macro that generates the report,core,yes,f4-2.3.6-q02 f4-2.3-b09
+2.3.6,276,Expression [Forms]![form]![control] refers to a control on a form,minor,yes,f4-2.3.4-q01 f4-2.3.5-q05 f4-2.3.6-q10 f4-2.3-b09
+2.3.6,277,"Attach a macro to a button: right click, Build Event, Macro Builder, OpenReport",minor,yes,f4-2.3.6-q02 f4-2.3-b09
+2.3.6,279,The interface must be error free and show needed data logically and completely,core,yes,f4-2.3.6-q17
+2.3.6,279,"Three interface aspects: view and update data by forms, produce reports, exit after saving",core,yes,f4-2.3.6-q08 f4-2.3-b11
+2.3.6,279,A switchboard is the interface system of Microsoft Access,core,yes,f4-2.3.6-q18
+2.3.6,279,"A switchboard combines forms, reports, queries and other components in one friendlier interface",core,yes,f4-2.3-b07 f4-2.3.6-q18 f4-2.3-b18
+2.3.6,279,Build a switchboard with Switchboard Manager in the Database Tools tab,core,yes,f4-2.3.6-q03 f4-2.3-b07 f4-2.3-b11 f4-2.3.6-q19
+2.3.6,279,First switchboard step: identify and logically arrange the forms and reports needed,minor,yes,f4-2.3.6-q19
+2.3.6,280,"Switchboard menu items open forms and reports, run macros or code, and exit the system",core,yes,f4-2.3.6-q03 f4-2.3-b11
+2.3.6,280,"Add a menu item with New, an item name and a Command",core,yes,f4-2.3.6-q03 f4-2.3.6-q19
+2.3.6,282,A switchboard item is also used to exit the application,core,yes,f4-2.3.6-q03 f4-2.3-b11 f4-2.3-b18
+2.3.6,283,Test each switchboard item by pressing it,minor,yes,f4-2.3.6-q03 f4-2.3.6-q19
+2.3.6,284,"Make the switchboard open automatically: Access Options, Current Database, Display Form",minor,yes,f4-2.3.6-q04 f4-2.3-b11
+2.3.6,284,Edit a switchboard later with Switchboard Manager and the Edit button,minor,yes,f4-2.3.6-q20
+2.3.7,286,Documentation is needed because the structure may change later and the original developer may have left,core,yes,f4-2.3.7-q06
+2.3.7,286,The database administrator refers to documentation to understand the structure,core,yes,f4-2.3.7-q04 f4-2.3.7-q06
+2.3.7,286,Changes must be made so that the integrity of the original data is not disturbed,minor,yes,f4-2.3.7-q12
+2.3.7,286,"Documentation helps understanding through graphics, tables and text specifications",core,yes,f4-2.3.7-q11
+2.3.7,286,"Database name section: date, version, owner and users",core,yes,f4-2.3.7-q01 f4-2.3.7-q14
+2.3.7,286,"Database objectives are found by questionnaire, interview, workshop, observation and document study",core,yes,f4-2.3.7-q01 f4-2.3.7-q09
+2.3.7,286,A data flow diagram shows the form and flow of data in the manual process,core,yes,f4-2.3.7-q01 f4-2.3.7-q14
+2.3.7,287,"A data dictionary is a catalogue of all attributes, with detailed explanation of each",core,yes,f4-2.3.7-q01 f4-2.3.7-q07 f4-2.3-b10
+2.3.7,287,"A data dictionary lists attribute name, data type, format and explanation",core,yes,f4-2.3.7-q03 f4-2.3-b10 f4-2.3.7-q14 f4-2.3.7-q16
+2.3.7,287,The data dictionary is the basis for the concept model and relational schema,minor,yes,f4-2.3.7-q13
+2.3.7,287,Entity and attribute specification: a table summarising entities and attributes found,core,yes,f4-2.3.7-q02 f4-2.3.7-q15
+2.3.7,287,"Concept model: an ERD with entities, attributes, relationships, keys and cardinality",core,yes,f4-2.3.7-q01 f4-2.3.7-q14
+2.3.7,288,Logical design: the specification as normalised relational schemas,core,yes,f4-2.3.7-q02 f4-2.3.7-q14
+2.3.7,288,Normalised tables with sample data are part of the documentation,core,yes,f4-2.3.7-q02
+2.3.7,289,Query design sketch shows attributes from separate tables and the criteria used,core,yes,f4-2.3.7-q02 f4-2.3.7-q15
+2.3.7,289,"Form design sketch shows the frame for editing, entering or viewing data",core,yes,f4-2.3.7-q02 f4-2.3.7-q15
+2.3.7,289,"Report design sketch shows the print layout: attributes, calculations, title, graphs, diagrams",core,yes,f4-2.3.7-q02 f4-2.3.7-q15
+2.3.7,289,Database Documenter in Database Tools generates documentation automatically,core,yes,f4-2.3.7-q05 f4-2.3.7-q08 f4-2.3-b07
+2.3.7,290,The generated report is cross-checked with schemas and ERD to confirm the design and 3NF,core,yes,f4-2.3.7-q05 f4-2.3.7-q10
+2.4.1,291,"Databases store records in order so they are easy to sort, search and update",minor,yes,f4-2.4.1-q16
+2.4.1,291,"Information systems that use databases: online banking, ticket booking, social sites, library loans",minor,no,
+2.4.1,291,"Kinds of database interface: form, query, view and report",core,yes,f4-2.4.1-q11
+2.4.1,291,"Main phases in order: plan and analyse, design, build, maintain the database system",core,yes,f4-2.4.2-q01 f4-2.4.2-q10 f4-2.4-b07 f4-2.4-b09 f4-2.4.2-q15
+2.4.1,291,"Plan and analyse: study user needs, objectives and uses, and the data, forms and reports needed",core,yes,f4-2.4.2-q01 f4-2.4-b07 f4-2.4.2-q15 f4-2.4-b18
+2.4.1,292,"Conceptual design uses an ERD to analyse entities, attributes, relationships and cardinality",core,yes,f4-2.4.1-q05 f4-2.4-b07 f4-2.4.1-q15 f4-2.4.2-q15 f4-2.4-b16
+2.4.1,292,Logical design turns the ERD into relational schemas and normalises them,core,yes,f4-2.4.1-q05 f4-2.4.2-q01 f4-2.4.2-q06 f4-2.4-b07 f4-2.4.1-q15 f4-2.4.2-q15 f4-2.4-b16
+2.4.1,292,"Build phase: choose a DBMS, build from the schema, build the interface, enter data, test",core,yes,f4-2.4.2-q01 f4-2.4-b07 f4-2.4-b11 f4-2.4.2-q15 f4-2.4.2-q17 f4-2.4-b16
+2.4.1,292,"Maintenance phase: monitor performance, tune, and modify when needed",core,yes,f4-2.4.2-q01 f4-2.4.2-q09 f4-2.4-b07 f4-2.4.2-q15 f4-2.4-b14
+2.4.1,292,"Guide 2NF to 3NF: find the transitive dependency and non-key determinant, group them in a new relation",minor,yes,f4-2.4.1-q01 f4-2.4.1-q03 f4-2.4.1-q04 f4-2.4.1-q08
+2.4.1,293,"Planning asks users about the objective, uses and data sources of the database",core,yes,f4-2.4.2-q04
+2.4.1,293,Analysis studies data forms and sample reports and produces a data flow chart,minor,yes,f4-2.4.1-q05 f4-2.4.2-q04
+2.4.1,294,"Conceptual design steps: list entities, find their attributes, choose the key attributes",core,yes,f4-2.4.1-q05 f4-2.4.1-q15
+2.4.1,294,The attribute with a unique identity becomes the key attribute (IC number for a participant),core,yes,f4-2.4.1-q12
+2.4.1,294,Work out the cardinality of relationships in the course ERD,minor,no,
+2.4.1,295,The raw table made from collected sample data is an unnormalised 0NF table,core,yes,f4-2.4.1-q13
+2.4.1,296,"1NF: atomic data, so one attribute in a row may not hold more than one value",core,yes,f4-2.4.1-q01 f4-2.4.1-q06 f4-2.4-b08 f4-2.4.1-q13 f4-2.4.1-q17
+2.4.1,296,1NF: the table must have at least one key attribute,core,yes,f4-2.4.1-q01 f4-2.4.1-q06
+2.4.1,297,Two attributes that are unique only in combination together form the primary key,core,yes,f4-2.4-b08 f4-2.4-b10 f4-2.4-b15
+2.4.1,297,Changing to 1NF does not reduce repetition,core,yes,f4-2.4.1-q09
+2.4.1,297,Partial dependency signals which attributes to separate into a new table for 2NF,core,yes,f4-2.4.1-q01 f4-2.4.1-q02 f4-2.4.1-q04 f4-2.4.1-q07 f4-2.4-b04 f4-2.4-b08 f4-2.4-b12
+2.4.1,298,"After separating, the key of the new group becomes a foreign key in the original group",core,yes,f4-2.4.1-q01 f4-2.4.1-q02 f4-2.4.1-q04
+2.4.1,298,Schemas are in 2NF once no attribute partially depends on a key attribute,core,yes,f4-2.4.1-q02 f4-2.4-b01
+2.4.1,299,"3NF example: move provider and address to a new table, keep provider as a foreign key",core,yes,f4-2.4.1-q03 f4-2.4.1-q10 f4-2.4-b02 f4-2.4-b05
+2.4.1,299,"Without the move to 3NF, provider and address data would be repeated many times",core,yes,f4-2.2-b10 f4-2.4.1-q08 f4-2.4.1-q18
+2.4.1,301,3NF tables have no repeated rows and depend fully on their own primary key,core,yes,f4-2.4.1-q14
+2.4.1,301,3NF tables can be linked to one another through primary and foreign keys,core,yes,f4-2.4.1-q05 f4-2.4-b15
+2.4.2,302,Tables in 3NF are ready to be implemented in a database system such as Access,core,yes,f4-2.4.2-q02
+2.4.2,302,"Create each table from its schema with Create, Table, Save and a name",core,yes,f4-2.4.2-q05
+2.4.2,303,Attributes are added with the table in Design View,core,yes,f4-2.4.2-q05
+2.4.2,304,"Set properties of each attribute: data type, required, size and description",core,yes,f4-2.4.2-q05 f4-2.4-b06 f4-2.4.2-q16 f4-2.4-b17
+2.4.2,304,Validation Rule with Like and # checks the pattern of the IC number,core,yes,f4-2.4.2-q05 f4-2.4-b03 f4-2.4-b13 f4-2.4-b17
+2.4.2,304,An input format such as 000-0000000 controls how a phone number is entered,minor,yes,f4-2.4.2-q11 f4-2.4-b17
+2.4.2,304,"A Validation Rule with ""or"" limits an attribute to listed values",core,yes,f4-2.3.3-q04 f4-2.4.2-q13 f4-2.4-b17
+2.4.2,304,Make a composite key by selecting both attributes and clicking the key icon,core,yes,f4-2.4.2-q03 f4-2.4.2-q07
+2.4.2,305,Hold Ctrl to select two attribute rows at once,minor,yes,f4-2.4.2-q03 f4-2.4.2-q07
+2.4.2,305,Lookup Wizard connects a foreign key to the attribute in another table,core,yes,f4-2.4.2-q08
+2.4.2,306,The course code is a unique number for each course and is the primary key,minor,no,
+2.4.2,307,Provider name must be unique because it is the primary key,minor,yes,f4-2.4.2-q12
+2.4.2,307,"After the tables, show the relationships between them",core,yes,f4-2.4.2-q02 f4-2.4.2-q14
+2.4.2,307,Forms are made from the tables and data are entered through the forms,core,yes,f4-2.4.2-q02 f4-2.4.2-q14
+2.4.2,307,"Prepare a query, then a report, for the list of participants who passed",core,yes,f4-2.4.2-q02 f4-2.4.2-q14
+2.4.2,307,Use a switchboard to combine forms and reports in one interface,core,yes,f4-2.4.2-q02 f4-2.4-b11 f4-2.4.2-q14

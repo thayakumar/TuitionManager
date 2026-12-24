@@ -1,0 +1,942 @@
+﻿level,textbook_page,point,importance,tested_by_a_question,question_ids
+1.1.1,2,The borderless world opened activities that criminals exploit in cyberspace,core,yes,f5-1.1.1-q12
+1.1.1,2,"Examples of cyber crime: fraud, pornography, threats, copyright breach, virus attack, hacking",minor,yes,f5-1.1.1-q15
+1.1.1,2,ICT innovation moved learning from the traditional to the 21st century classroom,minor,no,
+1.1.1,3,Early computers worked alone (stand alone),core,yes,f5-1.1.1-q01 f5-1.1-b14
+1.1.1,3,Networks grew from LAN to WAN to the Internet,core,yes,f5-1.1.1-q01 f5-1.1-b14
+1.1.1,3,IPv6 replaces IPv4 because IoT needs more IP numbers,minor,yes,f5-1.1.1-q01 f5-1.1.1-q06
+1.1.1,3,"IBM made the first hard disk in 1956, with 5 MB",minor,yes,f5-1.1.1-q01 f5-1.1.1-q05
+1.1.1,3,"Storage research improves capacity, disk material, device size and speed",minor,yes,f5-1.1.1-q17
+1.1.1,4,"Other storage media: floppy disk, optical disk and pen drive",minor,yes,f5-1.1.1-q01 f5-1.1.1-q05
+1.1.1,4,"Cloud storage keeps data in the cloud, reachable anywhere with Internet",core,yes,f5-1.1.1-q01 f5-1.1.1-q05
+1.1.1,4,An operating system controls the whole operation of a computer system,core,yes,f5-1.1.1-q13
+1.1.1,4,An OS for servers was created to control networks,core,yes,f5-1.1.1-q01
+1.1.1,4,"Mobile devices also use an OS: Android, iOS, BlackBerry",minor,yes,f5-1.1.1-q01 f5-1.1.1-q16
+1.1.1,4,A smartphone has features of both a computer and an ordinary phone,minor,yes,f5-1.1.1-q16
+1.1.1,4,"Network, storage and OS innovation together drove online systems",core,yes,f5-1.1.1-q10
+1.1.1,4,"Examples of online systems: e-banking, e-commerce, e-learning, e-government",core,yes,f5-1.1.1-q03
+1.1.1,4,Social media lets users interact online; examples are Facebook and Instagram,minor,no,
+1.1.1,4,Definition of cyber crime: misuse of computing and Internet to commit crime,core,yes,f5-1.1.1-q11
+1.1.1,4,Cyber crime is hard to prove because it is done remotely,core,yes,f5-1.1.1-q07
+1.1.1,5,Cyber crime from the view of private users and institutions,core,yes,f5-1.1.1-q02 f5-1.1-b17
+1.1.1,5,Cyber crime from the national security view: attacks on critical infrastructure,core,yes,f5-1.1.1-q02 f5-1.1.1-q08 f5-1.1-b09 f5-1.1-b17
+1.1.1,5,Hacktivism combines hacking and activism,core,yes,f5-1.1.1-q14
+1.1.1,5,Malware is malicious software that infects a system without the owner knowing,minor,yes,f5-1.1.1-q04 f5-1.1.1-q09
+1.1.1,5,Hackers put malware into phones through public Wi-Fi to get information,core,yes,f5-1.1.1-q03
+1.1.1,5,What an e-mail virus does after the e-mail is opened,core,yes,f5-1.1.1-q03 f5-1.1.1-q04
+1.1.1,5,Definition of phishing: stealing information by tricking users through e-mail,core,yes,f5-1.1.1-q04 f5-1.1-b04
+1.1.1,5,A phishing e-mail looks like a known organisation and asks for personal details,core,yes,f5-1.1.1-q04
+1.1.1,5,2015 Malaysian figures for spam and fraud cases,minor,no,
+1.1.1,6,Illegal access and sharing of digital copyright material is piracy,core,yes,f5-1.1.1-q02 f5-1.1.5-q05 f5-1.1.1-q15
+1.1.2,6,Definition of computing ethics: guiding standard for moral user behaviour,core,yes,f5-1.1.2-q13
+1.1.2,6,The seven components of computing ethics,minor,yes,f5-1.1.2-q01 f5-1.1.2-q10 f5-1.1.2-q19
+1.1.2,6,The Computer Ethics Institute proposed the ethics guidelines,core,yes,f5-1.1.2-q03
+1.1.2,6,"Guideline 1: do not use a computer to harm others, such as spreading viruses",core,yes,f5-1.1.2-q11 f5-1.1.2-q16 f5-1.1-b15
+1.1.2,7,Guideline 2: do not disturb others' privacy or computer work,core,yes,f5-1.1.2-q11 f5-1.1.2-q15
+1.1.2,7,Guideline 3: do not intrude into other users' files,core,yes,f5-1.1.2-q02 f5-1.1.2-q07 f5-1.1-b07
+1.1.2,7,Guideline 4: do not use a computer to steal,core,yes,f5-1.1.2-q14 f5-1.1-b15
+1.1.2,7,Guideline 5: do not use a computer to bear false witness,core,yes,f5-1.1.2-q04 f5-1.1-b07 f5-1.1-b15
+1.1.2,7,Guideline 6: do not use or copy others' software without permission,core,yes,f5-1.1.2-q02 f5-1.1.2-q08 f5-1.1-b07
+1.1.2,7,Guideline 7: do not use others' computer resources without permission,core,yes,f5-1.1.2-q02 f5-1.1.2-q04
+1.1.2,7,Guideline 8: do not claim others' intellectual property,core,yes,f5-1.1.2-q02 f5-1.1.2-q11 f5-1.1.2-q17
+1.1.2,7,Guideline 9: consider the social effect of programs you build,core,yes,f5-1.1.2-q05 f5-1.1-b07 f5-1.1-b15
+1.1.2,7,Guideline 10: show consideration and respect to other users,core,yes,f5-1.1.2-q06 f5-1.1-b07 f5-1.1.2-q20
+1.1.2,8,SKMM was set up in 1998 to regulate the industry,minor,yes,f5-1.1.2-q18
+1.1.3,8,Why data security matters: weakness lets criminals intercept networks and steal data,core,yes,f5-1.1.3-q05 f5-1.1.3-q09 f5-1.1.3-q11
+1.1.3,8,E-mail encryption protects sensitive information sent by e-mail,core,yes,f5-1.1.3-q01 f5-1.1.3-q04 f5-1.1.3-q16
+1.1.3,8,Named services that send encrypted e-mail,minor,yes,f5-1.1.3-q02 f5-1.1.3-q05 f5-1.1.3-q10
+1.1.3,8,Double verification is an extra verification layer to enter an account,core,yes,f5-1.1.3-q01 f5-1.1.3-q02 f5-1.1.3-q04 f5-1.1.3-q07 f5-1.1-b04 f5-1.1-b06 f5-1.1.3-q15
+1.1.3,8,More verification layers make data harder to break into,core,yes,f5-1.1.3-q05 f5-1.1.3-q07 f5-1.1.3-q12
+1.1.3,9,"A password is the main layer, but one layer alone is easy to break",core,yes,f5-1.1.3-q03 f5-1.1.3-q15
+1.1.3,9,Do not build a password from personal information,core,yes,f5-1.1.3-q02 f5-1.1.3-q03 f5-1.1.3-q08 f5-1.1-b06 f5-1.1.3-q13 f5-1.1.3-q14
+1.1.3,9,"A good password mixes letters, symbols and numbers, 8 to 12 characters",core,yes,f5-1.1.3-q01 f5-1.1.3-q04 f5-1.1.3-q06 f5-1.1.3-q08 f5-1.1-b06 f5-1.1.3-q13 f5-1.1.3-q14
+1.1.3,9,Biometrics can serve as a verification layer,minor,yes,f5-1.1.3-q01 f5-1.1.3-q04 f5-1.1.3-q12
+1.1.3,9,User data can be stolen on public Wi-Fi,minor,yes,f5-1.1.3-q03 f5-1.1.3-q09 f5-1.1-b06
+1.1.4,10,Cryptography is a branch of computing that handles data security,core,yes,f5-1.1.4-q13
+1.1.4,10,"Four functions of cryptography: privacy, authenticity, integrity, nonrepudiation",minor,yes,f5-1.1.4-q11 f5-1.1-b08
+1.1.4,10,Encryption turns plaintext into ciphertext that cannot be understood,core,yes,f5-1.1-b10
+1.1.4,10,Decryption turns ciphertext back into plaintext,core,yes,f5-1.1-b10
+1.1.4,10,Plaintext is data before encryption; ciphertext is data after it,core,yes,f5-1.1.4-q09
+1.1.4,10,Symmetric encryption uses the same key for both processes,core,yes,f5-1.1.4-q08 f5-1.1-b10 f5-1.1.4-q20 f5-1.1-b16
+1.1.4,11,Asymmetric encryption uses a pair of different keys,core,yes,f5-1.1.4-q08 f5-1.1-b04 f5-1.1.4-q20 f5-1.1-b16
+1.1.4,11,"Julius Caesar created the Caesar Cipher, also called cipher shift",core,yes,f5-1.1.4-q14
+1.1.4,11,Caesar Cipher is a substitution cipher: each letter is replaced by another,core,yes,f5-1.1.4-q15
+1.1.4,11,"In the formula, n is the shift added to each letter when encrypting",core,yes,f5-1.1.4-q01 f5-1.1.4-q04 f5-1.1.4-q05 f5-1.1.4-q07 f5-1.1-b01 f5-1.1.4-q16 f5-1.1.4-q17 f5-1.1.4-q19
+1.1.4,11,mod 26 makes letters past Z wrap round to A,core,yes,f5-1.1.4-q04 f5-1.1.4-q05 f5-1.1.4-q10 f5-1.1.4-q17
+1.1.4,11,Decrypt Caesar Cipher by subtracting the shift,core,yes,f5-1.1.4-q02 f5-1.1.4-q03 f5-1.1.4-q06 f5-1.1-b02 f5-1.1.4-q18 f5-1.1.4-q19 f5-1.1-b12
+1.1.4,12,Caesar Cipher is easy to use but easy to break,core,yes,f5-1.1.4-q12
+1.1.5,13,Definition of piracy: copying or publishing without the copyright holder's permission,core,yes,f5-1.1.5-q01 f5-1.1.5-q05 f5-1.1.5-q06 f5-1.1.5-q13
+1.1.5,13,Definition of hacker: cyber criminal who intercepts networks to get user data,core,yes,f5-1.1.5-q01
+1.1.5,13,Piracy and hacking are offences under the Copyright and Computer Crimes Acts,core,yes,f5-1.1.5-q01 f5-1.1.5-q15
+1.1.5,14,The five effects of hacking and piracy on the country,core,yes,f5-1.1.5-q10 f5-1.1-b05
+1.1.5,14,Piracy threatens the creative and software industry,core,yes,f5-1.1.5-q03 f5-1.1-b05 f5-1.1.5-q11
+1.1.5,14,Low quality pirated goods reduce the output of original products,core,yes,f5-1.1.5-q03 f5-1.1.5-q11 f5-1.1.5-q14
+1.1.5,14,Investors lose confidence when IP and data are not protected,core,yes,f5-1.1.5-q02 f5-1.1.5-q07 f5-1.1-b05 f5-1.1.5-q16
+1.1.5,14,"Customers leave, companies close and unemployment rises",core,yes,f5-1.1.5-q02 f5-1.1.5-q04 f5-1.1.5-q08 f5-1.1-b05 f5-1.1.5-q12
+1.1.5,15,Buying pirated goods costs the country tax income,core,yes,f5-1.1.5-q02 f5-1.1.5-q04 f5-1.1.5-q09 f5-1.1-b05 f5-1.1.5-q11
+1.1.6,15,Definition of cyber law: rules to punish those who commit offences online,core,yes,f5-1.1.6-q11 f5-1.1.6-q14 f5-1.1-b13
+1.1.6,16,The first Malaysian cyber acts came in 1997,core,yes,f5-1.1.6-q01
+1.1.6,16,"The 1997 Copyright amendment gave creators exclusive rights, following WIPO 1996",core,yes,f5-1.1.6-q04
+1.1.6,16,Timeline of Malaysian cyber acts from 1997 to 2010,core,yes,f5-1.1.6-q01 f5-1.1.6-q09
+1.1.6,16,No country can fight cyber crime alone; cooperation is needed,core,yes,f5-1.1.6-q10 f5-1.1-b13
+1.1.6,16,Developing countries can learn from the laws of advanced countries,minor,yes,f5-1.1.6-q17
+1.1.6,16,Punishment and enforcement depend on each country's policy,core,yes,f5-1.1.6-q12 f5-1.1-b13
+1.1.6,16,"Issues often raised: free speech, obscenity and defamation",minor,no,
+1.1.6,16,Crimes for which present laws still need improving,minor,no,
+1.1.6,17,The seventh MSC Malaysia guarantee: no censorship of the Internet,core,yes,f5-1.1.6-q03 f5-1.1.6-q06 f5-1.1-b03 f5-1.1.6-q14
+1.1.6,17,SKMM and CyberSecurity Malaysia regulate Internet use in Malaysia,core,yes,f5-1.1.6-q02 f5-1.1-b03 f5-1.1.2-q09
+1.1.6,17,"Cyber laws of the US, China, Saudi Arabia and Malaysia",core,yes,f5-1.1.6-q02 f5-1.1-b03
+1.1.6,17,China and Saudi Arabia block social media; the US and Malaysia do not,core,yes,f5-1.1.6-q03 f5-1.1.6-q07 f5-1.1-b03
+1.1.6,17,"Free speech, obscenity and gambling rules differ between the four countries",core,yes,f5-1.1.6-q03 f5-1.1.6-q07 f5-1.1-b03
+1.1.6,18,Countries define cyber crime differently; Islamic countries treat gambling and pornography as crimes,core,yes,f5-1.1.6-q13 f5-1.1-b13
+1.1.6,18,The US works with private bodies on awareness campaigns and complaint websites,minor,yes,f5-1.1.6-q15
+1.1.6,18,European Union countries set joint cyber laws,minor,yes,f5-1.1.6-q10 f5-1.1.6-q15
+1.1.6,18,"PDRM (digital forensics), KPDNKK and other agencies enforce together",core,yes,f5-1.1.6-q04 f5-1.1.5-q03 f5-1.1.6-q15
+1.1.6,19,"Cyber999 handles complaints on identity theft, fraud and online harassment",core,yes,f5-1.1.6-q04 f5-1.1.6-q14
+1.1.6,19,Computer Crimes Act 1997: unauthorised access or changing data is an offence,core,yes,f5-1.1.6-q05 f5-1.1.5-q01 f5-1.1-b18
+1.1.6,19,The Computer Crimes Act 1997 has 12 sections,minor,no,
+1.1.6,19,Section 9 covers crimes done from outside if the computer is in Malaysia,core,yes,f5-1.1.6-q04 f5-1.1.6-q08
+1.1.6,19,Extraditing a foreign hacker needs international cooperation,minor,yes,f5-1.1.6-q16
+1.1.6,19,Definition of copyright: legal protection for creative works for a set time,minor,yes,f5-1.1.6-q14
+1.1.7,19,"Computing careers cover design, creation, management and maintenance of system components",core,yes,f5-1.1.7-q11
+1.1.7,19,The four main fields of computing,core,yes,f5-1.1.7-q06
+1.1.7,20,Role of the network and network security field,core,yes,f5-1.1.7-q02 f5-1.1.7-q04 f5-1.1.7-q12
+1.1.7,20,Role of the information support and services field,core,yes,f5-1.1.7-q04 f5-1.1-b04 f5-1.1.7-q12 f5-1.1.7-q16
+1.1.7,20,Role of the programming and software development field,core,yes,f5-1.1.7-q04 f5-1.1.7-q12
+1.1.7,21,Role of the web and digital communication field,core,yes,f5-1.1.7-q04 f5-1.1.7-q12
+1.1.7,20,Example jobs in each of the four fields,core,yes,f5-1.1.7-q01 f5-1.1.7-q04 f5-1.1.7-q12
+1.1.7,20,"Skills needed in each field, such as Java or HTML",core,yes,f5-1.1.7-q02 f5-1.1.7-q08 f5-1.1-b11
+1.1.7,21,Three new elements that create new computing careers,core,yes,f5-1.1.7-q10 f5-1.1.7-q13
+1.1.7,21,Mobile element: apps and content for devices other than computers,core,yes,f5-1.1.7-q03 f5-1.1.7-q13 f5-1.1.7-q15
+1.1.7,21,Cloud computing and virtualization raise demand for data security experts,core,yes,f5-1.1.7-q03 f5-1.1.7-q07 f5-1.1.7-q13
+1.1.7,21,Big data and analytics: turning large raw data into information,core,yes,f5-1.1.7-q03 f5-1.1.7-q09 f5-1.1.7-q13 f5-1.1.7-q14
+1.1.7,22,"Agencies linked to computing fields: PIKOM, MDeC, SKMM",minor,yes,f5-1.1.7-q03 f5-1.1.7-q05
+1.1.7,22,Digital forensics is linked to investigating computer crime,minor,yes,f5-1.1.7-q05
+1.2.1,24,"Three main parts of computer architecture: CPU, memory, input and output devices",core,yes,f5-1.2.1-q05 f5-1.2-b05
+1.2.1,24,"The CPU is also called the processor, the brain of the computer",core,yes,f5-1.2.1-q11 f5-1.2-b13
+1.2.1,25,The memory unit holds data and instructions while the computer is used,core,yes,f5-1.2.1-q05 f5-1.2-b14
+1.2.1,25,RAM is volatile: contents are lost when power is cut,core,yes,f5-1.2.1-q08 f5-1.2-b05 f5-1.2.1-q16 f5-1.2-b14
+1.2.1,25,Main memory has two types: RAM and ROM,core,yes,f5-1.2-b05
+1.2.1,25,The instruction set in ROM is permanent,core,yes,f5-1.2-b05 f5-1.2.1-q16 f5-1.2-b14
+1.2.1,25,"Each memory cell has an address and a content, both binary",core,yes,f5-1.2.1-q12 f5-1.2-b14 f5-1.2-b15
+1.2.1,25,Input devices turn outside data into a form the computer understands,core,yes,f5-1.2.1-q04 f5-1.2.1-q05 f5-1.2-b05
+1.2.1,25,Output devices show results in a form people understand,core,yes,f5-1.2.1-q05 f5-1.2-b05
+1.2.1,26,The fetch-decode-execute cycle is the machine cycle or instruction cycle,core,yes,f5-1.2.1-q06
+1.2.1,26,Fetch: data and instructions go from main memory to the registers,core,yes,f5-1.2.1-q01 f5-1.2.1-q04 f5-1.2.1-q14 f5-1.2-b17
+1.2.1,26,Decode: the control unit translates the instruction to find the operation,core,yes,f5-1.2.1-q01 f5-1.2.1-q04 f5-1.2.1-q07 f5-1.2.1-q09 f5-1.2-b17
+1.2.1,26,Execute: arithmetic and logic operations are done on the data,core,yes,f5-1.2.1-q01 f5-1.2.1-q03 f5-1.2.1-q04 f5-1.2-b17
+1.2.1,26,"The cycle repeats; results wait in registers, then go to main memory",core,yes,f5-1.2.1-q01 f5-1.2.1-q04 f5-1.2.1-q10 f5-1.2.1-q14 f5-1.2.1-q15
+1.2.1,27,All software is built from instruction sets coded in binary,core,yes,f5-1.2.1-q13 f5-1.2-b13
+1.2.1,27,The program counter gives the address of the next instruction in the cycle,minor,yes,f5-1.2.1-q02 f5-1.2.1-q15
+1.2.2,27,Von Neuman idea (1945): programs and data are stored in memory,core,yes,f5-1.2.2-q06
+1.2.2,27,"The bus system joins the CPU, memory and input and output devices",core,yes,f5-1.2.2-q06 f5-1.2-b13
+1.2.2,28,The bus system has two parts: internal bus and external bus,core,yes,f5-1.2.2-q11
+1.2.2,28,The internal bus joins the parts inside the processor,core,yes,f5-1.2.2-q02 f5-1.2.2-q12
+1.2.2,28,The external bus joins the processor to memory and input and output devices,core,yes,f5-1.2.2-q12 f5-1.2.2-q13
+1.2.2,28,"The data bus moves data between processor, memory and devices",core,yes,f5-1.2.2-q02 f5-1.2.5-q08 f5-1.2.2-q13
+1.2.2,28,The address bus carries memory and device addresses,core,yes,f5-1.2.2-q02 f5-1.2.2-q09 f5-1.2-b03 f5-1.2.2-q13
+1.2.2,28,The control bus carries control signals,core,yes,f5-1.2.2-q02 f5-1.2.2-q13
+1.2.2,29,The ALU does arithmetic and logic operations,core,yes,f5-1.2.2-q03 f5-1.2.2-q10 f5-1.2-b16
+1.2.2,29,Registers hold data and instructions before and after the ALU,core,yes,f5-1.2.2-q03 f5-1.2.1-q10 f5-1.2.1-q14
+1.2.2,29,PC holds the address of the next instruction,core,yes,f5-1.2.2-q01 f5-1.2.2-q05 f5-1.2-b03 f5-1.2-b06 f5-1.2.1-q15 f5-1.2.2-q16
+1.2.2,29,ACC holds the input and output data of ALU operations,core,yes,f5-1.2.2-q01 f5-1.2-b03 f5-1.2.2-q16
+1.2.2,29,MAR holds the address of information in main memory,core,yes,f5-1.2.2-q01 f5-1.2.2-q05 f5-1.2-b06
+1.2.2,29,MDR holds data and instructions read from or to be written to memory,core,yes,f5-1.2.2-q01 f5-1.2-b06 f5-1.2.2-q16
+1.2.2,29,"From MDR, instructions go to IR and data go to ACC",core,yes,f5-1.2.2-q05 f5-1.2.2-q07 f5-1.2-b06
+1.2.2,29,IR holds the current instruction to be decoded,core,yes,f5-1.2.2-q01 f5-1.2-b03 f5-1.2-b06 f5-1.2.2-q16
+1.2.2,29,MAR and MDR link memory and the processor,minor,yes,f5-1.2-b10
+1.2.2,29,The control unit makes control signals and holds the instruction decoder,core,yes,f5-1.2.2-q03 f5-1.2-b16
+1.2.2,29,The main input of the control unit is the clock pulse,core,yes,f5-1.2.2-q05
+1.2.2,30,The clock makes steady pulses that keep all operations in step,core,yes,f5-1.2.2-q03
+1.2.2,30,Clock speed is measured in hertz: one cycle per second,core,yes,f5-1.2.2-q04
+1.2.2,30,Convert MHz and GHz into cycles per second,core,yes,f5-1.2.2-q04 f5-1.2.2-q08 f5-1.2-b01 f5-1.2.2-q14 f5-1.2.2-q15 f5-1.2-b12
+1.2.2,30,"One instruction needs one machine cycle, so 160 MHz runs 160 million instructions a second",core,yes,f5-1.2.2-q14 f5-1.2-b12
+1.2.2,30,A higher hertz value means a faster computer,core,yes,f5-1.2.2-q15
+1.2.3,31,Two kinds of processing: linear and non-linear,core,yes,f5-1.2.3-q01
+1.2.3,31,Linear processing is serial: instructions run one after another,core,yes,f5-1.2.3-q01 f5-1.2.3-q04 f5-1.2.3-q11 f5-1.2.3-q15
+1.2.3,31,Linear processors suit only simple instructions,core,yes,f5-1.2.3-q01 f5-1.2.3-q11
+1.2.3,31,Current processing is also called non-linear or parallel processing,core,yes,f5-1.2.3-q01 f5-1.2.3-q15
+1.2.3,31,Current processors can multitask,core,yes,f5-1.2.3-q01 f5-1.2-b09 f5-1.2.3-q11
+1.2.3,31,Pipelining lets instruction phases overlap,core,yes,f5-1.2.3-q01 f5-1.2.3-q04 f5-1.2.3-q06 f5-1.2-b09 f5-1.2.3-q11 f5-1.2.3-q12 f5-1.2.3-q16
+1.2.3,31,"The phases IF, ID and EX stand for fetch, decode and execute",core,yes,f5-1.2.3-q05 f5-1.2.3-q12
+1.2.3,32,Three instructions take nine milliseconds in linear processing,core,yes,f5-1.2.3-q02 f5-1.2.3-q08 f5-1.2.3-q13
+1.2.3,32,Three instructions take five milliseconds with pipelining,core,yes,f5-1.2.3-q02 f5-1.2.3-q08 f5-1.2-b02 f5-1.2.3-q13
+1.2.3,32,Read which phases overlap at a given millisecond,core,yes,f5-1.2.3-q02 f5-1.2.3-q07 f5-1.2.3-q12
+1.2.3,32,"Pipelining is used in Intel Core, microcomputers and supercomputers",minor,yes,f5-1.2.3-q10 f5-1.2.3-q16
+1.2.3,33,Linear is slow for long complex instructions; current processing handles them better,core,yes,f5-1.2.3-q01 f5-1.2-b09 f5-1.2.3-q11
+1.2.3,31,Cache is a small memory in the CPU for data to be used again,minor,yes,f5-1.2.3-q09 f5-1.2.3-q14
+1.2.3,31,"Cache levels: L1 on the chip, 8 to 64 KB; L2 and L3 larger",minor,yes,f5-1.2.3-q03 f5-1.2-b05
+1.2.4,33,A computer understands only machine code in binary,core,yes,f5-1.2.4-q06
+1.2.4,34,Two levels of programming language: high and low,core,yes,f5-1.2.4-q01
+1.2.4,34,High-level statements are close to human language and easy to learn,core,yes,f5-1.2.4-q05 f5-1.2.4-q12
+1.2.4,34,"Object-based and structured high-level languages, with examples",core,yes,f5-1.2.4-q01
+1.2.4,34,High-level programmers need not know the hardware or binary code,core,yes,f5-1.2.4-q05 f5-1.2.4-q15
+1.2.4,34,"Advantages of high-level languages, such as portability",minor,yes,f5-1.2.4-q05 f5-1.2.4-q10
+1.2.4,35,Definition of low-level language: instructions written in short symbols,core,yes,f5-1.2.4-q11 f5-1.2-b13
+1.2.4,35,"Assembly symbols and their meanings: ADD, MUL, SUB, DIV, LOAD, STORE",core,yes,f5-1.2.4-q04 f5-1.2.4-q08 f5-1.2-b08 f5-1.2.4-q12 f5-1.2.4-q14 f5-1.2-b18
+1.2.4,35,Assembly is used for special hardware and fast tasks,core,yes,f5-1.2-b11
+1.2.4,35,Assembly programmers must understand the processor and hardware,core,yes,f5-1.2.4-q05 f5-1.2.4-q15
+1.2.4,35,"Read or write assembly code using ACC, as in Contoh 3",core,yes,f5-1.2.4-q09 f5-1.2-b07 f5-1.2.5-q09 f5-1.2.4-q14 f5-1.2.5-q11 f5-1.2.5-q12 f5-1.2-b18
+1.2.4,35,"Machine language is binary, hard to understand and depends on the computer type",core,yes,f5-1.2.4-q01 f5-1.2.4-q05 f5-1.2.4-q12
+1.2.4,35,Example of a machine code program ending with halt,minor,yes,f5-1.2.5-q10
+1.2.4,36,A translator turns program code into machine language before it runs,core,yes,f5-1.2.4-q06
+1.2.4,36,A compiler translates the whole source code before it runs,core,yes,f5-1.2.4-q03 f5-1.2-b04 f5-1.2.4-q16
+1.2.4,36,An interpreter translates line by line and is more interactive,core,yes,f5-1.2.4-q03 f5-1.2-b04 f5-1.2.4-q16
+1.2.4,36,An assembler translates assembly language,core,yes,f5-1.2.4-q03 f5-1.2-b04 f5-1.2-b19
+1.2.4,36,"Which languages use a compiler, an interpreter or both",core,yes,f5-1.2.4-q02 f5-1.2-b04 f5-1.2-b19
+1.2.4,36,"Java is compiled to bytecode, then interpreted to machine code",core,yes,f5-1.2.4-q07 f5-1.2-b04 f5-1.2.5-q05 f5-1.2.4-q13
+1.2.4,37,Turn an equation such as Y = MX + C into assembly instructions,core,yes,f5-1.2.5-q02 f5-1.2.5-q03 f5-1.2.5-q04 f5-1.2-b07 f5-1.2.5-q11 f5-1.2.5-q12
+1.2.5,37,"Compiler software for C: DEV C++, Microsoft Visual C, Turbo C",minor,yes,f5-1.2.4-q03
+1.2.5,37,Compiled machine code goes to memory and waits to be processed,core,yes,f5-1.2.5-q01 f5-1.2.5-q07 f5-1.2.5-q16
+1.2.5,37,The control unit signals the fetch of data and instructions from main memory,core,yes,f5-1.2.5-q01 f5-1.2.5-q14
+1.2.5,37,Data and instructions travel to the registers on the data bus,core,yes,f5-1.2.5-q01 f5-1.2.5-q08 f5-1.2.5-q16
+1.2.5,37,"Results return to main memory on the data bus, then to the output device",core,yes,f5-1.2.5-q01 f5-1.2.5-q08 f5-1.2.5-q15
+1.2.5,38,"Order of the five stages of running a program, from input to output",core,yes,f5-1.2.5-q01 f5-1.2.5-q16
+1.2.5,38,Trace the output of the sample C program,minor,yes,f5-1.2.5-q06 f5-1.2.5-q13
+1.3.1,39,A logic gate is the basic building block of an integrated circuit,core,yes,f5-1.3.1-q04
+1.3.1,39,A logic gate takes binary input and gives binary output,core,yes,f5-1.3.1-q04
+1.3.1,39,0 means no or low current; 1 means current or high current,core,yes,f5-1.3.1-q04 f5-1.3.1-q09 f5-1.3.1-q16
+1.3.1,39,"An integrated circuit joins transistors, resistors, diodes and capacitors",core,yes,f5-1.3.1-q05 f5-1.3.1-q06
+1.3.1,39,The shrunken circuit sits on a silicon piece called a chip,core,yes,f5-1.3.1-q01 f5-1.3.1-q14
+1.3.1,39,Gold sheet joins the chip to the pins,core,yes,f5-1.3.1-q01 f5-1.3-b08 f5-1.3.1-q14
+1.3.1,39,A plastic or metal housing protects the chip,core,yes,f5-1.3.1-q01 f5-1.3.1-q14
+1.3.1,39,More pins mean more functions,core,yes,f5-1.3.1-q01 f5-1.3.1-q10 f5-1.3.1-q14
+1.3.1,39,Chip types SSI to GSI are grouped by number of gates,core,yes,f5-1.3.1-q02 f5-1.3.1-q08 f5-1.3-b08 f5-1.3.1-q15
+1.3.1,40,What each chip type is used for,core,yes,f5-1.3.1-q03 f5-1.3.1-q05
+1.3.1,40,Years in which each chip type developed,minor,yes,f5-1.3.1-q11
+1.3.1,40,Another kind of circuit is the discrete circuit,minor,yes,f5-1.3.1-q12
+1.3.1,40,"Advantages of an IC: low voltage, limited power, small, cheap",minor,yes,f5-1.3.1-q05 f5-1.3.1-q07
+1.3.1,40,"ICs are used in phones, computers, televisions and other devices",minor,yes,f5-1.3.1-q13
+1.3.1,40,IEEE and ANSI are the standards bodies that made the gate symbols,core,yes,f5-1.3.1-q04 f5-1.3-b11
+1.3.2,41,"Two groups of gates: basic (TAK, DAN, ATAU) and combined",core,yes,f5-1.3.2-q04 f5-1.3.2-q06 f5-1.3-b01 f5-1.3.2-q15
+1.3.2,41,"Symbols of the basic gates DAN, ATAU and TAK",core,yes,f5-1.3.2-q01 f5-1.3.2-q13 f5-1.3.2-q16
+1.3.2,41,"Symbols of TAK DAN, TAK ATAU, XATAU and XTAKATAU",core,yes,f5-1.3.2-q03 f5-1.3.2-q08 f5-1.3.2-q09 f5-1.3.2-q13 f5-1.3.2-q14 f5-1.3.2-q16
+1.3.2,41,TAK DAN is built from DAN and TAK; TAK ATAU from ATAU and TAK,core,yes,f5-1.3.2-q02 f5-1.3.2-q05 f5-1.3.2-q12
+1.3.2,41,"XATAU is built from DAN, TAK and ATAU gates",core,yes,f5-1.3.2-q02 f5-1.3.2-q11 f5-1.3.2-q12
+1.3.2,41,"XTAKATAU is built from DAN, TAK and TAK ATAU gates",core,yes,f5-1.3.2-q11 f5-1.3.2-q12 f5-1.3-b17
+1.3.2,41,XATAU is read 'eksklusif ATAU'; XTAKATAU 'eksklusif TAK-ATAU',core,yes,f5-1.3.2-q04
+1.3.2,42,"Gates have two or more inputs, but TAK has only one",minor,yes,f5-1.3.2-q01 f5-1.3.2-q07 f5-1.3-b08
+1.3.3,42,A truth table checks outputs and proves Boolean algebra theorems,core,yes,f5-1.3.3-q12
+1.3.3,42,Inputs are shown as variables named with letters,core,yes,f5-1.3.3-q13
+1.3.3,42,Number of input combinations is 2 to the power of the inputs,core,yes,f5-1.3.3-q01 f5-1.3.3-q02 f5-1.3-b04 f5-1.3.7-q04 f5-1.3.3-q15 f5-1.3.3-q18
+1.3.3,43,List every 0 and 1 input row for one to four variables,core,yes,f5-1.3.3-q14 f5-1.3.3-q15
+1.3.3,44,"DAN gate: F = A.B, output 1 only when both inputs are 1",core,yes,f5-1.3.3-q08 f5-1.3-b02 f5-1.3.3-q17
+1.3.3,44,"ATAU gate: F = A + B, output 1 when any input is 1",core,yes,f5-1.3.3-q07 f5-1.3.3-q08 f5-1.3.3-q18 f5-1.3.4-q17 f5-1.3-b18
+1.3.3,45,TAK gate (inverter): output is the opposite of the input,core,yes,f5-1.3.2-q10 f5-1.3-b05
+1.3.3,45,TAK DAN gate: output 0 only when both inputs are 1,core,yes,f5-1.3.3-q03 f5-1.3.3-q11 f5-1.3.4-q10 f5-1.3.3-q19 f5-1.3.4-q14 f5-1.3.5-q18 f5-1.3-b13 f5-1.3-b16
+1.3.3,45,TAK ATAU gate: output 1 only when both inputs are 0,core,yes,f5-1.3.3-q04 f5-1.3.3-q10 f5-1.3-b02 f5-1.3.5-q05 f5-1.3.3-q20 f5-1.3.4-q15 f5-1.3-b13
+1.3.3,45,XATAU gate: output 0 when both inputs are the same,core,yes,f5-1.3.3-q05 f5-1.3.3-q09 f5-1.3-b02 f5-1.3.7-q16
+1.3.3,45,"XTAKATAU gate: XATAU output inverted, 1 when inputs are the same",core,yes,f5-1.3.3-q06 f5-1.3-b02
+1.3.3,45,The Boolean expressions of XATAU and XTAKATAU use a circled plus sign,core,yes,f5-1.3.3-q16 f5-1.3-b13
+1.3.4,46,A combined circuit joins several gates; its truth table is built gate by gate,core,yes,f5-1.3.4-q03 f5-1.3.4-q04 f5-1.3.4-q05 f5-1.3.4-q06 f5-1.3.4-q07 f5-1.3.4-q11 f5-1.3.4-q12 f5-1.3-b03 f5-1.3-b09
+1.3.4,47,"Steps: set inputs, find P and Q, then the final output F",core,yes,f5-1.3.4-q01 f5-1.3.4-q02 f5-1.3.4-q13 f5-1.3.4-q14 f5-1.3.4-q15 f5-1.3.4-q16 f5-1.3.4-q17 f5-1.3.4-q20 f5-1.3-b12 f5-1.3-b16 f5-1.3-b18
+1.3.4,47,The final ATAU gate gives 1 if any input is 1,core,yes,f5-1.3.4-q02 f5-1.3.4-q05 f5-1.3-b03 f5-1.3.4-q16 f5-1.3.4-q19 f5-1.3-b12
+1.3.4,47,The table needs a column for each gate output before F,core,yes,f5-1.3.4-q08 f5-1.3.4-q18
+1.3.4,47,The finished truth table of the Contoh 5 circuit,core,yes,f5-1.3.4-q01 f5-1.3.4-q09 f5-1.3.4-q10
+1.3.5,49,"Split the circuit into parts by gate, from input to output",core,yes,f5-1.3.5-q10 f5-1.3.5-q16
+1.3.5,49,Part 1: the output of TAK is the input with a bar,core,yes,f5-1.3.5-q01 f5-1.3.5-q03 f5-1.3.5-q10 f5-1.3.5-q13 f5-1.3.5-q15 f5-1.3.5-q16 f5-1.3.5-q18
+1.3.5,49,"Part 2: write the DAN output, then replace P with its expression",core,yes,f5-1.3.5-q01 f5-1.3.5-q03 f5-1.3.5-q04 f5-1.3.5-q09 f5-1.3.5-q10 f5-1.3.5-q12 f5-1.3.5-q15 f5-1.3.5-q16 f5-1.3.5-q17
+1.3.5,49,Part 3: write the ATAU output and replace Q to get F,core,yes,f5-1.3.5-q02 f5-1.3.5-q08 f5-1.3.5-q10 f5-1.3.5-q11 f5-1.3.5-q13 f5-1.3.5-q14 f5-1.3.5-q15
+1.3.6,50,Change a logic statement into a Boolean expression and back,core,yes,f5-1.3.6-q01 f5-1.3.6-q02 f5-1.3.6-q05 f5-1.3.6-q07 f5-1.3.6-q09 f5-1.3-b06 f5-1.3.6-q12 f5-1.3.6-q16
+1.3.6,50,Step 1: count the input variables,core,yes,f5-1.3.6-q10 f5-1.3.6-q18
+1.3.6,50,Step 2: A'B' needs two TAK gates and one DAN gate,core,yes,f5-1.3.6-q03 f5-1.3.6-q11 f5-1.3.5-q07
+1.3.6,50,Step 3: AB needs only one DAN gate,core,yes,f5-1.3.6-q11 f5-1.3.6-q14
+1.3.6,50,Step 4: AB' needs one TAK gate and one DAN gate,core,yes,f5-1.3.5-q06 f5-1.3.6-q13 f5-1.3.6-q14 f5-1.3.6-q18
+1.3.6,51,Step 5: join all the terms with an ATAU gate,core,yes,f5-1.3.6-q08 f5-1.3.6-q10 f5-1.3.6-q11 f5-1.3.6-q14 f5-1.3.6-q18
+1.3.6,51,"Truth table columns: each input, each gate expression, then the output",core,yes,f5-1.3.6-q10 f5-1.3.4-q18 f5-1.3.6-q15
+1.3.6,51,Work out the output of the built circuit for each input row,core,yes,f5-1.3.6-q04 f5-1.3.6-q06 f5-1.3.6-q17 f5-1.3-b14
+1.3.7,52,"Four steps: logic statement, Boolean expression, circuit diagram, truth table",core,yes,f5-1.3-b07 f5-1.3.7-q19
+1.3.7,52,Alarm example: siren sounds when both inputs are the same,core,yes,f5-1.3.7-q01 f5-1.3.7-q02 f5-1.3.7-q09
+1.3.7,52,Write a Boolean expression for a real problem,core,yes,f5-1.3.7-q08 f5-1.3.7-q10 f5-1.3-b10 f5-1.3.7-q14 f5-1.3.7-q15
+1.3.7,52,Draw or recognise the circuit diagram for the Boolean expression of a problem,core,yes,f5-1.3.7-q13 f5-1.3.7-q14
+1.3.7,52,Use the truth table to test the output of the solution,core,yes,f5-1.3.7-q02 f5-1.3.7-q05 f5-1.3.7-q06 f5-1.3.7-q07 f5-1.3.7-q11 f5-1.3.7-q17 f5-1.3.7-q18 f5-1.3-b15
+1.3.7,52,A Boolean expression makes it easy to resize a circuit by replacing gates,minor,yes,f5-1.3.7-q09 f5-1.3.7-q12 f5-1.3.7-q20
+1.3.7,52,DAN with both inputs inverted equals one TAK ATAU gate,minor,yes,f5-1.3.7-q03 f5-1.3-b08 f5-1.3.7-q20
+2.1.1,60,A database is a set of related data shared by various categories of users,core,yes,f5-2.1.1-q11
+2.1.1,60,"Examples of database applications, such as book loan and ticket booking systems",minor,no,
+2.1.1,60,"Identify the existing system's problems, processes and data flow before building a database",minor,yes,f5-2.1.1-q22 f5-2.1.2-q12
+2.1.1,60,ERD is the base model and technique for modelling the data an organisation needs,core,yes,f5-2.1.1-q12
+2.1.1,60,"Three basic ERD components: entity, attribute and relationship",core,yes,f5-2.1.1-q13
+2.1.1,60,"An entity is a unique object or concept (person, place, thing, event) stored as data",core,yes,f5-2.1.1-q14
+2.1.1,60,An entity is drawn as a rectangle,core,yes,f5-2.1.1-q02 f5-2.1.1-q15 f5-2.1-b18
+2.1.1,60,A strong entity can exist without depending on another entity,core,yes,f5-2.1.1-q02
+2.1.1,60,A weak entity depends on a strong entity to exist,core,yes,f5-2.1.1-q02 f5-2.1-b02
+2.1.1,61,A weak entity is drawn as a double-lined rectangle,core,yes,f5-2.1.1-q02 f5-2.1-b02
+2.1.1,61,A weak relationship joins a strong entity and a weak entity,core,yes,f5-2.1.1-q02
+2.1.1,61,A weak relationship is drawn as a double-lined diamond,core,yes,f5-2.1.1-q02
+2.1.1,61,An attribute (field) is a characteristic that describes an entity,core,yes,f5-2.1.1-q14
+2.1.1,61,An attribute is drawn as an oval,core,yes,f5-2.1.1-q15
+2.1.1,62,There are six types of attribute,core,yes,f5-2.1.1-q16
+2.1.1,62,A simple attribute cannot be divided into parts,core,yes,f5-2.1.1-q17
+2.1.1,62,A single-valued attribute has one value only,core,yes,f5-2.1.1-q17
+2.1.1,62,A multivalued attribute has more than one value,core,yes,f5-2.1.1-q01 f5-2.1-b02 f5-2.1.1-q17
+2.1.1,62,"A derived attribute is produced from another attribute, such as yearly salary",core,yes,f5-2.1.1-q01 f5-2.1.1-q06
+2.1.1,62,A key attribute is unique and tells each record apart,core,yes,f5-2.1.1-q01
+2.1.1,62,"A composite attribute can be split into several parts, such as an address",core,yes,f5-2.1.1-q01 f5-2.1.1-q17
+2.1.1,62,Drawing notation for each type of attribute (Table 2.1.2),core,yes,f5-2.1.1-q01
+2.1.1,63,A relationship joins entities and shows how two entities share information,core,yes,f5-2.1.1-q14
+2.1.1,63,A relationship is labelled with a verb,core,yes,f5-2.1.1-q02
+2.1.1,63,A relationship is drawn as a diamond,core,yes,f5-2.1.1-q02 f5-2.1.1-q15 f5-2.1-b18
+2.1.1,63,A primary key is a unique attribute that tells records apart,core,yes,f5-2.1.1-q04 f5-2.1.1-q14
+2.1.1,63,Each entity has only one primary key,core,yes,f5-2.1.1-q18
+2.1.1,63,The primary key is underlined in an ERD,core,yes,f5-2.1.1-q09 f5-2.1.1-q15
+2.1.1,63,Cardinality shows the relationship in terms of the quantity of data between entities,core,yes,f5-2.1.1-q19
+2.1.1,63,Minimum cardinality is the least data of one entity linked to another,core,yes,f5-2.1.1-q03 f5-2.1.1-q07
+2.1.1,63,Maximum cardinality is the most data of one entity linked to another,core,yes,f5-2.1.1-q03 f5-2.1.1-q10
+2.1.1,64,Mandatory one: minimum and maximum are both one,core,yes,f5-2.1.1-q03
+2.1.1,64,"Mandatory many: minimum one, maximum many",core,yes,f5-2.1.1-q03 f5-2.1-b18
+2.1.1,64,"Optional one: minimum zero, maximum one",core,yes,f5-2.1.1-q03 f5-2.1.1-q07
+2.1.1,64,"Optional many: minimum zero, maximum many",core,yes,f5-2.1.1-q03 f5-2.1.1-q21
+2.1.1,64,The line-end symbols for the four kinds of cardinality (Table 2.1.3),core,yes,f5-2.1.1-q20
+2.1.1,64,Reading the minimum and maximum cardinality from a finished ERD,core,yes,f5-2.1.1-q07
+2.1.1,62,Dr Peter Chen founded the ERD in the 1970s,minor,yes,f5-2.1.1-q08
+2.1.1,64,"ERD drawing tips: each entity appears once, remove overlapping relationships, use suitable names",minor,yes,f5-2.1.1-q09
+2.1.1,66,"Four steps: list entities and attributes, find primary keys, find relationships, draw ERD with cardinality",core,yes,f5-2.1.1-q05 f5-2.1-b14
+2.1.2,68,The relational data model was introduced by E. F. Codd in 1970,minor,no,
+2.1.2,68,The relational model stores data and relationships as tables,core,yes,f5-2.1.2-q11
+2.1.2,68,The relational model is built after the ERD is drawn,core,yes,f5-2.1.2-q12 f5-2.1-b14
+2.1.2,68,"Systems such as MS Access, Oracle and MySQL use the relational model",minor,no,
+2.1.2,69,A primary key (one or more attributes) is chosen to identify records in a relation and is underlined,core,yes,f5-2.1.2-q10 f5-2.1-b09
+2.1.2,69,A foreign key is one relation's primary key appearing in another relation,core,yes,f5-2.1-b09
+2.1.2,69,A foreign key is marked with a dashed line,core,yes,f5-2.1.2-q10
+2.1.2,69,A foreign key links two tables,core,yes,f5-2.1-b09
+2.1.2,69,A relation is a table made of records and fields,core,yes,f5-2.1.2-q13
+2.1.2,69,Every relation (table) has a different name,core,yes,f5-2.1.2-q14
+2.1.2,69,Every data item in a relation has a single value,core,yes,f5-2.1-b08
+2.1.2,69,Every attribute (field) in a relation has a different name,core,yes,f5-2.1-b08
+2.1.2,69,Every record in a relation is different,core,yes,f5-2.1-b08
+2.1.2,69,The order of attributes and of records does not matter,core,yes,f5-2.1-b08
+2.1.2,69,"A primary key cannot be null, but a foreign key can",minor,yes,f5-2.1.2-q10
+2.1.2,69,E. F. Codd is the father of database systems and gave 12 principles,minor,no,
+2.1.2,70,A schema describes the overall logical structure of a database,core,yes,f5-2.1.2-q15
+2.1.2,70,Mapping: an entity becomes the relation (table) name,core,yes,f5-2.1.2-q01
+2.1.2,70,Mapping: an attribute becomes a field name,core,yes,f5-2.1.2-q01
+2.1.2,70,Mapping: the relationship type decides the choice of foreign key,core,yes,f5-2.1.2-q01
+2.1.2,71,"Relationship types: one-to-one, one-to-many, many-to-many",core,yes,f5-2.1.1-q10
+2.1.2,71,One-to-one: the foreign key comes from the entity on the mandatory side,core,yes,f5-2.1.2-q07
+2.1.2,72,One-to-many: the primary key of the one side becomes the foreign key on the many side,core,yes,f5-2.1.2-q06 f5-2.1.7-q09 f5-2.1.2-q19
+2.1.2,73,Many-to-many: a new table holds both primary keys as foreign keys,core,yes,f5-2.1.2-q04 f5-2.1-b19
+2.1.2,74,Normalisation makes sure the logical data model has the fewest anomalies,core,yes,f5-2.1.2-q16
+2.1.2,74,Normalisation puts attributes in the right tables to avoid anomalies,core,yes,f5-2.1.7-q08
+2.1.2,74,An anomaly is an error that may occur when updating a table with repeated data,core,yes,f5-2.1.2-q09 f5-2.1.7-q08
+2.1.2,74,Failing to update every repeated record reduces database integrity and accuracy,core,yes,f5-2.1.2-q17
+2.1.2,74,1NF: no attribute has a repeating group and each attribute has one value,core,yes,f5-2.1.2-q02 f5-2.1-b08
+2.1.2,74,1NF is reached by removing repeating groups through forming a primary key,core,yes,f5-2.1.2-q02 f5-2.1.2-q05 f5-2.1.2-q18
+2.1.2,75,2NF: in 1NF and all non-key attributes fully depend on the key attributes,core,yes,f5-2.1.2-q03 f5-2.1.7-q14
+2.1.2,75,Partial dependency: a non-key attribute depends on only one of the key attributes,core,yes,f5-2.1.2-q03 f5-2.1-b02 f5-2.1.2-q18 f5-2.1.7-q14
+2.1.2,75,Partial dependency is solved by splitting it out into new tables,core,yes,f5-2.1.2-q02 f5-2.1.2-q03 f5-2.1.2-q05 f5-2.1.7-q02 f5-2.1.2-q18 f5-2.1.7-q14
+2.1.2,75,Two primary keys together are known as candidate keys,core,yes,f5-2.1.2-q03
+2.1.2,76,3NF: in 2NF and with no transitive dependency,core,yes,f5-2.1.2-q08
+2.1.2,76,Transitive dependency is a dependency between non-key attributes,core,yes,f5-2.1.2-q08 f5-2.1-b02 f5-2.1.2-q18
+2.1.2,76,Transitive dependency is solved by a new table for the dependent non-key attributes,core,yes,f5-2.1.2-q02 f5-2.1.2-q05 f5-2.1.7-q02 f5-2.1.2-q18 f5-2.1.7-q15
+2.1.2,76,Normal forms continue to fourth and fifth normal form,minor,no,
+2.1.3,77,SQL (Structured Query Language) is used to access and update data in a database,core,yes,f5-2.1.3-q12
+2.1.3,77,"SQL is the ANSI standard language for communicating with a database, whatever the machine",core,yes,f5-2.1.3-q13
+2.1.3,77,"SQL commands are divided into three languages: DDL, DML and DCL",core,yes,f5-2.1.3-q07 f5-2.1-b01
+2.1.3,77,"DDL (CREATE, ALTER, DROP) creates and changes the database structure",core,yes,f5-2.1.3-q07 f5-2.1-b01 f5-2.1-b13
+2.1.3,77,"DML (SELECT, INSERT, UPDATE, DELETE) manipulates data in tables",core,yes,f5-2.1.3-q07 f5-2.1-b01 f5-2.1-b13
+2.1.3,77,"DCL (GRANT, REVOKE) controls access to data",core,yes,f5-2.1.3-q07 f5-2.1-b01
+2.1.3,77,"The data type chosen affects what a field stores, performance and storage space",core,yes,f5-2.1.3-q14
+2.1.3,78,"CHAR is for fixed, uniform string data (0 to 255)",core,yes,f5-2.1.3-q08
+2.1.3,78,VARCHAR is for string data that varies in length (0 to 255),core,yes,f5-2.1.3-q08
+2.1.3,78,"TINYTEXT holds up to 255 and TEXT up to 65,535",core,yes,f5-2.1.3-q15
+2.1.3,78,INT stores whole numbers within a set range,core,yes,f5-2.1.3-q16
+2.1.3,78,FLOAT is for small and DOUBLE for large numbers with a decimal point,core,yes,f5-2.1.3-q17
+2.1.3,78,DATE stores a date as YYYY-MM-DD,core,yes,f5-2.1.3-q09
+2.1.3,78,"DATETIME stores date and time together, TIME stores HH:MM:SS",core,yes,f5-2.1.3-q18
+2.1.3,79,"Start Apache and MySQL in the XAMPP Control Panel, then Admin opens phpMyAdmin",core,yes,f5-2.1.3-q10
+2.1.3,78,"XAMPP stands for four operating systems, Apache, MySQL, PHP and Perl, and is an open source local server",minor,yes,f5-2.1-b10
+2.1.3,79,"Steps to create a database: Databases tab, name, Create button",core,yes,f5-2.1.3-q10
+2.1.3,80,"Before creating a table decide data types and sizes, null fields and the primary key",core,yes,f5-2.1.3-q19
+2.1.3,80,A main (primary) key must be unique and never null,core,yes,f5-2.1.3-q02 f5-2.1-b17
+2.1.3,80,"CREATE TABLE format with field names, types, sizes and PRIMARY KEY",core,yes,f5-2.1.3-q01 f5-2.1.3-q02 f5-2.1.3-q11 f5-2.1-b17
+2.1.3,80,NOT NULL means the field must have a value,core,yes,f5-2.1.3-q20
+2.1.3,80,"Select the database, open the SQL tab and click GO to run a statement",minor,no,
+2.1.3,81,"The Structure tab shows data types, field widths and allowed values",minor,no,
+2.1.3,81,"Database systems that use SQL, such as SQL Server, Oracle, MySQL, DB2 and Sybase",minor,no,
+2.1.3,82,ALTER TABLE is the base command to change a table's structure,core,yes,f5-2.1.3-q03 f5-2.1.3-q04 f5-2.1.3-q05 f5-2.1-b11
+2.1.3,82,ADD adds a field to a table,core,yes,f5-2.1-b11 f5-2.1-b12
+2.1.3,83,A new field is added after the last field by default,core,yes,f5-2.1.3-q21
+2.1.3,84,AFTER places a new field between two existing fields,core,yes,f5-2.1.3-q03
+2.1.3,84,MODIFY changes a field's data type or size,core,yes,f5-2.1.3-q04 f5-2.1-b12
+2.1.3,84,CHANGE renames a field,core,yes,f5-2.1.3-q05 f5-2.1-b12
+2.1.3,86,DROP removes a field from a table,core,yes,f5-2.1-b04 f5-2.1.4-q16 f5-2.1-b12
+2.1.3,86,One statement can drop one or several fields,minor,no,
+2.1.3,87,DROP TABLE removes a table that is not needed,core,yes,f5-2.1.3-q06
+2.1.4,89,"DML inserts, deletes and changes data once the table structure exists",core,yes,f5-2.1-b01 f5-2.1.7-q16 f5-2.1-b14
+2.1.4,89,INSERT INTO ... VALUES puts data into a table,core,yes,f5-2.1.4-q01 f5-2.1.4-q18
+2.1.4,90,When filling all fields the values must follow the field order,core,yes,f5-2.1.4-q12
+2.1.4,90,"char, varchar and date values need quote marks",core,yes,f5-2.1.4-q08 f5-2.1.4-q17
+2.1.4,91,"To insert into some fields only, name those fields",core,yes,f5-2.1.4-q02 f5-2.1.4-q18
+2.1.4,91,Fields given no data become null,core,yes,f5-2.1.4-q02
+2.1.4,91,DELETE FROM removes data from a table,core,yes,f5-2.1.4-q03 f5-2.1.4-q11
+2.1.4,92,DELETE with WHERE removes only records that meet the condition,core,yes,f5-2.1.4-q03 f5-2.1.4-q11 f5-2.1.4-q14
+2.1.4,93,DELETE without WHERE removes every record,core,yes,f5-2.1.4-q07
+2.1.4,93,DROP removes structure while DELETE removes data,core,yes,f5-2.1.4-q07 f5-2.1.4-q16
+2.1.4,94,UPDATE changes records that already exist,core,yes,f5-2.1.4-q09 f5-2.1.4-q10 f5-2.1.4-q15
+2.1.4,94,SET gives the new data to put in,core,yes,f5-2.1.4-q04 f5-2.1.4-q09 f5-2.1.4-q10 f5-2.1.4-q19
+2.1.4,95,UPDATE with WHERE changes only the matching records,core,yes,f5-2.1.4-q06 f5-2.1.4-q09 f5-2.1-b05 f5-3.2.10-q02 f5-2.1.4-q13
+2.1.4,95,UPDATE without WHERE changes every record,core,yes,f5-2.1.4-q05 f5-2.1-b05 f5-2.1.4-q19
+2.1.5,96,SELECT retrieves data from tables,core,yes,f5-2.1.5-q12 f5-2.1-b13
+2.1.5,96,The SELECT part lists the fields to display,core,yes,f5-2.1.5-q10
+2.1.5,96,The FROM part names the table to read,core,yes,f5-2.1.5-q10 f5-2.1.5-q13 f5-2.1.5-q16
+2.1.5,96,The WHERE part chooses which records to display,core,yes,f5-2.1.5-q09 f5-2.1.5-q16
+2.1.5,96,"SELECT and FROM are required, WHERE is optional and without it all records show",core,yes,f5-2.1.5-q09 f5-2.1.5-q19
+2.1.5,96,AND joins more than one condition,core,yes,f5-2.1.5-q04 f5-2.1.5-q17
+2.1.5,98,The asterisk stands for all fields,core,yes,f5-2.1.5-q01 f5-3.2.8-q08
+2.1.5,98,List field names to show only certain fields,core,yes,f5-3.2.8-q08 f5-2.1.5-q16 f5-2.1.5-q19
+2.1.5,99,GROUP BY combines records into small groups,core,yes,f5-2.1.5-q02 f5-2.1.5-q18
+2.1.5,99,With GROUP BY repeated data is shown only once,core,yes,f5-2.1.5-q02 f5-2.1.5-q05 f5-2.1.5-q18
+2.1.5,100,ORDER BY lists data in ascending or descending order,core,yes,f5-2.1.5-q10
+2.1.5,100,ORDER BY sorts ascending by default,core,yes,f5-2.1.5-q07 f5-2.1.5-q14 f5-2.1-b16
+2.1.5,100,DESC gives descending order,core,yes,f5-2.1.5-q03 f5-2.1.5-q15 f5-2.1-b16
+2.1.6,103,An aggregate function combines a group of data and returns a single value,core,yes,f5-2.1.6-q13
+2.1.6,103,"The five aggregate functions are SUM, MIN, MAX, AVG and COUNT",core,yes,f5-2.1.6-q14
+2.1.6,103,SUM returns the total of a field's values,core,yes,f5-2.1.6-q02 f5-2.1.6-q04 f5-2.1.6-q08 f5-2.1.6-q15 f5-2.1-b15
+2.1.6,105,An aggregate with WHERE works only on the records that match,core,yes,f5-2.1.6-q02 f5-2.1.6-q04 f5-2.1.6-q12 f5-2.1.7-q07 f5-2.1-b15
+2.1.6,105,AS gives the result column a more meaningful name,core,yes,f5-2.1.6-q05
+2.1.6,105,MIN returns the lowest value of a field,core,yes,f5-2.1.6-q03 f5-2.1.6-q11 f5-2.1.6-q17
+2.1.6,106,MAX returns the highest value of a field,core,yes,f5-2.1.6-q03 f5-2.1.6-q11 f5-2.1.6-q17
+2.1.6,107,AVG returns the average of a field,core,yes,f5-2.1.6-q03 f5-2.1.6-q11 f5-2.1-b03 f5-2.1.6-q16
+2.1.6,108,COUNT counts records,core,yes,f5-2.1.6-q01 f5-2.1.6-q08 f5-2.1.6-q12 f5-2.1.7-q07 f5-2.1.6-q18 f5-2.1.6-q20
+2.1.6,109,Aggregate functions with GROUP BY give one result per group,core,yes,f5-2.1.6-q07 f5-2.1.6-q10 f5-2.1.6-q18
+2.1.6,110,"Steps for a grouped aggregate: choose records, group them, pick one result per group",minor,no,
+2.1.6,111,HAVING chooses which groups are displayed,core,yes,f5-2.1.6-q06 f5-2.1.6-q07 f5-2.1.6-q19
+2.1.6,111,WHERE returns certain records while HAVING returns certain groups,core,yes,f5-2.1.6-q09 f5-2.1-b06
+2.1.7,112,"MySQL is open source database management software to store, arrange and retrieve data",core,yes,f5-2.1.7-q11
+2.1.7,112,"MySQL is popular because it is easy to use, high performing and reliable",core,yes,f5-2.1.7-q12
+2.1.7,113,The first step from a 0NF table is to produce a normalised schema,core,yes,f5-2.1.7-q01 f5-2.1.7-q17
+2.1.7,113,Find repeated attributes and give primary keys to reach 1NF,core,yes,f5-2.1.7-q02
+2.1.7,113,"Split PESERTA, KEDUDUKAN and ACARA to remove partial dependency (2NF)",core,yes,f5-2.1.7-q02 f5-2.1.7-q06
+2.1.7,114,Split Kategori and Kelas into a new table to remove transitive dependency (3NF),core,yes,f5-2.1.7-q02 f5-2.1.7-q15
+2.1.7,114,"Build the database in phpMyAdmin after the normalised schema: Databases, name, Create",core,yes,f5-2.1.7-q01 f5-2.1.7-q13
+2.1.7,115,Click the right database before writing CREATE TABLE in the SQL tab,core,yes,f5-2.1.7-q10 f5-2.1.7-q13
+2.1.7,115,"After creating the tables, enter all the data with INSERT INTO",core,yes,f5-2.1.7-q01 f5-2.1.7-q04 f5-2.1.7-q13
+2.1.7,116,"Once built, the data can be manipulated with SQL statements",minor,yes,f5-2.1.7-q01 f5-2.1.7-q16
+2.1.7,116,"MySQL is used by Facebook, Google and Adobe",minor,no,
+3.2.1,225,A website is the intermediary between the user and a system on the Internet,core,yes,f5-3.2.1-q06
+3.2.1,225,Plan and identify the purpose of a website before building it,core,yes,f5-3.2.1-q11
+3.2.1,224,Each website asks for different input so the system can show what the user needs,core,yes,f5-3.2.1-q04 f5-3.2.1-q17
+3.2.1,225,The client/server model shares functions between client and server,core,yes,f5-3.2.1-q05
+3.2.1,225,A client is a machine or process that requests a service from a server,core,yes,f5-3.2.1-q01 f5-3.2.1-q05
+3.2.1,225,A server is a machine or process that gives a service to a client,core,yes,f5-3.2.1-q01 f5-3.2.1-q05
+3.2.1,225,Client and server can be on one computer or on different networked computers,core,yes,f5-3.2.1-q10
+3.2.1,225,On the Internet the browser is the web client and the web server is the server,core,yes,f5-3.2.1-q01 f5-3.2.1-q15
+3.2.1,225,A server-side scripting language is a program run on the server side,core,yes,f5-3.2.1-q02 f5-3.2.1-q09
+3.2.1,225,One function of server scripting is to access data from a database,core,yes,f5-3.2.1-q01 f5-3.2.1-q02 f5-3.2.1-q15
+3.2.1,225,"A browser request goes to the web server, which finds the page and sends it back",core,yes,f5-3.2.1-q01 f5-3.2.1-q15 f5-3.2.1-q16
+3.2.1,226,"Server scripting does not depend on the browser, unlike client scripting",core,yes,f5-3.2.1-q02 f5-3.2.1-q07
+3.2.1,226,Server scripting is not fully safe because it can be used to hack a website,core,yes,f5-3.2.1-q12
+3.2.1,226,A good website uses both client and server scripting to validate for security,core,yes,f5-3.2.1-q08 f5-3.2-b03
+3.2.1,226,Applications of server scripting: message boards and blog guest books,core,yes,f5-3.2.1-q04
+3.2.1,226,"Server scripting languages: ASP, JavaScript, PHP, Python and Perl",core,yes,f5-3.2.1-q03
+3.2.1,225,Tim Berners-Lee developed the WWW in 1989 and the first web browser in 1990,minor,yes,f5-3.2.1-q13
+3.2.1,226,Perl is the backbone of bioinformatics analysis,minor,yes,f5-3.2.1-q14
+3.2.2,227,Data a user enters on a web page can be saved on the server as a text file,core,yes,f5-3.2.2-q12
+3.2.2,227,PHP (Hypertext Preprocessor) scripts are run by the server,core,yes,f5-3.2.1-q09 f5-3.2-b03
+3.2.2,228,"A PHP file ends in .php and can hold text, JavaScript and PHP code",minor,yes,f5-3.2.2-q18
+3.2.2,227,"Basic text file operations: create/open, write, read and edit",core,yes,f5-3.2.2-q13
+3.2.2,227,A text file must be opened before any operation,core,yes,f5-3.2.2-q14
+3.2.2,227,"fopen(file name, access mode) creates or opens a text file",core,yes,f5-3.2.2-q01 f5-3.2.2-q10 f5-3.2-b14
+3.2.2,228,$f is the variable that stands for the open file,core,yes,f5-3.2.2-q15
+3.2.2,228,The access mode decides which operations the file allows,core,yes,f5-3.2.2-q16
+3.2.2,228,Mode r: read only,core,yes,f5-3.2.4-q01 f5-3.2-b12
+3.2.2,228,Mode w: write only from the start of the file,core,yes,f5-3.2.4-q08 f5-3.2-b12
+3.2.2,228,Mode a: write only from the end of the file (append),core,yes,f5-3.2.2-q02 f5-3.2-b01 f5-3.2-b12
+3.2.2,228,Mode r+: read and write from the start of the file,core,yes,f5-3.2.2-q17 f5-3.2-b12
+3.2.2,228,"Mode w+: read and write, clears the content or creates a new file",core,yes,f5-3.2.2-q07
+3.2.2,228,"Mode a+: read and write, keeps the content and points to the end",core,yes,f5-3.2.2-q07
+3.2.2,228,"Three steps: open with fopen, write with fwrite, close with fclose",core,yes,f5-3.2.2-q10
+3.2.2,229,fwrite writes text into the open file,core,yes,f5-3.2.2-q03 f5-3.2-b14
+3.2.2,229,fclose closes the file when there is no more text to write,core,yes,f5-3.2.2-q04
+3.2.2,230,A form object holds elements such as a text box for input and a button for action,core,yes,f5-3.2.9-q04
+3.2.2,230,A form with no action attribute sends the user back to the same page,minor,yes,f5-3.2.2-q08
+3.2.2,231,isset($_POST[...]) checks whether the button was pressed,core,yes,f5-3.2.2-q05
+3.2.2,231,$_POST takes the text box value into a variable,core,yes,f5-3.2.2-q06 f5-3.2.6-q19 f5-3.2.10-q16
+3.2.2,232,"date() formats the value from time() using letters such as d, m, Y, h, i, a",core,yes,f5-3.2.2-q09 f5-3.2.2-q19
+3.2.2,231,The dot joins the name and the date into one log line,minor,yes,f5-3.2.2-q11 f5-3.2.2-q19
+3.2.3,233,A page is unique when it shows only that user's own information,core,yes,f5-3.2.3-q08
+3.2.3,233,"A text file can act like a database file holding usernames, passwords and biodata",core,yes,f5-3.2.3-q13
+3.2.3,234,Each line of the file is one record with items separated by commas,core,yes,f5-3.2.3-q14
+3.2.3,234,Biodata is shown only if the username and password match the text file,core,yes,f5-3.2.3-q07 f5-3.2.3-q18
+3.2.3,236,while (!feof($f)) reads the text file until its end,core,yes,f5-3.2.3-q11 f5-3.2-b08 f5-3.2.3-q17 f5-3.2-b14 f5-3.2-b15
+3.2.3,236,"explode(',',fgets($f)) splits the line that was read at each comma",core,yes,f5-3.2.3-q01 f5-3.2.3-q16
+3.2.3,236,The number of variables is the number of commas plus one,core,yes,f5-3.2.3-q02 f5-3.2.3-q19
+3.2.3,236,Split values are assigned to variables from $medan[0] onwards,core,yes,f5-3.2.3-q01 f5-3.2.3-q16
+3.2.3,236,strcmp compares two strings and gives 0 when they are the same,core,yes,f5-3.2.3-q03 f5-3.2.3-q07 f5-3.2.3-q18 f5-3.2.3-q20
+3.2.3,237,The form's action and method send the login data to Biodata.php,core,yes,f5-3.2.3-q12
+3.2.3,238,A Password text box shows * as the user types,core,yes,f5-3.2.3-q06
+3.2.3,237,"A text file can hold numbers, text or a mix of both",minor,yes,f5-3.2.3-q15
+3.2.3,235,A flag variable is used to report that no record was found,minor,yes,f5-3.2.3-q05
+3.2.4,238,Data kept in a file can be processed without the user typing each item,core,yes,f5-3.2.4-q07
+3.2.4,240,The file is opened with fopen in r mode before its data is read,core,yes,f5-3.2.4-q01 f5-3.2.4-q08 f5-3.2.4-q17
+3.2.4,240,A while loop with feof reads every line to the end of the file,core,yes,f5-3.2.4-q10 f5-3.2.4-q11
+3.2.4,239,explode() splits text into several parts,core,yes,f5-3.2.4-q06 f5-3.2.4-q09 f5-3.2-b01 f5-3.2.4-q17
+3.2.4,240,"The comma separated values are kept in an array, first item at index 0",core,yes,f5-3.2.4-q09 f5-3.2.4-q18 f5-3.2-b15 f5-3.2-b18
+3.2.4,240,count() gives the number of elements in an array,core,yes,f5-3.2.4-q03 f5-3.2.4-q12 f5-3.2.4-q16
+3.2.4,240,A for loop repeats once for each element,core,yes,f5-3.2.4-q04 f5-3.2.4-q14
+3.2.4,240,Each number is added to a running total in $jumlah,core,yes,f5-3.2.4-q04 f5-3.2.4-q13 f5-3.2.4-q14 f5-3.2-b15
+3.2.4,240,The average is the total divided by the number of elements,core,yes,f5-3.2.4-q10 f5-3.2-b05 f5-3.2.4-q13 f5-3.2.4-q16 f5-3.2.4-q17
+3.2.4,243,if ... elseif ... else sets the grade from the mark,core,yes,f5-3.2.4-q05 f5-3.2.4-q15 f5-3.2-b18
+3.2.4,240,The text file is closed with fclose at the end,core,yes,f5-3.2.4-q10
+3.2.5,243,"Four steps: connect, choose the database, query, end the connection",core,yes,f5-3.2.5-q10 f5-3.2.5-q16 f5-3.2.5-q18
+3.2.5,243,The steps are sequential: no data without connecting first,core,yes,f5-3.2.5-q07 f5-3.2.5-q18
+3.2.5,244,"mysqli_connect(host, username, password) connects to the database server",core,yes,f5-3.2.5-q01 f5-3.2.5-q12 f5-3.2-b14
+3.2.5,244,"mysqli_select_db(connection, database) chooses the database",core,yes,f5-3.2.5-q02 f5-3.2.5-q13 f5-3.2.5-q16
+3.2.5,244,"mysqli_query(connection, SQL) gets data from a table",core,yes,f5-3.2.5-q03 f5-3.2-b14
+3.2.5,245,"If the connection fails, die stops the page and shows the error",minor,yes,f5-3.2.5-q08
+3.2.5,245,mysqli_fetch_array puts a record set into an array variable,core,yes,f5-3.2.5-q04 f5-3.2-b01 f5-3.2.5-q14 f5-3.2.5-q17 f5-3.2-b14 f5-3.2-b16
+3.2.5,245,A while loop lists the records one by one,core,yes,f5-3.2.5-q11 f5-3.2.5-q14
+3.2.5,246,Values are taken from the row array by field name into variables,core,yes,f5-3.2.5-q06 f5-3.2.5-q15
+3.2.5,243,mysqli_close ends the connection to the database,core,yes,f5-3.2.5-q05 f5-3.2-b14
+3.2.5,243,Fields such as passwords and card numbers are encrypted to stop illegal access,minor,yes,f5-3.2.5-q09
+3.2.6,247,"Form input fields: text box, radio button, list box and submit button",core,yes,f5-3.2.6-q12
+3.2.6,247,Not all input fields are compulsory; the compulsory ones are marked *,core,yes,f5-3.2.6-q09
+3.2.6,247,"If a compulsory field is empty, saving gives an error and registration fails",core,yes,f5-3.2.6-q13
+3.2.6,248,Validation prevents errors when input is saved to the database,core,yes,f5-3.2.6-q14
+3.2.6,248,Check that compulsory fields are not empty,core,yes,f5-3.2.6-q11 f5-3.2.6-q18 f5-3.2-b17
+3.2.6,248,"Check that input follows a set format, such as email or phone number",core,yes,f5-3.2.6-q11 f5-3.2-b17
+3.2.6,248,"Check that a number meets set criteria, such as marks from 0 to 100",core,yes,f5-3.2.6-q05 f5-3.2.6-q11 f5-3.2.6-q17 f5-3.2-b17
+3.2.6,248,Check that the form was sent to the server,core,yes,f5-3.2.6-q15
+3.2.6,251,"$_SERVER[""REQUEST_METHOD""] == ""POST"" checks how the form was sent",core,yes,f5-3.2.6-q03 f5-3.2.6-q15
+3.2.6,251,empty() checks whether a field has no content and an error message is stored,core,yes,f5-3.2.6-q02 f5-3.2.6-q06 f5-3.2.6-q18
+3.2.6,251,filter_var with FILTER_VALIDATE_EMAIL checks the email format,core,yes,f5-3.2.6-q01 f5-3.2-b01 f5-3.2.6-q19
+3.2.6,251,htmlspecialchars() changes special characters into HTML entities,core,yes,f5-3.2.6-q08 f5-3.2-b03 f5-3.2.10-q11
+3.2.6,251,Error messages are shown in red through the error style,minor,yes,f5-3.2.6-q04
+3.2.6,248,Client-side validation makes a page more responsive and gives feedback at once,minor,yes,f5-3.2.6-q10 f5-3.2-b03
+3.2.6,247,"Hackers may get data through forms, so correct validation protects data",minor,yes,f5-3.2.6-q16
+3.2.7,251,Launch Apache and MySQL from the XAMPP Control Panel before creating a database,core,yes,f5-3.2.7-q01 f5-3.2-b04 f5-3.2.7-q15 f5-3.2-b13
+3.2.7,252,Green means Apache and MySQL are running; then open http://localhost/dashboard,minor,yes,f5-3.2.7-q01 f5-3.2.7-q15
+3.2.7,253,phpMyAdmin is a web-based GUI application for MySQL,core,yes,f5-3.2.7-q11
+3.2.7,253,"phpMyAdmin is used to create, update, back up and restore a database",core,yes,f5-3.2.7-q12
+3.2.7,253,"Create a database: Databases menu, type the name, choose collation, click Create",core,yes,f5-3.2.7-q02
+3.2.7,254,Collation is the standard for ordering letters and numbers; choose utf8_general_ci,core,yes,f5-3.2.7-q07
+3.2.7,254,"Update a table through Structure: Change renames a field, Drop removes it",core,yes,f5-3.2.7-q03 f5-3.2-b04 f5-3.2.7-q17
+3.2.7,255,Backup keeps data safe if something damages or loses the data,core,yes,f5-3.2.7-q13
+3.2.7,255,"Backup steps in phpMyAdmin: log in, choose database, Export, name the file, Go",core,yes,f5-3.2.7-q04 f5-3.2.7-q06 f5-3.2-b04 f5-3.2.7-q16
+3.2.7,256,Name the backup file with the date and time so the latest one is easy to pick,minor,yes,f5-3.2.7-q08
+3.2.7,256,Restore returns the database to its state at the latest backup,core,yes,f5-3.2.7-q14
+3.2.7,256,"Restore steps: log in, choose database, Import, Choose File, Go",core,yes,f5-3.2.7-q05 f5-3.2.7-q06 f5-3.2-b04 f5-3.2.7-q16
+3.2.7,256,A backup file must exist before a restore,minor,yes,f5-3.2.7-q10 f5-3.2-b04 f5-3.2.7-q16
+3.2.7,255,Backup and restore complete each other in keeping data safe,minor,yes,f5-3.2.7-q10
+3.2.8,257,A query gets back information stored in a database,core,yes,f5-3.2.8-q12
+3.2.8,257,Queries follow a set format and most systems use SQL,core,yes,f5-3.2.8-q13
+3.2.8,257,A query finds and arranges data from one or more tables,core,yes,f5-3.2.8-q14
+3.2.8,257,There are two types of query: action and select,core,yes,f5-3.2.8-q07 f5-3.2-b02 f5-3.2.8-q16
+3.2.8,257,"An action query creates a table or adds, updates or deletes data",core,yes,f5-3.2.8-q07 f5-3.2-b02 f5-3.2.8-q16
+3.2.8,257,A select query takes existing data to be used,core,yes,f5-3.2.8-q07 f5-3.2-b02 f5-3.2.8-q16
+3.2.8,257,"Query results can be displayed, printed, copied or saved",core,yes,f5-3.2.8-q15
+3.2.8,258,CREATE TABLE as an action query,core,yes,f5-3.2.8-q01
+3.2.8,258,INSERT INTO ... VALUES as an action query,core,yes,f5-3.2.8-q02 f5-3.2.8-q06
+3.2.8,258,"SELECT with *, WHERE or field names as select queries",core,yes,f5-3.2.8-q03 f5-3.2.8-q08 f5-3.2.8-q17
+3.2.8,259,A drop-down list sends the chosen value to the query page,core,yes,f5-3.2.8-q04 f5-3.2.8-q11 f5-3.2.8-q18
+3.2.8,260,The $_POST value is joined into the SQL string and run with mysqli_query,core,yes,f5-3.2.8-q10 f5-3.2.8-q17 f5-3.2.8-q18
+3.2.9,261,Many websites need users to sign up as valid members before they can access data,core,yes,f5-3.2.9-q10
+3.2.9,261,"Examples of websites that need sign up: school club, company, social media",minor,yes,f5-3.2.9-q12
+3.2.9,261,Only registered members can share data on such websites,core,yes,f5-3.2.9-q10 f5-3.2.9-q12
+3.2.9,262,"The sign up form collects username, password and member type and sends them to a process page",core,yes,f5-3.2.9-q11 f5-3.2.9-q15
+3.2.9,263,The process page saves the new member with INSERT INTO,core,yes,f5-3.2.9-q01 f5-3.2.9-q08 f5-3.2.9-q15 f5-3.2-b13
+3.2.9,265,header(location:...) sends the user to another page,core,yes,f5-3.2.9-q01 f5-3.2.9-q09
+3.2.9,264,Login checks whether the user is already registered,core,yes,f5-3.2.9-q05 f5-3.2-b13
+3.2.9,265,The login query needs both the username and the password to match,core,yes,f5-3.2.9-q02 f5-3.2.9-q08 f5-3.2.9-q14
+3.2.9,265,mysqli_num_rows counts matching records; more than 0 means login succeeds,core,yes,f5-3.2.9-q02 f5-3.2.9-q06 f5-3.2.9-q14 f5-3.2.10-q17
+3.2.9,266,$_GET reads the value passed in the page address,core,yes,f5-3.2.9-q03 f5-3.2.9-q07 f5-3.2-b06 f5-3.2.9-q16
+3.2.9,266,A link lets the user log out to the club page,minor,yes,f5-3.2.9-q13
+3.2.10,267,User verification is a data security feature of a database on a website,core,yes,f5-3.2.10-q08
+3.2.10,267,Verification limits the changes a user can make to the database,core,yes,f5-3.2.10-q08
+3.2.10,267,Different user levels have different access rights and activities,core,yes,f5-3.2.10-q08 f5-3.2.10-q15
+3.2.10,267,Verification needs a table that stores usernames and passwords,core,yes,f5-3.2.10-q12
+3.2.10,267,"The valid page is shown if the input matches a record, otherwise the invalid page",core,yes,f5-3.2-b11 f5-3.2.10-q14
+3.2.10,267,session_start() and $_SESSION keep the user's verified status (0 or 1),core,yes,f5-3.2.10-q01 f5-3.2-b01 f5-3.2-b11 f5-3.2.10-q14 f5-3.2.10-q17
+3.2.10,269,Find the record first before updating it,core,yes,f5-3.2.10-q13
+3.2.10,269,"Update process: list all records, choose one, display it, update the data",core,yes,f5-3.2.10-q10
+3.2.10,270,Each record's link passes its student number to Kemaskini.php,core,yes,f5-3.2.10-q03 f5-3.2.10-q05 f5-3.2.10-q18
+3.2.10,271,Kemaskini.php uses $_GET and SELECT to show the chosen record in a form,core,yes,f5-3.2.10-q03 f5-3.2.10-q18
+3.2.10,272,A hidden input carries the record number to the process page,minor,yes,f5-3.2.10-q04 f5-3.2.10-q09
+3.2.10,272,ProsesKemaskini.php runs UPDATE ... SET ... WHERE for the chosen record,core,yes,f5-3.2.10-q02 f5-3.2.10-q07 f5-3.2-b09 f5-3.2.10-q16
+3.2.7,256,A successful backup shows as a backup file ending in .sql in the Downloads folder,minor,yes,f5-3.2.7-q09
+3.1.1,124,HTML (Hypertext Markup Language) is the standard markup language used to design web pages,core,yes,f5-3.1.1-q11
+3.1.1,124,"HTML elements describe page structure and arrange text, audio, video and graphics so they are easy to read",core,yes,f5-3.1.1-q01
+3.1.1,124,"An element usually has a paired start tag and close tag, with the content between them",core,yes,f5-3.1.1-q01
+3.1.1,124,"A basic HTML document is built from html, head, title and body tags",minor,yes,f5-3.1.6-q10 f5-3.1.6-q11
+3.1.1,125,An attribute gives extra information about an element and usually sits in the start tag,core,yes,f5-3.1.1-q12
+3.1.1,125,An attribute has two parts: attribute name and attribute value,core,yes,f5-3.1.1-q09
+3.1.1,125,CSS is an extension to HTML that changes the style and presentation of a page,core,yes,f5-3.1.1-q01
+3.1.1,126,"CSS rules can be written inside a style tag in the head, for example h1 colour blue",minor,yes,f5-3.1.1-q01
+3.1.1,126,Interaction means a request to get some information from a web page,core,yes,f5-3.1.1-q13
+3.1.1,126,"Commonly used scripting languages are JavaScript, PHP and ASP",core,yes,f5-3.1.1-q02
+3.1.1,126,"If HTML has no script, the browser builds the page from the HTML code alone",minor,yes,f5-3.1.1-q18
+3.1.1,126,JavaScript code is written between the script start tag and close tag,core,yes,f5-3.1.1-q06
+3.1.1,126,There are two ways to write JavaScript in HTML: explicit and implicit embedding,core,yes,f5-3.1.1-q03
+3.1.1,126,Java is an object oriented programming language; JavaScript is an object oriented scripting language,minor,no,
+3.1.1,127,Explicit embedding puts JavaScript inside the HTML code,core,yes,f5-3.1.1-q03
+3.1.1,127,Implicit embedding keeps JavaScript in its own .js file that is called when needed,core,yes,f5-3.1.1-q03 f5-3.1.1-q08 f5-3.1-b01
+3.1.1,127,"To use a .js file, name it in the src attribute and call its subprogram",core,yes,f5-3.1.1-q08 f5-3.1.1-q03
+3.1.1,128,The client is usually the browser a user uses to surf the web on a device,core,yes,f5-3.1.1-q05
+3.1.1,128,The server processes requests and sends the web page the client asks for,core,yes,f5-3.1.1-q05
+3.1.1,128,A database is the web component that stores data,core,yes,f5-3.1.1-q05
+3.1.1,129,There are two types of web page: static and dynamic,core,yes,f5-3.1.1-q04
+3.1.1,129,A static page uses HTML only and shows content fixed by the HTML tags,core,yes,f5-3.1.1-q04
+3.1.1,129,Dynamic page content comes from a database or follows the user's action,core,yes,f5-3.1.1-q04
+3.1.1,129,"Dynamic pages are built with server scripting such as ASP or PHP, so owners can update content easily",core,yes,f5-3.1.1-q14
+3.1.1,129,Scripting is a small program that runs based on the user's interaction with the page,core,yes,f5-3.1.1-q15
+3.1.1,129,Server scripts run at the back end on the web server; client scripts run at the front end,core,yes,f5-3.1.1-q02
+3.1.1,129,"Other client script tasks: ask the browser to show information, replace part of a page, change style dynamically",minor,no,
+3.1.1,130,The five steps in order from typing a URL to the browser showing the page,core,yes,f5-3.1.1-q16 f5-3.1.1-q19 f5-3.1-b12
+3.1.1,130,The browser translates the HTML content and runs any client script in it,core,yes,f5-3.1.1-q05 f5-3.1.1-q19
+3.1.1,130,Client scripts are programs run on the client computer that change and display downloaded page content,core,yes,f5-3.1.1-q02 f5-3.1.1-q07
+3.1.1,130,Client scripting lets a page respond faster to user input,core,yes,f5-3.1.1-q07
+3.1.1,130,Client scripting is normally used to check input typed into an online form,core,yes,f5-3.1.1-q01 f5-3.1.1-q02 f5-3.1-b01 f5-3.1-b11
+3.1.1,130,Client scripting does simple tasks such as changing font or background colour without the server,core,yes,f5-3.1.1-q02
+3.1.1,130,A shopping cart total changes automatically through client scripting,minor,yes,f5-3.1.1-q01 f5-3.1-b01
+3.1.1,130,"Internet growth created jobs such as web developer, web designer, web manager and web editor",minor,no,
+3.1.1,131,Client scripts cannot do tasks on the server's database or file system,core,yes,f5-3.1.1-q02 f5-3.1.1-q10 f5-3.1-b01 f5-3.1.1-q17
+3.1.1,131,Advantage: tasks run fast without involving the server computer,core,yes,f5-3.1.1-q07
+3.1.1,131,Advantage: client scripting makes a web page more interactive,core,yes,f5-3.1.1-q17
+3.1.1,131,Advantage: web developers can decide the design and features of the web page,core,yes,f5-3.1.1-q17
+3.1.1,131,Advantage: better web usability for browsers that support many client scripting languages,core,yes,f5-3.1.1-q17
+3.1.2,132,A list is sorted to make searching easier and the display neater,core,yes,f5-3.1.2-q11
+3.1.2,132,The two sorting processes studied are bubble sort and selection sort,core,yes,f5-3.1-b02
+3.1.2,132,Sorting can be in ascending or descending order,core,yes,f5-3.1.2-q07
+3.1.2,132,"Other sorts are quick sort, insertion sort and merge sort",minor,no,
+3.1.2,132,Internal sort is used when data fits in memory; external sort when data is too large,minor,yes,f5-3.1.2-q21
+3.1.2,133,Bubble sort compares neighbouring items one by one and swaps them if the order is wrong,core,yes,f5-3.1.2-q01 f5-3.1-b02
+3.1.2,133,Bubble sort swaps when first < second for descending order and first > second for ascending order,core,yes,f5-3.1.2-q07 f5-3.1.3-q20
+3.1.2,133,The length property counts how many values are in the list,core,yes,f5-3.1.8-q03 f5-3.1.8-q21
+3.1.2,133,A swap needs a temporary variable (sementara) and three assignments,core,yes,f5-3.1.3-q11 f5-3.1-b03 f5-3.1.2-q01
+3.1.2,134,"Flowchart of bubble sort: outer loop i, inner loop j, compare, swap",core,yes,f5-3.1.2-q01
+3.1.2,134,Advantage of bubble sort: it is easier to build and to understand,core,yes,f5-3.1.2-q12
+3.1.2,134,"Bubble sort suits small lists and learning, not real applications",core,yes,f5-3.1.2-q13
+3.1.2,138,"Selection sort compares an item with the smallest or largest of the other items, then swaps",core,yes,f5-3.1.2-q02 f5-3.1-b02
+3.1.2,138,Selection sort checks against the smallest item for ascending and the largest item for descending order,core,yes,f5-3.1.2-q15
+3.1.2,139,"Flowchart of selection sort: min = i, inner loop finds a smaller item, swap if min != i",core,yes,f5-3.1.2-q02 f5-3.1-b03
+3.1.2,140,"Selection sort suits a small number of items, such as lining up pupils by height",core,yes,f5-3.1.2-q14
+3.1.2,143,Binary search suits a large amount of data that is already sorted,core,yes,f5-3.1.2-q06 f5-3.1-b18
+3.1.2,143,"Binary search steps: find the middle, compare with the target, carry on in a sub-list",core,yes,f5-3.1.2-q03 f5-3.1-b02 f5-3.1-b06 f5-3.1.3-q17
+3.1.2,143,"Binary search has three comparisons: middle equals, is smaller than, or is larger than the target",core,yes,f5-3.1.2-q03 f5-3.1-b06
+3.1.2,144,"The middle index is Math.floor((indeksAkhir + indeksAwal) / 2), worked out again in each round",core,yes,f5-3.1.2-q03 f5-3.1.3-q04 f5-3.1-b06 f5-3.1.3-q17
+3.1.2,144,"The symbols "" "", ' ', + and , are used differently in JavaScript and Java",minor,no,
+3.1.2,146,A number is even if n % 2 is 0 and odd if n % 2 is 1,core,yes,f5-3.1.4-q07 f5-3.1-b16
+3.1.2,145,Even or odd numbers can be found by binary search after checking which numbers are even,minor,no,
+3.1.2,148,The maximum is the largest value in a list,core,yes,f5-3.1.3-q01 f5-3.1-b08
+3.1.2,149,"To find the maximum: start with a very low value such as -1, compare each value, update if larger",core,yes,f5-3.1.3-q01 f5-3.1-b08 f5-3.1.2-q19
+3.1.2,150,The maximum process can find the tallest building or the longest distance,minor,yes,f5-3.1.3-q01
+3.1.2,153,The minimum is the smallest value in a list,core,yes,f5-3.1.3-q02
+3.1.2,153,"To find the minimum: start with a very high value such as 999, compare each value, update if smaller",core,yes,f5-3.1.2-q09 f5-3.1.3-q02 f5-3.1.3-q19 f5-3.1-b15
+3.1.2,154,The minimum process can find the lightest box or the shortest river,minor,yes,f5-3.1.2-q09
+3.1.2,157,The mean is the average of the values in a list,core,yes,f5-3.1.2-q04 f5-3.1.3-q06
+3.1.2,157,Mean = total / number of values,core,yes,f5-3.1.2-q04 f5-3.1.3-q06 f5-3.1-b20
+3.1.2,157,Running formulas: jumlah = jumlah + no and pembilang = pembilang + 1,core,yes,f5-3.1.2-q04 f5-3.1.3-q12
+3.1.2,157,"Counter, total and mean start at 0 because nothing has been counted yet",core,yes,f5-3.1.2-q04
+3.1.2,157,prompt gets a value from the user and parseInt makes sure it is an integer,core,yes,f5-3.1.3-q09 f5-3.1-b13
+3.1.2,158,"In the confirm box, OK repeats the input and Cancel stops it",core,yes,f5-3.1.2-q04 f5-3.1.3-q12
+3.1.2,160,Count gives the number of values in a list,core,yes,f5-3.1.3-q12
+3.1.2,160,"Count is found by adding 1 to the counter for each value, then showing the final counter",core,yes,f5-3.1.3-q12 f5-3.1.3-q18
+3.1.2,165,A queue is a linear data structure that keeps values in memory in order,core,yes,f5-3.1.2-q16
+3.1.2,165,A queue follows FIFO: the first value in is the first value out,core,yes,f5-3.1.2-q08 f5-3.1.2-q05 f5-3.1.3-q03 f5-3.1.3-q07 f5-3.1-b07 f5-3.1-b02 f5-3.1.2-q20 f5-3.1-b18
+3.1.2,165,A bank number ticket system is an example of a queue,minor,no,
+3.1.2,165,The two queue operations are enqueue (put data in) and dequeue (remove old data),core,yes,f5-3.1.2-q17
+3.1.2,165,"A queue is done with push() and shift(), or with unshift() and pop()",core,yes,f5-3.1.2-q08
+3.1.2,165,Advantage: the four queue functions are easy to use because they are simply called,core,yes,f5-3.1.2-q18
+3.1.2,165,Limit: not suitable for a big queue because values must move each time shift() is called,core,yes,f5-3.1.2-q10
+3.1.2,165,push() adds a value at the back and shift() removes the value at the front,core,yes,f5-3.1.2-q05 f5-3.1.3-q07 f5-3.1-b07
+3.1.2,167,unshift() adds a value at the front and pop() removes the value at the back,core,yes,f5-3.1.3-q03 f5-3.1.2-q20
+3.1.3,170,Client JavaScript is embedded in an HTML document and interpreted by the browser,minor,yes,f5-3.1.3-q21
+3.1.3,170,A variable is memory space that keeps a temporary value which can change while the program runs,core,yes,f5-3.1.3-q13
+3.1.3,170,The name given to a variable is called an identifier,core,yes,f5-3.1.3-q14
+3.1.3,170,"A variable is named after the value it keeps, for example gajiPekerja",minor,no,
+3.1.3,170,A constant is like a variable but its value cannot change,core,yes,f5-3.1.3-q08 f5-3.1-b09 f5-3.1.3-q16
+3.1.3,170,Examples of constants are pi (3.142) and the seven days in a week,minor,yes,f5-3.1.3-q16
+3.1.3,170,const is the JavaScript keyword for a constant,core,yes,f5-3.1.3-q08 f5-3.1-b09 f5-3.1-b13
+3.1.3,171,A data type is the kind of value or set of data used in a program,core,yes,f5-3.1.3-q15
+3.1.3,171,"The basic JavaScript data types are Number, String and Boolean",core,yes,f5-3.1.3-q10
+3.1.3,171,"Sorting, searching, max, min, mean and count can be done on different data types",core,yes,f5-3.1.3-q05
+3.1.3,173,A list of String values is sorted in alphabetical order,core,yes,f5-3.1.3-q05 f5-3.1.3-q20
+3.1.3,174,Binary search can find a name in a sorted String list,minor,yes,f5-3.1.3-q17
+3.1.3,175,A queue can keep decimal numbers,minor,yes,f5-3.1.3-q07
+3.1.3,176,A queue can keep String values such as names,minor,yes,f5-3.1.3-q03
+3.1.4,178,Control structures control the flow of a program in a block of code,core,yes,f5-3.1.4-q13
+3.1.4,178,"The three control structures are sequence, selection and repetition",core,yes,f5-3.1.4-q12
+3.1.4,178,"ATM examples: card before PIN, go on if the PIN is valid, retry three times if not",minor,yes,f5-3.1.4-q12
+3.1.4,178,Sequence runs statements in order without checking any condition,core,yes,f5-3.1.4-q01 f5-3.1-b14
+3.1.4,178,Pseudocode and flowcharts show the shape of each control structure,core,yes,f5-3.1.4-q14 f5-3.1-b14
+3.1.4,180,"Sequence statements are data input, processing such as calculation, and output",core,yes,f5-3.1.4-q15
+3.1.4,180,Input can come from the user (interactive) or be set in the program,core,yes,f5-3.1.4-q16
+3.1.4,180,"JavaScript arithmetic operators are +, -, *, / and % (modulus)",core,yes,f5-3.1.4-q01 f5-3.1.4-q07 f5-3.1-b13
+3.1.4,180,Output can be shown with window.alert() or document.write(),core,yes,f5-3.1.6-q08
+3.1.4,180,"JavaScript was made by Brendan Eich and was once called Mocha, then Livescript",minor,no,
+3.1.4,180,Selection needs a conditional statement that runs a statement or a block in curly brackets,core,yes,f5-3.1.4-q12 f5-3.1-b14
+3.1.4,181,"A logical expression gives a Boolean value, true or false",core,yes,f5-3.1.4-q17
+3.1.4,181,The two JavaScript selection statements are if and if...else,core,yes,f5-3.1.4-q18
+3.1.4,181,"The relational operators are ==, !=, >, <, >= and <=",core,yes,f5-3.1.4-q11 f5-3.1-b05
+3.1.4,181,if runs its statement when the condition is true and skips it when false,core,yes,f5-3.1-b05
+3.1.4,183,"In if...else, the else part is used when the condition is false",core,yes,f5-3.1.4-q02 f5-3.1-b10 f5-3.1.4-q14 f5-3.1.4-q22 f5-3.1-b17
+3.1.4,184,"Logical operators (&&, ||, !) join two or more Boolean conditions",core,yes,f5-3.1.4-q02 f5-3.1.4-q08
+3.1.4,184,The logical operator NOT is written !,core,yes,f5-3.1.4-q19
+3.1.4,184,AND (&&) needs every condition to be true,core,yes,f5-3.1.4-q02 f5-3.1.4-q22
+3.1.4,186,OR needs only one condition to be true,core,yes,f5-3.1.4-q08
+3.1.4,188,Repetition runs a statement or block again and again while the condition is true,core,yes,f5-3.1.4-q12 f5-3.1-b14
+3.1.4,188,There are two kinds of repetition: counter based and condition based,core,yes,f5-3.1.4-q20
+3.1.4,188,Counter based repetition uses the for statement and a counter variable,core,yes,f5-3.1.4-q10 f5-3.1.4-q20
+3.1.4,189,"for has three parts: start value, end value and update value",core,yes,f5-3.1.4-q10 f5-3.1.8-q20
+3.1.4,190,break stops the repetition at once,core,yes,f5-3.1.4-q03 f5-3.1.4-q21
+3.1.4,190,continue goes on to the next round of the loop if the condition is still true,core,yes,f5-3.1.4-q04
+3.1.4,191,Condition based repetition uses while and do...while,core,yes,f5-3.1.4-q05 f5-3.1.4-q06 f5-3.1.4-q20
+3.1.4,193,"while checks the condition first, so its block may never run",core,yes,f5-3.1.4-q06
+3.1.4,191,"do...while runs its block at least once, then checks the condition",core,yes,f5-3.1.4-q05 f5-3.1-b09
+3.1.4,193,The condition that ends a loop can depend on user input or a running calculation,minor,no,
+3.1.4,194,break and continue can also be used in while and do...while loops,minor,yes,f5-3.1.4-q21
+3.1.5,194,A standard library is a collection of ready methods or functions used when writing code,core,yes,f5-3.1.5-q05 f5-3.1-b02 f5-3.1.5-q14
+3.1.5,194,A standard library must be defined in the specification of the programming language,core,yes,f5-3.1.5-q13
+3.1.5,194,"It includes definitions of common algorithms, data structures and input and output mechanisms",core,yes,f5-3.1.5-q05 f5-3.1.5-q19
+3.1.5,194,math.js holds mathematics functions and date.js holds date functions,core,yes,f5-3.1.5-q02 f5-3.1.5-q03 f5-3.1.5-q15
+3.1.5,194,Advantage: it can be used without knowing how it works inside,core,yes,f5-3.1.5-q01 f5-3.1.5-q09 f5-3.1.5-q10 f5-3.1.5-q18 f5-3.1.5-q20
+3.1.5,195,Advantage: it can be used again and again just by calling its function,core,yes,f5-3.1.5-q01 f5-3.1.5-q06 f5-3.1.5-q10 f5-3.1.5-q16 f5-3.1.5-q20
+3.1.5,195,Advantage: it shortens program development time,core,yes,f5-3.1.5-q06 f5-3.1.5-q10 f5-3.1.5-q17 f5-3.1.5-q20
+3.1.6,195,math.js has built-in functions and constants with many data types,core,yes,f5-3.1.6-q12
+3.1.6,195,"math.js can be got from package managers such as npm and bower, or downloaded",core,yes,f5-3.1.5-q07
+3.1.6,196,A library must be loaded before its functions can be used,core,yes,f5-3.1.5-q12 f5-3.1.6-q10 f5-3.1.6-q18 f5-3.1.6-q19
+3.1.6,196,math.js can run in node.js on a server and in a browser,minor,yes,f5-3.1.6-q20
+3.1.6,196,A library file is loaded with the src attribute of the script tag,core,yes,f5-3.1.5-q07 f5-3.1.6-q04 f5-3.1.6-q19 f5-3.1-b13
+3.1.6,196,"math.add, math.subtract and math.divide add, subtract and divide two numbers",core,yes,f5-3.1.5-q11 f5-3.1.6-q01 f5-3.1.6-q06 f5-3.1.6-q15 f5-3.1.6-q16
+3.1.6,196,math.pow gives a power and math.sqrt gives a square root,core,yes,f5-3.1.5-q11 f5-3.1.6-q01 f5-3.1.6-q03 f5-3.1.6-q07 f5-3.1-b07 f5-3.1.6-q15 f5-3.1.6-q16
+3.1.6,196,math.cube multiplies three equal numbers,core,yes,f5-3.1.6-q02 f5-3.1.6-q15
+3.1.6,196,math.sort sorts the items in a matrix,core,yes,f5-3.1.5-q11 f5-3.1.6-q17
+3.1.6,197,The library source is set in the head part of the page,core,yes,f5-3.1.6-q10 f5-3.1.6-q11 f5-3.1.6-q18
+3.1.6,197,A browser is a program with a graphical interface that shows HTML files and moves around the WWW,core,yes,f5-3.1.6-q13
+3.1.6,197,math.js can also be loaded in the browser from a link address,core,yes,f5-3.1.5-q07 f5-3.1.6-q18
+3.1.6,198,Date.today() gives today's date,core,yes,f5-3.1.5-q12 f5-3.1.6-q05 f5-3.1.6-q11
+3.1.6,198,Date.parse('today') changes a value into a Date object,core,yes,f5-3.1.6-q09
+3.1.6,198,Date.today().add().days() adds days to today,core,yes,f5-3.1.6-q14
+3.1.7,200,A module is many lines of instructions gathered in one block of code,core,yes,f5-3.1.7-q11
+3.1.7,200,Subprograms are separate modules made by splitting the code by task,core,yes,f5-3.1.7-q05
+3.1.7,200,The main() subprogram calls the modules to run,minor,yes,f5-3.1.7-q12
+3.1.7,200,The two types of subprogram are procedure and function,core,yes,f5-3.1.7-q01
+3.1.7,200,A procedure does not return a value; a function returns a value,core,yes,f5-3.1.7-q01 f5-3.1.7-q03 f5-3.1.7-q09 f5-3.1-b04 f5-3.1.7-q16 f5-3.1-b13 f5-3.1-b20
+3.1.7,200,A procedure is called as a statement; a function call is assigned to a variable,core,yes,f5-3.1.7-q01 f5-3.1.7-q03 f5-3.1.7-q17
+3.1.7,201,Two linked subprograms are the caller and the called,core,yes,f5-3.1.7-q04
+3.1.7,201,One subprogram can be called many times with different values,core,yes,f5-3.1.7-q05 f5-3.1.7-q07 f5-3.1.7-q13
+3.1.7,202,Parameter names go in brackets and are separated by commas,core,yes,f5-3.1.7-q10
+3.1.7,202,Parameters or arguments pass values from the caller to the called procedure or function,core,yes,f5-3.1.7-q08 f5-3.1.7-q02 f5-3.1-b10 f5-3.1.7-q14
+3.1.7,202,A formal parameter belongs to the called subprogram,core,yes,f5-3.1.7-q02 f5-3.1.7-q15
+3.1.7,202,An actual parameter is the variable in the calling subprogram,core,yes,f5-3.1.7-q02 f5-3.1.7-q15 f5-3.1-b20
+3.1.7,202,Fahrenheit is changed to Celsius with (5/9) * (fahrenheit - 32),minor,yes,f5-3.1.7-q06 f5-3.1.7-q14
+3.1.7,203,"A function gives control back to its caller, and some also give back a value",core,yes,f5-3.1.7-q04 f5-3.1.7-q06 f5-3.1.7-q09 f5-3.1-b04
+3.1.8,205,An array keeps a list of values in one variable,core,yes,f5-3.1.8-q13
+3.1.8,205,"An array is declared as var name = [item1, item2, ...]",core,yes,f5-3.1.8-q08
+3.1.8,205,Values can be given to an array after it is declared by using indexes,core,yes,f5-3.1.8-q05 f5-3.1.8-q18
+3.1.8,205,An index is a number for each place in the array and it starts from 0,core,yes,f5-3.1.8-q01 f5-3.1.8-q06 f5-3.1.8-q07 f5-3.1-b09 f5-3.1.8-q17 f5-3.1.8-q18 f5-3.1.8-q19 f5-3.1-b19
+3.1.8,205,Input is a value received from the user; prompt values can be put into an array,core,yes,f5-3.1.8-q12 f5-3.1.8-q21
+3.1.8,206,Processing an array means doing arithmetic and logic operations on it,core,yes,f5-3.1.8-q14
+3.1.8,206,Array values are totalled one by one or with a for loop,core,yes,f5-3.1.8-q02 f5-3.1.8-q16
+3.1.8,207,A for loop and an index are used to search for a value in an array,core,yes,f5-3.1.8-q06 f5-3.1.8-q19
+3.1.8,207,An array of numbers can be sorted with bubble sort,minor,yes,f5-3.1.9-q06
+3.1.8,208,Displaying means showing the array values to the user of the program,core,yes,f5-3.1.8-q15
+3.1.8,208,A whole array can be shown by its name without an index,core,yes,f5-3.1.8-q09
+3.1.8,208,Array values can be shown one by one through their indexes or a loop,core,yes,f5-3.1.8-q10 f5-3.1.8-q01 f5-3.1.8-q20
+3.1.8,210,"When two arrays are linked, both must be swapped together",core,yes,f5-3.1.8-q04 f5-3.1.8-q11
+3.1.9,211,An interactive web page is one that can interact with the user,core,yes,f5-3.1.9-q12
+3.1.9,211,"JavaScript is also used to talk to servers, add animation, change images and process user data",minor,no,
+3.1.9,211,The button tag makes a button on the web page,core,yes,f5-3.1.9-q07 f5-3.1.9-q10
+3.1.9,212,onclick runs an instruction after the button is clicked,core,yes,f5-3.1.9-q01 f5-3.1.9-q02 f5-3.1.9-q07 f5-3.1.9-q11 f5-3.1-b13
+3.1.9,212,window.alert shows a pop-up box with a message,core,yes,f5-3.1.6-q08 f5-3.1.9-q07 f5-3.1-b19
+3.1.9,213,The form tag makes a form that collects input from the user,core,yes,f5-3.1.9-q03 f5-3.1.9-q16
+3.1.9,213,A submit button sends the form data to the page named in action,core,yes,f5-3.1.9-q04 f5-3.1.9-q16
+3.1.9,213,The server processes the form input and returns the answer,core,yes,f5-3.1.9-q13 f5-3.1.9-q16
+3.1.9,213,"Form input items include text field, checkbox, radio button and submit button",minor,no,
+3.1.9,213,"A block is where code for one task is placed, so the same code is not written again",core,yes,f5-3.1.9-q09
+3.1.9,213,Clicking a button can call a procedure or function to do a task,core,yes,f5-3.1.9-q02 f5-3.1.9-q10 f5-3.1.9-q11 f5-3.1.9-q19 f5-3.1-b19
+3.1.9,215,A program can have many functions and one function can call another,core,yes,f5-3.1.9-q06 f5-3.1.9-q09 f5-3.1.9-q11 f5-3.1.9-q18
+3.1.9,215,document.write after a click shows the result on a new page,minor,yes,f5-3.1.9-q20
+3.1.9,217,A hyperlink (a tag) lets the user go to a web page by clicking text or an image,core,yes,f5-3.1.9-q14
+3.1.9,218,The URL inside the a tag sets the website that opens,core,yes,f5-3.1.9-q15
+3.1.9,218,"href=""javascript:function()"" makes a link call a subprogram",core,yes,f5-3.1.9-q08 f5-3.1.9-q17
+3.1.9,219,window.open() opens a browser window and loads a URL in it,core,yes,f5-3.1.9-q05 f5-3.1.9-q17
+3.1.9,219,An image inside the a tag works as a hyperlink,core,yes,f5-3.1.9-q08
+3.3.1,274,A principle is the base on which something is developed or built.,core,yes,f5-3.3.1-q11
+3.3.1,274,Design means the arrangement or structure used when building something.,core,yes,f5-3.3.1-q11
+3.3.1,274,Design elements shape the user's experience and satisfaction with a site.,minor,no,
+3.3.1,275,"The seven basic principles of web design, by name.",core,yes,f5-3.3.1-q12
+3.3.1,275,Five technical factors make up the web environment.,core,yes,f5-3.3.1-q01
+3.3.1,275,"Designers must allow for different browsers and versions, not just one.",core,yes,f5-3.3.1-q01
+3.3.1,276,Online games need faster access than information sites such as news.,minor,yes,f5-3.3.1-q16
+3.3.1,276,"Choose support software, for animation or video, that is well known and widely used.",minor,no,
+3.3.1,276,"A 19 inch LCD screen is usually 1440 x 900, a 22 inch one 1680 x 1050.",minor,no,
+3.3.1,276,Higher resolution means more pixels and a sharper display.,core,yes,f5-3.3.1-q06 f5-3.3-q09
+3.3.1,276,A site must be flexible enough to suit different screen sizes.,core,yes,f5-3.3.1-q13
+3.3.1,277,Emphasis is about the information that should get the visitor's attention.,core,yes,f5-3.3.1-q10
+3.3.1,277,"Ways to emphasise: special effects, white space, bold, italic, colour and border.",core,yes,f5-3.3.1-q01 f5-3.3.1-q10
+3.3.1,278,"Contrast draws the eye: the more an element differs, the more it stands out.",core,yes,f5-3.3.1-q14
+3.3.1,278,Contrast also makes navigation easier and guides visitors.,minor,no,
+3.3.1,278,"Ways to create contrast: labels, links, borders, reversed text, text size, login button colour.",core,yes,f5-3.3.1-q04 f5-3.3.1-q03
+3.3.1,278,Typography is the arrangement of text on a web page.,core,yes,f5-3.3.1-q02
+3.3.1,278,"Text layout patterns: screen based, paper based, Z-shaped and F-shaped.",core,yes,f5-3.3.1-q02
+3.3.1,279,Use fonts from the safe list that most platforms support.,core,yes,f5-3.3.1-q08 f5-3.3.1-q02
+3.3.1,279,"Examples of safe fonts such as Arial, Georgia and Impact.",minor,no,
+3.3.1,279,Text-to-speech and Braille keyboards help users with impaired sight.,minor,yes,f5-3.3.1-q07 f5-3.3.1-q02
+3.3.1,280,Keep fonts uniform across pages and use text size to separate titles from content.,core,yes,f5-3.3.1-q02 f5-3.3.1-q03 f5-3.3.1-q08
+3.3.1,280,Colour and graphics bring out the image and identity of a site.,core,yes,f5-3.3.1-q15
+3.3.1,280,Text and background in similar shades make reading hard.,core,yes,f5-3.3.1-q03
+3.3.1,280,Too many colours make readers confused and lose focus.,core,yes,f5-3.3.1-q03
+3.3.1,281,Navigation is the site structure that makes browsing easy.,core,yes,f5-3.3.1-q02
+3.3.1,281,Good navigation shows visitors where they are now.,core,yes,f5-3.3.1-q02 f5-3.3.2-q03
+3.3.1,281,"Navigation techniques: navigation bar, breadcrumbs, site map, drop-down menu, graphic links.",core,yes,f5-3.3.1-q02 f5-3.3-q12
+3.3.1,281,"Visual balance is the combination of lines, images, text, shapes and colours.",core,yes,f5-3.3.1-q04
+3.3.1,281,Sites for children should use more graphics and images and less text.,core,yes,f5-3.3.1-q03 f5-3.3.1-q09
+3.3.1,282,User-based design: know the target users and what they want from the site.,core,yes,f5-3.3.1-q09 f5-3.3.1-q04
+3.3.1,282,"Google is popular because it is simple, fast and has one clear purpose.",minor,yes,f5-3.3.1-q03
+3.3.2,283,"A site succeeds by guiding users well, not by fancy animation and graphics.",minor,no,
+3.3.2,283,"Four processes: structure content, structure pages, design the interface, design the navigation.",core,yes,f5-3.3.2-q01
+3.3.2,284,"User input is gathered by interviews, questionnaires and observing how sites are used.",core,yes,f5-3.3.2-q02
+3.3.2,284,First step: make an inventory of all the information for the site.,core,yes,f5-3.3.2-q02 f5-3.3-q02
+3.3.2,284,"The inventory also lists what users can do, which shows the functions needed.",core,yes,f5-3.3.2-q02
+3.3.2,284,Next step: sort the inventory into categories by what the items share.,core,yes,f5-3.3.2-q02
+3.3.2,285,"Classifying in alphabetical order, for example by user name.",core,yes,f5-3.3.2-q11 f5-3.3-q13
+3.3.2,285,Chronological classification sorts by date.,core,yes,f5-3.3.2-q10
+3.3.2,285,"Classifying by category or type, for example product category.",core,yes,f5-3.3.2-q13 f5-3.3-q13
+3.3.2,285,Hierarchical classification splits items into subcategories.,core,yes,f5-3.3.2-q13 f5-3.3-q13
+3.3.2,285,"Spatial classification sorts by geography, such as state and place.",core,yes,f5-3.3.2-q06
+3.3.2,285,Classifying by magnitude goes from small amounts to large ones.,core,yes,f5-3.3.2-q12 f5-3.3-q13
+3.3.2,285,A diagram or flow chart is the best way to show links between categories.,minor,no,
+3.3.2,286,Page structuring is about how the pages of a site are linked.,core,yes,f5-3.3-q02
+3.3.2,286,A site diagram shows the site structure to clients and guides development.,core,yes,f5-3.3-q02
+3.3.2,286,"In a site diagram boxes stand for pages, lines or arrows for links.",core,yes,f5-3.3.2-q14
+3.3.2,286,"The three page structuring styles: hierarchical, sequential and complex.",core,yes,f5-3.3.2-q15
+3.3.2,286,Hierarchical structure starts from a first page that offers categories.,core,yes,f5-3.3.2-q07 f5-3.3.2-q15 f5-3.3.2-q23
+3.3.2,286,Sequential structure leads the user from page to page in order.,core,yes,f5-3.3.2-q05
+3.3.2,286,Sequential structure suits storytelling or chronological content.,core,yes,f5-3.3.2-q15
+3.3.2,286,Complex structure suits commercial sites with dense information and complex functions.,core,yes,f5-3.3.2-q15
+3.3.2,287,Interface design decides how the site structure is shown and how users reach information.,core,yes,f5-3.3.2-q16
+3.3.2,287,A wireframe is a visual guide to the framework of the whole site.,core,yes,f5-3.3.2-q08 f5-3.3-q02
+3.3.2,287,A wireframe is also called a page schematic or page plan.,minor,no,
+3.3.2,287,A wireframe is made to arrange the elements that go into the site.,core,yes,f5-3.3.2-q08
+3.3.2,287,"Web navigation links text, diagrams, audio and video through hypertext or hypermedia.",core,yes,f5-3.3.2-q17
+3.3.2,288,Navigation has two functions: show the current location and guide visitors to the choices.,core,yes,f5-3.3.2-q18
+3.3.2,288,Most sites use more than one navigation technique.,minor,no,
+3.3.2,288,A toolbar arranges the choices vertically or horizontally.,core,yes,f5-3.3.2-q19 f5-3.3-q12
+3.3.2,288,"A navigation bar groups links, as text, icons or graphics, on a page.",core,yes,f5-3.3.2-q20
+3.3.2,288,Graphic links look more attractive; text links load faster.,core,yes,f5-3.3.2-q21
+3.3.2,288,Breadcrumbs let users trace their current location.,core,yes,f5-3.3.2-q03 f5-3.3.2-q09 f5-3.3-q02 f5-3.3.1-q02
+3.3.2,289,A sitemap lists related page links for users to visit.,core,yes,f5-3.3.2-q09
+3.3.2,289,Graphic links suit users such as children.,core,yes,f5-3.3.1-q09
+3.3.2,289,A drop-down menu lists links of the same group in an orderly way.,core,yes,f5-3.3.2-q22
+3.3.3,290,Early web pages (1990) were static documents joined by text links.,minor,no,
+3.3.3,290,Early sites could not take orders because users could not send data to the server.,minor,yes,f5-3.3.3-q19
+3.3.3,290,A page is interactive when it responds to what the user does.,core,yes,f5-3.3.3-q12
+3.3.3,291,Each document in the World Wide Web is a web page.,core,yes,f5-3.3.3-q13
+3.3.3,291,A web page is a text file written in HTML.,core,yes,f5-3.3.3-q13
+3.3.3,291,A markup language describes the content and structure of a document.,core,yes,f5-3.3.3-q14
+3.3.3,291,"Basic HTML structure: html, head with title, then body.",core,yes,f5-3.3.3-q10
+3.3.3,291,"HTML is written with an HTML editor, such as the text editor Notepad.",core,yes,f5-3.3.3-q15
+3.3.3,291,An element usually has a pair of tags: start tag and close tag.,core,yes,f5-3.3.3-q07 f5-3.3-q15
+3.3.3,292,The content shown on the page sits between the start tag and the close tag.,core,yes,f5-3.3.3-q16
+3.3.3,292,"An empty element has a start tag only, for example br and img.",core,yes,f5-3.3.3-q07 f5-3.3.3-q02 f5-3.3-q09 f5-3.3-q15
+3.3.3,292,"Six heading levels, from h1 for big titles to h6 for small ones.",core,yes,f5-3.3.3-q01 f5-3.3.3-q11
+3.3.3,293,The header element shows introductory content or navigation links.,core,yes,f5-3.3.3-q06
+3.3.3,293,"A header usually holds headings, a logo or icon and author information.",core,yes,f5-3.3.3-q06
+3.3.3,293,"A web designer decides the layout, background and design of a site.",minor,no,
+3.3.3,294,The p element arranges text as a paragraph.,core,yes,f5-3.3.3-q17
+3.3.3,294,The br element starts a new line.,core,yes,f5-3.3.3-q02
+3.3.3,295,The img element shows a graphic on the page.,core,yes,f5-3.3.3-q03
+3.3.3,295,The src attribute gives the address of the image.,core,yes,f5-3.3.3-q03
+3.3.3,295,Width and height set the display size of an image.,core,yes,f5-3.3.3-q18
+3.3.3,296,An iframe shows another HTML document inside the current one.,core,yes,f5-3.3.3-q05 f5-3.3.3-q09 f5-3.3-q01
+3.3.3,296,"The src, height and width attributes set what an iframe shows and its size.",core,yes,f5-3.3.3-q09
+3.3.3,296,A link is written with the a tag and href (shown in code only).,minor,yes,f5-3.3.3-q04
+3.3.3,299,The title text appears on the browser tab (seen only in the picture).,minor,yes,f5-3.3.3-q08
+3.3.4,298,CSS is an extension to HTML that changes the style and presentation of a page.,core,yes,f5-3.3.4-q11
+3.3.4,299,"Three ways to write CSS: external, internal and inline.",core,yes,f5-3.3.4-q01
+3.3.4,300,An external style sheet is kept in a separate .css file.,core,yes,f5-3.3.4-q01 f5-3.3.4-q07
+3.3.4,300,The link tag connects an HTML page to an external CSS file.,core,yes,f5-3.3.4-q07 f5-3.3.4-q01
+3.3.4,300,"Advantages of external style sheets: control several documents, make classes, group styles.",minor,yes,f5-3.3.4-q09
+3.3.4,300,"Advantages of internal style sheets: affect one page, use class and ID, few uploads.",minor,no,
+3.3.4,301,An internal style sheet uses style tags inside head or body.,core,yes,f5-3.3.4-q01
+3.3.4,302,Inline style is written inside the tag of the element itself.,core,yes,f5-3.3.4-q01
+3.3.4,302,"When all three are used, inline style takes effect first.",core,yes,f5-3.3.4-q06 f5-3.3.4-q01 f5-3.3-q03
+3.3.4,302,"CSS colours can be hexadecimal, RGB, RGBA, HSL, HSLA or named colours.",minor,no,
+3.3.4,303,The color property changes text colour.,core,yes,f5-3.3.4-q12 f5-3.3.4-q17
+3.3.4,304,"text-align sets text alignment, for example center.",core,yes,f5-3.3.4-q03
+3.3.4,305,"text-shadow adds a shadow, with values for size, distance and colour.",core,yes,f5-3.3.4-q03
+3.3.4,305,"#000000 is a hexadecimal colour code, black.",minor,no,
+3.3.4,306,font-family changes the font of the text.,core,yes,f5-3.3.4-q03
+3.3.4,306,Font family names are of two types: family names and generic names.,minor,no,
+3.3.4,307,font-size changes the size of the text.,core,yes,f5-3.3.4-q12
+3.3.4,308,font-style changes text to italic; bold and normal are other styles.,core,yes,f5-3.3.4-q03 f5-3.3.4-q12
+3.3.4,309,background-color changes the background colour of the body.,core,yes,f5-3.3.4-q04 f5-3.3.4-q12
+3.3.4,310,background-image with url() uses a picture as the background.,core,yes,f5-3.3.4-q04
+3.3.4,310,By default a background picture repeats until it fills the page.,core,yes,f5-3.3.4-q13
+3.3.4,311,A picture stored in another place needs its path or directory.,core,yes,f5-3.3.4-q14
+3.3.4,312,A background picture can be loaded from the Internet by its link.,minor,no,
+3.3.4,313,"tr is a table row, th a header cell and td a data cell.",core,yes,f5-3.3.4-q05
+3.3.4,313,border: 1px solid adds an outline to a table.,core,yes,f5-3.3.4-q15
+3.3.4,314,"Five border line types: solid, dotted, dashed, inset and outset.",core,yes,f5-3.3.4-q04
+3.3.4,314,The px value sets how thick a border is.,core,yes,f5-3.3.4-q04
+3.3.4,316,border-collapse: collapse turns table borders into a single line.,core,yes,f5-3.3.4-q05 f5-3.3-q01
+3.3.4,319,width and height set the size of a table as a percentage.,core,yes,f5-3.3.4-q16
+3.3.4,321,"Text in a table can be aligned left, center or right.",core,yes,f5-3.3.4-q17
+3.3.4,322,A table can have its own background colour and text colour.,minor,yes,f5-3.3.4-q17
+3.3.4,323,"padding adds spacing for the cells of a table, in pixels.",core,yes,f5-3.3.4-q05
+3.3.4,324,"Borders can also go around paragraphs and headings, not only tables.",core,yes,f5-3.3.4-q18
+3.3.4,324,"A border is set by border-style, border-width and border-color.",core,yes,f5-3.3.4-q04 f5-3.3.4-q10
+3.3.4,326,"Position is set by container, type, width, height, and top, left, right, bottom values.",core,yes,f5-3.3.4-q19
+3.3.4,326,Static is the default position and follows the page order.,core,yes,f5-3.3.4-q02 f5-3.3-q09
+3.3.4,327,Fixed keeps an element in the same place in the viewport while scrolling.,core,yes,f5-3.3.4-q02 f5-3.3.4-q08 f5-3.3-q01 f5-3.3-q09
+3.3.4,327,Relative moves an element from its normal position without affecting others.,core,yes,f5-3.3.4-q02 f5-3.3-q08
+3.3.4,327,Absolute ignores the page order and is measured from the origin.,core,yes,f5-3.3.4-q02
+3.3.5,331,An interactive user page lets visitors interact with its content.,core,yes,f5-3.3.5-q12
+3.3.5,331,"Interactive activities: comments, contact forms, data validation, choices, popups.",core,yes,f5-3.3.5-q13
+3.3.5,331,JavaScript is the client scripting language that handles interaction on the user's side.,core,yes,f5-3.3-q01 f5-3.3-q17
+3.3.5,331,Data validation checks data typed into a form or field.,core,yes,f5-3.3.5-q10
+3.3.5,332,A script can check for an empty field and show an alert.,core,yes,f5-3.3.5-q10
+3.3.5,331,getElementById(...).value reads what the user typed in a field.,core,yes,f5-3.3.5-q02 f5-3.3.5-q10 f5-3.3.5-q19 f5-3.3-q14
+3.3.5,332,onclick on a button calls a function when it is clicked.,core,yes,f5-3.3.5-q14 f5-3.3.5-q19
+3.3.5,333,isNaN tests whether a value is not a number.,core,yes,f5-3.3.5-q01 f5-3.3.5-q10 f5-3.3-q01 f5-3.3-q06 f5-3.3.5-q17 f5-3.3.5-q19
+3.3.5,333,The two kinds of option button are radio and checkbox.,core,yes,f5-3.3.5-q07
+3.3.5,333,A radio button group allows one choice only.,core,yes,f5-3.3.5-q03 f5-3.3.5-q07
+3.3.5,333,Radio buttons with the same name belong to the same group.,core,yes,f5-3.3.5-q09 f5-3.3.5-q03
+3.3.5,333,id is a unique name that a script uses to reach each button.,core,yes,f5-3.3.5-q15
+3.3.5,334,The checked property is true when a button is chosen.,core,yes,f5-3.3.5-q04 f5-3.3.5-q18
+3.3.5,335,A checkbox allows more than one choice.,core,yes,f5-3.3.5-q07 f5-3.3-q09 f5-3.3.5-q18
+3.3.5,336,A text area can show the list of subjects ticked.,minor,yes,f5-3.3.5-q18
+3.3.5,337,A reset function clears the form by setting checked to false.,minor,no,
+3.3.5,338,"JavaScript has three popup boxes: Alert, Confirm and Prompt.",core,yes,f5-3.3.5-q16
+3.3.5,338,window.alert shows a message to the user.,core,yes,f5-3.3-q06 f5-3.3.5-q16
+3.3.5,339,window.confirm asks the user to confirm something.,core,yes,f5-3.3.5-q05 f5-3.3-q01 f5-3.3-q06 f5-3.3.5-q16
+3.3.5,339,In a Confirm box OK counts as true; Cancel leaves the page as it was.,core,yes,f5-3.3.5-q05 f5-3.3-q10
+3.3.5,340,window.prompt asks the user to type a value.,core,yes,f5-3.3.5-q06 f5-3.3.5-q11 f5-3.3.5-q16
+3.3.5,340,innerHTML puts a message into an element on the page (code only).,minor,yes,f5-3.3.5-q11
+3.3.5,339,document.write prints a message on the page (code only).,minor,no,
+3.3.6,342,An interactive site has dynamic content that suits the user's search or request.,core,yes,f5-3.3.6-q11
+3.3.6,342,"Four features: web language, database access, content changes on request, often updated.",core,yes,f5-3.3.6-q12
+3.3.6,342,"Five elements: form, server connection, search, display, and update back to the database.",core,yes,f5-3.3.6-q13
+3.3.6,343,The database connection must be made before data is read or updated.,core,yes,f5-3.3.6-q02 f5-3.3-q17
+3.3.6,343,SELECT columns FROM table reads data from a table.,core,yes,f5-3.3.6-q14 f5-3.3-q16 f5-3.3-q18
+3.3.6,343,The * symbol in SELECT means all columns.,core,yes,f5-3.3.6-q15
+3.3.6,343,Cari.php takes the pupil number and Papar.php shows that pupil's record.,core,yes,f5-3.3.6-q16
+3.3.6,344,A form names the PHP file in action and sends data with a method.,core,yes,f5-3.3.6-q04 f5-3.3.7-q03
+3.3.6,344,$_POST reads the data sent by a form.,core,yes,f5-3.3.6-q03 f5-3.3-q04
+3.3.6,344,"mysqli_connect takes host, user name and password in that order.",core,yes,f5-3.3.6-q07 f5-3.3.6-q02
+3.3.6,344,"If the connection fails, die stops the script and shows an error message.",core,yes,f5-3.3.6-q17
+3.3.6,344,mysqli_select_db chooses the database to use.,core,yes,f5-3.3.6-q02 f5-3.3.6-q03
+3.3.6,344,mysqli_query runs the SQL and mysqli_fetch_array takes a row of the result.,core,yes,f5-3.3.6-q02 f5-3.3.6-q05
+3.3.6,344,htmlspecialchars is used on names before they are shown (code only).,minor,yes,f5-3.3.6-q06 f5-3.3-q07
+3.3.6,345,Updating needs a key that tells one record from another.,core,yes,f5-3.3.6-q09
+3.3.6,345,Format of UPDATE ... SET ... WHERE for changing data.,core,yes,f5-3.3.6-q08 f5-3.3.6-q03 f5-3.3-q05
+3.3.6,346,"Three pages do an update: Senarai lists, Kemaskini shows a form, ProsesKemaskini saves.",core,yes,f5-3.3.6-q01
+3.3.6,348,$_GET reads a value sent in the page address.,core,yes,f5-3.3-q11 f5-3.3.6-q02
+3.3.6,348,A hidden field sends the pupil number with the form (code only).,minor,yes,f5-3.3.6-q04
+3.3.6,349,header('location:...') opens another page after the update (code only).,core,yes,f5-3.3.6-q10 f5-3.3.6-q03 f5-3.3.6-q01
+3.3.7,349,"Some sites have two interfaces: one for ordinary users, one for the system administrator.",core,yes,f5-3.3.7-q06
+3.3.7,349,The administrator's page lets the administrator register users.,core,yes,f5-3.3.7-q06 f5-3.3-q09 f5-3.3.7-q16
+3.3.7,349,The end user's page shows only the information set for that user.,core,yes,f5-3.3.7-q06 f5-3.3.7-q05
+3.3.7,349,A login page with user name and password tells the user types apart.,core,yes,f5-3.3.7-q01 f5-3.3.7-q16
+3.3.7,349,The user type stored in the database decides which view is shown.,core,yes,f5-3.3.7-q01 f5-3.3.7-q09 f5-3.3-q01 f5-3.3.7-q12 f5-3.3.7-q16
+3.3.7,349,A system administrator runs a site and manages the processes in it.,minor,yes,f5-3.3.7-q11
+3.3.7,350,"Four pages are needed: login, user type, administrator and ordinary user.",core,yes,f5-3.3.7-q01 f5-3.3.7-q14
+3.3.7,351,The login form sends the user name and a password type field by POST.,core,yes,f5-3.3.7-q03 f5-3.3.7-q08
+3.3.7,351,Pentadbir goes to Admin.php; other user types go to Pengguna.php.,core,yes,f5-3.3.7-q01 f5-3.3.7-q02 f5-3.3.7-q09 f5-3.3-q01 f5-3.3-q04 f5-3.3.7-q12
+3.3.7,352,mysqli_num_rows counts the matching rows; more than 0 means the login is valid.,core,yes,f5-3.3.7-q07 f5-3.3.7-q02 f5-3.3-q04 f5-3.3.7-q13
+3.3.7,352,The login query needs user name AND password to match.,core,yes,f5-3.3.7-q10 f5-3.3.7-q12
+3.3.7,352,A message appears when the user name or password is wrong.,minor,yes,f5-3.3.7-q02 f5-3.3-q04 f5-3.3.7-q13
+3.3.7,353,A while loop prints every record as a table row.,core,yes,f5-3.3.6-q05 f5-3.3.7-q15
+3.3.7,353,The administrator's list has a link that deletes a user's record.,core,yes,f5-3.3.7-q04 f5-3.3.7-q06 f5-3.3-q09

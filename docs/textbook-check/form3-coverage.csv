@@ -1,0 +1,589 @@
+﻿level,textbook_page,point,importance,tested_by_a_question,question_ids
+1.1.1(i),2,Program development has five phases in a fixed order.,core,yes,f3-1.1.1-i-q06 f3-1.1.3-q01 f3-1.1.3-q02 f3-1.1.3-q04 f3-1.1-b01 f3-1.1.3-q12
+1.1.1(i),2,A software developer is responsible for the program development phases.,minor,yes,f3-1.1.1-i-q13
+1.1.1(i),2,Definition of computational thinking.,core,yes,f3-1.1.1-i-q11
+1.1.1(i),2,Computational problem solving breaks a problem into smaller components and solves it systematically.,core,yes,f3-1.1.1-i-q12
+1.1.1(i),3,"In analysis the programmer identifies the problem, system and software needs, and target users.",core,yes,f3-1.1.1-i-q02 f3-1.1.1-i-q16
+1.1.1(i),3,"In analysis the programmer identifies input, process and output.",core,yes,f3-1.1.1-i-q01 f3-1.1.1-i-q02 f3-1.1.1-i-q04 f3-1.1.1-i-q10 f3-1.1.1-i-q14 f3-1.1-b16
+1.1.1(i),3,"Interviews, questionnaires and observation find out what the customer needs.",core,yes,f3-1.1.1-i-q02 f3-1.1.1-i-q05 f3-1.1.1-i-q09 f3-1.1.1-i-q16 f3-1.1.1-i-q17
+1.1.1(i),3,Decomposition breaks a big problem into smaller parts that are easier to solve.,core,yes,f3-1.1.1-i-q07 f3-1.1.1-i-q03 f3-1.1-b09 f3-1.1.1-i-q15 f3-1.1.3-q13 f3-1.1-b13
+1.1.1(i),3,"Ada Lovelace is called the first computer programmer (Analytical Engine, 1843).",minor,yes,f3-1.1.1-i-q08
+1.1.1(ii),2,An algorithm solves a problem step by step.,minor,yes,f3-1.1.1-ii-q12
+1.1.1(ii),4,"Design phase tasks: write pseudocode, draw flowchart, design the user interface.",core,yes,f3-1.1.1-ii-q06 f3-1.1-b05 f3-1.1.1-i-q05 f3-1.1-b16
+1.1.1(ii),4,Pattern recognition analyses each small problem to find patterns.,core,yes,f3-1.1.1-ii-q02 f3-1.1.3-q10 f3-1.1.1-ii-q17 f3-1.1.3-q13 f3-1.1-b13
+1.1.1(ii),4,Recognising patterns helps find a solution more efficiently.,core,yes,f3-1.1.1-ii-q11
+1.1.1(ii),4,"Area and perimeter share the same input variables, length and width.",minor,yes,f3-1.1.1-ii-q07
+1.1.1(ii),4,Abstraction leaves out less important aspects and stresses the important ones.,core,yes,f3-1.1.1-ii-q08 f3-1.1.1-ii-q02 f3-1.1.1-ii-q16 f3-1.1.3-q13 f3-1.1-b13
+1.1.1(ii),4,Formulas for the area and perimeter of a rectangular field.,minor,yes,f3-1.1-b06 f3-1.1.1-ii-q01
+1.1.1(ii),5,Generalisation uses decomposition and abstraction results to produce the algorithm.,core,yes,f3-1.1.1-ii-q09 f3-1.1.1-ii-q02 f3-1.1.3-q13 f3-1.1-b13
+1.1.1(ii),5,Algorithms are usually written as pseudocode or flowcharts.,core,yes,f3-1.1.1-ii-q09 f3-1.1.1-ii-q12
+1.1.1(ii),5,"Each flowchart symbol stands for a certain function, so the right symbol must be used.",core,yes,f3-1.1.1-ii-q10 f3-1.1.1-ii-q04 f3-1.1.1-ii-q15
+1.1.1(ii),5,"Layout of pseudocode: start, input, calculate, display, end.",core,yes,f3-1.1.1-ii-q01 f3-1.1.1-ii-q03 f3-1.1.1-ii-q05 f3-1.1.1-ii-q13 f3-1.1.1-ii-q14
+1.1.1(ii),5,"Flowchart shapes for start/end, input/output and process.",core,yes,f3-1.1.1-ii-q04 f3-1.1.1-ii-q14 f3-1.1.1-ii-q15
+1.1.1(iii),6,In coding the programmer chooses a programming language and programming software.,core,yes,f3-1.1.1-iii-q05 f3-1.1.1-i-q16 f3-1.1.1-iii-q18
+1.1.1(iii),6,The program is coded from the pseudocode and flowchart.,core,yes,f3-1.1.1-iii-q08 f3-1.1.1-i-q16 f3-1.1-b16
+1.1.1(iii),6,"Decomposition splits coding into declaration, input code, process code and output code.",core,yes,f3-1.1.1-iii-q07
+1.1.1(iii),6,"Pattern recognition in coding: input variables are alike, their values differ.",core,yes,f3-1.1.1-iii-q12
+1.1.1(iii),6,Seymour Papert first introduced computational thinking for learning.,minor,yes,f3-1.1.1-iii-q06
+1.1.1(iii),7,"Abstraction in coding stresses correct variables, input code, formulas and output code.",core,yes,f3-1.1.1-iii-q13
+1.1.1(iii),7,"Program code has three parts: input, process and output.",minor,yes,f3-1.1.1-iii-q10 f3-1.1.1-iii-q11 f3-1.1.2-q04 f3-1.1.1-iii-q17
+1.1.1(iii),7,Python reads a number with float(input()).,minor,yes,f3-1.1.1-iii-q01 f3-1.1.1-iii-q14 f3-1.1.1-iii-q15
+1.1.1(iii),7,Python uses * to multiply and brackets to add first.,minor,yes,f3-1.1.1-iii-q02 f3-1.1.1-iii-q03 f3-1.1.1-iii-q14 f3-1.1.1-iii-q19 f3-1.1.3-q15 f3-1.1-b14
+1.1.1(iii),7,Python shows text and values with print().,minor,yes,f3-1.1.1-iii-q04 f3-1.1.1-iii-q10 f3-1.1.1-iii-q16
+1.1.1(iv),7,Testing phase: test the program to find and correct errors.,core,yes,f3-1.1-b01 f3-1.1.3-q02 f3-1.1.3-q14 f3-1.1-b16
+1.1.1(iv),7,"There are three types of error: syntax, runtime and logic.",core,yes,f3-1.1-b02 f3-1.1.2-q02
+1.1.1(iv),7,Syntax errors come from wrong use of the language's syntax.,core,yes,f3-1.1.1-iv-q01 f3-1.1.1-iv-q04 f3-1.1.1-iv-q06 f3-1.1-b02
+1.1.1(iv),7,Runtime errors come from data that does not suit the instruction.,core,yes,f3-1.1.1-iv-q14 f3-1.1-b15
+1.1.1(iv),7,A runtime error stops the program suddenly and shows an error message.,core,yes,f3-1.1.1-iv-q15 f3-1.1-b15
+1.1.1(iv),7,Logic errors come from the programmer's wrong logic and give wrong output.,core,yes,f3-1.1-b02 f3-1.1-b04 f3-1.1.1-iv-q03 f3-1.1.1-iv-q07
+1.1.1(iv),7,Two more computational thinking techniques: logical reasoning and evaluation.,minor,yes,f3-1.1.1-iv-q10
+1.1.1(iv),8,Decomposition lets testing and debugging be done in stages.,core,yes,f3-1.1.2-q02
+1.1.1(iv),8,Purpose of testing: the program works well and shows correct output.,core,yes,f3-1.1.1-iv-q13
+1.1.1(iv),8,Patterns in error messages help identify the type of error.,core,yes,f3-1.1.1-iv-q08 f3-1.1.2-q02
+1.1.1(iv),8,A syntax error message contains the words invalid syntax.,core,yes,f3-1.1-b02
+1.1.1(iv),8,A runtime error message states the line where the code is wrong.,core,yes,f3-1.1.1-iv-q16 f3-1.1-b15
+1.1.1(iv),8,"With a logic error the program shows output, but the output is wrong.",core,yes,f3-1.1-b02 f3-1.1.3-q14
+1.1.1(iv),8,Guido van Rossum created Python.,minor,yes,f3-1.1.1-iv-q11
+1.1.1(iv),9,"Causes of syntax errors: misspelt keywords, missing brackets or quotes, wrong syntax, wrong indentation.",core,yes,f3-1.1.1-iv-q01 f3-1.1.1-iv-q04 f3-1.1.1-iv-q06 f3-1.1-b02 f3-1.1.1-iv-q22
+1.1.1(iv),9,"Causes of runtime errors: wrong data type, unknown variable, division by zero, operators on strings.",core,yes,f3-1.1.1-iv-q05 f3-1.1.1-iv-q02 f3-1.1-b02 f3-1.1.1-iv-q20
+1.1.1(iv),9,"Causes of logic errors: wrong calculation, wrong boolean expression, wrong operator.",core,yes,f3-1.1.1-iv-q07 f3-1.1.1-iv-q03 f3-1.1-b04 f3-1.1.1-iv-q21 f3-1.1-b12
+1.1.1(iv),9,"Abstraction in debugging stresses syntax, how to trace errors, and program logic.",core,yes,f3-1.1.1-iv-q17
+1.1.1(iv),9,Definition of debugging.,core,yes,f3-1.1.1-iv-q12
+1.1.1(iv),9,The Python interpreter runs code line by line.,core,yes,f3-1.1.1-iv-q18
+1.1.1(iv),10,Python marks a line red; the syntax error is on the line above it.,minor,yes,f3-1.1.1-iv-q19
+1.1.1(iv),10,The + sign joins two strings; joining a string with a float gives an error.,core,yes,f3-1.1.1-iv-q02 f3-1.1-b03 f3-1.1-b02 f3-1.1.1-iv-q18 f3-1.1-b17
+1.1.1(iv),10,A comma in print() separates values of different types and fixes the error.,core,yes,f3-1.1.1-iii-q04 f3-1.1-b17
+1.1.1(iv),11,Missing brackets change the order of operations and give a wrong result.,core,yes,f3-1.1.1-iv-q03 f3-1.1-b04 f3-1.1-b02 f3-1.1-b12
+1.1.1(iv),12,Generalisation builds a model (checklist) for testing and debugging.,core,yes,f3-1.1.1-iv-q09 f3-1.1.2-q02
+1.1.1(iv),12,"Manual checklist: variable names, syntax, logic and order, formulas, sample data.",core,yes,f3-1.1.2-q02
+1.1.1(iv),12,"Checklist while running: run, read message, locate and fix, repeat, check output with samples.",core,yes,f3-1.1.3-q03
+1.1.1(iv),12,The step-by-step solution can be reused for similar problems.,core,yes,f3-1.1.2-q02
+1.1.1(v),13,Documentation phase prepares internal and external documentation.,core,yes,f3-1.1.1-v-q01 f3-1.1.1-v-q03 f3-1.1.1-i-q16 f3-1.1-b16 f3-1.1-b18
+1.1.1(v),13,Internal documentation is a reference for new programmers in an organisation.,core,yes,f3-1.1.1-v-q01 f3-1.1.1-v-q07 f3-1.1-b08 f3-1.1-b18
+1.1.1(v),13,External documentation is used by the end user.,core,yes,f3-1.1.1-v-q09
+1.1.1(v),13,External documentation has two types: library document and user guide.,core,yes,f3-1.1.1-v-q06 f3-1.1.1-v-q01 f3-1.1-b08 f3-1.1.1-v-q15
+1.1.1(v),13,Internal documentation makes maintenance easier.,core,yes,f3-1.1.1-v-q07 f3-1.1.1-v-q01 f3-1.1-b08
+1.1.1(v),13,"The library document describes software, hardware, algorithm and code.",core,yes,f3-1.1.1-v-q01 f3-1.1.1-v-q02 f3-1.1.1-v-q05
+1.1.1(v),13,The user guide explains installing and running the program.,core,yes,f3-1.1.1-v-q01 f3-1.1.1-v-q05 f3-1.1.1-v-q09 f3-1.1-b08 f3-1.1.3-q16 f3-1.1-b18
+1.1.1(v),13,Decomposition decides the types and components of the documentation.,core,yes,f3-1.1.1-v-q03 f3-1.1.1-v-q15
+1.1.1(v),14,Pattern recognition in documentation: important information about building and using the program.,core,yes,f3-1.1.1-v-q03
+1.1.1(v),14,What each document must contain depends on who will use it.,core,yes,f3-1.1.1-v-q03 f3-1.1.1-v-q10 f3-1.1.1-v-q12
+1.1.1(v),14,Comments help programmers remember or understand code segments and ease maintenance.,core,yes,f3-1.1.1-v-q07 f3-1.1.1-v-q11 f3-1.1.1-v-q13
+1.1.1(v),14,"Python comments: # for one line, triple quotes for several lines.",minor,yes,f3-1.1.1-v-q04 f3-1.1.1-v-q08 f3-1.1-b07 f3-1.1.1-v-q16
+1.1.1(v),14,Generalisation produces the real documents after abstraction.,core,yes,f3-1.1.1-v-q03 f3-1.1.1-v-q14
+1.1.1(v),17,"Example user guide: download, install and open Python, then start a new file.",minor,yes,f3-1.1.3-q05 f3-1.1.1-v-q02 f3-1.1.1-v-q04
+1.1.2,18,Definition of reporting (pelaporan).,core,yes,f3-1.1.2-q06 f3-1.1.2-q16
+1.1.2,18,Purpose of the report: show clearly how computational thinking techniques are used.,core,yes,f3-1.1.2-q06 f3-1.1-b10
+1.1.2,18,Reporting teaches how to manage information systematically.,core,yes,f3-1.1.2-q11
+1.1.2,19,Phase 1 report uses decomposition: big problem and small problems.,core,yes,f3-1.1.2-q01 f3-1.1.2-q05 f3-1.1.2-q14
+1.1.2,19,Phase 2 pattern report lists similarities (same variables) and differences (formulas).,core,yes,f3-1.1.2-q08 f3-1.1.2-q13
+1.1.2,19,Phase 2 abstraction report lists needed values and formulas.,core,yes,f3-1.1.2-q12
+1.1.2,19,Phase 2 generalisation report gives the algorithm as pseudocode.,core,yes,f3-1.1.2-q01
+1.1.2,20,Phase 3 report uses three techniques; generalisation is not used.,core,yes,f3-1.1.2-q07 f3-1.1.2-q05
+1.1.2,20,Phase 3 pattern: all variables use the float data type.,core,yes,f3-1.1.1-iii-q09 f3-1.1.2-q01 f3-1.1.2-q05
+1.1.2,20,Input code shows a prompt message to the user.,core,yes,f3-1.1.2-q04 f3-1.1.2-q05 f3-1.1.1-iii-q15
+1.1.2,21,Phase 4 report: big problem is finding and fixing errors; parts are tested separately.,core,yes,f3-1.1.2-q02
+1.1.2,21,"Check variable declarations for data type, name spelling and initial value.",core,yes,f3-1.1.2-q09 f3-1.1.2-q15
+1.1.2,21,Check that output is accurate and in the required format.,core,yes,f3-1.1.2-q02 f3-1.1.2-q15
+1.1.2,21,Phase 4 generalisation produces a reusable checklist.,core,yes,f3-1.1.2-q02 f3-1.1.2-q01
+1.1.2,22,"The library document holds technical information for reference, maintenance and improvement.",core,yes,f3-1.1.2-q03 f3-1.1.1-v-q10
+1.1.2,22,"Library document contents: date, programmer, purpose, requirements, algorithm and source code.",core,yes,f3-1.1.2-q03 f3-1.1.1-v-q10 f3-1.1.1-v-q02
+1.1.2,22,"User guide contents: program name and purpose, system requirements, how to use.",core,yes,f3-1.1.2-q03 f3-1.1.1-v-q10
+1.1.3,23,Program development projects are usually done in groups.,core,yes,f3-1.1.3-q11
+1.1.3,23,A project is reported phase by phase with the techniques used.,minor,yes,f3-1.1.3-q02 f3-1.1.3-q07
+1.1.3,23,Purpose of the Hour of Code campaign by the ministry and MDEC.,minor,yes,f3-1.1.3-q08
+1.1.3,24,"The project produces a library document, a user guide and a report, typed in a word processor.",minor,yes,f3-1.1.3-q07 f3-1.1.2-q10
+2.1.1,29,Since ancient times people used cryptography to keep messages private.,minor,yes,f3-2.1.1-q13
+2.1.1,30,The word cryptography comes from Greek kriptos (hidden) and graphein (to write).,core,yes,f3-2.1.1-q06 f3-2.1.1-q02
+2.1.1,30,Definition of cryptography.,core,yes,f3-2.1.1-q11
+2.1.1,30,Main purpose of cryptography: protect information from exposure and interception.,core,yes,f3-2.1.1-q12
+2.1.1,30,Egyptian hieroglyphs are an early example of cryptography.,minor,yes,f3-2.1.1-q02
+2.1.1,30,Cryptography covers more than encryption.,minor,yes,f3-2.1.1-q10
+2.1.1,30,"Digital storage opens information to intrusion, so cryptography is needed today.",core,yes,f3-2.1.1-q07 f3-2.1.1-q05
+2.1.1,31,"Four security services: confidentiality, authentication, integrity, non-repudiation.",core,yes,f3-2.1.1-q01 f3-2.1.1-q03 f3-2.1-b02
+2.1.1,31,Confidentiality: only the receiver may know the information.,core,yes,f3-2.1.1-q01 f3-2.1.1-q03 f3-2.1.1-q04 f3-2.1-b02 f3-2.1.1-q14 f3-2.1.1-q15
+2.1.1,31,Authentication: identify the parties in a communication.,core,yes,f3-2.1.1-q01 f3-2.1.1-q03 f3-2.1.1-q04 f3-2.1-b02 f3-2.1.1-q14 f3-2.1.1-q15 f3-2.1.1-q16
+2.1.1,31,Integrity: detect any change made to the data by others.,core,yes,f3-2.1.1-q01 f3-2.1.1-q03 f3-2.1.1-q04 f3-2.1.1-q08 f3-2.1-b02 f3-2.1.1-q14 f3-2.1.1-q15
+2.1.1,31,Non-repudiation: sender and receiver cannot deny sending or receiving.,core,yes,f3-2.1.1-q01 f3-2.1.1-q03 f3-2.1.1-q09 f3-2.1-b02 f3-2.1.1-q14 f3-2.1.1-q15
+2.1.1,31,Cryptography keeps information secret and prevents impersonation or fraud.,core,yes,f3-2.1.1-q04 f3-2.1.1-q16
+2.1.2,32,A cipher is the pair of algorithms used to encrypt and decrypt.,core,yes,f3-2.1.2-q06 f3-2.1.2-q05
+2.1.2,32,Ciphertext is data in a meaningless form after encryption.,core,yes,f3-2.1.2-q02 f3-2.1.2-q03 f3-2.1.2-q05
+2.1.2,32,Only the rightful receiver can decrypt the ciphertext.,core,yes,f3-2.1.2-q02 f3-2.1.2-q10
+2.1.2,32,The key is known only to sender and receiver; without it nobody can decrypt.,core,yes,f3-2.1.2-q10
+2.1.2,32,Classical ciphers are old ciphers used on written text.,core,yes,f3-2.1.2-q11 f3-2.1.2-q15
+2.1.2,32,Computers made complex ciphers that can encrypt any form of data.,core,yes,f3-2.1.2-q12
+2.1.2,32,Symmetric key ciphers use one same key for both processes.,core,yes,f3-2.1.2-q01 f3-2.1-b08 f3-2.1.4-q15 f3-2.1-b14
+2.1.2,32,All classical ciphers are symmetric key ciphers.,core,yes,f3-2.1.2-q01 f3-2.1.2-q08 f3-2.1.4-q15 f3-2.1-b14
+2.1.2,32,"A symmetric key may be a number, letters, a word or a symbol.",core,yes,f3-2.1.2-q05
+2.1.2,32,The symmetric key must be kept secret.,core,yes,f3-2.1.2-q01 f3-2.1.5-q10 f3-2.1.2-q13 f3-2.1-b14
+2.1.2,32,Sender and receiver may create a new secret key.,core,yes,f3-2.1.2-q13
+2.1.2,32,"Asymmetric key ciphers use two keys, public and private.",core,yes,f3-2.1.2-q01 f3-2.1-b08 f3-2.1.2-q15
+2.1.2,32,"Asymmetric ciphers are modern, complex and use mathematics.",core,yes,f3-2.1.2-q01 f3-2.1.2-q15
+2.1.2,32,Anyone may use the public key to encrypt.,core,yes,f3-2.1.2-q04 f3-2.1.2-q01 f3-2.1-b08
+2.1.2,32,The private key is kept secret by the receiver and used to decrypt.,core,yes,f3-2.1.2-q04 f3-2.1.2-q09 f3-2.1-b08
+2.1.2,33,Definition of encryption.,core,yes,f3-2.1.2-q02 f3-2.1.2-q07 f3-2.1.2-q16
+2.1.2,33,Encryption uses an algorithm and an encryption key.,core,yes,f3-2.1.2-q07
+2.1.2,33,"Steps of encryption: plaintext, key and algorithm, ciphertext.",core,yes,f3-2.1.2-q07
+2.1.2,33,Definition of decryption.,core,yes,f3-2.1.2-q02 f3-2.1.2-q16 f3-2.1.6-q17
+2.1.2,33,"Steps of decryption: ciphertext, key and decryption algorithm, plaintext.",core,yes,f3-2.1.2-q14
+2.1.3(i),34,Julius Caesar's cipher used the third letter from the original.,minor,yes,f3-2.1.1-q05
+2.1.3(i),34,Morse code sent messages by telegraph in wartime.,minor,yes,f3-2.1.1-q05
+2.1.3(i),34,Enigma was a complex cipher machine used in World War II.,minor,yes,f3-2.1.1-q02
+2.1.3(i),34,Reverse cipher is the easiest method and works by reversing.,core,yes,f3-2.1-b01 f3-2.1.3-i-q01
+2.1.3(i),34,"Reverse cipher has three types: by alphabet, by word, by whole message.",core,yes,f3-2.1.3-i-q09 f3-2.1-b01 f3-2.1.3-i-q18
+2.1.3(i),35,"Reversal by alphabet swaps A with Z, B with Y and so on.",core,yes,f3-2.1.3-i-q04 f3-2.1.3-i-q05 f3-2.1.3-i-q08 f3-2.1.3-i-q11 f3-2.1-b11 f3-2.1.3-i-q13 f3-2.1.3-i-q14 f3-2.1.3-i-q17 f3-2.1-b16
+2.1.3(i),35,Reversal by word reverses the letters inside each word.,core,yes,f3-2.1.3-i-q01 f3-2.1.3-i-q02 f3-2.1.3-i-q07 f3-2.1.6-q05 f3-2.1.3-i-q15 f3-2.1.3-i-q19 f3-2.1.3-i-q20 f3-2.1-b16
+2.1.3(i),35,Reversal of the whole message starts from the last letter.,core,yes,f3-2.1.3-i-q03 f3-2.1.3-i-q06 f3-2.1.3-i-q12 f3-2.1-b03 f3-2.1.3-i-q16 f3-2.1.3-i-q18
+2.1.3(i),46,Reverse cipher needs no key.,core,yes,f3-2.1.3-i-q10 f3-2.1.4-q01 f3-2.1-b01
+2.1.3(ii),36,Substitution cipher replaces a unit of plaintext with another unit.,core,yes,f3-2.1.3-ii-q09 f3-2.1.6-q08 f3-2.1-b13
+2.1.3(ii),36,"One unit may be a letter, a pair of letters or a group of letters.",core,yes,f3-2.1.3-ii-q13
+2.1.3(ii),36,Caesar Cipher and Pigpen Cipher are the two substitution examples.,core,yes,f3-2.1.4-q05
+2.1.3(ii),36,Monoalphabetic substitution is the simplest type; each letter gets one fixed replacement.,core,yes,f3-2.1.3-ii-q09
+2.1.3(ii),36,"Caesar Cipher is one of the earliest ciphers, also called shift cipher.",core,yes,f3-2.1.3-ii-q08 f3-2.1.2-q15
+2.1.3(ii),36,Caesar Cipher encrypts by shifting letters in the alphabet.,core,yes,f3-2.1.3-ii-q01 f3-2.1.3-ii-q03 f3-2.1-b01 f3-2.1.3-ii-q16 f3-2.1.3-ii-q20 f3-2.1-b16
+2.1.3(ii),36,The number of shifts is the key K.,core,yes,f3-2.1-b01 f3-2.1.3-ii-q18
+2.1.3(ii),36,"K = 5 shifts the alphabet five places right, so A becomes V.",core,yes,f3-2.1.3-ii-q01 f3-2.1.3-ii-q18 f3-2.1.3-ii-q20
+2.1.3(ii),36,Julius Caesar used a wheel device with 26 letters.,minor,yes,f3-2.1.3-ii-q14
+2.1.3(ii),37,Caesar decryption replaces cipher letters using the shifted table.,core,yes,f3-2.1.3-ii-q02 f3-2.1.3-ii-q04 f3-2.1-b04 f3-2.1.3-ii-q17 f3-2.1-b12 f3-2.1-b17
+2.1.3(ii),37,Pigpen Cipher is a geometric substitution that replaces letters with graphic symbols.,core,yes,f3-2.1.3-ii-q11 f3-2.1-b01
+2.1.3(ii),37,The border lines that form the symbols are the Pigpen key.,core,yes,f3-2.1.3-ii-q10 f3-2.1.4-q12 f3-2.1.3-ii-q19
+2.1.3(ii),38,Which Pigpen symbol stands for each letter A to Z.,core,yes,f3-2.1.3-ii-q06 f3-2.1.3-ii-q07 f3-2.1.3-ii-q12 f3-2.1.3-ii-q19
+2.1.3(ii),38,Thomas Hunter II made a Pigpen variation with the digits 0 to 9.,minor,yes,f3-2.1.3-ii-q15
+2.1.3(iii),39,Transposition moves letters; the letters themselves stay the same.,core,yes,f3-2.1.3-iii-q09 f3-2.1.4-q02 f3-2.1.3-iii-q21 f3-2.1-b13
+2.1.3(iii),39,The change of position is called scrambling (pemutaran or pencampuran).,core,yes,f3-2.1.3-iii-q13
+2.1.3(iii),39,Transposition ciphers need a key.,core,yes,f3-2.1.4-q01
+2.1.3(iii),39,Two transposition types: Columnar Transposition and Rail Fence Cipher.,core,yes,f3-2.1.4-q05
+2.1.3(iii),39,Columnar Transposition writes the message across a table with fixed columns.,core,yes,f3-2.1-b01 f3-2.1-b07
+2.1.3(iii),39,The number of letters in the key word sets the number of columns.,core,yes,f3-2.1.3-iii-q14 f3-2.1.3-iii-q15 f3-2.1-b18
+2.1.3(iii),40,Columns are numbered by the alphabetical order of the key letters.,core,yes,f3-2.1.3-iii-q01 f3-2.1.3-iii-q07 f3-2.1-b07 f3-2.1.3-iii-q20
+2.1.3(iii),40,"Rows = letters in the text divided by letters in the key, rounded up.",core,yes,f3-2.1.3-iii-q02 f3-2.1-b06 f3-2.1-b07 f3-2.1-b18
+2.1.3(iii),40,Empty cells are filled with any letters.,core,yes,f3-2.1.3-iii-q12 f3-2.1-b07 f3-2.1-b18
+2.1.3(iii),41,"Ciphertext is read down the columns, starting from column 1.",core,yes,f3-2.1.3-iii-q03 f3-2.1-b07 f3-2.1.3-iii-q17
+2.1.3(iii),42,"Columnar decryption fills the columns by number, then reads across.",core,yes,f3-2.1.3-iii-q10 f3-2.1.3-iii-q18
+2.1.3(iii),43,"To decrypt, the receiver counts the key's letters to get the number of columns.",core,yes,f3-2.1.3-iii-q15
+2.1.3(iii),43,Rail Fence Cipher is also called zig-zag cipher.,core,yes,f3-2.1.3-iii-q08
+2.1.3(iii),43,Letters are written row by row in a zig-zag pattern like a fence.,core,yes,f3-2.1.3-iii-q04 f3-2.1.3-iii-q05 f3-2.1-b01 f3-2.1-b05 f3-2.1.3-iii-q19
+2.1.3(iii),43,The Rail Fence key is the number of rows.,core,yes,f3-2.1.3-iii-q11 f3-2.1-b01 f3-2.1.3-iii-q16 f3-2.1.3-iii-q19 f3-2.1.4-q13
+2.1.3(iii),43,Rail Fence ciphertext is read across from the first row.,core,yes,f3-2.1.3-iii-q04 f3-2.1.3-iii-q05 f3-2.1-b05 f3-2.1.3-iii-q19 f3-2.1-b16
+2.1.3(iii),43,Spaces are ignored in the Rail Fence Cipher.,minor,yes,f3-2.1-b10 f3-2.1.3-iii-q05
+2.1.3(iii),43,"For Rail Fence decryption, columns equal the number of letters in the ciphertext.",core,yes,f3-2.1.3-iii-q16
+2.1.3(iii),44,"Rail Fence decryption: mark the zig-zag cells, fill rows, read the zig-zag.",core,yes,f3-2.1.3-iii-q06 f3-2.1-b15
+2.1.4,45,The sender must weigh a cipher's strengths and weaknesses first.,core,yes,f3-2.1.4-q06 f3-2.1.5-q14
+2.1.4,45,Why compare: the message is safe and the receiver can still decrypt it.,core,yes,f3-2.1.4-q06
+2.1.4,47,Reverse cipher strength: easy to use.,core,yes,f3-2.1.4-q11
+2.1.4,47,Reverse cipher weaknesses: no key and easily reversed.,core,yes,f3-2.1.4-q07 f3-2.1.5-q04 f3-2.1.4-q18
+2.1.4,47,Caesar Cipher strengths: uses a key and replaces letters with others.,core,yes,f3-2.1.4-q01 f3-2.1.4-q14 f3-2.1.4-q15
+2.1.4,47,Caesar Cipher weakness: the key can be guessed by trial and error.,core,yes,f3-2.1.4-q03 f3-2.1.4-q09 f3-2.1-b09 f3-2.1.4-q17
+2.1.4,47,Pigpen Cipher strengths: uses a key and replaces letters with symbols.,core,yes,f3-2.1.4-q12
+2.1.4,47,Pigpen Cipher weakness: easy to decrypt once the symbols are known.,core,yes,f3-2.1.4-q03 f3-2.1.5-q09 f3-2.1.4-q16
+2.1.4,47,Rail Fence strengths: uses a key and the row count is hard to guess.,core,yes,f3-2.1.4-q10 f3-2.1.4-q13
+2.1.4,47,Weakness of both transposition ciphers: the ciphertext keeps the plaintext letters.,core,yes,f3-2.1.4-q02 f3-2.1.4-q13 f3-2.1.4-q20
+2.1.4,47,Columnar strengths: uses a key and column numbers are hard to guess.,core,yes,f3-2.1.4-q04 f3-2.1.4-q08 f3-2.1.4-q15 f3-2.1.4-q19
+2.1.5,48,The cipher is chosen by the situation and the message's secrecy level.,core,yes,f3-2.1.5-q08 f3-2.1.5-q05 f3-2.1.5-q14 f3-2.1.5-q16
+2.1.5,48,"Low secrecy: Reverse cipher or Pigpen Cipher, as both are easy.",core,yes,f3-2.1.5-q01 f3-2.1.5-q05 f3-2.1.5-q11 f3-2.1.5-q13
+2.1.5,48,"Medium and high secrecy: Caesar, Rail Fence or Columnar, as they need a key.",core,yes,f3-2.1.5-q01 f3-2.1.5-q12 f3-2.1.5-q13
+2.1.5,49,"Low secrecy example: study times between classmates, done quickly without a key.",minor,yes,f3-2.1.5-q06 f3-2.1.5-q02 f3-2.1.5-q03 f3-2.1.5-q11
+2.1.5,49,"Medium secrecy example: file name of the prefect list, Caesar or Rail Fence.",minor,yes,f3-2.1.5-q02 f3-2.1.5-q12
+2.1.5,50,High secrecy example: a bank's quarterly income status.,minor,yes,f3-2.1.5-q02 f3-2.1.5-q07
+2.1.5,50,Columnar Transposition suits high secrecy because it is complicated to decrypt.,core,yes,f3-2.1.5-q07 f3-2.1.5-q03 f3-2.1.4-q08 f3-2.1.5-q13 f3-2.1.5-q15
+2.1.5,50,Ciphers with a key are safer and harder to break into.,core,yes,f3-2.1.5-q04 f3-2.1.5-q15
+2.1.6,51,"Information at risk: e-mail passwords, card PINs, personal data, company secrets.",core,yes,f3-2.1.6-q12
+2.1.6,51,Ciphers protect important information from being hacked.,core,yes,f3-2.1.6-q13
+2.1.6,51,A complex cipher makes intrusion harder.,core,yes,f3-2.1.6-q09 f3-2.1.6-q13
+2.1.6,51,Ciphers are only one of the cyber security methods.,core,yes,f3-2.1.6-q14
+2.1.6,51,Anyone can create a unique cipher for their own use.,core,yes,f3-2.1.6-q03 f3-2.1.6-q04 f3-2.1.6-q05
+2.1.6,51,Two things to consider for a new cipher: strengths and weaknesses.,core,yes,f3-2.1.6-q07
+2.1.6,51,"If the secret (key) of a cipher leaks, the message is easy to decrypt.",core,yes,f3-2.1.5-q10 f3-2.1.6-q18
+2.1.6,51,Safri's new cipher is a substitution cipher.,minor,yes,f3-2.1.6-q08
+2.1.6,52,The base table starts at the chosen key k and wraps round to 1.,minor,yes,f3-2.1.6-q01 f3-2.1.6-q10 f3-2.1.6-q16
+2.1.6,53,"Symbol 1 is turned 0, 90, 180 and 270 degrees inside symbol 2.",minor,yes,f3-2.1.6-q10
+2.1.6,53,Y and Z get special symbols after A to X are filled.,minor,yes,f3-2.1.6-q02
+2.1.6,54,The names are encrypted with the finished table and shared with the adviser.,minor,yes,f3-2.1.6-q10
+3.1.1,62,An algorithm is a series of clear steps that must be carried out to produce the wanted output.,core,yes,f3-3.1.1-q11
+3.1.1,62,Programmers build a program by following an algorithm developed first.,minor,no,
+3.1.1,62,Developing algorithms is a generalisation (pengitlakan) technique.,core,yes,f3-3.1.1-q12
+3.1.1,62,"Four benefits of studying algorithms: how computers process steps, writing them tidily, efficiently, and improving them.",core,yes,f3-3.1.1-q13
+3.1.1,62,Search and sort can only happen when there is a list or a database.,minor,yes,f3-3.1.1-q17
+3.1.1,62,Search is the process of getting a certain item contained in a list.,core,yes,f3-3.1.1-q03
+3.1.1,62,Search matters because it helps people get wanted information faster.,minor,no,
+3.1.1,62,The two types of search are linear search and binary search.,core,yes,f3-3.1.7-q06
+3.1.1,63,Linear search starts at the first item and checks the items one after another.,core,yes,f3-3.1.1-q01 f3-3.1.2-i-q02 f3-3.1-b01 f3-3.1.1-q16 f3-3.1.7-q13
+3.1.1,63,"If the item is not found after the whole list is checked, linear search ends without a result.",core,yes,f3-3.1.2-i-q02 f3-3.1.2-i-q07 f3-3.1-b11
+3.1.1,64,Linear search can go through the whole list and note every item that meets a condition.,minor,yes,f3-3.1.6-q03 f3-3.1.6-q04 f3-3.1.2-i-q15 f3-3.1-b18
+3.1.1,65,Linear search does not need a sorted list.,core,yes,f3-3.1.1-q01 f3-3.1.5-q10 f3-3.1-b08 f3-3.1.4-i-q18 f3-3.1.6-q11 f3-3.1-b18
+3.1.1,65,"Linear search is not very efficient: it checks every item, which takes long for long lists.",core,yes,f3-3.1.1-q14
+3.1.1,65,"If the item is last or absent, linear search still runs to the last item.",core,yes,f3-3.1.2-i-q10
+3.1.1,65,Binary search is a search technique that involves a two-way decision (dwipilihan).,core,yes,f3-3.1.1-q01
+3.1.1,65,The list must be in ascending order before a binary search.,core,yes,f3-3.1.1-q01 f3-3.1.2-ii-q08 f3-3.1.6-q10 f3-3.1-b08 f3-3.1-b16
+3.1.1,65,"If the wanted item is smaller, ignore the middle item and everything to its right.",core,yes,f3-3.1.1-q05 f3-3.1.1-q16
+3.1.1,65,"If the wanted item is larger, ignore the middle item and everything to its left.",core,yes,f3-3.1.1-q05 f3-3.1.1-q16
+3.1.1,65,Binary search repeats on the remaining list until the item is found or nothing is left.,core,yes,f3-3.1.2-ii-q06 f3-3.1.2-ii-q11 f3-3.1-b10
+3.1.1,65,Binary search is more efficient and saves time because it need not check every item.,core,yes,f3-3.1.1-q01 f3-3.1.2-ii-q11
+3.1.1,65,Binary search suits lists with many items.,core,yes,f3-3.1.1-q01 f3-3.1.1-q04 f3-3.1.7-q03 f3-3.1.7-q07
+3.1.1,66,An index is what fixes the position of each item in a list.,minor,yes,f3-3.1.1-q18
+3.1.1,66,The index of a list starts at 0.,core,yes,f3-3.1.1-q06 f3-3.1.4-i-q06 f3-3.1.4-i-q07 f3-3.1.1-q18
+3.1.1,66,The middle item is found with (smallest index + largest index) divided by 2.,core,yes,f3-3.1.1-q07 f3-3.1.2-ii-q02 f3-3.1.2-ii-q04
+3.1.1,66,A middle point with a decimal is read as the lower whole-number index.,minor,yes,f3-3.1.1-q07 f3-3.1.2-ii-q04 f3-3.1-b02 f3-3.1.2-ii-q16 f3-3.1.2-ii-q17
+3.1.1,67,Looking up a name in a phone book by opening the middle page is a binary search.,minor,yes,f3-3.1.1-q03
+3.1.1,69,Sort is the process of arranging items in a linear list in a certain order.,core,yes,f3-3.1.1-q03
+3.1.1,69,Sort matters because it helps get information quickly and accurately.,minor,no,
+3.1.1,69,"Daily examples of sort: letters by state, names by alphabet, pupils by sports house.",minor,yes,f3-3.1.1-q03
+3.1.1,69,The two types of sort are bubble sort and bucket sort.,core,yes,f3-3.1.7-q06
+3.1.1,69,"Bubble sort compares neighbouring items, starting with the first two, and swaps them when needed.",core,yes,f3-3.1.1-q02 f3-3.1.3-i-q03 f3-3.1-b01 f3-3.1.1-q16 f3-3.1.3-i-q15 f3-3.1.3-i-q16 f3-3.1-b14
+3.1.1,69,"For ascending order, swap when the first item is larger than the second.",core,yes,f3-3.1.3-i-q04 f3-3.1.3-i-q07 f3-3.1-b05 f3-3.1.3-i-q15 f3-3.1-b14
+3.1.1,69,"For descending order, swap when the first item is smaller than the second.",core,yes,f3-3.1.1-q08 f3-3.1.3-i-q07 f3-3.1.3-i-q16 f3-3.1.4-ii-q12 f3-3.1.4-ii-q18
+3.1.1,70,"One pass may not finish the sort, so the comparing is repeated until everything is in order.",core,yes,f3-3.1.3-i-q03 f3-3.1.3-i-q15
+3.1.1,71,"Bucket sort separates items into buckets, sorts each bucket, then puts the items back in the list.",core,yes,f3-3.1.1-q02 f3-3.1.3-ii-q01 f3-3.1-b01 f3-3.1.1-q16 f3-3.1.7-q14
+3.1.1,71,The number of buckets depends on the programmer and on the number of items.,core,yes,f3-3.1.1-q15
+3.1.1,71,"Each bucket is given a suitable range, and items go into the bucket that covers them.",core,yes,f3-3.1.3-ii-q03 f3-3.1.3-ii-q04 f3-3.1.3-ii-q12 f3-3.1.3-ii-q13
+3.1.1,71,Items inside each bucket can be sorted with bubble sort.,minor,yes,f3-3.1.3-ii-q04 f3-3.1.7-q02 f3-3.1-b09 f3-3.1.7-q14
+3.1.1,72,Search and sort are alike: both need a list and an algorithm.,core,yes,f3-3.1.1-q09
+3.1.1,72,Linear search and bubble sort suit lists with few items.,core,yes,f3-3.1.1-q01 f3-3.1.1-q02 f3-3.1.1-q04 f3-3.1.6-q07 f3-3.1.7-q03 f3-3.1.7-q15 f3-3.1-b16
+3.1.1,72,Binary search and bucket sort suit lists with many items.,core,yes,f3-3.1.1-q02 f3-3.1.1-q04 f3-3.1.1-q10 f3-3.1.6-q05 f3-3.1-b08 f3-3.1.6-q15 f3-3.1.7-q15 f3-3.1-b16
+3.1.1,72,"They differ: search finds a certain item, sort arranges items in ascending or descending order.",core,yes,f3-3.1.1-q03 f3-3.1.5-q05 f3-3.1.5-q14 f3-3.1.5-q16
+3.1.2(i),73,An algorithm is an ordered set of steps done to reach a wanted result.,core,yes,f3-3.1.2-i-q12 f3-3.1-b12
+3.1.2(i),73,Algorithms exist in daily activities such as cooking and washing clothes.,minor,yes,f3-3.1.2-i-q12
+3.1.2(i),73,"If the steps of an algorithm are not followed correctly, the output may not be what was wanted.",core,yes,f3-3.1.2-i-q13
+3.1.2(i),73,Pseudocode represents an algorithm in language people can understand.,core,yes,f3-3.1.2-i-q11 f3-3.1-b12
+3.1.2(i),73,A flowchart represents an algorithm in graphic form.,core,yes,f3-3.1.2-i-q11 f3-3.1-b12
+3.1.2(i),73,Pseudocode and flowcharts are built first so steps are clear and errors are easier to find.,core,yes,f3-3.1.2-i-q14
+3.1.2(i),73,The five steps of the linear search algorithm (Rajah 3.2) in order.,core,yes,f3-3.1.2-i-q02
+3.1.2(i),73,Linear search ends when the item is found or when all items have been checked.,core,yes,f3-3.1.2-i-q02 f3-3.1.5-q02
+3.1.2(i),74,"Variables: L is the list, T the search value, i the position, n the number of items.",core,yes,f3-3.1.2-i-q06 f3-3.1.4-i-q14 f3-3.1-b13
+3.1.2(i),74,"L, T, i and n come from List, Target, index and number.",minor,yes,f3-3.1.2-i-q06
+3.1.2(i),74,The pseudocode of linear search (Rajah 3.3) in the right order.,core,yes,f3-3.1.2-i-q01 f3-3.1.2-i-q05 f3-3.1.2-i-q15
+3.1.2(i),74,Almost all programming languages supply search and sort in their libraries.,minor,yes,f3-3.1.2-i-q18
+3.1.2(i),75,i = i + 1 is the linear feature: the index goes up by 1 each time.,minor,yes,f3-3.1.2-i-q09 f3-3.1.5-q02
+3.1.2(i),76,"While i < n is true, the search goes on with each item.",core,yes,f3-3.1.2-i-q03 f3-3.1.2-i-q08 f3-3.1.4-i-q06 f3-3.1-b07
+3.1.2(i),76,"i starts at 0, the position of the first item.",core,yes,f3-3.1.4-i-q07 f3-3.1.2-i-q16 f3-3.1.2-i-q17 f3-3.1-b15
+3.1.2(i),76,"When Li equals T, display 'Item ada dalam senarai' and stop.",core,yes,f3-3.1.2-i-q04 f3-3.1.2-i-q01 f3-3.1.2-i-q16 f3-3.1.4-i-q14 f3-3.1.5-q13
+3.1.2(i),76,"When Li is not T, i = i + 1 moves to the next item.",core,yes,f3-3.1.2-i-q09 f3-3.1.2-i-q04 f3-3.1.2-i-q05 f3-3.1.2-i-q16 f3-3.1.2-i-q17
+3.1.2(i),76,"When i >= n, all items are checked, so display 'Item tiada dalam senarai'.",core,yes,f3-3.1.2-i-q03 f3-3.1.2-i-q07 f3-3.1-b11 f3-3.1.2-i-q17 f3-3.1.4-i-q16
+3.1.2(ii),77,"Daily uses of binary search: phone book, dictionary, patient cards, student files.",core,yes,f3-3.1.2-ii-q10
+3.1.2(ii),77,Step 1 of binary search is to make sure the list is already sorted ascending.,core,yes,f3-3.1.2-ii-q08 f3-3.1.6-q02 f3-3.1.7-q07 f3-3.1.2-ii-q20 f3-3.1.6-q12 f3-3.1.6-q13 f3-3.1.6-q15
+3.1.2(ii),77,"If the search item equals the middle item, the search stops.",core,yes,f3-3.1.2-ii-q12 f3-3.1.2-ii-q06 f3-3.1.2-ii-q19
+3.1.2(ii),77,"If the search item is less, ignore the middle item and those after it.",core,yes,f3-3.1.1-q05 f3-3.1.2-ii-q03 f3-3.1.5-q04 f3-3.1.2-ii-q18 f3-3.1.6-q12
+3.1.2(ii),77,"If the search item is more, ignore the middle item and those before it.",core,yes,f3-3.1.1-q05 f3-3.1.2-ii-q05 f3-3.1.5-q04 f3-3.1.7-q13
+3.1.2(ii),77,Repeat looking at the middle of the remaining list until found or finished.,core,yes,f3-3.1.2-ii-q06 f3-3.1.6-q02 f3-3.1-b02 f3-3.1-b10
+3.1.2(ii),78,"j is the last index, n - 1, because the index starts at 0.",core,yes,f3-3.1.2-ii-q01 f3-3.1.2-ii-q17
+3.1.2(ii),78,"Variables: m is the middle position, b the search value, i the position in the list.",core,yes,f3-3.1.2-ii-q13
+3.1.2(ii),78,"Indentation matters in pseudocode, above all when many control structures are used.",minor,yes,f3-3.1.2-ii-q15
+3.1.2(ii),78,Binary search pseudocode uses a while loop that runs while i < j.,core,yes,f3-3.1.2-ii-q14
+3.1.2(ii),78,"Inside the loop, the second Jika sits inside the first one's Jika tidak (nested selection).",core,yes,f3-3.1.2-ii-q09
+3.1.2(ii),80,The middle index is m = (i + j)/2.,core,yes,f3-3.1.2-ii-q02 f3-3.1.2-ii-q04 f3-3.1.5-q02 f3-3.1.5-q08 f3-3.1-b01 f3-3.1-b02 f3-3.1-b10 f3-3.1.2-ii-q16 f3-3.1.2-ii-q17 f3-3.1.2-ii-q19 f3-3.1.4-i-q17 f3-3.1-b17
+3.1.2(ii),80,"If b < Lm, the last position becomes j = m - 1.",core,yes,f3-3.1.2-ii-q03 f3-3.1.2-ii-q07 f3-3.1.4-i-q05 f3-3.1.5-q13 f3-3.1-b17
+3.1.2(ii),80,"If b > Lm, the first position becomes i = m + 1.",core,yes,f3-3.1.2-ii-q05 f3-3.1-b04 f3-3.1.2-ii-q16 f3-3.1-b17
+3.1.2(ii),80,"If b equals Lm, display 'Item ada dalam senarai' and stop.",core,yes,f3-3.1.2-ii-q12 f3-3.1-b02 f3-3.1-b17
+3.1.3(i),81,"In computing, sort means arranging data such as names, numbers, records and files in a certain order.",core,yes,f3-3.1.3-i-q11
+3.1.3(i),81,Sorted data makes searching and merging more efficient and processing easier.,core,yes,f3-3.1.6-q05
+3.1.3(i),81,"Once data is sorted, repeated data is easier to find, remove or merge.",core,yes,f3-3.1.3-i-q12
+3.1.3(i),81,"Uses of bubble sort: listing marks, grouping runners by age.",minor,no,
+3.1.3(i),82,Bubble sort is named after light bubbles that float to the surface of water.,minor,yes,f3-3.1.3-i-q18
+3.1.3(i),82,The steps of the bubble sort algorithm (Rajah 3.9) in order.,core,yes,f3-3.1.3-i-q03
+3.1.3(i),82,"Bubble sort needs two loops: one to compare neighbours, one to repeat until all is sorted.",core,yes,f3-3.1.3-i-q09 f3-3.1.5-q09 f3-3.1-b08
+3.1.3(i),83,The for structure repeats a statement a fixed number of times.,minor,yes,f3-3.1.3-i-q17
+3.1.3(i),83,"Variables: i is the number of iterations, j the position of the item in list L.",core,yes,f3-3.1.3-i-q13
+3.1.3(i),83,temp holds data for a while during a swap.,core,yes,f3-3.1.3-i-q05 f3-3.1.3-i-q06 f3-3.1.5-q03 f3-3.1-b13
+3.1.3(i),83,The swap has three steps in a fixed order using temp.,core,yes,f3-3.1.3-i-q01 f3-3.1.3-i-q05 f3-3.1.4-ii-q03 f3-3.1.5-q09 f3-3.1-b03 f3-3.1.4-ii-q14
+3.1.3(i),83,The pseudocode of bubble sort (Rajah 3.10) in the right order.,core,yes,f3-3.1.3-i-q02 f3-3.1.4-ii-q13
+3.1.3(i),83,j goes up by 1 after each comparison so the inner loop moves on and ends.,core,yes,f3-3.1.4-ii-q04 f3-3.1.3-i-q02
+3.1.3(i),85,The outer for loop (i < n - 1) sets how many passes happen.,core,yes,f3-3.1.3-i-q10 f3-3.1.4-ii-q13
+3.1.3(i),85,"j is set back to 0, the first item, at the start of every pass.",core,yes,f3-3.1.4-ii-q06
+3.1.3(i),85,"The inner for loop makes sure each neighbouring pair is compared, from L0 and L1 on.",core,yes,f3-3.1.3-i-q04 f3-3.1.4-ii-q10
+3.1.3(i),85,The two items swap only if Lj is larger than Lj+1.,core,yes,f3-3.1.3-i-q08 f3-3.1.3-i-q07 f3-3.1.5-q13 f3-3.1-b14
+3.1.3(i),85,temp is needed so that the two items do not end up with the same value.,core,yes,f3-3.1.4-ii-q03 f3-3.1-b03 f3-3.1.4-ii-q14
+3.1.3(i),85,"When no more swaps happen, the sorted list is displayed.",core,yes,f3-3.1.3-i-q14
+3.1.3(ii),86,Bucket sort arranges the items of a list by category.,core,yes,f3-3.1.4-ii-q09 f3-3.1.7-q04 f3-3.1.7-q05 f3-3.1.7-q10 f3-3.1-b09
+3.1.3(ii),86,The five steps of the bucket sort algorithm (Rajah 3.12) in order.,core,yes,f3-3.1.3-ii-q01 f3-3.1.3-ii-q03 f3-3.1.3-ii-q04 f3-3.1.3-ii-q13
+3.1.3(ii),86,Set a range for each bucket so items can be placed by range.,core,yes,f3-3.1.3-ii-q01 f3-3.1.3-ii-q03 f3-3.1.5-q04 f3-3.1-b01 f3-3.1.3-ii-q12
+3.1.3(ii),86,Bucket sort is very useful for sorting a very large list.,minor,yes,f3-3.1.1-q02 f3-3.1.6-q05 f3-3.1-b08
+3.1.3(ii),86,Bucket sort must be used with another sort to order the items in each bucket.,minor,yes,f3-3.1.3-ii-q09 f3-3.1-b16
+3.1.3(ii),86,"Items are sorted twice: first by bucket range, then inside each bucket.",core,yes,f3-3.1.3-ii-q08 f3-3.1.4-ii-q07 f3-3.1.5-q03 f3-3.1.3-ii-q17
+3.1.3(ii),87,"Variables: nB is the number of buckets, j the position of the bucket, i the position of the item.",core,yes,f3-3.1.3-ii-q11 f3-3.1-b13
+3.1.3(ii),87,The pseudocode of bucket sort (Rajah 3.13) in the right order.,core,yes,f3-3.1.3-ii-q02
+3.1.3(ii),87,"Number of buckets: the square root of n, rounded up (had atas); 20 items need 5.",minor,yes,f3-3.1.3-ii-q06 f3-3.1.3-ii-q07 f3-3.1-b01 f3-3.1-b06 f3-3.1.3-ii-q14
+3.1.3(ii),89,senaraiBaharu[ ] is the new list that holds the sorted items.,core,yes,f3-3.1.4-ii-q02 f3-3.1.3-ii-q15
+3.1.3(ii),89,The first loop (i < n) puts the items into the buckets.,core,yes,f3-3.1.3-ii-q02 f3-3.1.4-ii-q15
+3.1.3(ii),89,The second loop (j < nB) checks each bucket to see if it is empty.,core,yes,f3-3.1.3-ii-q05 f3-3.1.3-ii-q16 f3-3.1.4-ii-q16
+3.1.3(ii),89,"If a bucket is not empty, its items are sorted.",core,yes,f3-3.1.3-ii-q05 f3-3.1.4-ii-q05 f3-3.1.4-ii-q07 f3-3.1.3-ii-q16
+3.1.3(ii),89,"If a bucket is empty, move on to the next bucket.",core,yes,f3-3.1.3-ii-q10 f3-3.1.4-ii-q11 f3-3.1.3-ii-q16
+3.1.3(ii),89,"After the last bucket, the items are joined into senaraiBaharu[ ] and displayed.",core,yes,f3-3.1.3-ii-q01 f3-3.1.3-ii-q05 f3-3.1.4-ii-q02 f3-3.1.3-ii-q15 f3-3.1.4-ii-q17
+3.1.4(i),90,Errors in pseudocode or a flowchart stop the program from giving the wanted output.,core,yes,f3-3.1.4-i-q12
+3.1.4(i),90,"Pseudocode and flowcharts must be checked before the program is tested, so errors can be found and fixed.",core,yes,f3-3.1.4-i-q13
+3.1.4(i),90,Two checking techniques: desk checking and stepping through.,core,yes,f3-3.1.4-i-q08
+3.1.4(i),92,Search error 1: the search value T must be entered before the search starts.,core,yes,f3-3.1.4-i-q03 f3-3.1.4-i-q18
+3.1.4(i),92,"Search error 2: display T, the search value, and not n.",core,yes,f3-3.1.4-i-q02 f3-3.1.4-i-q18
+3.1.4(i),92,Search error 3: i must go up by 1 so the next item is checked.,core,yes,f3-3.1.4-i-q01 f3-3.1.4-i-q15 f3-3.1.4-i-q18
+3.1.4(ii),95,Comparing the output obtained with the wanted output shows that a sort has an error.,core,yes,f3-3.1.4-ii-q01 f3-3.1.4-ii-q08
+3.1.4(ii),97,The wrong swap condition Lj < Lj+1 must become Lj > Lj+1 for ascending order.,core,yes,f3-3.1.4-ii-q01 f3-3.1.4-ii-q08 f3-3.1.4-ii-q18
+3.1.5,101,"Pattern recognition is a technique to identify the features, structure, input and output of a problem.",core,yes,f3-3.1.5-q11 f3-3.1-b12
+3.1.5,101,"Understanding the pattern of a problem helps the programmer build an efficient, effective algorithm.",core,yes,f3-3.1.5-q12
+3.1.5,101,"If patterns match, an existing solution can be reused or used as a base for a better one.",core,yes,f3-3.1.5-q06 f3-3.1.5-q15
+3.1.5,101,Pattern recognition compares similar problems to find what is the same and what is different.,core,yes,f3-3.1.5-q02 f3-3.1.5-q03
+3.1.5,101,An algorithm can be recognised as search or sort from the pattern of its steps.,core,yes,f3-3.1.5-q04 f3-3.1.5-q08 f3-3.1.5-q09 f3-3.1.5-q13 f3-3.1.5-q14 f3-3.1.5-q16
+3.1.5,101,Search and sort algorithms both use a list and a loop.,core,yes,f3-3.1.5-q01 f3-3.1.5-q07
+3.1.5,101,Only search compares the search item with certain items in the list.,core,yes,f3-3.1.5-q01 f3-3.1.5-q05
+3.1.5,101,Search can be used on sorted or unsorted lists; sort is used on unsorted lists.,core,yes,f3-3.1.5-q01 f3-3.1.5-q10
+3.1.5,101,Sorting ends when all items are in the right order.,core,yes,f3-3.1.5-q01
+3.1.6,102,Some problems need search and sort techniques used together.,core,yes,f3-3.1.6-q02 f3-3.1.6-q03 f3-3.1.6-q04 f3-3.1.6-q05 f3-3.1.6-q11 f3-3.1.6-q12
+3.1.6,102,The programmer must choose a suitable combination to get the wanted output.,core,yes,f3-3.1.6-q05 f3-3.1.6-q07 f3-3.1.6-q10 f3-3.1.6-q11 f3-3.1.6-q15 f3-3.1-b18
+3.1.6,102,Combining both techniques makes solving a problem faster and easier.,core,yes,f3-3.1.6-q09 f3-3.1.6-q14
+3.1.6,103,"The fishermen's algorithm: search for quality fish first, then sort them by type.",core,yes,f3-3.1.6-q01 f3-3.1.6-q06 f3-3.1.6-q16
+3.1.6,103,Ctrl+F searches for a word in a word processor.,minor,yes,f3-3.1.6-q08
+3.1.7,104,"A search can be combined with another search, or a sort with another sort.",core,yes,f3-3.1.7-q06 f3-3.1-b09 f3-3.1.7-q13 f3-3.1.7-q14 f3-3.1.7-q15
+3.1.7,104,DDC (Dewey Decimal Classification) is a classification system widely used by libraries.,minor,yes,f3-3.1.7-q09
+3.1.7,104,DDC is a hierarchical system.,minor,yes,f3-3.1.7-q11
+3.1.7,104,"The DDC number narrows from main class to subclass: 500, 510, 513, 513.2.",minor,yes,f3-3.1.7-q01
+3.1.7,105,Naresh uses binary search for shelf 500 because the DDC chart has over 900 labels.,core,yes,f3-3.1.7-q01 f3-3.1.7-q07
+3.1.7,105,Naresh uses linear search for 510 because it is on the first shelf of 500.,core,yes,f3-3.1.7-q01 f3-3.1.7-q16
+3.1.7,105,Naresh uses binary search for 513 because it lies in the middle of 510 to 519.,core,yes,f3-3.1.7-q01
+3.1.7,105,"Adila uses bucket sort by birth year, then bubble sort by name in each box.",core,yes,f3-3.1.7-q02 f3-3.1.7-q08
+3.1.7,105,Bucket sort was chosen because the patients are of many different ages.,minor,yes,f3-3.1.7-q12
+4.1.1,114,Data that has not been processed has no meaning,core,yes,f3-4.1.1-q03
+4.1.1,114,"Information is the result of collecting, processing and analysing data",core,yes,f3-4.1.1-q03
+4.1.1,114,Data is an important asset that supports an organisation's decisions,minor,no,
+4.1.1,114,"Data in a database can be text, numbers and dates",minor,no,
+4.1.1,114,A database administrator keeps the database working and up to date,minor,yes,f3-4.1.1-q04
+4.1.1,114,A database analyst analyses the data and makes reports,minor,yes,f3-4.1.1-q04
+4.1.1,114,A database is a central place for collecting and storing data,core,yes,f3-4.1.1-q06
+4.1.1,114,A database is related data stored without unwanted repetition,core,yes,f3-4.1.1-q06
+4.1.1,115,An organisation manages data with a file system or a database system,core,yes,f3-4.1.1-q12
+4.1.1,115,"Manual file system: paper files in cabinets, large space, records hard to change",core,yes,f3-4.1.1-q02
+4.1.1,115,"Electronic file system: computer files on storage devices, records easy to change",core,yes,f3-4.1.1-q02
+4.1.1,115,Access is slow in manual files and quick in electronic files,core,yes,f3-4.1.1-q11
+4.1.1,115,"A database integrates data to ease storage, processing, access and security",core,yes,f3-4.1.1-q14
+4.1.1,115,"SABRE, 1960, was the first database, for American Airlines bookings",minor,yes,f3-4.1.1-q05 f3-4.1.1-q10
+4.1.1,116,"IMS, 1968, was the database used for the Apollo moon landing",minor,yes,f3-4.1.1-q16
+4.1.1,116,Functions of a database system: efficient processing and integrating data collections,core,yes,f3-4.1.1-q13
+4.1.1,116,"Advantages: easier access and updating, no repetition, integrity, security",core,yes,f3-4.1.1-q09 f3-4.1.1-q13
+4.1.1,116,Examples of database systems: supermarket inventory and SAPS,minor,yes,f3-4.1.1-q05 f3-4.1.1-q13
+4.1.1,116,SAPS lets schools share pupils' exam data with parents,minor,no,
+4.1.1,117,"File system versus database system: access, security, repetition, sharing",core,yes,f3-4.1.1-q01
+4.1.1,117,SQL is a fourth-generation high-level programming language,core,yes,f3-4.1.1-q04 f3-4.1.1-q07 f3-4.1.1-q15
+4.1.1,117,"SQL is short, easy to read and has a limited set of commands",core,yes,f3-4.1.1-q15
+4.1.1,117,"SQL is used to store, manipulate and get data from a database",core,yes,f3-4.1.1-q07 f3-4.1.1-q15
+4.1.1,117,SQL is not case-sensitive,minor,yes,f3-4.1.1-q04 f3-4.1.1-q08 f3-4.1.1-q15
+4.1.2,118,Database design differs because each organisation has different entities and attributes,core,yes,f3-4.1.2-q09
+4.1.2,118,An entity is a unique group of objects of the same type,core,yes,f3-4.1.2-q02 f3-4.1-b01
+4.1.2,118,"Entities exist in an environment, the place the database is built for",core,yes,f3-4.1.2-q11
+4.1.2,118,"An entity can be a person, a place or a thing",minor,yes,f3-4.1.2-q02 f3-4.1.2-q13
+4.1.2,118,An entity has data that can be collected and stored,minor,yes,f3-4.1.2-q13
+4.1.2,118,An entity is drawn as a rectangle in an ERD,core,yes,f3-4.1.2-q02 f3-4.1.2-q06 f3-4.1.4-q03 f3-4.1.2-q15
+4.1.2,118,An attribute describes a characteristic of an entity,core,yes,f3-4.1.2-q02 f3-4.1.2-q03 f3-4.1-b01 f3-4.1.2-q12
+4.1.2,118,An attribute is drawn as an oval in an ERD,core,yes,f3-4.1.2-q02 f3-4.1.2-q06 f3-4.1.4-q03 f3-4.1.2-q15
+4.1.2,119,Identify the entities and attributes in a given situation,core,yes,f3-4.1.2-q01 f3-4.1.2-q03 f3-4.1.2-q04 f3-4.1.2-q08 f3-4.1.2-q12
+4.1.2,120,In a relational database each entity is one table,core,yes,f3-4.1.2-q02 f3-4.1.2-q05 f3-4.1-b01 f3-4.1.2-q16
+4.1.2,120,"Each column, called a field, represents one attribute",core,yes,f3-4.1.2-q02 f3-4.1.2-q05 f3-4.1.2-q10 f3-4.1-b01 f3-4.1.2-q14 f3-4.1.2-q16 f3-4.1.5-q15
+4.1.2,120,Each row is one record holding data for every attribute,core,yes,f3-4.1.2-q05 f3-4.1.2-q07 f3-4.1.2-q14 f3-4.1.2-q16
+4.1.3,121,A primary key is a unique attribute that identifies each record,core,yes,f3-4.1.3-q01 f3-4.1.3-q03 f3-4.1.3-q05 f3-4.1.3-q11 f3-4.1-b01 f3-4.1.3-q16 f3-4.1-b13
+4.1.3,121,A primary key cannot repeat or be left empty,core,yes,f3-4.1.3-q01 f3-4.1.3-q05 f3-4.1.3-q11 f3-4.1-b01 f3-4.1.3-q16 f3-4.1.3-q17 f3-4.1.3-q20 f3-4.1-b13
+4.1.3,121,Every entity must have a primary key,core,yes,f3-4.1.3-q13
+4.1.3,121,A foreign key is the primary key of another table,core,yes,f3-4.1.3-q04 f3-4.1.3-q06 f3-4.1.3-q09 f3-4.1.3-q12 f3-4.1-b01 f3-4.1.3-q15 f3-4.1.3-q18 f3-4.1-b13
+4.1.3,121,A foreign key links related entities and their records,core,yes,f3-4.1.3-q04 f3-4.1-b01 f3-4.1.3-q19
+4.1.3,121,"Four reasons primary keys matter: no duplicates, integrity, saved storage, unique values",core,yes,f3-4.1.3-q02
+4.1.3,121,The primary key is usually the first field on the left,minor,yes,f3-4.1.3-q10
+4.1.3,121,"The foreign key is usually the second field, after the primary key",minor,yes,f3-4.1.3-q14
+4.1.3,122,Pick out primary and foreign keys from given tables,core,yes,f3-4.1.3-q06 f3-4.1.3-q09 f3-4.1.3-q07 f3-4.1.3-q03 f3-4.1.3-q15
+4.1.3,123,"A foreign key may be null, a primary key may not",core,yes,f3-4.1.3-q08 f3-4.1.3-q20 f3-4.1-b13
+4.1.3,123,A table has one primary key but can have several foreign keys,core,yes,f3-4.1.3-q01 f3-4.1.3-q04 f3-4.1.3-q18 f3-4.1.3-q20 f3-4.1-b13
+4.1.4,124,Cardinality is the relationship between entities in a database,core,yes,f3-4.1.4-q06
+4.1.4,124,"ERD stands for Entity Relationship Diagram, which shows entities and relationships",core,yes,f3-4.1.4-q11 f3-4.1-b12
+4.1.4,124,A relationship between two entities is named with a verb,core,yes,f3-4.1.4-q03 f3-4.1.4-q05 f3-4.1.4-q07 f3-4.1.4-q14 f3-4.1.4-q15
+4.1.4,124,A relationship is drawn as a diamond in an ERD,core,yes,f3-4.1.4-q03 f3-4.1.4-q07 f3-4.1.4-q14 f3-4.1.4-q15
+4.1.4,124,One to one (1:1): one entity relates to only one other entity,core,yes,f3-4.1.4-q01 f3-4.1.4-q02 f3-4.1.4-q04 f3-4.1-b08 f3-4.1.4-q12
+4.1.4,124,"In 1:1 tables, each record matches only one record in the other table",core,yes,f3-4.1.4-q12 f3-4.1.4-q13
+4.1.4,125,One to many (1:M): one entity relates to one or more others,core,yes,f3-4.1.4-q01 f3-4.1.4-q02 f3-4.1.4-q04 f3-4.1.4-q09 f3-4.1-b08 f3-4.1.4-q16
+4.1.4,125,"In 1:M tables, one record matches one or more records in the other table",core,yes,f3-4.1.4-q10 f3-4.1.3-q12 f3-4.1.4-q13 f3-4.1.4-q16
+4.1.4,125,Many to many (M:N) is a third type of cardinality,minor,yes,f3-4.1.4-q08
+4.1.4,126,Read and draw 1 and M beside the entities in an ERD,core,yes,f3-4.1.4-q05 f3-4.1.4-q14
+4.1.5,127,A database is built with DBMS (Database Management System) software,core,yes,f3-4.1.5-q06 f3-4.1.5-q15 f3-4.1-b12
+4.1.5,127,"A DBMS such as Microsoft Access has tools to build, manage and maintain databases",core,yes,f3-4.1.5-q11
+4.1.5,127,"Other DBMS: SQL Server, Oracle, Informix, DB2, Sybase, Postgress, MySQL",minor,yes,f3-4.1.5-q06
+4.1.5,127,Table object: stores an entity's data in fields and records,core,yes,f3-4.1.5-q01
+4.1.5,127,Query object: asks for chosen data from one or more tables,core,yes,f3-4.1.5-q01 f3-4.1-b11
+4.1.5,127,"Form object: interface that eases entering, viewing and changing data",core,yes,f3-4.1.5-q01 f3-4.1.6-q06 f3-4.1.9-q10
+4.1.5,127,Report object: presents data from tables or a query for printing,core,yes,f3-4.1.5-q01 f3-4.1.9-q10
+4.1.5,128,"Five steps: purpose, entities, attributes, relationships and cardinality, build",core,yes,f3-4.1.5-q10 f3-4.1-b15
+4.1.5,128,"Build in order: tables, forms, queries, then reports",core,yes,f3-4.1.9-q04
+4.1.5,128,SisMaP example: keys of MURID and MARKAH and their 1:M relationship,minor,no,
+4.1.5,129,"Start a new database in Access from Blank database, choose location and name",minor,yes,f3-4.1.5-q13
+4.1.5,131,Each field must be given a suitable data type,core,yes,f3-4.1.5-q05
+4.1.5,131,AutoNumber makes counters automatically in rising order,core,yes,f3-4.1.5-q02
+4.1.5,131,Short Text holds up to 255 characters,core,yes,f3-4.1.5-q02 f3-4.1.5-q05 f3-4.1.5-q09 f3-4.1-b06 f3-4.1.5-q16
+4.1.5,131,Long Text (Memo) holds up to one gigabyte of text,core,yes,f3-4.1.5-q02 f3-4.1.5-q05
+4.1.5,131,Number stores numeric values only,core,yes,f3-4.1.5-q02 f3-4.1.5-q05 f3-4.1.5-q09 f3-4.1.5-q16
+4.1.5,131,Date/Time stores dates and times for years 100 to 9999,core,yes,f3-4.1.5-q02 f3-4.1.5-q05
+4.1.5,131,Access does not allow symbols such as . ! = in attribute names,minor,yes,f3-4.1.5-q07
+4.1.5,131,"A set of attributes is a record, a set of records is an entity",minor,yes,f3-4.1.5-q15
+4.1.5,131,Design View is where field names and data types are entered,core,yes,f3-4.1.5-q04
+4.1.5,132,Spaces in attribute names are allowed in Access but not in SQL,minor,yes,f3-4.1.5-q08
+4.1.5,132,"Access makes the first attribute the primary key, but you can change it",core,yes,f3-4.1.5-q12
+4.1.5,132,Set the key by choosing a unique field and clicking Primary Key,core,yes,f3-4.1.5-q04 f3-4.1.5-q12
+4.1.5,133,There is no maximum number of entities in a database,minor,yes,f3-4.1.5-q14
+4.1.5,133,A table's name should suit its entity and attributes,minor,no,
+4.1.5,134,Every field should have data and not be left null,minor,no,
+4.1.5,134,"Table relationships are built in Database Tools, Relationships",core,yes,f3-4.1.5-q04
+4.1.5,135,Show Table adds tables to the Relationships window,minor,yes,f3-4.1.5-q13
+4.1.5,135,Two tables are linked through the attribute they share,core,yes,f3-4.1.5-q04 f3-4.1.4-q10
+4.1.5,136,Dragging the shared field onto the other table opens Edit Relationships,minor,yes,f3-4.1.5-q13
+4.1.5,136,Enforce Referential Integrity: the foreign key must exist as a primary key,core,yes,f3-4.1.5-q03 f3-4.1-b09
+4.1.5,136,Cascade Update changes foreign keys when the primary key changes,core,yes,f3-4.1.5-q03 f3-4.1-b18
+4.1.5,136,Cascade Delete removes related foreign keys when the primary key is deleted,core,yes,f3-4.1.5-q03
+4.1.5,137,Datasheet View is where data is typed into a table,core,yes,f3-4.1.5-q04
+4.1.6,140,A form is an interactive user interface for entering and changing data,core,yes,f3-4.1.6-q06 f3-4.1.9-q10 f3-4.1-b17
+4.1.6,140,"Form Wizard builds a form automatically, step by step",core,yes,f3-4.1.6-q01 f3-4.1.6-q15
+4.1.6,140,All fields are usually chosen when a form is for data entry,minor,no,
+4.1.6,141,Wizard buttons > and >> move one field or all fields to the selected list,core,yes,f3-4.1.6-q04 f3-4.1.6-q07 f3-4.1.6-q15
+4.1.6,141,Wizard buttons < and << move one field or all fields back,core,yes,f3-4.1.6-q04
+4.1.6,142,Columnar layout shows records one at a time,core,yes,f3-4.1.6-q08 f3-4.1-b17
+4.1.6,142,Tabular layout shows all records as a table,core,yes,f3-4.1.6-q11
+4.1.6,142,Datasheet layout shows all records as a data sheet,core,yes,f3-4.1.6-q12
+4.1.6,142,Justified layout arranges fields in block rows with fixed margins,core,yes,f3-4.1.6-q13
+4.1.6,143,A form's name need not match its table's name,minor,yes,f3-4.1-b17
+4.1.6,143,The record count on a form equals the number of records in the table,minor,yes,f3-4.1.6-q16
+4.1.6,143,"Buttons below a form move to first, previous, next, last or new record",core,yes,f3-4.1.6-q05
+4.1.6,143,The Search box below a form finds a record,minor,no,
+4.1.6,144,One form can be built from two related tables,core,yes,f3-4.1.6-q02 f3-4.1-b17
+4.1.6,144,Form with subform(s) makes two linked forms,core,yes,f3-4.1.6-q02 f3-4.1.6-q09
+4.1.6,145,"A subform has two layout choices, Tabular and Datasheet",minor,no,
+4.1.6,146,A linked subform saves typing the primary key again,core,yes,f3-4.1.6-q09
+4.1.6,146,The default value of a Number field is zero,minor,yes,f3-4.1.6-q10
+4.1.6,147,Steps to add a new record through a form,core,yes,f3-4.1.6-q03
+4.1.6,148,Data can be entered straight into a table or through a form,core,yes,f3-4.1.6-q14 f3-4.1-b17
+4.1.7,150,Syntax is the set of rules for which commands exist and how to write them,core,yes,f3-4.1.7-q12 f3-4.1-b12
+4.1.7,150,SQL syntax is based on English,minor,no,
+4.1.7,150,SELECT chooses the attributes wanted,core,yes,f3-4.1.7-q08 f3-4.1.7-q10 f3-4.1-b02
+4.1.7,150,FROM names the entity the data comes from,core,yes,f3-4.1.7-q05 f3-4.1.7-q10
+4.1.7,151,"SELECT...FROM shows only the chosen attributes, for every record",core,yes,f3-4.1.7-q13
+4.1.7,151,SELECT * gets every attribute of the entity,core,yes,f3-4.1.7-q01
+4.1.7,151,The semicolon at the end is optional but good practice,minor,yes,f3-4.1.7-q18
+4.1.7,152,WHERE gets only data that meets a criterion,core,yes,f3-4.1.7-q02 f3-4.1.7-q06 f3-4.1.7-q08
+4.1.7,152,Criteria need quotation marks or a syntax error occurs,minor,yes,f3-4.1.7-q07 f3-4.1.7-q08 f3-4.1-b07
+4.1.7,153,ORDER BY sorts the data,core,yes,f3-4.1.7-q03 f3-4.1.7-q04 f3-4.1.7-q10 f3-4.1-b02 f3-4.1.7-q15
+4.1.7,153,ORDER BY can sort on more than one field,minor,yes,f3-4.1.7-q17
+4.1.7,153,ASC sorts A to Z,core,yes,f3-4.1.7-q03 f3-4.1-b02 f3-4.1-b16
+4.1.7,153,DESC sorts Z to A,core,yes,f3-4.1.7-q04 f3-4.1-b04 f3-4.1.7-q16 f3-4.1-b16
+4.1.7,153,"Clause order: SELECT, FROM, WHERE, ORDER BY",core,yes,f3-4.1.7-q08 f3-4.1.7-q10 f3-4.1-b02
+4.1.7,154,A query is a question to a relational database to get stored data,core,yes,f3-4.1.7-q14 f3-4.1-b12
+4.1.7,154,"Steps to write, run and save a query in SQL View",core,yes,f3-4.1.7-q09 f3-4.1.7-q11
+4.1.7,155,Give a query a name that suits its purpose,minor,no,
+4.1.8,157,Logical operators are also called boolean operators,core,yes,f3-4.1.8-q13
+4.1.8,157,"SQL's logical operators are OR, AND, EQV, NOT and XOR",core,yes,f3-4.1.8-q14
+4.1.8,157,Logical operators join two or more criteria into one boolean expression,core,yes,f3-4.1.8-q09 f3-4.1.8-q10 f3-4.1.8-q17
+4.1.8,157,A boolean expression gives TRUE or FALSE,core,yes,f3-4.1.8-q08
+4.1.8,157,OR is true when at least one criterion is true (truth table),core,yes,f3-4.1.8-q01 f3-4.1.8-q05 f3-4.1.8-q06 f3-4.1.8-q08 f3-4.1.8-q12 f3-4.1-b05 f3-4.1.8-q15 f3-4.1.8-q18
+4.1.8,158,1 stands for TRUE and 0 for FALSE,minor,yes,f3-4.1.8-q07
+4.1.8,158,OR can be written with the symbol v and AND with ^,minor,yes,f3-4.1.8-q11
+4.1.8,158,Syntax for joining criteria with OR in WHERE,core,yes,f3-4.1.8-q06 f3-4.1.8-q10 f3-4.1.8-q19
+4.1.8,159,AND is true only when both criteria are true (truth table),core,yes,f3-4.1.8-q02 f3-4.1.8-q03 f3-4.1.8-q04 f3-4.1.8-q07 f3-4.1.8-q12 f3-4.1-b10 f3-4.1.8-q16 f3-4.1.8-q20 f3-4.1-b14
+4.1.8,159,Syntax for joining criteria with AND in WHERE,core,yes,f3-4.1.8-q09 f3-4.1-b02 f3-4.1.8-q20
+4.1.9,161,A report formats data for printing and screen display,core,yes,f3-4.1.9-q10 f3-4.1.9-q16
+4.1.9,161,"When data comes from several tables, make a query first",core,yes,f3-4.1.9-q02 f3-4.1-b11 f3-4.1.9-q15
+4.1.9,161,Report Wizard is the easiest way to make a report; its steps,core,yes,f3-4.1.9-q01 f3-4.1.9-q03 f3-4.1.9-q14
+4.1.9,161,A report can be based on a table or a query,core,yes,f3-4.1.9-q07
+4.1.9,161,The Report button makes a report in one click,minor,yes,f3-4.1.9-q09
+4.1.9,162,The > and < icons set the order of fields in a report,minor,yes,f3-4.1.9-q11
+4.1.9,163,Records in a report can be sorted Ascending or Descending,core,yes,f3-4.1.9-q01 f3-4.1.9-q12 f3-4.1.9-q14
+4.1.9,163,Layout and orientation set the format of a report,core,yes,f3-4.1.9-q01 f3-4.1.9-q13 f3-4.1.9-q14
+4.1.9,164,"Three report layouts: Stepped, Block and Outline",core,yes,f3-4.1.9-q06 f3-4.1-b03
+4.1.9,164,A report can hold at most 255 attributes,minor,yes,f3-4.1.9-q08
+4.2.1,167,Decomposition breaks a problem into sub-problems that are easier to solve,core,yes,f3-4.2.1-q11
+4.2.1,167,"The main task becomes the main program, small tasks become sub-programs",core,yes,f3-4.2.1-q12
+4.2.1,167,A function suits a subtask that must return a value,core,yes,f3-4.2.1-q01 f3-4.2.1-q03 f3-4.2.1-q06 f3-4.2.1-q09 f3-4.2.1-q13 f3-4.2-b18
+4.2.1,167,MyStemVille: a function works out and returns the balance,minor,yes,f3-4.2.1-q09
+4.2.1,168,A procedure suits a repeated task that returns no value,core,yes,f3-4.2.1-q01 f3-4.2.1-q03 f3-4.2.1-q06 f3-4.2.1-q15 f3-4.2-b18
+4.2.1,168,MyStemVille: a procedure shows the player's profile window,minor,yes,f3-4.2.1-q15
+4.2.1,168,"Functions and procedures make code neat, modular, easy to debug and maintain",core,yes,f3-4.2.1-q04 f3-4.2.1-q10
+4.2.1,168,In Python a procedure is treated as an implicit function,core,yes,f3-4.2.1-q01
+4.2.1,169,A Python procedure returns the default value None,core,yes,f3-4.2.1-q01 f3-4.2.1-q05 f3-4.2.1-q07 f3-4.2-b05 f3-4.2-b11 f3-4.2.5-q06 f3-4.2.1-q13
+4.2.1,169,A parameter is the variable a function or procedure uses,core,yes,f3-4.2.1-q02 f3-4.2.1-q08
+4.2.1,169,An argument is the actual value sent,core,yes,f3-4.2.1-q02 f3-4.2.1-q08 f3-4.2-b08 f3-4.2.1-q16
+4.2.1,169,"A function needs input arguments, a procedure may not",core,yes,f3-4.2.1-q14
+4.2.1,169,"Shared by both: explicit name, optional parameters, one specific task, reusable",core,yes,f3-4.2.1-q13
+4.2.1,167,Python is an open-source language in use since 1991,minor,no,
+4.2.2,170,Functions are built-in or user-defined,core,yes,f3-4.2.2-q09 f3-4.2-b01
+4.2.2,170,A built-in function is ready-made and kept in the language's library,core,yes,f3-4.2.2-q08 f3-4.2-b16
+4.2.2,170,The source code of a built-in function cannot be seen,core,yes,f3-4.2.2-q08 f3-4.2.2-q16
+4.2.2,170,A built-in function's name is descriptive and cannot be changed,core,yes,f3-4.2.2-q08 f3-4.2-b16
+4.2.2,170,"Built-in functions do only limited, simple tasks",minor,no,
+4.2.2,170,Input and output functions are often-used built-in functions,minor,no,
+4.2.2,170,The library must be named at the top before its functions are used,core,yes,f3-4.2.2-q07 f3-4.2-b10
+4.2.2,170,Some Python built-in functions work without naming a library,core,yes,f3-4.2.2-q13
+4.2.2,171,sum() adds the values in a list,core,yes,f3-4.2.2-q01 f3-4.2.2-q18
+4.2.2,171,max() and min() return the largest and smallest values,core,yes,f3-4.2.2-q02 f3-4.2.2-q03 f3-4.2-b02 f3-4.2.2-q18 f3-4.2.2-q20 f3-4.2.3-q16
+4.2.2,171,index() returns the position of a value in a list,core,yes,f3-4.2.2-q03 f3-4.2-b02 f3-4.2.2-q20
+4.2.2,172,A user-defined function is written by the programmer for a special task,core,yes,f3-4.2.2-q09 f3-4.2-b01
+4.2.2,172,A user-defined function's name should reflect its task,core,yes,f3-4.2.2-q14
+4.2.2,172,Programmers write one when no built-in function meets the need,core,yes,f3-4.2.2-q12
+4.2.2,172,A user-defined function takes arguments and returns values to its caller,core,yes,f3-4.2.2-q06 f3-4.2.2-q19
+4.2.2,174,The source code of a user-defined function can be seen and changed,core,yes,f3-4.2.2-q16 f3-4.2-b16
+4.2.2,174,"Built-in functions need arguments, user-defined ones may have none",core,no,
+4.2.2,174,A user-defined name must not clash with the language's keywords,core,yes,f3-4.2.2-q15 f3-4.2-b16
+4.2.2,174,"Both types have a name, a body and a return statement",core,yes,f3-4.2.2-q17 f3-4.2-b16
+4.2.3,176,"Define a function at the start of the program, then call it",core,yes,f3-4.2.3-q10 f3-4.2.3-q11 f3-4.2.4-q05 f3-4.2-b07 f3-4.2.3-q15 f3-4.2.4-q17 f3-4.2-b17
+4.2.3,176,The keyword def defines a function or procedure,core,yes,f3-4.2.3-q01 f3-4.2.3-q05 f3-4.2-b08 f3-4.2.3-q13
+4.2.3,176,The name should reflect the special task,core,yes,f3-4.2.3-q12
+4.2.3,176,Parameters go inside round brackets,core,yes,f3-4.2.3-q05
+4.2.3,176,The definition line must end with a colon,core,yes,f3-4.2.3-q05 f3-4.2.5-q07 f3-4.2.1-q05 f3-4.2.3-q13
+4.2.3,176,The body starts on the next line and is indented,core,yes,f3-4.2.1-q05 f3-4.2.3-q17
+4.2.3,176,return sends a value back to the caller,core,yes,f3-4.2.3-q02 f3-4.2.3-q06 f3-4.2.3-q09 f3-4.2.1-q05 f3-4.2.3-q15 f3-4.2.4-q17 f3-4.2-b17
+4.2.3,176,A Python function can return several values separated by commas,core,yes,f3-4.2.3-q04 f3-4.2.3-q08 f3-4.2-b03 f3-4.2-b08 f3-4.2.4-q02 f3-4.2.3-q16
+4.2.3,176,A parameter receives and stores the data sent when called,minor,yes,f3-4.2.1-q02 f3-4.2.1-q16
+4.2.3,177,random.randint() gives a random whole number,minor,yes,f3-4.2.3-q10 f3-4.2.2-q10
+4.2.3,177,A function call can sit inside a while loop to repeat it,minor,no,
+4.2.3,179,A procedure is written like a function but returns no value,core,yes,f3-4.2.3-q07 f3-4.2-b01
+4.2.3,179,"With no parameter, the brackets are left empty",core,yes,f3-4.2.3-q13
+4.2.3,179,"After a procedure ends, the program goes on at the line after the call",core,yes,f3-4.2.3-q14
+4.2.3,180,A procedure with a parameter saves typing and cuts errors,minor,yes,f3-4.2.3-q18
+4.2.3,180,Call a procedure by its name with an argument,core,yes,f3-4.2.3-q03 f3-4.2.3-q11 f3-4.2.4-q17
+4.2.4,182,Sub-programs can be shared and reused in other programs,core,yes,f3-4.2.4-q09
+4.2.4,182,"Sub-programs save time, reduce errors and ease debugging",core,yes,f3-4.2.1-q04 f3-4.2.1-q10
+4.2.4,183,Five phases of program development,core,yes,f3-4.2.4-q11
+4.2.4,183,"Problem analysis: identify the problem, input, process and output",core,yes,f3-4.2.4-q12 f3-4.2-b13
+4.2.4,183,"Design phase: algorithm, pseudocode, flowchart and user interface",core,yes,f3-4.2.4-q13 f3-4.2-b13
+4.2.4,184,Repeated steps are separated into sub-pseudocode to make it modular,core,yes,f3-4.2.4-q14
+4.2.4,186,Coding phase: identify the syntax and the input data type,core,yes,f3-4.2.4-q15 f3-4.2-b13
+4.2.4,186,A function with a loop checks the user's choice is 1 to 5,core,yes,f3-4.2.4-q01 f3-4.2.4-q08
+4.2.4,186,A function reads two numbers and returns both to the main program,core,yes,f3-4.2.4-q02 f3-4.2.4-q07
+4.2.4,186,A procedure uses if-elif to calculate and print,core,yes,f3-4.2.4-q04 f3-4.2.4-q06 f3-4.2.4-q16
+4.2.4,186,The main program calls functions and procedures inside a loop,core,yes,f3-4.2.4-q03 f3-4.2.4-q05 f3-4.2.4-q10
+4.2.5,189,"A good program must be free of errors, so testing is an important phase",core,yes,f3-4.2.5-q13
+4.2.5,189,A programming error is called a bug,core,yes,f3-4.2.5-q12
+4.2.5,189,Debugging is the process of tracing errors,core,yes,f3-4.2.5-q12 f3-4.2-b13
+4.2.5,189,"Three error types: syntax, runtime and logic",core,yes,f3-4.2.5-q14
+4.2.5,189,Functions and procedures can be tested before the main program is finished,core,yes,f3-4.2.5-q08
+4.2.5,190,Syntax is a language's grammar and rules,core,yes,f3-4.2.5-q15
+4.2.5,190,A syntax error is code that breaks the language's rules,core,yes,f3-4.2.5-q07 f3-4.2.5-q16 f3-4.2-b12
+4.2.5,190,"On a syntax error, running stops at that line and a message shows",core,yes,f3-4.2.5-q17
+4.2.5,190,Syntax errors often come from careless typing,minor,no,
+4.2.5,190,"Python differs from C: elif, colon after keywords, no curly brackets",minor,no,
+4.2.5,191,"Two ways to test a function: store then print, or print the call directly",core,yes,f3-4.2.5-q18
+4.2.5,192,Step through is not fully used because sub-programs are modular,minor,no,
+4.2.5,192,Test and fix each sub-program before using it in the main program,core,yes,f3-4.2.5-q08 f3-4.2-b08 f3-4.2.6-q07
+4.2.5,193,NameError: a variable is used but never defined,core,yes,f3-4.2.5-q01 f3-4.2.5-q05 f3-4.2-b06 f3-4.2-b14
+4.2.5,194,"Test order: function, fix, main program, then the calling statement",core,yes,f3-4.2.5-q19
+4.2.5,194,Send the correct arguments when calling a function,core,yes,f3-4.2.5-q04 f3-4.2-b14
+4.2.5,195,A runtime error appears while running and stops the program suddenly,core,yes,f3-4.2.5-q20 f3-4.2-b12
+4.2.5,195,Common mistakes are the main cause of runtime errors,minor,no,
+4.2.5,196,Dividing by zero causes a runtime error,core,yes,f3-4.2.5-q02 f3-4.2-b12
+4.2.5,196,Use if to calculate only when the divisor is above zero,core,yes,f3-4.2.5-q10
+4.2.5,197,A logic error gives wrong output without stopping the program,core,yes,f3-4.2.5-q09 f3-4.2.5-q21 f3-4.2-b12
+4.2.5,197,Logic errors are hard to detect,minor,no,
+4.2.5,197,type() shows a value's data type; input() gives str,minor,yes,f3-4.2.2-q11 f3-4.2.5-q03 f3-4.2.5-q22
+4.2.5,198,Convert input with int() before comparing it with an integer,core,yes,f3-4.2.5-q03 f3-4.2.5-q22
+4.2.6,200,"A systematic, modular program lets others identify each module's task",core,yes,f3-4.2.6-q12
+4.2.6,200,Analysis phase: use decomposition to split the problem,core,yes,f3-4.2.6-q13 f3-4.2.6-q15
+4.2.6,200,Design phase: identify patterns in the problem,core,yes,f3-4.2.6-q14
+4.2.6,200,Profit or loss percentage is the price difference divided by cost price,minor,yes,f3-4.2.6-q03 f3-4.2.6-q08 f3-4.2-b04 f3-4.2.6-q14
+4.2.6,201,An algorithm is turned into pseudocode or a flowchart,core,yes,f3-4.2.6-q15
+4.2.6,202,Repeated processes should become a function or procedure,core,yes,f3-4.2.6-q16
+4.2.6,203,Build and test functions and procedures before the main program,core,yes,f3-4.2.6-q07 f3-4.2.6-q15
+4.2.6,203,"Before coding a function, decide its input type, process and output",core,yes,f3-4.2.6-q17
+4.2.6,203,float(input()) reads a decimal number,core,yes,f3-4.2.6-q01
+4.2.6,204,"round(x, 2) rounds to two decimal places",minor,yes,f3-4.2.2-q05 f3-4.2.5-q11
+4.2.6,204,abs() makes a value positive,minor,yes,f3-4.2.6-q02 f3-4.2.2-q04 f3-4.2-b04
+4.2.6,204,"Procedure kiraPeratus combines calculation, if-else and output",core,yes,f3-4.2.6-q10
+4.2.6,205,Test with varied data so testing is complete,core,yes,f3-4.2.6-q18
+4.2.6,205,The main program uses if to decide whether to call the procedure,core,yes,f3-4.2.6-q06 f3-4.2.6-q11
+4.2.6,200,"Trace a program that combines functions, selection and loops",core,yes,f3-4.2.6-q04 f3-4.2.6-q05 f3-4.2.6-q09 f3-4.2-b09 f3-4.2.6-q19 f3-4.2-b15
+4.2.6,206,Putting the whole program in a while loop lets it be reused,minor,yes,f3-4.2.6-q20
