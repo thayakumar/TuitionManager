@@ -2743,7 +2743,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "recall",
         prompt:
-          "Kunci 1 — Padankan setiap fungsi PHP dengan tugas tepatnya dalam pembangunan laman web pelayan.",
+          "Kunci 1: Padankan setiap fungsi PHP dengan tugas tepatnya dalam pembangunan laman web pelayan.",
         pairs: [
           {
             id: "p1",
@@ -2778,7 +2778,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Kunci 2 — Asingkan pernyataan SQL berikut kepada kategori **Pertanyaan Tindakan** atau **Pertanyaan Memilih**.",
+          "Kunci 2: Asingkan pernyataan SQL berikut kepada kategori **Pertanyaan Tindakan** atau **Pertanyaan Memilih**.",
         buckets: [
           { id: "tindakan", label: "Pertanyaan Tindakan" },
           { id: "memilih", label: "Pertanyaan Memilih" },
@@ -2822,7 +2822,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "understand",
         prompt:
-          "Kunci 3 — Pilih SEMUA pernyataan yang BENAR mengenai pemprosesan bahasa penskripan pelayan PHP dan keselamatannya.",
+          "Kunci 3: Pilih SEMUA pernyataan yang BENAR mengenai pemprosesan bahasa penskripan pelayan PHP dan keselamatannya.",
         options: [
           {
             id: "a",
@@ -2856,7 +2856,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "apply",
         prompt:
-          "Kunci 4 — Pilih SEMUA tindakan yang BETUL dalam pengurusan pangkalan data MySQL menggunakan XAMPP dan `phpMyAdmin`.",
+          "Kunci 4: Pilih SEMUA tindakan yang BETUL dalam pengurusan pangkalan data MySQL menggunakan XAMPP dan `phpMyAdmin`.",
         options: [
           {
             id: "a",
@@ -2889,7 +2889,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Kunci 5 — Jejak skrip PHP di bawah yang mengimport markah daripada sebaris teks dan mengira purata. Apakah nilai akhir `$purata` yang dicetak?",
+          "Kunci 5: Jejak skrip PHP di bawah yang mengimport markah daripada sebaris teks dan mengira purata. Apakah nilai akhir `$purata` yang dicetak?",
         code: '<?php\n$baris = "Ali,80,70,90";\n$medan = explode(\',\', $baris);\n$jumlah = $medan[1] + $medan[2] + $medan[3];\n$purata = $jumlah / 3;\necho $purata;\n?>',
         inputMode: "numeric",
         accept: ["80"],
@@ -2906,7 +2906,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Kunci 6 — Lengkapkan pemboleh ubah superglobal PHP pada `____` (termasuk tanda `$`) untuk membaca nilai `nomurid` apabila pengguna membuka pautan `Kemaskini.php?nomurid=M105`.",
+          "Kunci 6: Lengkapkan pemboleh ubah superglobal PHP pada `____` (termasuk tanda `$`) untuk membaca nilai `nomurid` apabila pengguna membuka pautan `Kemaskini.php?nomurid=M105`.",
         code: '<?php\n$noM = ____[\'nomurid\'];\n?>',
         accept: ["$_GET"],
         placeholder: "Contoh: $_...",
@@ -2923,7 +2923,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 7 — Skrip pendaftaran ahli kelab `ProsesDaftar.php` di bawah gagal menyimpan jenis keahlian yang dipilih pada borang `DaftarAhli.php`. Tekan baris yang mengandungi ralat.",
+          "Kunci 7: Skrip pendaftaran ahli kelab `ProsesDaftar.php` di bawah gagal menyimpan jenis keahlian yang dipilih pada borang `DaftarAhli.php`. Tekan baris yang mengandungi ralat.",
         lines: [
           '<!-- DaftarAhli.php: <select name="jenis">...</select> -->',
           '$con = mysqli_connect("localhost", "root", "");',
@@ -2947,7 +2947,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 8 — Skrip pembacaan fail teks `Biodata.php` ini langsung tidak memasuki gelung `while` walaupun fail `Biodata.txt` mempunyai 50 rekod murid! Tekan baris yang menyebabkan gelung dilangkau.",
+          "Kunci 8: Skrip pembacaan fail teks `Biodata.php` ini langsung tidak memasuki gelung `while` walaupun fail `Biodata.txt` mempunyai 50 rekod murid! Tekan baris yang menyebabkan gelung dilangkau.",
         lines: [
           '$f = fopen("Biodata.txt", "r");',
           "$jumpa = False;",
@@ -2973,7 +2973,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Kunci 9 — Susun semula baris kod lengkap `ProsesKemaskini.php` untuk mengemas kini rekod seorang murid dalam pangkalan data `dbPelajar` dan kembali ke halaman `Senarai.php`.",
+          "Kunci 9: Susun semula baris kod lengkap `ProsesKemaskini.php` untuk mengemas kini rekod seorang murid dalam pangkalan data `dbPelajar` dan kembali ke halaman `Senarai.php`.",
         steps: [
           { id: "s1", text: '$con = mysqli_connect("localhost", "root", "");' },
           { id: "s2", text: "if (!$con) { die('Sambungan Gagal' . mysqli_connect_error()); }" },
@@ -3003,7 +3003,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 10 — Sebuah sekolah mahu menaik taraf sistem kehadiran lewat murid daripada simpanan fail teks (`Lewat.txt`) kepada pangkalan data MySQL (`dbDisiplin`). Apakah kelebihan utama peralihan ini?",
+          "Kunci 10: Sebuah sekolah mahu menaik taraf sistem kehadiran lewat murid daripada simpanan fail teks (`Lewat.txt`) kepada pangkalan data MySQL (`dbDisiplin`). Apakah kelebihan utama peralihan ini?",
         options: [
           {
             id: "a",
@@ -3034,7 +3034,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Kunci 11 — Jejak kod pengesahan sesi di bawah apabila seorang pengguna memasukkan nama pengguna dan kata laluan yang SAH (1 rekod ditemui dalam jadual `PENGGUNA`). Apakah nilai akhir `$_SESSION['PenggunaSah']`?",
+          "Kunci 11: Jejak kod pengesahan sesi di bawah apabila seorang pengguna memasukkan nama pengguna dan kata laluan yang SAH (1 rekod ditemui dalam jadual `PENGGUNA`). Apakah nilai akhir `$_SESSION['PenggunaSah']`?",
         code: '<?php\nsession_start();\n$_SESSION[\'PenggunaSah\'] = 0;\n// Pertanyaan SELECT menemui 1 rekod yang sepadan\n$hasil = mysqli_num_rows($rekod);\nif ($hasil > 0) {\n    $_SESSION[\'PenggunaSah\'] = 1;\n} else {\n    $_SESSION[\'PenggunaSah\'] = 0;\n}\n?>',
         options: [
           { id: "a", text: "`1`" },

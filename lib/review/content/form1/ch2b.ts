@@ -1490,7 +1490,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Pintu Studio 1 — Sebuah imej warna RGB `24-bit` tidak dimampatkan berukuran `512 × 256` piksel. Berapakah saiz data pikselnya dalam unit **kilobait (KB)**? (`24 bit = 3 bait`, `1 KB = 1,024 bait`)",
+          "Pintu Studio 1: Sebuah imej warna RGB `24-bit` tidak dimampatkan berukuran `512 × 256` piksel. Berapakah saiz data pikselnya dalam unit **kilobait (KB)**? (`24 bit = 3 bait`, `1 KB = 1,024 bait`)",
         accept: ["384"],
         traps: [
           { answer: "128", misconception: "data-bit-vs-byte" },
@@ -1505,7 +1505,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Pintu Studio 2 — Satu klip audio WAV stereo (`2 saluran`) berdurasi `16 saat` dirakam pada `16,000 Hz` dan kedalaman bit `16-bit`. Berapakah saiznya dalam unit **kilobait (KB)**?",
+          "Pintu Studio 2: Satu klip audio WAV stereo (`2 saluran`) berdurasi `16 saat` dirakam pada `16,000 Hz` dan kedalaman bit `16-bit`. Berapakah saiznya dalam unit **kilobait (KB)**?",
         accept: ["1000", "1,000"],
         traps: [
           { answer: "500", misconception: "data-stereo-channels" },
@@ -1517,7 +1517,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q03",
         kind: "sort",
         skill: "understand",
-        prompt: "Pintu Studio 3 — Asingkan keenam-enam format fail media berikut mengikut kategori Format Imej Digital dan Format Audio Digital.",
+        prompt: "Pintu Studio 3: Asingkan keenam-enam format fail media berikut mengikut kategori Format Imej Digital dan Format Audio Digital.",
         buckets: [
           { id: "img", label: "Format Imej Digital" },
           { id: "aud", label: "Format Audio Digital" },
@@ -1536,7 +1536,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q04",
         kind: "order",
         skill: "apply",
-        prompt: "Pintu Studio 4 — Susun saiz storan berikut daripada PALING KECIL kepada PALING BESAR.",
+        prompt: "Pintu Studio 4: Susun saiz storan berikut daripada PALING KECIL kepada PALING BESAR.",
         steps: [
           { id: "s1", text: "8,192 bit" },
           { id: "s2", text: "500 KB" },
@@ -1549,7 +1549,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q05",
         kind: "match",
         skill: "apply",
-        prompt: "Pintu Studio 5 — Padankan setiap keperluan projek multimedia sekolah berikut dengan format fail yang paling tepat.",
+        prompt: "Pintu Studio 5: Padankan setiap keperluan projek multimedia sekolah berikut dengan format fail yang paling tepat.",
         pairs: [
           { id: "p1", left: "Kulit majalah sekolah beresolusi tinggi tanpa hilang kualiti untuk dihantar ke kilang cetak", right: "TIFF" },
           { id: "p2", left: "Ikon anak panah beranimasi kecil (< 256 warna) pada laman sesawang kelab", right: "GIF" },
@@ -1562,7 +1562,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q06",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Pintu Studio 6 — Seorang murid mempunyai baki ruang `16 MB` pada pemacu pena. Berapakah keping gambar bersaiz `512 KB` setiap satu yang dapat disimpan?",
+        prompt: "Pintu Studio 6: Seorang murid mempunyai baki ruang `16 MB` pada pemacu pena. Berapakah keping gambar bersaiz `512 KB` setiap satu yang dapat disimpan?",
         options: [
           { id: "a", text: "32 keping gambar" },
           { id: "b", text: "31 keping gambar", misconception: "data-1000-vs-1024" },
@@ -1577,7 +1577,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         inputMode: "numeric",
-        prompt: "Pintu Studio 7 — Sebuah palet imej memerlukan sekurang-kurangnya `100` warna berbeza. Berapakah kedalaman bit MINIMUM (`n`) yang diperlukan supaya `2ⁿ ≥ 100`?",
+        prompt: "Pintu Studio 7: Sebuah palet imej memerlukan sekurang-kurangnya `100` warna berbeza. Berapakah kedalaman bit MINIMUM (`n`) yang diperlukan supaya `2ⁿ ≥ 100`?",
         accept: ["7"],
         traps: [
           { answer: "6", misconception: "data-depth-linear" },
@@ -1589,7 +1589,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q08",
         kind: "bug",
         skill: "debug",
-        prompt: "Pintu Studio 8 — Tekan baris yang mengandungi kesilapan dalam pengiraan saiz fail audio murid ini:",
+        prompt: "Pintu Studio 8: Tekan baris yang mengandungi kesilapan dalam pengiraan saiz fail audio murid ini:",
         lines: [
           "Diberi: 20,000 Hz, 16-bit, stereo (2 saluran), durasi 8 saat",
           "Langkah 1: Kadar kedalaman bit = 20,000 × 16 × 2 = 640,000 bps",
@@ -1604,7 +1604,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q09",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Pintu Studio 9 — Tindakan manakah mengecilkan saiz fail audio TANPA memotong durasi lagu tersebut?",
+        prompt: "Pintu Studio 9: Tindakan manakah mengecilkan saiz fail audio TANPA memotong durasi lagu tersebut?",
         options: [
           { id: "a", text: "Mengeksport fail induk WAV yang tidak dimampatkan kepada format MP3" },
           { id: "b", text: "Menukar saluran daripada mono (1 saluran) kepada stereo (2 saluran)", misconception: "data-inverse-size" },
@@ -1619,7 +1619,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         inputMode: "numeric",
-        prompt: "Pintu Studio 10 — Tukarkan `3 TB` kepada unit `gigabait (GB)`.",
+        prompt: "Pintu Studio 10: Tukarkan `3 TB` kepada unit `gigabait (GB)`.",
         accept: ["3072", "3,072"],
         traps: [{ answer: "3000", misconception: "data-1000-vs-1024" }],
         explanation: "1 TB = 1,024 GB, maka 3 × 1,024 = 3,072 GB.",
@@ -1628,7 +1628,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2-q11",
         kind: "multi",
         skill: "understand",
-        prompt: "Pintu Studio 11 — Pilih SEMUA perubahan yang MENINGKATKAN saiz fail imej digital tidak dimampatkan.",
+        prompt: "Pintu Studio 11: Pilih SEMUA perubahan yang MENINGKATKAN saiz fail imej digital tidak dimampatkan.",
         options: [
           { id: "a", text: "Menambah dimensi piksel (lebar × tinggi)" },
           { id: "b", text: "Meningkatkan resolusi imbasan daripada 150 dpi kepada 300 dpi" },

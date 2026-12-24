@@ -2417,7 +2417,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b01",
         "kind": "order",
         "skill": "apply",
-        "prompt": "Pintu 1 — Susun kod Python Program Jualan Amal (Contoh 3.28 yang telah dibaiki) untuk menentukan kadar komisen berdasarkan `jum_jualan`.",
+        "prompt": "Pintu 1: Susun kod Python Program Jualan Amal (Contoh 3.28 yang telah dibaiki) untuk menentukan kadar komisen berdasarkan `jum_jualan`.",
         "steps": [
           {
             "id": "s1",
@@ -2455,7 +2455,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b02",
         "kind": "order",
         "skill": "apply",
-        "prompt": "Pintu 2 — Susun atur cara gabungan untuk menjumlahkan hanya nombor ganjil daripada `1` hingga `9`.",
+        "prompt": "Pintu 2: Susun atur cara gabungan untuk menjumlahkan hanya nombor ganjil daripada `1` hingga `9`.",
         "steps": [
           {
             "id": "s1",
@@ -2485,7 +2485,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b03",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Pintu 3 — Klik baris yang mengandungi **ralat masa larian** (`NameError`) kerana kesalahan ejaan pemboleh ubah seperti dalam Contoh 3.28 buku teks.",
+        "prompt": "Pintu 3: Klik baris yang mengandungi **ralat masa larian** (`NameError`) kerana kesalahan ejaan pemboleh ubah seperti dalam Contoh 3.28 buku teks.",
         "lines": [
           "buah = 300.0",
           "minuman = 250.0",
@@ -2502,7 +2502,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b04",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Pintu 4 — Klik baris yang menyebabkan `print(\"Tamat kiraan\")` dicetak berulang kali pada setiap lelaran dan bukannya sekali sahaja pada akhir atur cara (**ralat logik inden**).",
+        "prompt": "Pintu 4: Klik baris yang menyebabkan `print(\"Tamat kiraan\")` dicetak berulang kali pada setiap lelaran dan bukannya sekali sahaja pada akhir atur cara (**ralat logik inden**).",
         "lines": [
           "for k in range(1, 4):",
           "    print(\"Langkah\", k)",
@@ -2518,7 +2518,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b05",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 5 — Apakah nilai akhir `jumlah` bagi kod berikut?\n\n```python\njumlah = 0\nfor i in range(2, 9, 2):\n    jumlah = jumlah + i\nprint(jumlah)\n```",
+        "prompt": "Pintu 5: Apakah nilai akhir `jumlah` bagi kod berikut?\n\n```python\njumlah = 0\nfor i in range(2, 9, 2):\n    jumlah = jumlah + i\nprint(jumlah)\n```",
         "accept": [
           "20"
         ],
@@ -2539,7 +2539,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b06",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 6 — Apakah output bagi pilihan bersarang ini apabila `a = 12` dan `b = 12`?\n\n```python\nif a < b:\n    print(\"Kecil\")\nelse:\n    if a > b:\n        print(\"Besar\")\n    else:\n        print(\"Sama\")\n```",
+        "prompt": "Pintu 6: Apakah output bagi pilihan bersarang ini apabila `a = 12` dan `b = 12`?\n\n```python\nif a < b:\n    print(\"Kecil\")\nelse:\n    if a > b:\n        print(\"Besar\")\n    else:\n        print(\"Sama\")\n```",
         "accept": [
           "Sama"
         ],
@@ -2560,7 +2560,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b07",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 7 — Berapa kalikah gelung `while` ini berulang sebelum berhenti?\n\n```python\nn = 16\nwhile n > 1:\n    n = n // 2\n```",
+        "prompt": "Pintu 7: Berapa kalikah gelung `while` ini berulang sebelum berhenti?\n\n```python\nn = 16\nwhile n > 1:\n    n = n // 2\n```",
         "accept": [
           "4"
         ],
@@ -2585,7 +2585,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b08",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 8 — Dalam Contoh 3.28 yang telah dibaiki, jika `jum_jualan = 900` (`komisen = 0.08`) dibahagikan sama rata kepada `6` orang ahli pasukan, berapakah komisen individu (RM) bagi setiap ahli?",
+        "prompt": "Pintu 8: Dalam Contoh 3.28 yang telah dibaiki, jika `jum_jualan = 900` (`komisen = 0.08`) dibahagikan sama rata kepada `6` orang ahli pasukan, berapakah komisen individu (RM) bagi setiap ahli?",
         "accept": [
           "12",
           "12.0",
@@ -2615,7 +2615,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b09",
         "kind": "mcq",
         "skill": "trace",
-        "prompt": "Pintu 9 — Senarai nombor manakah yang dijana oleh `range(10, 0, -3)`?",
+        "prompt": "Pintu 9: Senarai nombor manakah yang dijana oleh `range(10, 0, -3)`?",
         "options": [
           {
             "id": "a",
@@ -2644,7 +2644,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b10",
         "kind": "mcq",
         "skill": "analyse",
-        "prompt": "Pintu 10 — Struktur kawalan manakah paling sesuai untuk meminta pengguna memasukkan nombor PIN ATM sehingga PIN yang betul dimasukkan?",
+        "prompt": "Pintu 10: Struktur kawalan manakah paling sesuai untuk meminta pengguna memasukkan nombor PIN ATM sehingga PIN yang betul dimasukkan?",
         "options": [
           {
             "id": "a",
@@ -2673,7 +2673,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2-b11",
         "kind": "mcq",
         "skill": "trace",
-        "prompt": "Pintu 11 — Apakah output bagi kod gabungan ini?\n\n```python\nteks = \"\"\nfor i in range(1, 5):\n    if i % 2 == 0:\n        teks = teks + \"G\"\n    else:\n        teks = teks + \"J\"\nprint(teks)\n```",
+        "prompt": "Pintu 11: Apakah output bagi kod gabungan ini?\n\n```python\nteks = \"\"\nfor i in range(1, 5):\n    if i % 2 == 0:\n        teks = teks + \"G\"\n    else:\n        teks = teks + \"J\"\nprint(teks)\n```",
         "options": [
           {
             "id": "a",

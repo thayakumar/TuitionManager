@@ -1441,7 +1441,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Pintu 1 — Susun kelima-lima fasa pembangunan atur cara bersama hasil utamanya mengikut urutan yang betul.",
+          "Pintu 1: Susun kelima-lima fasa pembangunan atur cara bersama hasil utamanya mengikut urutan yang betul.",
         steps: [
           { id: "s1", text: "Analisis Masalah: kenal pasti masalah kecil, sasaran pengguna dan IPO" },
           { id: "s2", text: "Reka Bentuk Atur Cara: bina pseudokod, carta alir dan antara muka pengguna" },
@@ -1458,7 +1458,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Pintu 2 — Asingkan contoh situasi kesalahan berikut kepada jenis ralat yang tepat mengikut Jadual 1.2 dan Jadual 1.3 buku teks.",
+          "Pintu 2: Asingkan contoh situasi kesalahan berikut kepada jenis ralat yang tepat mengikut Jadual 1.2 dan Jadual 1.3 buku teks.",
         buckets: [
           { id: "sintaks", label: "Ralat Sintaks" },
           { id: "larian", label: "Ralat Masa Larian" },
@@ -1480,7 +1480,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pintu 3 — Klik baris yang mencetuskan **ralat masa larian** apabila pengguna memasukkan jejari `7`.",
+          "Pintu 3: Klik baris yang mencetuskan **ralat masa larian** apabila pengguna memasukkan jejari `7`.",
         lines: [
           "pi = 3.142",
           'jejari = float(input("Masukkan jejari: "))',
@@ -1499,7 +1499,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pintu 4 — Atur cara ini bertujuan mengira purata dua markah ujian, tetapi apabila `m1 = 80` dan `m2 = 60` dimasukkan, ia memaparkan `110.0` (**ralat logik**). Klik baris yang salah.",
+          "Pintu 4: Atur cara ini bertujuan mengira purata dua markah ujian, tetapi apabila `m1 = 80` dan `m2 = 60` dimasukkan, ia memaparkan `110.0` (**ralat logik**). Klik baris yang salah.",
         lines: [
           'm1 = float(input("Markah 1: "))',
           'm2 = float(input("Markah 2: "))',
@@ -1518,7 +1518,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Pintu 5 — Dalam fasa apakah pengatur cara menulis pseudokod, melukis carta alir dan mereka bentuk antara muka pengguna? (Taip nama fasa)",
+          "Pintu 5: Dalam fasa apakah pengatur cara menulis pseudokod, melukis carta alir dan mereka bentuk antara muka pengguna? (Taip nama fasa)",
         accept: [
           "Reka Bentuk Atur Cara",
           "Fasa Reka Bentuk Atur Cara",
@@ -1538,7 +1538,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Pintu 6 — Diberi `panjang = 4.0` dan `lebar = 2.5`. Apakah nilai `perimeter` bagi pernyataan `perimeter = (panjang + lebar) * 2`?",
+          "Pintu 6: Diberi `panjang = 4.0` dan `lebar = 2.5`. Apakah nilai `perimeter` bagi pernyataan `perimeter = (panjang + lebar) * 2`?",
         accept: ["13.0", "13"],
         placeholder: "Taip nilai...",
         traps: [
@@ -1553,7 +1553,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Pintu 7 — Simbol apakah yang ditaip pada permulaan baris untuk menulis komen sebaris dalam Python?",
+          "Pintu 7: Simbol apakah yang ditaip pada permulaan baris untuk menulis komen sebaris dalam Python?",
         accept: ["#"],
         placeholder: "Taip satu simbol...",
         traps: [
@@ -1568,7 +1568,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Pintu 8 — Pilih SEMUA pernyataan yang BENAR mengenai Fasa Dokumentasi.",
+          "Pintu 8: Pilih SEMUA pernyataan yang BENAR mengenai Fasa Dokumentasi.",
         options: [
           { id: "a", text: "Dokumentasi dalaman membantu pengatur cara baharu memahami dan menyenggara atur cara" },
           { id: "b", text: "Dokumentasi luaran terbahagi kepada Dokumen Pustaka dan Panduan Pengguna" },
@@ -1584,7 +1584,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Pintu 9 — Semasa Fasa Analisis Masalah, pengatur cara memecahkan masalah membina sistem koperasi sekolah kepada modul belian, modul stok dan modul resit. Apakah teknik yang digunakan?",
+          "Pintu 9: Semasa Fasa Analisis Masalah, pengatur cara memecahkan masalah membina sistem koperasi sekolah kepada modul belian, modul stok dan modul resit. Apakah teknik yang digunakan?",
         options: [
           { id: "a", text: "Teknik leraian" },
           { id: "b", text: "Teknik pengitlakan", misconception: "mc-f3-11-teknik-pk" },
@@ -1600,7 +1600,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Pintu 10 — Dalam pelaporan penggunaan teknik pemikiran komputasional, mengapakah format yang terurus mengikut fasa amat penting?",
+          "Pintu 10: Dalam pelaporan penggunaan teknik pemikiran komputasional, mengapakah format yang terurus mengikut fasa amat penting?",
         options: [
           { id: "a", text: "Supaya peranan setiap teknik pada setiap fasa jelas" },
           { id: "b", text: "Supaya pengatur cara tidak perlu menulis sebarang kod Python", misconception: "mc-f3-11-tertib-fasa" },
@@ -1616,7 +1616,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Pintu 11 — Berdasarkan tarif bil elektrik Aktiviti 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), berapakah jumlah bil bagi penggunaan **150 kWj**?",
+          "Pintu 11: Berdasarkan tarif bil elektrik Aktiviti 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), berapakah jumlah bil bagi penggunaan **150 kWj**?",
         options: [
           { id: "a", text: "RM 32.70" },
           { id: "b", text: "RM 73.80", misconception: "mc-f3-11-ipo-formula" },

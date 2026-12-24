@@ -1119,7 +1119,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q01",
         kind: "match",
         skill: "recall",
-        prompt: "Pintu Glasier 1 — Padankan setiap simbol piawai carta alir dengan fungsinya.",
+        prompt: "Pintu Glasier 1: Padankan setiap simbol piawai carta alir dengan fungsinya.",
         pairs: [
           { id: "p1", left: "Kapsul / Bujur", right: "Terminal: MULA / TAMAT" },
           { id: "p2", left: "Segi empat selari", right: "Input / Output (MASUKKAN / PAPARKAN)" },
@@ -1133,7 +1133,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Pintu Glasier 2 — Lakukan semakan meja dengan teliti! Apakah nilai akhir `s` yang dipaparkan?",
+        prompt: "Pintu Glasier 2: Lakukan semakan meja dengan teliti! Apakah nilai akhir `s` yang dipaparkan?",
         code: "SETKAN s = 2\nSETKAN i = 1\nSELAGI i <= 4\n  JIKA i >= 3\n    s = s + i\n  JIKA TIDAK\n    s = s * 2\n  TAMAT JIKA\n  i = i + 1\nTAMAT SELAGI\nPAPARKAN s",
         accept: ["15"],
         traps: [
@@ -1146,7 +1146,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q03",
         kind: "bug",
         skill: "debug",
-        prompt: "Pintu Glasier 3 — Algoritma ini sepatutnya memaparkan `5, 4, 3, 2, 1` diikuti `\"Mula!\"`. Tekan baris yang mengandungi ralat:",
+        prompt: "Pintu Glasier 3: Algoritma ini sepatutnya memaparkan `5, 4, 3, 2, 1` diikuti `\"Mula!\"`. Tekan baris yang mengandungi ralat:",
         lines: [
           "MULA",
           "SETKAN n = 5",
@@ -1165,7 +1165,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q04",
         kind: "order",
         skill: "apply",
-        prompt: "Pintu Glasier 4 — Susun semula algoritma yang menjumlahkan HANYA nombor positif daripada 6 input.",
+        prompt: "Pintu Glasier 4: Susun semula algoritma yang menjumlahkan HANYA nombor positif daripada 6 input.",
         steps: [
           { id: "s1", text: "MULA & SETKAN jumlah = 0" },
           { id: "s2", text: "UNTUK i = 1 HINGGA 6" },
@@ -1180,7 +1180,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q05",
         kind: "sort",
         skill: "understand",
-        prompt: "Pintu Glasier 5 — Asingkan setiap keratan pseudokod mengikut jenis struktur kawalannya.",
+        prompt: "Pintu Glasier 5: Asingkan setiap keratan pseudokod mengikut jenis struktur kawalannya.",
         buckets: [
           { id: "sel", label: "Struktur Kawalan Pilihan" },
           { id: "rep", label: "Struktur Kawalan Ulangan" },
@@ -1198,7 +1198,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q06",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Pintu Glasier 6 — Semasa melakukan semakan meja bagi peraturan sempadan gred (`>= 80` ialah A, `< 80` ialah B), set sampel input manakah PALING BERKESAN mengesan ralat sempadan?",
+        prompt: "Pintu Glasier 6: Semasa melakukan semakan meja bagi peraturan sempadan gred (`>= 80` ialah A, `< 80` ialah B), set sampel input manakah PALING BERKESAN mengesan ralat sempadan?",
         options: [
           { id: "a", text: "79, 80 dan 81" },
           { id: "b", text: "95, 98 dan 100" },
@@ -1213,7 +1213,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Pintu Glasier 7 — Berapakah nilai akhir `kira` yang dipaparkan oleh gelung bersarang ini?",
+        prompt: "Pintu Glasier 7: Berapakah nilai akhir `kira` yang dipaparkan oleh gelung bersarang ini?",
         code: "SETKAN kira = 0\nUNTUK a = 1 HINGGA 3\n  UNTUK b = 1 HINGGA 2\n    kira = kira + 1\n  TAMBAH 1 kepada b\nTAMBAH 1 kepada a\nPAPARKAN kira",
         accept: ["6"],
         traps: [{ answer: "5", misconception: "alg-off-by-one" }],
@@ -1223,7 +1223,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q08",
         kind: "bug",
         skill: "debug",
-        prompt: "Pintu Glasier 8 — Tekan baris yang salah dalam algoritma harga tiket wayang ini (Bawah 12 tahun: RM8, Warga emas >= 60 tahun: RM8, Dewasa 12–59 tahun: RM15):",
+        prompt: "Pintu Glasier 8: Tekan baris yang salah dalam algoritma harga tiket wayang ini (Bawah 12 tahun: RM8, Warga emas >= 60 tahun: RM8, Dewasa 12–59 tahun: RM15):",
         lines: [
           "MULA",
           "MASUKKAN umur",
@@ -1241,7 +1241,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q09",
         kind: "mcq",
         skill: "trace",
-        prompt: "Pintu Glasier 9 — Apakah nilai `x` yang dipaparkan apabila nilai awal `x = 12`?",
+        prompt: "Pintu Glasier 9: Apakah nilai `x` yang dipaparkan apabila nilai awal `x = 12`?",
         code: "JIKA x >= 10\n  x = x - 4\nTAMAT JIKA\nJIKA x < 10\n  x = x + 1\nTAMAT JIKA\nPAPARKAN x",
         options: [
           { id: "a", text: "9" },
@@ -1256,7 +1256,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-3.1-q10",
         kind: "multi",
         skill: "understand",
-        prompt: "Pintu Glasier 10 — Pilih SEMUA ciri pseudokod yang betul mengikut buku teks ASK Tingkatan 1.",
+        prompt: "Pintu Glasier 10: Pilih SEMUA ciri pseudokod yang betul mengikut buku teks ASK Tingkatan 1.",
         options: [
           { id: "a", text: "Mesti bermula dengan perkataan MULA dan berakhir dengan perkataan TAMAT" },
           { id: "b", text: "Ditulis menggunakan ayat yang ringkas dan jelas mengikut urutan logik" },
@@ -1273,7 +1273,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Pintu Glasier 11 — Apakah nilai `langkah` yang dipaparkan apabila `n = 16`?",
+        prompt: "Pintu Glasier 11: Apakah nilai `langkah` yang dipaparkan apabila `n = 16`?",
         code: "SETKAN langkah = 0\nSELAGI n > 1\n  n = n / 2\n  langkah = langkah + 1\nTAMAT SELAGI\nPAPARKAN langkah",
         accept: ["4"],
         traps: [

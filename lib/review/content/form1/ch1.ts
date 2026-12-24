@@ -1317,7 +1317,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1-q01",
         kind: "match",
         skill: "understand",
-        prompt: "Kunci 1 — Padankan setiap tindakan penganjuran Hari Sukan Sekolah dengan teknik pemikiran komputasional.",
+        prompt: "Kunci 1: Padankan setiap tindakan penganjuran Hari Sukan Sekolah dengan teknik pemikiran komputasional.",
         pairs: [
           { id: "p1", left: "Membahagikan pengurusan kepada acara balapan, acara padang, pertolongan cemas dan perbarisan", right: "Teknik Leraian" },
           { id: "p2", left: "Menyedari setiap saringan 100 meter mengambil masa sekitar 4 minit pada setiap tahun", right: "Teknik Pengecaman Corak" },
@@ -1330,7 +1330,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1-q02",
         kind: "order",
         skill: "apply",
-        prompt: "Kunci 2 — Susun langkah mengira baki wang bayaran murid di koperasi sekolah secara tertib.",
+        prompt: "Kunci 2: Susun langkah mengira baki wang bayaran murid di koperasi sekolah secara tertib.",
         steps: [
           { id: "s1", text: "Senaraikan harga seunit dan kuantiti setiap barang yang dibeli" },
           { id: "s2", text: "Darabkan harga × kuantiti bagi setiap barang dan jumlahkan kesemuanya" },
@@ -1345,7 +1345,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Kunci 3 — Anda perlu menentukan bilangan bas sewa khas untuk membawa 170 orang murid Tingkatan 1 ke Petrosains. Kategorikan maklumat berikut.",
+          "Kunci 3: Anda perlu menentukan bilangan bas sewa khas untuk membawa 170 orang murid Tingkatan 1 ke Petrosains. Kategorikan maklumat berikut.",
         buckets: [
           { id: "imp", label: "Aspek Penting (Kekalkan)" },
           { id: "unimp", label: "Perkara Tidak Penting (Abaikan)" },
@@ -1365,7 +1365,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "apply",
         inputMode: "numeric",
         prompt:
-          "Kunci 4 — Seramai 170 orang murid + 10 orang guru pengiring = 180 penumpang. Setiap bas memuatkan 44 penumpang. Berapakah bilangan MINIMUM bas yang perlu disewa supaya tiada sesiapa tertinggal?",
+          "Kunci 4: Seramai 170 orang murid + 10 orang guru pengiring = 180 penumpang. Setiap bas memuatkan 44 penumpang. Berapakah bilangan MINIMUM bas yang perlu disewa supaya tiada sesiapa tertinggal?",
         accept: ["5"],
         traps: [{ answer: "4", misconception: "ct-drops-essential" }],
         explanation: "180 ÷ 44 = 4 berbaki 4 orang. Empat buah bas hanya memuatkan 176 orang, maka perlu dibundarkan ke atas kepada 5 buah bas.",
@@ -1375,7 +1375,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 5 — Rantaian sarang lebah berbentuk heksagon sebaris: 1 heksagon mempunyai 6 dinding, 2 heksagon bercantum berkongsi 1 dinding (jumlah 11 dinding), 3 heksagon sebaris mempunyai 16 dinding. Formula manakah mewakili n heksagon sebaris?",
+          "Kunci 5: Rantaian sarang lebah berbentuk heksagon sebaris: 1 heksagon mempunyai 6 dinding, 2 heksagon bercantum berkongsi 1 dinding (jumlah 11 dinding), 3 heksagon sebaris mempunyai 16 dinding. Formula manakah mewakili n heksagon sebaris?",
         options: [
           { id: "a", text: "5n + 1" },
           { id: "b", text: "6n", misconception: "ct-formula-offset" },
@@ -1390,7 +1390,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         inputMode: "numeric",
-        prompt: "Kunci 6 — Berdasarkan formula sarang lebah `Dinding = 5n + 1`, berapakah jumlah dinding bagi 9 heksagon yang bercantum sebaris?",
+        prompt: "Kunci 6: Berdasarkan formula sarang lebah `Dinding = 5n + 1`, berapakah jumlah dinding bagi 9 heksagon yang bercantum sebaris?",
         accept: ["46"],
         traps: [{ answer: "54", misconception: "ct-formula-offset" }],
         explanation: "5 × 9 + 1 = 45 + 1 = 46 dinding.",
@@ -1400,7 +1400,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 7 — Aisha mendapati bateri telefonnya menyusut 12% setiap jam semasa panggilan video: 100%, 88%, 76%, 64%… Apakah DUA teknik yang digunakannya apabila dia menulis rumus `Bateri = 100 − 12j`?",
+          "Kunci 7: Aisha mendapati bateri telefonnya menyusut 12% setiap jam semasa panggilan video: 100%, 88%, 76%, 64%… Apakah DUA teknik yang digunakannya apabila dia menulis rumus `Bateri = 100 − 12j`?",
         options: [
           { id: "a", text: "Pengecaman corak dan pengitlakan" },
           { id: "b", text: "Leraian dan peniskalaan", misconception: "ct-technique-confusion" },
@@ -1415,7 +1415,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 8 — Masalah manakah mempunyai ciri kesamaan struktur yang SAMA dengan mengira bilangan bas 44 tempat duduk bagi 180 penumpang?",
+          "Kunci 8: Masalah manakah mempunyai ciri kesamaan struktur yang SAMA dengan mengira bilangan bas 44 tempat duduk bagi 180 penumpang?",
         options: [
           { id: "a", text: "Mengira papan telur (12 biji sepapan) untuk 100 biji telur" },
           { id: "b", text: "Mengira kos minyak bas sekolah bagi perjalanan sejauh 180 km", misconception: "ct-surface-similarity" },
@@ -1429,7 +1429,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1-q09",
         kind: "mcq",
         skill: "apply",
-        prompt: "Kunci 9 — Semak jujukan nombor berikut: 3, 7, 15, 31, ? Apakah sebutan seterusnya?",
+        prompt: "Kunci 9: Semak jujukan nombor berikut: 3, 7, 15, 31, ? Apakah sebutan seterusnya?",
         options: [
           { id: "a", text: "63" },
           { id: "b", text: "47", misconception: "ct-linear-vs-diff" },
@@ -1443,7 +1443,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1-q10",
         kind: "multi",
         skill: "understand",
-        prompt: "Kunci 10 — Pilih SEMUA pernyataan yang tepat tentang penyelesaian masalah berasaskan pemikiran komputasional.",
+        prompt: "Kunci 10: Pilih SEMUA pernyataan yang tepat tentang penyelesaian masalah berasaskan pemikiran komputasional.",
         options: [
           { id: "a", text: "Masalah kompleks dipecahkan kepada bahagian-bahagian kecil yang mudah diurus (leraian)" },
           { id: "b", text: "Langkah disusun secara tertib supaya input tersedia sebelum pengiraan dilakukan" },
@@ -1457,7 +1457,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1-q11",
         kind: "order",
         skill: "analyse",
-        prompt: "Kunci 11 — Susun langkah penyediaan pelan laluan kecemasan kebakaran sekolah mengikut urutan pemikiran komputasional.",
+        prompt: "Kunci 11: Susun langkah penyediaan pelan laluan kecemasan kebakaran sekolah mengikut urutan pemikiran komputasional.",
         steps: [
           { id: "s1", text: "Bahagikan kawasan sekolah mengikut Blok A, Blok B, makmal dan padang berkumpul" },
           { id: "s2", text: "Kenal pasti corak laluan tangga kecemasan paling dekat pada setiap aras" },

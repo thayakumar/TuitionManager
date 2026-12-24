@@ -1979,7 +1979,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Pintu 1 — Asingkan ciri atau formula berikut kepada algoritma yang tepat.",
+          "Pintu 1: Asingkan ciri atau formula berikut kepada algoritma yang tepat.",
         buckets: [
           { id: "ls", label: "Linear Search" },
           { id: "bs", label: "Binary Search" },
@@ -2000,7 +2000,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Pintu 2 — Susun langkah binary search untuk mencari huruf `'F'` (indeks `5`) dalam senarai 26 abjad `A..Z` (`i = 0`, `j = 25`, Uji Minda 3.8 buku teks).",
+          "Pintu 2: Susun langkah binary search untuk mencari huruf `'F'` (indeks `5`) dalam senarai 26 abjad `A..Z` (`i = 0`, `j = 25`, Uji Minda 3.8 buku teks).",
         steps: [
           { id: "s1", text: "m = (0 + 25) // 2 = 12 ('M'); oleh sebab 'F' < 'M', setkan j = 11" },
           { id: "s2", text: "m = (0 + 11) // 2 = 5 ('F'); bandingkan 'F' == L5 ('F')" },
@@ -2015,7 +2015,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pintu 3 — Klik baris yang menyebabkan algoritma bubble sort urutan menaik ini gagal menukar nilai dengan betul.",
+          "Pintu 3: Klik baris yang menyebabkan algoritma bubble sort urutan menaik ini gagal menukar nilai dengan betul.",
         lines: [
           "for i < n - 1",
           "    Setkan j = 0",
@@ -2037,7 +2037,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pintu 4 — Klik baris pada pseudokod binary search yang menyebabkan separuh senarai yang SALAH diabaikan apabila `b > Lm`.",
+          "Pintu 4: Klik baris pada pseudokod binary search yang menyebabkan separuh senarai yang SALAH diabaikan apabila `b > Lm`.",
         lines: [
           "while i <= j",
           "    m = (i + j) // 2",
@@ -2057,7 +2057,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Pintu 5 — Diberi senarai `[8, 3, 6, 2]`. Selepas **pusingan pertama penuh (`i = 0`) bubble sort urutan menaik**, apakah nombor yang berada pada indeks terakhir (`L3`)?",
+          "Pintu 5: Diberi senarai `[8, 3, 6, 2]`. Selepas **pusingan pertama penuh (`i = 0`) bubble sort urutan menaik**, apakah nombor yang berada pada indeks terakhir (`L3`)?",
         accept: ["8"],
         inputMode: "numeric",
         placeholder: "Taip nombor...",
@@ -2073,7 +2073,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 6 — Menggunakan formula nB = ⌈√n⌉ (had atas bagi punca kuasa dua n), berapakah bilangan baldi nB yang diperlukan bagi mengisih **30 item** menggunakan bucket sort?",
+          "Pintu 6: Menggunakan formula nB = ⌈√n⌉ (had atas bagi punca kuasa dua n), berapakah bilangan baldi nB yang diperlukan bagi mengisih **30 item** menggunakan bucket sort?",
         accept: ["6"],
         inputMode: "numeric",
         placeholder: "Taip bilangan baldi...",
@@ -2089,7 +2089,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Pintu 7 — Diberi senarai `L = [14, 29, 7, 45, 19, 33]`. Berapakah bilangan perbandingan `Li == T` yang berlaku dalam **linear search** untuk mencari `T = 45`?",
+          "Pintu 7: Diberi senarai `L = [14, 29, 7, 45, 19, 33]`. Berapakah bilangan perbandingan `Li == T` yang berlaku dalam **linear search** untuk mencari `T = 45`?",
         accept: ["4"],
         inputMode: "numeric",
         placeholder: "Taip bilangan perbandingan...",
@@ -2105,7 +2105,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Pintu 8 — Pilih SEMUA pernyataan yang BENAR mengenai perbandingan search dan sort.",
+          "Pintu 8: Pilih SEMUA pernyataan yang BENAR mengenai perbandingan search dan sort.",
         options: [
           { id: "a", text: "Binary search wajib dilakukan ke atas senarai yang telah diisih" },
           { id: "b", text: "Linear search boleh digunakan pada senarai yang belum diisih" },
@@ -2121,7 +2121,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Pintu 9 — Seorang pustakawan mengasingkan 800 buku baharu ke dalam 10 troli mengikut nombor ratus DDC (`000–900`), kemudian menyusun buku di atas setiap troli mengikut nombor menaik. Apakah gabungan teknik yang digunakan?",
+          "Pintu 9: Seorang pustakawan mengasingkan 800 buku baharu ke dalam 10 troli mengikut nombor ratus DDC (`000–900`), kemudian menyusun buku di atas setiap troli mengikut nombor menaik. Apakah gabungan teknik yang digunakan?",
         options: [
           { id: "a", text: "Gabungan dua teknik sort: Bucket sort diikuti Bubble sort" },
           { id: "b", text: "Gabungan dua teknik search: Linear search diikuti Binary search", misconception: "mc-f3-31-gabungan" },
@@ -2137,7 +2137,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Pintu 10 — Diberi `L = [5, 10, 15, 20, 25, 30, 35, 40, 45]` (`i = 0, j = 8`). Semasa mencari `b = 40` dengan binary search, apakah turutan item tengah `Lm` yang disemak?",
+          "Pintu 10: Diberi `L = [5, 10, 15, 20, 25, 30, 35, 40, 45]` (`i = 0, j = 8`). Semasa mencari `b = 40` dengan binary search, apakah turutan item tengah `Lm` yang disemak?",
         options: [
           { id: "a", text: "25 (indeks 4) → 35 (indeks 6) → 40 (indeks 7)" },
           { id: "b", text: "5 → 10 → 15 → 20 → 25 → 30 → 35 → 40", misconception: "mc-f3-31-ciri-umum" },
@@ -2153,7 +2153,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Pintu 11 — Dalam carta alir linear search (Rajah 3.4), bilakah mesej `'Item tiada dalam senarai'` dipaparkan?",
+          "Pintu 11: Dalam carta alir linear search (Rajah 3.4), bilakah mesej `'Item tiada dalam senarai'` dipaparkan?",
         options: [
           { id: "a", text: "Apabila `i >= n`, iaitu semua item telah disemak tanpa padanan" },
           { id: "b", text: "Sebaik sahaja item pertama `L0` tidak sama dengan `T`", misconception: "mc-f3-31-ralat-alg" },

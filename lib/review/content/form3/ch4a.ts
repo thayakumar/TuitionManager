@@ -1827,7 +1827,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Pintu 1 — Padankan setiap istilah pangkalan data hubungan dengan takrifannya.",
+          "Pintu 1: Padankan setiap istilah pangkalan data hubungan dengan takrifannya.",
         pairs: [
           {
             id: "p1",
@@ -1858,7 +1858,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Pintu 2 — Susun pernyataan SQL lengkap untuk memilih `ID_Murid` dan `Nama_Murid` bagi murid lelaki berkaum Melayu, diisih mengikut nama secara menaik.",
+          "Pintu 2: Susun pernyataan SQL lengkap untuk memilih `ID_Murid` dan `Nama_Murid` bagi murid lelaki berkaum Melayu, diisih mengikut nama secara menaik.",
         steps: [
           { id: "s1", text: "SELECT ID_Murid, Nama_Murid" },
           { id: "s2", text: "FROM MURID" },
@@ -1874,7 +1874,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Pintu 3 — Asingkan susun atur (*layout*) berikut mengikut tetingkap yang memaparkannya dalam buku teks: **Form Wizard (Borang)** atau **Report Wizard berkumpulan (Laporan, Rajah 4.41)**, iaitu Report Wizard selepas aras kumpulan (*grouping*) dipilih.",
+          "Pintu 3: Asingkan susun atur (*layout*) berikut mengikut tetingkap yang memaparkannya dalam buku teks: **Form Wizard (Borang)** atau **Report Wizard berkumpulan (Laporan, Rajah 4.41)**, iaitu Report Wizard selepas aras kumpulan (*grouping*) dipilih.",
         buckets: [
           { id: "form", label: "Susun atur Form Wizard" },
           { id: "report", label: "Susun atur Report Wizard berkumpulan (Rajah 4.41)" },
@@ -1895,7 +1895,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 4 — Apakah kata kunci SQL yang digunakan selepas nama atribut dalam `ORDER BY` untuk menyusun rekod mengikut abjad menurun (`Z` hingga `A`)?",
+          "Pintu 4: Apakah kata kunci SQL yang digunakan selepas nama atribut dalam `ORDER BY` untuk menyusun rekod mengikut abjad menurun (`Z` hingga `A`)?",
         accept: ["DESC"],
         placeholder: "Taip kata kunci...",
         traps: [
@@ -1909,7 +1909,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Pintu 5 — Jadual `BUKU` mempunyai 5 rekod:\n1. Sains, Rak A\n2. Matematik, Rak A\n3. Sejarah, Rak B\n4. Sains, Rak B\n5. Bahasa, Rak C\n\nBerapakah rekod yang dipulangkan oleh `SELECT * FROM BUKU WHERE Subjek = \"Sains\" OR Rak = \"A\"`?",
+          "Pintu 5: Jadual `BUKU` mempunyai 5 rekod:\n1. Sains, Rak A\n2. Matematik, Rak A\n3. Sejarah, Rak B\n4. Sains, Rak B\n5. Bahasa, Rak C\n\nBerapakah rekod yang dipulangkan oleh `SELECT * FROM BUKU WHERE Subjek = \"Sains\" OR Rak = \"A\"`?",
         accept: ["3"],
         inputMode: "numeric",
         placeholder: "Taip bilangan rekod...",
@@ -1925,7 +1925,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "recall",
         prompt:
-          "Pintu 6 — Berapakah had panjang maksimum aksara bagi jenis data `Short Text` dalam Microsoft Access?",
+          "Pintu 6: Berapakah had panjang maksimum aksara bagi jenis data `Short Text` dalam Microsoft Access?",
         accept: ["255"],
         inputMode: "numeric",
         placeholder: "Taip nombor...",
@@ -1941,7 +1941,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Pintu 7 — Klik baris pernyataan SQL berikut yang mengandungi **ralat sintaks**.",
+          "Pintu 7: Klik baris pernyataan SQL berikut yang mengandungi **ralat sintaks**.",
         lines: [
           "SELECT ID_Murid, Nama_Murid, Nama_Kelas",
           "FROM MURID",
@@ -1960,7 +1960,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Pintu 8 — Pilih SEMUA situasi yang mempunyai kekardinalan **One to Many (1:M)**.",
+          "Pintu 8: Pilih SEMUA situasi yang mempunyai kekardinalan **One to Many (1:M)**.",
         options: [
           { id: "a", text: "Seorang ibu kandung melahirkan beberapa orang anak" },
           { id: "b", text: "Sebuah negeri mempunyai banyak daerah pentadbiran" },
@@ -1976,7 +1976,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Pintu 9 — Apakah yang berlaku apabila kotak **Enforce Referential Integrity** ditandakan semasa membina hubungan antara jadual `MURID` dan jadual `MARKAH`?",
+          "Pintu 9: Apakah yang berlaku apabila kotak **Enforce Referential Integrity** ditandakan semasa membina hubungan antara jadual `MURID` dan jadual `MARKAH`?",
         options: [
           { id: "a", text: "Rekod `MARKAH` tidak boleh merujuk `ID_Murid` yang tiada dalam `MURID`" },
           { id: "b", text: "Rekod `MURID` dipadam secara automatik apabila rekod `MARKAH` dipadam", misconception: "mc-f3-41-objek-access" },
@@ -1992,7 +1992,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Pintu 10 — Mengapakah pernyataan `SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Jantina = \"PEREMPUAN\";` memulangkan **0 rekod**?",
+          "Pintu 10: Mengapakah pernyataan `SELECT * FROM MURID WHERE Jantina = \"LELAKI\" AND Jantina = \"PEREMPUAN\";` memulangkan **0 rekod**?",
         options: [
           { id: "a", text: "Tiada satu rekod boleh bernilai `LELAKI` dan `PEREMPUAN` serentak" },
           { id: "b", text: "Simbol `*` tidak boleh digabungkan dengan klausa `WHERE`", misconception: "mc-f3-41-sintaks-sql" },
@@ -2008,7 +2008,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "recall",
         prompt:
-          "Pintu 11 — Objek Microsoft Access manakah yang digunakan untuk mengekstrak data daripada dua jadual berhubung sebelum dijana menjadi laporan berformat?",
+          "Pintu 11: Objek Microsoft Access manakah yang digunakan untuk mengekstrak data daripada dua jadual berhubung sebelum dijana menjadi laporan berformat?",
         options: [
           { id: "a", text: "Pertanyaan (Query)" },
           { id: "b", text: "Borang dengan subborang (Form)", misconception: "mc-f3-41-objek-access" },

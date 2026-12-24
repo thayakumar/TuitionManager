@@ -3007,7 +3007,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b01",
         "kind": "sort",
         "skill": "understand",
-        "prompt": "Pintu 1 — Asingkan setiap ungkapan Python berikut mengikut jenis data nilai yang terhasil.",
+        "prompt": "Pintu 1: Asingkan setiap ungkapan Python berikut mengikut jenis data nilai yang terhasil.",
         "buckets": [
           {
             "id": "int",
@@ -3082,7 +3082,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b02",
         "kind": "order",
         "skill": "apply",
-        "prompt": "Pintu 2 — Susun baris kod Python untuk mengira luas permukaan bulatan menggunakan pemalar `pi = 3.142` dan jejari input pengguna, dibundarkan kepada 2 tempat perpuluhan.",
+        "prompt": "Pintu 2: Susun baris kod Python untuk mengira luas permukaan bulatan menggunakan pemalar `pi = 3.142` dan jejari input pengguna, dibundarkan kepada 2 tempat perpuluhan.",
         "steps": [
           {
             "id": "s1",
@@ -3109,7 +3109,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b03",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Pintu 3 — Klik baris yang menyebabkan **ralat masa larian** sebaik sahaja atur cara dilaksanakan.",
+        "prompt": "Pintu 3: Klik baris yang menyebabkan **ralat masa larian** sebaik sahaja atur cara dilaksanakan.",
         "lines": [
           "DISKAUN_TETAP = 5.00",
           "harga_barang = input(float(\"Masukkan harga: RM \"))",
@@ -3126,7 +3126,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b04",
         "kind": "bug",
         "skill": "debug",
-        "prompt": "Pintu 4 — Klik baris yang mengandungi **ralat sintaks** pada pengecam pemboleh ubah.",
+        "prompt": "Pintu 4: Klik baris yang mengandungi **ralat sintaks** pada pengecam pemboleh ubah.",
         "lines": [
           "bil_murid = 30",
           "yuran seorang = 15.50",
@@ -3143,7 +3143,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b05",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 5 — Berapakah bilangan aksara dalam nilai string `\"ASK T2\"`?",
+        "prompt": "Pintu 5: Berapakah bilangan aksara dalam nilai string `\"ASK T2\"`?",
         "accept": [
           "6"
         ],
@@ -3164,7 +3164,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b06",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 6 — Diberi `m = 29` dan `n = 6`. Apakah nilai bagi `(m // n) + (m % n)`?",
+        "prompt": "Pintu 6: Diberi `m = 29` dan `n = 6`. Apakah nilai bagi `(m // n) + (m % n)`?",
         "accept": [
           "9"
         ],
@@ -3189,7 +3189,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b07",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 7 — Diberi `skor = 85` dan `hadir_penuh = False`. Apakah output bagi:\n\n`print(skor >= 80 and not hadir_penuh)`",
+        "prompt": "Pintu 7: Diberi `skor = 85` dan `hadir_penuh = False`. Apakah output bagi:\n\n`print(skor >= 80 and not hadir_penuh)`",
         "accept": [
           "True"
         ],
@@ -3206,7 +3206,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b08",
         "kind": "input",
         "skill": "trace",
-        "prompt": "Pintu 8 — Apakah output bagi `print(2 ** 5 - 10)`?",
+        "prompt": "Pintu 8: Apakah output bagi `print(2 ** 5 - 10)`?",
         "accept": [
           "22"
         ],
@@ -3227,7 +3227,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b09",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Pintu 9 — Antara pengecam berikut, yang manakah SAH digunakan dalam Python? Garis bawah `_` dibenarkan, seperti `jum_buku` dalam kod buku teks.",
+        "prompt": "Pintu 9: Antara pengecam berikut, yang manakah SAH digunakan dalam Python? Garis bawah `_` dibenarkan, seperti `jum_buku` dalam kod buku teks.",
         "options": [
           {
             "id": "a",
@@ -3256,7 +3256,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b10",
         "kind": "mcq",
         "skill": "debug",
-        "prompt": "Pintu 10 — Apakah jenis ralat sekiranya pengatur cara menulis formula `luas_segi_tiga = tapak * tinggi` (terlupa membahagi dengan 2)?",
+        "prompt": "Pintu 10: Apakah jenis ralat sekiranya pengatur cara menulis formula `luas_segi_tiga = tapak * tinggi` (terlupa membahagi dengan 2)?",
         "options": [
           {
             "id": "a",
@@ -3285,7 +3285,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.1-b11",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Pintu 11 — Jika pengguna memasukkan `\"7\"` bagi `x = input(\"Nilai: \")`, apakah hasil `print(x * 3)` dalam Python?",
+        "prompt": "Pintu 11: Jika pengguna memasukkan `\"7\"` bagi `x = input(\"Nilai: \")`, apakah hasil `print(x * 3)` dalam Python?",
         "options": [
           {
             "id": "a",

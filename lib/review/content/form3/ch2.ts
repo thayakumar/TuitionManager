@@ -1648,7 +1648,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Pintu 1 — Padankan setiap kaedah sifer dengan mekanisme penyulitannya yang tepat.",
+          "Pintu 1: Padankan setiap kaedah sifer dengan mekanisme penyulitannya yang tepat.",
         pairs: [
           {
             id: "p1",
@@ -1684,7 +1684,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Pintu 2 — Asingkan setiap situasi berikut kepada perkhidmatan keselamatan kriptografi yang diwakilinya.",
+          "Pintu 2: Asingkan setiap situasi berikut kepada perkhidmatan keselamatan kriptografi yang diwakilinya.",
         buckets: [
           { id: "kerahsiaan", label: "Kerahsiaan" },
           { id: "pengesahan", label: "Pengesahan" },
@@ -1705,7 +1705,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 3 — Sulitkan mesej `CUBA JAYA` menggunakan **Reverse cipher berdasarkan seluruh mesej**.",
+          "Pintu 3: Sulitkan mesej `CUBA JAYA` menggunakan **Reverse cipher berdasarkan seluruh mesej**.",
         accept: ["AYAJ ABUC"],
         placeholder: "Taip teks sifer...",
         traps: [
@@ -1719,7 +1719,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 4 — Menggunakan jadual Caesar Cipher buku teks dengan `K = 3` (Contoh 2.1):\nBiasa: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nSifer: `X Y Z A B C D E F G H I J K L M N O P Q R S T U V W`\nNyahsulitkan perkataan `HXKQFK`.",
+          "Pintu 4: Menggunakan jadual Caesar Cipher buku teks dengan `K = 3` (Contoh 2.1):\nBiasa: `A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`\nSifer: `X Y Z A B C D E F G H I J K L M N O P Q R S T U V W`\nNyahsulitkan perkataan `HXKQFK`.",
         accept: ["KANTIN"],
         placeholder: "Taip 6 huruf...",
         traps: [
@@ -1733,7 +1733,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 5 — Sulitkan perkataan `MALAM` menggunakan **Rail Fence Cipher** dengan `kunci = 2`.",
+          "Pintu 5: Sulitkan perkataan `MALAM` menggunakan **Rail Fence Cipher** dengan `kunci = 2`.",
         accept: ["MLMAA"],
         placeholder: "Taip 5 huruf...",
         traps: [
@@ -1747,7 +1747,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Pintu 6 — Dalam **Columnar Transposition**, satu teks sifer sepanjang **28 abjad** menggunakan kata kunci `MEJA` (**4 abjad**). Berapakah bilangan baris jadual yang diperlukan?",
+          "Pintu 6: Dalam **Columnar Transposition**, satu teks sifer sepanjang **28 abjad** menggunakan kata kunci `MEJA` (**4 abjad**). Berapakah bilangan baris jadual yang diperlukan?",
         accept: ["7"],
         inputMode: "numeric",
         placeholder: "Taip bilangan baris...",
@@ -1763,7 +1763,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Pintu 7 — Susun langkah menyulitkan mesej menggunakan **Columnar Transposition** (Contoh 2.3 buku teks).",
+          "Pintu 7: Susun langkah menyulitkan mesej menggunakan **Columnar Transposition** (Contoh 2.3 buku teks).",
         steps: [
           { id: "s1", text: "Pilih perkataan kunci dan nomborkan lajur mengikut urutan abjad A–Z" },
           { id: "s2", text: "Kira bilangan baris jadual: jumlah abjad mesej dibahagi bilangan abjad kunci" },
@@ -1779,7 +1779,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Pintu 8 — Pilih SEMUA pernyataan yang BENAR tentang **Sifer Kunci Tidak Simetri**.",
+          "Pintu 8: Pilih SEMUA pernyataan yang BENAR tentang **Sifer Kunci Tidak Simetri**.",
         options: [
           { id: "a", text: "Melibatkan penggunaan dua kunci berbeza iaitu kunci awam dan kunci persendirian" },
           { id: "b", text: "Kunci awam boleh digunakan oleh sesiapa sahaja untuk melakukan penyulitan" },
@@ -1795,7 +1795,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Pintu 9 — Mengapakah **Columnar Transposition** lebih selamat untuk melindungi fail sulit berbanding **Caesar Cipher**?",
+          "Pintu 9: Mengapakah **Columnar Transposition** lebih selamat untuk melindungi fail sulit berbanding **Caesar Cipher**?",
         options: [
           { id: "a", text: "Kerana Caesar hanya ada 25 anjakan yang mudah dicuba-jaya" },
           { id: "b", text: "Kerana Columnar Transposition tidak memerlukan kunci langsung", misconception: "mc-f3-21-transposition" },
@@ -1811,7 +1811,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Pintu 10 — Apakah yang berlaku kepada **ruang kosong (space)** antara perkataan semasa menyulitkan mesej menggunakan **Rail Fence Cipher** (Rajah 2.9 buku teks)?",
+          "Pintu 10: Apakah yang berlaku kepada **ruang kosong (space)** antara perkataan semasa menyulitkan mesej menggunakan **Rail Fence Cipher** (Rajah 2.9 buku teks)?",
         options: [
           { id: "a", text: "Diabaikan, kemudian diletakkan semula oleh penerima" },
           { id: "b", text: "Ruang kosong dikira sebagai satu aksara dalam corak zig-zag", misconception: "mc-f3-21-transposition" },
@@ -1827,7 +1827,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Pintu 11 — Teks sifer `NVHVQ` menggunakan Reverse cipher berdasarkan abjad (`A↔Z, B↔Y, ..., M↔N`). Apakah teks biasanya?",
+          "Pintu 11: Teks sifer `NVHVQ` menggunakan Reverse cipher berdasarkan abjad (`A↔Z, B↔Y, ..., M↔N`). Apakah teks biasanya?",
         options: [
           { id: "a", text: "MESEJ" },
           { id: "b", text: "SULIT", misconception: "mc-f3-21-reverse" },

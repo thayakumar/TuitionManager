@@ -1261,7 +1261,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Bilik Arked 1 — Jejak skrip Scratch ini dengan teliti. Apakah nombor yang disebut oleh objek?",
+        prompt: "Bilik Arked 1: Jejak skrip Scratch ini dengan teliti. Apakah nombor yang disebut oleh objek?",
         code: "set [x] to (2)\nrepeat (3)\n  set [x] to ((x) + (x))\nend\nchange [x] by (-4)\nsay (x)",
         accept: ["12"],
         traps: [
@@ -1274,7 +1274,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q02",
         kind: "sort",
         skill: "analyse",
-        prompt: "Bilik Arked 2 — Asingkan setiap situasi kesilapan pengaturcaraan berikut mengikut kategori ralatnya.",
+        prompt: "Bilik Arked 2: Asingkan setiap situasi kesilapan pengaturcaraan berikut mengikut kategori ralatnya.",
         buckets: [
           { id: "syn", label: "Ralat Sintaks" },
           { id: "run", label: "Ralat Masa Larian" },
@@ -1292,7 +1292,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q03",
         kind: "order",
         skill: "recall",
-        prompt: "Bilik Arked 3 — Susun kelima-lima fasa pembangunan atur cara mengikut tertib yang betul.",
+        prompt: "Bilik Arked 3: Susun kelima-lima fasa pembangunan atur cara mengikut tertib yang betul.",
         steps: [
           { id: "s1", text: "Analisis masalah" },
           { id: "s2", text: "Reka bentuk atur cara" },
@@ -1307,7 +1307,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q04",
         kind: "bug",
         skill: "debug",
-        prompt: "Bilik Arked 4 — Skrip ini mengira berapa banyak daripada 4 nombor yang dimasukkan melebihi 50, tetapi SENTIASA memaparkan `0` atau `1` sahaja! Tekan baris yang salah:",
+        prompt: "Bilik Arked 4: Skrip ini mengira berapa banyak daripada 4 nombor yang dimasukkan melebihi 50, tetapi SENTIASA memaparkan `0` atau `1` sahaja! Tekan baris yang salah:",
         lines: [
           "when green flag clicked",
           "repeat (4)",
@@ -1325,7 +1325,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         inputMode: "numeric",
-        prompt: "Bilik Arked 5 — Bagi melukis sebuah **heksagon sekata** (6 sisi sama panjang) dalam Scratch (`repeat (6)`), berapakah darjah sudut pusingan pada setiap bucu?",
+        prompt: "Bilik Arked 5: Bagi melukis sebuah **heksagon sekata** (6 sisi sama panjang) dalam Scratch (`repeat (6)`), berapakah darjah sudut pusingan pada setiap bucu?",
         accept: ["60", "60°", "60 darjah", "60 degrees"],
         explanation: "360° ÷ 6 sisi = 60° pusingan pada setiap bucu.",
       },
@@ -1333,7 +1333,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q06",
         kind: "match",
         skill: "understand",
-        prompt: "Bilik Arked 6 — Padankan setiap blok Scratch dengan konsep algoritma yang diwakilinya.",
+        prompt: "Bilik Arked 6: Padankan setiap blok Scratch dengan konsep algoritma yang diwakilinya.",
         pairs: [
           { id: "p1", left: "set [skor] to (0)", right: "penetapan nilai awal pemboleh ubah" },
           { id: "p2", left: "if <...> then ... else ...", right: "Struktur kawalan dwipilihan" },
@@ -1346,7 +1346,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q07",
         kind: "mcq",
         skill: "trace",
-        prompt: "Bilik Arked 7 — Apakah nilai yang disebut oleh objek jika 3 input berturutan ialah `12, 4, 9`?",
+        prompt: "Bilik Arked 7: Apakah nilai yang disebut oleh objek jika 3 input berturutan ialah `12, 4, 9`?",
         code: "set [kecil] to (999)\nrepeat (3)\n  ask [Nombor:] and wait\n  if <(answer) < (kecil)> then\n    set [kecil] to (answer)\n  end\nend\nsay (kecil)",
         options: [
           { id: "a", text: "4" },
@@ -1361,7 +1361,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q08",
         kind: "order",
         skill: "apply",
-        prompt: "Bilik Arked 8 — Susun skrip Scratch untuk mengira `jumlah` bayaran bagi buku nota berharga RM3 senaskhah, dengan potongan RM2 sekiranya `jumlah > 15`.",
+        prompt: "Bilik Arked 8: Susun skrip Scratch untuk mengira `jumlah` bayaran bagi buku nota berharga RM3 senaskhah, dengan potongan RM2 sekiranya `jumlah > 15`.",
         steps: [
           { id: "s1", text: "when green flag clicked & ask [Bilangan buku:] and wait" },
           { id: "s2", text: "set [jumlah] to ((answer) * (3))" },
@@ -1375,7 +1375,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q09",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Bilik Arked 9 — Apakah nilai yang terhasil daripada blok perbandingan heksagon `<(15 / 3) = [5]>`?",
+        prompt: "Bilik Arked 9: Apakah nilai yang terhasil daripada blok perbandingan heksagon `<(15 / 3) = [5]>`?",
         options: [
           { id: "a", text: "True (Benar)" },
           { id: "b", text: "False (Palsu)" },
@@ -1389,7 +1389,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-4.1-q10",
         kind: "multi",
         skill: "understand",
-        prompt: "Bilik Arked 10 — Pilih SEMUA hasil kerja yang disediakan SEBELUM Fasa Pengekodan dimulakan.",
+        prompt: "Bilik Arked 10: Pilih SEMUA hasil kerja yang disediakan SEBELUM Fasa Pengekodan dimulakan.",
         options: [
           { id: "a", text: "Penentuan Input, Proses dan Output daripada Fasa Analisis Masalah" },
           { id: "b", text: "Pseudokod dan Carta Alir daripada Fasa Reka Bentuk Atur Cara" },
@@ -1404,7 +1404,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         inputMode: "numeric",
-        prompt: "Bilik Arked 11 — Apakah nilai akhir `kira` yang dipaparkan?",
+        prompt: "Bilik Arked 11: Apakah nilai akhir `kira` yang dipaparkan?",
         code: "set [kira] to (0)\nset [n] to (1)\nrepeat (5)\n  if <(n) > [2]> then\n    change [kira] by (2)\n  end\n  change [n] by (1)\nend\nsay (kira)",
         accept: ["6"],
         traps: [{ answer: "10", misconception: "prog-branch-fallthrough" }],

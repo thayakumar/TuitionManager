@@ -2336,7 +2336,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Kunci 1 — Sulitkan kata laluan teks biasa `KUNCI` menggunakan Caesar Cipher dengan nilai anjakan `n = 3`. Taipkan teks sifer yang terhasil.",
+          "Kunci 1: Sulitkan kata laluan teks biasa `KUNCI` menggunakan Caesar Cipher dengan nilai anjakan `n = 3`. Taipkan teks sifer yang terhasil.",
         accept: ["NXQFL"],
         inputMode: "text",
         placeholder: "Taip teks sifer",
@@ -2352,7 +2352,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Kunci 2 — Nyahsulitkan pembayang lokasi `VWRU VXNDQ` daripada aktiviti pencarian harta karun menggunakan Caesar Cipher dengan nilai anjakan `n = 3`.",
+          "Kunci 2: Nyahsulitkan pembayang lokasi `VWRU VXNDQ` daripada aktiviti pencarian harta karun menggunakan Caesar Cipher dengan nilai anjakan `n = 3`.",
         accept: ["STOR SUKAN"],
         inputMode: "text",
         placeholder: "Taip lokasi teks biasa",
@@ -2368,7 +2368,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Kunci 3 — Asingkan ciri undang-undang siber berikut mengikut negara yang tepat berdasarkan Jadual 1.1.2.",
+          "Kunci 3: Asingkan ciri undang-undang siber berikut mengikut negara yang tepat berdasarkan Jadual 1.1.2.",
         buckets: [
           { id: "as", label: "Amerika Syarikat" },
           { id: "china", label: "China" },
@@ -2419,7 +2419,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Kunci 4 — Padankan setiap senario keselamatan atau kerjaya dengan konsep Bab 1.1 yang betul.",
+          "Kunci 4: Padankan setiap senario keselamatan atau kerjaya dengan konsep Bab 1.1 yang betul.",
         pairs: [
           {
             id: "p1",
@@ -2449,7 +2449,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Kunci 5 — Pilih SEMUA implikasi sosial dan ekonomi kepada negara akibat aktiviti penggodaman serta cetak rompak perisian.",
+          "Kunci 5: Pilih SEMUA implikasi sosial dan ekonomi kepada negara akibat aktiviti penggodaman serta cetak rompak perisian.",
         options: [
           { id: "a", text: "Mengancam industri kreatif dan perisian negara" },
           { id: "b", text: "Hilangnya keyakinan pelabur asing untuk membiayai R&D di negara kita" },
@@ -2470,7 +2470,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 6 — Seorang murid menulis langkah keselamatan akaun dalam senarai semak di bawah, tetapi SATU baris mengandungi amalan yang SALAH dan berbahaya. Tekan baris yang bermasalah itu.",
+          "Kunci 6: Seorang murid menulis langkah keselamatan akaun dalam senarai semak di bawah, tetapi SATU baris mengandungi amalan yang SALAH dan berbahaya. Tekan baris yang bermasalah itu.",
         lines: [
           "1. Aktifkan dua pengesahan (double verification) pada akaun e-mel dan perbankan.",
           "2. Gunakan kata laluan berasaskan tarikh lahir sendiri sepanjang 6 angka supaya tidak lupa.",
@@ -2491,7 +2491,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Kunci 7 — Kelaskan setiap tindakan berikut kepada Perlakuan Beretika atau Perlakuan Tidak Beretika menurut panduan Institut Etika Komputer.",
+          "Kunci 7: Kelaskan setiap tindakan berikut kepada Perlakuan Beretika atau Perlakuan Tidak Beretika menurut panduan Institut Etika Komputer.",
         buckets: [
           { id: "beretika", label: "Perlakuan Beretika" },
           { id: "tidak-beretika", label: "Perlakuan Tidak Beretika" },
@@ -2532,7 +2532,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "recall",
         prompt:
-          "Kunci 8 — Padankan empat fungsi utama kriptografi dengan istilah bahasa Inggerisnya yang tepat.",
+          "Kunci 8: Padankan empat fungsi utama kriptografi dengan istilah bahasa Inggerisnya yang tepat.",
         pairs: [
           {
             id: "p1",
@@ -2562,7 +2562,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "understand",
         prompt:
-          "Kunci 9 — Pilih SEMUA situasi yang dikategorikan sebagai jenayah siber dari perspektif keselamatan negara.",
+          "Kunci 9: Pilih SEMUA situasi yang dikategorikan sebagai jenayah siber dari perspektif keselamatan negara.",
         options: [
           { id: "a", text: "Serangan siber ke atas sistem kawalan trafik udara lapangan terbang" },
           { id: "b", text: "Pencerobohan pengganas siber terhadap sistem penjana elektrik nasional" },
@@ -2587,7 +2587,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt:
-          "Kunci 10 — Dalam proses komunikasi penyulitan simetri, apakah urutan perubahan bentuk mesej daripada penghantar kepada penerima?",
+          "Kunci 10: Dalam proses komunikasi penyulitan simetri, apakah urutan perubahan bentuk mesej daripada penghantar kepada penerima?",
         options: [
           {
             id: "a",
@@ -2617,7 +2617,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Kunci 11 — Amir ditugaskan membangunkan aplikasi perisian desktop menggunakan bahasa Java, C# dan C++. Di bawah bidang utama pengkomputeran manakah kerjaya Amir dikelaskan?",
+          "Kunci 11: Amir ditugaskan membangunkan aplikasi perisian desktop menggunakan bahasa Java, C# dan C++. Di bawah bidang utama pengkomputeran manakah kerjaya Amir dikelaskan?",
         options: [
           {
             id: "a",
@@ -4276,7 +4276,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         prompt:
-          "Kunci 1 — Sebuah pemproses mempunyai kelajuan sistem jam `2.4 GHz`. Berapakah nilai frekuensi kelajuan jam tersebut dalam unit `MHz`? (Masukkan nilai nombor sahaja.)",
+          "Kunci 1: Sebuah pemproses mempunyai kelajuan sistem jam `2.4 GHz`. Berapakah nilai frekuensi kelajuan jam tersebut dalam unit `MHz`? (Masukkan nilai nombor sahaja.)",
         accept: ["2400", "2,400"],
         inputMode: "numeric",
         placeholder: "Contoh: 1000",
@@ -4293,7 +4293,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Kunci 2 — Dalam pemproses semasa yang menggunakan teknik talian paip (pipelining), setiap arahan melalui 3 fasa (`IF`, `ID`, `EX`) dengan masa `1 milisaat` bagi setiap fasa. Berapakah jumlah masa (dalam milisaat) yang diperlukan untuk menyelesaikan **4 arahan** berturut-turut?",
+          "Kunci 2: Dalam pemproses semasa yang menggunakan teknik talian paip (pipelining), setiap arahan melalui 3 fasa (`IF`, `ID`, `EX`) dengan masa `1 milisaat` bagi setiap fasa. Berapakah jumlah masa (dalam milisaat) yang diperlukan untuk menyelesaikan **4 arahan** berturut-turut?",
         accept: ["6", "6ms", "6 milisaat"],
         inputMode: "numeric",
         placeholder: "Masukkan bilangan milisaat",
@@ -4310,7 +4310,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "recall",
         prompt:
-          "Kunci 3 — Padankan setiap komponen dalam seni bina Von Neumann dengan fungsinya yang tepat.",
+          "Kunci 3: Padankan setiap komponen dalam seni bina Von Neumann dengan fungsinya yang tepat.",
         pairs: [
           {
             id: "p1",
@@ -4340,7 +4340,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "match",
         skill: "understand",
         prompt:
-          "Kunci 4 — Padankan bahasa pengaturcaraan berikut dengan kaedah penterjemahan yang betul.",
+          "Kunci 4: Padankan bahasa pengaturcaraan berikut dengan kaedah penterjemahan yang betul.",
         pairs: [
           {
             id: "p1",
@@ -4370,7 +4370,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "understand",
         prompt:
-          "Kunci 5 — Asingkan komponen dan ciri berikut kepada Unit Ingatan, Unit Pemprosesan Pusat (CPU) atau Peranti Input/Output.",
+          "Kunci 5: Asingkan komponen dan ciri berikut kepada Unit Ingatan, Unit Pemprosesan Pusat (CPU) atau Peranti Input/Output.",
         buckets: [
           { id: "cpu", label: "Unit Pemprosesan Pusat (CPU)" },
           { id: "ingatan", label: "Unit Ingatan Utama" },
@@ -4400,7 +4400,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "trace",
         prompt:
-          "Kunci 6 — Susun langkah komunikasi daftar di dalam CPU semasa fasa Capai (Fetch) dan Nyahkod (Decode) berlaku.",
+          "Kunci 6: Susun langkah komunikasi daftar di dalam CPU semasa fasa Capai (Fetch) dan Nyahkod (Decode) berlaku.",
         steps: [
           {
             id: "s1",
@@ -4432,7 +4432,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Kunci 7 — Susun arahan bahasa himpunan untuk mengira nilai `Z = (K * L) - M` dan menyimpan hasilnya ke lokasi ingatan `Z`.",
+          "Kunci 7: Susun arahan bahasa himpunan untuk mengira nilai `Z = (K * L) - M` dan menyimpan hasilnya ke lokasi ingatan `Z`.",
         steps: [
           {
             id: "s1",
@@ -4460,7 +4460,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "bug",
         skill: "debug",
         prompt:
-          "Kunci 8 — Seorang pengatur cara menulis kod bahasa himpunan di bawah untuk mengira persamaan `HASIL = X * Y + Z`, tetapi SATU baris menggunakan simbol arahan yang SALAH. Tekan baris yang mengandungi ralat tersebut.",
+          "Kunci 8: Seorang pengatur cara menulis kod bahasa himpunan di bawah untuk mengira persamaan `HASIL = X * Y + Z`, tetapi SATU baris menggunakan simbol arahan yang SALAH. Tekan baris yang mengandungi ralat tersebut.",
         lines: [
           "LOAD X       ; Capai nilai X dari ingatan ke ACC",
           "DIV Y        ; Darab nilai X di dalam ACC dengan Y",
@@ -4481,7 +4481,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "analyse",
         prompt:
-          "Kunci 9 — Pilih SEMUA pernyataan yang BENAR mengenai pemproses semasa berbanding pemproses linear.",
+          "Kunci 9: Pilih SEMUA pernyataan yang BENAR mengenai pemproses semasa berbanding pemproses linear.",
         options: [
           {
             id: "a",
@@ -4515,7 +4515,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Kunci 10 — Antara pasangan komponen CPU berikut, yang manakah amat penting secara khusus untuk mengendalikan komunikasi alamat serta keluar masuk data antara memori (ingatan utama) dengan unit pemproses?",
+          "Kunci 10: Antara pasangan komponen CPU berikut, yang manakah amat penting secara khusus untuk mengendalikan komunikasi alamat serta keluar masuk data antara memori (ingatan utama) dengan unit pemproses?",
         options: [
           { id: "a", text: "Daftar MAR dan daftar MDR" },
           {
@@ -4539,7 +4539,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 11 — Mengapakah sebahagian kecil pengatur cara sistem masih menulis atur cara dalam bahasa himpunan (assembly language) walaupun bahasa aras tinggi jauh lebih mudah dipelajari?",
+          "Kunci 11: Mengapakah sebahagian kecil pengatur cara sistem masih menulis atur cara dalam bahasa himpunan (assembly language) walaupun bahasa aras tinggi jauh lebih mudah dipelajari?",
         options: [
           {
             id: "a",
