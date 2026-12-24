@@ -359,7 +359,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Ketiga-tiga format sentiasa mempunyai saiz yang sama" },
         ],
         answer: "a",
-        explanation: "BMP yang tidak dimampatkan paling besar, diikuti TIFF (mampatan tanpa hilang kualiti), dan JPEG paling kecil.",
+        explanation: "BMP yang tidak dimampatkan paling besar, diikuti TIFF (mampatan tanpa hilang kualiti), dan JPEG paling kecil. Nota: jadual jawapan buku teks (hlm. 146) menyebut saiz TIFF \"sangat besar\", tetapi soalan ini menyatakan TIFF telah dimampatkan.",
       },
       {
         id: "f1-2.2.2-q09",

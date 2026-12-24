@@ -1007,7 +1007,7 @@ document.write(jumlah);`,
           { answer: "10", misconception: "mc-f5-3a-break-vs-continue" },
         ],
         explanation:
-          "Apabila `i == 3`, `continue` melangkau baris `jumlah = jumlah + i` untuk pusingan itu sahaja dan meneruskan `i = 4`. Maka `jumlah = 1 + 2 + 4 = 7`.",
+          "Apabila `i == 3`, `continue` melangkau baris `jumlah = jumlah + i` untuk pusingan itu sahaja dan meneruskan `i = 4`. Maka `jumlah = 1 + 2 + 4 = 7`. Nota: buku teks (hlm. 190) menulis bahawa `continue` menghabiskan blok kod, tetapi JavaScript sebenarnya melangkau baris selepas `continue`.",
       },
       {
         id: "f5-3.1.4-q05",

@@ -1753,7 +1753,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f5-3.1.4-q04": {
     prompt: "Trace the `for` loop that contains the keyword `continue` below. What is the final value of `jumlah` displayed?",
-    explanation: "When `i == 3`, `continue` skips the line `jumlah = jumlah + i` for that round only and carries on with `i = 4`. So `jumlah = 1 + 2 + 4 = 7`.",
+    explanation: "When `i == 3`, `continue` skips the line `jumlah = jumlah + i` for that round only and carries on with `i = 4`. So `jumlah = 1 + 2 + 4 = 7`. Note: the textbook (page 190) says that `continue` finishes the block of code, but JavaScript really skips the lines after `continue`.",
   },
   "f5-3.1.4-q05": {
     prompt: "Look at the initial value `ulang = 4` in the `do...while` loop (Example 31). How many times is the message `Salam Sejahtera!` displayed?",

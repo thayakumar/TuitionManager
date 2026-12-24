@@ -928,7 +928,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "trace",
         inputMode: "numeric",
         prompt:
-          "Semakan kata laluan dengan had maksimum 3 percubaan (gaya Contoh Bab 3.1.4). Jika pengguna memasukkan `\"111\"` diikuti `\"abc\"` (kata laluan sebenar ialah `\"abc\"`), berapa kalikah gelung ini berulang?",
+          "Sebuah algoritma menyemak kata laluan dengan had maksimum 3 percubaan. Jika pengguna memasukkan `\"111\"` diikuti `\"abc\"` (kata laluan sebenar ialah `\"abc\"`), berapa kalikah gelung ini berulang?",
         code: "SETKAN cubaan = 0\nSETKAN berjaya = Palsu\nSELAGI (cubaan < 3) DAN (berjaya = Palsu)\n  MASUKKAN kataLaluan\n  cubaan = cubaan + 1\n  JIKA kataLaluan = \"abc\"\n    SETKAN berjaya = Benar\n  TAMAT JIKA\nTAMAT SELAGI",
         accept: ["2"],
         traps: [{ answer: "3", misconception: "alg-off-by-one" }],

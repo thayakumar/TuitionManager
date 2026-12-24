@@ -1207,7 +1207,7 @@ export const english: Record<string, ItemEnglish> = {
   "f1-2.2.2-q08": {
     prompt: "If the same photo is saved in BMP, TIFF (compressed) and JPEG formats, arrange them by file size from the LARGEST to the SMALLEST.",
     options: { a: "BMP (largest) → TIFF → JPEG (smallest)", b: "JPEG (largest) → TIFF → BMP (smallest)", d: "All three formats always have the same size" },
-    explanation: "BMP, which is not compressed, is the largest, followed by TIFF (compression without loss of quality), and JPEG is the smallest.",
+    explanation: "BMP, which is not compressed, is the largest, followed by TIFF (compression without loss of quality), and JPEG is the smallest. Note: the textbook answer table (page 146) says TIFF is \"very large\", but this question says the TIFF is compressed.",
   },
   "f1-2.2.2-q09": {
     prompt: "Which image format in Chapter 2.2 can store several picture frames in one file to produce a repeating animation on a website?",
@@ -1905,7 +1905,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Read the first `harga` before `SELAGI`, count it if it is positive inside the loop, and read the next `harga` at the end of the loop.",
   },
   "f1-3.1.4-q06": {
-    prompt: "A password check with a maximum limit of 3 attempts (in the style of the Chapter 3.1.4 Example). If the user enters `\"111\"` followed by `\"abc\"` (the actual password is `\"abc\"`), how many times does this loop repeat?",
+    prompt: "An algorithm checks a password with a maximum limit of 3 attempts. If the user enters `\"111\"` followed by `\"abc\"` (the actual password is `\"abc\"`), how many times does this loop repeat?",
     explanation: "Attempt 1 (\"111\"): cubaan=1, berjaya=Palsu. Attempt 2 (\"abc\"): cubaan=2, berjaya=Benar → the condition `berjaya = Palsu` becomes False, so the loop exits after 2 iterations!",
   },
   "f1-3.1.4-q07": {
