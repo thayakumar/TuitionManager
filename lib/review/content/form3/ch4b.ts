@@ -136,7 +136,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Dalam permainan simulasi bandar *MyStemVille*, kelaskan setiap tugasan berikut sama ada lebih sesuai dibina sebagai Function atau Procedure.",
+          "Dalam permainan simulasi ladang *MyStemVille*, kelaskan setiap tugasan berikut sama ada lebih sesuai dibina sebagai Function atau Procedure.",
         buckets: [
           { id: "fn", label: "Sesuai sebagai Function" },
           { id: "proc", label: "Sesuai sebagai Procedure" },
@@ -144,7 +144,7 @@ export const checkpoints: Checkpoint[] = [
         cards: [
           {
             id: "c1",
-            text: "Mengira dan memulangkan baki dana selepas membeli lampu jalan (220 - 200 = 20)",
+            text: "Mengira dan memulangkan baki dana selepas membeli Paddy Field (220 - 200 = 20)",
             bucket: "fn",
             misconception: "fn-vs-proc-return",
           },
@@ -156,13 +156,13 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "c3",
-            text: "Menentukan dan memulangkan jumlah mata ganjaran tenaga hijau pemain",
+            text: "Menentukan dan memulangkan jumlah mata ganjaran pemain",
             bucket: "fn",
             misconception: "fn-vs-proc-return",
           },
           {
             id: "c4",
-            text: "Mencetak senarai pilihan bangunan pada menu utama",
+            text: "Mencetak senarai pilihan tanaman pada menu utama",
             bucket: "proc",
             misconception: "fn-vs-proc-return",
           },
@@ -328,11 +328,11 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Dalam contoh permainan *MyStemVille* pada buku teks, pemain mempunyai dana RM220 dan membeli lampu jalan berharga RM200. Mengapakah subatur cara pengiraan baki dana sesuai ditulis sebagai `function`?",
+          "Dalam contoh permainan *MyStemVille* pada buku teks, pemain mempunyai baki 220 dan membeli Paddy Field berharga 200. Mengapakah subatur cara pengiraan baki dana sesuai ditulis sebagai `function`?",
         options: [
           {
             id: "a",
-            text: "Kerana baki RM20 perlu dipulangkan semula kepada atur cara utama untuk mengemas kini dana semasa pemain.",
+            text: "Kerana baki 20 perlu dipulangkan semula kepada atur cara utama untuk mengemas kini dana semasa pemain.",
           },
           {
             id: "b",
@@ -352,7 +352,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Baki baharu (RM20) mesti dipulangkan melalui `return` supaya atur cara utama dapat menyimpan dan menggunakannya bagi pembelian seterusnya.",
+          "Baki baharu (20) mesti dipulangkan melalui `return` supaya atur cara utama dapat menyimpan dan menggunakannya bagi pembelian seterusnya.",
       },
       {
         id: "f3-4.2.1-q10",
@@ -708,7 +708,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt:
-          "Function Python boleh memulangkan lebih daripada satu nilai (Contoh 4.11). Apakah output yang dicetak oleh kod berikut?",
+          "Function Python boleh memulangkan lebih daripada satu nilai (buku teks hlm. 176). Apakah output yang dicetak oleh kod berikut?",
         code: "def susun_naik(x, y):\n    if x > y:\n        return (y, x)\n    else:\n        return (x, y)\n\nkecil, besar = susun_naik(19, 7)\nprint(kecil, besar)",
         accept: ["7 19"],
         placeholder: "Masukkan output...",

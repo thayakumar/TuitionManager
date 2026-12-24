@@ -1546,7 +1546,7 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.1.1-q09": {
     prompt: "Which of the following is an **advantage** of using a database system according to Figure 4.3 in the textbook?",
     options: { a: "It avoids data repetition and maintains data integrity and security", b: "It allows each department to keep its own copy of the data separately", c: "It limits data access to one user at a time", d: "It stores data in paper files so that it cannot be hacked" },
-    explanation: "Figure 4.3 lists three main advantages of a database system: avoiding data repetition, maintaining data integrity and maintaining data security. Separate copies for each department, access by one person at a time and paper files are characteristics of file systems.",
+    explanation: "Figure 4.3 lists four advantages of a database system: making data easier to access, manage and update, avoiding data repetition, maintaining data integrity and maintaining data security. Separate copies for each department, access by one person at a time and paper files are characteristics of file systems.",
   },
   "f3-4.1.1-q10": {
     prompt: "What is the name of the first database system, introduced in 1960 by IBM to help American Airlines manage flight bookings?",
@@ -1739,8 +1739,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f3-4.1.5-q05": {
     prompt: "Match each of the following attributes with the most suitable Microsoft Access data type.",
-    pairs: { p1: { left: "Nama_Murid and Nama_Kelas" }, p2: { left: "Markah_ASK (e.g. 85)" } },
-    explanation: "Names use Short Text, numeric marks use Number, dates use Date/Time and long comments use Long Text.",
+    pairs: { p1: { left: "Nama_Murid and Nama_Kelas" }, p2: { left: "Bilangan_Murid (e.g. 35)" } },
+    explanation: "Names use Short Text, the number of students uses Number because its value is digits only, dates use Date/Time and long comments use Long Text.",
   },
   "f3-4.1.5-q06": {
     prompt: "What does the abbreviation **DBMS** mean and what are examples of DBMS software other than Microsoft Access listed on page 127 of the textbook?",
@@ -1749,8 +1749,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f3-4.1.5-q07": {
     prompt: "Which symbols are **NOT allowed** in an attribute/field name in Microsoft Access?",
-    options: { a: "Full stop (`.`), exclamation mark (`!`) and square brackets (`[ ]`)", b: "Underscore (`_`) and hyphen (`-`), as in `ID_Murid`", c: "Uppercase letters A to Z and lowercase letters a to z", d: "Digits 1 to 9 at the end of a name, as in `Markah1`" },
-    explanation: "Microsoft Access does not allow full stops (`.`), exclamation marks (`!`), square brackets (`[ ]`) and grave accent marks in field names. Letters, digits, underscores and hyphens are allowed.",
+    options: { a: "Full stop (`.`) and exclamation mark (`!`), as in `ID.Murid!`", b: "Underscore (`_`) and hyphen (`-`), as in `ID_Murid`", c: "Uppercase letters A to Z and lowercase letters a to z", d: "Digits 1 to 9 at the end of a name, as in `Markah1`" },
+    explanation: "The textbook (page 131) states that attribute names cannot contain symbols such as full stops (`.`), exclamation marks (`!`) and equals signs (`=`). Letters, digits, underscores and hyphens are allowed.",
   },
   "f3-4.1.5-q08": {
     prompt: "Referring to the fact note on page 132 of the textbook, why is the practice of using an underscore `_`, as in `Nama_Murid` (without spaces), strongly encouraged even though Access allows spaces?",
@@ -1843,7 +1843,7 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.1.7-q07": {
     prompt: "Why does the statement `SELECT Nama_Murid FROM MURID WHERE Kaum = MELAYU;` not display the list of Malay students as wanted (fact note on page 152)?",
     options: { a: "The text value `MELAYU` is not enclosed in quotation marks (`\"MELAYU\"`)", b: "The keyword `SELECT` must be written in lowercase letters", c: "The semicolon `;` is not allowed at the end of a statement", d: "The `WHERE` clause must be written before the `FROM` clause" },
-    explanation: "A text criterion in a `WHERE` clause must be placed inside quotation marks (`\"MELAYU\"` or `'MELAYU'`). Without quotation marks, `MELAYU` is treated as a field name, not a text value: Access displays the *Enter Parameter Value* box, while other DBMSs report that the field `MELAYU` does not exist.",
+    explanation: "A text criterion in a `WHERE` clause must be placed inside quotation marks (`\"MELAYU\"` or `'MELAYU'`). The textbook (page 152) calls this mistake a syntax error. Without quotation marks, `MELAYU` is treated as a field name, not a text value: Access displays the *Enter Parameter Value* box, while other DBMSs report that the field `MELAYU` does not exist.",
   },
   "f3-4.1.7-q08": {
     prompt: "Referring to Activity 4.6 (table `GURU_PENASIHAT`), which SQL statement displays `ID_Guru`, `ID_Murid`, `Nama_Guru` and `Unit_Beruniform` specifically for the **KADET POLIS** (police cadet) unit only?",
@@ -1928,7 +1928,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "When the information comes from several tables or needs filter criteria, a Query has to be produced first before generating a Report.",
   },
   "f3-4.1.9-q03": {
-    prompt: "Referring to Praktis Komputer 4.6 (page 164 of the textbook), arrange the steps to produce a printed report for female Malay students.",
+    prompt: "Referring to Praktis Amali 4.6 (page 164 of the textbook), arrange the steps to produce a printed report for female Malay students.",
     steps: { s1: "Write the SQL query: SELECT * FROM MURID WHERE Jantina = \"PEREMPUAN\" AND Kaum = \"MELAYU\";", s2: "Run the query and save it as OPERATOR AND", s3: "Open the Report Wizard, choose Query: OPERATOR AND and move all the fields", s4: "Generate the report and print it for the teacher to check" },
     explanation: "The report is generated directly from the results of the saved query `OPERATOR AND`.",
   },
@@ -2028,9 +2028,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "A parameter is the receiving variable in the header of a def definition, while an argument is the actual value or data passed when the subprogram is called.",
   },
   "f3-4.2.1-q03": {
-    prompt: "In the city simulation game *MyStemVille*, classify each of the following tasks as more suitable to be built as a Function or a Procedure.",
+    prompt: "In the farm simulation game *MyStemVille*, classify each of the following tasks as more suitable to be built as a Function or a Procedure.",
     buckets: { fn: "Suitable as a Function", proc: "Suitable as a Procedure" },
-    cards: { c1: "Calculates and returns the balance of funds after buying a street lamp (220 - 200 = 20)", c2: "Displays the welcome screen and the game rules", c3: "Determines and returns the player's total green energy reward points", c4: "Prints the list of building choices in the main menu" },
+    cards: { c1: "Calculates and returns the balance of funds after buying a Paddy Field (220 - 200 = 20)", c2: "Displays the welcome screen and the game rules", c3: "Determines and returns the player's total reward points", c4: "Prints the list of crop choices in the main menu" },
     explanation: "Any subprogram that needs to send back a calculated value (such as the fund balance of 20 in MyStemVille) is built as a function, while displaying a menu or instructions is built as a procedure.",
   },
   "f3-4.2.1-q04": {
@@ -2061,9 +2061,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`x, y` in the definition header `def tolak(x, y):` are parameters, while `8, 3` in the call `tolak(8, 3)` are arguments.",
   },
   "f3-4.2.1-q09": {
-    prompt: "In the *MyStemVille* game example in the textbook, a player has funds of RM220 and buys a street lamp costing RM200. Why is the subprogram for calculating the balance of funds suitable to be written as a `function`?",
-    options: { a: "Because the balance of RM20 needs to be returned to the main program to update the player's current funds.", b: "Because a procedure is not allowed to do any subtraction operation `-` in its body.", c: "Because the keyword `def` in Python is only valid for financial calculations.", d: "Because a function does not need any input arguments from the player." },
-    explanation: "The new balance (RM20) must be returned through `return` so that the main program can store it and use it for the next purchase.",
+    prompt: "In the *MyStemVille* game example in the textbook, a player has a balance of 220 and buys a Paddy Field costing 200. Why is the subprogram for calculating the balance of funds suitable to be written as a `function`?",
+    options: { a: "Because the balance of 20 needs to be returned to the main program to update the player's current funds.", b: "Because a procedure is not allowed to do any subtraction operation `-` in its body.", c: "Because the keyword `def` in Python is only valid for financial calculations.", d: "Because a function does not need any input arguments from the player." },
+    explanation: "The new balance (20) must be returned through `return` so that the main program can store it and use it for the next purchase.",
   },
   "f3-4.2.1-q10": {
     prompt: "Which of the following is **not** a purpose of dividing a large program into several `function` and `procedure` subprograms?",
@@ -2134,7 +2134,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "A procedure is called directly by its name together with the string argument in quotation marks: `lirik(\"Ali\")`.",
   },
   "f3-4.2.3-q04": {
-    prompt: "A Python function can return more than one value (Example 4.11). What output is printed by the following code?",
+    prompt: "A Python function can return more than one value (textbook page 176). What output is printed by the following code?",
     explanation: "Because `19 > 7` is `True`, the function returns `(7, 19)` into `kecil, besar`. `print(kecil, besar)` prints `7 19`.",
   },
   "f3-4.2.3-q05": {

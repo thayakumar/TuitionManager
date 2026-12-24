@@ -194,7 +194,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Rajah 4.3 menyenaraikan tiga kebaikan utama sistem pangkalan data: mengelakkan pengulangan data, menjaga integriti data dan menjaga keselamatan data. Salinan berasingan bagi setiap jabatan, capaian seorang demi seorang dan fail kertas ialah ciri sistem fail.",
+          "Rajah 4.3 menyenaraikan empat kebaikan sistem pangkalan data: memudahkan capaian, pengurusan dan pengemaskinian data, mengelakkan pengulangan data, menjaga integriti data dan menjaga keselamatan data. Salinan berasingan bagi setiap jabatan, capaian seorang demi seorang dan fail kertas ialah ciri sistem fail.",
       },
       {
         id: "f3-4.1.1-q10",
@@ -962,7 +962,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "p2",
-            left: "Markah_ASK (cth. 85)",
+            left: "Bilangan_Murid (cth. 35)",
             right: "Number",
           },
           {
@@ -977,7 +977,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Nama menggunakan Short Text, markah angka menggunakan Number, tarikh menggunakan Date/Time dan ulasan panjang menggunakan Long Text.",
+          "Nama menggunakan Short Text, bilangan murid menggunakan Number kerana nilainya angka sahaja, tarikh menggunakan Date/Time dan ulasan panjang menggunakan Long Text.",
       },
       {
         id: "f3-4.1.5-q06",
@@ -1002,14 +1002,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Simbol manakah yang **TIDAK dibenarkan** terkandung di dalam nama atribut/medan dalam Microsoft Access?",
         options: [
-          { id: "a", text: "Titik (`.`), tanda seruan (`!`) dan kurungan siku (`[ ]`)" },
+          { id: "a", text: "Titik (`.`) dan tanda seruan (`!`) seperti `ID.Murid!`" },
           { id: "b", text: "Garis bawah (`_`) dan tanda sempang (`-`) seperti `ID_Murid`", misconception: "mc-f3-41-objek-access" },
           { id: "c", text: "Huruf besar A hingga Z dan huruf kecil a hingga z", misconception: "mc-f3-41-objek-access" },
           { id: "d", text: "Angka 1 hingga 9 pada hujung nama seperti `Markah1`", misconception: "mc-f3-41-objek-access" },
         ],
         answer: "a",
         explanation:
-          "Microsoft Access tidak membenarkan titik (`.`), tanda seruan (`!`), kurungan siku (`[ ]`) dan tanda aksen grave dalam nama medan. Huruf, angka, garis bawah dan tanda sempang dibenarkan.",
+          "Buku teks (hlm. 131) menyatakan nama atribut tidak boleh mengandungi simbol seperti titik (`.`), tanda seruan (`!`) dan tanda sama dengan (`=`). Huruf, angka, garis bawah dan tanda sempang dibenarkan.",
       },
       {
         id: "f3-4.1.5-q08",
@@ -1355,7 +1355,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Kriteria berjenis teks dalam klausa `WHERE` wajib diletakkan di dalam tanda petikan (`\"MELAYU\"` atau `'MELAYU'`). Tanpa tanda petikan, `MELAYU` dianggap nama medan, bukan nilai teks: Access memaparkan kotak *Enter Parameter Value*, manakala DBMS lain melaporkan medan `MELAYU` tidak wujud.",
+          "Kriteria berjenis teks dalam klausa `WHERE` wajib diletakkan di dalam tanda petikan (`\"MELAYU\"` atau `'MELAYU'`). Buku teks (hlm. 152) menyebut kesilapan ini ralat sintaks. Tanpa tanda petikan, `MELAYU` dianggap nama medan, bukan nilai teks: Access memaparkan kotak *Enter Parameter Value*, manakala DBMS lain melaporkan medan `MELAYU` tidak wujud.",
       },
       {
         id: "f3-4.1.7-q08",
@@ -1682,7 +1682,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "order",
         skill: "apply",
         prompt:
-          "Merujuk Praktis Komputer 4.6 (halaman 164 buku teks), susun langkah menghasilkan laporan cetakan bagi murid perempuan berkaum Melayu.",
+          "Merujuk Praktis Amali 4.6 (halaman 164 buku teks), susun langkah menghasilkan laporan cetakan bagi murid perempuan berkaum Melayu.",
         steps: [
           { id: "s1", text: 'Tulis pertanyaan SQL: SELECT * FROM MURID WHERE Jantina = "PEREMPUAN" AND Kaum = "MELAYU";' },
           { id: "s2", text: "Jalankan (Run) dan simpan pertanyaan tersebut sebagai OPERATOR AND" },
