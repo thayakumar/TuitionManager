@@ -901,7 +901,7 @@ export const english: Record<string, ItemEnglish> = {
   "f3-3.1-b04": {
     prompt: "Door 4: Click the line in the binary search pseudocode that causes the WRONG half of the list to be ignored when `b > Lm`.",
     lines: { "2": "    If b == Lm: Display 'Found' & Exit loop", "3": "    If b < Lm: j = m - 1", "4": "    If b > Lm: j = m + 1" },
-    explanation: "When `b > Lm`, it is the START index `i` that must be moved to the right (`i = m + 1`), instead of increasing `j`!",
+    explanation: "When `b > Lm`, it is the START index `i` that must be moved to the right (`i = m + 1`), instead of increasing `j`! The condition `i <= j` is correct; the condition `i < j` in Figure 3.6 of the textbook stops too early.",
   },
   "f3-3.1-b05": {
     prompt: "Door 5: Given the list `[8, 3, 6, 2]`. After the **full first pass (`i = 0`) of bubble sort in ascending order**, what number is at the last index (`L3`)?",
@@ -1209,7 +1209,7 @@ export const english: Record<string, ItemEnglish> = {
   "f3-3.1.4-i-q05": {
     prompt: "Click the line that has a **binary search direction logic error** when the search value `b` is smaller than `Lm`.",
     lines: { "1": "    Set m = (i + j) // 2", "2": "    If b == Lm: Display 'Found' & Exit loop", "3": "    If b < Lm: Calculate i = m + 1", "4": "    If b > Lm: Calculate i = m + 1" },
-    explanation: "When `b < Lm`, the search should move to the LEFT half with `Kira j = m - 1`, instead of moving `i = m + 1` to the right. The last line (`b > Lm`: `i = m + 1`) is already correct because the left half is ignored when the search value is larger.",
+    explanation: "When `b < Lm`, the search should move to the LEFT half with `Kira j = m - 1`, instead of moving `i = m + 1` to the right. The last line (`b > Lm`: `i = m + 1`) is already correct because the left half is ignored when the search value is larger. The condition `i <= j` is also correct; the condition `i < j` in Figure 3.6 of the textbook stops before the last remaining item is checked.",
   },
   "f3-3.1.4-i-q06": {
     prompt: "Referring to Uji Minda 3.14 (page 94 of the textbook): the list `L` has `n = 12` items (indexes `0` to `11`). Click the line that causes access past the index limit of the list (`L12` does not exist).",
@@ -1292,7 +1292,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Since we compare `L[j]` with `L[j+1]`, the maximum value of `j` must not reach `n - 1`. With `for j < n`, `j` reaches `n - 1` and the check `L[j] > L[j+1]` tries to access `L[n]`, whereas the last index is `n - 1`. The loop condition does not change the sorting direction and does not skip `L[0]`.",
   },
   "f3-3.1.4-ii-q11": {
-    prompt: "In Nurul's flowchart (Activity 3.9 on page 100), the `Ya` and `Tidak` (yes and no) branches of the rhombus `Baldi[j] kosong?` (is the bucket empty?) also need to be checked. If `Baldi[j]` is empty (`Ya`), the flow should:",
+    prompt: "In a bucket sort flowchart, the rhombus `Baldi[j] kosong?` (is the bucket empty?) has the branches `Ya` and `Tidak` (yes and no). If `Baldi[j]` is empty (`Ya`), the flow should:",
     options: { a: "Go straight to `j = j + 1` without passing through the process `Isih item` (sort items)", b: "Carry out `Isih item` (sort items) on the empty bucket again and again", c: "Go back to `MULA` (start)", d: "Delete `senaraiBaharu[]`" },
     explanation: "Referring to Figure 3.14 in the textbook, the `Ya` branch of `Baldi[j] kosong?` skips `Isih item` and goes straight to increasing `j = j + 1`.",
   },

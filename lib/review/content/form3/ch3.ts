@@ -1075,7 +1075,7 @@ export const checkpoints: Checkpoint[] = [
           "4": "mc-f3-31-binary-arah",
         },
         explanation:
-          "Apabila `b < Lm`, carian sepatutnya bergerak ke separuh KIRI dengan `Kira j = m - 1`, bukannya menggerakkan `i = m + 1` ke kanan. Baris terakhir (`b > Lm`: `i = m + 1`) sudah betul kerana separuh kiri diabaikan apabila nilai carian lebih besar.",
+          "Apabila `b < Lm`, carian sepatutnya bergerak ke separuh KIRI dengan `Kira j = m - 1`, bukannya menggerakkan `i = m + 1` ke kanan. Baris terakhir (`b > Lm`: `i = m + 1`) sudah betul kerana separuh kiri diabaikan apabila nilai carian lebih besar. Syarat `i <= j` juga betul; syarat `i < j` dalam Rajah 3.6 buku teks berhenti sebelum item terakhir yang tinggal disemak.",
       },
       {
         id: "f3-3.1.4-i-q06",
@@ -1399,7 +1399,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Dalam carta alir Nurul (Aktiviti 3.9 halaman 100), cabang `Ya` dan `Tidak` pada rombus `Baldi[j] kosong?` juga perlu disemak. Jika `Baldi[j]` kosong (`Ya`), aliran sepatutnya:",
+          "Dalam carta alir bucket sort, rombus `Baldi[j] kosong?` mempunyai cabang `Ya` dan `Tidak`. Jika `Baldi[j]` kosong (`Ya`), aliran sepatutnya:",
         options: [
           { id: "a", text: "Terus pergi ke `j = j + 1` tanpa melalui proses `Isih item`" },
           { id: "b", text: "Melaksanakan `Isih item` pada baldi kosong itu berulang kali", misconception: "mc-f3-31-bucket" },
@@ -2050,7 +2050,7 @@ export const checkpoints: Checkpoint[] = [
           "3": "mc-f3-31-binary-arah",
         },
         explanation:
-          "Apabila `b > Lm`, indeks AWAL `i` yang mesti digerakkan ke kanan (`i = m + 1`), bukannya menambah `j`!",
+          "Apabila `b > Lm`, indeks AWAL `i` yang mesti digerakkan ke kanan (`i = m + 1`), bukannya menambah `j`! Syarat `i <= j` betul; syarat `i < j` dalam Rajah 3.6 buku teks berhenti terlalu awal.",
       },
       {
         id: "f3-3.1-b05",
