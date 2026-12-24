@@ -2027,7 +2027,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-2.1.2-q04": {
     prompt: "Match the following limitations, notation or historical facts with the related element.",
     pairs: { p1: { left: "Weakness of the Hierarchical Model", right: "Does not support relationships of many parent entities to many child entities" }, p2: { left: "Weakness of the Network Model", right: "The complex pointer structure makes it hard to add new relationships" }, p3: { right: "The Turing Award winner at IBM who put forward the idea of the relational database" }, p4: { left: "The hash symbol (#) in a hierarchical record", right: "Marks the unique attribute chosen as the primary key for an entity record" } },
-    explanation: "The hierarchical model cannot represent M:N and marks the primary key with `#`; the network model is hard to modify when adding new relationships; Edgar F. Codd put forward the relational model in 1970 while working at IBM.",
+    explanation: "The hierarchical model cannot represent M:N and marks the primary key with `#`; the network model is hard to modify when adding new relationships; Edgar F. Codd put forward the relational model while working at IBM.",
   },
   "f4-2.1.2-q05": {
     prompt: "Match the requirements of the following system scenarios with the database model that is described most accurately.",
@@ -2207,8 +2207,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Each table can only have ONE primary key (whether a single attribute or composite), whereas a table can have many foreign keys that refer to various target tables.",
   },
   "f4-2.2.1-q09": {
-    prompt: "Examine the relationship between the tables `PEMINJAM(ID_Murid, Nama_Murid, Kelas)` and `PINJAMAN(Kod_Buku, ID_Murid, Tarikh_Pinjam, Tarikh_Pulang)` in Figure 2.25 of the textbook. Why does the `PEMINJAM` table not have a foreign key?",
-    options: { a: "Because PEMINJAM is a parent table that does not refer to the primary key of another table", b: "Because the attribute Nama_Murid automatically replaces the functions of the foreign key and the primary key", c: "Because a relational database forbids tables with three attributes from having a key", d: "Because ID_Murid in PEMINJAM is left empty (null) for all record rows" },
+    prompt: "Examine the relationship between the tables `PEMINJAM(ID_Murid, Nama, No_Telefon)` and `PINJAMAN(Kod_Buku, ID_Murid, Tarikh_Hantar, Tarikh_Pulang)` in Figure 2.25 of the textbook. Why does the `PEMINJAM` table not have a foreign key?",
+    options: { a: "Because PEMINJAM is a parent table that does not refer to the primary key of another table", b: "Because the attribute Nama automatically replaces the functions of the foreign key and the primary key", c: "Because a relational database forbids tables with three attributes from having a key", d: "Because ID_Murid in PEMINJAM is left empty (null) for all record rows" },
     explanation: "The `PEMINJAM` table holds `ID_Murid` as its primary key and does not refer to another table, whereas the `PINJAMAN` table, which needs a link, takes `ID_Murid` as a foreign key.",
   },
   "f4-2.2.1-q10": {
@@ -2392,7 +2392,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-2.2.5-q03": {
     prompt: "Given the unnormalised table `PEPERIKSAAN` (Activity 39 of the textbook) with the combined columns `Kertas(KodUjian, Subjek)` and `Murid(IDMurid, NamaMurid, Tingkatan)` as well as `TarikhUjian`, `Markah` and `Gred`. Arrange the steps for normalising it to `3NF`.",
-    steps: { s1: "Separate all combined columns so that they are atomic to form the 1NF schema PEPERIKSAAN(KodUjian <KP>, Subjek, IDMurid <KP>, NamaMurid, Tingkatan, TarikhUjian, Markah, Gred)", s2: "Identify the partial dependencies: Subjek depends on KodUjian only, whereas NamaMurid and Tingkatan depend on IDMurid only", s3: "Form the 2NF schemas: UJIAN(KodUjian <KP>, Subjek), MURID(IDMurid <KP>, NamaMurid, Tingkatan) and MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, TarikhUjian, Markah, Gred)", s4: "Remove the transitive dependency Markah → Gred to form 3NF with the table GRED_MARKAH(Markah <KP>, Gred) and Markah <KA> in MARKAH_UJIAN" },
+    steps: { s1: "Separate all combined columns so that they are atomic to form the 1NF schema PEPERIKSAAN(KodUjian <KP>, Subjek, IDMurid <KP>, NamaMurid, Tingkatan, TarikhUjian, Markah, Gred)", s2: "Identify the partial dependencies: Subjek and TarikhUjian depend on KodUjian only, whereas NamaMurid and Tingkatan depend on IDMurid only", s3: "Form the 2NF schemas: UJIAN(KodUjian <KP>, Subjek, TarikhUjian), MURID(IDMurid <KP>, NamaMurid, Tingkatan) and MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, Markah, Gred)", s4: "Remove the transitive dependency Markah → Gred to form 3NF with the table GRED_MARKAH(Markah <KP>, Gred) and Markah <KA> in MARKAH_UJIAN" },
     explanation: "The combined columns `Kertas` and `Murid` are made atomic (`1NF`), the partial dependencies on `KodUjian` and `IDMurid` are split (`2NF`), and the transitive dependency of `Gred` on `Markah` is separated (`3NF`).",
   },
   "f4-2.2.5-q04": {
@@ -2480,7 +2480,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-2.3-b11": {
     prompt: "Choose ALL the steps or considerations that are CORRECT when producing a `Switchboard` interface system in Microsoft Access.",
-    options: { a: "Making sure that users can access the appropriate forms to view, add or update records", b: "Providing menu items that help users launch the reports they need", c: "Providing a menu item to allow users to exit the system after finishing their tasks", d: "Setting Switchboard in Display Form under Current Database so that it opens automatically", e: "Deleting all the original tables after the Switchboard is ready because the Switchboard stores all the data records", f: "Opening the Switchboard Manager through the Create tab because the Switchboard is a type of new form", g: "Leaving the Display Form setting empty because the Switchboard opens by itself as soon as it is created" },
+    options: { a: "Making sure that users can access the appropriate forms to view, add or update records", b: "Providing menu items that help users launch the reports they need", c: "Providing a menu item to allow users to exit the system after finishing their tasks", d: "Setting Switchboard in Display Form under Current Database so that it opens automatically", e: "Deleting all the original tables after the Switchboard is ready because the Switchboard stores all the data records", f: "Opening the Switchboard Manager through the Create tab because the Switchboard is a type of new form", g: "Leaving the Display Form setting empty because the Switchboard still opens by itself every time the database is opened" },
     explanation: "The Switchboard is a user-friendly interface that brings together forms, reports and the exit system function and can be set to open automatically through Current Database -> Display Form. The Switchboard Manager is opened through the Database Tools tab, and the Switchboard does not open by itself without the Display Form setting.",
   },
   "f4-2.3.1-q01": {
@@ -2773,8 +2773,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-2.3.6-q09": {
     prompt: "A developer wants to create a macro button `Keluar Sistem` (Exit System) on the main menu form to close the database or exit the Microsoft Access application. Which macro action (`Action`) is suitable to choose in the `Macro Builder`?",
-    options: { a: "CloseDatabase or QuitAccess", d: "StopAllMacros or CloseWindow" },
-    explanation: "The CloseDatabase macro action closes the current database file whereas QuitAccess ends the Microsoft Access application after changes are saved. CloseWindow only closes an object window such as a form, and StopAllMacros only stops macros that are running.",
+    options: { a: "CloseDatabase or Quit (QuitAccess)", d: "StopAllMacros or CloseWindow" },
+    explanation: "The CloseDatabase macro action closes the current database file whereas Quit ends the Microsoft Access application. The textbook (page 265) calls it Quit; newer Access calls it QuitAccess. CloseWindow only closes an object window such as a form, and StopAllMacros only stops macros that are running.",
   },
   "f4-2.3.6-q10": {
     prompt: "In `QueryPeminjamSpesifik`, the `Criteria` row for the `idPeminjam` field contains the expression `[Forms]![BorangSemakPeminjam]![Combo1]`. What is the role of this parameter-type criteria expression?",
@@ -2882,7 +2882,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-2.4-b11": {
     prompt: "Choose ALL the tasks that are included under the `Membina` (Build) phase in database system development according to the `SDLC`.",
     options: { a: "Choosing suitable Database Management System (DBMS) software", b: "Translating the normalised relational schemas into physical database tables", c: "Building a graphical interface using query, form, report and Switchboard objects", d: "Entering data and testing the database system sufficiently", e: "Conducting the first questionnaire to identify whether the organisation needs a database" },
-    explanation: "According to the textbook (page 291), the Build phase includes choosing the DBMS, building the database based on the relational schemas, building the interface (queries, forms, reports), data entry and testing.",
+    explanation: "According to the textbook (page 292), the Build phase includes choosing the DBMS, building the database based on the relational schemas, building the interface (queries, forms, reports), data entry and testing.",
   },
   "f4-2.4.1-q01": {
     prompt: "Arrange the complete normalisation steps from a raw unnormalised table (`0NF`) until a `3NF` database schema is produced.",

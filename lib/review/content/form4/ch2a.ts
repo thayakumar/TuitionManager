@@ -569,7 +569,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         explanation:
-          "Model hierarki tidak mampu mewakili M:N dan menanda kunci primer dengan `#`; model rangkaian sukar diubah suai apabila menambah hubungan baharu; Edgar F. Codd pula mengemukakan model hubungan pada tahun 1970 semasa bekerja di IBM.",
+          "Model hierarki tidak mampu mewakili M:N dan menanda kunci primer dengan `#`; model rangkaian sukar diubah suai apabila menambah hubungan baharu; Edgar F. Codd pula mengemukakan model hubungan semasa bekerja di IBM.",
       },
       {
         id: "f4-2.1.2-q05",
@@ -1738,7 +1738,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Teliti hubungan antara jadual `PEMINJAM(ID_Murid, Nama_Murid, Kelas)` dan `PINJAMAN(Kod_Buku, ID_Murid, Tarikh_Pinjam, Tarikh_Pulang)` dalam Rajah 2.25 buku teks. Mengapakah jadual `PEMINJAM` tidak mempunyai kunci asing?",
+          "Teliti hubungan antara jadual `PEMINJAM(ID_Murid, Nama, No_Telefon)` dan `PINJAMAN(Kod_Buku, ID_Murid, Tarikh_Hantar, Tarikh_Pulang)` dalam Rajah 2.25 buku teks. Mengapakah jadual `PEMINJAM` tidak mempunyai kunci asing?",
         options: [
           {
             id: "a",
@@ -1746,7 +1746,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "b",
-            text: "Kerana atribut Nama_Murid secara automatik menggantikan fungsi kunci asing dan kunci primer",
+            text: "Kerana atribut Nama secara automatik menggantikan fungsi kunci asing dan kunci primer",
             misconception: "mc-f4-2a-pk-non-unique-or-null",
           },
           {
@@ -2908,11 +2908,11 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "s2",
-            text: "Kenal pasti kebergantungan separa: Subjek bergantung pada KodUjian sahaja, manakala NamaMurid dan Tingkatan bergantung pada IDMurid sahaja",
+            text: "Kenal pasti kebergantungan separa: Subjek dan TarikhUjian bergantung pada KodUjian sahaja, manakala NamaMurid dan Tingkatan bergantung pada IDMurid sahaja",
           },
           {
             id: "s3",
-            text: "Bentuk skema 2NF: UJIAN(KodUjian <KP>, Subjek), MURID(IDMurid <KP>, NamaMurid, Tingkatan) dan MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, TarikhUjian, Markah, Gred)",
+            text: "Bentuk skema 2NF: UJIAN(KodUjian <KP>, Subjek, TarikhUjian), MURID(IDMurid <KP>, NamaMurid, Tingkatan) dan MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, Markah, Gred)",
           },
           {
             id: "s4",

@@ -1472,14 +1472,14 @@ export const checkpoints: Checkpoint[] = [
         prompt:
           "Pembangun ingin mencipta butang makro `Keluar Sistem` pada borang menu utama untuk menutup pangkalan data atau keluar daripada aplikasi Microsoft Access. Tindakan (`Action`) makro manakah yang sesuai dipilih dalam `Macro Builder`?",
         options: [
-          { id: "a", text: "CloseDatabase atau QuitAccess" },
+          { id: "a", text: "CloseDatabase atau Quit (QuitAccess)" },
           { id: "b", text: "GoToControl", misconception: "mc-f4-2b-macro-bracket-syntax" },
           { id: "c", text: "MsgBox" },
           { id: "d", text: "StopAllMacros atau CloseWindow" },
         ],
         answer: "a",
         explanation:
-          "Tindakan makro CloseDatabase menutup fail pangkalan data semasa manakala QuitAccess menamatkan aplikasi Microsoft Access selepas perubahan disimpan. CloseWindow hanya menutup tetingkap objek seperti borang, dan StopAllMacros hanya menghentikan makro yang sedang berjalan.",
+          "Tindakan makro CloseDatabase menutup fail pangkalan data semasa manakala Quit menamatkan aplikasi Microsoft Access. Buku teks (hlm. 265) menamakannya Quit; Access yang lebih baharu menamakannya QuitAccess. CloseWindow hanya menutup tetingkap objek seperti borang, dan StopAllMacros hanya menghentikan makro yang sedang berjalan.",
       },
       {
         id: "f4-2.3.6-q10",
@@ -2096,7 +2096,7 @@ export const checkpoints: Checkpoint[] = [
           },
           {
             id: "g",
-            text: "Membiarkan tetapan Display Form kosong kerana Switchboard terbuka sendiri sebaik sahaja ia dicipta",
+            text: "Membiarkan tetapan Display Form kosong kerana Switchboard tetap terbuka sendiri setiap kali pangkalan data dibuka",
             misconception: "mc-f4-2b-switchboard-autostart",
           },
         ],
@@ -2867,7 +2867,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: ["a", "b", "c", "d"],
         explanation:
-          "Mengikut buku teks (halaman 291), fasa Membina merangkumi pemilihan DBMS, pembinaan pangkalan data berasaskan skema hubungan, pembinaan antara muka (query, borang, laporan), kemasukan data dan pengujian.",
+          "Mengikut buku teks (halaman 292), fasa Membina merangkumi pemilihan DBMS, pembinaan pangkalan data berasaskan skema hubungan, pembinaan antara muka (query, borang, laporan), kemasukan data dan pengujian.",
       },
     ],
   },
