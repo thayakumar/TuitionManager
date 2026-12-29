@@ -69,16 +69,16 @@
 
 | # | Test Case | Steps | Expected |
 |---|-----------|-------|----------|
-| 5.1 | Schedule calendar (`/schedule`) | Navigate to page | Calendar widget + class list panel |
-| 5.2 | Calendar dots | Check days with classes | Dots appear under dates with classes (using foreground color, not teal) |
-| 5.3 | Day selection | Click a date with classes | Right panel shows that day's classes with time, student, status |
-| 5.4 | Class status colors | Check dot/pill colors | Completed = dark, Scheduled = muted, Canceled = destructive |
-| 5.5 | Month's classes list | Scroll below calendar | Date list with class pills, clickable to select date |
-| 5.6 | Schedule class | Click "Schedule class" → fill form → submit | New class created, appears on calendar |
-| 5.7 | Recurring schedule | Click "Recurring" → configure → submit | Classes generated on selected days |
-| 5.8 | Trial class flag | Schedule with trial checkbox | Trial badge shows in outline style (no accent/teal) |
-| 5.9 | Calendar stats | Check stats card below calendar | Shows Upcoming/Completed/Canceled counts |
-| 5.10 | Export CSV | Click "Export CSV" | CSV file downloads with class data |
+| 5.1 | Schedule calendar | Open Schedule | Plan a lesson and Manage series are the two header actions |
+| 5.2 | Existing event | Click a lesson | Its details open with the correct student and MYT time |
+| 5.3 | Day selection | Select an empty day or time range | Same planner as Plan a lesson opens with recurring mode, date, weekday and selected time |
+| 5.4 | Class status colors | Compare events with the legend | Scheduled, present, absent and cancelled match the legend |
+| 5.5 | Manage series | Open Manage series | Existing series can be extended or stopped |
+| 5.6 | Single lesson | Select a student and time, switch to Single lesson, then save | Choices are preserved and exactly one booking appears |
+| 5.7 | Recurring schedule | Open Plan a lesson, choose weekdays, dates and frequency, then save | Classes generated on selected days, no overlapping bookings |
+| 5.8 | Trial class flag | Select Single lesson and check Trial lesson | Booking is marked as a free trial |
+| 5.9 | Delete one occurrence | Click a scheduled lesson, choose Delete class, keep it, then repeat and confirm deletion | Only that lesson disappears and extending the series keeps the deleted slot free |
+| 5.10 | Export CSV | Click Export CSV below the calendar | CSV file downloads with current class data |
 
 ---
 
@@ -92,7 +92,7 @@
 | 6.4 | Cancel with reschedule | Cancel + check reschedule + set date | Original canceled, new class created |
 | 6.5 | Post-class report | Fill report form → save | Report saved, fields persist on reload |
 | 6.6 | Edit class details | Modify date/duration/subject → save | Changes persist |
-| 6.7 | Delete class | Click "Delete class" | Class removed, redirect to schedule |
+| 6.7 | Delete class | Choose Delete class, verify the details and confirm | A mistaken booking is removed and the calendar opens on its month. Attendance, linked work, invoices and rescheduling history are protected. |
 | 6.8 | WhatsApp share | Click WhatsApp button (when report exists) | Opens WhatsApp with report text |
 | 6.9 | Canceled class styling | View a canceled class | Title has line-through + opacity |
 

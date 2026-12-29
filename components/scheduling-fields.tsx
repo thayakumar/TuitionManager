@@ -185,7 +185,8 @@ export function DateField({
   defaultValue = "",
   required,
   disabled,
-}: FieldProps) {
+  onDateChange,
+}: FieldProps & { onDateChange?: (value: string) => void }) {
   const controlId = useId();
   const [date, setDate] = useState(
     defaultValue.slice(0, 10) || (required ? todayMYT() : ""),
@@ -201,14 +202,20 @@ export function DateField({
         id={controlId}
         label={label}
         value={date}
-        onChange={setDate}
+        onChange={(value) => {
+          setDate(value);
+          onDateChange?.(value);
+        }}
         disabled={disabled}
       />
       {!required && date && (
         <button
           type="button"
           disabled={disabled}
-          onClick={() => setDate("")}
+          onClick={() => {
+            setDate("");
+            onDateChange?.("");
+          }}
           className="mt-2 text-sm text-muted-foreground underline"
         >
           Clear date
@@ -403,71 +410,5 @@ export function DurationField({
         ))}
       </div>
     </fieldset>
-  );
-}
-
-type StudentOption = { id: number; name: string };
-export function ScheduleFields({
-  students,
-  defaultStudentId,
-  defaultDateTime,
-  defaultDuration = 60,
-}: {
-  students: StudentOption[];
-  defaultStudentId?: number;
-  defaultDateTime?: string;
-  defaultDuration?: number;
-}) {
-  const id = useId();
-  const [studentId, setStudentId] = useState(String(defaultStudentId || ""));
-  const [trial, setTrial] = useState(false);
-  return (
-    <div className="schedule-composer">
-      <section className="form-section">
-        <label htmlFor={`${id}-student`} className="field-label">
-          Student
-        </label>
-        <select
-          id={`${id}-student`}
-          name="student_id"
-          required
-          value={studentId}
-          onChange={(e) => setStudentId(e.target.value)}
-          className="studio-input"
-        >
-          <option value="">Choose a student</option>
-          {students.map((student) => (
-            <option value={student.id} key={student.id}>
-              {student.name}
-            </option>
-          ))}
-        </select>
-      </section>
-      <section className="form-section">
-        <DateTimeField
-          name="scheduled_at"
-          label="Lesson date"
-          timeLabel="Start time"
-          defaultValue={defaultDateTime}
-          required
-        />
-        <DurationField
-          defaultValue={
-            [60, 90, 120].includes(defaultDuration) ? defaultDuration : 60
-          }
-        />
-      </section>
-      <label className="compact-trial-option">
-        <input
-          type="checkbox"
-          name="is_trial"
-          checked={trial}
-          onChange={(e) => setTrial(e.target.checked)}
-        />
-        <span>
-          Trial lesson <span className="text-muted-foreground">(free)</span>
-        </span>
-      </label>
-    </div>
   );
 }

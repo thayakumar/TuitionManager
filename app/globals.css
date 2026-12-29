@@ -1070,6 +1070,11 @@ aside nav a[aria-current="page"]::before,
   padding-top: 12px;
 }
 
+/* Keep the series dates and weekday choices above the submit action. */
+.studio-dialog form:has(.schedule-composer) > [data-slot="dialog-footer"] {
+  position: static;
+}
+
 .studio-dialog [data-slot="dialog-title"] {
   padding-top: 4px;
 }
@@ -1936,6 +1941,17 @@ aside nav a[aria-current="page"]::before,
 }
 
 @media (max-width: 480px) {
+  .schedule-composer .duration-options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .schedule-composer .duration-option {
+    justify-content: center;
+    padding-inline: 2px;
+  }
+  .schedule-composer .duration-option strong {
+    font-size: 0.8125rem;
+  }
   .duration-options {
     grid-template-columns: minmax(0, 1fr);
   }

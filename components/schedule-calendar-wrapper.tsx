@@ -1,6 +1,9 @@
 "use client";
 import { useActionBusy } from "@/components/action-busy";
-import { ScheduleFields, DateTimeField } from "@/components/scheduling-fields";
+import { LessonPlanner } from "@/components/schedule-class-dialog";
+import { PageHeader } from "@/components/page-header";
+import { DeleteClassDialog } from "@/components/delete-class-dialog";
+import { DateTimeField } from "@/components/scheduling-fields";
 import { actionError } from "@/lib/action-errors";
 
 import { useMemo, useState } from "react";
@@ -29,7 +32,6 @@ import { lessonStatus } from "@/lib/lesson-status";
 import { LessonStatusBadge } from "@/components/lesson-status-badge";
 import { Badge } from "@/components/ui/badge";
 import {
-  createClassQuick,
   markAttendance,
   cancelClassQuick,
   moveClassQuick,
@@ -45,6 +47,7 @@ type ClassData = {
   subject: string | null;
   location: string | null;
   status: string;
+  recurrence_id: number | null;
   attendance: string | null;
   is_trial: number;
   meeting_room: string | null;
@@ -56,18 +59,22 @@ export function ScheduleCalendarWrapper({
   classes,
   students,
   month,
+  initiallyOpen = false,
+  defaultStudentId,
 }: {
   classes: ClassData[];
   students: Student[];
   month: string;
+  initiallyOpen?: boolean;
+  defaultStudentId?: number;
 }) {
   const router = useRouter();
   const [pending, setPending] = useState(false);
   useActionBusy(pending, "Updating schedule…");
   const [error, setError] = useState<string | null>(null);
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const [add, setAdd] = useState<{ date: string; duration: number } | null>(
-    null,
+  const [add, setAdd] = useState<{ date?: string; duration?: number } | null>(
+    initiallyOpen ? {} : null,
   );
   const [cancelId, setCancelId] = useState<number | null>(null);
   const [rescheduleId, setRescheduleId] = useState<number | null>(null);
@@ -118,7 +125,7 @@ export function ScheduleCalendarWrapper({
     const value = fmtDateInput(slot.date.toISOString());
     setAdd({
       date: slot.allDay ? `${value.slice(0, 10)}T09:00` : value,
-      duration: slot.end
+      duration: !slot.allDay && slot.end
         ? Math.max(
             15,
             Math.round((slot.end.getTime() - slot.date.getTime()) / 60000),
@@ -136,9 +143,33 @@ export function ScheduleCalendarWrapper({
   );
   return (
     <>
+      <PageHeader
+        title="Schedule"
+        subtitle="Manage lessons, recurring series, and upcoming availability."
+        action={
+          <div className="flex flex-wrap gap-2">
+            <LessonPlanner
+              open={!!add}
+              onOpenChange={(open) => {
+                setAdd(open ? {} : null);
+                if (!open && initiallyOpen)
+                  router.replace(`/schedule?month=${month}`, { scroll: false });
+              }}
+              students={students}
+              defaultStudentId={defaultStudentId}
+              defaultDateTime={add?.date}
+              defaultDuration={add?.duration}
+              trigger={<Button>Plan a lesson</Button>}
+            />
+            <Button asChild variant="outline">
+              <Link href="/schedule/recurring">Manage series</Link>
+            </Button>
+          </div>
+        }
+      />
       <p className="mb-3 text-sm text-muted-foreground">
         Times are shown in Malaysia time (MYT). Drag a scheduled class to
-        propose a change; you will confirm before it is saved.
+        propose a change. You’ll confirm before saving.
       </p>
       <div
         className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-muted-foreground"
@@ -204,7 +235,7 @@ export function ScheduleCalendarWrapper({
           if (!v && !pending) setSelectedId(null);
         }}
       >
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="overflow-y-auto sm:max-w-2xl">
           <DialogHeader>
             <DialogTitle>
               {selected?.student_name}
@@ -217,7 +248,7 @@ export function ScheduleCalendarWrapper({
           </DialogHeader>
           {selected && (
             <>
-              <div className="flex gap-2">
+              <div className="flex flex-wrap gap-2">
                 <LessonStatusBadge
                   status={selected.status}
                   attendance={selected.attendance}
@@ -311,17 +342,26 @@ export function ScheduleCalendarWrapper({
                 </div>
               )}
               {selected.status === "scheduled" && (
-                <Button
-                  variant="outline"
-                  disabled={pending}
-                  onClick={() => {
-                    setError(null);
-                    setCancelId(selected.id);
-                    setSelectedId(null);
-                  }}
-                >
-                  <Ban size={16} /> Cancel class
-                </Button>
+                <div className="flex flex-wrap gap-2 [&>button]:flex-1">
+                  <Button
+                    variant="outline"
+                    disabled={pending}
+                    onClick={() => {
+                      setError(null);
+                      setCancelId(selected.id);
+                      setSelectedId(null);
+                    }}
+                  >
+                    <Ban size={16} /> Cancel class
+                  </Button>
+                  {!selected.attendance && (
+                    <DeleteClassDialog
+                      lesson={selected}
+                      disabled={pending}
+                      onDeleted={() => setSelectedId(null)}
+                    />
+                  )}
+                </div>
               )}
               {selected.status === "canceled" && (
                 <Button
@@ -506,58 +546,6 @@ export function ScheduleCalendarWrapper({
         </DialogContent>
       </Dialog>
 
-      <Dialog
-        open={!!add}
-        onOpenChange={(v) => {
-          if (!v && !pending) setAdd(null);
-        }}
-      >
-        <DialogContent className="sm:max-w-2xl">
-          <DialogHeader>
-            <DialogTitle>Plan a lesson</DialogTitle>
-            <DialogDescription className="sr-only">
-              Choose a student, date, time and duration.
-            </DialogDescription>
-          </DialogHeader>
-          {add && (
-            <form
-              key={add.date}
-              onSubmit={(event) => {
-                event.preventDefault();
-                const f = new FormData(event.currentTarget);
-                void run(
-                  () => createClassQuick(f),
-                  "Class scheduled",
-                  () => setAdd(null),
-                );
-              }}
-              className="space-y-4"
-            >
-              <fieldset disabled={pending} className="min-w-0 border-0 p-0">
-                <ScheduleFields
-                  students={students}
-                  defaultDateTime={add.date}
-                  defaultDuration={add.duration}
-                />
-              </fieldset>
-              {feedback}
-              <DialogFooter>
-                <Button
-                  type="button"
-                  variant="outline"
-                  disabled={pending}
-                  onClick={() => setAdd(null)}
-                >
-                  Cancel
-                </Button>
-                <Button type="submit" disabled={pending || !students.length}>
-                  {pending ? "Scheduling…" : "Schedule class"}
-                </Button>
-              </DialogFooter>
-            </form>
-          )}
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

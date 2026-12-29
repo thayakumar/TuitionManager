@@ -1,26 +1,19 @@
 import { fmtISODate } from "@/lib/format";
 import { monthBounds } from "@/lib/domain/business-time";
-import Link from "next/link";
-import { redirect } from "next/navigation";
-import { Repeat } from "lucide-react";
 import { queryAll } from "@/lib/db";
 import { requireAdminPage } from "@/lib/auth";
-import { PageHeader } from "@/components/page-header";
-import { Button } from "@/components/ui/button";
 import { ScheduleCalendarWrapper } from "@/components/schedule-calendar-wrapper";
 import { ExportButton } from "@/components/export-button";
 import { exportClassesCsv } from "@/lib/export";
 
-import { RecurringScheduleDialog } from "@/components/recurring-schedule-dialog";
 import type { ClassWithTeacherNotes, Student } from "@/lib/types";
-import { startOfMonth, endOfMonth, addMonths, subMonths } from "date-fns";
 
 export const dynamic = "force-dynamic";
 
 export default async function SchedulePage({
   searchParams,
 }: {
-  searchParams: Promise<{ month?: string }>;
+  searchParams: Promise<{ month?: string; plan?: string; student?: string }>;
 }) {
   await requireAdminPage();
   const query = await searchParams;
@@ -59,6 +52,7 @@ export default async function SchedulePage({
     subject: c.subject,
     location: c.location,
     status: c.status,
+    recurrence_id: c.recurrence_id,
     attendance: c.attendance,
     is_trial: c.is_trial,
     meeting_room: c.meeting_room,
@@ -73,28 +67,16 @@ export default async function SchedulePage({
 
   return (
     <>
-      <PageHeader
-        title="Schedule"
-        subtitle="Manage lessons, recurring series, and upcoming availability."
-        action={
-          <div className="flex flex-wrap gap-2">
-            <Button asChild>
-              <Link href="/schedule/new">Plan a lesson</Link>
-            </Button>
-            <RecurringScheduleDialog students={studentList} />
-            <Button asChild variant="outline">
-              <Link href="/schedule/recurring">Manage series</Link>
-            </Button>
-            <ExportButton getData={exportClassesCsv} filename="classes.csv" />
-          </div>
-        }
-      />
-
       <ScheduleCalendarWrapper
         classes={calendarData}
         students={studentList}
         month={month}
+        initiallyOpen={query.plan === "1"}
+        defaultStudentId={studentList.find((s) => s.id === Number(query.student))?.id}
       />
+      <div className="mt-4 flex justify-end">
+        <ExportButton getData={exportClassesCsv} filename="classes.csv" />
+      </div>
     </>
   );
 }

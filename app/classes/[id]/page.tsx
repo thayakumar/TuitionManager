@@ -8,7 +8,6 @@ import {
   Check,
   X,
   Clock,
-  Trash2,
   Pencil,
   BookOpen,
   Star,
@@ -43,6 +42,7 @@ import { LessonStatusBadge } from "@/components/lesson-status-badge";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { Field, TextAreaField, SelectField } from "@/components/form-field";
+import { DeleteClassDialog } from "@/components/delete-class-dialog";
 import { CancelClassDialog } from "@/components/cancel-dialog";
 import { WhatsAppShare } from "@/components/whatsapp-share";
 import { PostClassReportDialog } from "@/components/post-class-report-dialog";
@@ -270,7 +270,20 @@ export default async function ClassDetailPage({
           {cls.status === "scheduled" && (
             <>
               <Separator className="my-4" />
-              <CancelClassDialog classId={id} />
+              <div className="flex flex-wrap gap-2">
+                <CancelClassDialog classId={id} />
+                {!cls.attendance && (
+                  <DeleteClassDialog
+                    lesson={{
+                      id,
+                      student_name: student.name,
+                      scheduled_at: cls.scheduled_at,
+                      duration_minutes: cls.duration_minutes,
+                      recurrence_id: cls.recurrence_id,
+                    }}
+                  />
+                )}
+              </div>
             </>
           )}
         </CardContent>

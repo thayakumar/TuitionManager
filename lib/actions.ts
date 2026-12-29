@@ -836,6 +836,70 @@ export async function markAttendance(classId: number, attendance: Attendance) {
   refresh(sid);
   revalidatePath(`/classes/${classId}`);
 }
+/** Remove a mistaken booking without changing the rest of its series. */
+export async function deletePlannedClass(
+  classId: number,
+  expectedAt: string,
+  expectedMinutes: number,
+  returnToSchedule = false,
+) {
+  await requireAdmin();
+  const cid = id(classId, "Class");
+  const removed = await withTransaction(async (tx) => {
+    const c = await lesson(tx, cid);
+    if (c.status !== "scheduled" || c.attendance !== null)
+      throw new ActionValidationError("Only scheduled classes without attendance can be deleted.");
+    if (c.scheduled_at !== expectedAt || c.duration_minutes !== expectedMinutes)
+      throw new ActionValidationError("This class has changed. Refresh and check the new time.");
+
+    // Some relationships cascade or become NULL when a class disappears.
+    // Check them under the same write lock so a concurrent save cannot be lost.
+    const linked = await row<{ reason: string | null }>(
+      tx,
+      `SELECT CASE
+         WHEN EXISTS (SELECT 1 FROM invoice_items WHERE class_id=c.id)
+           THEN 'an invoice'
+         WHEN c.rescheduled_from IS NOT NULL
+           OR EXISTS (SELECT 1 FROM classes WHERE rescheduled_from=c.id)
+           OR EXISTS (SELECT 1 FROM reschedule_requests WHERE class_id=c.id)
+           THEN 'rescheduling history'
+         WHEN EXISTS (SELECT 1 FROM reports WHERE class_id=c.id)
+           OR EXISTS (SELECT 1 FROM student_lesson_progress WHERE class_id=c.id)
+           OR EXISTS (SELECT 1 FROM diagnostics WHERE class_id=c.id)
+           THEN 'a report or learning record'
+         WHEN EXISTS (SELECT 1 FROM office_documents WHERE class_id=c.id)
+           OR EXISTS (SELECT 1 FROM whiteboards WHERE class_id=c.id)
+           OR EXISTS (SELECT 1 FROM class_notes WHERE class_id=c.id AND trim(content)<>'')
+           OR trim(coalesce(c.meeting_notes,''))<>''
+           THEN 'saved lesson work'
+       END AS reason FROM classes c WHERE c.id=?`,
+      [cid],
+    );
+    if (linked?.reason)
+      throw new ActionValidationError(
+        `This class has ${linked.reason}. Use Cancel class to keep its history.`,
+      );
+
+    await tx.execute({
+      sql: "DELETE FROM notifications WHERE recipient_type='student' AND recipient_id=? AND event_key=?",
+      args: [c.student_id, `class:${cid}:class_scheduled`],
+    });
+    await tx.execute({ sql: "DELETE FROM classes WHERE id=?", args: [cid] });
+    const { fmtDateTime, fmtISODate } = await import("./format");
+    await studentNotice(
+      tx, c.student_id, "class_deleted", "Lesson removed",
+      `Your tutor removed the lesson on ${fmtDateTime(c.scheduled_at)} (MYT) from your schedule.`,
+      `class:${cid}`,
+    );
+    return { studentId: c.student_id, month: fmtISODate(c.scheduled_at).slice(0, 7) };
+  });
+  refresh(removed.studentId);
+  revalidatePath("/schedule/recurring");
+  revalidatePath(`/classes/${cid}`);
+  revalidatePath(`/meeting/${cid}`, "layout");
+  if (returnToSchedule) redirect(`/schedule?month=${removed.month}`);
+}
+
 export async function cancelClassQuick(classId: number) {
   await requireAdmin();
   const sid = await withTransaction(async (tx) => {
@@ -1353,6 +1417,10 @@ async function generateRecurrence(
   let cursor = rec.start_date;
   while (new Date(`${cursor}T00:00:00Z`).getUTCDay() !== rec.day_of_week)
     cursor = nextDate(cursor, 1);
+  if (cursor > through)
+    throw new ActionValidationError(
+      "Each selected weekday must occur between the first and last dates.",
+    );
   const step =
     rec.frequency === "biweekly"
       ? 14

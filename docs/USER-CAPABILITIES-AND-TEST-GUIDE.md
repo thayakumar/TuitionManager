@@ -130,6 +130,8 @@ Deletion removes the student’s account, parent links, bookings, attendance, re
 
 ### 1.5. Schedule and lesson details
 
+Use **Plan a lesson** or select an empty date or time on the calendar. Both open the same planner with **Recurring series** selected. Selecting a date fills in its weekday. Choose **Single lesson** for a one-off booking or free trial. **Manage series** opens existing series, where you can stop or extend them. CSV export is below the calendar.
+
 #### 1.5.1. As an Admin, I can create a one-off lesson → one scheduled, unmarked lesson with a meeting room is saved at the entered MYT time.
 
 **Reflects in:** All role schedules; upcoming counts; student notification.
@@ -150,7 +152,7 @@ Deletion removes the student’s account, parent links, bookings, attendance, re
 
 **Reflects in:** Create dialog; class write only on save.
 
-**Manual check:** Cancel leaves no record; save once creates exactly one lesson.
+Cancel should leave no record. Create a short series and verify the dates and MYT times. Reopen on another date, switch to **Single lesson** and verify the date, time, student and duration stay selected. Saving should create one booking.
 
 **Evidence:** Browser verified with isolated fake data.
 
@@ -169,6 +171,14 @@ Deletion removes the student’s account, parent links, bookings, attendance, re
 **Manual check:** Change one field, reload related views, and ensure state/attendance remain valid. Completed/canceled lessons cannot be dragged.
 
 **Evidence:** Automated real-module/SQLite regression; UI details also implemented.
+
+#### 1.5.6. Delete a class planned by mistake
+
+Open the booking on the calendar or its class details page. Choose **Delete class**, check the student, date and time, then choose **Delete permanently**. This frees the slot, removes the booking from all schedules and sends the student an updated notice. Other occurrences in a series stay scheduled.
+
+Only scheduled, unmarked bookings can be deleted. Invoices, rescheduling history, lesson work, reports and learning records prevent deletion. Choose **Cancel class** to preserve an advance cancellation in the history.
+
+In a test database, choose **Keep class** first and confirm the booking remains. Delete one occurrence, extend the series and confirm the removed date stays empty. Check that an unrelated booking and the student's other lessons remain unchanged.
 
 ### 1.6. Attendance and class reports
 

@@ -954,3 +954,85 @@ test("permanent deletion checks the current name, rolls back failures and isolat
     f.close();
   }
 });
+
+test("mistaken booking deletion checks admin and current time, frees the slot and replaces its notice", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const booking = form({ student_id: 1, scheduled_at: "2031-01-01T00:30", is_trial: "on" });
+    const cid = await f.actions.createClassQuick(booking);
+    const at = "2030-12-31T16:30:00.000Z";
+    const remove = () => f.actions.deletePlannedClass(cid, at, 60);
+    f.as("student", 1);
+    await assert.rejects(remove(), /Unauthorized/);
+    f.as("admin");
+    await assert.rejects(f.actions.deletePlannedClass(cid, at, 90), /changed/);
+    await assert.rejects(f.actions.deletePlannedClass(cid, "2031-01-02", 60), /changed/);
+    await assert.rejects(f.actions.deletePlannedClass(cid, at, 60, true), /REDIRECT:\/schedule\?month=2031-01/);
+    await assert.rejects(remove(), /not found/);
+    assert.deepEqual(await f.db.queryAll("SELECT id FROM classes"), []);
+    const notices = await f.db.queryAll("SELECT * FROM notifications");
+    assert.equal(notices.length, 1);
+    assert.equal(notices[0].recipient_id, 1);
+    assert.equal(notices[0].type, "class_deleted");
+    assert.match(notices[0].message, /1 Jan 2031/);
+    assert.equal(notices[0].link, "/portal/student/1/schedule");
+    assert.notEqual(await f.actions.createClassQuick(booking), cid);
+  } finally {
+    f.close();
+  }
+});
+
+test("deleting one occurrence leaves the rest of the series intact even after extension", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const data = { student_id: 1, start_date: "2027-12-17", time: "10:00", day_of_week: [5] };
+    await assert.rejects(
+      f.actions.createRecurrenceQuick(form({ ...data, day_of_week: [5, 6], end_date: "2027-12-17" })),
+      /weekday/,
+    );
+    assert.deepEqual(await f.db.queryAll("SELECT * FROM recurrences"), []);
+    await f.actions.createRecurrenceQuick(form(data));
+    const [first, middle, last] = await f.db.queryAll("SELECT * FROM classes ORDER BY id");
+    await f.actions.deletePlannedClass(middle.id, middle.scheduled_at, middle.duration_minutes);
+    await f.actions.extendRecurrence(first.recurrence_id, "2028-01-07");
+    const remaining = await f.db.queryAll("SELECT * FROM classes ORDER BY id");
+    assert.deepEqual(remaining.slice(0, 2), [first, last]);
+    assert.equal(remaining.length, 3);
+    assert.equal(remaining[2].scheduled_at, "2028-01-07T02:00:00.000Z");
+  } finally {
+    f.close();
+  }
+});
+
+test("class deletion preserves attendance, invoices, learning records and rescheduling history", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const at = "2031-03-01T04:00:00Z";
+    const planned = () => insertLesson(f, { at, status: "scheduled", attendance: null });
+    const remove = (cid) => f.actions.deletePlannedClass(cid, at, 60);
+    await assert.rejects(remove(await insertLesson(f, { at })), /Only scheduled/);
+    await assert.rejects(remove(await insertLesson(f, { at, status: "canceled", attendance: null })), /Only scheduled/);
+    await f.db.execute("INSERT INTO invoices(student_id,invoice_number,period_start,period_end) VALUES(1,'A','2031-03-01','2031-03-31')");
+    for (const sql of [
+      "INSERT INTO invoice_items(invoice_id,class_id,description) VALUES(1,?,'Lesson')",
+      "INSERT INTO reports(class_id) VALUES(?)",
+      "INSERT INTO class_notes(class_id,scope,content) VALUES(?,'student','Important')",
+      "INSERT INTO whiteboards VALUES('board',?,'{}',1,'now')",
+      "INSERT INTO office_documents(id,title,kind,class_id,creation_key) VALUES('doc','Maths','doc',?,'request')",
+      "INSERT INTO diagnostics(student_id,class_id) VALUES(1,?)",
+      "INSERT INTO reschedule_requests(class_id,student_id,preferred_time_1) VALUES(?,1,'2031-03-11')",
+    ]) {
+      const cid = await planned();
+      await f.db.execute(sql, [cid]);
+      await assert.rejects(remove(cid), /keep its history/);
+      assert.ok(await f.db.queryOne("SELECT id FROM classes WHERE id=?", [cid]));
+    }
+    assert.deepEqual(await f.db.queryAll("SELECT * FROM notifications"), []);
+    assert.deepEqual(await f.db.queryAll("PRAGMA foreign_key_check"), []);
+  } finally {
+    f.close();
+  }
+});

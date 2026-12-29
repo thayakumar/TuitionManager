@@ -33,7 +33,7 @@ const groups = [
       { href: "/dashboard", label: "Dashboard", desc: "Today’s schedule and tasks", icon: LayoutDashboard },
       { href: "/students", label: "Students", desc: "Roster, rates and parent links", icon: Users },
       { href: "/schedule", label: "Schedule", desc: "Calendar and upcoming lessons", icon: CalendarDays },
-      { href: "/schedule/new", label: "Plan a lesson", desc: "Book a single or trial session", icon: CalendarPlus },
+      { href: "/schedule/new", label: "Plan a lesson", desc: "Book a series, single lesson or trial", icon: CalendarPlus },
       { href: "/schedule/recurring", label: "Recurring lessons", desc: "Extend or stop weekly series", icon: Repeat2 },
       { href: "/classroom", label: "Classroom", desc: "Assignments, materials and grades", icon: BookOpen },
       { href: "/review", label: "Review Quest", desc: "Station mastery, retries and misconceptions", icon: Compass },
