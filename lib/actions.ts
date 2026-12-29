@@ -13,6 +13,7 @@ import {
   createStudentSession,
   destroyStudentSession,
   verifyAdminSession,
+  verifyBrowserAdminSession,
   getStudentSession,
 } from "./auth";
 import {
@@ -68,6 +69,7 @@ function refresh(studentId?: number) {
   if (studentId) {
     revalidatePath(`/students/${studentId}`);
     revalidatePath(`/students/${studentId}/history`);
+    revalidatePath(`/students/${studentId}/edit`);
     revalidatePath(`/classroom/${studentId}`, "layout");
     revalidatePath(`/portal/student/${studentId}`, "layout");
   }
@@ -491,6 +493,11 @@ export async function updateStudentQuick(studentId: number, f: FormData) {
       [sid],
     );
     if (!previous) throw new ActionValidationError("Student not found");
+    const initialAccess = f.get("initial_active");
+    if (initialAccess !== null && initialAccess !== String(previous.active))
+      throw new ActionValidationError(
+        "Student access changed. Reload the profile before saving.",
+      );
     const fields = [
       "name",
       "subject",
@@ -529,14 +536,15 @@ export async function updateStudentQuick(studentId: number, f: FormData) {
   });
   refresh(sid);
 }
-export async function deactivateStudent(sid: number) {
+export async function deactivateStudent(studentId: number) {
   await requireAdmin();
-  id(sid);
+  const sid = id(studentId);
   await withTransaction(async (tx) => {
-    await tx.execute({
+    const result = await tx.execute({
       sql: "UPDATE students SET active=0 WHERE id=?",
       args: [sid],
     });
+    if (!result.rowsAffected) throw new ActionValidationError("Student not found");
     await tx.execute({
       sql: "DELETE FROM student_sessions WHERE student_id=?",
       args: [sid],
@@ -544,10 +552,63 @@ export async function deactivateStudent(sid: number) {
   });
   refresh(sid);
 }
-export async function deleteStudent(sid: number) {
-  await deactivateStudent(sid);
+
+export async function deleteStudentPermanently(
+  studentId: number,
+  confirmation: string,
+) {
+  // Permanent deletion is only available to a signed-in browser administrator.
+  if (!(await verifyBrowserAdminSession()))
+    throw new ActionValidationError("Unauthorized");
+  const sid = id(studentId, "Student");
+  await withTransaction(async (tx) => {
+    const student = await row<{ name: string }>(
+      tx, "SELECT name FROM students WHERE id=?", [sid],
+    );
+    if (!student) throw new ActionValidationError("Student not found");
+    if (
+      typeof confirmation !== "string" ||
+      !confirmation.trim() ||
+      confirmation.trim() !== student.name.trim()
+    )
+      throw new ActionValidationError(
+        "The name does not match. Check the current student profile.",
+      );
+
+    // The schema cascades student-owned rows and their children. Never remove
+    // the root if this connection would silently leave those records behind.
+    const constraints = await row<{ foreign_keys: number }>(tx, "PRAGMA foreign_keys");
+    if (Number(constraints?.foreign_keys) !== 1)
+      throw new ActionValidationError(
+        "Deletion requires database foreign key enforcement. No records were removed.",
+      );
+
+    // Inbox events do not have foreign keys. Resolve request IDs before the
+    // requests disappear, and match whole path segments (e.g. 1 versus 10).
+    await tx.execute({
+      sql: `DELETE FROM notifications
+            WHERE (recipient_type='student' AND recipient_id=?)
+               OR (recipient_type='admin' AND (
+                 link GLOB ? OR link=? OR event_key IN (
+                   SELECT 'request:' || id || ':created'
+                   FROM reschedule_requests WHERE student_id=?
+                 )
+               ))`,
+      args: [sid, `/classroom/${sid}/*`, `/diagnostics/${sid}`, sid],
+    });
+    // Documents belong to the tutor and may be shared with other students.
+    // As with a grant change, invalidate editing leases before removing access.
+    await tx.batch([
+      "DELETE FROM office_edit_leases WHERE document_id IN (SELECT document_id FROM office_document_grants WHERE student_id=?)",
+      "DELETE FROM office_document_grants WHERE student_id=?",
+      "UPDATE office_documents SET class_id=NULL WHERE class_id IN (SELECT id FROM classes WHERE student_id=?)",
+      "DELETE FROM students WHERE id=?",
+    ].map((sql) => ({ sql, args: [sid] })));
+  });
+  revalidatePath("/", "layout");
   redirect("/students");
 }
+
 export async function createClassQuick(f: FormData): Promise<number> {
   await requireAdmin();
   const sid = id(f.get("student_id")),

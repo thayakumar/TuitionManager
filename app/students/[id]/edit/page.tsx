@@ -1,11 +1,11 @@
 import { requireAdminPage } from "@/lib/auth";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ShieldCheck, UserRound, UserRoundX } from "lucide-react";
+import { ArrowLeft, ShieldCheck, UserRound } from "lucide-react";
 import { queryOne } from "@/lib/db";
-import { updateStudentQuick, deleteStudent } from "@/lib/actions";
+import { updateStudentQuick } from "@/lib/actions";
 import { LessonActionForm } from "@/components/lesson-action-form";
-import { ConfirmAction } from "@/components/confirm-action";
+import { StudentAccountActions } from "@/components/student-account-actions";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Field, TextAreaField } from "@/components/form-field";
@@ -26,7 +26,6 @@ export default async function EditStudentPage({
   );
   if (!student) notFound();
   const update = updateStudentQuick.bind(null, id);
-  const del = deleteStudent.bind(null, id);
   return (
     <>
       <Link
@@ -37,6 +36,7 @@ export default async function EditStudentPage({
       </Link>
       <PageHeader
         title={`Edit ${student.name}`}
+        action={<StudentAccountActions studentId={id} name={student.name} active={!!student.active} />}
         subtitle="Keep learning information, family contacts and portal access in one place."
       />
       <LessonActionForm action={update} successPath={`/students/${id}`}>
@@ -142,11 +142,13 @@ export default async function EditStudentPage({
           <section className="form-section">
             <ShieldCheck size={26} className="mb-4 text-primary" />
             <h2 className="form-section-title">Student access</h2>
+            <input type="hidden" name="initial_active" value={student.active} />
             <label
               htmlFor="student-active"
               className="mt-5 flex cursor-pointer items-start gap-3"
             >
               <input
+                key={student.active}
                 id="student-active"
                 type="checkbox"
                 name="active"
@@ -163,15 +165,6 @@ export default async function EditStudentPage({
                 </span>
               </span>
             </label>
-          </section>
-          <section className="rounded-2xl border border-destructive/20 bg-card p-6">
-            <UserRoundX size={24} className="mb-3 text-destructive" />
-            <h2 className="font-semibold">Leaving tuition?</h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-              Deactivate the student to end portal access while keeping their
-              history.
-            </p>
-            {student.active ? <div className="mt-5"><ConfirmAction action={del} label="Deactivate student" message="This removes portal access immediately while preserving lesson, invoice and work history."/></div> : <p className="mt-4 text-sm text-muted-foreground">This student is already inactive.</p>}
           </section>
         </aside>
       </div>

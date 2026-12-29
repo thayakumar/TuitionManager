@@ -72,7 +72,9 @@ Admin manages the business. Students use their own schedule/classwork/notes/inbo
 
 **Reflects in:** Server sessions; active lists; historical records.
 
-**Manual check:** Try old student session and a new login: both denied. No historical records disappear.
+Open **Students**, select a name and choose **Deactivate student**. Existing bookings and parent links stay in place. Manage those separately if the student is leaving.
+
+**Manual check** — Confirm the student appears as inactive and both the old session and a new login fail. Choose **Reactivate student**. A fresh login should work with the original credentials. The old session must stay signed out.
 
 **Evidence:** Automated real-module/SQLite regression; UI details also implemented.
 
@@ -91,6 +93,14 @@ Admin manages the business. Students use their own schedule/classwork/notes/inbo
 **Manual check:** Compare rows, quoting and safe spreadsheet text; export action rejects other roles.
 
 **Evidence:** Browser verified with isolated fake data.
+
+#### 1.3.6. Permanently delete a student
+
+On the student profile or edit page, select **Delete student**. Check the name and student number, type the current full name with matching capitalization and choose **Delete permanently**. This works for active and inactive students.
+
+Deletion removes the student’s account, parent links, bookings, attendance, reports, work, assessments, chats and invoices. Paid invoices are removed from financial totals. Tutor documents stay in the library with the student's lesson links and access removed. Files stored in Google Drive remain there. Use deactivation to keep the student's history.
+
+**Manual check** — Use a disposable student in a test database. Try an incorrect name and cancel. Reopen the dialog and verify the field is empty. Confirm with the correct name. Verify the roster, billing totals, revoked access and a second student's shared document.
 
 ### 1.4. Student notes and parent links
 

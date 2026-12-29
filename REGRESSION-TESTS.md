@@ -57,10 +57,11 @@
 | 4.4 | Add student | Click "Add student" → fill form → submit | Redirects to student list, new student appears |
 | 4.5 | Student detail (`/students/[id]`) | Click a student | Shows contact, guardian, status cards; upcoming/past classes; invoices; running notes |
 | 4.6 | Edit student | Click Edit → modify fields → Save | Changes saved, redirected back |
-| 4.7 | Delete student | Edit page → Delete button | Student removed, redirected to list |
+| 4.7 | Delete a test student permanently | Open a disposable profile → Delete student → try a wrong name, cancel, then enter the current full name and confirm | Only a matching name enables deletion. The roster opens without the student. Parent links, sessions, lessons and invoices are gone. Other students and shared documents remain. |
 | 4.8 | Student notes | Add a note → verify appears → delete it | Note CRUD works correctly |
 | 4.9 | Share token | Generate parent link → copy → revoke | Token generated, URL copyable, revocation works |
 | 4.10 | Export CSV | Click "Export CSV" | CSV file downloads with student data |
+| 4.11 | Change student access | From a profile, confirm Deactivate student, then Reactivate student | The student stays on the roster. An old session cannot be reused. A new login works after reactivation. Parent links and history stay intact. |
 
 ---
 

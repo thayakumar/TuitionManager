@@ -36,6 +36,7 @@ import { TableExplorer } from "@/components/table-explorer";
 import { PageHeader } from "@/components/page-header";
 import { ScheduleClassDialog } from "@/components/schedule-class-dialog";
 import { GenerateInvoiceDialog } from "@/components/generate-invoice-dialog";
+import { StudentAccountActions } from "@/components/student-account-actions";
 import { StudentProfileContactsDialog } from "@/components/student-profile-contacts-dialog";
 import {
   StudentDetailTabs,
@@ -517,7 +518,7 @@ export default async function StudentDetailPage({
       tone: "teal",
     });
   }
-  if (classroom.ungradedCount > 0) {
+  if (student.active && classroom.ungradedCount > 0) {
     attentionItems.push({
       key: "ungraded",
       label: `${classroom.ungradedCount} submission${classroom.ungradedCount === 1 ? "" : "s"} to grade`,
@@ -526,7 +527,7 @@ export default async function StudentDetailPage({
       tone: "teal",
     });
   }
-  if (classroom.overdueCount > 0) {
+  if (student.active && classroom.overdueCount > 0) {
     attentionItems.push({
       key: "overdue-work",
       label: `${classroom.overdueCount} overdue assignment${classroom.overdueCount === 1 ? "" : "s"}`,
@@ -633,8 +634,9 @@ export default async function StudentDetailPage({
             className="shrink-0 text-emerald-700"
             aria-hidden="true"
           />
-          All caught up — attendance, reports, grading, and invoices are up to
-          date for {student.name}.
+          {student.active
+            ? `All caught up — attendance, reports, grading, and invoices are up to date for ${student.name}.`
+            : "No pending lesson or billing tasks. Student access is off."}
         </div>
       )}
 
@@ -779,24 +781,35 @@ export default async function StudentDetailPage({
           Connected Workspaces
         </h2>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
-          <Link
-            href={`/classroom/${id}`}
-            className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-3.5 transition-colors duration-150 hover:border-primary/40 hover:bg-secondary/40"
-          >
-            <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
-                <BookOpen size={15} className="text-primary" aria-hidden="true" />
-                Classroom
+          {student.active ? (
+            <Link
+              href={`/classroom/${id}`}
+              className="flex items-center justify-between gap-2 rounded-lg border border-border bg-card p-3.5 transition-colors duration-150 hover:border-primary/40 hover:bg-secondary/40"
+            >
+              <div className="min-w-0">
+                <p className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
+                  <BookOpen size={15} className="text-primary" aria-hidden="true" />
+                  Classroom
+                </p>
+                <p className="mt-0.5 truncate text-xs text-muted-foreground tabular-nums">
+                  {classroom.totalPosts} post{classroom.totalPosts === 1 ? "" : "s"}
+                  {classroom.ungradedCount > 0
+                    ? ` · ${classroom.ungradedCount} to grade`
+                    : ""}
+                </p>
+              </div>
+              <ArrowRight size={14} className="shrink-0 text-muted-foreground" aria-hidden="true" />
+            </Link>
+          ) : (
+            <div className="rounded-lg border border-border bg-muted/30 p-3.5">
+              <p className="flex items-center gap-1.5 text-sm font-semibold">
+                <BookOpen size={15} aria-hidden="true" /> Classroom
               </p>
-              <p className="mt-0.5 truncate text-xs text-muted-foreground tabular-nums">
-                {classroom.totalPosts} post{classroom.totalPosts === 1 ? "" : "s"}
-                {classroom.ungradedCount > 0
-                  ? ` · ${classroom.ungradedCount} to grade`
-                  : ""}
+              <p className="mt-0.5 text-xs text-muted-foreground">
+                Reactivate to open Classroom.
               </p>
             </div>
-            <ArrowRight size={14} className="shrink-0 text-muted-foreground" aria-hidden="true" />
-          </Link>
+          )}
 
           <Link
             href={`/chats/${id}`}
@@ -922,16 +935,18 @@ export default async function StudentDetailPage({
               <div className="py-8 text-center text-muted-foreground">
                 <Calendar size={32} className="mx-auto mb-2 opacity-40" aria-hidden="true" />
                 <p className="text-sm">None scheduled</p>
-                <ScheduleClassDialog
-                  students={studentOpts}
-                  defaultStudentId={id}
-                  trigger={
-                    <Button variant="outline" size="sm" className="mt-3">
-                      <CalendarPlus size={14} aria-hidden="true" /> Schedule a
-                      class
-                    </Button>
-                  }
-                />
+                {!!student.active && (
+                  <ScheduleClassDialog
+                    students={studentOpts}
+                    defaultStudentId={id}
+                    trigger={
+                      <Button variant="outline" size="sm" className="mt-3">
+                        <CalendarPlus size={14} aria-hidden="true" /> Schedule a
+                        class
+                      </Button>
+                    }
+                  />
+                )}
               </div>
             ) : (
               <div className="space-y-2">
@@ -1484,7 +1499,7 @@ export default async function StudentDetailPage({
             </div>
             <CardAction>
               <GenerateInvoiceDialog
-                students={studentOpts}
+                students={student.active ? studentOpts : [{ id, name: student.name }]}
                 defaultStudentId={id}
                 trigger={
                   <Button variant="secondary" size="sm">
@@ -1593,16 +1608,21 @@ export default async function StudentDetailPage({
         }
         subtitle={`${student.subject || "General"}${student.grade_level ? " · " + student.grade_level : ""} · ${currency(Number(student.hourly_rate), currencySymbol)}/hr`}
         action={
-          <div className="flex flex-wrap items-center gap-2.5">
-            <StudentProfileContactsDialog
-              student={student}
-              shareToken={shareTokenRow?.token ?? null}
-              lastPortalLoginAt={portalLoginRow?.last_login_at ?? null}
-            />
-            <ScheduleClassDialog
-              students={studentOpts}
-              defaultStudentId={id}
-            />
+          <div className="flex flex-col gap-1 sm:items-end">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <StudentProfileContactsDialog
+                student={student}
+                shareToken={shareTokenRow?.token ?? null}
+                lastPortalLoginAt={portalLoginRow?.last_login_at ?? null}
+              />
+              {!!student.active && (
+                <ScheduleClassDialog
+                  students={studentOpts}
+                  defaultStudentId={id}
+                />
+              )}
+            </div>
+            <StudentAccountActions studentId={id} name={student.name} active={!!student.active} />
           </div>
         }
       />

@@ -18,6 +18,7 @@ function fixture() {
   const cache = new Map();
   const auth = {
     verifyAdminSession: async () => role === "admin",
+    verifyBrowserAdminSession: async () => role === "admin",
     getStudentSession: async () => (role === "student" ? studentId : null),
     createAdminSession: async () => {},
     destroyAdminSession: async () => {},
@@ -858,4 +859,98 @@ test("legacy quiz assignment file-only submissions preserve current grading and 
 
 test("expired student session returns a deliberate retry result and the same attachment can be submitted after sign-in",async()=>{
  const f=fixture();try{await f.seed();await f.actions.createPostAction(1,"assignment","Retry work","",null);const p=await f.db.queryOne("SELECT id FROM posts");const answer=form({post_id:p.id,student_id:1,content:"Kept answer",file_url:"https://drive.google.com/file/d/retained_upload_file/view"});f.as("anonymous");const failure=await f.actions.submitAssignmentResult(answer);assert.equal(failure.success,false);assert.equal(failure.code,"SESSION_EXPIRED");assert.equal((await f.db.queryOne("SELECT COUNT(*) n FROM submissions")).n,0);f.as("student",1);assert.equal((await f.actions.submitAssignmentResult(answer)).success,true);assert.equal((await f.actions.submitAssignmentResult(answer)).success,true);assert.equal((await f.db.queryOne("SELECT COUNT(*) n FROM submission_versions")).n,1);assert.equal((await f.db.queryOne("SELECT file_url FROM submissions")).file_url,"https://drive.google.com/file/d/retained_upload_file/view")}finally{f.close()}
+});
+
+test("student access is reversible without reviving sessions or losing records", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    await insertLesson(f);
+    await f.db.execute("INSERT INTO share_tokens(student_id,token) VALUES(1,'parent')");
+    await f.db.execute("INSERT INTO student_sessions(student_id,token,expires_at) VALUES(1,'a','2099-01-01'),(2,'b','2099-01-01')");
+    f.as("student", 1);
+    await assert.rejects(f.actions.deactivateStudent(1), /Unauthorized/);
+    await assert.rejects(f.actions.deleteStudentPermanently(1, "Alice"), /Unauthorized/);
+    f.as("admin");
+    await assert.rejects(f.actions.deactivateStudent(999), /not found/);
+    await f.actions.deactivateStudent(1);
+    assert.equal((await f.db.queryOne("SELECT active FROM students WHERE id=1")).active, 0);
+    assert.deepEqual(await f.db.queryAll("SELECT student_id FROM student_sessions"), [{ student_id: 2 }]);
+    await assert.rejects(
+      f.actions.updateStudentQuick(1, form({ name: "Alice", hourly_rate: 80, active: "on", initial_active: 1 })),
+      /access changed/,
+    );
+    await f.actions.patchStudentAtomic(1, { active: true });
+    assert.equal((await f.db.queryOne("SELECT active FROM students WHERE id=1")).active, 1);
+    assert.equal((await f.db.queryOne("SELECT active FROM share_tokens WHERE student_id=1")).active, 1);
+    assert.equal((await f.db.queryOne("SELECT student_id FROM classes")).student_id, 1);
+    assert.deepEqual(await f.db.queryAll("SELECT student_id FROM student_sessions"), [{ student_id: 2 }]);
+  } finally {
+    f.close();
+  }
+});
+
+test("permanent deletion checks the current name, rolls back failures and isolates related data", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const remove = (name) => f.actions.deleteStudentPermanently(1, name);
+    for (const name of ["", "alice", "Bob", null, ["Alice"]])
+      await assert.rejects(remove(name), /name does not match/);
+    await f.db.execute("UPDATE students SET name='Alice Lim' WHERE id=1");
+    await assert.rejects(remove("Alice"), /name does not match/);
+    await insertLesson(f);
+    await insertLesson(f, { sid: 2 });
+    await f.db.getClient().executeMultiple(`
+      INSERT INTO student_sessions(student_id,token,expires_at) VALUES(1,'a','2099-01-01');
+      INSERT INTO share_tokens(student_id,token) VALUES(1,'parent');
+      INSERT INTO reports(class_id) VALUES(1);
+      INSERT INTO whiteboards VALUES('class-1',1,'{}',1,'2026-01-01');
+      INSERT INTO student_exams(student_id,academic_year,exam_type,title,score) VALUES(1,2026,'trial','Exam',90);
+      INSERT INTO diagnostics(student_id,class_id) VALUES(1,1);
+      INSERT INTO invoices(student_id,invoice_number,period_start,period_end,total_amount,status)
+        VALUES(1,'INV-A','2026-10-01','2026-10-31',80,'paid'),(2,'INV-B','2026-10-01','2026-10-31',60,'paid');
+      INSERT INTO invoice_items(invoice_id,class_id,description) VALUES(1,1,'A'),(2,2,'B');
+      INSERT INTO reschedule_requests(class_id,student_id,preferred_time_1) VALUES(1,1,'2026-10-12');
+      INSERT INTO posts(type,title,student_id) VALUES('assignment','Private',1),('assignment','Shared',NULL);
+      INSERT INTO submissions(post_id,student_id) VALUES(1,1),(2,1),(2,2);
+      INSERT INTO submission_versions(submission_id,version,submitted_at) VALUES(1,1,'2026-10-11'),(2,1,'2026-10-11'),(3,1,'2026-10-11');
+      INSERT INTO uploaded_files(file_id,owner_role,owner_student_id,file_name) VALUES('upload','student',1,'example');
+      INSERT INTO family_chat_rooms(student_id) VALUES(1);
+      INSERT INTO family_chat_messages(room_id,author_role,author_key,body,client_id,created_at,reply_to)
+        VALUES(1,'student','a','hello','a','2026-10-10',NULL),(1,'admin','b','reply','b','2026-10-11',1);
+      INSERT INTO office_documents(id,title,kind,class_id,creation_key) VALUES('doc','Shared','doc',1,'key');
+      INSERT INTO office_document_grants VALUES('doc',1,'edit'),('doc',2,'view');
+      INSERT INTO office_edit_leases VALUES('doc','key','Alice Lim',123);
+      INSERT INTO notifications(recipient_type,recipient_id,type,title,message,link,event_key) VALUES
+        ('student',1,'test','a','a',NULL,NULL),('student',2,'test','b','b',NULL,NULL),
+        ('admin',NULL,'test','a','a','/classroom/1/post/1',NULL),
+        ('admin',NULL,'test','a','a','/diagnostics/1',NULL),
+        ('admin',NULL,'test','a','a','/requests','request:1:created'),
+        ('admin',NULL,'test','b','b','/classroom/10/post/1',NULL),
+        ('admin',NULL,'test','b','b','/requests','request:10:created');
+      CREATE TRIGGER simulate_failure BEFORE DELETE ON students BEGIN SELECT RAISE(ABORT,'blocked'); END;
+    `);
+    await assert.rejects(remove("Alice Lim"), /blocked/);
+    assert.equal((await f.db.queryOne("SELECT count(*) n FROM notifications")).n, 7);
+    assert.equal((await f.db.queryOne("SELECT class_id FROM office_documents")).class_id, 1);
+    assert.equal((await f.db.queryOne("SELECT count(*) n FROM office_document_grants")).n, 2);
+    await f.db.execute("DROP TRIGGER simulate_failure");
+    await assert.rejects(remove("Alice Lim"), /REDIRECT:\/students/);
+    await assert.rejects(remove("Alice Lim"), /not found/);
+    for (const table of [
+      "student_sessions", "share_tokens", "reports", "whiteboards", "student_exams", "diagnostics",
+      "reschedule_requests", "uploaded_files", "family_chat_rooms", "family_chat_messages", "office_edit_leases",
+    ])
+      assert.deepEqual(await f.db.queryAll(`SELECT * FROM ${table}`), [], table);
+    for (const table of ["students", "classes", "invoices", "invoice_items", "posts"])
+      assert.deepEqual(await f.db.queryAll(`SELECT id FROM ${table}`), [{ id: 2 }], table);
+    assert.deepEqual(await f.db.queryAll("SELECT submission_id FROM submission_versions"), [{ submission_id: 3 }]);
+    assert.deepEqual(await f.db.queryAll("SELECT title FROM notifications"), Array(3).fill({ title: "b" }));
+    assert.deepEqual(await f.db.queryAll("SELECT class_id FROM office_documents"), [{ class_id: null }]);
+    assert.deepEqual(await f.db.queryAll("SELECT student_id FROM office_document_grants"), [{ student_id: 2 }]);
+    assert.deepEqual(await f.db.queryAll("PRAGMA foreign_key_check"), []);
+  } finally {
+    f.close();
+  }
 });

@@ -182,8 +182,10 @@ export function EditStudentDialog({
                 />
               </div>
             </details>
+            <input type="hidden" name="initial_active" value={student.active} />
             <section className="form-section flex items-start gap-4">
               <input
+                key={student.active}
                 id="edit-active"
                 type="checkbox"
                 name="active"
