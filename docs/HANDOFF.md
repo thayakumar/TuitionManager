@@ -3,6 +3,16 @@
 Written 30 December 2026 for the next agent or developer picking up this repository.
 Read this first, then `CLAUDE.md`, `README.md` and `docs/REVIEW-QUEST-PLAN.md`.
 
+## 0. Owner decisions, 30 December 2026 (these override anything below)
+
+- **Commit straight to `main`.** No branches and no PRs. `main` is the live site, so the checks in section 6 still run before every push.
+- **"No question is cut" no longer holds.** Questions must not come from Uji Minda, Tahukah Anda, Aktiviti, Latihan Formatif, Fikirkan, MalaysiaKu, Inovasi Sains Komputer, worked examples, QR/goo.gl links or "Akan dipelajari dalam subtopik X" lines. Imbas Semula is excluded only where it contradicts the main text.
+  - 457 questions were traced: 206 from a box or exercise, 205 built on a worked example, 46 uncertain. The owner has the list as a PDF and marks what to keep. **Nothing has been removed yet.**
+  - Removing the first two groups in full would leave 6 levels below the validator's minimum (Form 3 3.1.4(i), 3.1.7; Form 5 1.3.7, 2.1.4, 2.1.6, 3.1.9), so those need replacements first.
+- **A level may mix any question format.** Today `kinds` in `lib/review/games.ts` limits every non-boss level to its game's own formats, mostly one format plus multiple choice. Choose the format that best tests each idea, and keep a single format only where it is truly the best one.
+- **Next: a full teaching audit of all 4,479 questions against the textbooks** (not started). For each question the teacher guide must say what is tested, why, the textbook page and part, and the learning objective it measures.
+- **Recommended Next Teaching Moves** was corrected: one wrong answer is no longer called a pattern, and the advice fits the weak skill.
+
 ## 1. Short version
 
 - All Review Quest work (the question bank audit and rounds 1 to 4) is finished, merged to `main` and deployed on Vercel. Nothing is half done.

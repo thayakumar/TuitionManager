@@ -1266,6 +1266,50 @@ test("the crossword closes the round, never sends answers, counts towards 80% an
   }
 });
 
+test("teaching recommendations fit the skill and do not call one wrong answer a pattern", async () => {
+  const f = fixture();
+  try {
+    await f.seed();
+    const [first] = f.form1.chapters[0].checkpoints;
+    f.as("student", 1);
+    const session = await f.service.startOrResumeCheckpoint(1, first.id);
+    const pool = poolOf(first);
+    const tagged = session.items.map((ci) => pool.get(ci.id)).find((i) => i.kind === "mcq" && i.options.some((o) => o.misconception));
+    assert(tagged, "the round needs a multiple choice question with a tagged wrong option");
+    const trap = tagged.options.find((o) => o.misconception);
+    for (const ci of session.items) {
+      const raw = pool.get(ci.id);
+      await f.service.submitCheckpointAnswer({
+        studentId: 1, attemptId: session.attemptId, itemId: ci.id, confidence: "sure", timeMs: 100,
+        response: raw === tagged ? { kind: "mcq", choice: trap.id } : correctResponseFor(raw),
+      });
+    }
+    f.as("admin");
+    const oneSlip = (await f.service.getTeacherStudentReviewReport(1)).recommendations;
+    const hint = oneSlip.find((r) => /misconception/i.test(r.title));
+    assert.match(hint.title, /^Possible misconception \(1 question/);
+    assert.equal(hint.severity, "focus");
+    assert.equal(oneSlip.some((r) => r.severity === "critical"), false);
+
+    // Weak recall gets recall practice, not trace tables.
+    const played = new Set(session.items.map((ci) => ci.id));
+    const recall = f.form1.chapters.flatMap((c) => c.checkpoints).flatMap((cp) => cp.items.map((item) => ({ cp, item })))
+      .filter(({ item }) => item.skill === "recall" && item.kind === "mcq" && !played.has(item.id)).slice(0, 20);
+    for (const [n, { cp, item }] of recall.entries())
+      await f.db.execute(
+        `INSERT INTO review_item_responses (attempt_id, student_id, form_level, checkpoint_id, item_id, position, skill, response_json, score, correct, answered_at)
+         VALUES (?, 1, 1, ?, ?, ?, 'recall', ?, 0, 0, ?)`,
+        [session.attemptId, cp.id, item.id, 100 + n, JSON.stringify({ kind: "mcq", choice: "none" }), new Date().toISOString()],
+      );
+    const gap = (await f.service.getTeacherStudentReviewReport(1)).recommendations.find((r) => /^Skill gap/.test(r.title));
+    assert.match(gap.title, /Recall/);
+    assert.match(gap.action, /from memory/);
+    assert.doesNotMatch(gap.action, /trace/i);
+  } finally {
+    f.close();
+  }
+});
+
 test("teacher sees theory recall apart from understanding, and memorising alone is called out", async () => {
   const f = fixture();
   try {

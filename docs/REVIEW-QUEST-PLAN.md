@@ -17,7 +17,7 @@ Last updated: 24 December 2026. Update the status table when something changes.
 
 ## Decisions
 
-1. No question is cut. The bank only grows.
+1. ~~No question is cut. The bank only grows.~~ Replaced on 30 December 2026: see section 0 of `docs/HANDOFF.md`.
 2. Time is recorded but never limited.
 3. Levels stay as they are: 3.1.1 and 3.1.2 are separate levels, and 3.1 is their boss. 247 levels in total.
 4. There is no limit on crossword words.

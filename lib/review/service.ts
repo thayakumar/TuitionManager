@@ -1330,6 +1330,38 @@ const EMPTY_THEORY: TheoryReport = {
   weakWords: [],
 };
 
+/** What to do about a weak skill, and what to try once it is strong. */
+const SKILL_MOVES: Record<Skill, { reteach: string; stretch: string }> = {
+  recall: {
+    reteach: "Practise the terms from memory: the student says or writes each meaning before looking, then repeats it a few days later.",
+    stretch: "Ask the student to explain two easily confused terms and give a new example of each.",
+  },
+  understand: {
+    reteach: "Compare one correct example with one that does not fit, and ask the student to explain the difference in their own words.",
+    stretch: "Ask the student to sort new examples of their own and defend each choice.",
+  },
+  apply: {
+    reteach: "Work one full example aloud, do the next one together, then let the student do a third alone, showing every step.",
+    stretch: "Give the same method in an unfamiliar situation, without saying which method to use.",
+  },
+  trace: {
+    reteach: "Fill in a trace table line by line together. The student predicts each value before you confirm it.",
+    stretch: "Ask what the output becomes if one line or one input changes.",
+  },
+  debug: {
+    reteach: "Give a short program with one error. The student says what it should do, what it does, and which line causes the difference.",
+    stretch: "Ask the student to plant one error in a correct program and write a test that reveals it.",
+  },
+  analyse: {
+    reteach: "Take one everyday problem and break it into parts together, asking which details matter and which do not.",
+    stretch: "Give an open problem and ask the student to compare two possible solutions.",
+  },
+};
+
+/** Different questions needed before the report calls something a pattern or a skill gap. */
+const PATTERN_MIN_QUESTIONS = 2;
+const SKILL_MIN_QUESTIONS = 5;
+
 const THEORY_STRONG = 80;
 const UNDERSTANDING_STRONG = 70;
 
@@ -1803,43 +1835,60 @@ export async function getTeacherStudentReviewReport(
     }
   }
 
+  // One wrong answer can be a slip. Call it a pattern only when different questions agree.
   for (const m of misconceptions.slice(0, 3)) {
-    if (m.unresolvedItems > 0 || m.occurrences >= 2) {
-      recommendations.push({
-        severity: m.unresolvedItems > 0 ? "critical" : "focus",
-        checkpointCode: m.affectedCodes[0],
-        title: `Misconception pattern (${m.occurrences}× in ${m.affectedCodes.join(", ")})`,
-        detail: m.description,
-        action:
-          m.unresolvedItems > 0
-            ? `${m.unresolvedItems} question(s) still unresolved — address this mental model explicitly with a worked counter-example.`
-            : "Student self-corrected on retry, but revisit briefly next week to verify retention.",
-      });
-    }
+    const questions = m.unresolvedItems + m.resolvedItems;
+    const pattern = questions >= PATTERN_MIN_QUESTIONS;
+    if (m.unresolvedItems === 0 && !pattern) continue;
+    const where = m.affectedCodes.join(", ");
+    recommendations.push({
+      severity: m.unresolvedItems >= PATTERN_MIN_QUESTIONS ? "critical" : "focus",
+      checkpointCode: m.affectedCodes[0],
+      title: pattern
+        ? `Misconception pattern (${questions} questions in ${where})`
+        : `Possible misconception (1 question in ${where})`,
+      detail: m.description,
+      action:
+        m.unresolvedItems === 0
+          ? "The student corrected these on a retry. Revisit briefly next week to check it has stayed."
+          : pattern
+            ? `${m.unresolvedItems} question(s) still wrong. Work through a counter-example that shows why the idea fails.`
+            : "One question is not enough to be sure. Ask the student to explain their answer before you reteach.",
+    });
   }
 
   const blindSpotItems = items.filter((i) => i.blindSpot);
   if (blindSpotItems.length > 0) {
+    const several = blindSpotItems.length >= PATTERN_MIN_QUESTIONS;
     recommendations.push({
       severity: "focus",
       checkpointCode: blindSpotItems[0].checkpointCode,
-      title: `${blindSpotItems.length} high-confidence error${blindSpotItems.length > 1 ? "s" : ""} ("I'm sure" + wrong)`,
-      detail: `Student answered confidently yet incorrectly on ${[...new Set(blindSpotItems.map((i) => i.checkpointCode))]
+      title: `${blindSpotItems.length} high-confidence error${several ? "s" : ""} ("I'm sure" + wrong)`,
+      detail: `The student was sure but not fully correct on ${[...new Set(blindSpotItems.map((i) => i.checkpointCode))]
         .slice(0, 3)
-        .join(", ")} — a classic sign of an entrenched misconception rather than a slip.`,
-      action: "Ask the student to predict & justify their answer out loud before showing why the rule differs.",
+        .join(", ")}. ${several ? "Repeated confident errors often point to a wrong idea, not a slip." : "This could be a slip or a wrong idea."}`,
+      action: "Ask the student to justify the answer out loud before showing why the rule differs.",
     });
   }
 
-  const weakestSkill = skills
-    .filter((s) => s.attempts >= 4 && s.accuracyPct !== null && s.accuracyPct < 70)
-    .sort((a, b) => (a.accuracyPct ?? 100) - (b.accuracyPct ?? 100))[0];
+  // Judge a skill by the latest answer to each question, with partial marks, so fixed mistakes stop counting.
+  const skillNow = skillOrder
+    .map((skill) => {
+      const scores = items.filter((i) => i.skill === skill).map((i) => i.history[i.history.length - 1].score);
+      return {
+        skill,
+        questions: scores.length,
+        pct: scores.length ? Math.round((scores.reduce((sum, n) => sum + n, 0) / scores.length) * 100) : 0,
+      };
+    })
+    .filter((s) => s.questions >= SKILL_MIN_QUESTIONS);
+  const weakestSkill = skillNow.filter((s) => s.pct < 70).sort((a, b) => a.pct - b.pct)[0];
   if (weakestSkill) {
     recommendations.push({
       severity: "focus",
-      title: `Skill gap in ${weakestSkill.label} (${weakestSkill.accuracyPct}% accuracy)`,
-      detail: `Across ${weakestSkill.attempts} items, ${weakestSkill.label.split(" ")[0]} lags behind recall/recognition.`,
-      action: "Shift live lesson time from definition recall to live trace tables, PRIMM predictions, or Bug Hunt.",
+      title: `Skill gap in ${SKILL_LABELS[weakestSkill.skill]} (${weakestSkill.pct}%)`,
+      detail: `Average marks on the latest answer to ${weakestSkill.questions} different questions.`,
+      action: SKILL_MOVES[weakestSkill.skill].reteach,
     });
   }
 
@@ -1864,17 +1913,19 @@ export async function getTeacherStudentReviewReport(
     });
   }
 
-  const strongestSkill = skills
-    .filter((s) => s.attempts >= 4 && (s.accuracyPct ?? 0) >= 85)
-    .sort((a, b) => (b.accuracyPct ?? 0) - (a.accuracyPct ?? 0))[0];
+  const strongestSkill = skillNow.filter((s) => s.pct >= 85).sort((a, b) => b.pct - a.pct)[0];
   if (strongestSkill) {
     recommendations.push({
       severity: "strength",
-      title: `Strong fluency in ${strongestSkill.label} (${strongestSkill.accuracyPct}%)`,
-      detail: `Consistent accuracy across ${strongestSkill.attempts} questions (avg ${Math.round((strongestSkill.avgTimeMs ?? 0) / 1000)}s/item).`,
-      action: "Challenge the learner to invent 1 tricky question of their own (Quiz Creator strategy).",
+      title: `Strong in ${SKILL_LABELS[strongestSkill.skill]} (${strongestSkill.pct}%)`,
+      detail: `Average marks on the latest answer to ${strongestSkill.questions} different questions.`,
+      action: SKILL_MOVES[strongestSkill.skill].stretch,
     });
   }
+
+  // Most urgent first. The sort is stable, so each group keeps its own order.
+  const urgency: Record<TutorRecommendation["severity"], number> = { critical: 0, focus: 1, spaced: 2, strength: 3 };
+  recommendations.sort((a, b) => urgency[a.severity] - urgency[b.severity]);
 
   const theory = theoryReport(curriculum, allResponses);
   if (theory.verdict === "memorises") {
