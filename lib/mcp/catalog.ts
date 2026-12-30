@@ -1,6 +1,7 @@
 import {listDocuments,readDocument,readDocumentSlice,createDocument,manageDocument,documentLease,saveDocument} from '../documents';
 import { z } from "zod";
 import * as actions from "../actions";
+import { shareableStudentPassword } from "../password";
 import { queryAll, queryOne, getSettings } from "../db";
 import { loadPostWork } from "../submitted-work";
 import { generateMonthlyDrafts } from "../invoice-generation";
@@ -44,7 +45,12 @@ add('get_student','students','Get an admin-visible student profile, excluding th
 add('create_student','students','Create a student with portal credentials, family chat and diagnostic readiness record.',fields.omit({active:true}).extend({name:z.string().min(1).max(500)}),async i=>({student_id:await actions.createStudentQuick(form(i))}),true);
 add('update_student','students','Patch profile fields. Omitted fields, including active status, are preserved.',z.strictObject({student_id:id,fields}),i=>actions.patchStudentAtomic(i.student_id,i.fields),true);
 add('deactivate_student','students','Remove portal access immediately and preserve history.',z.strictObject({student_id:id}),i=>actions.deactivateStudent(i.student_id),true,true);
-add('student_login_instructions','students','Retrieve the selected student portal username/password for sharing. Sensitive: never request for an entire roster.',z.strictObject({student_id:id}),async i=>({...await needed<Record<string,unknown>>("SELECT id,name,username,password,active FROM students WHERE id=?",[i.student_id]),portal:publicOrigin()+'/portal/student'}),true);
+add('student_login_instructions','students','Retrieve a student portal username and generated starter password for sharing. A changed password is unavailable. Sensitive: never request for an entire roster.',z.strictObject({student_id:id}),async i=>{
+  const student = await needed<{id:number; name:string; username:string|null; password:string|null; active:number}>(
+    "SELECT id,name,username,password,active FROM students WHERE id=?", [i.student_id],
+  );
+  return {...student, password:shareableStudentPassword(student.password), portal:publicOrigin()+'/portal/student'};
+},true);
 add('student_notes','notes','Search and paginate private admin student notes.',z.strictObject({...page,student_id:id}),i=>paged("SELECT id,student_id,content,created_at FROM student_notes WHERE student_id=? AND instr(lower(content),lower(?))>0 ORDER BY created_at DESC,id DESC",[i.student_id,i.q||''],i));
 add('add_student_note','notes','Add a private student profile note.',z.strictObject({student_id:id,content:z.string().max(50000)}),i=>actions.addStudentNote(i.student_id,form({content:i.content})),true);
 add('delete_student_note','notes','Delete the specified private profile note.',z.strictObject({student_id:id,note_id:id}),i=>actions.deleteStudentNote(i.note_id,i.student_id),true,true);

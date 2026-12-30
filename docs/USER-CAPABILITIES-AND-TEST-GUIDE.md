@@ -78,13 +78,13 @@ Open **Students**, select a name and choose **Deactivate student**. Existing boo
 
 **Evidence:** Automated real-module/SQLite regression; UI details also implemented.
 
-#### 1.3.4. As an Admin, I can copy login instructions → the intended student portal link and credentials are copied for manual sharing.
+#### 1.3.4. As an Admin, I can change a student's portal password and copy the login details.
 
-**Reflects in:** Clipboard only.
+Open **Students → select a student → Profile & contacts → Change password**. You can also use **Change password** when editing the student. Enter the same password twice, using at least 8 characters without leading or trailing spaces. Choose **Save password**. This saves the password separately from other profile edits.
 
-**Manual check:** Paste locally and verify correct student; blocked clipboard gives an error. No message sends automatically.
+**Copy login info** copies the portal link, username and password to your clipboard for manual sharing. You can copy the generated starter password from the profile until you change it. For a new password, copy the details on the confirmation screen before selecting **Done**. If you lose the password, set a new one.
 
-**Evidence:** Browser verified with isolated fake data.
+**Manual check** — Check that the old session ends and the old password fails. An active student can sign in with the new password. An inactive student stays inactive. The username, parent link and history stay the same. Reopen the profile and check that it shows **Private**.
 
 #### 1.3.5. As an Admin, I can export the roster → a safe CSV downloads without changing the roster.
 

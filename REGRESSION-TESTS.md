@@ -62,6 +62,7 @@
 | 4.9 | Share token | Generate parent link → copy → revoke | Token generated, URL copyable, revocation works |
 | 4.10 | Export CSV | Click "Export CSV" | CSV file downloads with student data |
 | 4.11 | Change student access | From a profile, confirm Deactivate student, then Reactivate student | The student stays on the roster. An old session cannot be reused. A new login works after reactivation. Parent links and history stay intact. |
+| 4.12 | Change a student password | Sign in as a test student. As admin, open Profile & contacts → Change password. Try mismatched values, then save matching values and copy login info. | Mismatches leave access unchanged. Saving signs the student out, invalidates the old password and allows the new password for active students only. The new password can be copied only on confirmation. Other students and unrelated profile edits are unaffected. |
 
 ---
 

@@ -87,16 +87,22 @@ export async function destroyAdminSession(): Promise<void> {
   cookieStore.delete(COOKIE_NAME);
 }
 
-export async function createStudentSession(studentId: number): Promise<void> {
+export async function createStudentSession(
+  studentId: number,
+  verifiedCredential?: string,
+): Promise<void> {
   if (!Number.isSafeInteger(studentId) || studentId < 1)
     throw new Error("Unauthorized");
   const token = crypto.randomBytes(32).toString("hex");
   await withTransaction(async (tx) => {
+    // A password reset may have committed since the sign-in check.
     const student = await tx.execute({
-      sql: "SELECT id FROM students WHERE id=? AND active=1",
+      sql: "SELECT password FROM students WHERE id=? AND active=1",
       args: [studentId],
     });
     if (!student.rows.length) throw new Error("Student access is inactive");
+    if (verifiedCredential !== undefined && student.rows[0].password !== verifiedCredential)
+      throw new Error("Student credentials changed. Sign in again.");
     // Preserve the existing single-current-student-session behavior, with a
     // server expiry and a hashed bearer token instead of a settings-table token.
     await tx.execute({

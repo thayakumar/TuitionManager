@@ -37,6 +37,7 @@ import { PageHeader } from "@/components/page-header";
 import { ScheduleClassDialog } from "@/components/schedule-class-dialog";
 import { GenerateInvoiceDialog } from "@/components/generate-invoice-dialog";
 import { StudentAccountActions } from "@/components/student-account-actions";
+import { shareableStudentPassword } from "@/lib/password";
 import { StudentProfileContactsDialog } from "@/components/student-profile-contacts-dialog";
 import {
   StudentDetailTabs,
@@ -1611,7 +1612,7 @@ export default async function StudentDetailPage({
           <div className="flex flex-col gap-1 sm:items-end">
             <div className="flex flex-wrap items-center gap-2.5">
               <StudentProfileContactsDialog
-                student={student}
+                student={{ ...student, password: shareableStudentPassword(student.password) }}
                 shareToken={shareTokenRow?.token ?? null}
                 lastPortalLoginAt={portalLoginRow?.last_login_at ?? null}
               />

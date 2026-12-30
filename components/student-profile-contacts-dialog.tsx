@@ -29,6 +29,7 @@ import { ShareTokenButton } from "@/components/share-token-button";
 import { CopyLoginButton } from "@/components/copy-login-button";
 import { getInitials } from "@/lib/initials";
 import { fmtDate } from "@/lib/format";
+import { StudentPasswordDialog } from "@/components/student-password-dialog";
 import type { Student } from "@/lib/types";
 
 export function StudentProfileContactsDialog({
@@ -52,7 +53,7 @@ export function StudentProfileContactsDialog({
           </Button>
         }
       />
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className="overflow-y-auto sm:max-w-xl">
         <DialogHeader>
           <DialogTitle>Profile &amp; contacts</DialogTitle>
           <DialogDescription>
@@ -201,12 +202,13 @@ export function StudentProfileContactsDialog({
                   </p>
                 </div>
               </div>
-              {(student.username || student.password) && (
-                <CopyLoginButton
-                  username={student.username || "—"}
-                  password={student.password || "—"}
-                />
-              )}
+              <StudentPasswordDialog
+                key={student.id}
+                studentId={student.id}
+                name={student.name}
+                username={student.username}
+                active={!!student.active}
+              />
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 rounded-md bg-muted/35 px-3 py-2 text-xs">
               <div>
@@ -222,10 +224,18 @@ export function StudentProfileContactsDialog({
                   Password
                 </span>
                 <span className="mt-0.5 block break-all font-mono font-medium text-foreground">
-                  {student.password || "Not set"}
+                  {student.password || (student.username ? "Private" : "Not set")}
                 </span>
               </div>
             </div>
+            {student.username && student.password && (
+              <div className="mt-3">
+                <CopyLoginButton
+                  username={student.username}
+                  password={student.password}
+                />
+              </div>
+            )}
           </div>
 
           {/* Parent Share Access */}

@@ -9,6 +9,7 @@ import { StudentAccountActions } from "@/components/student-account-actions";
 import { PageHeader } from "@/components/page-header";
 import { Button } from "@/components/ui/button";
 import { Field, TextAreaField } from "@/components/form-field";
+import { StudentPasswordDialog } from "@/components/student-password-dialog";
 import type { Student } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
@@ -165,6 +166,15 @@ export default async function EditStudentPage({
                 </span>
               </span>
             </label>
+            <div className="mt-4">
+              <StudentPasswordDialog
+                key={student.id}
+                studentId={student.id}
+                name={student.name}
+                username={student.username}
+                active={!!student.active}
+              />
+            </div>
           </section>
         </aside>
       </div>

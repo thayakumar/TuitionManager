@@ -399,3 +399,57 @@ test("[ARCH-03] all domain errors extend DomainError for minification-safe MCP e
     h.close();
   }
 });
+
+test("admin changes a student password without exposing it or affecting other accounts", async () => {
+  const h = createHarness({ realAuth: true });
+  try {
+    const actions = h.load("lib/actions.ts");
+    const auth = h.load("lib/auth.ts");
+    const passwords = h.load("lib/password.ts");
+    await h.db.ensureMigrated();
+    await h.db.execute(
+      "INSERT INTO students(id,name,username,password) VALUES (1,'Alice','alice','original'),(2,'Bob','bob','bob-original')",
+    );
+    const login = (password) => actions.loginStudent(formData({ username: "alice", password }));
+    const change = (next, confirm = next) => actions.changeStudentPassword(
+      1, formData({ new_password: next, confirm_password: confirm }),
+    );
+    const next = "New sample 123!";
+    await assert.rejects(change(next), /Unauthorized/);
+    await auth.createStudentSession(2, "bob-original");
+    assert.equal((await login("original")).success, true);
+    await assert.rejects(change(next), /Unauthorized/);
+    await auth.createAdminSession();
+    for (const input of [["short"], [next, "mismatch"], [" leading-space"], [""]])
+      assert.equal((await change(...input)).success, false);
+    assert.equal(await auth.getStudentSession(), 1);
+    assert.equal((await h.db.queryOne("SELECT password FROM students WHERE id=1")).password, "original");
+    for (let i = 0; i < 20; i++) await passwords.recordLoginFailure("student", "alice");
+    assert.equal(await passwords.isLoginRateLimited("student", "alice"), true);
+    assert.equal((await change(next)).success, true);
+    assert.equal(await auth.getStudentSession(), null);
+    assert.equal(await auth.verifyBrowserAdminSession(), true);
+    assert.deepEqual(await h.db.queryAll("SELECT student_id FROM student_sessions"), [{ student_id: 2 }]);
+    assert.equal(await passwords.isLoginRateLimited("student", "alice"), false);
+    const saved = await h.db.queryOne("SELECT password,username FROM students WHERE id=1");
+    assert.match(saved.password, /^scrypt\$/);
+    assert.equal(saved.username, "alice");
+    assert.equal(passwords.shareableStudentPassword(saved.password), null);
+    assert.equal(passwords.shareableStudentPassword("original"), "original");
+    assert.equal((await login("original")).success, false);
+    assert.equal((await login(next)).success, true);
+    await assert.rejects(auth.createStudentSession(1, "original"), /credentials changed/);
+    assert.equal(await auth.getStudentSession(), 1);
+    const notices = await h.db.queryAll("SELECT * FROM notifications");
+    assert.equal(notices.length, 1);
+    assert.equal(notices[0].recipient_id, 1);
+    assert.ok(!JSON.stringify(notices).includes(next));
+    await actions.deactivateStudent(1);
+    assert.equal((await change("another sample")).success, true);
+    assert.equal((await login("another sample")).success, false);
+    await actions.patchStudentAtomic(1, { active: true });
+    assert.equal((await login("another sample")).success, true);
+  } finally {
+    h.close();
+  }
+});

@@ -1,4 +1,5 @@
 import crypto from "crypto";
+import type { Transaction } from "@libsql/client";
 import { execute, queryOne } from "./db";
 
 const SCRYPT_PREFIX = "scrypt$";
@@ -8,6 +9,11 @@ const STUDENT_PASSWORD_ALPHABET =
 
 function sha256Hex(value: string): string {
   return crypto.createHash("sha256").update(value).digest("hex");
+}
+
+/** Only the original, generated credential can be displayed again. */
+export function shareableStudentPassword(stored: string | null): string | null {
+  return stored && !stored.startsWith(SCRYPT_PREFIX) ? stored : null;
 }
 
 export function hashPassword(password: string): string {
@@ -94,7 +100,10 @@ export async function recordLoginFailure(
 export async function clearLoginFailures(
   scope: string,
   identifier: string,
+  tx?: Transaction,
 ): Promise<void> {
-  const key = loginLimitKey(scope, identifier);
-  await execute("DELETE FROM mcp_limits WHERE key=?", [key]);
+  const sql = "DELETE FROM mcp_limits WHERE key=?";
+  const args = [loginLimitKey(scope, identifier)];
+  if (tx) await tx.execute({ sql, args });
+  else await execute(sql, args);
 }

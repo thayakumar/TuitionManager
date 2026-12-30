@@ -290,6 +290,43 @@ export async function logoutAdmin() {
   await destroyAdminSession();
   redirect("/portal/admin");
 }
+export async function changeStudentPassword(studentId: number, data: FormData) {
+  if (!(await verifyBrowserAdminSession()))
+    throw new ActionValidationError("Unauthorized");
+  const sid = id(studentId, "Student");
+  const password = data.get("new_password");
+  if (typeof password !== "string" || password.length < 8 || password.length > 1000)
+    return { success: false, error: "Use between 8 and 1,000 characters." };
+  if (password !== password.trim() || /[\r\n]/.test(password))
+    return { success: false, error: "Remove line breaks and leading or trailing spaces." };
+  if (password !== data.get("confirm_password"))
+    return { success: false, error: "The passwords do not match." };
+
+  const hashed = hashPassword(password);
+  await withTransaction(async (tx) => {
+    const student = await row<{ username: string | null }>(
+      tx, "SELECT username FROM students WHERE id=?", [sid],
+    );
+    if (!student) throw new ActionValidationError("Student not found");
+    if (!student.username)
+      throw new ActionValidationError("This student has no portal username.");
+    await tx.batch([
+      { sql: "UPDATE students SET password=? WHERE id=?", args: [hashed, sid] },
+      { sql: "DELETE FROM student_sessions WHERE student_id=?", args: [sid] },
+    ]);
+    await clearLoginFailures("student", student.username, tx);
+    await studentNotice(
+      tx, sid, "password_changed", "Portal password changed",
+      "Your tutor changed your student portal password.", randomUUID(),
+      `/portal/student/${sid}/profile`,
+    );
+  });
+  revalidatePath(`/students/${sid}`);
+  revalidatePath(`/students/${sid}/edit`);
+  revalidatePath(`/portal/student/${sid}`, "layout");
+  return { success: true };
+}
+
 export async function loginStudent(formData: FormData): Promise<{
   success: boolean;
   studentId?: number;
@@ -318,7 +355,7 @@ export async function loginStudent(formData: FormData): Promise<{
     return { success: false, error: "Invalid username or password" };
   }
   await clearLoginFailures("student", username);
-  await createStudentSession(s.id);
+  await createStudentSession(s.id, s.password);
   return { success: true, studentId: s.id };
 }
 export async function logoutStudent() {

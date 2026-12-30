@@ -31,7 +31,7 @@ export function CopyLoginButton({
   }
 
   return (
-    <Button variant="outline" size="sm" onClick={handleCopy}>
+    <Button type="button" variant="outline" size="sm" onClick={handleCopy}>
       {copied ? <Check size={14} /> : <Copy size={14} />}
       {copied ? "Copied!" : "Copy login info"}
     </Button>

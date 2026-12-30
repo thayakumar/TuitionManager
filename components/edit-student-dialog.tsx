@@ -17,6 +17,7 @@ import {
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Field, TextAreaField } from "@/components/form-field";
+import { StudentPasswordDialog } from "@/components/student-password-dialog";
 import type { Student } from "@/lib/types";
 
 export function EditStudentDialog({
@@ -202,6 +203,13 @@ export function EditStudentDialog({
                 </span>
               </label>
             </section>
+            <StudentPasswordDialog
+              key={student.id}
+              studentId={student.id}
+              name={student.name}
+              username={student.username}
+              active={!!student.active}
+            />
           </fieldset>
 
           {error && (
