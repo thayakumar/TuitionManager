@@ -7,10 +7,10 @@ Read this first, then `CLAUDE.md`, `README.md` and `docs/REVIEW-QUEST-PLAN.md`.
 
 - **Commit straight to `main`.** No branches and no PRs. `main` is the live site, so the checks in section 6 still run before every push.
 - **"No question is cut" no longer holds.** Questions must not come from Uji Minda, Tahukah Anda, Aktiviti, Latihan Formatif, Fikirkan, MalaysiaKu, Inovasi Sains Komputer, worked examples, QR/goo.gl links or "Akan dipelajari dalam subtopik X" lines. Imbas Semula is excluded only where it contradicts the main text.
-  - 457 questions were traced: 206 from a box or exercise, 205 built on a worked example, 46 uncertain. The owner has the list as a PDF and marks what to keep. **Nothing has been removed yet.**
+  - 457 questions were traced: 206 from a box or exercise, 205 built on a worked example, 46 uncertain. The Chapter 1 audit found 15 more (472 in total). The owner answers keep, remove or rewrite one by one on a private review page (artifact `6f17cae0-62f3-49ee-8982-0b939be8c183`, collections `decisions` and `bulk`; a `bulk` entry means the suggestion applies to every unanswered question in that group). The first PDF comment also sets a rule: no question may need an ASCII table the student does not have. **Nothing has been removed yet.**
   - Removing the first two groups in full would leave 6 levels below the validator's minimum (Form 3 3.1.4(i), 3.1.7; Form 5 1.3.7, 2.1.4, 2.1.6, 3.1.9), so those need replacements first.
 - **A level may mix any question format.** Today `kinds` in `lib/review/games.ts` limits every non-boss level to its game's own formats, mostly one format plus multiple choice. Choose the format that best tests each idea, and keep a single format only where it is truly the best one.
-- **Next: a full teaching audit of all 4,479 questions against the textbooks** (not started). For each question the teacher guide must say what is tested, why, the textbook page and part, and the learning objective it measures.
+- **In progress: a full teaching audit of all 4,479 questions against the textbooks.** Done so far: Form 1 Chapter 1 (98 questions: 52 keep, 46 to change), in `docs/teaching-audit/f1-ch1.txt`. Next: Form 1 Chapter 2. No question has been edited yet. For each question the teacher guide must say what is tested, why, the textbook page and part, and the learning objective it measures.
 - **Recommended Next Teaching Moves** was corrected: one wrong answer is no longer called a pattern, and the advice fits the weak skill.
 
 ## 1. Short version

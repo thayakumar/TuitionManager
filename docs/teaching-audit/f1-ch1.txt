@@ -1,0 +1,101 @@
+# Form 1 Chapter 1 teaching audit. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
+# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example)
+1.1.1-q01 | keep | The meaning of each of the four techniques | Every later question needs these four terms | p. 2, 3, 5: the four technique definitions |
+1.1.1-q02 | keep | Spotting the technique behind an everyday action | Shows the terms are understood, not only memorised | p. 2, 3, 5: definitions, new situation |
+1.1.1-q03 | example | Naming the technique used at each step of the brick stairs | Links the techniques to one problem | p. 3 to 6: Rajah 1.2 to 1.5 | It says it follows the book but does not. The book's less important details are brick size and material, not colour, and its formula is for each section, not for n steps. Use a new problem.
+1.1.1-q04 | replace | Spotting the technique behind an everyday action | Same as q02 | p. 2, 3, 5: definitions, new situation | Same format and same four labels as q01, q02, q03, q07 and q10. With four cards for four labels, the last one is always free. Turn it into sorting with 6 or 7 cards, some techniques used twice.
+1.1.1-q05 | keep | Recognising abstraction | Students often confuse it with decomposition | p. 5: Teknik Peniskalaan |
+1.1.1-q06 | fix | Telling generalisation apart from pattern recognition | The most common mix-up in this chapter | p. 5: Teknik Pengitlakan | Its triangle stairs clash with the book's stairs, which are always 5 bricks wide. Use another object.
+1.1.1-q07 | replace | Spotting the technique behind an everyday action | Same as q02 | p. 2, 3, 5: definitions, new situation | Repeats q02 and q04, and "shirt colour" is an obvious throwaway. Ask which two actions are abstraction instead.
+1.1.1-q08 | fix | Why decomposition comes first | Tests the reason, not only the name | p. 2: Teknik Leraian | The option about programs over 10 lines is silly, so it helps guessing. Use a believable wrong reason.
+1.1.1-q09 | keep | Recognising decomposition | Clear, short check of the first technique | p. 2: Teknik Leraian |
+1.1.1-q10 | keep | Which question to ask yourself for each technique | Gives students a tool for unseen problems | p. 2, 3, 5: definitions |
+1.1.1-q11 | keep | What computational thinking means | Clears up the idea that computers think | p. 2: opening text of 1.1 |
+1.1.1-q12 | fix | The two skills computational thinking needs | A stated fact of the topic | p. 2: opening text of 1.1 | It is labelled "apply" but is recall, and the wrong options are too easy. Use the book's other skills, creativity and teamwork, as wrong options.
+1.1.1-q13 | example | The role of each detail in the brick stairs | Links abstraction to a real case | p. 4 to 6: brick stairs | Reuses the book's stairs. Ask the same about a new problem.
+1.1.1-q14 | keep | Reusing a model on a similar problem | This is the purpose of generalisation | p. 6: text under Rajah 1.6 |
+1.1.2-q01 | keep | Putting steps in a workable order | Ordering is the skill in this standard | p. 7, 8: 1.1.2 |
+1.1.2-q02 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | Common sense, no decomposition needed. The token step also describes LRT or MRT travel more than KTM Komuter. Ask which small parts the task should be split into.
+1.1.2-q03 | keep | Breaking a cost calculation into ordered steps | Closest to what the book teaches | p. 7, 8: kos pembinaan method, new situation |
+1.1.2-q04 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | Libraries do this in different orders, so a sensible answer can be marked wrong.
+1.1.2-q05 | keep | The order of the four processes | A stated fact, shown in the book's figure | p. 2: Rajah 1.1 |
+1.1.2-q06 | keep | Choosing a useful way to split a problem | Judges the quality of a split | p. 7, 8: 1.1.2, new situation |
+1.1.2-q07 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | A fifth household chore. It tests daily routine, not computing. Give a split with one part missing and ask what is missing.
+1.1.2-q08 | keep | Why order matters | Tests the reason behind the skill | p. 8: kos rumput dikira selepas bahagian lain |
+1.1.2-q09 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | Only four obvious steps. Replace with sorting small tasks under their bigger part.
+1.1.2-q10 | fix | Finding the step that is in the wrong place | Checking an order is harder than making one | p. 7, 8: 1.1.2 | Better as "tap the wrong step". Two wrong options are jokes. Drop the brand name.
+1.1.2-q11 | unsure | A benefit of decomposition | A stated reason in the book | p. 7: opening text of 1.1.2 | The benefit is main text, but tooth brushing is the book's own example.
+1.1.2-q12 | keep | Ordering steps when one result depends on another | Shows why the grass comes last | p. 7, 8: method of the landscape task, no copied numbers |
+1.1.2-q13 | keep | Using the cost formula for one part | One small part of a larger problem | p. 8: Kos pembinaan formula, new numbers |
+1.1.2-q14 | box | Ordering a dividend and bonus calculation | Order of dependent steps | p. 8: Aktiviti Berfikir 1.2 | Copy of the activity: same 8%, same RM10 000, same 5%. Only the name and total changed.
+1.1.3-q01 | fix | Finding the sequence that breaks a rule | Looking for difference is half of this standard | p. 9, 10: persamaan dan perbezaan | The question tells the student the rule. Remove it so they must find the pattern.
+1.1.3-q02 | fix | Seeing that the gap itself changes | Stops the habit of adding a fixed number | p. 9: 1.1.3, new situation | Make it type-the-answer, so it cannot be guessed.
+1.1.3-q03 | keep | Finding the item that breaks a pattern | Similarity and difference in shapes | p. 9, 10: persamaan dan perbezaan |
+1.1.3-q04 | keep | Continuing a fixed interval | Easy starter for weaker students | p. 9: 1.1.3, new situation |
+1.1.3-q05 | fix | Telling a repeating event from a one-off | Pattern in daily life | p. 9: 1.1.3, new situation | The question gives away the shared pattern. Remove it.
+1.1.3-q06 | fix | Predicting from a growing pattern | Leads into generalisation | p. 9: 1.1.3, new situation | Good question. Make it type-the-answer.
+1.1.3-q07 | keep | Comparing several features at once | Needs careful comparison | p. 9, 10: persamaan dan perbezaan |
+1.1.3-q08 | keep | Why spotting patterns saves work | Tests the reason | p. 9: opening text of 1.1.3 |
+1.1.3-q09 | keep | Finding an error by using the pattern | Uses a pattern to check data | p. 9: 1.1.3, new situation |
+1.1.3-q10 | keep | Predicting from real, uneven data | Patterns are rarely perfect in life | p. 9: 1.1.3, new situation |
+1.1.3-q11 | fix | Seeing the same calculation in different stories | Prepares for 1.1.5 | p. 9: masalah yang mempunyai corak yang sama | The rule is given and "guess a favourite colour" is an obvious odd one out. Use another real calculation that is not quantity times rate.
+1.1.3-q12 | keep | Using a repeating cycle | A different kind of pattern | p. 9: 1.1.3, new situation |
+1.1.3-q13 | fix | Finding a shared feature in words | A pattern without numbers | p. 9, 10: persamaan dan perbezaan | The question explains the pattern first. Remove the explanation.
+1.1.3-q14 | example | The similarity between the sorting steps | The heart of 1.1.3 | p. 9, 10: Rajah 1.8 and 1.9 | Nearly the book's own cards. Use the same idea with new cards.
+1.1.3-q15 | keep | Carrying out one comparing step | Uses the pattern on new cards | p. 10: Rajah 1.9 method, new numbers |
+1.1.3-q16 | keep | Telling a fixed gap from a changing one | Fixes a common mistake | p. 9: 1.1.3, new situation |
+1.1.3-q17 | box | Using a constant total to predict a turn | Similarity across shapes | p. 18: end-of-chapter exercise 3 | Copy of exercise 3, with the same angles and the same pentagon.
+1.1.3-q18 | keep | Recognising ascending order | Needed to follow the book's sorting | p. 9: urutan menaik |
+1.1.3-q19 | keep | Where pattern recognition can be used | A stated fact that students miss | p. 9: opening text of 1.1.3 |
+1.1.3-q20 | keep | Seeing which tasks share a method | Looks past the story to the method | p. 9: masalah yang mempunyai corak yang sama |
+1.1.4-q01 | fix | Sorting important from unimportant details | The core skill of this standard | p. 11: opening text of 1.1.4 | The wrong cards are jokes, such as the owner's football club. Students can pass without thinking. Use details that sound useful but do not affect this decision.
+1.1.4-q02 | fix | Sorting important from unimportant details | Same skill, new decision | p. 11: opening text of 1.1.4 | Same problem: box cartoon and bag colour are too obvious.
+1.1.4-q03 | fix | What a transit map keeps and leaves out | A real, familiar abstraction | p. 5: Teknik Peniskalaan, new situation | One card is wrong: line colour and number show which line it is, not the direction of the train.
+1.1.4-q04 | keep | Choosing only the inputs a formula needs | Links abstraction to programming | p. 11: faktor yang mempengaruhi output |
+1.1.4-q05 | keep | Making a decision with several conditions | The best question in this level | p. 11, 12: method of the postman task, new situation |
+1.1.4-q06 | fix | Sorting important from unimportant details | Same skill, new decision | p. 11: opening text of 1.1.4 | Only four cards and two are jokes. Add believable ones, such as distance to other hospitals.
+1.1.4-q07 | keep | What happens when too much is left out | The opposite mistake, rarely tested | p. 5, 11: aspek penting |
+1.1.4-q08 | fix | What decides whether a detail is important | The most important idea in this level | p. 11: faktor yang mempengaruhi hasil | Good idea, weak wrong options. Use wrong ideas that students really have.
+1.1.4-q09 | fix | Sorting important from unimportant details | Same skill, new decision | p. 11: opening text of 1.1.4 | Fourth question with joke cards. Give the same details with two different goals, so a detail is important in one and not in the other.
+1.1.4-q10 | keep | Finding the detail that does not affect the answer | Good link to calculation | p. 11: faktor yang mempengaruhi output |
+1.1.4-q11 | keep | Rejecting options that break a condition | The nearest route is a good trap | p. 11, 12: method of the postman task, new numbers |
+1.1.4-q12 | keep | What a computer looks for when sending data | A stated fact in the book | p. 11: opening text of 1.1.4 |
+1.1.4-q13 | box | Choosing what matters when joining towers | Abstraction in networks | p. 12: Aktiviti Berfikir 1.4 | Built from the activity: the same 10 towers, cable and cycle rule.
+1.1.4-q14 | example | Rejecting routes that break a condition | Applying one condition strictly | p. 11, 12: Rajah 1.11 and Jadual 1.5 | The six routes are the book's own, and the answer is printed there. q11 already tests this better.
+1.1.5-q01 | keep | Why one formula fits two problems | Exactly what this standard asks | p. 6, 13: ciri-ciri kesamaan, new situation |
+1.1.5-q02 | fix | Building and using a general rule | Generalisation in action | p. 5, 6: Teknik Pengitlakan, new situation | The formula is given, so it only tests arithmetic. Remove it.
+1.1.5-q03 | keep | Choosing the rule that fits every case | Checks more than the first case | p. 5: Teknik Pengitlakan, new situation |
+1.1.5-q04 | keep | Reusing a method on a new problem | Looks past the story | p. 13: kesamaan dalam kaedah |
+1.1.5-q05 | fix | Building and using a general rule | Same as q02 | p. 5, 6: Teknik Pengitlakan | The rule is given, and it clashes with the book's stairs. Remove the rule and change the object.
+1.1.5-q06 | keep | What generalisation produces | A key definition | p. 5: Teknik Pengitlakan |
+1.1.5-q07 | keep | Testing a formula against several cases | Finds a real student mistake | p. 5: Teknik Pengitlakan, new situation |
+1.1.5-q08 | keep | Using a ready model | One simple use of a given model is enough | p. 6: model digunakan semula |
+1.1.5-q09 | keep | Recognising the same structure in two stories | Exactly what this standard asks | p. 13: ciri-ciri kesamaan, new situation |
+1.1.5-q10 | fix | Using one structure in a second story | Applies a shared structure | p. 6, 13: ciri-ciri kesamaan, new situation | Make it type-the-answer, so it cannot be guessed.
+1.1.5-q11 | replace | The term for generalisation | Already tested in 1.1.1 | p. 5: Teknik Pengitlakan | This tests standard 1.1.1, not 1.1.5, and it is q06 turned around. Replace with a sort: shared features and different features of two problems.
+1.1.5-q12 | keep | Using a rule backwards | Shows the rule is understood | p. 5: Teknik Pengitlakan, new situation |
+1.1.5-q13 | keep | The basic skill behind problem solving | A stated fact in the book | p. 13: opening text of 1.1.5 |
+1.1.5-q14 | keep | What becomes possible after finding similarities | A stated fact in the book | p. 13: opening text of 1.1.5 |
+1.1.5-q15 | example | Filling the largest first | The shared method of the two cases | p. 13 to 16: Situasi 1 and 2 | Uses the book's packages and buses. Use a new situation.
+1.1.5-q16 | keep | Carrying out the largest-first method | Uses the method on new numbers | p. 14: kaedah Situasi 1, new numbers |
+1.1.5-q17 | example | The similarities between the two cases | The main point of 1.1.5 | p. 13 to 16: Situasi 1 and 2 | Asks about the book's own two cases. Compare two new cases instead.
+1.1.5-q18 | example | When to open a new box | One rule of the method | p. 13, 14: Rajah 1.13 | The book's own numbers. q16 already tests this with new ones.
+1.1.5-q19 | example | Using the model on the next section | Reusing a model | p. 6: Jadual 1.2 | Continues the book's own table. Use a new table.
+1.1.5-q20 | box | Choosing a problem with the same method | Looks past the story | p. 16: Aktiviti Berfikir 1.5 | The answer is the activity itself: dancers at tables of ten.
+1.1-q01 | fix | Spotting all four techniques in one event | Mixed review | p. 2, 3, 5: definitions, new situation | "bundar_atas" is not explained. Write "dibundarkan ke atas".
+1.1-q02 | keep | Ordering a calculation | Steps that depend on each other | p. 8: 1.1.2, new situation |
+1.1-q03 | fix | Choosing the facts needed for a decision | Abstraction before calculating | p. 11: 1.1.4, new situation | It asks for the number of buses, but rental price does not decide that number. Change the goal or the card. The wrong cards are also jokes.
+1.1-q04 | keep | Rounding up when there is a limit | A common real mistake | p. 15, 16: had muatan bas, new numbers |
+1.1-q05 | keep | Choosing the rule that fits every case | Generalisation | p. 5: Teknik Pengitlakan, new situation |
+1.1-q06 | fix | Using a rule | Generalisation | p. 5: Teknik Pengitlakan, new situation | It prints the answer to q05, and both can appear in the same round. Use a different pattern.
+1.1-q07 | fix | Naming two techniques used together | Techniques usually work together | p. 3, 5: definitions, new situation | "j" is never explained as hours, and "no technique is used" is not a believable option.
+1.1-q08 | keep | Matching problems by structure | The best question in the final level | p. 13: ciri-ciri kesamaan, new situation |
+1.1-q09 | keep | Finding a two-part rule | A harder pattern | p. 9: 1.1.3, new situation |
+1.1-q10 | fix | True statements about solving problems | Mixed review | p. 2, 5, 8: definitions | Three of four are right and the last is a joke. Add believable wrong statements.
+1.1-q11 | keep | The order of the four processes in a real task | Applies the book's figure | p. 2: Rajah 1.1, new situation |
+1.1-q12 | keep | The use of each technique | Mixed review | p. 7, 9, 11, 5: opening texts |
+1.1-q13 | keep | Needed skills and other skills | A stated difference in the book | p. 2: opening text of 1.1 |
+1.1-q14 | keep | Finding the leftover area and its cost | Several dependent steps | p. 8: method of the landscape task, new numbers |
+1.1-q15 | box | The order of the four processes | Repeats q11 | p. 16: Aktiviti Berfikir 1.5 | Uses the activity's dancers and tables. q11 already tests the order.
+1.1-q16 | box | Extending the pattern | Pattern and total | p. 5: Minda Kreatif question 1 | The book asks this same question: how many bricks if one step is added.
