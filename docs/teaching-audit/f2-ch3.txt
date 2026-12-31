@@ -1,0 +1,279 @@
+# Form 2 Chapter 3 teaching audit. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
+# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example), unsure (owner decides)
+3.1.1-q01 | keep | Sorting values by data type | Choosing the right data type comes before writing any code | p. 77: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q02 | fix | Sorting examples into number, text and logic | Choosing the right data type comes before writing any code | p. 77: Jenis Data dalam Segmen Kod (book method, new case) | Names Rajah 3.2, which students cannot see. Remove the mention.
+3.1.1-q03 | keep | What each conversion function gives | Choosing the right data type comes before writing any code | p. 85: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q04 | fix | Letters, digits and symbols | Choosing the right data type comes before writing any code | p. 81: Jenis Data dalam Segmen Kod (book method, new case) | Names the ASCII table, which students do not have and do not need here. Remove the mention.
+3.1.1-q05 | keep | The type each variable holds | Choosing the right data type comes before writing any code | p. 82: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q06 | keep | Counting characters, with a space | Choosing the right data type comes before writing any code | p. 84: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q07 | example | What float(45) shows | Tracing shows whether the code is really understood | p. 89: Jenis Data dalam Segmen Kod (stated in the book) | Same code as the book. Use another number.
+3.1.1-q08 | keep | How True and False are written | Choosing the right data type comes before writing any code | p. 85: Jenis Data dalam Segmen Kod (stated in the book) |
+3.1.1-q09 | keep | What join() shows | Tracing shows whether the code is really understood | p. 85: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q10 | keep | The type for a decimal measurement | Choosing the right data type comes before writing any code | p. 79: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q11 | keep | Double compared with float | Choosing the right data type comes before writing any code | p. 79: Jenis Data dalam Segmen Kod (stated in the book) |
+3.1.1-q12 | keep | Which language has no char type | Choosing the right data type comes before writing any code | p. 81: Jenis Data dalam Segmen Kod (stated in the book) |
+3.1.1-q13 | keep | Reading one character by its index | Tracing shows whether the code is really understood | p. 83: Jenis Data dalam Segmen Kod (book method, new case) |
+3.1.1-q14 | example | True and false as 1 and 0 | Tracing shows whether the code is really understood | p. 85: Jenis Data dalam Segmen Kod (book method, new case) | Uses x = 13 with the same tests as the book's Contoh 3.11. Change the values and tests.
+3.1.1-q15 | keep | Counting characters with len() | Choosing the right data type comes before writing any code | p. 83: Jenis Data dalam Segmen Kod (stated in the book) |
+3.1.1-q16 | keep | Why a data type is set | Checks the reason, not only the steps | p. 77: Jenis Data dalam Segmen Kod (stated in the book) |
+3.1.2-q01 | keep | Valid variable names | A wrong name stops the whole program | p. 91: Pemboleh Ubah lawan Pemalar (not checked before) |
+3.1.2-q02 | keep | Values that should be constants | Students must know which values change and which stay fixed | p. 91: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q03 | keep | Names that are not valid | A wrong name stops the whole program | p. 91: Pemboleh Ubah lawan Pemalar (not checked before) |
+3.1.2-q04 | keep | True facts about variables | Students must know which values change and which stay fixed | p. 90: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q05 | keep | Values that should be variables | Students must know which values change and which stay fixed | p. 92: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q06 | keep | Good naming habits | A wrong name stops the whole program | p. 91: Pemboleh Ubah lawan Pemalar (not checked before) |
+3.1.2-q07 | example | The parts of a declaration | Later questions use this term | p. 91: Pemboleh Ubah lawan Pemalar (stated in the book) | Same statement as the book's Rajah 3.9 and Contoh 3.12. Use another statement.
+3.1.2-q08 | keep | How a variable differs from a constant | Students must know which values change and which stay fixed | p. 91: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q09 | keep | A new value replacing an old one | Tracing shows whether the code is really understood | p. 90: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q10 | keep | Why a name with a space fails | A wrong name stops the whole program | p. 91: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q11 | keep | The symbol that gives a value | Later questions use this term | p. 91: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q12 | example | Finding the constant | Students must know which values change and which stay fixed | p. 91: Pemboleh Ubah lawan Pemalar (stated in the book) | This is the circle area code of Contoh 3.13. Use another calculation.
+3.1.2-q13 | keep | Why data is stored in a variable | Checks the reason, not only the steps | p. 90: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q14 | keep | What decides the memory reserved | Checks the reason, not only the steps | p. 90: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q15 | keep | What sets aside the memory | Later questions use this term | p. 90: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q16 | fix | Features of a constant | Students must know which values change and which stay fixed | p. 92: Pemboleh Ubah lawan Pemalar (stated in the book) | Names Jadual 3.4, which students cannot see. Remove the mention.
+3.1.2-q17 | keep | Which statements change a value | Tracing shows whether the code is really understood | p. 92: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q18 | keep | When a library constant can be used | Later questions use this term | p. 92: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.2-q19 | keep | Constant or variable in a library program | Students must know which values change and which stay fixed | p. 82: Pemboleh Ubah lawan Pemalar (book method, new case) |
+3.1.2-q20 | keep | Why some names are made hard to read | Checks the reason, not only the steps | p. 90: Pemboleh Ubah lawan Pemalar (stated in the book) |
+3.1.3-i-q01 | keep | The function that reads input | Reading and showing data correctly is the skill of this standard | p. 96: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q02 | keep | The function that shows output | Reading and showing data correctly is the skill of this standard | p. 97: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q03 | keep | Changing input to a whole number | Reading and showing data correctly is the skill of this standard | p. 78: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q04 | keep | Changing input to a decimal number | Reading and showing data correctly is the skill of this standard | p. 156: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q05 | example | Joining two typed numbers as text | Tracing shows whether the code is really understood | p. 96: Fungsi Input dan Fungsi Output (stated in the book) | The book only shows this in the picture of Contoh 3.14. Explain that input() gives text, or use another task.
+3.1.3-i-q06 | keep | Printing a word or a variable | Tracing shows whether the code is really understood | p. 97: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q07 | keep | The role of input and output | Checks the reason, not only the steps | p. 95: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q08 | keep | The right way to read a price | Reading and showing data correctly is the skill of this standard | p. 156: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q09 | keep | Mixing text and a variable in print() | Reading and showing data correctly is the skill of this standard | p. 82: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q10 | keep | Ordering a program that finds an age | Putting code in a working order is the skill of this standard | p. 95: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q11 | keep | Ordering a program for a rectangle's area | Putting code in a working order is the skill of this standard | p. 95: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q12 | keep | Computer factors in IMK | Later questions use this term | p. 95: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q13 | keep | Human factors in IMK | Later questions use this term | p. 95: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q14 | keep | What perantaraan means | Later questions use this term | p. 95: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-i-q15 | replace | Input commands in other languages | Later questions use this term | p. 96: Fungsi Input dan Fungsi Output (stated in the book) | Students of this standard write Python only. Ask about input() in Python instead.
+3.1.3-i-q16 | keep | The full output of a program | Tracing shows whether the code is really understood | p. 97: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q17 | keep | Ordering a distance conversion | Putting code in a working order is the skill of this standard | p. 95: Fungsi Input dan Fungsi Output (book method, new case) |
+3.1.3-i-q18 | keep | Other ways to enter data | Reading and showing data correctly is the skill of this standard | p. 168: Fungsi Input dan Fungsi Output (stated in the book) |
+3.1.3-ii-q01 | example | Testing if two values are equal | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (stated in the book) | Same values as Jadual 3.7 in the book. Use other values.
+3.1.3-ii-q02 | example | Testing if two values differ | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (stated in the book) | Same values as Jadual 3.7 in the book. Use other values.
+3.1.3-ii-q03 | keep | >= at the limit value | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q04 | keep | < at the limit value | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q05 | keep | <= with a calculated value | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q06 | keep | Choosing == and not = | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q07 | keep | Comparing a negative number | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q08 | keep | Another name for these operators | Later questions use this term | p. 98: Operator Perbandingan (stated in the book) |
+3.1.3-ii-q09 | keep | The type a comparison gives | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (stated in the book) |
+3.1.3-ii-q10 | keep | Which test is true for equal values | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q11 | keep | Why = is wrong in a condition | Finding a mistake shows deeper understanding than reading a correct answer | p. 91: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q12 | keep | Writing "12 and below" | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q13 | keep | Naming the last two operators | Later questions use this term | p. 98: Operator Perbandingan (stated in the book) |
+3.1.3-ii-q14 | replace | The old form of != | Later questions use this term | p. 98: Operator Perbandingan (stated in the book) | The form <> does not work in Python 3, so it teaches nothing useful. Ask about != instead.
+3.1.3-ii-q15 | keep | Writing "less than" | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q16 | keep | > with equal values | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q17 | keep | Which test is false | Comparing values correctly is the skill of this standard | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q18 | keep | Writing "at least" | Limits such as > and >= cause many real mistakes | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q19 | keep | Testing a calculated value | Tracing shows whether the code is really understood | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-ii-q20 | keep | A comparison written backwards | Finding a mistake shows deeper understanding than reading a correct answer | p. 98: Operator Perbandingan (book method, new case) |
+3.1.3-iii-q01 | example | and with one false value | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (stated in the book) | Same values as Jadual 3.8 in the book. Use other values.
+3.1.3-iii-q02 | example | or with one true value | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (stated in the book) | Same values as Jadual 3.8 in the book. Use other values.
+3.1.3-iii-q03 | example | not with a bracket | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (stated in the book) | Same expression as Jadual 3.8 in the book. Use another one.
+3.1.3-iii-q04 | keep | and with two comparisons | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q05 | keep | or with two comparisons | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q06 | keep | A value inside a range | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q07 | keep | What not does | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q08 | keep | When and is true | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (stated in the book) |
+3.1.3-iii-q09 | keep | When or is false | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q10 | keep | Writing two conditions that must both be met | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q11 | keep | One of two days | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q12 | keep | and together with not | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q13 | keep | Naming the three logic operators | Later questions use this term | p. 99: Operator Logik (stated in the book) |
+3.1.3-iii-q14 | keep | Which operator reverses a value | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q15 | keep | or with a boolean variable | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q16 | keep | and not in a daily situation | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q17 | keep | Choosing or for an alarm | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q18 | keep | Writing a safe range | Limits such as > and >= cause many real mistakes | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q19 | keep | Which expression is true | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.3-iii-q20 | keep | Text and number tests together | Joining conditions correctly is the skill of this standard | p. 99: Operator Logik (book method, new case) |
+3.1.4-q01 | example | A missing comma | Finding a mistake shows deeper understanding than reading a correct answer | p. 104: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) | This is Contoh 3.18. Use another program.
+3.1.4-q02 | keep | A command from another language | Finding a mistake shows deeper understanding than reading a correct answer | p. 102: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) |
+3.1.4-q03 | keep | Dividing by zero | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q04 | example | Adding a number to text | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) | Uses the camping costs of Contoh 3.19. Use another situation.
+3.1.4-q05 | keep | A misspelt variable | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q06 | keep | Missing brackets in an average | Finding a mistake shows deeper understanding than reading a correct answer | p. 110: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q07 | keep | Quotation marks that do not match | Finding a mistake shows deeper understanding than reading a correct answer | p. 102: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q08 | keep | Recognising a runtime error | Later questions use this term | p. 106: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) |
+3.1.4-q09 | fix | Recognising a logic error | Later questions use this term | p. 109: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) | Two options are not believable, such as the computer switching off. Use real error behaviour.
+3.1.4-q10 | unsure | Two ways to find errors | Later questions use this term | p. 104: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) | The fact is also in an Imbas Semula box, and the other options are far from the topic.
+3.1.4-q11 | keep | Fixing input that is still text | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q12 | keep | A misspelt keyword | Finding a mistake shows deeper understanding than reading a correct answer | p. 102: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q13 | keep | Words in the wrong order | Finding a mistake shows deeper understanding than reading a correct answer | p. 102: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q14 | keep | Opening a file that does not exist | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q15 | keep | Using a library value that does not exist | Later questions use this term | p. 106: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q16 | keep | Using the wrong variable | Finding a mistake shows deeper understanding than reading a correct answer | p. 109: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q17 | keep | Using the wrong operator | Finding a mistake shows deeper understanding than reading a correct answer | p. 109: Mengesan & Membaiki Ralat Segmen Kod (book method, new case) |
+3.1.4-q18 | keep | Checking code line by line | Later questions use this term | p. 104: Mengesan & Membaiki Ralat Segmen Kod (stated in the book) |
+3.1.5-q01 | example | The remainder operator | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (stated in the book) | 11 % 2 is worked out in Jadual 3.9. Use other numbers.
+3.1.5-q02 | example | Division without the remainder | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (stated in the book) | 11 // 2 is worked out in Jadual 3.9. Use other numbers.
+3.1.5-q03 | keep | The power operator | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q04 | example | The area of a circle | Tracing shows whether the code is really understood | p. 92: Gabungan Jenis Data, Pemalar & Operator (book method, new case) | Same circle program as Contoh 3.13. Use another shape.
+3.1.5-q05 | keep | Full notes and what is left | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q06 | keep | A discount shown as a whole number | Operators and types are used together in every calculation | p. 78: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q07 | keep | Testing for no remainder | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q08 | example | Testing for an even number | Operators and types are used together in every calculation | p. 137: Gabungan Jenis Data, Pemalar & Operator (stated in the book) | This test comes from Contoh 3.26. Use another multiple.
+3.1.5-q09 | keep | What round() does | Operators and types are used together in every calculation | p. 80: Gabungan Jenis Data, Pemalar & Operator (stated in the book) |
+3.1.5-q10 | fix | Data types in a racing game | Choosing the right data type comes before writing any code | p. 115: Gabungan Jenis Data, Pemalar & Operator (not checked before) | Names Jadual 3.10, which students cannot see. Remove the mention.
+3.1.5-q11 | box | Writing the BMI formula | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) | BMI is the task of Aktiviti 3.6. Use another formula.
+3.1.5-q12 | keep | Two operators in one line | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q13 | example | The step after the problem statement | Later questions use this term | p. 116: Gabungan Jenis Data, Pemalar & Operator (stated in the book) | Asks about Contoh 3.21, which students cannot see. Ask about the steps in general.
+3.1.5-q14 | fix | The type for body measurements | Choosing the right data type comes before writing any code | p. 115: Gabungan Jenis Data, Pemalar & Operator (stated in the book) | Names Jadual 3.10, which students cannot see. Remove the mention.
+3.1.5-q15 | keep | Adding two decimal numbers | Operators and types are used together in every calculation | p. 80: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q16 | keep | The volume of a cube | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q17 | keep | How many full groups | Operators and types are used together in every calculation | p. 100: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q18 | keep | Multiplying before adding | Operators and types are used together in every calculation | p. 110: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q19 | keep | Writing a change calculation | Operators and types are used together in every calculation | p. 110: Gabungan Jenis Data, Pemalar & Operator (book method, new case) |
+3.1.5-q20 | example | Printing the result of a test | Tracing shows whether the code is really understood | p. 116: Gabungan Jenis Data, Pemalar & Operator (book method, new case) | Uses the clothing size program of Contoh 3.21. Use another situation.
+3.1-b01 | fix | The type each expression gives | Mixed review of the section | p. 100: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) | One card uses strip(), which the book never teaches. Remove it.
+3.1-b02 | box | Ordering a circle area program | Mixed review of the section | p. 92: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) | This is Aktiviti 3.7, and 3.2.1(i) q01 is almost the same. Use another calculation.
+3.1-b03 | example | input and float in the wrong order | Mixed review of the section | p. 156: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) | Same mistake as Contoh 3.28. Use another mistake.
+3.1-b04 | keep | A space in a variable name | Mixed review of the section | p. 91: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b05 | keep | Counting characters | Mixed review of the section | p. 84: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b06 | keep | Division and remainder together | Mixed review of the section | p. 100: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b07 | keep | A comparison with not | Mixed review of the section | p. 99: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b08 | keep | Power before subtraction | Mixed review of the section | p. 100: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b09 | keep | A valid variable name | Mixed review of the section | p. 91: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (not checked before) |
+3.1-b10 | keep | Naming a logic error | Mixed review of the section | p. 109: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b11 | example | Repeating typed text | Mixed review of the section | p. 96: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (stated in the book) | The book only shows that input is text in the picture of Contoh 3.14. Say it in the question.
+3.1-b12 | keep | Five terms from the section | Mixed review of the section | p. 86: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (stated in the book) |
+3.1-b13 | keep | A percentage written as a whole number | Mixed review of the section | p. 109: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b14 | keep | Which expressions are true | Mixed review of the section | p. 100: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b15 | keep | Using the length of a word | Mixed review of the section | p. 83: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) |
+3.1-b16 | keep | Sorting mistakes by error type | Mixed review of the section | p. 102: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (stated in the book) |
+3.1-b17 | example | Ordering how code is tested | Mixed review of the section | p. 113: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (stated in the book) | These are the steps of Amali Komputer 3.2. Use another situation.
+3.1-b18 | example | Desk checking a wrong total | Mixed review of the section | p. 113: Cabaran Penguasaan 3.1: Persekitaran Kod Arahan (book method, new case) | Same code as Amali Komputer 3.2. Use other items and another mistake.
+3.2.1-i-q01 | box | Ordering a circle area program | Putting code in a working order is the skill of this standard | p. 127: Struktur Kawalan Jujukan Python (book method, new case) | This is Aktiviti 3.7. Use another calculation.
+3.2.1-i-q02 | keep | Ordering a temperature conversion | Putting code in a working order is the skill of this standard | p. 122: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q03 | example | Ordering total and average marks | Putting code in a working order is the skill of this standard | p. 123: Struktur Kawalan Jujukan Python (book method, new case) | Same problem as Contoh 3.23. Use another problem.
+3.2.1-i-q04 | keep | Ordering a change calculation | Putting code in a working order is the skill of this standard | p. 122: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q05 | keep | Ordering minutes into hours | Putting code in a working order is the skill of this standard | p. 100: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q06 | keep | How sequence runs | Later questions use this term | p. 122: Struktur Kawalan Jujukan Python (stated in the book) |
+3.2.1-i-q07 | keep | A calculation placed too early | Finding a mistake shows deeper understanding than reading a correct answer | p. 106: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q08 | keep | A value changed too late | Tracing shows whether the code is really understood | p. 122: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q09 | keep | A problem that needs sequence only | Checks the reason, not only the steps | p. 122: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q10 | keep | Using a value that was just changed | Tracing shows whether the code is really understood | p. 122: Struktur Kawalan Jujukan Python (book method, new case) |
+3.2.1-i-q11 | example | The five steps of solving a problem | Later questions use this term | p. 124: Struktur Kawalan Jujukan Python (stated in the book) | Asks about Contoh 3.24 by name. Ask about the steps in general.
+3.2.1-i-q12 | keep | Naming the fourth structure | Later questions use this term | p. 121: Struktur Kawalan Jujukan Python (stated in the book) |
+3.2.1-i-q13 | keep | Why structured code is used | Checks the reason, not only the steps | p. 122: Struktur Kawalan Jujukan Python (stated in the book) |
+3.2.1-i-q14 | keep | What the model is for | Checks the reason, not only the steps | p. 122: Struktur Kawalan Jujukan Python (stated in the book) |
+3.2.1-i-q15 | example | Recognising the input | Later questions use this term | p. 124: Struktur Kawalan Jujukan Python (stated in the book) | This is Jessica's problem in Contoh 3.24. Use another problem.
+3.2.1-i-q16 | example | Ordering a triangle area program | Putting code in a working order is the skill of this standard | p. 124: Struktur Kawalan Jujukan Python (book method, new case) | This is Contoh 3.24. Use another shape.
+3.2.1-ii-q01 | keep | Which branch runs | Tracing shows whether the code is really understood | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q02 | keep | The word elif | Later questions use this term | p. 127: Struktur Kawalan Pilihan Python (stated in the book) |
+3.2.1-ii-q03 | keep | A line outside the if block | Tracing shows whether the code is really understood | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q04 | example | A message from a drinks machine | Tracing shows whether the code is really understood | p. 100: Struktur Kawalan Pilihan Python (not checked before) | This is Contoh 3.17. Use another situation.
+3.2.1-ii-q05 | keep | Even or odd | Tracing shows whether the code is really understood | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q06 | keep | The colon at the end of a line | Later questions use this term | p. 156: Struktur Kawalan Pilihan Python (stated in the book) |
+3.2.1-ii-q07 | box | An age group | Tracing shows whether the code is really understood | p. 136: Struktur Kawalan Pilihan Python (book method, new case) | This is Aktiviti 3.8. Use other groups.
+3.2.1-ii-q08 | fix | Matching the choice to its statement | Later questions use this term | p. 127: Struktur Kawalan Pilihan Python (stated in the book) | Names Rajah 3.12, which students cannot see. Remove the mention.
+3.2.1-ii-q09 | unsure | A condition written after else | Finding a mistake shows deeper understanding than reading a correct answer | p. ?: Struktur Kawalan Pilihan Python (not stated in the book) | The book shows else without a condition but never says it cannot have one.
+3.2.1-ii-q10 | keep | How Python knows what is inside a block | Later questions use this term | p. 147: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q11 | keep | A discount that is not given | Tracing shows whether the code is really understood | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q12 | keep | Two true conditions | Checks the reason, not only the steps | p. 153: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q13 | example | Calories for an age | Tracing shows whether the code is really understood | p. 128: Struktur Kawalan Pilihan Python (book method, new case) | Same table as Contoh 3.25. Use another table.
+3.2.1-ii-q14 | example | A discount from points | Tracing shows whether the code is really understood | p. 133: Struktur Kawalan Pilihan Python (book method, new case) | Same rules as the lab on page 133. Use another situation.
+3.2.1-ii-q15 | keep | Choosing a two-way choice | Checks the reason, not only the steps | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q16 | keep | Why programs need choices | Checks the reason, not only the steps | p. 127: Struktur Kawalan Pilihan Python (stated in the book) |
+3.2.1-ii-q17 | box | Conditions in the wrong order | Finding a mistake shows deeper understanding than reading a correct answer | p. 136: Struktur Kawalan Pilihan Python (book method, new case) | Uses the age groups of Aktiviti 3.8. Use other groups.
+3.2.1-ii-q18 | keep | The word else | Later questions use this term | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q19 | keep | Two separate if statements | Tracing shows whether the code is really understood | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-ii-q20 | keep | Writing two age limits | Limits such as > and >= cause many real mistakes | p. 127: Struktur Kawalan Pilihan Python (book method, new case) |
+3.2.1-iii-q01 | example | Ordering a comparison of two numbers | Putting code in a working order is the skill of this standard | p. 136: Struktur Kawalan Pilihan Bersarang Python (book method, new case) | This is the book's own Rajah 3.13. Use another problem.
+3.2.1-iii-q02 | keep | Ordering a licence check | Putting code in a working order is the skill of this standard | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q03 | keep | Ordering ticket prices | Putting code in a working order is the skill of this standard | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q04 | keep | Ordering a log-in check | Putting code in a working order is the skill of this standard | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q05 | example | Ordering zero, even and odd | Putting code in a working order is the skill of this standard | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) | Same problem as Contoh 3.26. Use another problem.
+3.2.1-iii-q06 | keep | What a nested choice is | Later questions use this term | p. 136: Struktur Kawalan Pilihan Bersarang Python (stated in the book) |
+3.2.1-iii-q07 | keep | When only the outer test is true | Tracing shows whether the code is really understood | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q08 | keep | When the outer test is false | Tracing shows whether the code is really understood | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q09 | replace | How many spaces to indent | Later questions use this term | p. 140: Struktur Kawalan Pilihan Bersarang Python (stated in the book) | The book only shows this in a picture and never states a number. Show code and ask which line belongs to the inner choice.
+3.2.1-iii-q10 | keep | A nested choice written with and | Checks the reason, not only the steps | p. 99: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iii-q11 | keep | What a second branch can hold | Later questions use this term | p. 137: Struktur Kawalan Pilihan Bersarang Python (stated in the book) |
+3.2.1-iii-q12 | example | Tracing three layers | Tracing shows whether the code is really understood | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) | Same problem as Contoh 3.26. Use another problem.
+3.2.1-iii-q13 | keep | Why it is called nested | Checks the reason, not only the steps | p. 137: Struktur Kawalan Pilihan Bersarang Python (stated in the book) |
+3.2.1-iii-q14 | example | Ordering a discount card check | Putting code in a working order is the skill of this standard | p. 133: Struktur Kawalan Pilihan Bersarang Python (book method, new case) | Same rules as the lab on page 133. Use another situation.
+3.2.1-iii-q15 | example | Ordering a drinks machine | Putting code in a working order is the skill of this standard | p. 137: Struktur Kawalan Pilihan Bersarang Python (book method, new case) | Same machine as Contoh 3.17. Use another situation.
+3.2.1-iii-q16 | keep | When nothing is shown | Tracing shows whether the code is really understood | p. 136: Struktur Kawalan Pilihan Bersarang Python (book method, new case) |
+3.2.1-iv-q01 | box | The last number of range(10) | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (stated in the book) | From Cabar Diri Anda on page 146. Use other numbers.
+3.2.1-iv-q02 | box | The first and last number of a range | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (stated in the book) | From Cabar Diri Anda on page 146. Use other numbers.
+3.2.1-iv-q03 | box | Counting numbers in a range | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (stated in the book) | From Cabar Diri Anda on page 146. Use other numbers.
+3.2.1-iv-q04 | box | A range that counts down | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (stated in the book) | From Cabar Diri Anda on page 146. Use other numbers.
+3.2.1-iv-q05 | keep | A total from a list | Tracing shows whether the code is really understood | p. 145: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q06 | keep | How many times a while loop runs | Students must know how each loop starts and stops | p. 147: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q07 | keep | Doubling until a limit | Tracing shows whether the code is really understood | p. 147: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q08 | fix | for compared with while | Students must know how each loop starts and stops | p. 143: Struktur Kawalan Ulangan Python (stated in the book) | Names Rajah 3.14, which students cannot see. Remove the mention.
+3.2.1-iv-q09 | keep | The word lelaran | Later questions use this term | p. 143: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q10 | box | The range for a times table | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (stated in the book) | This is Aktiviti 3.10. Use another task.
+3.2.1-iv-q11 | fix | Stopping an endless loop | Students will need this when they practise | p. 147: Struktur Kawalan Ulangan Python (stated in the book) | Names Amali Komputer 3.3, which students cannot see. Remove the mention.
+3.2.1-iv-q12 | keep | A loop that never runs | Students must know how each loop starts and stops | p. 143: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q13 | keep | The word gelung | Later questions use this term | p. 143: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q14 | keep | The word parameter | Later questions use this term | p. 146: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q15 | keep | What range() cannot accept | Students must know how each loop starts and stops | p. 146: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q16 | keep | Where a loop variable comes from | Checks the reason, not only the steps | p. 145: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q17 | keep | How a loop shortens code | Checks the reason, not only the steps | p. 143: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q18 | keep | Why loops are easier to change | Checks the reason, not only the steps | p. 143: Struktur Kawalan Ulangan Python (stated in the book) |
+3.2.1-iv-q19 | keep | Printing after the loop | Tracing shows whether the code is really understood | p. 145: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.1-iv-q20 | keep | Counting weeks until money runs out | Tracing shows whether the code is really understood | p. 147: Struktur Kawalan Ulangan Python (book method, new case) |
+3.2.2-q01 | example | input and float in the wrong order | Testing and fixing code is the skill of this standard | p. 156: Menguji & Membaiki Ralat Kod Arahan (stated in the book) | This is Contoh 3.28. Use another program.
+3.2.2-q02 | example | Conditions in the wrong order | Testing and fixing code is the skill of this standard | p. 153: Menguji & Membaiki Ralat Kod Arahan (stated in the book) | This is Contoh 3.28. Use another program.
+3.2.2-q03 | keep | A missing colon | Testing and fixing code is the skill of this standard | p. 156: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q04 | keep | A counter outside the loop | Testing and fixing code is the skill of this standard | p. 147: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q05 | keep | A missing bracket | Testing and fixing code is the skill of this standard | p. 150: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q06 | keep | A range that stops too early | Testing and fixing code is the skill of this standard | p. 146: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q07 | keep | else that does not line up | Testing and fixing code is the skill of this standard | p. 150: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q08 | keep | Bug and debugging | Later questions use this term | p. 150: Menguji & Membaiki Ralat Kod Arahan (not checked before) |
+3.2.2-q09 | example | Dividing by the wrong number | Testing and fixing code is the skill of this standard | p. 153: Menguji & Membaiki Ralat Kod Arahan (stated in the book) | This is Contoh 3.28. Use another situation.
+3.2.2-q10 | fix | How an endless loop is fixed | Testing and fixing code is the skill of this standard | p. 147: Menguji & Membaiki Ralat Kod Arahan (book method, new case) | Names two files from a lab, which students cannot see. Show the code instead.
+3.2.2-q11 | keep | Why code is tested after every change | Checks the reason, not only the steps | p. 149: Menguji & Membaiki Ralat Kod Arahan (stated in the book) |
+3.2.2-q12 | keep | Why testing matters | Checks the reason, not only the steps | p. 149: Menguji & Membaiki Ralat Kod Arahan (stated in the book) |
+3.2.2-q13 | example | What desk checking needs | Later questions use this term | p. 153: Menguji & Membaiki Ralat Kod Arahan (stated in the book) | Asks about Contoh 3.28 by name. Ask it without the example.
+3.2.2-q14 | keep | What the red mark means | Testing and fixing code is the skill of this standard | p. 156: Menguji & Membaiki Ralat Kod Arahan (stated in the book) |
+3.2.2-q15 | keep | A counter that goes the wrong way | Testing and fixing code is the skill of this standard | p. 148: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q16 | keep | A total reset inside the loop | Testing and fixing code is the skill of this standard | p. 53: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q17 | keep | = used instead of == | Testing and fixing code is the skill of this standard | p. 98: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.2-q18 | keep | Dividing by the wrong count | Testing and fixing code is the skill of this standard | p. 153: Menguji & Membaiki Ralat Kod Arahan (book method, new case) |
+3.2.3-q01 | example | Ending the guessing game | Combining structures is the skill of this standard | p. 160: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) | This is Contoh 3.29. Use another game.
+3.2.3-q02 | example | How many times to repeat a message | Combining structures is the skill of this standard | p. 160: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | This is Contoh 3.29. Use another program.
+3.2.3-q03 | keep | Counting even numbers | Tracing shows whether the code is really understood | p. 146: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) |
+3.2.3-q04 | keep | Adding only positive numbers | Tracing shows whether the code is really understood | p. 145: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) |
+3.2.3-q05 | box | The score of a quiz | Tracing shows whether the code is really understood | p. 165: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | The five-question quiz is Aktiviti 3.11. Use another situation.
+3.2.3-q06 | keep | Counting a letter in a word | Tracing shows whether the code is really understood | p. 145: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) |
+3.2.3-q07 | fix | Why structures are combined | Checks the reason, not only the steps | p. 159: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) | Names Rajah 3.16, which students cannot see. Remove the mention.
+3.2.3-q08 | example | Structures in the guessing game | Combining structures is the skill of this standard | p. 160: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) | Asks about Contoh 3.29. Describe another program.
+3.2.3-q09 | fix | Why a guess limit is added | Combining structures is the skill of this standard | p. 164: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | Names a lab program that students cannot see. Describe the game instead.
+3.2.3-q10 | example | Ordering a guessing game | Combining structures is the skill of this standard | p. 160: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | This is Contoh 3.29. Use another program.
+3.2.3-q11 | keep | Ordering a pass counter | Combining structures is the skill of this standard | p. 159: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) |
+3.2.3-q12 | keep | What happens to a dull program | Checks the reason, not only the steps | p. 159: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) |
+3.2.3-q13 | box | The symbol for notes in code | Later questions use this term | p. 165: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) | The book gives this only in Aktiviti 3.11. Form 3 teaches it properly.
+3.2.3-q14 | example | Constant or variable in the game | Checks the reason, not only the steps | p. 160: Gabungan Pelbagai Struktur Kawalan Python (stated in the book) | Asks about Contoh 3.29. Use another program.
+3.2.3-q15 | keep | Saving different amounts each day | Tracing shows whether the code is really understood | p. 159: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) |
+3.2.3-q16 | keep | Finding the largest number | Tracing shows whether the code is really understood | p. 145: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) |
+3.2.3-q17 | example | Ordering a log-in program | Combining structures is the skill of this standard | p. 144: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | This is Contoh 3.27. Use another program.
+3.2.3-q18 | example | Checking one guess | Tracing shows whether the code is really understood | p. 160: Gabungan Pelbagai Struktur Kawalan Python (book method, new case) | Same secret number and messages as Contoh 3.29. Use another situation.
+3.2-b01 | example | Ordering the commission rates | Mixed review of the section | p. 153: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) | This is Contoh 3.28. Use another situation.
+3.2-b02 | keep | Ordering a sum of odd numbers | Mixed review of the section | p. 159: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b03 | example | A misspelt variable | Mixed review of the section | p. 157: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) | This is Contoh 3.28. Use another program.
+3.2-b04 | keep | A line repeated by mistake | Mixed review of the section | p. 109: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b05 | keep | A total with a step of 2 | Mixed review of the section | p. 146: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) |
+3.2-b06 | example | Comparing two equal numbers | Mixed review of the section | p. 136: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) | This is the book's own Rajah 3.13. Use another problem.
+3.2-b07 | keep | Counting how often a number halves | Mixed review of the section | p. 147: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b08 | example | Commission for each member | Mixed review of the section | p. 153: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) | This is Contoh 3.28. Use another situation.
+3.2-b09 | keep | A range that counts down by 3 | Mixed review of the section | p. 146: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) |
+3.2-b10 | example | Structures for a PIN check | Mixed review of the section | p. 143: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) | Same idea as Contoh 3.27. Use another situation.
+3.2-b11 | keep | Building text in a loop | Mixed review of the section | p. 146: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) |
+3.2-b12 | keep | Four structures and how they run | Mixed review of the section | p. 121: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (stated in the book) |
+3.2-b13 | keep | for or while | Mixed review of the section | p. 143: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b14 | keep | True facts about a program | Mixed review of the section | p. 145: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b15 | keep | A limit value left out | Mixed review of the section | p. 98: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b16 | keep | A nested choice inside a loop | Mixed review of the section | p. 137: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b17 | keep | Ordering an even or odd checker | Mixed review of the section | p. 137: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |
+3.2-b18 | keep | Structures for 30 students | Mixed review of the section | p. 143: Cabaran Penguasaan Bab 3: Struktur Kod Arahan (book method, new case) |

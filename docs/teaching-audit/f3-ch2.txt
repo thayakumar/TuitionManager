@@ -1,0 +1,168 @@
+# Form 3 Chapter 2 teaching audit. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
+# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example), unsure (owner decides)
+2.1.1-q01 | box | Four security services and their meanings | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (stated in the book) | Same matching task as Uji Kendiri 2.1 question 3, and it names Rajah 2.1. Use situations instead.
+2.1.1-q02 | keep | Greek words and early examples | Shows where cryptography comes from | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q03 | example | Four services in online banking | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (book method, new case) | The log in and changed amount cards are the book's own banking examples on page 31. Use another setting.
+2.1.1-q04 | keep | Threats and the service that stops them | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (book method, new case) |
+2.1.1-q05 | keep | How older methods were used | Shows where cryptography comes from | p. 34: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q06 | keep | The meaning of the two Greek words | Later questions use this term | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q07 | fix | Why cryptography matters more today | Checks the reason, not only the steps | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) | The wrong options are jokes, such as letters sent by pigeon. Use believable reasons.
+2.1.1-q08 | keep | The service that stops data being changed | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q09 | keep | What non-repudiation means | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q10 | unsure | Cryptography is more than encryption | Later questions use this term | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) | The fact is only in a side box on page 30.
+2.1.1-q11 | keep | What cryptography means | Later questions use this term | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q12 | keep | The main purpose of cryptography | Checks the reason, not only the steps | p. 30: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q13 | keep | Cryptography is older than computers | Shows where cryptography comes from | p. 29: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q14 | keep | The question each service answers | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (stated in the book) |
+2.1.1-q15 | keep | Four services in a school system | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (book method, new case) |
+2.1.1-q16 | keep | The service that reveals a fake sender | Knowing the four security services is the skill of this standard | p. 31: Kriptografi dalam Pengkomputeran (book method, new case) |
+2.1.2-q01 | fix | Symmetric or asymmetric key | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | Names Rajah 2.2, which students cannot see. Remove the mention.
+2.1.2-q02 | example | Encryption or decryption | Encrypting and decrypting must not be mixed up | p. 33: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | Uses SELAMAT DATANG from the book's own Rajah 2.3 and 2.4. Use another message.
+2.1.2-q03 | example | Plaintext or ciphertext | Encrypting and decrypting must not be mixed up | p. 37: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | The texts come from Contoh 2.1 and 2.5. Use other texts.
+2.1.2-q04 | keep | Public key or private key | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q05 | replace | Data or control | Later questions use this term | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (book method, new case) | The book never groups the terms this way. Ask what each term means instead.
+2.1.2-q06 | keep | The name for the pair of algorithms | Later questions use this term | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q07 | fix | The flow of encryption | Encrypting and decrypting must not be mixed up | p. 33: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | Names Rajah 2.3, which students cannot see. Remove the mention.
+2.1.2-q08 | keep | The key type of classic ciphers | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q09 | keep | Which key the receiver uses | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (book method, new case) |
+2.1.2-q10 | fix | A stolen message without the key | Checks the reason, not only the steps | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | Two wrong options are jokes, such as a text that decrypts itself after 5 minutes. Use believable options.
+2.1.2-q11 | keep | What a classic cipher is | Later questions use this term | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q12 | keep | What newer ciphers can do | Later questions use this term | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q13 | keep | What to do when a key is known | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q14 | keep | The flow of decryption | Encrypting and decrypting must not be mixed up | p. 33: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q15 | keep | Classic cipher or modern cipher | Students must tell the two kinds of key apart | p. 32: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) |
+2.1.2-q16 | example | Actions in encryption and decryption | Encrypting and decrypting must not be mixed up | p. 33: Proses Sifer (Cipher): Penyulitan & Nyahsulit (stated in the book) | Two cards use SELAMAT DATANG from Rajah 2.3. Use other words.
+2.1.3-i-q01 | keep | Reversing one word | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q02 | fix | Reversing each word | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) | Names Jadual 2.1, which students cannot see. Remove the mention.
+2.1.3-i-q03 | keep | Reversing a whole message | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q04 | keep | Using the reversed alphabet | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q05 | keep | Decrypting with the reversed alphabet | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q06 | example | Decrypting a reversed message | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (stated in the book) | This is the example in Jadual 2.1. Use another message.
+2.1.3-i-q07 | example | Decrypting reversed words | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (stated in the book) | This is the example in Jadual 2.1. Use another message.
+2.1.3-i-q08 | keep | The middle pair of the reversed alphabet | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (stated in the book) |
+2.1.3-i-q09 | fix | How many kinds of reversal there are | Later questions use this term | p. 34: Kaedah Sifer: Reverse Cipher (stated in the book) | Names Jadual 2.1, which students cannot see. Remove the mention.
+2.1.3-i-q10 | example | Whether a key is needed | Checks the reason, not only the steps | p. 46: Kaedah Sifer: Reverse Cipher (stated in the book) | Names Contoh 2.6. Ask it without the example.
+2.1.3-i-q11 | example | Naming the kind of reversal | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (stated in the book) | Uses the example in Jadual 2.1. Use another message.
+2.1.3-i-q12 | example | Encrypting a whole message | Using the three kinds of reversal is the skill of this standard | p. 46: Kaedah Sifer: Reverse Cipher (stated in the book) | This is Contoh 2.6. Use another message.
+2.1.3-i-q13 | keep | Encrypting with the table shown | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q14 | keep | Decrypting with the table shown | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q15 | keep | Reversing two words in place | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q16 | keep | Decrypting a short note | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q17 | keep | Finding one letter by counting | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q18 | keep | Naming the kind from the result | Using the three kinds of reversal is the skill of this standard | p. 34: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q19 | keep | Choosing the right ciphertext | Using the three kinds of reversal is the skill of this standard | p. 35: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-i-q20 | keep | A word that reads the same backwards | Shows a real limit of this method | p. 34: Kaedah Sifer: Reverse Cipher (book method, new case) |
+2.1.3-ii-q01 | fix | Encrypting with a shift of 5 | Replacing letters correctly is the skill of this standard | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) | Names Rajah 2.7 and shows only part of the table, so two letters must be worked out. Show the whole table.
+2.1.3-ii-q02 | example | Decrypting with a shift of 3 | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | This is Contoh 2.1. Use another word.
+2.1.3-ii-q03 | keep | Encrypting with a shift of 3 | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q04 | keep | Decrypting with a shift of 2 | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q05 | box | Working out the key | Replacing letters correctly is the skill of this standard | p. 55: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) | This is Uji Kendiri 2.1 question 6, and it only tests arithmetic.
+2.1.3-ii-q06 | fix | The letter in the dotted centre box | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | Names Rajah 2.8, which students cannot see. Show the grid.
+2.1.3-ii-q07 | fix | A letter in the cross | Replacing letters correctly is the skill of this standard | p. 38: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | Students are not shown how the cross is filled. Show it.
+2.1.3-ii-q08 | keep | Another name for Caesar Cipher | Later questions use this term | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) |
+2.1.3-ii-q09 | keep | Why both are one-letter replacements | Checks the reason, not only the steps | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) |
+2.1.3-ii-q10 | keep | What the key is in Pigpen Cipher | Later questions use this term | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) |
+2.1.3-ii-q11 | box | How Caesar and Pigpen differ | Comparing the methods is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | This is Uji Minda 2.4. Ask students to recognise each from a ciphertext.
+2.1.3-ii-q12 | fix | How many letters the grids hold | Later questions use this term | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | Names Rajah 2.8, which students cannot see. Show the grids.
+2.1.3-ii-q13 | keep | What one unit can be | Later questions use this term | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) |
+2.1.3-ii-q14 | unsure | The tool Julius Caesar used | Shows where cryptography comes from | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) | The fact is only in a side box on page 36.
+2.1.3-ii-q15 | keep | What a newer Pigpen version adds | Later questions use this term | p. 38: Substitution Cipher: Caesar Cipher & Pigpen Cipher (stated in the book) |
+2.1.3-ii-q16 | keep | Encrypting with a shift of 4 | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q17 | keep | Decrypting with a shift of 6 | Replacing letters correctly is the skill of this standard | p. 37: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q18 | keep | Finding the shift from a table | Works backwards from the table to the key | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q19 | keep | A letter from its border lines | Replacing letters correctly is the skill of this standard | p. 38: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-ii-q20 | keep | A shift of 1 that passes A | Going from A to Z is a common mistake | p. 36: Substitution Cipher: Caesar Cipher & Pigpen Cipher (book method, new case) |
+2.1.3-iii-q01 | example | Numbering the columns | Rearranging letters correctly is the skill of this standard | p. 46: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) | This is the key in Contoh 2.6. Use another key.
+2.1.3-iii-q02 | example | How many rows are needed | Rearranging letters correctly is the skill of this standard | p. 40: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) | This is Contoh 2.3. Use other numbers.
+2.1.3-iii-q03 | keep | Encrypting with three columns | Rearranging letters correctly is the skill of this standard | p. 41: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q04 | keep | Encrypting with two rows | Rearranging letters correctly is the skill of this standard | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q05 | keep | Leaving out the space | Rearranging letters correctly is the skill of this standard | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q06 | keep | Decrypting with two rows | Rearranging letters correctly is the skill of this standard | p. 44: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q07 | example | Numbering the columns | Rearranging letters correctly is the skill of this standard | p. 41: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) | This is the key in Contoh 2.4. Use another key.
+2.1.3-iii-q08 | keep | Another name for Rail Fence Cipher | Later questions use this term | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) |
+2.1.3-iii-q09 | keep | Moving letters or replacing letters | Checks the reason, not only the steps | p. 39: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) |
+2.1.3-iii-q10 | example | How the table is filled for decryption | Rearranging letters correctly is the skill of this standard | p. 42: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) | Names Contoh 2.4. Ask it without the example.
+2.1.3-iii-q11 | keep | What the key means in Rail Fence | Later questions use this term | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) |
+2.1.3-iii-q12 | example | What to do with empty boxes | Rearranging letters correctly is the skill of this standard | p. 40: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) | Names Contoh 2.3. Ask it without the example.
+2.1.3-iii-q13 | keep | The name for moving letters | Later questions use this term | p. 39: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (stated in the book) |
+2.1.3-iii-q14 | box | How many columns a key gives | Rearranging letters correctly is the skill of this standard | p. 39: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) | Same task as question 8 in the end-of-chapter exercise, with another key word.
+2.1.3-iii-q15 | keep | How the receiver finds the columns | Rearranging letters correctly is the skill of this standard | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q16 | keep | How many columns Rail Fence needs | Rearranging letters correctly is the skill of this standard | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q17 | keep | Encrypting with four columns | Rearranging letters correctly is the skill of this standard | p. 41: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q18 | keep | Decrypting with three columns | Rearranging letters correctly is the skill of this standard | p. 42: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q19 | keep | Encrypting with three rows | Rearranging letters correctly is the skill of this standard | p. 43: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q20 | keep | Numbering the columns of a new key | Rearranging letters correctly is the skill of this standard | p. 40: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.3-iii-q21 | keep | Recognising a transposition result | Checks the reason, not only the steps | p. 39: Transposition Cipher: Columnar Transposition & Rail Fence Cipher (book method, new case) |
+2.1.4-q01 | fix | Methods that use a key | Comparing the methods is the skill of this standard | p. 46: Membanding Beza Kaedah Sifer (stated in the book) | Names a comparison table that students cannot see. Remove the mention.
+2.1.4-q02 | keep | Methods that keep the same letters | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q03 | keep | Weaknesses of Caesar and Pigpen | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q04 | keep | Strengths of Columnar Transposition | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q05 | keep | Methods that replace letters | Comparing the methods is the skill of this standard | p. 36: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q06 | keep | Why methods are compared | Checks the reason, not only the steps | p. 45: Membanding Beza Kaedah Sifer (not checked before) |
+2.1.4-q07 | example | The weakest method | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (book method, new case) | Names Contoh 2.6, and Uji Minda 2.6 asks the same thing. Describe two methods and ask which is weaker.
+2.1.4-q08 | box | The strongest method | Comparing the methods is the skill of this standard | p. 50: Membanding Beza Kaedah Sifer (book method, new case) | This is Uji Minda 2.6, and the book gives no answer.
+2.1.4-q09 | keep | Why a Caesar key is easy to guess | Checks the reason, not only the steps | p. 47: Membanding Beza Kaedah Sifer (book method, new case) |
+2.1.4-q10 | fix | The strength of Rail Fence | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) | Two wrong options are jokes, such as animal pictures. Use strengths of other methods.
+2.1.4-q11 | keep | The strength of Reverse cipher | Comparing the methods is the skill of this standard | p. 49: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q12 | keep | The method with a different kind of key | Comparing the methods is the skill of this standard | p. 37: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q13 | keep | Facts about Rail Fence | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q14 | keep | Strengths of Caesar Cipher | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q15 | keep | What Caesar and Columnar share | Comparing the methods is the skill of this standard | p. 46: Membanding Beza Kaedah Sifer (book method, new case) |
+2.1.4-q16 | keep | When a symbol table is found | Checks the reason, not only the steps | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q17 | keep | The method broken by trying keys | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (book method, new case) |
+2.1.4-q18 | keep | The weakness shown by one note | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (book method, new case) |
+2.1.4-q19 | keep | Naming a method from its features | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (stated in the book) |
+2.1.4-q20 | keep | Two methods with the same weakness | Comparing the methods is the skill of this standard | p. 47: Membanding Beza Kaedah Sifer (book method, new case) |
+2.1.5-q01 | keep | Methods for low and higher secrecy | Choosing a method for a situation is the skill of this standard | p. 48: Pemilihan Kaedah Sifer Terbaik (stated in the book) |
+2.1.5-q02 | example | The secrecy level of a message | Choosing a method for a situation is the skill of this standard | p. 49: Pemilihan Kaedah Sifer Terbaik (book method, new case) | Three cards are Contoh 2.7, 2.8 and 2.9. Use other messages.
+2.1.5-q03 | example | Reasons for Reverse or Columnar | Choosing a method for a situation is the skill of this standard | p. 49: Pemilihan Kaedah Sifer Terbaik (stated in the book) | The reasons come from Contoh 2.7 and 2.9. Use another situation.
+2.1.5-q04 | keep | With a key or without a key | Choosing a method for a situation is the skill of this standard | p. 50: Pemilihan Kaedah Sifer Terbaik (stated in the book) |
+2.1.5-q05 | keep | A simple method or a strong method | Choosing a method for a situation is the skill of this standard | p. 48: Pemilihan Kaedah Sifer Terbaik (book method, new case) |
+2.1.5-q06 | example | Why two friends chose Reverse cipher | Choosing a method for a situation is the skill of this standard | p. 49: Pemilihan Kaedah Sifer Terbaik (stated in the book) | This is Contoh 2.7. Use another situation.
+2.1.5-q07 | example | A method for a bank report | Choosing a method for a situation is the skill of this standard | p. 50: Pemilihan Kaedah Sifer Terbaik (stated in the book) | This is Contoh 2.9. Use another situation.
+2.1.5-q08 | fix | What decides the choice | Checks the reason, not only the steps | p. 48: Pemilihan Kaedah Sifer Terbaik (stated in the book) | The wrong options are jokes, such as the keyboard brand. Use believable factors.
+2.1.5-q09 | box | Why Pigpen does not suit passwords | Choosing a method for a situation is the skill of this standard | p. 47: Pemilihan Kaedah Sifer Terbaik (book method, new case) | This is Aktiviti 2.5. Use another situation.
+2.1.5-q10 | example | Keeping the key secret | Students must tell the two kinds of key apart | p. 32: Pemilihan Kaedah Sifer Terbaik (book method, new case) | This continues Contoh 2.8. Use another situation.
+2.1.5-q11 | keep | A method for a quick message | Choosing a method for a situation is the skill of this standard | p. 49: Pemilihan Kaedah Sifer Terbaik (book method, new case) |
+2.1.5-q12 | example | A method for medium secrecy | Choosing a method for a situation is the skill of this standard | p. 49: Pemilihan Kaedah Sifer Terbaik (book method, new case) | Encrypting a file name is Contoh 2.8. Use another message.
+2.1.5-q13 | keep | Good choices and poor choices | Choosing a method for a situation is the skill of this standard | p. 48: Pemilihan Kaedah Sifer Terbaik (stated in the book) |
+2.1.5-q14 | fix | What to think about before choosing | Checks the reason, not only the steps | p. 48: Pemilihan Kaedah Sifer Terbaik (stated in the book) | Two cards are jokes, such as the colour of the pen. Use believable cards.
+2.1.5-q15 | keep | Why Columnar suits a secret formula | Checks the reason, not only the steps | p. 50: Pemilihan Kaedah Sifer Terbaik (stated in the book) |
+2.1.5-q16 | fix | Choosing for three messages | Choosing a method for a situation is the skill of this standard | p. 48: Pemilihan Kaedah Sifer Terbaik (stated in the book) | The prefect list comes from Contoh 2.8. Replace that message.
+2.1.6-q01 | box | Ordering the keys when k is 5 | Making and using a new cipher is the skill of this standard | p. 52: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) | This is Uji Minda 2.7.
+2.1.6-q02 | example | Letters left after 24 | Making and using a new cipher is the skill of this standard | p. 53: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) | This is Contoh 2.10. Use another cipher.
+2.1.6-q03 | keep | Encrypting with letter positions | Making and using a new cipher is the skill of this standard | p. 36: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q04 | keep | Decrypting with letter positions | Making and using a new cipher is the skill of this standard | p. 36: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q05 | keep | A cipher with two steps | Making and using a new cipher is the skill of this standard | p. 35: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q06 | box | The name of an emoji cipher site | Later questions use this term | p. 54: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) | This is Praktis Komputer 2.1, and it only tests a product name.
+2.1.6-q07 | fix | What to think about in a new cipher | Checks the reason, not only the steps | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) | The wrong options are jokes, such as the price of paper. Use believable options.
+2.1.6-q08 | example | The type of Safri's cipher | Making and using a new cipher is the skill of this standard | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) | This is Contoh 2.10. Describe another cipher.
+2.1.6-q09 | keep | Why two methods are stronger than one | Checks the reason, not only the steps | p. 39: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q10 | example | Ordering Safri's steps | Making and using a new cipher is the skill of this standard | p. 54: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) | This is Contoh 2.10. Use another cipher.
+2.1.6-q11 | replace | Decrypting two ciphers in order | Making and using a new cipher is the skill of this standard | p. ?: Kaedah Sifer dalam Penyelesaian Masalah (not stated in the book) | The book never uses two of its ciphers together. Use a simple new cipher with the rule given.
+2.1.6-q12 | keep | Information that is at risk | Checks the reason, not only the steps | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) |
+2.1.6-q13 | keep | Protecting customer data | Checks the reason, not only the steps | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) |
+2.1.6-q14 | keep | Ciphers are only one kind of protection | Checks the reason, not only the steps | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) |
+2.1.6-q15 | keep | Encrypting by doubling | Making and using a new cipher is the skill of this standard | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q16 | box | Ordering the keys when k is 4 | Making and using a new cipher is the skill of this standard | p. 52: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) | Same task as Uji Minda 2.7 with another key.
+2.1.6-q17 | keep | Ordering how to decrypt | Making and using a new cipher is the skill of this standard | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (book method, new case) |
+2.1.6-q18 | keep | What happens when a key is seen | Checks the reason, not only the steps | p. 51: Kaedah Sifer dalam Penyelesaian Masalah (stated in the book) |
+2.1-b01 | keep | How five methods work | Mixed review of the chapter | p. 36: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) |
+2.1-b02 | keep | Four services in new situations | Mixed review of the chapter | p. 31: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b03 | keep | Reversing a whole message | Mixed review of the chapter | p. 35: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b04 | example | Decrypting with a shift of 3 | Mixed review of the chapter | p. 37: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) | This is Contoh 2.1. Use another word.
+2.1-b05 | keep | Encrypting with two rows | Mixed review of the chapter | p. 43: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b06 | keep | How many rows are needed | Mixed review of the chapter | p. 41: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b07 | example | Ordering Columnar Transposition | Mixed review of the chapter | p. 40: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) | Names Contoh 2.3. Ask it without the example.
+2.1-b08 | keep | Facts about asymmetric keys | Mixed review of the chapter | p. 32: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) |
+2.1-b09 | keep | Why Columnar is safer than Caesar | Mixed review of the chapter | p. 47: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b10 | unsure | What happens to spaces | Mixed review of the chapter | p. 44: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) | The rule is only in a side box on page 43.
+2.1-b11 | example | Decrypting with the reversed alphabet | Mixed review of the chapter | p. 35: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) | Uses the example in Jadual 2.1. Use another word.
+2.1-b12 | keep | Decrypting with a shift of 4 | Mixed review of the chapter | p. 37: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b13 | keep | Letters moved or letters replaced | Mixed review of the chapter | p. 39: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b14 | keep | Facts about symmetric keys | Mixed review of the chapter | p. 32: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) |
+2.1-b15 | keep | Ordering Rail Fence decryption | Mixed review of the chapter | p. 44: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (stated in the book) |
+2.1-b16 | keep | Naming four methods from their results | Mixed review of the chapter | p. 46: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b17 | keep | Using the wrong key | Mixed review of the chapter | p. 32: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |
+2.1-b18 | keep | Counting the empty boxes | Mixed review of the chapter | p. 40: Cabaran Penguasaan Bab 2: Kriptografi dalam Keselamatan Data (book method, new case) |

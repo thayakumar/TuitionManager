@@ -1,0 +1,144 @@
+# Form 3 Chapter 1 teaching audit. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
+# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example), unsure (owner decides)
+1.1.1-i-q01 | example | Input, process and output of a program | Input, process and output are planned before any code | p. 20: Fasa Analisis Masalah (stated in the book) | This is the book's own football field example. Use another problem.
+1.1.1-i-q02 | keep | Work that belongs to the analysis phase | Knowing what each phase does is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q03 | box | Breaking down a water tank problem | Matching a thinking technique to its use is the skill of this standard | p. 3: Fasa Analisis Masalah (book method, new case) | This is Aktiviti 1.3. Use another problem.
+1.1.1-i-q04 | keep | Input, process and output of a restaurant bill | Input, process and output are planned before any code | p. 3: Fasa Analisis Masalah (book method, new case) |
+1.1.1-i-q05 | keep | Analysis work or design work | Knowing what each phase does is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q06 | fix | How many phases there are | Later questions use this term | p. 2: Fasa Analisis Masalah (stated in the book) | Names Rajah 1.1, which students cannot see. Remove the mention.
+1.1.1-i-q07 | box | The technique used in the analysis phase | Matching a thinking technique to its use is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) | Same question as Uji Kendiri 1.1 question 8. Give a new situation instead.
+1.1.1-i-q08 | unsure | The first programmer | Later questions use this term | p. 3: Fasa Analisis Masalah (stated in the book) | The fact is only in a side box on page 3.
+1.1.1-i-q09 | keep | Why customers are interviewed | Checks the reason, not only the steps | p. 3: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q10 | fix | Input for a BMI program | Input, process and output are planned before any code | p. ?: Fasa Analisis Masalah (not stated in the book) | The BMI formula is not in this book, and the other options are jokes. Give the formula and believable options.
+1.1.1-i-q11 | keep | What computational thinking means | Later questions use this term | p. 2: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q12 | keep | Recognising computational thinking | Matching a thinking technique to its use is the skill of this standard | p. 2: Fasa Analisis Masalah (book method, new case) |
+1.1.1-i-q13 | keep | Who takes part in the phases | Later questions use this term | p. 2: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q14 | keep | Input, process and output of a car park | Input, process and output are planned before any code | p. 3: Fasa Analisis Masalah (book method, new case) |
+1.1.1-i-q15 | keep | Matching small problems to big ones | Matching a thinking technique to its use is the skill of this standard | p. 3: Fasa Analisis Masalah (book method, new case) |
+1.1.1-i-q16 | keep | Matching work to its phase | Knowing what each phase does is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) |
+1.1.1-i-q17 | keep | Recognising observation | Knowing what each phase does is the skill of this standard | p. 3: Fasa Analisis Masalah (book method, new case) |
+1.1.1-ii-q01 | example | Ordering pseudocode | Putting steps in a working order is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) | This is the book's own football field example, Rajah 1.5. Use another problem.
+1.1.1-ii-q02 | example | The order of the techniques | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (stated in the book) | The cards describe the book's football field example. Use another problem.
+1.1.1-ii-q03 | box | Ordering an electricity bill | Putting steps in a working order is the skill of this standard | p. 18: Fasa Reka Bentuk Atur Cara (book method, new case) | This is Aktiviti 1.1. Use another problem.
+1.1.1-ii-q04 | example | Ordering flowchart symbols | Putting steps in a working order is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) | This is the book's own Rajah 1.6. Use another problem.
+1.1.1-ii-q05 | box | Ordering a tank volume | Putting steps in a working order is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (book method, new case) | The cylinder tank is Aktiviti 1.3. Use another problem.
+1.1.1-ii-q06 | box | Work done in the design phase | Knowing what each phase does is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (stated in the book) | Same question as question 3 in the end-of-chapter exercise. Ask for an example of a design task.
+1.1.1-ii-q07 | example | The pattern in two calculations | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (stated in the book) | This is the book's football field example. Use another problem.
+1.1.1-ii-q08 | example | Using abstraction | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (book method, new case) | This is the book's football field example. Use another problem.
+1.1.1-ii-q09 | keep | The technique that gives an algorithm | Matching a thinking technique to its use is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) |
+1.1.1-ii-q10 | keep | Why standard symbols are used | Checks the reason, not only the steps | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) |
+1.1.1-ii-q11 | keep | Why patterns are useful | Checks the reason, not only the steps | p. 4: Fasa Reka Bentuk Atur Cara (stated in the book) |
+1.1.1-ii-q12 | keep | The word algoritma | Later questions use this term | p. 2: Fasa Reka Bentuk Atur Cara (stated in the book) |
+1.1.1-ii-q13 | keep | Ordering a triangle area | Putting steps in a working order is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (book method, new case) |
+1.1.1-ii-q14 | box | Ordering an average of two numbers | Putting steps in a working order is the skill of this standard | p. 5: Fasa Reka Bentuk Atur Cara (book method, new case) | Same problem as Pentaksiran 1 structured question 1. Use another problem.
+1.1.1-ii-q15 | keep | The symbol for a calculation | Later questions use this term | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) |
+1.1.1-ii-q16 | keep | Leaving out a detail that does not matter | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (book method, new case) |
+1.1.1-ii-q17 | keep | The pattern in two formulas | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (book method, new case) |
+1.1.1-iii-q01 | example | Reading a decimal number | Turning a plan into Python is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) | This is the book's own code, Rajah 1.8. Use another variable and situation.
+1.1.1-iii-q02 | example | The multiplication symbol | Turning a plan into Python is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) | This line is in the book's own Rajah 1.8. Use another program.
+1.1.1-iii-q03 | example | The perimeter shown | Tracing shows whether the code is really understood | p. 11: Fasa Pengekodan (stated in the book) | Same code and numbers as the book. Use another calculation.
+1.1.1-iii-q04 | example | The comma in print() | Turning a plan into Python is the skill of this standard | p. 10: Fasa Pengekodan (stated in the book) | This is the book's own line, Jadual 1.4. Use another line.
+1.1.1-iii-q05 | replace | Naming another Python program | Later questions use this term | p. 6: Fasa Pengekodan (stated in the book) | Typing a software name does not test coding. Ask what programming software is for.
+1.1.1-iii-q06 | unsure | Who introduced computational thinking | Later questions use this term | p. 6: Fasa Pengekodan (stated in the book) | The fact is only in a side box on page 6.
+1.1.1-iii-q07 | fix | The four parts of the code | Matching a thinking technique to its use is the skill of this standard | p. 6: Fasa Pengekodan (stated in the book) | Names Rajah 1.7, which students cannot see. Remove the mention.
+1.1.1-iii-q08 | keep | Work done in the coding phase | Knowing what each phase does is the skill of this standard | p. 6: Fasa Pengekodan (stated in the book) |
+1.1.1-iii-q09 | example | The pattern in the variables | Matching a thinking technique to its use is the skill of this standard | p. 20: Fasa Pengekodan (stated in the book) | This is the book's sample report. Use another program.
+1.1.1-iii-q10 | example | Ordering input, process and output | Putting steps in a working order is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) | This is the book's own Rajah 1.8. Use another program.
+1.1.1-iii-q11 | box | Ordering a cylinder program | Putting steps in a working order is the skill of this standard | p. 7: Fasa Pengekodan (book method, new case) | This is Aktiviti 1.3. Use another problem.
+1.1.1-iii-q12 | example | Why input values differ | Checks the reason, not only the steps | p. 6: Fasa Pengekodan (stated in the book) | Uses the book's football field program. Use another program.
+1.1.1-iii-q13 | keep | What matters when writing code | Matching a thinking technique to its use is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) |
+1.1.1-iii-q14 | example | The area for 6 and 2.5 | Tracing shows whether the code is really understood | p. 7: Fasa Pengekodan (book method, new case) | Same program as Rajah 1.8 with new numbers. Use another program.
+1.1.1-iii-q15 | keep | The function that reads input | Turning a plan into Python is the skill of this standard | p. 20: Fasa Pengekodan (stated in the book) |
+1.1.1-iii-q16 | keep | The function that shows output | Turning a plan into Python is the skill of this standard | p. 20: Fasa Pengekodan (stated in the book) |
+1.1.1-iii-q17 | keep | Ordering a ticket payment | Putting steps in a working order is the skill of this standard | p. 7: Fasa Pengekodan (book method, new case) |
+1.1.1-iii-q18 | keep | Python compared with IDLE | Later questions use this term | p. 6: Fasa Pengekodan (stated in the book) |
+1.1.1-iii-q19 | example | Writing the perimeter formula | Turning a plan into Python is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) | This is the book's own line, Rajah 1.8. Use another formula.
+1.1.1-iv-q01 | example | A missing bracket | Finding a mistake shows deeper understanding than reading a correct answer | p. 10: Fasa Pengujian & Penyahpepijatan (stated in the book) | This is the book's own code, Rajah 1.10. Use another program.
+1.1.1-iv-q02 | example | Joining text and a number | Finding a mistake shows deeper understanding than reading a correct answer | p. 10: Fasa Pengujian & Penyahpepijatan (stated in the book) | This is the book's own code, Rajah 1.11. Use another program.
+1.1.1-iv-q03 | example | Missing brackets in a formula | Finding a mistake shows deeper understanding than reading a correct answer | p. 11: Fasa Pengujian & Penyahpepijatan (stated in the book) | This is the book's own code, Rajah 1.12. Use another program.
+1.1.1-iv-q04 | example | A comment without # | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) | From the book's own Jadual 1.3. Use another program.
+1.1.1-iv-q05 | example | A variable that does not exist | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) | From the book's own Jadual 1.3. Use another program.
+1.1.1-iv-q06 | example | A missing quotation mark | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) | From the book's own Jadual 1.3. Use another program.
+1.1.1-iv-q07 | example | The wrong operator | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) | From the book's own Jadual 1.3. Use another program.
+1.1.1-iv-q08 | fix | How patterns help to tell errors apart | Matching a thinking technique to its use is the skill of this standard | p. 8: Fasa Pengujian & Penyahpepijatan (stated in the book) | Names Jadual 1.2, which students cannot see. Remove the mention.
+1.1.1-iv-q09 | keep | The technique behind a checklist | Matching a thinking technique to its use is the skill of this standard | p. 12: Fasa Pengujian & Penyahpepijatan (stated in the book) |
+1.1.1-iv-q10 | unsure | Two more thinking techniques | Later questions use this term | p. 7: Fasa Pengujian & Penyahpepijatan (stated in the book) | The fact is only in a side box on page 7.
+1.1.1-iv-q11 | unsure | Who created Python | Later questions use this term | p. 8: Fasa Pengujian & Penyahpepijatan (stated in the book) | The fact is only in a side box on page 8.
+1.1.1-iv-q12 | keep | The word penyahpepijatan | Later questions use this term | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) |
+1.1.1-iv-q13 | keep | Why code is tested | Checks the reason, not only the steps | p. 8: Fasa Pengujian & Penyahpepijatan (stated in the book) |
+1.1.1-iv-q14 | keep | Typing a word instead of a number | Finding a mistake shows deeper understanding than reading a correct answer | p. 7: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-iv-q15 | keep | Signs of a runtime error | Later questions use this term | p. 7: Fasa Pengujian & Penyahpepijatan (stated in the book) |
+1.1.1-iv-q16 | example | Finding the line from a message | Finding a mistake shows deeper understanding than reading a correct answer | p. 8: Fasa Pengujian & Penyahpepijatan (stated in the book) | Same message as the book's example. Use another message.
+1.1.1-iv-q17 | keep | What matters when fixing code | Matching a thinking technique to its use is the skill of this standard | p. 9: Fasa Pengujian & Penyahpepijatan (stated in the book) |
+1.1.1-iv-q18 | keep | What is shown before a program stops | Tracing shows whether the code is really understood | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-iv-q19 | example | The real place of a marked error | Finding a mistake shows deeper understanding than reading a correct answer | p. 10: Fasa Pengujian & Penyahpepijatan (stated in the book) | Same code as the book's Rajah 1.10. Use another program.
+1.1.1-iv-q20 | keep | Dividing by zero | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-iv-q21 | keep | Adding instead of subtracting | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-iv-q22 | keep | A missing quotation mark | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-v-q01 | fix | The types of documentation | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) | Names Jadual 1.6, which students cannot see. Remove the mention.
+1.1.1-v-q02 | fix | Matching information to its document | Choosing the right document is the skill of this standard | p. 15: Fasa Dokumentasi (stated in the book) | Names Rajah 1.18 and 1.19, which students cannot see. Remove the mention.
+1.1.1-v-q03 | keep | Thinking techniques in documentation | Matching a thinking technique to its use is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q04 | fix | Comment symbols and shortcut keys | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) | The shortcut keys are only in a picture and do not test documentation. Keep the comment symbols.
+1.1.1-v-q05 | keep | Matching a question to its document | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (book method, new case) |
+1.1.1-v-q06 | keep | The two kinds of external documentation | Later questions use this term | p. 13: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q07 | box | Why comments are written | Checks the reason, not only the steps | p. 13: Fasa Dokumentasi (stated in the book) | Same question as Uji Kendiri 1.1 question 14. Use a real situation.
+1.1.1-v-q08 | keep | Writing a comment of several lines | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q09 | fix | Who reads the user guide | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) | The other options are jokes, such as hackers. Use other people who work with a program.
+1.1.1-v-q10 | keep | What only the library document holds | Choosing the right document is the skill of this standard | p. 22: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q11 | keep | Choosing a comment for each line | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (book method, new case) |
+1.1.1-v-q12 | keep | Why the information differs | Checks the reason, not only the steps | p. 14: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q13 | keep | What helps after six months | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q14 | keep | The technique that gives the real guide | Matching a thinking technique to its use is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q15 | keep | Breaking down documentation | Matching a thinking technique to its use is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) |
+1.1.1-v-q16 | keep | Writing a one-line comment | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) |
+1.1.2-q01 | example | Matching report notes to their phase | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Uses the book's sample report on the football field. Use another project.
+1.1.2-q02 | keep | Techniques in the testing phase | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.2-q03 | keep | Library document or user guide | Choosing the right document is the skill of this standard | p. 22: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.2-q04 | example | Input, process and output lines | Reporting each phase is the skill of this standard | p. 20: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Uses the code of the book's sample report. Use another program.
+1.1.2-q05 | fix | Analysis phase or coding phase | Reporting each phase is the skill of this standard | p. 20: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Names the chapter summary, and one card is a task, not a technique. Remove the mention and change that card.
+1.1.2-q06 | keep | What reporting means | Later questions use this term | p. 18: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.2-q07 | replace | The technique missing from phase 3 | Reporting each phase is the skill of this standard | p. 20: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Tests memory of one sample report. Ask which technique fits a described task.
+1.1.2-q08 | example | The difference between two formulas | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | This is the book's sample report. Use another project.
+1.1.2-q09 | fix | What to check in variables | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | The other options are jokes, such as the brand of the mouse. Use other real checks.
+1.1.2-q10 | box | Software for writing reports | Reporting each phase is the skill of this standard | p. 24: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | From Praktis Komputer 1.1, and the other options are far from the topic.
+1.1.2-q11 | keep | What students learn from reporting | Checks the reason, not only the steps | p. 18: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.2-q12 | example | What goes under abstraction | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Uses the book's football field example. Use another project.
+1.1.2-q13 | example | Same or different in two calculations | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Same formulas as the book's own sample report. Use another project.
+1.1.2-q14 | keep | Big problem or small problem | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (book method, new case) |
+1.1.2-q15 | keep | What to check in each part | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.2-q16 | keep | Recognising a proper report | Reporting each phase is the skill of this standard | p. 18: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
+1.1.3-q01 | box | The order of the five phases | Knowing what each phase does is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) | Same question as Uji Kendiri 1.1 question 1. Use a real project.
+1.1.3-q02 | box | Ordering a water tank project | Applying the phases to a project is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) | This is Aktiviti 1.3. Use another project.
+1.1.3-q03 | fix | Ordering a testing checklist | Applying the phases to a project is the skill of this standard | p. 12: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) | Names Rajah 1.15, which students cannot see. Remove the mention.
+1.1.3-q04 | fix | Ordering a book weight project | Applying the phases to a project is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) | Mentions loops, which this chapter does not use. Use a plain calculation.
+1.1.3-q05 | example | Ordering how Python is installed | Choosing the right document is the skill of this standard | p. 16: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) | This is the book's own user guide, Rajah 1.19. Use another program.
+1.1.3-q06 | box | Working out an electricity bill | Tracing shows whether the code is really understood | p. ?: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (not stated in the book) | This is Aktiviti 1.1, and the book does not explain how the two rates work together.
+1.1.3-q07 | box | Three reports to print | Applying the phases to a project is the skill of this standard | p. 24: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) | This is Praktis Komputer 1.1. Ask which document fits a need instead.
+1.1.3-q08 | unsure | The aim of Hour of Code | Later questions use this term | p. 23: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) | The fact is only in a side box on page 23.
+1.1.3-q09 | keep | Skipping the first two phases | Checks the reason, not only the steps | p. 3: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
+1.1.3-q10 | box | The pattern in two cylinder formulas | Matching a thinking technique to its use is the skill of this standard | p. 4: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) | The cylinder is Aktiviti 1.3. Use other formulas.
+1.1.3-q11 | keep | How projects are usually done | Later questions use this term | p. 23: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
+1.1.3-q12 | keep | Ordering a temperature project | Applying the phases to a project is the skill of this standard | p. 23: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
+1.1.3-q13 | keep | Ordering the four techniques | Matching a thinking technique to its use is the skill of this standard | p. 23: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
+1.1.3-q14 | keep | What to do when the answer is wrong | Applying the phases to a project is the skill of this standard | p. 21: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
+1.1.3-q15 | keep | Checking a program by hand | Tracing shows whether the code is really understood | p. 12: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
+1.1.3-q16 | keep | Which document to hand over | Choosing the right document is the skill of this standard | p. 13: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
+1.1-b01 | keep | Ordering the phases and their results | Mixed review of the chapter | p. 2: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b02 | fix | Sorting mistakes by error type | Mixed review of the chapter | p. 8: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) | Names Jadual 1.2 and 1.3, which students cannot see. Remove the mention.
+1.1-b03 | box | Joining text and a number | Mixed review of the chapter | p. 10: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) | The area of a circle is in Pentaksiran 1. Use another calculation.
+1.1-b04 | box | Missing brackets in an average | Mixed review of the chapter | p. 11: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) | The average of two numbers is in Pentaksiran 1. Use another formula.
+1.1-b05 | keep | Naming the design phase | Mixed review of the chapter | p. 4: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b06 | example | Working out a perimeter | Mixed review of the chapter | p. 11: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) | This is the formula in the book's own Rajah 1.8. Use another formula.
+1.1-b07 | keep | The symbol for a comment | Mixed review of the chapter | p. 14: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b08 | keep | True facts about documentation | Mixed review of the chapter | p. 13: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b09 | keep | Recognising decomposition | Mixed review of the chapter | p. 3: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |
+1.1-b10 | keep | Why reports follow a format | Mixed review of the chapter | p. 18: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b11 | box | A bill at the first rate | Mixed review of the chapter | p. 18: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) | This is Aktiviti 1.1. Use another situation.
+1.1-b12 | keep | Missing brackets in a formula | Mixed review of the chapter | p. 11: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |
+1.1-b13 | keep | Matching work to a technique | Mixed review of the chapter | p. 4: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |
+1.1-b14 | keep | Tracing a payment | Mixed review of the chapter | p. 7: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |
+1.1-b15 | keep | True facts about runtime errors | Mixed review of the chapter | p. 8: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b16 | keep | Each phase and its result | Mixed review of the chapter | p. 3: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (stated in the book) |
+1.1-b17 | keep | Fixing text joined to a number | Mixed review of the chapter | p. 10: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |
+1.1-b18 | keep | Recognising the missing phase | Mixed review of the chapter | p. 13: Cabaran Penguasaan Bab 1: Pembangunan Atur Cara (book method, new case) |

@@ -19,7 +19,7 @@
 1.1.2-q02 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | Common sense, no decomposition needed. The token step also describes LRT or MRT travel more than KTM Komuter. Ask which small parts the task should be split into.
 1.1.2-q03 | keep | Breaking a cost calculation into ordered steps | Closest to what the book teaches | p. 7, 8: kos pembinaan method, new situation |
 1.1.2-q04 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | Libraries do this in different orders, so a sensible answer can be marked wrong.
-1.1.2-q05 | keep | The order of the four processes | A stated fact, shown in the book's figure | p. 2: Rajah 1.1 |
+1.1.2-q05 | fix | The order of the four processes | A stated fact, shown in the book's figure | p. 2: Rajah 1.1 | Names Rajah 1.1, which students cannot see. Remove the mention.
 1.1.2-q06 | keep | Choosing a useful way to split a problem | Judges the quality of a split | p. 7, 8: 1.1.2, new situation |
 1.1.2-q07 | replace | Putting steps in order | Same as q01 | p. 7, 8: 1.1.2 | A fifth household chore. It tests daily routine, not computing. Give a split with one part missing and ask what is missing.
 1.1.2-q08 | keep | Why order matters | Tests the reason behind the skill | p. 8: kos rumput dikira selepas bahagian lain |
