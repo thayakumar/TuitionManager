@@ -1751,8 +1751,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-1.1.4-q02",
         kind: "match",
         skill: "apply",
-        prompt:
-          "Berdasarkan Contoh 1.8 buku teks (perkataan `TOLONG`), padankan setiap kod ASCII nombor perlapanan dengan aksaranya.",
+        prompt: "Kod ASCII bagi aksara `A` ialah 65₁₀ dan kod bagi setiap huruf besar seterusnya bertambah 1 (B = 66₁₀, C = 67₁₀ dan seterusnya). Padankan setiap kod ASCII nombor perlapanan dengan aksaranya.",
         pairs: [
           { id: "p1", left: "124₈ (84₁₀)", right: "Aksara 'T'" },
           { id: "p2", left: "117₈ (79₁₀)", right: "Aksara 'O'" },
@@ -1760,8 +1759,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "p4", left: "116₈ (78₁₀)", right: "Aksara 'N'" },
           { id: "p5", left: "107₈ (71₁₀)", right: "Aksara 'G'" },
         ],
-        explanation:
-          "Perkataan TOLONG diwakili dalam nombor perlapanan sebagai `124₈ 117₈ 114₈ 117₈ 116₈ 107₈` — hanya 18 digit oktal berbanding 48 digit perduaan!",
+        explanation: "Kira dari A = 65: G = 71, L = 76, N = 78, O = 79 dan T = 84. Dalam nombor perlapanan, perkataan TOLONG ditulis sebagai `124₈ 117₈ 114₈ 117₈ 116₈ 107₈`.",
       },
       {
         id: "f2-1.1.4-q03",
@@ -1782,8 +1780,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-1.1.4-q04",
         kind: "match",
         skill: "apply",
-        prompt:
-          "Nyahkod setiap urutan nombor perlapanan ASCII berikut kepada perkataan 3 huruf yang betul (petunjuk: `'A' = 101₈`).",
+        prompt: "Kod ASCII dalam nombor perlapanan: `A = 101₈`, `B = 102₈`, `D = 104₈`, `I = 111₈`, `K = 113₈`, `O = 117₈`, `S = 123₈`, `T = 124₈`. Nyahkod setiap urutan berikut kepada perkataan 3 huruf yang betul.",
         pairs: [
           { id: "p1", left: "101₈ 123₈ 113₈", right: "ASK" },
           { id: "p2", left: "102₈ 101₈ 102₈", right: "BAB" },
@@ -2038,8 +2035,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-1.1-q05",
         kind: "match",
         skill: "apply",
-        prompt:
-          "Kunci 5: Padankan setiap ekspresi dengan nilai setaranya.",
+        prompt: "Kunci 5: Padankan setiap ekspresi dengan nilai setaranya. (Kod ASCII bagi aksara 'A' ialah 65₁₀.)",
         pairs: [
           { id: "p1", left: "100₈ dalam asas perpuluhan", right: "64₁₀" },
           { id: "p2", left: "64₁₀ + 1₁₀ dalam kod ASCII", right: "Aksara 'A' (101₈)" },

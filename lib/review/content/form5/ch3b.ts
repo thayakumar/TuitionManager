@@ -3462,7 +3462,7 @@ export const checkpoints: Checkpoint[] = [
           "$nama = $_POST['nama'];",
           '$sql = "UPDATE MURID SET NAMA = \'$nama\' WHERE NOMURID = \'$nomurid\'";',
           "$result = mysqli_query($con, $sql);",
-          "mysq1i_close($con);",
+          "mysqli_closes($con);",
           "header('location:Senarai.php');",
         ],
         answer: 6,
@@ -3470,8 +3470,7 @@ export const checkpoints: Checkpoint[] = [
           "4": "mc-f5-3b-sql-missing-where",
           "5": "mc-f5-3b-mysqli-sequence",
         },
-        explanation:
-          "Baris ke-7 mengeja angka `1` (`mysq1i_close`) dan bukannya huruf kecil `l`! Ejaan fungsi PHP yang betul ialah `mysqli_close($con);`. Buku teks hlm. 263 juga tersilap cetak di sini.",
+        explanation: "Baris ke-7 memanggil `mysqli_closes()`, iaitu fungsi yang tidak wujud dalam PHP. Nama fungsi yang betul ialah `mysqli_close($con);`.",
       },
       {
         id: "f5-3.2.10-q07",

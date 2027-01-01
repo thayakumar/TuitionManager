@@ -286,7 +286,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "understand",
         prompt:
-          "Berdasarkan perbincangan resolusi skrin LCD dalam buku teks (hlm. 276–277), apakah hubungan antara nilai resolusi skrin (seperti `1440 × 900` berbanding `1680 × 1050`) dengan paparan laman web?",
+          "Apakah hubungan antara nilai resolusi skrin (seperti `1440 × 900` berbanding `1680 × 1050`) dengan paparan laman web?",
         options: [
           {
             id: "a",
@@ -1033,9 +1033,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f5-3.3.3-q05",
         kind: "input",
         skill: "apply",
-        prompt:
-          "Berdasarkan contoh bingkai dalaman dalam buku teks, lengkapkan nama tag HTML yang memaparkan dokumen `pertama.html` di dalam bingkai halaman semasa.",
-        code: '<______ height="40%" width="100%" src="pertama.html"></iframe>',
+        prompt: "Lengkapkan nama tag HTML yang memaparkan dokumen `pertama.html` di dalam bingkai halaman semasa. Hanya tag pembuka ditunjukkan.",
+        code: "<______ height=\"40%\" width=\"100%\" src=\"pertama.html\">",
         accept: ["iframe", "IFRAME"],
         placeholder: "Nama tag bingkai...",
         traps: [
@@ -1743,9 +1742,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f5-3.3.5-q03",
         kind: "input",
         skill: "apply",
-        prompt:
-          "Lengkapkan nilai atribut `type` pada elemen `<input>` supaya pengguna **hanya boleh memilih satu** mod pengajian dalam kumpulan `name=\"mod\"` yang sama.",
-        code: '<input type="_____" name="mod" id="sepenuh"> Sepenuh Masa\n<input type="radio" name="mod" id="separuh"> Separuh Masa',
+        prompt: "Sebuah borang mempunyai dua butang pilihan dengan `name=\"mod\"` yang sama: Sepenuh Masa dan Separuh Masa. Lengkapkan nilai atribut `type` supaya pengguna **hanya boleh memilih satu** mod pengajian.",
+        code: "<input type=\"_____\" name=\"mod\" id=\"sepenuh\"> Sepenuh Masa",
         accept: ["radio", "RADIO"],
         placeholder: "Jenis butang pilihan tunggal...",
         traps: [

@@ -1629,30 +1629,6 @@ export const checkpoints: Checkpoint[] = [
           "Baris 6 menulis `bilangturun(\"aksara\")` dengan tanda petik, lalu menghantar rentetan literal `\"aksara\"` dan bukannya nilai pemboleh ubah `aksara`. Ia mesti dipanggil sebagai `bilangturun(aksara)`.",
       },
       {
-        id: "f3-4.2.5-q05",
-        kind: "bug",
-        skill: "debug",
-        prompt:
-          "Perhatikan function `banding(x, y)` (Aktiviti 4.12). Apabila diuji dengan `banding(10, 4)`, ralat `UnboundLocalError: local variable 'kecil' referenced before assignment` berlaku. Klik baris dalam cabang `if` yang tidak lengkap.",
-        lines: [
-          "def banding(x, y):",
-          "    if x > y:",
-          "        besar = x",
-          "    else:",
-          "        besar = y",
-          "        kecil = x",
-          "    return kecil, besar",
-        ],
-        answer: 2,
-        lineTraps: {
-          "1": "fn-def-syntax",
-          "4": "fn-multi-return-order",
-          "6": "fn-unbound-branch",
-        },
-        explanation:
-          "Apabila `x > y` bernilai `True` (contoh `10 > 4`), cabang `if` pada baris 3 hanya menetapkan `besar = x` tetapi terlupa menetapkan `kecil = y`, menyebabkan `return kecil, besar` gagal menemui nilai `kecil`. Ralat dilaporkan pada baris `return`, tetapi puncanya ialah cabang `if` itu: setiap pemboleh ubah yang dipulangkan mesti diberi nilai dalam setiap cabang.",
-      },
-      {
         id: "f3-4.2.5-q06",
         kind: "bug",
         skill: "debug",

@@ -1686,16 +1686,15 @@ export const checkpoints: Checkpoint[] = [
           { id: "s1", text: "MULA" },
           { id: "s2", text: "PAPAR \"Masukkan umur pemohon:\"" },
           { id: "s3", text: "INPUT umur" },
-          { id: "s4", text: "JIKA umur >= 17 MULA_JIKA" },
+          { id: "s4", text: "JIKA umur >= 17" },
           { id: "s5", text: "  OUTPUT \"Anda boleh pohon lesen.\"" },
-          { id: "s6", text: "TAMAT_JIKA" },
-          { id: "s7", text: "JIKA_TIDAK MULA_JIKA_TIDAK" },
-          { id: "s8", text: "  OUTPUT \"Anda belum cukup umur.\"" },
-          { id: "s9", text: "TAMAT_JIKA_TIDAK DAN TAMAT" },
+          { id: "s6", text: "JIKA_TIDAK" },
+          { id: "s7", text: "  OUTPUT \"Anda belum cukup umur.\"" },
+          { id: "s8", text: "TAMAT_JIKA" },
+          { id: "s9", text: "TAMAT" },
         ],
         misconception: "mc-f4-1a-selection-vs-loop",
-        explanation:
-          "Blok pilihan KSSM menguji syarat selepas JIKA (diapit MULA_JIKA dan TAMAT_JIKA) diikuti cabang palsu JIKA_TIDAK (diapit MULA_JIKA_TIDAK dan TAMAT_JIKA_TIDAK).",
+        explanation: "Umur dibaca dahulu sebelum syarat diuji. Jika `umur >= 17` Benar, mesej boleh pohon dipaparkan. Jika Palsu, cabang `JIKA_TIDAK` dilaksanakan. `TAMAT_JIKA` menutup struktur pilihan sebelum `TAMAT`.",
       },
       {
         id: "f4-1.2.2-q03",
@@ -1705,13 +1704,12 @@ export const checkpoints: Checkpoint[] = [
           "Susun pseudokod struktur kawalan pilihan menggunakan operator modulo (%) untuk menentukan sama ada nombor bola ping pong ialah genap ('E') atau ganjil ('A').",
         steps: [
           { id: "s1", text: "MULA DAN INPUT NOMBOR_BOLA" },
-          { id: "s2", text: "JIKA NOMBOR_BOLA % 2 == 0 MULA_JIKA" },
+          { id: "s2", text: "JIKA NOMBOR_BOLA % 2 == 0" },
           { id: "s3", text: "  OUTPUT \"E\"" },
-          { id: "s4", text: "TAMAT_JIKA" },
-          { id: "s5", text: "JIKA_TIDAK MULA_JIKA_TIDAK" },
-          { id: "s6", text: "  OUTPUT \"A\"" },
-          { id: "s7", text: "TAMAT_JIKA_TIDAK" },
-          { id: "s8", text: "TAMAT" },
+          { id: "s4", text: "JIKA_TIDAK" },
+          { id: "s5", text: "  OUTPUT \"A\"" },
+          { id: "s6", text: "TAMAT_JIKA" },
+          { id: "s7", text: "TAMAT" },
         ],
         misconception: "mc-f4-1a-relational-operator",
         explanation:
@@ -1777,7 +1775,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "apply",
         prompt:
-          "Pengguna memasukkan nilai `ketinggian` dalam sentimeter. Ungkapan logik manakah yang betul untuk menguji sama ada ketinggian mencapai sekurang-kurangnya minimum 150 cm?",
+          "Pengguna memasukkan nilai `ketinggian` dalam cm. Ungkapan logik manakah yang betul untuk menguji sama ada ketinggian mencapai sekurang-kurangnya minimum 150 cm?",
         options: [
           { id: "a", text: "ketinggian >= 150" },
           { id: "b", text: "ketinggian > 150", misconception: "mc-f4-1a-relational-operator" },
@@ -1884,14 +1882,13 @@ export const checkpoints: Checkpoint[] = [
         prompt: "Pemain bola keranjang mesti setinggi sekurang-kurangnya 170 cm. Susun baris pseudokod ini supaya mesej yang betul dipaparkan.",
         steps: [
           { id: "s1", text: "INPUT tinggi" },
-          { id: "s2", text: "JIKA tinggi >= 170 MULA_JIKA" },
+          { id: "s2", text: "JIKA tinggi >= 170" },
           { id: "s3", text: "    OUTPUT \"Layak menyertai pasukan\"" },
-          { id: "s4", text: "TAMAT_JIKA" },
-          { id: "s5", text: "JIKA_TIDAK MULA_JIKA_TIDAK" },
-          { id: "s6", text: "    OUTPUT \"Belum cukup tinggi\"" },
-          { id: "s7", text: "TAMAT_JIKA_TIDAK" },
+          { id: "s4", text: "JIKA_TIDAK" },
+          { id: "s5", text: "    OUTPUT \"Belum cukup tinggi\"" },
+          { id: "s6", text: "TAMAT_JIKA" },
         ],
-        explanation: "Data dibaca dahulu sebelum syarat diuji. Blok untuk keputusan Benar berada antara `MULA_JIKA` dan `TAMAT_JIKA`, manakala blok Palsu berada antara `MULA_JIKA_TIDAK` dan `TAMAT_JIKA_TIDAK`.",
+        explanation: "Data dibaca dahulu sebelum syarat diuji. Baris di bawah `JIKA` dilaksanakan jika syarat Benar, manakala baris di bawah `JIKA_TIDAK` dilaksanakan jika syarat Palsu. `TAMAT_JIKA` menutup struktur pilihan.",
       },
       {
         id: "f4-1.2.2-q15",
@@ -2031,20 +2028,18 @@ export const checkpoints: Checkpoint[] = [
         lines: [
           "MULA",
           "INPUT umur",
-          "JIKA umur > 17 MULA_JIKA",
+          "JIKA umur > 17",
           "  OUTPUT \"Permohonan dibenarkan\"",
-          "TAMAT_JIKA",
-          "JIKA_TIDAK MULA_JIKA_TIDAK",
+          "JIKA_TIDAK",
           "  OUTPUT \"Tidak dibenarkan\"",
-          "TAMAT_JIKA_TIDAK",
+          "TAMAT_JIKA",
           "TAMAT",
         ],
         answer: 2,
         lineTraps: {
-          "5": "mc-f4-1a-selection-vs-loop",
+          "4": "mc-f4-1a-selection-vs-loop",
         },
-        explanation:
-          "Syarat `umur > 17` mengecualikan pemohon berumur tepat 17 tahun. Ia sepatutnya ditulis `JIKA umur >= 17 MULA_JIKA` atau `JIKA umur > 16 MULA_JIKA`.",
+        explanation: "Syarat `umur > 17` mengecualikan pemohon berumur tepat 17 tahun. Ia sepatutnya ditulis `JIKA umur >= 17` atau `JIKA umur > 16`.",
       },
       {
         id: "f4-1.2.3-q06",
@@ -2387,8 +2382,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.2.4-q05",
         kind: "input",
         skill: "trace",
-        prompt: "Jejak struktur kawalan pilihan di bawah. Apakah nilai `bayaran` pada baris 9?",
-        code: "1. Mula\n2. harga = 120\n3. JIKA harga >= 100 MULA_JIKA\n4.   diskaun = 20\n5. TAMAT_JIKA\n6. JIKA_TIDAK MULA_JIKA_TIDAK\n7.   diskaun = 5\n8. TAMAT_JIKA_TIDAK\n9. bayaran = harga - diskaun\n10. Tamat",
+        prompt: "Jejak struktur kawalan pilihan di bawah. Apakah nilai `bayaran` pada baris 8?",
+        code: "1. Mula\n2. harga = 120\n3. JIKA harga >= 100\n4.   diskaun = 20\n5. JIKA_TIDAK\n6.   diskaun = 5\n7. TAMAT_JIKA\n8. bayaran = harga - diskaun\n9. Tamat",
         accept: ["100"],
         inputMode: "numeric",
         placeholder: "Nilai bayaran",
@@ -2554,8 +2549,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.2.4-q16",
         kind: "input",
         skill: "trace",
-        prompt: "Jejak struktur kawalan pilihan di bawah. Apakah nilai `kuasa` pada baris 10?",
-        code: "1. Mula\n2. suhu = 28\n3. JIKA suhu > 30 MULA_JIKA\n4.    kipas = 3\n5. TAMAT_JIKA\n6. JIKA_TIDAK MULA_JIKA_TIDAK\n7.    kipas = 1\n8. TAMAT_JIKA_TIDAK\n9. kuasa = kipas * 40\n10. PAPAR kuasa\n11. Tamat",
+        prompt: "Jejak struktur kawalan pilihan di bawah. Apakah nilai `kuasa` pada baris 9?",
+        code: "1. Mula\n2. suhu = 28\n3. JIKA suhu > 30\n4.    kipas = 3\n5. JIKA_TIDAK\n6.    kipas = 1\n7. TAMAT_JIKA\n8. kuasa = kipas * 40\n9. PAPAR kuasa\n10. Tamat",
         accept: ["40"],
         inputMode: "numeric",
         traps: [
@@ -2675,7 +2670,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt: "Jika input `markah` ialah `78`, apakah perkataan output yang dipaparkan oleh algoritma di bawah?",
-        code: "1. Mula\n2. INPUT markah\n3. JIKA markah >= 80 MULA_JIKA\n4.   OUTPUT \"Cemerlang\"\n5. TAMAT_JIKA\n6. JIKA_TIDAK MULA_JIKA_TIDAK\n7.   OUTPUT \"Kepujian\"\n8. TAMAT_JIKA_TIDAK\n9. Tamat",
+        code: "1. Mula\n2. INPUT markah\n3. JIKA markah >= 80\n4.   OUTPUT \"Cemerlang\"\n5. JIKA_TIDAK\n6.   OUTPUT \"Kepujian\"\n7. TAMAT_JIKA\n8. Tamat",
         accept: ["Kepujian"],
         inputMode: "text",
         placeholder: "Taip output",
@@ -2691,7 +2686,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "trace",
         prompt:
           "Dalam permainan bola ping pong di dalam kelas, 4 biji bola dikeluarkan berturut-turut dengan nombor `4`, `7`, `10`, dan `3`. Jika setiap nombor melalui peraturan di bawah dan huruf output dicantumkan sebaris (seperti `AEAA`), apakah gabungan 4 huruf yang terhasil?",
-        code: "JIKA NOMBOR_BOLA % 2 == 0 MULA_JIKA\n  OUTPUT \"E\"\nTAMAT_JIKA\nJIKA_TIDAK MULA_JIKA_TIDAK\n  OUTPUT \"A\"\nTAMAT_JIKA_TIDAK",
+        code: "JIKA NOMBOR_BOLA % 2 == 0\n  OUTPUT \"E\"\nJIKA_TIDAK\n  OUTPUT \"A\"\nTAMAT_JIKA",
         accept: ["EAEA"],
         inputMode: "text",
         placeholder: "Contoh: AEAA",
@@ -2789,7 +2784,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt: "Jika pengguna memasukkan `jawapan = \"Palsu\"`, apakah paparan yang terhasil daripada algoritma berikut?",
-        code: "1. MULA\n2. INPUT jawapan\n3. JIKA jawapan == \"Benar\" MULA_JIKA\n4.   OUTPUT \"Ambil baju dari ampaian.\"\n5.   OUTPUT \"Simpan dalam bakul.\"\n6. TAMAT_JIKA\n7. JIKA_TIDAK MULA_JIKA_TIDAK\n8.   OUTPUT \"Sidai baju di ampaian.\"\n9. TAMAT_JIKA_TIDAK\n10. TAMAT",
+        code: "1. MULA\n2. INPUT jawapan\n3. JIKA jawapan == \"Benar\"\n4.   OUTPUT \"Ambil baju dari ampaian.\"\n5.   OUTPUT \"Simpan dalam bakul.\"\n6. JIKA_TIDAK\n7.   OUTPUT \"Sidai baju di ampaian.\"\n8. TAMAT_JIKA\n9. TAMAT",
         options: [
           { id: "a", text: "Sidai baju di ampaian." },
           { id: "b", text: "Ambil baju dari ampaian. Simpan dalam bakul.", misconception: "mc-f4-1a-selection-vs-loop" },
@@ -2797,8 +2792,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Tiada sebarang paparan pada skrin" },
         ],
         answer: "a",
-        explanation:
-          "Apabila `jawapan` ialah `\"Palsu\"`, ujian `jawapan == \"Benar\"` bernilai Palsu; blok `MULA_JIKA...TAMAT_JIKA` dilangkau dan hanya blok `JIKA_TIDAK` (`Sidai baju di ampaian.`) dipaparkan.",
+        explanation: "Apabila `jawapan` ialah `\"Palsu\"`, ujian `jawapan == \"Benar\"` bernilai Palsu. Dua baris di bawah `JIKA` dilangkau dan hanya baris di bawah `JIKA_TIDAK` (`Sidai baju di ampaian.`) dipaparkan.",
       },
       {
         id: "f4-1.2.5-q11",
@@ -2885,7 +2879,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "trace",
         prompt: "Seorang penonton berumur 12 tahun menggunakan algoritma tiket wayang di bawah. Apakah output yang dipaparkan?",
-        code: "1. Mula\n2. INPUT umur\n3. JIKA umur < 12 MULA_JIKA\n4.    OUTPUT \"Tiket kanak-kanak\"\n5. TAMAT_JIKA\n6. JIKA_TIDAK MULA_JIKA_TIDAK\n7.    OUTPUT \"Tiket dewasa\"\n8. TAMAT_JIKA_TIDAK\n9. OUTPUT \"Selamat menonton\"\n10. Tamat",
+        code: "1. Mula\n2. INPUT umur\n3. JIKA umur < 12\n4.    OUTPUT \"Tiket kanak-kanak\"\n5. JIKA_TIDAK\n6.    OUTPUT \"Tiket dewasa\"\n7. TAMAT_JIKA\n8. OUTPUT \"Selamat menonton\"\n9. Tamat",
         options: [
           { id: "a", text: "Tiket dewasa, kemudian Selamat menonton" },
           { id: "b", text: "Tiket kanak-kanak, kemudian Selamat menonton", misconception: "mc-f4-1a-relational-operator" },
@@ -2893,7 +2887,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Tiket kanak-kanak sahaja", misconception: "mc-f4-1a-relational-operator" },
         ],
         answer: "a",
-        explanation: "12 tidak lebih kecil daripada 12, jadi `umur < 12` Palsu dan blok `JIKA_TIDAK` dilaksanakan. Baris 9 berada di luar kedua-dua blok, jadi baris itu sentiasa dilaksanakan.",
+        explanation: "12 tidak lebih kecil daripada 12, jadi `umur < 12` Palsu dan blok `JIKA_TIDAK` dilaksanakan. Baris 8 berada di luar kedua-dua blok, jadi baris itu sentiasa dilaksanakan.",
       },
       {
         id: "f4-1.2.5-q18",
@@ -3036,7 +3030,7 @@ export const checkpoints: Checkpoint[] = [
         caseSensitive: true,
         skill: "apply",
         prompt:
-          "Terjemahkan struktur kawalan pilihan algoritma `JIKA umur >= 17 MULA_JIKA` kepada kata kunci syarat dalam Java pada ruangan `____`.",
+          "Terjemahkan struktur kawalan pilihan algoritma `JIKA umur >= 17` kepada kata kunci syarat dalam Java pada ruangan `____`.",
         code: "____ (umur >= 17) {\n    System.out.println(\"Anda boleh pohon lesen.\");\n}",
         accept: ["if"],
         inputMode: "text",
@@ -3047,7 +3041,7 @@ export const checkpoints: Checkpoint[] = [
           { answer: "else", misconception: "mc-f4-1a-selection-vs-loop" },
         ],
         explanation:
-          "Kata kunci pseudokod `JIKA <syarat> MULA_JIKA` diterjemahkan kepada `if (<syarat>) {` dalam bahasa pengaturcaraan Java.",
+          "Kata kunci pseudokod `JIKA <syarat>` diterjemahkan kepada `if (<syarat>) {` dalam bahasa pengaturcaraan Java.",
       },
       {
         id: "f4-1.2.6-q06",
@@ -3320,8 +3314,8 @@ export const checkpoints: Checkpoint[] = [
         cards: [
           { id: "c1", text: "INPUT panjang → INPUT lebar → luas = panjang * lebar → PAPAR luas", bucket: "urutan" },
           { id: "c2", text: "tahun_lahir = 2010 → umur = 2026 - tahun_lahir → OUTPUT umur", bucket: "urutan" },
-          { id: "c3", text: "JIKA kos_kereta < harga_tiket_bas MULA_JIKA ... JIKA_TIDAK ...", bucket: "pilihan", misconception: "mc-f4-1a-selection-vs-loop" },
-          { id: "c4", text: "JIKA nombor % 2 == 0 MULA_JIKA OUTPUT \"Genap\" TAMAT_JIKA", bucket: "pilihan", misconception: "mc-f4-1a-selection-vs-loop" },
+          { id: "c3", text: "JIKA kos_kereta < harga_tiket_bas ... JIKA_TIDAK ...", bucket: "pilihan", misconception: "mc-f4-1a-selection-vs-loop" },
+          { id: "c4", text: "JIKA nombor % 2 == 0 OUTPUT \"Genap\" TAMAT_JIKA", bucket: "pilihan", misconception: "mc-f4-1a-selection-vs-loop" },
           { id: "c5", text: "SELAGI kiraan < 5 MULA_SELAGI INPUT nombor ... TAMAT_SELAGI", bucket: "ulangan", misconception: "mc-f4-1a-selection-vs-loop" },
           { id: "c6", text: "Anak panah Benar daripada rombus syarat berpatah balik ke atas nod syarat", bucket: "ulangan", misconception: "mc-f4-1a-selection-vs-loop" },
         ],
@@ -3401,12 +3395,11 @@ export const checkpoints: Checkpoint[] = [
           "MULA",
           "INPUT jarak_km, kos_petrol_sekm, harga_tiket_bas",
           "kos_kereta = jarak_km * kos_petrol_sekm",
-          "JIKA kos_kereta > harga_tiket_bas MULA_JIKA",
+          "JIKA kos_kereta > harga_tiket_bas",
           "  PAPAR \"Memandu kereta lebih menjimatkan\"",
-          "TAMAT_JIKA",
-          "JIKA_TIDAK MULA_JIKA_TIDAK",
+          "JIKA_TIDAK",
           "  PAPAR \"Menaiki bas lebih menjimatkan\"",
-          "TAMAT_JIKA_TIDAK",
+          "TAMAT_JIKA",
           "TAMAT",
         ],
         answer: 3,
@@ -3438,7 +3431,7 @@ export const checkpoints: Checkpoint[] = [
         skill: "trace",
         prompt:
           "Jika input `bil_tiket = 4` dimasukkan untuk pembelian tiket Zoo Taiping secara dalam talian, berapakah `jumlah_bayar` yang dipaparkan?",
-        code: "1. MULA\n2. harga_sekeping = 15\n3. INPUT bil_tiket\n4. jumlah = bil_tiket * harga_sekeping\n5. JIKA jumlah >= 50 MULA_JIKA\n6.   potongan = 10\n7. TAMAT_JIKA\n8. JIKA_TIDAK MULA_JIKA_TIDAK\n9.   potongan = 0\n10. TAMAT_JIKA_TIDAK\n11. jumlah_bayar = jumlah - potongan\n12. PAPAR jumlah_bayar\n13. TAMAT",
+        code: "1. MULA\n2. harga_sekeping = 15\n3. INPUT bil_tiket\n4. jumlah = bil_tiket * harga_sekeping\n5. JIKA jumlah >= 50\n6.   potongan = 10\n7. JIKA_TIDAK\n8.   potongan = 0\n9. TAMAT_JIKA\n10. jumlah_bayar = jumlah - potongan\n11. PAPAR jumlah_bayar\n12. TAMAT",
         accept: ["50"],
         inputMode: "numeric",
         placeholder: "Nilai jumlah_bayar",
@@ -3482,21 +3475,6 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation:
           "Mengikut panduan membaiki algoritma tidak efisien, penyataan tidak digunakan harus dibuang; jika syarat pilihan sentiasa Benar (atau sentiasa Palsu), cabang berlebihan dibuang dan ditukar kepada struktur kawalan urutan.",
-      },
-      {
-        id: "f4-1.2-b11",
-        kind: "mcq",
-        skill: "understand",
-        prompt: "Tentukan penyataan yang BENAR berdasarkan Latihan Formatif 1.2 dalam buku teks.",
-        options: [
-          { id: "a", text: "Ralat logik berpunca daripada ralat algoritma serta kegagalan memenuhi kriteria reka bentuk" },
-          { id: "b", text: "Pengujian algoritma hanya dibuat selepas kesemua kod Java siap ditulis dan dikompil", misconception: "mc-f4-1a-syntax-in-algorithm" },
-          { id: "c", text: "Ralat sintaks berpunca secara langsung daripada ralat algoritma dalam carta alir", misconception: "mc-f4-1a-syntax-in-algorithm" },
-          { id: "d", text: "Simbol rombus digunakan untuk mewakili permulaan dan penamat algoritma", misconception: "mc-f4-1a-flowchart-symbols" },
-        ],
-        answer: "a",
-        explanation:
-          "Pengujian algoritma dibuat sebelum kod Java ditulis; ralat sintaks TIDAK berpunca daripada algoritma, sebaliknya ralat logik berpunca daripada ralat algoritma termasuk kegagalan memenuhi kriteria.",
       },
       {
         id: "f4-1.2-b12",
@@ -3550,7 +3528,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "trace",
         prompt: "Seorang pemain mendapat mata melalui algoritma di bawah. Apakah nilai yang dipaparkan pada baris 11?",
-        code: "1. Mula\n2. bil = 1\n3. mata = 0\n4. SELAGI bil <= 3 MULA_SELAGI\n5.    mata = mata + 5\n6.    bil = bil + 1\n7. TAMAT_SELAGI\n8. JIKA mata > 12 MULA_JIKA\n9.    mata = mata + 10\n10. TAMAT_JIKA\n11. PAPAR mata\n12. Tamat",
+        code: "1. Mula\n2. bil = 1\n3. mata = 0\n4. SELAGI bil <= 3 MULA_SELAGI\n5.    mata = mata + 5\n6.    bil = bil + 1\n7. TAMAT_SELAGI\n8. JIKA mata > 12\n9.    mata = mata + 10\n10. TAMAT_JIKA\n11. PAPAR mata\n12. Tamat",
         accept: ["25"],
         inputMode: "numeric",
         traps: [
@@ -3606,6 +3584,21 @@ export const checkpoints: Checkpoint[] = [
           { id: "p4", left: "Sambungan ke bahagian carta alir yang terpisah", right: "Bulatan kecil", misconception: "mc-f4-1a-flowchart-symbols" },
         ],
         explanation: "Input dan output menggunakan segi empat selari, pengiraan menggunakan segi empat tepat, syarat menggunakan rombus, dan bulatan kecil menyambungkan carta alir yang terpisah.",
+      },
+      {
+        id: "f4-1.2-b19",
+        kind: "mcq",
+        skill: "trace",
+        prompt: "Jejak algoritma di bawah. Apakah nilai `a` dan `b` yang dipaparkan pada baris 7?",
+        code: "1. Mula\n2. a = 5\n3. b = 3\n4. a = a + b\n5. b = a - b\n6. a = a - b\n7. PAPAR a, b\n8. Tamat",
+        options: [
+          { id: "a", text: "a = 5, b = 3" },
+          { id: "b", text: "a = 8, b = 5" },
+          { id: "c", text: "a = 3, b = 5" },
+          { id: "d", text: "a = 3, b = 3" },
+        ],
+        answer: "c",
+        explanation: "Baris 4: `a` = 5 + 3 = 8. Baris 5: `b` = 8 - 3 = 5. Baris 6: `a` = 8 - 5 = 3. Nilai `a` dan `b` telah bertukar.",
       },
     ],
   },
@@ -5353,37 +5346,6 @@ export const checkpoints: Checkpoint[] = [
           "`Scanner` menjadikan atur cara interaktif kerana pengguna bebas memasukkan nilai berbeza melalui papan kekunci setiap kali program dijalankan, tanpa menyunting semula kod sumber.",
       },
       {
-        id: "f4-1.3.6-q08",
-        kind: "mcq",
-        skill: "debug",
-        prompt:
-          "Merujuk Latihan Formatif 1.3 Soalan 9 (`purataBerat`, hlm. 74), mengapakah baris `Scanner input = new (System.in);` mencetuskan ralat sintaks?",
-        options: [
-          {
-            id: "a",
-            text: "Nama kelas `Scanner` tertinggal selepas kata kunci `new`.",
-          },
-          {
-            id: "b",
-            text: "`System.in` perlu digantikan dengan `System.out` kerana objek ini memaparkan input.",
-            misconception: "mc-f4-1a-scanner-io",
-          },
-          {
-            id: "c",
-            text: "Kata kunci `new` tidak wujud dalam Java; objek dicipta tanpa sebarang kata kunci.",
-            misconception: "mc-f4-1a-java-syntax-literal",
-          },
-          {
-            id: "d",
-            text: "Pemboleh ubah objek tidak dibenarkan dinamakan sebagai `input`.",
-            misconception: "mc-f4-1a-java-syntax-literal",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Penciptaan objek `Scanner` wajib menyebut pembina kelas selepas `new`, iaitu `Scanner input = new Scanner(System.in);`.",
-      },
-      {
         id: "f4-1.3.6-q09",
         kind: "mcq",
         skill: "understand",
@@ -5677,8 +5639,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-1.3-b05",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Berdasarkan Latihan Formatif 1.3 Soalan 9 (`purataBerat`), klik baris pengiraan yang mengandungi kesilapan jenis data serta formula purata yang salah.",
+        prompt: "Satu baris dalam atur cara ini mempunyai **dua** kesilapan: jenis data yang salah dan formula purata yang salah. Klik baris itu.",
         lines: [
           "import java.util.Scanner;",
           "public class PurataBerat {",
@@ -5810,22 +5771,6 @@ export const checkpoints: Checkpoint[] = [
           "`nextInt()` hanya menerima jujukan digit integer yang sah; input huruf tidak sepadan dengan jenis data `int`, lalu mencetuskan `java.util.InputMismatchException` semasa masa larian.",
       },
       {
-        id: "f4-1.3-b11",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Sebuah bilik mempunyai luas dinding keseluruhan `L_dinding`, sebuah pintu berkeluasan `L_pintu` dan dua buah tingkap yang masing-masing berkeluasan `L_tingkap` (Kerja Individu 18). Manakah ungkapan Java yang tepat bagi mengira luas dinding yang perlu dicat (tidak termasuk pintu dan dua tingkap)?",
-        options: [
-          { id: "a", text: "`L_dinding - (L_pintu + (2 * L_tingkap))`" },
-          { id: "b", text: "`L_dinding - L_pintu + (2 * L_tingkap)`", misconception: "mc-f4-1a-operator-precedence" },
-          { id: "c", text: "`(L_dinding - L_pintu) * 2 - L_tingkap`", misconception: "mc-f4-1a-operator-precedence" },
-          { id: "d", text: "`L_dinding / (L_pintu + (2 * L_tingkap))`", misconception: "mc-f4-1a-operator-precedence" },
-        ],
-        answer: "a",
-        explanation:
-          "Jumlah keluasan bukaan ialah `(L_pintu + (2 * L_tingkap))`; tanpa kurungan luar, `(2 * L_tingkap)` akan ditambah kepada dinding dan bukannya ditolak.",
-      },
-      {
         id: "f4-1.3-b12",
         kind: "match",
         skill: "apply",
@@ -5933,6 +5878,20 @@ export const checkpoints: Checkpoint[] = [
           { id: "c6", text: "Array", bucket: "b", misconception: "mc-f4-1a-primitive-vs-nonprimitive" },
         ],
         explanation: "`short` dan `long` tergolong dalam integer bersama-sama `byte` dan `int`. `float` dan `double` ialah nombor nyata. `String` dan `Array` ialah gabungan beberapa nilai asas, jadi bukan primitif.",
+      },
+      {
+        id: "f4-1.3-b19",
+        kind: "mcq",
+        skill: "apply",
+        prompt: "Hana membeli 3 batang pen dan 2 buah buku. Pemboleh ubah `hargaPen` dan `hargaBuku` berjenis `double`. Ungkapan Java manakah mengira **purata** harga bagi lima barang itu?",
+        options: [
+          { id: "a", text: "`3 * hargaPen + 2 * hargaBuku / 5`" },
+          { id: "b", text: "`(3 * hargaPen + 2 * hargaBuku) / 5`" },
+          { id: "c", text: "`(hargaPen + hargaBuku) / 5`" },
+          { id: "d", text: "`(3 * hargaPen + 2 * hargaBuku) / 2`" },
+        ],
+        answer: "b",
+        explanation: "Jumlah harga semua barang mesti dikira dahulu di dalam kurungan, kemudian dibahagi dengan 5 barang. Tanpa kurungan, hanya harga buku yang dibahagi.",
       },
     ],
   },

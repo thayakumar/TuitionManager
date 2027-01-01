@@ -1608,11 +1608,9 @@ export const checkpoints: Checkpoint[] = [
         kind: "input",
         skill: "apply",
         inputMode: "text",
-        prompt:
-          "Dalam Aktiviti 1.17 buku teks, lima kod ASCII `82, 65, 74, 73, 78` ditukar kepada `52₁₆ 41₁₆ 4A₁₆ 49₁₆ 4E₁₆`. Apakah perkataan yang diwakilinya? (Huruf besar)",
-        accept: ["RAJIN"],
-        explanation:
-          "82='R' (52₁₆), 65='A' (41₁₆), 74='J' (4A₁₆), 73='I' (49₁₆), 78='N' (4E₁₆) → RAJIN.",
+        prompt: "Kod ASCII dalam nombor perpuluhan: `A = 65`, `I = 73`, `J = 74`, `N = 78`, `R = 82`. Satu mesej ditulis dalam nombor perenambelasan: `41₁₆ 49₁₆ 52₁₆`. Apakah perkataan itu? (Huruf besar)",
+        accept: ["AIR"],
+        explanation: "41₁₆ = 4 × 16 + 1 = 65 = 'A', 49₁₆ = 4 × 16 + 9 = 73 = 'I' dan 52₁₆ = 5 × 16 + 2 = 82 = 'R'. Perkataannya ialah AIR.",
       },
       {
         id: "f2-1.2.3-q09",
@@ -1863,8 +1861,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-1.2.4-q05",
         kind: "match",
         skill: "apply",
-        prompt:
-          "Nyahkod setiap rentetan kod ASCII perenambelasan berikut kepada teks yang betul.",
+        prompt: "Kod ASCII dalam nombor perenambelasan: `0 = 30₁₆`, `2 = 32₁₆`, `A = 41₁₆`, `H = 48₁₆`, `I = 49₁₆`, `K = 4B₁₆`, `M = 4D₁₆`, `P = 50₁₆`, `S = 53₁₆`. Nyahkod setiap rentetan berikut kepada teks yang betul.",
         pairs: [
           { id: "p1", left: "41₁₆ 53₁₆ 4B₁₆", right: "ASK" },
           { id: "p2", left: "4B₁₆ 50₁₆ 4D₁₆", right: "KPM" },
@@ -1873,22 +1870,6 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation:
           "41='A', 53='S', 4B='K' → ASK; 4B='K', 50='P', 4D='M' → KPM; 48='H', 49='I' → HI; 32='2', 30='0' → 20.",
-      },
-      {
-        id: "f2-1.2.4-q06",
-        kind: "mcq",
-        skill: "analyse",
-        prompt:
-          "Perkataan `Saya suka` (sebahagian daripada ayat dalam Aktiviti 1.20 buku teks) ditukarkan kepada kod ASCII perenambelasan. Berapakah jumlah pasangan digit perenambelasan yang terhasil?",
-        options: [
-          { id: "a", text: "9 pasangan digit (satu bagi setiap aksara)" },
-          { id: "b", text: "8 pasangan digit kerana ruang kosong tiada kod ASCII", misconception: "hex-space-ignored" },
-          { id: "c", text: "18 pasangan digit (dua bagi setiap aksara)" },
-          { id: "d", text: "2 pasangan digit (satu bagi setiap perkataan)" },
-        ],
-        answer: "a",
-        explanation:
-          "Ruang kosong di antara `Saya` dan `suka` dikira sebagai satu aksara penuh (`20₁₆`), menjadikan jumlahnya 4 + 1 + 4 = 9 aksara (9 pasangan heksadesimal).",
       },
       {
         id: "f2-1.2.4-q07",
@@ -2185,8 +2166,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-1.2-q09",
         kind: "mcq",
         skill: "apply",
-        prompt:
-          "Kunci 9: Nyahkod mesej kod ASCII perenambelasan `4B₁₆ 49₁₆ 54₁₆ 41₁₆`.",
+        prompt: "Kunci 9: Kod ASCII dalam nombor perenambelasan: `A = 41₁₆`, `I = 49₁₆`, `K = 4B₁₆`, `O = 4F₁₆`, `R = 52₁₆`, `T = 54₁₆`. Nyahkod mesej `4B₁₆ 49₁₆ 54₁₆ 41₁₆`.",
         options: [
           { id: "a", text: "KITA" },
           { id: "b", text: "KOTA" },

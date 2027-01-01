@@ -6,11 +6,14 @@ Read this first, then `CLAUDE.md`, `README.md` and `docs/REVIEW-QUEST-PLAN.md`.
 ## 0. Owner decisions, 30 December 2026 (these override anything below)
 
 - **Commit straight to `main`.** No branches and no PRs. `main` is the live site, so the checks in section 6 still run before every push.
-- **"No question is cut" no longer holds.** Questions must not come from Uji Minda, Tahukah Anda, Aktiviti, Latihan Formatif, Fikirkan, MalaysiaKu, Inovasi Sains Komputer, worked examples, QR/goo.gl links or "Akan dipelajari dalam subtopik X" lines. Imbas Semula is excluded only where it contradicts the main text.
-  - The full audit found 1,138: 395 from a box or exercise (A), 599 built on a worked example (B), 144 uncertain (C). The owner answers keep, remove or rewrite one by one on a private review page (artifact `6f17cae0-62f3-49ee-8982-0b939be8c183`, collections `decisions` and `bulk`; a `bulk` entry means the suggestion applies to every unanswered question in that group). The first PDF comment also sets a rule: no question may need an ASCII table the student does not have. **Nothing has been removed yet.**
-  - Removing groups A and B and the "replace" questions in full would leave 37 of 247 levels below draw plus 2, so those need new questions first. The audit files give each verdict; the owner sees them on a private page (artifact `fc236c88-b10b-4382-a363-781dea8b163f`).
+- **The rule for keeping a question (owner, 1 January 2027).** It replaces the earlier ban on textbook boxes, activities and worked examples.
+  - **Keep** a question that has all its context in itself, even if it is copied from, or mentions, an Aktiviti, Contoh or Rajah.
+  - **Rewrite** it if it has a mistake or typo, or if a missing piece is easy to add.
+  - **Remove** it if students must open a specific example or activity in the textbook.
+  - No question may need an ASCII table, figure or table that the student does not have.
+- **Done on 1 January 2027 under that rule:** 70 questions rewritten, 23 removed and 17 new ones written, so every level still holds two full rounds. `MULA_JIKA` and `MULA_JIKA_TIDAK` were taken out of every question at the owner's request. The owner's answers are on a private page (artifact `6f17cae0-62f3-49ee-8982-0b939be8c183`).
 - **A level may mix any question format.** Today `kinds` in `lib/review/games.ts` limits every non-boss level to its game's own formats, mostly one format plus multiple choice. Choose the format that best tests each idea, and keep a single format only where it is truly the best one.
-- **Done: a full teaching audit of all 4,479 questions against the textbooks.** One file per chapter in `docs/teaching-audit/`. Result: 2,876 keep, 362 fix, 103 replace, 395 copied from a box or exercise, 599 built on a worked example, 144 unsure. Next: write replacements and corrections, using the owner's answers on the review page. Each line gives the verdict, what is tested, why, the textbook page and part, and the problem with the suggested change. A level needs its draw plus 2 questions, so write new questions before removing any. No question has been edited yet.
+- **Done: the teaching audit of every question, redone under that rule.** One file per chapter in `docs/teaching-audit/`. Result for 4,473 questions: 4,117 keep, 70 rewritten, 17 new, 269 optional. Optional questions are correct and complete: 135 could be sharper (for example, easy wrong options) and 134 go beyond the textbook. The owner sees them on a private page (artifact `fc236c88-b10b-4382-a363-781dea8b163f`) and has not decided on them, so do not change them without asking.
 - **Recommended Next Teaching Moves** was corrected: one wrong answer is no longer called a pattern, and the advice fits the weak skill.
 
 ## 1. Short version
@@ -39,7 +42,7 @@ All of these are on `main` and their Vercel deployments succeeded.
 | 3 fixes | `771b6de` to `b5db432` | Questions matched to the textbook page by page for Forms 3 to 5, textbook misprints noted, page numbers corrected. |
 | 4 | `dc049a0`, `698a359`, `9328895` | Forms 3 to 5: crosswords and 1,290 new questions, so every level holds two full rounds. Textbook check across all five forms. |
 
-The question bank now holds **4,479 questions and 2,627 crossword words across 247 levels** (see the table in `docs/REVIEW-QUEST-PLAN.md`).
+The question bank now holds **4,473 questions and 2,627 crossword words across 247 levels** (see the table in `docs/REVIEW-QUEST-PLAN.md`).
 
 Later commits on `main` are not Review Quest work, but they are live: `3ac5def` (reversible student access controls), `16865f5` (lesson planning around recurring series) and `8384918` (admins change student portal passwords).
 
@@ -88,8 +91,10 @@ Later commits on `main` are not Review Quest work, but they are live: `3ac5def` 
 - **When questions change:** bump the curriculum version, regenerate the teacher guides (`node scripts/generate-teacher-guide-pdfs.cjs`) and the audit docs (`node scripts/generate-review-quest-audit.cjs`, with `KSSM_TEXTBOOK_DIR` pointing at the textbook PDFs), then run `graphify update .` as `CLAUDE.md` asks.
   - In a Claude cloud container, the font setup prefers Inter, while the committed guides use Liberation Sans. Render with a fontconfig that leaves out `56-prefer-inter.conf`, and keep only the guides whose text changed.
   - Without the textbook PDFs, the audit generator leaves the textbook pages empty. Earlier rounds copied those fields across from the committed docs by checkpoint and item id. Check that nothing was lost before committing.
-- **Decisions that must hold** (from the plan): no question is cut, the bank only grows. Time is recorded but never limited. Students see Malay only, and English is for the teacher. The crossword counts towards the 80% pass mark. The teacher moves students to the next form by hand.
+- **Decisions that must hold** (from the plan): a question is removed only under the rule in section 0. Time is recorded but never limited. Students see Malay only, and English is for the teacher. The crossword counts towards the 80% pass mark. The teacher moves students to the next form by hand.
 - Follow `CLAUDE.md` for the rest of the app (auth on every private page, Asia/Kuala_Lumpur time handling, invoice rules, no Late attendance state).
+
+- **On Windows,** many tests fail only because a temporary database file is still locked when the test deletes it (`EPERM` from `fs.rmSync`). Load a small script with `node --require` that ignores that one error for `tuition-*` temp folders, then read the real results. CI and Linux are not affected.
 
 ## 7. History of the agent sessions
 

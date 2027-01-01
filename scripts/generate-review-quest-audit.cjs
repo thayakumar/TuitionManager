@@ -406,7 +406,7 @@ function lineIndex(form) {
   if (FILE_CACHE.has(form)) return FILE_CACHE.get(form);
   const idx = new Map();
   for (const file of contentFiles(form)) {
-    const rel = path.relative(root, file);
+    const rel = path.relative(root, file).split(path.sep).join("/");
     const lines = fs.readFileSync(file, "utf8").split("\n");
     const marks = [];
     lines.forEach((l, i) => {

@@ -684,20 +684,6 @@ export const checkpoints: Checkpoint[] = [
           "Merujuk Jadual 1.4 buku teks, simbol koma (`,`) memisahkan teks berjenis `string` dengan pemboleh ubah berjenis `float` dalam `print()`.",
       },
       {
-        id: "f3-1.1.1-iii-q05",
-        kind: "input",
-        skill: "recall",
-        prompt:
-          "Dalam Fasa Pengekodan, selain perisian IDLE Python, buku teks halaman 6 menamakan satu lagi perisian pengaturcaraan bagi Python iaitu `____`.",
-        accept: ["Pyscripter", "PyScripter"],
-        placeholder: "Taip nama perisian...",
-        traps: [
-          { answer: "Microsoft Access", misconception: "mc-f3-11-tertib-fasa" },
-        ],
-        explanation:
-          "Buku teks halaman 6 menyatakan contoh perisian pengaturcaraan Python seperti Pyscripter dan IDLE.",
-      },
-      {
         id: "f3-1.1.1-iii-q06",
         kind: "input",
         skill: "recall",
@@ -747,8 +733,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f3-1.1.1-iii-q09",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Merujuk laporan Fasa Pengekodan (halaman 20 buku teks), apakah corak persamaan yang dikenal pasti pada semua pemboleh ubah (`panjang`, `lebar`, `luas`, `perimeter`)?",
+        prompt: "Teliti kod di bawah. Apakah persamaan jenis data bagi keempat-empat pemboleh ubah `panjang`, `lebar`, `luas` dan `perimeter`?",
+        code: "panjang = float(input(\"Masukkan panjang: \"))\nlebar = float(input(\"Masukkan lebar: \"))\nluas = panjang * lebar\nperimeter = (panjang + lebar) * 2",
         options: [
           { id: "a", text: "Kesemua pemboleh ubah menggunakan jenis data `float`" },
           { id: "b", text: "Kesemua pemboleh ubah merupakan jenis data `boolean`", misconception: "mc-f3-11-ralat-python" },
@@ -756,8 +742,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Kesemua pemboleh ubah adalah pemalar yang tidak berubah", misconception: "mc-f3-11-ralat-python" },
         ],
         answer: "a",
-        explanation:
-          "Corak yang dicamkan pada fasa pengekodan ialah penggunaan jenis data `float` (nilai numerik berperpuluhan) merentasi pemboleh ubah ukuran dan hasil kiraan.",
+        explanation: "`panjang` dan `lebar` ditukar kepada `float` semasa input. Hasil darab dan hasil tambah nilai `float` juga ialah `float`, jadi `luas` dan `perimeter` turut berjenis `float`.",
       },
       {
         id: "f3-1.1.1-iii-q10",
@@ -1734,27 +1719,10 @@ export const checkpoints: Checkpoint[] = [
           "Pelaporan bermaksud melaporkan penggunaan teknik pemikiran komputasional secara terurus dan terancang mengikut format tertentu, supaya jelas bagaimana setiap teknik diaplikasikan pada setiap fasa.",
       },
       {
-        id: "f3-1.1.2-q07",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Merujuk Contoh Pelaporan halaman 19–22 buku teks, teknik pemikiran komputasional manakah yang TIDAK disenaraikan dalam Fasa 3 (Pengekodan)?",
-        options: [
-          { id: "a", text: "Teknik pengitlakan" },
-          { id: "b", text: "Teknik leraian", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c", text: "Teknik pengecaman corak", misconception: "mc-f3-11-teknik-pk" },
-          { id: "d", text: "Teknik peniskalaan", misconception: "mc-f3-11-teknik-pk" },
-        ],
-        answer: "a",
-        explanation:
-          "Merujuk halaman 20 dan Rumusan Grafik halaman 26, Fasa Pengekodan menggunakan teknik leraian, pengecaman corak dan peniskalaan (tanpa pengitlakan).",
-      },
-      {
         id: "f3-1.1.2-q08",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Dalam pelaporan Fasa 2 (Reka Bentuk Atur Cara), apakah yang dinyatakan di bawah bahagian **Perbezaan** semasa melakukan pengecaman corak?",
+        prompt: "Satu atur cara mengira luas dan perimeter sebuah padang segi empat tepat. Dalam pelaporan Fasa 2 (Reka Bentuk Atur Cara) bagi atur cara ini, apakah yang dinyatakan di bawah bahagian **Perbezaan** semasa melakukan pengecaman corak?",
         options: [
           { id: "a", text: "Formula pengiraan luas dan perimeter yang berbeza" },
           { id: "b", text: "Nama pemboleh ubah input yang digunakan", misconception: "mc-f3-11-ipo-formula" },
@@ -1895,6 +1863,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "d",
         explanation: "Pelaporan ialah perihal melaporkan sesuatu secara terurus dan terancang berdasarkan format tertentu.",
       },
+      {
+        id: "f3-1.1.2-q17",
+        kind: "mcq",
+        skill: "apply",
+        prompt: "Kumpulan Devi menulis dalam laporan: \"Jenama kalkulator dan warna buku tidak dimasukkan kerana tidak menjejaskan kiraan.\" Teknik pemikiran komputasional manakah yang dilaporkan?",
+        options: [
+          { id: "a", text: "Teknik leraian" },
+          { id: "b", text: "Teknik pengecaman corak" },
+          { id: "c", text: "Teknik peniskalaan" },
+          { id: "d", text: "Teknik pengitlakan" },
+        ],
+        answer: "c",
+        explanation: "Peniskalaan bermaksud meninggalkan perkara yang tidak penting supaya tumpuan diberikan kepada perkara yang menjejaskan penyelesaian.",
+      },
     ],
   },
 
@@ -1994,38 +1976,6 @@ export const checkpoints: Checkpoint[] = [
         misconception: "mc-f3-11-dokumentasi",
         explanation:
           "Panduan pengguna membimbing pengguna akhir bermula daripada muat turun pemasang, pemasangan perisian, pelancaran IDLE hinggalah membuka fail baharu.",
-      },
-      {
-        id: "f3-1.1.3-q06",
-        kind: "mcq",
-        skill: "analyse",
-        prompt:
-          "Dalam Aktiviti 1.1 (bil elektrik: 1–200 kWj pada kadar RM0.218, 201 kWj ke atas pada kadar RM0.492), berapakah bayaran bagi penggunaan **250 kWj**?",
-        options: [
-          { id: "a", text: "RM 68.20" },
-          { id: "b", text: "RM 123.00", misconception: "mc-f3-11-ipo-formula" },
-          { id: "c", text: "RM 54.50", misconception: "mc-f3-11-ipo-formula" },
-          { id: "d", text: "RM 88.75", misconception: "mc-f3-11-ipo-formula" },
-        ],
-        answer: "a",
-        explanation:
-          "200 kWj pertama: `200 × 0.218 = RM43.60`. Baki 50 kWj: `50 × 0.492 = RM24.60`. Jumlah = `43.60 + 24.60 = RM68.20`.",
-      },
-      {
-        id: "f3-1.1.3-q07",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Merujuk Praktis Komputer 1.1 (halaman 24 buku teks), apakah **tiga laporan bertulis** yang perlu dicetak oleh kumpulan selepas membina atur cara projek mini?",
-        options: [
-          { id: "a", text: "Dokumen Pustaka, Panduan Pengguna dan Pelaporan" },
-          { id: "b", text: "Resit jualan, sijil penyertaan dan jadual waktu kelas", misconception: "mc-f3-11-dokumentasi" },
-          { id: "c", text: "Hanya cetakan mesej ralat `SyntaxError` sahaja", misconception: "mc-f3-11-ralat-python" },
-          { id: "d", text: "Kertas soalan peperiksaan dan skema pemarkahan", misconception: "mc-f3-11-dokumentasi" },
-        ],
-        answer: "a",
-        explanation:
-          "Setiap kumpulan menghasilkan Dokumen Pustaka, Panduan Pengguna serta Pelaporan penggunaan teknik pemikiran komputasional dalam pembangunan atur cara.",
       },
       {
         id: "f3-1.1.3-q08",
@@ -2159,6 +2109,34 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation: "Panduan pengguna menerangkan pemasangan dan cara menggunakan atur cara kepada pengguna akhir.",
+      },
+      {
+        id: "f3-1.1.3-q17",
+        kind: "mcq",
+        skill: "analyse",
+        prompt: "Sebuah projek mini mengira bayaran parkir: RM2 bagi jam pertama dan RM1 bagi setiap jam berikutnya. Semasa fasa analisis masalah, apakah **input** yang perlu dikenal pasti?",
+        options: [
+          { id: "a", text: "Jumlah bayaran parkir" },
+          { id: "b", text: "Cara mendarab dan menambah" },
+          { id: "c", text: "Bilangan jam parkir" },
+          { id: "d", text: "Dokumen panduan pengguna" },
+        ],
+        answer: "c",
+        explanation: "Kadar bayaran sudah ditetapkan, jadi pengguna hanya perlu memberikan bilangan jam. Jumlah bayaran ialah output, manakala pendaraban dan penambahan ialah proses.",
+      },
+      {
+        id: "f3-1.1.3-q18",
+        kind: "mcq",
+        skill: "trace",
+        prompt: "Kumpulan Sara menguji atur cara bayaran parkir mereka. Kadarnya RM2 bagi jam pertama dan RM1 bagi setiap jam berikutnya. Jika data ujian ialah 5 jam, apakah output yang sepatutnya dipaparkan?",
+        options: [
+          { id: "a", text: "RM6" },
+          { id: "b", text: "RM5" },
+          { id: "c", text: "RM7" },
+          { id: "d", text: "RM10" },
+        ],
+        answer: "a",
+        explanation: "Jam pertama RM2. Empat jam berikutnya 4 × RM1 = RM4. Jumlahnya RM2 + RM4 = RM6.",
       },
     ],
   },
@@ -2353,22 +2331,6 @@ export const checkpoints: Checkpoint[] = [
           "Pelaporan sistematik memperlihatkan dengan jelas bagaimana leraian, pengecaman corak, peniskalaan dan pengitlakan menyumbang kepada penyelesaian masalah.",
       },
       {
-        id: "f3-1.1-b11",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Pintu 11: Berdasarkan tarif bil elektrik Aktiviti 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), berapakah jumlah bil bagi penggunaan **150 kWj**?",
-        options: [
-          { id: "a", text: "RM 32.70" },
-          { id: "b", text: "RM 73.80", misconception: "mc-f3-11-ipo-formula" },
-          { id: "c", text: "RM 43.60", misconception: "mc-f3-11-ipo-formula" },
-          { id: "d", text: "RM 50.00", misconception: "mc-f3-11-ipo-formula" },
-        ],
-        answer: "a",
-        explanation:
-          "Oleh sebab `150 <= 200`, keseluruhan 150 kWj dikira pada kadar RM0.218: `150 × 0.218 = RM32.70`.",
-      },
-      {
         id: "f3-1.1-b12",
         kind: "bug",
         skill: "debug",
@@ -2470,6 +2432,21 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "c",
         explanation: "Panduan pengguna membantu pekerja memasang atur cara, dan dokumentasi dalaman membantu pengatur cara baharu memahami kod. Kedua-duanya disediakan dalam fasa dokumentasi.",
+      },
+      {
+        id: "f3-1.1-b19",
+        kind: "mcq",
+        skill: "trace",
+        prompt: "Pintu 11: Pengguna memasukkan `2.50` sebagai harga dan `4` sebagai bilangan. Apakah yang dipaparkan oleh atur cara ini?",
+        code: "harga = float(input(\"Harga: \"))\nbilangan = int(input(\"Bilangan: \"))\njumlah = harga * bilangan\nprint(jumlah)",
+        options: [
+          { id: "a", text: "`10`" },
+          { id: "b", text: "`2.54`" },
+          { id: "c", text: "`RM10.00`" },
+          { id: "d", text: "`10.0`" },
+        ],
+        answer: "d",
+        explanation: "`harga` ialah `float`, jadi hasil darab 2.5 × 4 juga ialah `float`. Python memaparkannya sebagai `10.0`.",
       },
     ],
   },

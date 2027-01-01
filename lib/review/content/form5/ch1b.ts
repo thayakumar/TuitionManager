@@ -1374,7 +1374,7 @@ export const checkpoints: Checkpoint[] = [
         options: [
           { id: "a", text: "`F = ((A' + B) + (A · B)')'`" },
           { id: "b", text: "`F = (A' · B) + (A · B)`", misconception: "mc-f5-1b-and-vs-or-boolean" },
-          { id: "c", text: "`F = (A + B)' · (A + B)`", misconception: "mc-f5-1b-nand-nor-invert" },
+          { id: "c", text: "`F = (A' + B) · (A · B)'`", misconception: "mc-f5-1b-nand-nor-invert" },
           { id: "d", text: "`F = A' + B + (A · B)'` (tanpa bar pada Get 4)", misconception: "mc-f5-1b-nand-nor-invert" },
         ],
         answer: "a",

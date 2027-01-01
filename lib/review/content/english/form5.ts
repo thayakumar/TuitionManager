@@ -4367,7 +4367,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f5-3.2.10-q06": {
     prompt: "This `ProsesKemaskini.php` script is stopped by the fatal error `Call to undefined function`. Press the line that causes the error.",
-    explanation: "Line 7 spells it with the digit `1` (`mysq1i_close`) and not the lowercase letter `l`! The correct spelling of the PHP function is `mysqli_close($con);`. The textbook has the same printing mistake on page 263.",
+    explanation: "Line 7 calls `mysqli_closes()`, a function that does not exist in PHP. The correct function name is `mysqli_close($con);`.",
   },
   "f5-3.2.10-q07": {
     prompt: "The student record is not updated by `ProsesKemaskini.php` and `mysqli_query()` returns `false`. Press the wrong line.",
@@ -4544,7 +4544,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The Z-shaped pattern suits simple visual pages (top left -> top right -> bottom left -> bottom right), while the F-shaped pattern is common on text-heavy pages where users scan the headings and the left column.",
   },
   "f5-3.3.1-q06": {
-    prompt: "Based on the discussion of LCD screen resolution in the textbook (pp. 276–277), what is the relationship between the screen resolution value (such as `1440 × 900` compared with `1680 × 1050`) and the display of a web page?",
+    prompt: "What is the relationship between the screen resolution value (such as `1440 × 900` compared with `1680 × 1050`) and the display of a web page?",
     options: { a: "The higher the screen resolution, the more pixels are displayed, so images and content space are more detailed.", b: "The higher the screen resolution, the fewer the pixels in the display, causing elements to look blurry.", c: "Screen resolution only depends on Internet access speed and is not related to the number of pixels.", d: "All web browsers automatically change the monitor resolution to `800 × 600` pixels." },
     explanation: "Screen resolution refers to the number of horizontal × vertical pixels (for example a 19\" monitor `1440×900` and a 22\" one `1680×1050`); the higher the resolution, the more pixels and visual space can be displayed.",
   },
@@ -4732,7 +4732,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The link element `<a>` uses the attribute `href` (*hypertext reference*) to set the destination URL or target HTML file.",
   },
   "f5-3.3.3-q05": {
-    prompt: "Based on the inline frame example in the textbook, complete the name of the HTML tag that displays the document `pertama.html` inside a frame on the current page.",
+    prompt: "Complete the name of the HTML tag that displays the document `pertama.html` inside a frame on the current page. Only the opening tag is shown.",
     explanation: "The element `<iframe src=\"pertama.html\"></iframe>` (*inline frame*) embeds and displays another HTML document inside a frame area of the current web page.",
   },
   "f5-3.3.3-q06": {
@@ -4900,7 +4900,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The current value in an `<input>` form field is accessed through the `.value` property, for example `document.getElementById(\"n1\").value`.",
   },
   "f5-3.3.5-q03": {
-    prompt: "Complete the value of the `type` attribute in the `<input>` element so that the user **can only choose one** study mode in the same `name=\"mod\"` group.",
+    prompt: "A form has two choice buttons with the same `name=\"mod\"`: Sepenuh Masa (full time) and Separuh Masa (part time). Complete the value of the `type` attribute so that the user **can only choose one** study mode.",
     explanation: "`<input type=\"radio\">` buttons that share the same `name` attribute form one exclusive choice group in which only one choice can be marked at a time.",
   },
   "f5-3.3.5-q04": {

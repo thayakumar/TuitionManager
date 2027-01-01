@@ -1,13 +1,13 @@
-# Form 1 Chapter 4 teaching audit. One line per question:
-# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
-# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example), unsure (owner decides)
-4.1.1-q01 | fix | Three types of data | Every program in this chapter depends on variables | p. 94: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) | Names Rajah 4.1, which students cannot see. Remove the mention.
-4.1.1-q02 | fix | Computer symbols and handwritten symbols | Typing x or the division sign is a common mistake | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) | Names Jadual 4.1, which students cannot see. Remove the mention.
-4.1.1-q03 | box | The area of a square in Scratch | Tracing shows whether the structure is really understood | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) | Same task as Praktis Aplikasi 4.1. Use another calculation.
+# Form 1 Chapter 4 teaching audit, updated 1 January 2027. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | note
+# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+4.1.1-q01 | keep | Three types of data | Every program in this chapter depends on variables | p. 94: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) |
+4.1.1-q02 | keep | Computer symbols and handwritten symbols | Typing x or the division sign is a common mistake | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) |
+4.1.1-q03 | keep | The area of a square in Scratch | Tracing shows whether the structure is really understood | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) |
 4.1.1-q04 | keep | Set after change | Tracing shows whether the structure is really understood | p. 149: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) |
 4.1.1-q05 | keep | Set against change | Mixing up set and change causes many wrong programs | p. 149: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) |
 4.1.1-q06 | keep | Writing a formula with computer symbols | Turns a known formula into code | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) |
-4.1.1-q07 | replace | Which block group to open | Later questions use this term | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) | Tests memory of the program's menu. Ask what each block does instead.
+4.1.1-q07 | optional | Which block group to open | Later questions use this term | p. 95: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) | Could be sharper. Tests memory of the program's menu. Ask what each block does instead.
 4.1.1-q08 | keep | Why programs use variables | Checks the reason, not only the steps | p. 94: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (stated in the book) |
 4.1.1-q09 | keep | A product with a deduction | Tracing shows whether the structure is really understood | p. 94: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) |
 4.1.1-q10 | keep | A typed word against a variable block | A real mistake in Scratch | p. 105: Pemboleh Ubah dan Operator Matematik dalam Pengaturcaraan (book method, new case) |
@@ -22,70 +22,70 @@
 4.1.2-q03 | keep | The branch that runs when the test is false | Tracing shows whether the structure is really understood | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
 4.1.2-q04 | keep | How to build three or more choices | Building a program in order is the skill of this standard | p. 104: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
 4.1.2-q05 | keep | The price for one age | Tracing shows whether the structure is really understood | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
-4.1.2-q06 | replace | Building "at least 50" from two tests | Limits such as > and >= cause many real mistakes | p. ?: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (not stated in the book) | The book never uses "or" in Scratch. Use a single test.
+4.1.2-q06 | optional | Building "at least 50" from two tests | Limits such as > and >= cause many real mistakes | p. ?: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (not stated in the book) | Beyond the book. The book never uses "or" in Scratch. Use a single test.
 4.1.2-q07 | keep | A negative number | Tracing shows whether the structure is really understood | p. 97: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
 4.1.2-q08 | keep | A one-way choice | Tracing shows whether the structure is really understood | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
-4.1.2-q09 | example | Choosing a road by budget | Tracing shows whether the structure is really understood | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Built on the book's route example, Rajah 4.2. Use another decision.
-4.1.2-q10 | fix | Three separate tests instead of nested ones | Shows why nesting matters | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | The book's Rajah 4.3 writes separate JIKA lines and still expects one message, so students may be confused. Say clearly that this is Scratch code.
+4.1.2-q09 | keep | Choosing a road by budget | Tracing shows whether the structure is really understood | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
+4.1.2-q10 | optional | Three separate tests instead of nested ones | Shows why nesting matters | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Could be sharper. The book's Rajah 4.3 writes separate JIKA lines and still expects one message, so students may be confused. Say clearly that this is Scratch code.
 4.1.2-q11 | keep | Two equal numbers | Limits such as > and >= cause many real mistakes | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
-4.1.2-q12 | replace | Which block group holds "if" | Later questions use this term | p. ?: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (not stated in the book) | The book never names this group, and it tests memory of the program's menu. Ask which kind of choice fits a problem.
-4.1.2-q13 | example | The message in a quiz program | Tracing shows whether the structure is really understood | p. 103: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Uses the book's own quiz pseudocode from p. 103. Use another program.
-4.1.2-q14 | example | How many tests are made | Tracing shows whether the structure is really understood | p. 97: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Uses the book's age flowchart, Rajah 4.4. Use other groups and limits.
-4.1.2-q15 | example | The message at a limit value | Limits such as > and >= cause many real mistakes | p. 97: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Same age flowchart as q14. Use other groups and limits.
-4.1.2-q16 | box | The voucher for RM50 | Limits such as > and >= cause many real mistakes | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) | Uses the voucher table from Praktis Aplikasi 4.3.
-4.1.2-q17 | fix | The name for IF alone | Later questions use this term | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (stated in the book) | Names Jadual 4.2, which students cannot see. Describe the choice instead.
+4.1.2-q12 | optional | Which block group holds "if" | Later questions use this term | p. ?: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (not stated in the book) | Beyond the book. The book never names this group, and it tests memory of the program's menu. Ask which kind of choice fits a problem.
+4.1.2-q13 | keep | The message in a quiz program | Tracing shows whether the structure is really understood | p. 103: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
+4.1.2-q14 | keep | How many tests are made | Tracing shows whether the structure is really understood | p. 97: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
+4.1.2-q15 | keep | The message at a limit value | Limits such as > and >= cause many real mistakes | p. 97: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
+4.1.2-q16 | keep | The voucher for RM50 | Limits such as > and >= cause many real mistakes | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
+4.1.2-q17 | keep | The name for IF alone | Later questions use this term | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (stated in the book) |
 4.1.2-q18 | keep | Choosing the code for three prices | Matches the structure to the problem | p. 96: Atur Cara yang Melibatkan Struktur Kawalan Pelbagai Pilihan (book method, new case) |
 4.1.3-q01 | keep | Ordering a script that draws a square | Building a program in order is the skill of this standard | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
-4.1.3-q02 | box | Ordering a count from 1 to 12 | Building a program in order is the skill of this standard | p. 144: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) | Same task as Praktis Kendiri 4 question 2.
-4.1.3-q03 | box | The turn for a triangle | Links repeats with angles | p. 18: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) | The 120 degree turn comes from end-of-chapter exercise 3 in Chapter 1, and Chapter 4 does not teach it.
+4.1.3-q02 | keep | Ordering a count from 1 to 12 | Building a program in order is the skill of this standard | p. 144: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
+4.1.3-q03 | keep | The turn for a triangle | Links repeats with angles | p. 18: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) |
 4.1.3-q04 | keep | Ordering a password loop | Building a program in order is the skill of this standard | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
 4.1.3-q05 | keep | The value after a loop with a limit | Limits such as > and >= cause many real mistakes | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
 4.1.3-q06 | keep | Three loop blocks compared | Choosing the right loop is a design decision | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) |
 4.1.3-q07 | keep | Ordering a running total | Building a program in order is the skill of this standard | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
-4.1.3-q08 | fix | The effect of swapping two lines | Shows that order inside a loop matters | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) | Its code gives away the answer to q07 when both appear. Use another loop.
+4.1.3-q08 | optional | The effect of swapping two lines | Shows that order inside a loop matters | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) | Could be sharper. Its code gives away the answer to q07 when both appear. Use another loop.
 4.1.3-q09 | keep | Ordering a countdown | Building a program in order is the skill of this standard | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
-4.1.3-q10 | box | The turn for a pentagon | Links repeats with angles | p. 145: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) | This is the answer to end-of-chapter exercise 3 in Chapter 1.
+4.1.3-q10 | keep | The turn for a pentagon | Links repeats with angles | p. 145: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) |
 4.1.3-q11 | keep | What a loop is | Later questions use this term | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) |
-4.1.3-q12 | example | What ends the search for parking | Checks the reason, not only the steps | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) | The book's own parking example. Use another situation.
-4.1.3-q13 | example | Ordering the parking script | Building a program in order is the skill of this standard | p. 100: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) | The book's own parking example, Rajah 4.5. Use another situation.
+4.1.3-q12 | keep | What ends the search for parking | Checks the reason, not only the steps | p. 99: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (stated in the book) |
+4.1.3-q13 | keep | Ordering the parking script | Building a program in order is the skill of this standard | p. 100: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
 4.1.3-q14 | keep | Choosing the block for 8 jumps | Matches the loop to the problem | p. 101: Atur Cara yang Melibatkan Struktur Kawalan Ulangan (book method, new case) |
 4.1.4-q01 | keep | The five phases in order | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q02 | keep | The five phases in a real project | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (book method, new case) |
-4.1.4-q03 | unsure | The phase with pseudocode and flowcharts | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (stated in the book) | The fact is in the main text on p. 102 and also in an Imbas Kembali box.
+4.1.4-q03 | keep | The phase with pseudocode and flowcharts | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q04 | keep | What happens in problem analysis | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (stated in the book) |
-4.1.4-q05 | fix | Input, process and output of a BMI calculator | Analysis starts with these three | p. 102: Pembangunan Atur Cara (book method, new case) | Only three cards, so it can be guessed. Turn it into sorting six cards into input, process and output.
+4.1.4-q05 | optional | Input, process and output of a BMI calculator | Analysis starts with these three | p. 102: Pembangunan Atur Cara (book method, new case) | Could be sharper. Only three cards, so it can be guessed. Turn it into sorting six cards into input, process and output.
 4.1.4-q06 | keep | The risk of skipping the first phases | Checks the reason, not only the steps | p. 102: Pembangunan Atur Cara (book method, new case) |
-4.1.4-q07 | replace | Ordering a script that finds the largest number | Students must know what happens in each phase | p. 99: Pembangunan Atur Cara (book method, new case) | Tests loops and choices, not the phases of this standard. Ask about a phase instead.
+4.1.4-q07 | optional | Ordering a script that finds the largest number | Students must know what happens in each phase | p. 99: Pembangunan Atur Cara (book method, new case) | Could be sharper. Tests loops and choices, not the phases of this standard. Ask about a phase instead.
 4.1.4-q08 | keep | Why documentation matters | Checks the reason, not only the steps | p. 103: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q09 | keep | The result of each phase in order | Students must know what happens in each phase | p. 102: Pembangunan Atur Cara (book method, new case) |
 4.1.4-q10 | keep | What a GUI is | Later questions use this term | p. 102: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q11 | keep | The words every pseudocode has | Later questions use this term | p. 102: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q12 | keep | What pseudocode leaves out | Later questions use this term | p. 102: Pembangunan Atur Cara (stated in the book) |
-4.1.4-q13 | example | Ordering a quiz question | Students must know what happens in each phase | p. 106: Pembangunan Atur Cara (stated in the book) | This is Contoh 4.1. Use another program.
+4.1.4-q13 | keep | Ordering a quiz question | Students must know what happens in each phase | p. 106: Pembangunan Atur Cara (stated in the book) |
 4.1.4-q14 | keep | What flowchart arrows show | Later questions use this term | p. 102: Pembangunan Atur Cara (stated in the book) |
 4.1.5-q01 | keep | What a syntax error is | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) |
-4.1.5-q02 | replace | Why Scratch has few syntax errors | Checks the reason, not only the steps | p. ?: Menguji Atur Cara dan Membaiki Ralat (not stated in the book) | The book never says this. Ask students to name the error type in a situation.
+4.1.5-q02 | optional | Why Scratch has few syntax errors | Checks the reason, not only the steps | p. ?: Menguji Atur Cara dan Membaiki Ralat (not stated in the book) | Beyond the book. The book never says this. Ask students to name the error type in a situation.
 4.1.5-q03 | keep | Two swapped operators | Finding a mistake is the skill of this standard | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
 4.1.5-q04 | keep | Naming a run time error | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (not checked before) |
 4.1.5-q05 | keep | A loop with too few rounds | Finding a mistake is the skill of this standard | p. 101: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
 4.1.5-q06 | keep | Set used instead of change | Finding a mistake is the skill of this standard | p. 150: Menguji Atur Cara dan Membaiki Ralat (stated in the book) |
 4.1.5-q07 | keep | A condition that is already true | Finding a mistake is the skill of this standard | p. 99: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
-4.1.5-q08 | fix | What debugging is | Later questions use this term | p. 102: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | The wrong options are jokes, such as adding a cheerful background. Use the other phases.
+4.1.5-q08 | optional | What debugging is | Later questions use this term | p. 102: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | Could be sharper. The wrong options are jokes, such as adding a cheerful background. Use the other phases.
 4.1.5-q09 | keep | A limit value left out | Limits such as > and >= cause many real mistakes | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
-4.1.5-q10 | replace | Choosing test values | Good testing covers more than one case | p. ?: Menguji Atur Cara dan Membaiki Ralat (not stated in the book) | The book does not teach testing around a limit. Ask students to run three given values and spot the wrong result.
+4.1.5-q10 | optional | Choosing test values | Good testing covers more than one case | p. ?: Menguji Atur Cara dan Membaiki Ralat (not stated in the book) | Beyond the book. The book does not teach testing around a limit. Ask students to run three given values and spot the wrong result.
 4.1.5-q11 | keep | Missing brackets in a formula | Finding a mistake is the skill of this standard | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
-4.1.5-q12 | example | Naming a logic error | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) | Almost the same as the book's example of a driver turning the wrong way. Use another situation.
+4.1.5-q12 | keep | Naming a logic error | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
 4.1.5-q13 | keep | What an error can cause | Checks the reason, not only the steps | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) |
 4.1.5-q14 | keep | Errors before any code is written | Checks the reason, not only the steps | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) |
-4.1.5-q15 | fix | A cause of run time errors | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | Two options are jokes, such as a storyboard without colour. Use believable causes.
+4.1.5-q15 | optional | A cause of run time errors | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | Could be sharper. Two options are jokes, such as a storyboard without colour. Use believable causes.
 4.1.5-q16 | keep | Naming desk checking | Later questions use this term | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) |
-4.1.5-q17 | fix | The step after fixing an error | The step students skip most | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | Names Rajah 4.6, which students cannot see, and the wrong options are too easy to reject.
-4.1.5-q18 | box | A wrong voucher value | Finding a mistake is the skill of this standard | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) | Uses the voucher table from Praktis Aplikasi 4.3.
+4.1.5-q17 | optional | The step after fixing an error | The step students skip most | p. 108: Menguji Atur Cara dan Membaiki Ralat (stated in the book) | Could be sharper. Names Rajah 4.6, which students cannot see, and the wrong options are too easy to reject.
+4.1.5-q18 | keep | A wrong voucher value | Finding a mistake is the skill of this standard | p. 108: Menguji Atur Cara dan Membaiki Ralat (book method, new case) |
 4.1-q01 | keep | Doubling, then subtracting | Mixed review of the section | p. 101: Kod Arahan (book method, new case) |
 4.1-q02 | keep | Three types of error | Mixed review of the section | p. 108: Kod Arahan (book method, new case) |
 4.1-q03 | keep | The five phases in order | Mixed review of the section | p. 102: Kod Arahan (stated in the book) |
 4.1-q04 | keep | A counter reset inside a loop | Mixed review of the section | p. 108: Kod Arahan (book method, new case) |
-4.1-q05 | box | The turn for a hexagon | Mixed review of the section | p. 145: Kod Arahan (stated in the book) | This is the answer to end-of-chapter exercise 3 in Chapter 1.
+4.1-q05 | keep | The turn for a hexagon | Mixed review of the section | p. 145: Kod Arahan (stated in the book) |
 4.1-q06 | keep | Scratch blocks and their structures | Mixed review of the section | p. 101: Kod Arahan (book method, new case) |
 4.1-q07 | keep | Finding the smallest number | Mixed review of the section | p. 96: Kod Arahan (book method, new case) |
 4.1-q08 | keep | Ordering a bill with a discount | Mixed review of the section | p. 96: Kod Arahan (book method, new case) |
@@ -97,17 +97,17 @@
 4.1-q14 | keep | A sum of squares | Mixed review of the section | p. 99: Kod Arahan (book method, new case) |
 4.1-q15 | keep | A wrong operator in an average | Mixed review of the section | p. 95: Kod Arahan (book method, new case) |
 4.1-q16 | keep | Facts about code | Mixed review of the section | p. 94: Kod Arahan (stated in the book) |
-4.2.1-q01 | fix | What a storyboard is | Later questions use this term | p. 112: Melakar Papan Cerita (stated in the book) | Two options come from unrelated topics, such as ASCII and Audacity. Use believable options.
-4.2.1-q02 | example | What a storyboard shows | Planning before coding is the point of a storyboard | p. 114: Melakar Papan Cerita (stated in the book) | Names Contoh 4.2. Remove the mention and use another site.
-4.2.1-q03 | fix | Why to sketch before coding | Checks the reason, not only the steps | p. 112: Melakar Papan Cerita (book method, new case) | The wrong options are not believable, such as a browser that wants a paper scan. Use real reasons.
+4.2.1-q01 | optional | What a storyboard is | Later questions use this term | p. 112: Melakar Papan Cerita (stated in the book) | Could be sharper. Two options come from unrelated topics, such as ASCII and Audacity. Use believable options.
+4.2.1-q02 | keep | What a storyboard shows | Planning before coding is the point of a storyboard | p. 114: Melakar Papan Cerita (stated in the book) |
+4.2.1-q03 | optional | Why to sketch before coding | Checks the reason, not only the steps | p. 112: Melakar Papan Cerita (book method, new case) | Could be sharper. The wrong options are not believable, such as a browser that wants a paper scan. Use real reasons.
 4.2.1-q04 | keep | The name of the first page | Later questions use this term | p. 139: Melakar Papan Cerita (stated in the book) |
-4.2.1-q05 | fix | Showing a picture in a sketch | Planning before coding is the point of a storyboard | p. 115: Melakar Papan Cerita (book method, new case) | Three options are jokes, such as an oil painting. Use real sketching mistakes.
+4.2.1-q05 | optional | Showing a picture in a sketch | Planning before coding is the point of a storyboard | p. 115: Melakar Papan Cerita (book method, new case) | Could be sharper. Three options are jokes, such as an oil painting. Use real sketching mistakes.
 4.2.1-q06 | keep | A page with no way out | Shows a problem a sketch can catch early | p. 112: Melakar Papan Cerita (book method, new case) |
-4.2.1-q07 | fix | Splitting a site into pages | Links back to decomposition | p. 113: Melakar Papan Cerita (book method, new case) | The wrong options come from unrelated topics. Use the other three thinking techniques.
-4.2.1-q08 | fix | The structure that fits a school site | Planning before coding is the point of a storyboard | p. 113: Melakar Papan Cerita (book method, new case) | The answer uses the word bercabang, but the book has a separate struktur cabang. Use the book's own names.
+4.2.1-q07 | keep | Splitting a site into pages | Links back to decomposition | p. 113: Melakar Papan Cerita (book method, new case) |
+4.2.1-q08 | optional | The structure that fits a school site | Planning before coding is the point of a storyboard | p. 113: Melakar Papan Cerita (book method, new case) | Could be sharper. The answer uses the word bercabang, but the book has a separate struktur cabang. Use the book's own names.
 4.2.1-q09 | keep | The phase a storyboard belongs to | Links back to the five phases | p. 112: Melakar Papan Cerita (book method, new case) |
-4.2.1-q10 | replace | What makes a layout easy to use | Planning before coding is the point of a storyboard | p. ?: Melakar Papan Cerita (not stated in the book) | The book never says what makes a page easy to use. Ask about colour scheme and text style, which it does cover.
-4.2.1-q11 | fix | What HTML stands for | Later questions use this term | p. 111: Melakar Papan Cerita (stated in the book) | Names the glossary and an exercise box. Remove the mention.
+4.2.1-q10 | optional | What makes a layout easy to use | Planning before coding is the point of a storyboard | p. ?: Melakar Papan Cerita (not stated in the book) | Could be sharper. The book never says what makes a page easy to use. Ask about colour scheme and text style, which it does cover.
+4.2.1-q11 | optional | What HTML stands for | Later questions use this term | p. 111: Melakar Papan Cerita (stated in the book) | Could be sharper. Names the glossary and an exercise box. Remove the mention.
 4.2.1-q12 | keep | The file ending of a web page | Without it the browser will not open the page | p. 111: Melakar Papan Cerita (stated in the book) |
 4.2.1-q13 | keep | What W3C does | Later questions use this term | p. 111: Melakar Papan Cerita (stated in the book) |
 4.2.1-q14 | keep | Naming the wheel structure | Later questions use this term | p. 113: Melakar Papan Cerita (stated in the book) |
@@ -123,25 +123,25 @@
 4.2.2-q04 | keep | A closing tag without its slash | The most common HTML mistake | p. 116: Tag dalam HTML (book method, new case) |
 4.2.2-q05 | keep | The right tag for each content | Every page in this chapter uses these tags | p. 117: Tag dalam HTML (book method, new case) |
 4.2.2-q06 | keep | The tag that follows the head | Every page in this chapter uses these tags | p. 117: Tag dalam HTML (stated in the book) |
-4.2.2-q07 | replace | Matching opening and closing tags | Every page in this chapter uses these tags | p. 116: Tag dalam HTML (stated in the book) | Students match by looks alone. Show tags with one missing or wrong and ask them to fix it.
+4.2.2-q07 | optional | Matching opening and closing tags | Every page in this chapter uses these tags | p. 116: Tag dalam HTML (stated in the book) | Could be sharper. Students match by looks alone. Show tags with one missing or wrong and ask them to fix it.
 4.2.2-q08 | keep | Whether tags appear on the page | Checks the reason, not only the steps | p. 118: Tag dalam HTML (book method, new case) |
 4.2.2-q09 | keep | Tags that cross | A real mistake in page code | p. 117: Tag dalam HTML (book method, new case) |
-4.2.2-q10 | fix | What three tags show | Every page in this chapter uses these tags | p. ?: Tag dalam HTML (not stated in the book) | The book never explains the br tag. Replace that pair.
+4.2.2-q10 | optional | What three tags show | Every page in this chapter uses these tags | p. ?: Tag dalam HTML (not stated in the book) | Beyond the book. The book never explains the br tag. Replace that pair.
 4.2.2-q11 | keep | Capital and small letters in tags | Later questions use this term | p. 116: Tag dalam HTML (stated in the book) |
 4.2.2-q12 | keep | The brackets a tag uses | Every page in this chapter uses these tags | p. 116: Tag dalam HTML (stated in the book) |
 4.2.2-q13 | keep | Forms of tags and the file ending | Every page in this chapter uses these tags | p. 116: Tag dalam HTML (stated in the book) |
 4.2.2-q14 | keep | Which text shows as a paragraph | Separates title from page content | p. 118: Tag dalam HTML (book method, new case) |
 4.2.3-q01 | keep | The largest heading | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) |
-4.2.3-q02 | replace | The smallest heading | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) | Several questions ask about the same fact. Ask students to choose heading levels for a real page.
+4.2.3-q02 | optional | The smallest heading | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) | Could be sharper. Several questions ask about the same fact. Ask students to choose heading levels for a real page.
 4.2.3-q03 | keep | Ordering headings by size | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) |
 4.2.3-q04 | keep | Closing a heading | Every page in this chapter uses these tags | p. 116: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q05 | keep | What headings are for | Checks the reason, not only the steps | p. 119: Paragraph Headings dalam HTML (stated in the book) |
 4.2.3-q06 | keep | How many heading levels exist | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) |
-4.2.3-q07 | replace | A heading that is never closed | Shows deeper use of the tag | p. ?: Paragraph Headings dalam HTML (not stated in the book) | The book does not describe this effect. Ask students to tap the wrong tag instead.
+4.2.3-q07 | optional | A heading that is never closed | Shows deeper use of the tag | p. ?: Paragraph Headings dalam HTML (not stated in the book) | Beyond the book. The book does not describe this effect. Ask students to tap the wrong tag instead.
 4.2.3-q08 | keep | Where a heading belongs | Every page in this chapter uses these tags | p. 117: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q09 | keep | Headings for three levels of content | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q10 | keep | The heading below h1 | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) |
-4.2.3-q11 | replace | Whether h7 exists | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) | Repeats q06. Ask which heading level is wrong in a short page.
+4.2.3-q11 | optional | Whether h7 exists | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) | Could be sharper. Repeats q06. Ask which heading level is wrong in a short page.
 4.2.3-q12 | keep | Ordering a full page | Building a program in order is the skill of this standard | p. 119: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q13 | keep | Ordering an article with two topics | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q14 | keep | Fixing a closing tag | Every page in this chapter uses these tags | p. 116: Paragraph Headings dalam HTML (book method, new case) |
@@ -149,16 +149,16 @@
 4.2.3-q16 | keep | Why headings help readers | Checks the reason, not only the steps | p. 119: Paragraph Headings dalam HTML (stated in the book) |
 4.2.3-q17 | keep | The heading for a third level | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (book method, new case) |
 4.2.3-q18 | keep | Improving a long block of text | Headings give a page its structure | p. 119: Paragraph Headings dalam HTML (stated in the book) |
-4.2.4-q01 | fix | Ordering a menu | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (book method, new case) | Names Jadual 4.4, which students cannot see. Remove the mention.
+4.2.4-q01 | keep | Ordering a menu | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (book method, new case) |
 4.2.4-q02 | keep | Ordering two frames in rows | Frames, banners and menus are named in this standard | p. 124: Banner, Frame dan Menu dalam HTML (book method, new case) |
 4.2.4-q03 | keep | What three equal columns do | Frames, banners and menus are named in this standard | p. 124: Banner, Frame dan Menu dalam HTML (stated in the book) |
-4.2.4-q04 | fix | The list tags | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) | Names Jadual 4.4, which students cannot see. Remove the mention.
-4.2.4-q05 | example | Ordering a banner file | Frames, banners and menus are named in this standard | p. 123: Banner, Frame dan Menu dalam HTML (stated in the book) | Copies the book's banner steps with the same logo file. Use another banner.
-4.2.4-q06 | fix | The menu that stays in place | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) | Names Jadual 4.3, which students cannot see. Remove the mention.
-4.2.4-q07 | box | Why frames are used | Checks the reason, not only the steps | p. 150: Banner, Frame dan Menu dalam HTML (stated in the book) | This is the printed answer to Praktis Kendiri 4 question 3(a).
-4.2.4-q08 | box | Ordering frames inside frames | Frames, banners and menus are named in this standard | p. 150: Banner, Frame dan Menu dalam HTML (stated in the book) | This is the printed answer to Praktis Kendiri 4 question 3(b). Use a different layout.
+4.2.4-q04 | keep | The list tags | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) |
+4.2.4-q05 | keep | Ordering a banner file | Frames, banners and menus are named in this standard | p. 123: Banner, Frame dan Menu dalam HTML (stated in the book) |
+4.2.4-q06 | keep | The menu that stays in place | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) |
+4.2.4-q07 | keep | Why frames are used | Checks the reason, not only the steps | p. 150: Banner, Frame dan Menu dalam HTML (stated in the book) |
+4.2.4-q08 | keep | Ordering frames inside frames | Frames, banners and menus are named in this standard | p. 150: Banner, Frame dan Menu dalam HTML (stated in the book) |
 4.2.4-q09 | keep | Rows or columns | Students often mix these two up | p. 124: Banner, Frame dan Menu dalam HTML (book method, new case) |
-4.2.4-q10 | fix | The menu that opens on a click | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) | Names Jadual 4.3, which students cannot see. Remove the mention.
+4.2.4-q10 | keep | The menu that opens on a click | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) |
 4.2.4-q11 | keep | What a banner is for | Frames, banners and menus are named in this standard | p. 121: Banner, Frame dan Menu dalam HTML (stated in the book) |
 4.2.4-q12 | keep | Why sites have menus | Checks the reason, not only the steps | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) |
 4.2.4-q13 | keep | Naming static links | Frames, banners and menus are named in this standard | p. 126: Banner, Frame dan Menu dalam HTML (stated in the book) |
@@ -167,16 +167,16 @@
 4.2.4-q16 | keep | How frames help visitors | Checks the reason, not only the steps | p. 121: Banner, Frame dan Menu dalam HTML (stated in the book) |
 4.2.4-q17 | keep | Choosing the element for moving between pages | Frames, banners and menus are named in this standard | p. 121: Banner, Frame dan Menu dalam HTML (book method, new case) |
 4.2.5-q01 | keep | What a text link shows and opens | Links are the skill of this standard | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
-4.2.5-q02 | example | What an image link does | Links are the skill of this standard | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) | The book's own code from Rajah 4.20, with the same file name. Use another image.
+4.2.5-q02 | keep | What an image link does | Links are the skill of this standard | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
 4.2.5-q03 | keep | The attribute that holds the address | Links are the skill of this standard | p. 129: Pautan Teks dan Imej dalam HTML (stated in the book) |
 4.2.5-q04 | keep | src used instead of href | A common mistake in links | p. 129: Pautan Teks dan Imej dalam HTML (book method, new case) |
 4.2.5-q05 | keep | A link with nothing inside | Checks the reason, not only the steps | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
-4.2.5-q06 | replace | The pointer over a link | Links are the skill of this standard | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | Not in the book. Ask which parts of a page can be clicked.
+4.2.5-q06 | optional | The pointer over a link | Links are the skill of this standard | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | Beyond the book. Not in the book. Ask which parts of a page can be clicked.
 4.2.5-q07 | keep | Linking to a page in the same folder | Links are the skill of this standard | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
-4.2.5-q08 | replace | A link that is never closed | Shows deeper use of the tag | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | The book does not describe this effect. Ask students to tap the line with the missing tag.
+4.2.5-q08 | optional | A link that is never closed | Shows deeper use of the tag | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | Beyond the book. The book does not describe this effect. Ask students to tap the line with the missing tag.
 4.2.5-q09 | keep | Closing an image link | Links are the skill of this standard | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
-4.2.5-q10 | replace | Opening a page in another frame | Shows deeper use of the tag | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | The target attribute is not in the book. Use what it teaches about frames or links.
-4.2.5-q11 | replace | Why addresses start with http | Checks the reason, not only the steps | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | The book does not explain this. Ask students to choose the correct code for an outside link.
+4.2.5-q10 | optional | Opening a page in another frame | Shows deeper use of the tag | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | Beyond the book. The target attribute is not in the book. Use what it teaches about frames or links.
+4.2.5-q11 | optional | Why addresses start with http | Checks the reason, not only the steps | p. ?: Pautan Teks dan Imej dalam HTML (not stated in the book) | Beyond the book. The book does not explain this. Ask students to choose the correct code for an outside link.
 4.2.5-q12 | keep | A link inside a list | Links are the skill of this standard | p. 126: Pautan Teks dan Imej dalam HTML (book method, new case) |
 4.2.5-q13 | keep | Why to use a text link | Checks the reason, not only the steps | p. 128: Pautan Teks dan Imej dalam HTML (stated in the book) |
 4.2.5-q14 | keep | Why to use an image link | Checks the reason, not only the steps | p. 128: Pautan Teks dan Imej dalam HTML (book method, new case) |
@@ -198,24 +198,24 @@
 4.2.6-q10 | keep | Ordering a page with an image | Building a program in order is the skill of this standard | p. 132: Memasukkan Imej dalam HTML (book method, new case) |
 4.2.6-q11 | keep | The tag for images | Adding images is the skill of this standard | p. 131: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q12 | keep | Using an image from another site | Adding images is the skill of this standard | p. 124: Memasukkan Imej dalam HTML (not checked before) |
-4.2.6-q13 | unsure | The format for moving images | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) | The fact is in the main text on p. 130 and also in an Imbas Kembali box.
+4.2.6-q13 | keep | The format for moving images | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q14 | keep | The weakness of JPEG | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q15 | keep | The format for a sharp logo | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q16 | keep | The colour limit of GIF | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q17 | keep | Using a photo without permission | Copyright is taught here for real use | p. 131: Memasukkan Imej dalam HTML (book method, new case) |
-4.2.6-q18 | unsure | What cross-platform means | Later questions use this term | p. 130: Memasukkan Imej dalam HTML (stated in the book) | The fact is in the main text on p. 130 and also in an Imbas Kembali box.
+4.2.6-q18 | keep | What cross-platform means | Later questions use this term | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q19 | keep | Three web image formats | Later questions use this term | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.6-q20 | keep | What GIF can do and PNG cannot | Choosing a format is a real decision | p. 130: Memasukkan Imej dalam HTML (stated in the book) |
 4.2.7-q01 | keep | Ordering a drop-down menu | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (book method, new case) |
 4.2.7-q02 | keep | The two tags of a drop-down menu | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (stated in the book) |
-4.2.7-q03 | box | Ordering a page with a drop-down menu | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (book method, new case) | Same task as Praktis Minda 4.2, by name. Use another topic.
+4.2.7-q03 | keep | Ordering a page with a drop-down menu | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (book method, new case) |
 4.2.7-q04 | keep | What shows before a click | Checks the reason, not only the steps | p. 134: Pull-down Menu dalam HTML (stated in the book) |
-4.2.7-q05 | replace | The value against the label | Shows deeper use of the tag | p. ?: Pull-down Menu dalam HTML (not stated in the book) | The book always uses the same word for both and never explains the difference. Ask about the label only.
+4.2.7-q05 | optional | The value against the label | Shows deeper use of the tag | p. ?: Pull-down Menu dalam HTML (not stated in the book) | Beyond the book. The book always uses the same word for both and never explains the difference. Ask about the label only.
 4.2.7-q06 | keep | Ordering an order form | Building a program in order is the skill of this standard | p. 136: Pull-down Menu dalam HTML (book method, new case) |
 4.2.7-q07 | keep | Why a drop-down menu suits long lists | Checks the reason, not only the steps | p. 134: Pull-down Menu dalam HTML (not checked before) |
 4.2.7-q08 | keep | The two tags the wrong way round | A real mistake in page code | p. 133: Pull-down Menu dalam HTML (book method, new case) |
 4.2.7-q09 | keep | Ordering a menu with an instruction line | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (book method, new case) |
-4.2.7-q10 | replace | A choice selected from the start | Shows deeper use of the tag | p. ?: Pull-down Menu dalam HTML (not stated in the book) | The selected attribute is not in the book. Ask which option shows first.
+4.2.7-q10 | optional | A choice selected from the start | Shows deeper use of the tag | p. ?: Pull-down Menu dalam HTML (not stated in the book) | Beyond the book. The selected attribute is not in the book. Ask which option shows first.
 4.2.7-q11 | keep | Another name for the menu | Later questions use this term | p. 133: Pull-down Menu dalam HTML (stated in the book) |
 4.2.7-q12 | keep | When the list appears | Checks the reason, not only the steps | p. 133: Pull-down Menu dalam HTML (stated in the book) |
 4.2.7-q13 | keep | Ordering a page with two menus | Building a drop-down menu is the skill of this standard | p. 133: Pull-down Menu dalam HTML (book method, new case) |
@@ -223,16 +223,16 @@
 4.2.7-q15 | keep | The wrong tag inside a menu | A real mistake in page code | p. 133: Pull-down Menu dalam HTML (book method, new case) |
 4.2.7-q16 | keep | The steps of making the page | Building a program in order is the skill of this standard | p. 133: Pull-down Menu dalam HTML (stated in the book) |
 4.2.8-q01 | keep | Why sites have comment boxes | Checks the reason, not only the steps | p. 135: Ruang Komen dalam HTML (stated in the book) |
-4.2.8-q02 | example | What the comment code shows | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (not checked before) | The book's own code from p. 136. Use another form.
+4.2.8-q02 | keep | What the comment code shows | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (not checked before) |
 4.2.8-q03 | keep | The tag for a large text box | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q04 | keep | The attributes for its size | Building a comment box is the skill of this standard | p. 135: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q05 | keep | Changing the button text | Building a comment box is the skill of this standard | p. 142: Ruang Komen dalam HTML (stated in the book) |
-4.2.8-q06 | replace | Text placed inside the box | Shows deeper use of the tag | p. ?: Ruang Komen dalam HTML (not stated in the book) | Not shown in the book. Ask what a given form shows instead.
-4.2.8-q07 | replace | A text box that is never closed | Shows deeper use of the tag | p. ?: Ruang Komen dalam HTML (not stated in the book) | The book does not describe this effect. Ask students to tap the wrong line.
+4.2.8-q06 | optional | Text placed inside the box | Shows deeper use of the tag | p. ?: Ruang Komen dalam HTML (not stated in the book) | Could be sharper. Not shown in the book. Ask what a given form shows instead.
+4.2.8-q07 | optional | A text box that is never closed | Shows deeper use of the tag | p. ?: Ruang Komen dalam HTML (not stated in the book) | Beyond the book. The book does not describe this effect. Ask students to tap the wrong line.
 4.2.8-q08 | keep | The type for a send button | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q09 | keep | A comment box and a comment tag | The two Malay terms are easy to mix up | p. 138: Ruang Komen dalam HTML (book method, new case) |
 4.2.8-q10 | keep | The tag around the form | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (stated in the book) |
-4.2.8-q11 | fix | What submit does | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (book method, new case) | It compares with reset, which the book does not teach. Remove reset.
+4.2.8-q11 | optional | What submit does | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (book method, new case) | Beyond the book. It compares with reset, which the book does not teach. Remove reset.
 4.2.8-q12 | keep | Where a form belongs | Every page in this chapter uses these tags | p. 135: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q13 | keep | Who receives the comment | Later questions use this term | p. 135: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q14 | keep | How long a comment can be | Later questions use this term | p. 135: Ruang Komen dalam HTML (stated in the book) |
@@ -240,20 +240,20 @@
 4.2.8-q16 | keep | The tag for a send button | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (stated in the book) |
 4.2.8-q17 | keep | Comparing two box sizes | Building a comment box is the skill of this standard | p. 135: Ruang Komen dalam HTML (book method, new case) |
 4.2.8-q18 | keep | Choosing a tag for long text | Building a comment box is the skill of this standard | p. 136: Ruang Komen dalam HTML (book method, new case) |
-4.2.8-q19 | fix | The form a comment takes | Later questions use this term | p. 135: Ruang Komen dalam HTML (stated in the book) | Audio, animation and banner are too easy to reject. Join it with q14 or ask what fits a comment box.
+4.2.8-q19 | optional | The form a comment takes | Later questions use this term | p. 135: Ruang Komen dalam HTML (stated in the book) | Could be sharper. Audio, animation and banner are too easy to reject. Join it with q14 or ask what fits a comment box.
 4.2.8-q20 | keep | A form with a wrong closing tag | A real mistake in page code | p. 136: Ruang Komen dalam HTML (book method, new case) |
 4.2.9-q01 | keep | A misspelt attribute | Finding a mistake is the skill of this standard | p. 124: Mengesan Ralat (book method, new case) |
-4.2.9-q02 | fix | A comment written the wrong way | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) | Names Rajah 4.25, which students cannot see. Remove the mention.
+4.2.9-q02 | keep | A comment written the wrong way | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) |
 4.2.9-q03 | keep | A title that is never closed | Finding a mistake is the skill of this standard | p. 117: Mengesan Ralat (book method, new case) |
-4.2.9-q04 | fix | The comment tag | Later questions use this term | p. 138: Mengesan Ralat (stated in the book) | Names Rajah 4.25, which students cannot see. Remove the mention.
+4.2.9-q04 | keep | The comment tag | Later questions use this term | p. 138: Mengesan Ralat (stated in the book) |
 4.2.9-q05 | keep | A heading that is never closed | Finding a mistake is the skill of this standard | p. 116: Mengesan Ralat (book method, new case) |
 4.2.9-q06 | keep | A comment that is never closed | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) |
 4.2.9-q07 | keep | The wrong attribute in a link | Finding a mistake is the skill of this standard | p. 150: Mengesan Ralat (stated in the book) |
-4.2.9-q08 | fix | The steps of fixing a page | Students must know what happens in each phase | p. 138: Mengesan Ralat (book method, new case) | Two options are not believable. Turn it into an ordering question.
+4.2.9-q08 | optional | The steps of fixing a page | Students must know what happens in each phase | p. 138: Mengesan Ralat (book method, new case) | Could be sharper. Two options are not believable. Turn it into an ordering question.
 4.2.9-q09 | keep | Tags that cross | Finding a mistake is the skill of this standard | p. 133: Mengesan Ralat (book method, new case) |
 4.2.9-q10 | keep | Forgetting to save | The most common reason a fix does not show | p. 111: Mengesan Ralat (book method, new case) |
 4.2.9-q11 | keep | An image in the wrong part | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (not checked before) |
-4.2.9-q12 | replace | Using comments to find a fault | Shows deeper use of the tag | p. ?: Mengesan Ralat (not stated in the book) | The book uses comments only as labels. Ask what a comment is for.
+4.2.9-q12 | optional | Using comments to find a fault | Shows deeper use of the tag | p. ?: Mengesan Ralat (not stated in the book) | Could be sharper. The book uses comments only as labels. Ask what a comment is for.
 4.2.9-q13 | keep | What an unexpected display means | Later questions use this term | p. 137: Mengesan Ralat (stated in the book) |
 4.2.9-q14 | keep | A misspelt closing tag | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) |
 4.2.9-q15 | keep | A missing bracket | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) |
@@ -261,11 +261,11 @@
 4.2.9-q17 | keep | The effect of a syntax error | Checks the reason, not only the steps | p. 138: Mengesan Ralat (stated in the book) |
 4.2.9-q18 | keep | A title in the wrong part | Finding a mistake is the skill of this standard | p. 138: Mengesan Ralat (book method, new case) |
 4.2.10-q01 | keep | Interactive and static parts | Students must know what makes a page interactive | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
-4.2.10-q02 | fix | Domain name and homepage | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) | "Easy to remember" is not in the book. Use its own wording.
+4.2.10-q02 | optional | Domain name and homepage | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) | Beyond the book. "Easy to remember" is not in the book. Use its own wording.
 4.2.10-q03 | keep | Website and homepage | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
-4.2.10-q04 | replace | Why people use domain names | Checks the reason, not only the steps | p. ?: Membina Laman Sesawang yang Interaktif (not stated in the book) | The book never gives this reason. Ask what a domain name identifies.
+4.2.10-q04 | optional | Why people use domain names | Checks the reason, not only the steps | p. ?: Membina Laman Sesawang yang Interaktif (not stated in the book) | Beyond the book. The book never gives this reason. Ask what a domain name identifies.
 4.2.10-q05 | keep | Tags for each interactive feature | Students must know what makes a page interactive | p. 126: Membina Laman Sesawang yang Interaktif (book method, new case) |
-4.2.10-q06 | box | The order of building a site | Building a program in order is the skill of this standard | p. 141: Membina Laman Sesawang yang Interaktif (stated in the book) | Same order as Aktiviti Berfikir 4.11.
+4.2.10-q06 | keep | The order of building a site | Building a program in order is the skill of this standard | p. 141: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q07 | keep | Good and poor web design | Joins file sizes with page building | p. 119: Membina Laman Sesawang yang Interaktif (book method, new case) |
 4.2.10-q08 | keep | What IP stands for | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q09 | keep | Why files stay in one folder | Checks the reason, not only the steps | p. 124: Membina Laman Sesawang yang Interaktif (book method, new case) |
@@ -273,12 +273,12 @@
 4.2.10-q11 | keep | What a domain is | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q12 | keep | Domain, website and interactive page | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q13 | keep | How many IP addresses a name covers | Later questions use this term | p. 139: Membina Laman Sesawang yang Interaktif (stated in the book) |
-4.2.10-q14 | box | Reports from users and programmers | Students must know what makes a page interactive | p. 141: Membina Laman Sesawang yang Interaktif (stated in the book) | Asks about Aktiviti Berfikir 4.11 itself.
+4.2.10-q14 | keep | Reports from users and programmers | Students must know what makes a page interactive | p. 141: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q15 | keep | The step after testing | Building a program in order is the skill of this standard | p. 143: Membina Laman Sesawang yang Interaktif (stated in the book) |
 4.2.10-q16 | keep | The most interactive page | Students must know what makes a page interactive | p. 139: Membina Laman Sesawang yang Interaktif (book method, new case) |
 4.2-q01 | keep | Tags and what they make | Mixed review of the section | p. 133: Kod Arahan HTML (stated in the book) |
 4.2-q02 | keep | A misspelt attribute | Mixed review of the section | p. 124: Kod Arahan HTML (book method, new case) |
-4.2-q03 | fix | Ordering a form | Mixed review of the section | p. 136: Kod Arahan HTML (book method, new case) | Uses the br tag, which the book does not explain. Remove it.
+4.2-q03 | optional | Ordering a form | Mixed review of the section | p. 136: Kod Arahan HTML (book method, new case) | Beyond the book. Uses the br tag, which the book does not explain. Remove it.
 4.2-q04 | keep | What shows on the page | Mixed review of the section | p. 138: Kod Arahan HTML (book method, new case) |
 4.2-q05 | keep | Left and right frames | Mixed review of the section | p. 124: Kod Arahan HTML (stated in the book) |
 4.2-q06 | keep | What an image link opens | Mixed review of the section | p. 128: Kod Arahan HTML (book method, new case) |

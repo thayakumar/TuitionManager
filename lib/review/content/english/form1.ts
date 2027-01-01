@@ -4,7 +4,7 @@ import type { ItemEnglish } from "../../english";
 export const english: Record<string, ItemEnglish> = {
   "f1-1.1-q01": {
     prompt: "Lock 1: Match each action in organising the School Sports Day with the computational thinking technique.",
-    pairs: { p1: { left: "Dividing the management into track events, field events, first aid and the march past", right: "Decomposition Technique" }, p2: { left: "Noticing that each 100-metre heat takes about 4 minutes every year", right: "Pattern Recognition Technique" }, p3: { left: "Drawing up the schedule based on the number of runners and lanes while ignoring shoe brands", right: "Abstraction Technique" }, p4: { left: "Building a formula: Number of Heats = round_up(Number of Runners ÷ 8 lanes)", right: "Generalisation Technique" } },
+    pairs: { p1: { left: "Dividing the management into track events, field events, first aid and the march past", right: "Decomposition Technique" }, p2: { left: "Noticing that each 100-metre heat takes about 4 minutes every year", right: "Pattern Recognition Technique" }, p3: { left: "Drawing up the schedule based on the number of runners and lanes while ignoring shoe brands", right: "Abstraction Technique" }, p4: { left: "Building a formula: Number of Heats = Number of Runners ÷ 8 lanes, rounded up", right: "Generalisation Technique" } },
     explanation: "Organising Sports Day combines all four techniques, from the decomposition of tasks to the formula for the heats schedule.",
   },
   "f1-1.1-q02": {
@@ -13,10 +13,10 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The subtotal of each item is calculated first, followed by the overall total, the check that there is enough cash, and the subtraction to get the change.",
   },
   "f1-1.1-q03": {
-    prompt: "Lock 3: You need to determine the number of chartered buses to take 170 Form 1 students to Petrosains. Categorise the following information.",
+    prompt: "Lock 3: You need to determine the number of chartered buses and their cost to take 170 Form 1 students to Petrosains. Categorise the following information.",
     buckets: { imp: "Important Aspects (Keep)", unimp: "Unimportant Things (Ignore)" },
     cards: { c1: "The total number of students and accompanying teachers", c2: "The number of seats on one bus (44 seats)", c3: "The rental rate for one bus compared with the trip's budget", c4: "The bus driver's favourite eatery", c5: "The flower pattern on the bus window curtains" },
-    explanation: "The total number of passengers, seating capacity and rental cost determine the number of buses; the curtains and the driver's favourites are not relevant.",
+    explanation: "The total number of passengers, seating capacity and rental cost determine the number of buses and their cost; the curtains and the driver's favourites are not relevant.",
   },
   "f1-1.1-q04": {
     prompt: "Lock 4: There are 170 students + 10 accompanying teachers = 180 passengers. Each bus fits 44 passengers. What is the MINIMUM number of buses that must be hired so that nobody is left behind?",
@@ -31,7 +31,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "5 × 9 + 1 = 45 + 1 = 46 walls.",
   },
   "f1-1.1-q07": {
-    prompt: "Lock 7: Aisha finds that her phone battery drops by 12% every hour during a video call: 100%, 88%, 76%, 64%… Which TWO techniques is she using when she writes the formula `Battery = 100 − 12j`?",
+    prompt: "Lock 7: Aisha finds that her phone battery drops by 12% every hour during a video call: 100%, 88%, 76%, 64%… Which TWO techniques is she using when she writes the formula `Battery = 100 − 12j` (j = number of hours)?",
     options: { a: "Pattern recognition and generalisation", b: "Decomposition and abstraction", c: "Abstraction and generalisation", d: "No computational thinking technique is involved" },
     explanation: "Spotting the fixed decrease of −12% is pattern recognition; translating it into the general formula `100 − 12j` is generalisation.",
   },
@@ -165,7 +165,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Using the decomposition technique, the calculation is broken down in order: measurements → gross area → net area → number of tins of paint → total cost.",
   },
   "f1-1.1.2-q04": {
-    prompt: "Arrange the steps for borrowing a book at the School Resource Centre in the proper order.",
+    prompt: "At the school library counter, the student card and the book must be handed over and scanned first before the return date is stamped. Arrange the steps for borrowing a book in order.",
     steps: { s1: "Look for the book on the shelf or through the catalogue and choose the book you want", s2: "Hand the student resource centre card together with the book to the prefect on duty", s3: "Scan the barcode on the student card and the barcode on the book into the system", s4: "Record or stamp the book's return date", s5: "Take back the book and the resource centre card before leaving" },
     explanation: "The book and the borrower's card must be handed over and scanned first before the return date is recorded.",
   },
@@ -325,7 +325,7 @@ export const english: Record<string, ItemEnglish> = {
   "f1-1.1.4-q03": {
     prompt: "The LRT/MRT transit route map is a classic example of the abstraction technique. Sort the information that is KEPT versus LEFT OUT on the map.",
     buckets: { keep: "Kept on the Transit Map", drop: "Left Out (Not Important)" },
-    cards: { c1: "Station names and the sequence of stops", c2: "Interchange stations between lines", c3: "Every tree and row of shops beside the track", c4: "Every small bend in the roads on the ground", c5: "Line colours and numbers to tell the train directions apart" },
+    cards: { c1: "Station names and the sequence of stops", c2: "Interchange stations between lines", c3: "Every tree and row of shops beside the track", c4: "Every small bend in the roads on the ground", c5: "Colours and numbers to tell the lines apart" },
     explanation: "The transit map leaves out cluttered geographical details so that passengers can clearly see the sequence of stations and the interchange stations.",
   },
   "f1-1.1.4-q04": {
@@ -462,12 +462,12 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The 70 cm parcel goes in the first box and the 60 cm parcel in the second. The 40 cm parcel fits in the second box (60 + 40 = 100) and the 30 cm parcel fits in the first (70 + 30 = 100), so 2 boxes are enough.",
   },
   "f1-1.1.5-q17": {
-    prompt: "Situasi 1 puts parcels into boxes. Situasi 2 places groups of tourists into buses. Choose ALL the **similarities** between the two situations.",
+    prompt: "Situation 1: Parcels are put into boxes 200 cm high, starting with the tallest parcel, until all the parcels are packed.\nSituation 2: Groups of tourists are placed into buses that hold 40 people, starting with the largest group, until every group has a place.\nChoose ALL the **similarities** between the two situations.",
     options: { a: "Each space has a limit on what it can hold", b: "Both measure height in centimetres", c: "The largest number or size is filled in first", d: "Both are done by the same company", e: "The filling step is repeated until everything is done" },
     explanation: "The similarity is in the method: limited space, the largest goes first and the step is repeated. The type of company and the unit of measurement are different.",
   },
   "f1-1.1.5-q18": {
-    prompt: "Box A is 200 cm high and already holds a 120 cm parcel. The next parcel is 110 cm high. Following the packing company's method, what should be done?",
+    prompt: "Box A is 200 cm high and already holds a 120 cm parcel. The next parcel is 110 cm high. This company packs parcels in order from the tallest to the shortest. What should be done?",
     options: { a: "Put it in Box A because that box is not full yet", b: "Put it in a new box because Box A does not have enough room", c: "Keep the parcel until all the small parcels have been put in", d: "Take out the 120 cm parcel so that the 110 cm parcel can go in" },
     explanation: "The room left in Box A is 200 − 120 = 80 cm, which is not enough for 110 cm. So a new box is used.",
   },
@@ -506,7 +506,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "01001011₂ = 64+8+2+1 = 75 ('K'); 01001100₂ = 64+8+4 = 76 ('L') → KL!",
   },
   "f1-2.1-q07": {
-    prompt: "Vault Lock 7: Sort each of the following 8-bit ASCII codes by its character category.",
+    prompt: "Vault Lock 7: In ASCII codes, digits are 48 to 57, capital letters are 65 to 90 and small letters are 97 to 122. Sort each 8-bit code below into its character category.",
     buckets: { dig: "Numbers ('0'–'9')", up: "Capital Letters ('A'–'Z')", low: "Small Letters ('a'–'z')" },
     explanation: "Codes 48–57 (00110000₂–00111001₂) are numbers, 65–90 (01000001₂–01011010₂) are capital letters, and 97–122 (01100001₂–01111010₂) are small letters. The prefix 010 or 011 alone is not enough because symbols such as '@' (01000000₂ = 64) also start with 010, so check the range of the code.",
   },
@@ -547,8 +547,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "100 + 50 = 150 = 128 + 16 + 4 + 2, so the switches show `10010110₂`.",
   },
   "f1-2.1-q16": {
-    prompt: "Vault Lock 16: The ASCII code `00110111` is subtracted from the ASCII code `00111001` using the method of Contoh 2.12, keeping the `0011` in front. Which character does the resulting code stand for?",
-    explanation: "1001 − 0111 = 0010, so the code is `00110010`. In Jadual 2.7 this code stands for the character 2 (9 − 7 = 2).",
+    prompt: "Vault Lock 16: The ASCII codes of the characters `0` to `9` start with `0011`, followed by the value of the digit in 4-bit binary. The code `00110111` is subtracted from the code `00111001`: keep `0011` and subtract the four digits on the right. Which character does the resulting code stand for?",
+    explanation: "1001 − 0111 = 0010, so the code is `00110010`. This code stands for the character 2 (9 − 7 = 2).",
   },
   "f1-2.1.1-q01": {
     prompt: "Flip the 4 bit switches so that ONLY the bit with place value 8 (2³) is ON (1).",
@@ -729,10 +729,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Convert `50₁₀` to a 6-bit binary number using the switches.",
     explanation: "50 = 32 + 16 + 2 → 110010₂.",
   },
-  "f1-2.1.3-q07": {
-    prompt: "Convert `100₁₀` to a 7-bit binary number using the switches.",
-    explanation: "7-bit place values: 64, 32, 16, 8, 4, 2, 1 → 64 + 32 + 4 = 100 → 1100100₂.",
-  },
   "f1-2.1.3-q08": {
     prompt: "When using the method of repeatedly dividing by 2 to convert a decimal number to binary, when should the division be STOPPED?",
     options: { a: "When the quotient becomes 0", b: "As soon as the first remainder of 0 is obtained", c: "After exactly 4 divisions", d: "When the quotient becomes an even number" },
@@ -781,6 +777,10 @@ export const english: Record<string, ItemEnglish> = {
   "f1-2.1.3-q18": {
     prompt: "Convert `137₁₀` to an 8-bit binary number using the switches.",
     explanation: "137 − 128 = 9, 9 − 8 = 1 and 1 − 1 = 0. The columns 128, 8 and 1 are marked 1, so the answer is `10001001₂`.",
+  },
+  "f1-2.1.3-q19": {
+    prompt: "Which binary number has the same value as `36₁₀`?",
+    explanation: "36 = 32 + 4, so only the 32 column and the 4 column hold 1: `100100₂`. The other options are worth 38, 40 and 28.",
   },
   "f1-2.1.4-q01": {
     prompt: "In binary addition, what is the result of `1₂ + 1₂`?",
@@ -993,11 +993,11 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "112 − 107 = 5 = 00000101₂ (l, m, n, o, p = 5 steps).",
   },
   "f1-2.1.6-q12": {
-    prompt: "Arrange the following ASCII characters by ASCII code value from the SMALLEST to the LARGEST.",
+    prompt: "The ASCII codes of four characters: `'a' = 01100001`, `'5' = 00110101`, `'A' = 01000001`, `'@' = 01000000`. Arrange the characters by ASCII code value from the SMALLEST to the LARGEST.",
     explanation: "In ASCII table order: the numbers ('0'–'9': 48–57, '5' = 00110101₂ = 53) come before the symbol '@' (01000000₂ = 64) and the capital letters ('A'–'Z': 65–90, 'A' = 01000001₂ = 65), while the small letters ('a'–'z': 97–122, 'a' = 01100001₂ = 97) have the largest values.",
   },
   "f1-2.1.6-q13": {
-    prompt: "The ASCII code of the character `1` is `00110001` and of the character `5` is `00110101`. Add them the way Contoh 2.11 does: keep `0011` and add the four digits on the right. Write the 8-bit ASCII code that results.",
+    prompt: "The ASCII code of the character `1` is `00110001` and of the character `5` is `00110101`. Add them this way: keep `0011` and add the four digits on the right. Write the 8-bit ASCII code that results.",
     explanation: "0001 + 0101 = 0110, and the `0011` in front is kept. The resulting code is `00110110`, which is the character 6 (1 + 5 = 6).",
   },
   "f1-2.1.6-q14": {
@@ -1145,9 +1145,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Hertz measures the number of sound wave samples per second; dpi and pixels are used for images, while KB measures the storage size of both.",
   },
   "f1-2.2.1-q10": {
-    prompt: "Match each 2-bit greyscale binary code from Table 2.9 of the textbook with its colour tone.",
+    prompt: "A 2-bit greyscale uses four codes. The smallest code is white, and the tone gets darker as the value of the code increases. Match each code with its tone.",
     pairs: { p1: { right: "White" }, p2: { right: "Light grey" }, p3: { right: "Dark grey" }, p4: { right: "Black" } },
-    explanation: "Table 2.9 shows the 2-bit greyscale representation using four codes: 00 (White), 01 (Light grey), 10 (Dark grey) and 11 (Black).",
+    explanation: "The codes increase from 00, 01, 10 to 11, so the tone changes from White, Light grey, Dark grey to Black.",
   },
   "f1-2.2.1-q11": {
     prompt: "Match each of these image and audio terms with its meaning.",
@@ -1220,7 +1220,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "JPEG for photos and GIF for simple icons keep website downloads light, while BMP and TIFF are too heavy.",
   },
   "f1-2.2.2-q11": {
-    prompt: "In Praktis Aplikasi 2.1, which application is used to save one photo as JPG, GIF, BMP, TIFF and PNG?",
+    prompt: "Which application can be used to save one photo as JPG, GIF, BMP, TIFF and PNG?",
     explanation: "IrfanView is software that can change image file formats through Save as. Audacity and AmazingMIDI are used for audio files.",
   },
   "f1-2.2.2-q12": {
@@ -1455,8 +1455,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "MP3 compression is one-way: once some of the sound frequencies are removed, saving it again as WAV cannot recreate the lost data. The conversion only makes the file size bigger without restoring the original details.",
   },
   "f1-2.2.5-q11": {
-    prompt: "What is the free audio editing software used in Chapter 2.2 of the Form 1 ASK textbook to examine WAV, MP3 and MIDI files?",
-    explanation: "The IrfanView software is used for images in 2.2.2–2.2.3, while Audacity is used for audio in 2.2.4–2.2.5.",
+    prompt: "What free audio editing software can be used to examine audio files such as WAV and MP3?",
+    explanation: "Audacity is audio editing software. IrfanView is for images, Notepad is for text and Scratch is for building programs.",
   },
   "f1-2.2.5-q12": {
     prompt: "Three of the following features are true of the `WAV` format. Which feature is DIFFERENT (wrong)?",

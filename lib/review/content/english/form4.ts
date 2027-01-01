@@ -360,7 +360,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2-b02": {
     prompt: "Classify the following algorithm extracts according to the three programming control structures.",
     buckets: { urutan: "Sequence Control Structure", pilihan: "Selection Control Structure", ulangan: "Repetition Control Structure" },
-    cards: { c3: "JIKA kos_kereta < harga_tiket_bas MULA_JIKA ... JIKA_TIDAK ...", c4: "JIKA nombor % 2 == 0 MULA_JIKA OUTPUT \"Even\" TAMAT_JIKA", c5: "SELAGI kiraan < 5 MULA_SELAGI INPUT nombor ... TAMAT_SELAGI", c6: "The True arrow from the condition rhombus goes back up to the condition node" },
+    cards: { c3: "JIKA kos_kereta < harga_tiket_bas ... JIKA_TIDAK ...", c4: "JIKA nombor % 2 == 0 OUTPUT \"Even\" TAMAT_JIKA", c5: "SELAGI kiraan < 5 MULA_SELAGI INPUT nombor ... TAMAT_SELAGI", c6: "The True arrow from the condition rhombus goes back up to the condition node" },
     explanation: "Sequence carries out statements linearly one by one, Selection branches according to the JIKA condition, and Repetition repeats the block as long as (SELAGI) the condition is still True.",
   },
   "f4-1.2-b03": {
@@ -379,7 +379,7 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.2-b06": {
     prompt: "This algorithm compares the cost of driving a car with the price of a bus ticket from Kemaman to Kuantan, but its suggestion messages are the wrong way round! Tap the condition line that has the wrong relational operator.",
-    lines: { "4": "  PAPAR \"Driving a car saves more money\"", "7": "  PAPAR \"Taking the bus saves more money\"" },
+    lines: { "4": "  PAPAR \"Driving a car saves more money\"", "6": "  PAPAR \"Taking the bus saves more money\"" },
     explanation: "Driving a car saves more money only when `kos_kereta < harga_tiket_bas`. Using the operator `>` causes the suggestion to drive a car to appear when the car cost is more expensive.",
   },
   "f4-1.2-b07": {
@@ -398,11 +398,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "While checking the efficiency of an algorithm, you find that the condition in the selection control structure `JIKA` always produces only the result 'True' every time for any input at all. What correction does the textbook recommend?",
     options: { a: "Remove the branch that is never reached and change to a sequence control structure", b: "Add five more nested JIKA_TIDAK blocks so that the code becomes longer", c: "Change the selection structure to a SELAGI loop so that it repeats without stopping", d: "Leave the unused statements because they speed up CPU execution" },
     explanation: "According to the guide on correcting inefficient algorithms, unused statements should be removed; if the selection condition is always True (or always False), the redundant branch is removed and changed to a sequence control structure.",
-  },
-  "f4-1.2-b11": {
-    prompt: "Determine the TRUE statement based on Formative Exercise 1.2 in the textbook.",
-    options: { a: "Logic errors come from algorithm errors and from failing to meet the design criteria", b: "Algorithm testing is only done after all the Java code has been written and compiled", c: "Syntax errors come directly from algorithm errors in the flowchart", d: "The rhombus symbol is used to represent the beginning and end of an algorithm" },
-    explanation: "Algorithm testing is done before the Java code is written; syntax errors do NOT come from the algorithm, instead logic errors come from algorithm errors, including failing to meet the criteria.",
   },
   "f4-1.2-b12": {
     prompt: "Match each algorithm error with the way to fix it.",
@@ -437,6 +432,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Aishah is drawing a flowchart. Match each content with the node shape she must draw.",
     pairs: { p1: { right: "Parallelogram" }, p2: { right: "Rectangle" }, p3: { right: "Rhombus" }, p4: { left: "A link to a separate part of the flowchart", right: "Small circle" } },
     explanation: "Input and output use a parallelogram, calculations use a rectangle, conditions use a rhombus, and a small circle joins separate parts of a flowchart.",
+  },
+  "f4-1.2-b19": {
+    prompt: "Trace the algorithm below. What values of `a` and `b` are displayed on line 7?",
+    explanation: "Line 4: `a` = 5 + 3 = 8. Line 5: `b` = 8 - 3 = 5. Line 6: `a` = 8 - 5 = 3. The values of `a` and `b` have been swapped.",
   },
   "f4-1.2.1-q01": {
     prompt: "A piece of software asks for the user's year of birth to calculate and display their age. Separate the following elements according to an Input-Process-Output (IPO) analysis.",
@@ -546,12 +545,12 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.2.2-q02": {
     prompt: "Arrange the selection control structure pseudocode to check eligibility to apply for a driving licence (minimum age 17 years).",
-    steps: { s2: "PAPAR \"Enter the applicant's age:\"", s4: "JIKA umur >= 17 MULA_JIKA", s5: "  OUTPUT \"You can apply for a licence.\"", s8: "  OUTPUT \"You are not old enough.\"", s9: "TAMAT_JIKA_TIDAK AND TAMAT" },
-    explanation: "The KSSM selection block tests the condition after JIKA (enclosed by MULA_JIKA and TAMAT_JIKA), followed by the false branch JIKA_TIDAK (enclosed by MULA_JIKA_TIDAK and TAMAT_JIKA_TIDAK).",
+    steps: { s2: "PAPAR \"Enter the applicant's age:\"", s5: "  OUTPUT \"You can apply for a licence.\"", s7: "  OUTPUT \"You are not old enough.\"" },
+    explanation: "The age is read before the condition is tested. If `umur >= 17` is True, the can-apply message is shown. If False, the `JIKA_TIDAK` branch is carried out. `TAMAT_JIKA` closes the selection structure before `TAMAT`.",
   },
   "f4-1.2.2-q03": {
     prompt: "Arrange the selection control structure pseudocode that uses the modulo operator (%) to determine whether a ping pong ball number is even ('E') or odd ('A').",
-    steps: { s1: "MULA AND INPUT NOMBOR_BOLA", s2: "JIKA NOMBOR_BOLA % 2 == 0 MULA_JIKA" },
+    steps: { s1: "MULA AND INPUT NOMBOR_BOLA" },
     explanation: "The test NOMBOR_BOLA % 2 == 0 checks whether the remainder of division by 2 is zero (even -> 'E'); if the remainder is not zero, the JIKA_TIDAK branch displays 'A'.",
   },
   "f4-1.2.2-q04": {
@@ -570,7 +569,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "In a repetition flowchart, the 'True' path carries out the statement block and then goes back up to the condition node; when the condition becomes 'False', the flow leaves the loop.",
   },
   "f4-1.2.2-q07": {
-    prompt: "The user enters the value of `ketinggian` (height) in centimetres. Which logical expression is correct for testing whether the height reaches at least the minimum of 150 cm?",
+    prompt: "The user enters the value of `ketinggian` (height) in cm. Which logical expression is correct for testing whether the height reaches at least the minimum of 150 cm?",
     explanation: "'A minimum of 150 cm' means that the value 150 is included as eligible, so the correct relational operator is `>= 150` (or `> 149`). Using `> 150` would reject the exact value 150.",
   },
   "f4-1.2.2-q08": {
@@ -604,8 +603,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.2.2-q14": {
     prompt: "A basketball player must be at least 170 cm tall. Arrange these pseudocode lines so that the correct message is shown.",
-    steps: { s2: "JIKA tinggi >= 170 MULA_JIKA", s3: "    OUTPUT \"Qualified to join the team\"", s6: "    OUTPUT \"Not tall enough yet\"" },
-    explanation: "The data is read before the condition is tested. The block for Benar (true) sits between `MULA_JIKA` and `TAMAT_JIKA`, while the Palsu (false) block sits between `MULA_JIKA_TIDAK` and `TAMAT_JIKA_TIDAK`.",
+    steps: { s3: "    OUTPUT \"Qualified to join the team\"", s5: "    OUTPUT \"Not tall enough yet\"" },
+    explanation: "The data is read before the condition is tested. The line under `JIKA` is carried out if the condition is Benar (true), and the line under `JIKA_TIDAK` if it is Palsu (false). `TAMAT_JIKA` closes the selection structure.",
   },
   "f4-1.2.2-q15": {
     prompt: "Arrange the pseudocode that shows the countdown 5, 4, 3, 2, 1 and finally the word `Lancar!` (Launch!).",
@@ -633,8 +632,8 @@ export const english: Record<string, ItemEnglish> = {
   },
   "f4-1.2.3-q05": {
     prompt: "The condition for being eligible to apply for a driving licence is to be aged 17 years and above. However, when tested with the input `17`, the algorithm displays `Tidak dibenarkan` (Not allowed). Tap the faulty line.",
-    lines: { "3": "  OUTPUT \"Application allowed\"", "6": "  OUTPUT \"Not allowed\"" },
-    explanation: "The condition `umur > 17` excludes applicants aged exactly 17. It should be written as `JIKA umur >= 17 MULA_JIKA` or `JIKA umur > 16 MULA_JIKA`.",
+    lines: { "3": "  OUTPUT \"Application allowed\"", "5": "  OUTPUT \"Not allowed\"" },
+    explanation: "The condition `umur > 17` excludes applicants aged exactly 17. It should be written as `JIKA umur >= 17` or `JIKA umur > 16`.",
   },
   "f4-1.2.3-q06": {
     prompt: "This repetition algorithm should print the word `Ulang` (Repeat) 3 times and then stop, but it gets trapped in an infinite loop (run-time error). Tap the line that causes the counter value to fail to increase.",
@@ -729,7 +728,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Line 4 stores the original value of x (25) in `temp`. Line 5 assigns the value of y (40) to `x`. Line 6 changes `y` to 25, while `x` stays at 40.",
   },
   "f4-1.2.4-q05": {
-    prompt: "Trace the selection control structure below. What is the value of `bayaran` on line 9?",
+    prompt: "Trace the selection control structure below. What is the value of `bayaran` on line 8?",
     explanation: "Since `harga` (120) meets the condition `>= 100`, the True branch is executed (`diskaun = 20`) and the `JIKA_TIDAK` branch is ignored. So `bayaran = 120 - 20 = 100`.",
   },
   "f4-1.2.4-q06": {
@@ -778,7 +777,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`n` changes 16 → 8 → 4 → 2, which is three repetitions. `k` grows by 1 each time: 1 → 2 → 3 → 4. When `n` is 2, the condition `n > 2` is Palsu (false) and the loop stops.",
   },
   "f4-1.2.4-q16": {
-    prompt: "Trace the selection control structure below. What is the value of `kuasa` on line 10?",
+    prompt: "Trace the selection control structure below. What is the value of `kuasa` on line 9?",
     explanation: "`suhu` is 28, so `suhu > 30` is Palsu (false) and the `JIKA_TIDAK` block gives `kipas = 1`. So `kuasa` = 1 * 40 = 40.",
   },
   "f4-1.2.4-q17": {
@@ -840,7 +839,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2.5-q10": {
     prompt: "If the user enters `jawapan = \"Palsu\"`, what display is produced by the following algorithm?",
     options: { a: "Hang the clothes on the line.", b: "Take the clothes off the line. Put them in the basket.", c: "Put them in the basket. Hang the clothes on the line.", d: "There is no display on the screen" },
-    explanation: "When `jawapan` is `\"Palsu\"`, the test `jawapan == \"Benar\"` is False; the `MULA_JIKA...TAMAT_JIKA` block is skipped and only the `JIKA_TIDAK` block (`Sidai baju di ampaian.`, Hang the clothes on the line.) is displayed.",
+    explanation: "When `jawapan` is `\"Palsu\"`, the test `jawapan == \"Benar\"` is False. The two lines under `JIKA` are skipped and only the line under `JIKA_TIDAK` (`Sidai baju di ampaian.`, Hang the clothes on the line.) is displayed.",
   },
   "f4-1.2.5-q11": {
     prompt: "How many times will the word `Hebat` (Great) be displayed when the algorithm below is run with the input `x = 10`?",
@@ -871,7 +870,7 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2.5-q17": {
     prompt: "A cinema-goer aged 12 uses the ticket algorithm below. What output is shown?",
     options: { a: "Tiket dewasa (adult ticket), then Selamat menonton (enjoy the show)", b: "Tiket kanak-kanak (child ticket), then Selamat menonton (enjoy the show)", c: "Tiket dewasa (adult ticket) only", d: "Tiket kanak-kanak (child ticket) only" },
-    explanation: "12 is not smaller than 12, so `umur < 12` is Palsu (false) and the `JIKA_TIDAK` block is carried out. Line 9 is outside both blocks, so it is always carried out.",
+    explanation: "12 is not smaller than 12, so `umur < 12` is Palsu (false) and the `JIKA_TIDAK` block is carried out. Line 8 is outside both blocks, so it is always carried out.",
   },
   "f4-1.2.5-q18": {
     prompt: "This algorithm has two `PAPAR` lines. Which two values are shown, in order?",
@@ -903,8 +902,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "In the Java programming language, every assignment, declaration or display statement ends with a semicolon (`;`).",
   },
   "f4-1.2.6-q05": {
-    prompt: "Translate the algorithm's selection control structure `JIKA umur >= 17 MULA_JIKA` into the Java condition keyword in the space `____`.",
-    explanation: "The pseudocode keywords `JIKA <syarat> MULA_JIKA` are translated to `if (<syarat>) {` in the Java programming language (`<syarat>` stands for the condition).",
+    prompt: "Translate the algorithm's selection control structure `JIKA umur >= 17` into the Java condition keyword in the space `____`.",
+    explanation: "The pseudocode keyword `JIKA <syarat>` is translated to `if (<syarat>) {` in the Java programming language (`<syarat>` stands for the condition).",
   },
   "f4-1.2.6-q06": {
     prompt: "Translate the pseudocode repetition keywords `SELAGI pembilang < 5 MULA_SELAGI` into the Java loop keyword in the space `____`.",
@@ -987,7 +986,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Since `x` and `y` are both `int`, `25 / 4` gives the integer division `6` (not `6.25`). Then `6 + 1.5 = 7.5`.",
   },
   "f4-1.3-b05": {
-    prompt: "Based on Formative Exercise 1.3 Question 9 (`purataBerat`), click the calculation line that contains a data type mistake and a wrong average formula.",
+    prompt: "One line in this program has **two** mistakes: a wrong data type and a wrong average formula. Click that line.",
     lines: { "6": "        System.out.println(\"The average weight is : \" + purata);" },
     explanation: "Line 6 uses the data type `char` (character) and multiplies `* 3`; it should use `double purata = (b1 + b2 + b3) / 3.0;` to calculate the average weight.",
   },
@@ -1013,10 +1012,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What happens at run time if a program calls `int umur = input.nextInt();` but the user types the words `\"enam belas\"` (sixteen) on the keyboard?",
     options: { a: "The program stops with the run-time error `InputMismatchException`.", b: "Java automatically converts the words `\"enam belas\"` to the integer `16`.", c: "The variable `umur` receives the default value `0` without any error.", d: "The data type of `umur` changes to `String`." },
     explanation: "`nextInt()` only accepts a valid sequence of integer digits; letter input does not match the data type `int`, so it triggers `java.util.InputMismatchException` at run time.",
-  },
-  "f4-1.3-b11": {
-    prompt: "A room has a total wall area of `L_dinding`, one door with an area of `L_pintu` and two windows that each have an area of `L_tingkap` (Individual Work 18). Which Java expression is correct for calculating the wall area to be painted (not including the door and two windows)?",
-    explanation: "The total area of the openings is `(L_pintu + (2 * L_tingkap))`; without the outer brackets, `(2 * L_tingkap)` would be added to the wall instead of subtracted.",
   },
   "f4-1.3-b12": {
     prompt: "Match each Java value with its data type.",
@@ -1047,6 +1042,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Complete the data type diagram. Sort each data type into its group.",
     buckets: { i: "Primitive: Integer", n: "Primitive: Real number", b: "Non-primitive" },
     explanation: "`short` and `long` belong to the integer group together with `byte` and `int`. `float` and `double` are real numbers. `String` and `Array` combine several basic values, so they are non-primitive.",
+  },
+  "f4-1.3-b19": {
+    prompt: "Hana buys 3 pens and 2 books. The variables `hargaPen` (pen price) and `hargaBuku` (book price) are of type `double`. Which Java expression calculates the **average** price of the five items?",
+    explanation: "The total price of all the items must be calculated first inside the brackets, then divided by 5 items. Without the brackets, only the price of the books is divided.",
   },
   "f4-1.3.1-q01": {
     prompt: "According to Table 1.6 in the Form 4 Computer Science textbook, what is the computer memory capacity (in **bytes**) of one variable of data type `int` (Integer)?",
@@ -1497,11 +1496,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is the difference between a program that uses `Scanner` (`Example 21`) and a program that is assigned fixed values in the code (`luasSegiTiga2`)?",
     options: { a: "The `Scanner` program accepts different values from the user every time it is run.", b: "The `Scanner` program does not need the method `public static void main(String[] args)`.", c: "The program without `Scanner` cannot display any output on the screen.", d: "The `Scanner` program does not need to declare the data type of the variables that receive input." },
     explanation: "`Scanner` makes a program interactive because the user is free to enter different values through the keyboard every time the program is run, without editing the source code again.",
-  },
-  "f4-1.3.6-q08": {
-    prompt: "Referring to Formative Exercise 1.3 Question 9 (`purataBerat`, page 74), why does the line `Scanner input = new (System.in);` trigger a syntax error?",
-    options: { a: "The class name `Scanner` is missing after the keyword `new`.", b: "`System.in` needs to be replaced with `System.out` because this object displays input.", c: "The keyword `new` does not exist in Java; objects are created without any keyword.", d: "An object variable is not allowed to be named `input`." },
-    explanation: "Creating a `Scanner` object must mention the class constructor after `new`, that is `Scanner input = new Scanner(System.in);`.",
   },
   "f4-1.3.6-q09": {
     prompt: "What is the difference between `System.out.println(\"Nama : \");` and `System.out.print(\"Nama : \");` in Java?",
@@ -2126,7 +2120,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`\\n` inserts a new line, it does not start a comment. `java.text.DecimalFormat` (which needs to be imported) with the pattern `\"#.00\"` returns a string (`String`) formatted to two decimal places, while the original variable `harga` remains a `double` and its value does not change.",
   },
   "f4-1.5-b09": {
-    prompt: "Select ALL the changes needed to fix all the errors in the following code: `int Kilometer = 20; int meter = Kilometer / 1000; System.out.println(kilometer)`.",
+    prompt: "This program converts km to m. Select ALL the changes needed to fix all the errors in the following code: `int Kilometer = 20; int meter = Kilometer / 1000; System.out.println(kilometer)`.",
     options: { a: "Change the km to m conversion formula from `Kilometer / 1000` to `Kilometer * 1000` (fixes the logic error)", b: "Change `kilometer` in `println` to `meter` so that it displays the conversion result and does not trigger a letter case error", c: "Add a semicolon `;` at the end of the statement `System.out.println(...)` (fixes the syntax error)", d: "Change the variable name `meter` to `1meter` so that it is shorter" },
     explanation: "1 km = 1000 m requires multiplication (`* 1000`), the output should print the variable `meter` that has been calculated, and the `println` statement must end with `;`.",
   },
@@ -2280,11 +2274,6 @@ export const english: Record<string, ItemEnglish> = {
     lines: { "4": "System.out.println(\"The area of the circle is \" + luasBulatan);" },
     explanation: "Line 4 uses the wrong formula `pi * jejari` (Java displays `15.709999999999999` because of decimal number rounding). The correct formula for the area of a circle is `pi * jejari * jejari;`, which displays `78.55`.",
   },
-  "f4-1.5.2-q06": {
-    prompt: "The specification sets the output `\"Awak langsing\"` (You are slim) if `berat <= 55` AND `tinggi <= 145`. Tap the line that contains a logic error compared with the specification.",
-    lines: { "3": "  System.out.println(\"You are slim\");", "5": "  System.out.println(\"You are plump\");" },
-    explanation: "Line 3 writes `tinggi >= 155` whereas the specification requires `tinggi <= 145`, so the input `tinggi = 140` wrongly goes into the `else` block.",
-  },
   "f4-1.5.2-q07": {
     prompt: "This program should convert a Fahrenheit temperature to Celsius using the formula C = (5 ÷ 9) × (F − 32), but it always gives `0.0`. Tap the problem line.",
     explanation: "On line 3, `5 / 9` is a division of two integers that gives `0` in Java. It must be written `(5.0 / 9) * (fahrenheit - 32);`.",
@@ -2293,16 +2282,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What does the compiler message `Syntax error, insert \"}\" to complete ClassBody` mean?",
     options: { a: "A closing brace `}` is missing, so the class block is not closed", b: "There are too many closing braces `}` in the program file", c: "The class name does not match the data type of the variable", d: "The program had a division by zero while it was running" },
     explanation: "The message `insert \"}\" to complete ClassBody` tells the programmer that a `}` is missing, so that the `public class ...` block is not closed completely.",
-  },
-  "f4-1.5.2-q09": {
-    prompt: "What is the most common cause of the compiler error message `kilometer cannot be resolved to a variable` in Java?",
-    options: { a: "`kilometer` has not been declared or is spelt with a different letter case, for example `Kilometer`", b: "The value stored in `kilometer` is too small to be converted to metres", c: "The programmer forgot to write a comment before declaring `kilometer`", d: "The line does not use even indentation" },
-    explanation: "`cannot be resolved to a variable` means that the compiler did not find a declaration of the variable with exactly the same spelling and letter case.",
-  },
-  "f4-1.5.2-q10": {
-    prompt: "How can the errors in the snippet `int jumlah_belian = milo + susu_pekat;` be fixed if the variables declared above it are `double milo, susu_cair;`?",
-    options: { a: "Change `int` to `double`, and `susu_pekat` to `susu_cair`", b: "Change `susu_pekat` to `susu_cair` only", c: "Change the type of `jumlah_belian` from `int` to `double` only", d: "Change the name `jumlah_belian` to `jumlahBelian` only" },
-    explanation: "The original code has two errors. `susu_pekat` was never declared (`cannot find symbol`), and the sum of two `double` values cannot be stored in an `int` (`possible lossy conversion from double to int`). Fixing only one error still fails to compile, while the underscore in `jumlah_belian` is indeed allowed.",
   },
   "f4-1.5.2-q11": {
     prompt: "After all the syntax errors have been fixed and the program runs successfully, the output is still inaccurate. What is the best next step?",
@@ -2338,6 +2317,19 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.5.2-q18": {
     prompt: "For a square with side `6`, the program displays `Luas: 24` and `Perimeter: 24`. The correct area is `36`. Tap the line that causes the logic error.",
     explanation: "`luas` was calculated correctly as `36`, but that line prints `perimeter`. When looking for a logic error, check the text and values displayed, not only the formula.",
+  },
+  "f4-1.5.2-q19": {
+    prompt: "A student passes if the mark is **40 or more**. When `markah` is 40, this program displays `Gagal` (Fail). Tap the line that has a logic error.",
+    explanation: "`40 > 40` is false, so the `else` block is carried out. The correct condition is `markah >= 40`.",
+  },
+  "f4-1.5.2-q20": {
+    prompt: "The compiler displays `Type mismatch: cannot convert from String to int` for the line `int bil = \"5\";`. What does this message mean?",
+    options: { a: "The variable `bil` has not been declared", b: "The number 5 is too large for the type `int`", c: "The `;` is missing at the end of the line", d: "A text value cannot be stored in an `int` variable" },
+    explanation: "The quotation marks make `\"5\"` text (`String`). An `int` variable only stores whole numbers, so the line should be `int bil = 5;`.",
+  },
+  "f4-1.5.2-q21": {
+    prompt: "The compiler displays `Type mismatch: cannot convert from double to int`. Tap the line that causes this error.",
+    explanation: "`bilangan * harga` gives a `double` value (13.5), but `jumlah` is declared as `int`. The line should be `double jumlah = bilangan * harga;`.",
   },
   "f4-1.5.3-q01": {
     prompt: "Based on Example 55 in the textbook, what is the value of the output variable `luasBulatan` at the end of the program?",
@@ -2553,11 +2545,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Match each component of the subprogram header `public static int kiraLuas(int panjang, int lebar)` with its role.",
     pairs: { p1: { right: "A special keyword so that the subprogram can be called directly without an object" }, p2: { left: "int (before kiraLuas)", right: "The return data type that the function will return" }, p3: { right: "The subprogram name given by the programmer" }, p4: { right: "The formal parameter container that receives values from the caller" } },
     explanation: "A subprogram header consists of the scope/special keywords (`public static`), the return data type (`int`), the subprogram name (`kiraLuas`) and the parameter container `(int panjang, int lebar)`.",
-  },
-  "f4-1.6-b08": {
-    prompt: "Given `String[] negara = new String[4]; negara[0] = \"Malaysia\"; negara[2] = \"Brunei\";` and `int[] kod = new int[4]; kod[1] = 60;`. Sort each element access according to the value stored in its memory cell.",
-    buckets: { bernilai: "Stores assigned data", null: "Stores the default value null", sifar: "Stores the default value 0" },
-    explanation: "`String[]` array cells that have not been assigned a value hold `null` (`negara[1]`, `negara[3]`), whereas `int[]` cells that have not been assigned hold the default value `0` (`kod[0]`, `kod[2]`, `kod[3]`).",
   },
   "f4-1.6-b09": {
     prompt: "Arrange the lines of code for the function `kiraLulus`, which receives an array of marks and returns the number of students who scored at least 40 marks.",
@@ -3684,7 +3671,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "One department manages many employees (`1:M`), so `KodJabatan <KP>` from `JABATAN` is copied into the schema on the `M` side, which is `PEKERJA`, as the foreign key `KodJabatan <KA>`.",
   },
   "f4-2.2-b02": {
-    prompt: "Based on Formative Exercise 2.2 of the textbook, choose THREE statements that are **TRUE** about database design and normalisation.",
+    prompt: "Choose THREE statements that are **TRUE** about database design and normalisation.",
     options: { a: "Normalisation reduces data redundancy and increases database integrity", b: "The primary key attribute allows each record row to be identified uniquely", c: "A foreign key is an attribute that refers to the primary key in the target table", d: "Normalisation combines several small tables so that they become one large single table", e: "Redundant data and data integrity are two things that are not related at all during updates" },
     explanation: "Normalisation splits tables to reduce redundancy and increase integrity; a primary key identifies records uniquely; a foreign key refers to the primary key of the target table.",
   },
@@ -3790,8 +3777,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Not all tables have a foreign key! For example, parent tables such as `PEMINJAM` or `VENDOR` only have a primary key and no foreign key because they do not refer to the primary key of another table.",
   },
   "f4-2.2.1-q06": {
-    prompt: "In the table `PINJAMAN_BUKU(KodBuku, IDMurid, TarikhPinjam, TarikhPulang)`, the same book can be borrowed by different students on different dates, and one student can borrow several books. Which primary key is the most suitable?",
-    options: { a: "A composite combination of KodBuku and IDMurid (or together with TarikhPinjam)", b: "IDMurid only, because a student is only allowed to borrow one book in a lifetime", c: "TarikhPulang only, because all students return books on different days", d: "No primary key is needed for a loan transaction table" },
+    prompt: "In the table `PINJAMAN_BUKU(KodBuku, IDMurid, TarikhPinjam, TarikhPulang)`, a book can be borrowed by several students and a student can borrow several books. Each student borrows the same book **only once**. Which primary key is the most suitable?",
+    options: { a: "A composite combination of `KodBuku` and `IDMurid`", b: "IDMurid only, because a student is only allowed to borrow one book in a lifetime", c: "TarikhPulang only, because all students return books on different days", d: "No primary key is needed for a loan transaction table" },
     explanation: "When no single attribute is unique for every transaction row (because `IDMurid` and `KodBuku` can each be repeated), a combination of several attributes is used as the primary key (composite key).",
   },
   "f4-2.2.1-q07": {
@@ -4077,11 +4064,6 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Because if `KodBuku` or `IDMurid` is missing, the `TarikhHantar` of the loan cannot be determined", b: "Because `TarikhHantar` depends on `KodBuku` only, without taking the borrower into account", c: "Because `TarikhHantar` is determined by the student's `NoTelefonBimbit` attribute", d: "Because `TarikhHantar` itself is the single primary key of the `BUKU` table" },
     explanation: "The textbook explains that if one of the primary keys (`KodBuku` or `IDMurid`) is missing, the `TarikhHantar` of the book cannot be determined accurately, so it has a full functional dependency on both primary keys.",
   },
-  "f4-2.2.4-q10": {
-    prompt: "Besides full, partial and transitive functional dependencies, what are the other two types of functional dependency stated in the *Tahukah Anda* (Did You Know) section of the textbook?",
-    options: { a: "Single functional dependency and trivial functional dependency", b: "Hierarchical functional dependency and network functional dependency", c: "Manual functional dependency and automatic functional dependency", d: "Composite functional dependency and ellipse functional dependency" },
-    explanation: "The *Tahukah Anda* (Did You Know) section on page 229 states two other types of functional dependency, namely single functional dependency and trivial functional dependency.",
-  },
   "f4-2.2.4-q11": {
     prompt: "In the table `PELANGGAN(NoPelanggan<KP>, Nama, Telefon, Bandar)` (customer), the values of `Nama`, `Telefon` and `Bandar` can be found once `NoPelanggan` is known. What is the reason?",
     options: { a: "Every attribute in a table is stored in the same data type", b: "The primary key attribute depends on all the ordinary attributes in the table", c: "Every attribute in a table depends on the primary key attribute", d: "Every attribute in a table is a foreign key to another table" },
@@ -4114,6 +4096,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`JenisBilik` only", b: "`JenisBilik` and `NamaPenempah`", c: "`NamaPenempah` only", d: "`KodBilik` and `Tarikh`" },
     explanation: "`NamaPenempah` (name of the person who booked) can only be found if both `KodBilik` (room code) and `Tarikh` (date) are known. `JenisBilik` (room type) depends on `KodBilik` only, so it is partial.",
   },
+  "f4-2.2.4-q17": {
+    prompt: "The schema `LATIHAN(IDAtlet<KP>, KodSukan<KP>, NamaAtlet, NamaSukan, JumlahJam)` stores the total training hours of each athlete for each sport. Which attributes have a **partial** functional dependency?",
+    options: { a: "`NamaAtlet` and `NamaSukan`", b: "`JumlahJam` only", c: "`NamaAtlet` and `JumlahJam`", d: "`NamaAtlet`, `NamaSukan` and `JumlahJam`" },
+    explanation: "`NamaAtlet` depends on `IDAtlet` only and `NamaSukan` depends on `KodSukan` only. `JumlahJam` needs both parts of the key, so its dependency is full.",
+  },
   "f4-2.2.5-q01": {
     prompt: "Arrange the stages of the table normalisation process from the original unnormalised state until it reaches third normal form (`3NF`).",
     steps: { s1: "Identify a table that has non-atomic columns (combined attributes) and a lot of duplicated attribute values", s2: "Make sure that all table columns are atomic and identify the primary key attributes (<KP>) in the relational schema", s3: "Remove partial functional dependencies by separating the attributes concerned into new tables linked through <KA>", s4: "Remove transitive functional dependencies between ordinary attributes so that all tables are free of partial and transitive dependencies" },
@@ -4125,7 +4112,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "From the `1NF` schema `BUKU_PINJAMAN`, two partial dependencies are separated to reach `2NF`: the student attributes into `MURID` and the book attributes into `BUKU`. These two separations can be done in either order, and the remainder becomes `PINJAMAN(KodBuku <KP> <KA>, IDMurid <KP> <KA>, TarikhPinjam, TarikhHantar)`. Finally, according to the textbook example, the dependency of `NamaMurid` on `NoTelefonBimbit` is separated into the table `TELEFON` (`3NF`).",
   },
   "f4-2.2.5-q03": {
-    prompt: "Given the unnormalised table `PEPERIKSAAN` (Activity 39 of the textbook) with the combined columns `Kertas(KodUjian, Subjek)` and `Murid(IDMurid, NamaMurid, Tingkatan)` as well as `TarikhUjian`, `Markah` and `Gred`. Arrange the steps for normalising it to `3NF`.",
+    prompt: "Given the unnormalised table `PEPERIKSAAN` with the combined columns `Kertas(KodUjian, Subjek)` and `Murid(IDMurid, NamaMurid, Tingkatan)` as well as `TarikhUjian`, `Markah` and `Gred`. Each test is held on one date only for all students, and the grade is determined by the mark. Arrange the steps for normalising it to `3NF`.",
     steps: { s1: "Separate all combined columns so that they are atomic to form the 1NF schema PEPERIKSAAN(KodUjian <KP>, Subjek, IDMurid <KP>, NamaMurid, Tingkatan, TarikhUjian, Markah, Gred)", s2: "Identify the partial dependencies: Subjek and TarikhUjian depend on KodUjian only, whereas NamaMurid and Tingkatan depend on IDMurid only", s3: "Form the 2NF schemas: UJIAN(KodUjian <KP>, Subjek, TarikhUjian), MURID(IDMurid <KP>, NamaMurid, Tingkatan) and MARKAH_UJIAN(KodUjian <KP> <KA>, IDMurid <KP> <KA>, Markah, Gred)", s4: "Remove the transitive dependency Markah → Gred to form 3NF with the table GRED_MARKAH(Markah <KP>, Gred) and Markah <KA> in MARKAH_UJIAN" },
     explanation: "The combined columns `Kertas` and `Murid` are made atomic (`1NF`), the partial dependencies on `KodUjian` and `IDMurid` are split (`2NF`), and the transitive dependency of `Gred` on `Markah` is separated (`3NF`).",
   },
@@ -4145,9 +4132,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Normalisation analyses tables based on key attributes and functional dependencies to split unnormalised tables into relational tables that reduce data redundancy/duplication.",
   },
   "f4-2.2.5-q07": {
-    prompt: "Why is the original table `BUKU PINJAMAN` in Figure 2.38 of the textbook categorised as being in unnormalised form (`0NF`)?",
-    options: { a: "The `Buku` column is not atomic because it combines `KodBuku`, `NamaBuku` and `Pengarang`", b: "All its columns are already atomic and all partial and transitive dependencies have been removed", c: "The table contains only one record row without any student data", d: "The table uses the object-oriented model and not a row-column table" },
-    explanation: "A `0NF` table has columns that are not atomic (a combination of several attributes under one column heading or several values in one cell) in addition to a high amount of repeated data.",
+    prompt: "Why is the table `BUKU_PINJAMAN` below categorised as being in unnormalised form (`0NF`)?",
+    options: { a: "The `Buku` column is not atomic because it combines the book code, book name and author", b: "All its columns are already atomic and no partial or transitive dependencies remain", c: "The table stores `IDMurid` together with the borrowing date and the return date", d: "The table uses the object-oriented model and not a row-column table" },
+    explanation: "Each cell in the `Buku` column holds three values at once: the book code, the book name and the author. A column like this is not atomic, so the table is still `0NF`. To reach `1NF`, the `Buku` column must be split into `KodBuku`, `NamaBuku` and `Pengarang`.",
   },
   "f4-2.2.5-q08": {
     prompt: "After converting the schema to `2NF`, we obtain the table `BUKU(KodBuku <KP>, NamaBuku, Pengarang)`. Why does this `BUKU` table also already meet the `3NF` criteria without needing to be split further?",
@@ -4158,11 +4145,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What are the complete criteria for a database schema that has reached third normal form (`3NF`)?",
     options: { a: "Atomic columns, every table has a primary key, and there are no partial or transitive dependencies", b: "All columns are atomic but partial and transitive functional dependencies are still kept", c: "There are no partial functional dependencies, but transitive functional dependencies still exist between ordinary attributes", d: "None of the tables have any foreign keys to link records any more" },
     explanation: "At the `3NF` stage, all the criteria of `1NF` (atomic + `<KP>`) and `2NF` (no partial dependencies) are met, and all transitive functional dependencies have been completely removed.",
-  },
-  "f4-2.2.5-q10": {
-    prompt: "What is an example of a normal form that is higher than `3NF`, as stated in the textbook?",
-    options: { a: "Boyce-Codd Normal Form (BCNF)", b: "Unnormalised Normal Form (0NF)", c: "Chen-Ellison Normal Form (CENF)", d: "First Hierarchical Normal Form (1HF)" },
-    explanation: "The *Tahukah Anda* (Did You Know) section on page 235 states that there are normal forms higher than `3NF`, for example Boyce-Codd Normal Form (`BCNF`).",
   },
   "f4-2.2.5-q11": {
     prompt: "Study the wide sales table below. What problem can be seen clearly in this table?",
@@ -5026,7 +5008,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "In the KURSUS table, kodKursus is a single primary key (so it is already 2NF), but alamatPengajar is determined by pengajar (non-key), which is a transitive functional dependency that needs to be removed to reach 3NF.",
   },
   "f4-2.4.1-q09": {
-    prompt: "Why is a table that is left in `1NF` still not suitable to be implemented directly in a database system?",
+    prompt: "A `1NF` table stores participant details, course details and test results together. Why is this table still not suitable to be used directly in a database system?",
     options: { a: "The participant details are still repeated for every test taken, which is data redundancy", b: "The Microsoft Access software cannot store tables that have more than three attributes", c: "A 1NF table does not have any rows or columns to be filled with records", d: "Because a 1NF table has already been split into too many small tables without foreign keys" },
     explanation: "Converting 0NF to 1NF only makes the values atomic but does not reduce the repetition of participant and course details; this data redundancy causes update, insertion and deletion anomalies.",
   },
@@ -5628,7 +5610,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The main functions of the program are taking input, calculating and showing the answer. Reset is an extra function that clears the existing input.",
   },
   "f4-3.2.2-q01": {
-    prompt: "Arrange the five main steps for producing the display prototype of the 'Two Number Calculation Program' using the Java NetBeans software in the order given in the textbook.",
+    prompt: "Arrange the five main steps for producing the display prototype of the 'Two Number Calculation Program' using the Java NetBeans software. All the labels are placed first, followed by the text boxes and finally the buttons.",
     steps: { s1: "Select jForm, draw a Swing Containers Panel, set the Title 'Two Number Calculation Program' in the centre and colour the background grey", s2: "Drag and drop the jLabel components and change the text to Number 1, Operation, Number 2, Answer and the symbol '='", s3: "Drag and drop the jTextField components, clear the original text and disable the editable property on jTextField3 (the answer box)", s4: "Adjust the size of all the text fields as set out in the storyboard sketch", s5: "Drag and drop the jButton components, change the labels to the operation symbols and Reset/Exit, and colour the button backgrounds blue" },
     explanation: "The build order in NetBeans starts with the jForm/jPanel container, followed by the static labels (jLabel), the text fields (jTextField), adjusting the field sizes, and finally the control buttons (jButton).",
   },

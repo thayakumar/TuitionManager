@@ -934,8 +934,8 @@ export const checkpoints: Checkpoint[] = [
         id: "f3-2.1.3-ii-q01",
         kind: "input",
         skill: "apply",
-        prompt:
-          "Mengikut jadual Caesar Cipher buku teks (Rajah 2.7, baris abjad sifer dianjak `K = 5` tempat ke kanan:\nBiasa: `A B C D E F G H I ...`\nSifer: `V W X Y Z A B C D ...`),\napakah teks sifer bagi perkataan `BIJAK`?",
+        prompt: "Gunakan jadual Caesar Cipher `K = 5` di bawah. Baris atas ialah teks biasa dan baris bawah ialah teks sifer. Apakah teks sifer bagi perkataan `BIJAK`?",
+        code: "A B C D E F G H I J K L M\nV W X Y Z A B C D E F G H\n\nN O P Q R S T U V W X Y Z\nI J K L M N O P Q R S T U",
         accept: ["WDEVF"],
         placeholder: "Taip 5 huruf...",
         traps: [
@@ -987,27 +987,11 @@ export const checkpoints: Checkpoint[] = [
           "Daripada baris teks sifer ke baris teks biasa: `Z`→`B`, `S`→`U`, `I`→`K`, `S`→`U` = `BUKU`.",
       },
       {
-        id: "f3-2.1.3-ii-q05",
-        kind: "input",
-        skill: "apply",
-        prompt:
-          "Merujuk Uji Kendiri 2.1 Soalan 6 (halaman 55 buku teks), diberi tip kunci `K = (30 - (90 ÷ 30)) ÷ 3`. Berapakah nilai kunci `K`?",
-        accept: ["9"],
-        inputMode: "numeric",
-        placeholder: "Taip nilai K...",
-        traps: [
-          { answer: "0", misconception: "mc-f3-21-substitution" },
-          { answer: "27", misconception: "mc-f3-21-substitution" },
-        ],
-        explanation:
-          "Kira pembahagian dalam kurungan dahulu: `90 ÷ 30 = 3`, kemudian `30 - 3 = 27`, dan `27 ÷ 3 = 9`.",
-      },
-      {
         id: "f3-2.1.3-ii-q06",
         kind: "input",
         skill: "recall",
-        prompt:
-          "Dalam grid **Pigpen Cipher** piawai (Rajah 2.8 buku teks), petak tengah yang dikelilingi empat garis sempadan penuh TANPA titik mewakili huruf `E`. Huruf apakah yang diwakili oleh petak tengah empat sempadan penuh DENGAN SATU TITIK di dalamnya?",
+        prompt: "Dalam **Pigpen Cipher**, grid pertama tanpa titik diisi dengan `A` hingga `I`. Grid kedua, yang mempunyai satu titik dalam setiap petak, diisi dengan `J` hingga `R` mengikut susunan yang sama (kiri ke kanan, atas ke bawah). Huruf apakah yang diwakili oleh petak **tengah dengan satu titik**?",
+        code: "Grid 1 (tanpa titik)    Grid 2 (bertitik)\n A | B | C                J | . | .\n---+---+---              ---+---+---\n D | E | F                . | ? | .\n---+---+---              ---+---+---\n G | H | I                . | . | R",
         accept: ["N"],
         placeholder: "Taip satu abjad...",
         traps: [
@@ -1021,16 +1005,15 @@ export const checkpoints: Checkpoint[] = [
         id: "f3-2.1.3-ii-q07",
         kind: "input",
         skill: "recall",
-        prompt:
-          "Dalam bahagian silang `X` tanpa titik bagi **Pigpen Cipher** (`S, T, U, V`), simbol bentuk `V` terbuka di atas (bahagian atas silang `X` tanpa titik) mewakili abjad apa?",
-        accept: ["S"],
+        prompt: "Silang **Pigpen Cipher** di bawah diisi dengan `S`, `T`, `U` dan `V`. Setiap huruf diwakili oleh bentuk garis yang mengapitnya. Huruf apakah yang diwakili oleh simbol `<`?",
+        code: "  \\  S  /\n   \\   /\n T   X   U\n   /   \\\n  /  V  \\",
+        accept: ["U"],
         placeholder: "Taip satu abjad...",
         traps: [
-          { answer: "W", misconception: "mc-f3-21-substitution" },
+          { answer: "T", misconception: "mc-f3-21-substitution" },
           { answer: "V", misconception: "mc-f3-21-substitution" },
         ],
-        explanation:
-          "Dalam Rajah 2.8, silang `X` pertama (tanpa titik) meletakkan `S` di bahagian atas (`∨`), `T` di kiri, `U` di kanan dan `V` di bawah; silang kedua bertitik mewakili `W, X, Y, Z`.",
+        explanation: "Ruang di sebelah kanan silang diapit oleh dua garis yang bertemu di kiri, iaitu bentuk `<`. Huruf dalam ruang itu ialah `U`. Ruang `T` di kiri pula berbentuk `>`.",
       },
       {
         id: "f3-2.1.3-ii-q08",
@@ -1215,6 +1198,17 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "b",
         explanation: "Setiap huruf digantikan dengan huruf sebelumnya: `B`→`A`, `O`→`N`, `L`→`K`, `A`→`Z`.",
+      },
+      {
+        id: "f3-2.1.3-ii-q21",
+        kind: "input",
+        skill: "apply",
+        prompt: "Gunakan jadual Caesar Cipher `K = 2` di bawah. Baris atas ialah teks biasa dan baris bawah ialah teks sifer. Sulitkan `RUMAH`.",
+        code: "A B C D E F G H I J K L M\nY Z A B C D E F G H I J K\n\nN O P Q R S T U V W X Y Z\nL M N O P Q R S T U V W X",
+        accept: ["PSKYF"],
+        inputMode: "text",
+        placeholder: "5 huruf besar",
+        explanation: "Cari setiap huruf pada baris Biasa dan ambil huruf di bawahnya: R→P, U→S, M→K, A→Y, H→F. Teks sifernya `PSKYF`.",
       },
     ],
   },
@@ -2152,21 +2146,6 @@ export const checkpoints: Checkpoint[] = [
     draw: 9,
     items: [
       {
-        id: "f3-2.1.6-q01",
-        kind: "input",
-        skill: "apply",
-        prompt:
-          "Merujuk Contoh 2.10 buku teks (kaedah sifer baharu Safri menggunakan kunci `1` hingga `6`), jika `kunci (k) = 5` dipilih (Uji Minda 2.7 halaman 52), apakah urutan 6 nombor kunci dalam jadual asas? (Pisahkan dengan koma, contoh: `2,3,4,5,6,1`)",
-        accept: ["5,6,1,2,3,4", "5, 6, 1, 2, 3, 4"],
-        placeholder: "6 nombor dipisahkan koma...",
-        traps: [
-          { answer: "5,4,3,2,1,6", misconception: "mc-f3-21-substitution" },
-          { answer: "1,2,3,4,5,6", misconception: "mc-f3-21-substitution" },
-        ],
-        explanation:
-          "Jadual asas bermula dengan nilai `k` pilihan iaitu `5`, diikuti `6`, dan berpusing semula `1, 2, 3, 4`.",
-      },
-      {
         id: "f3-2.1.6-q02",
         kind: "input",
         skill: "apply",
@@ -2405,6 +2384,16 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "b",
         explanation: "Rahsia Rail Fence Cipher ialah nombor kunci untuk membina jadualnya. Jika rahsia itu terbocor, maklumat dapat dinyahsulitkan dengan mudah.",
+      },
+      {
+        id: "f3-2.1.6-q19",
+        kind: "input",
+        skill: "apply",
+        prompt: "Farah mencipta sifer dua langkah: (1) songsangkan perkataan, kemudian (2) gantikan setiap huruf dengan huruf **selepasnya** dalam abjad (`A` menjadi `B`). Apakah teks sifer bagi `NASI`?",
+        accept: ["JTBO"],
+        inputMode: "text",
+        placeholder: "4 huruf besar",
+        explanation: "Songsangkan `NASI` menjadi `ISAN`. Kemudian I→J, S→T, A→B, N→O. Teks sifernya `JTBO`.",
       },
     ],
   },

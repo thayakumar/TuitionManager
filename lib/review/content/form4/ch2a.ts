@@ -2064,12 +2064,11 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-2.2.1-q06",
         kind: "mcq",
         skill: "analyse",
-        prompt:
-          "Dalam jadual `PINJAMAN_BUKU(KodBuku, IDMurid, TarikhPinjam, TarikhPulang)`, buku yang sama boleh dipinjam oleh murid berlainan pada tarikh berbeza, dan seorang murid boleh meminjam beberapa buku. Kunci primer manakah yang paling sesuai?",
+        prompt: "Dalam jadual `PINJAMAN_BUKU(KodBuku, IDMurid, TarikhPinjam, TarikhPulang)`, sebuah buku boleh dipinjam oleh beberapa murid dan seorang murid boleh meminjam beberapa buku. Setiap murid meminjam buku yang sama **sekali sahaja**. Kunci primer manakah yang paling sesuai?",
         options: [
           {
             id: "a",
-            text: "Gabungan komposit KodBuku dan IDMurid (atau bersama TarikhPinjam)",
+            text: "Gabungan komposit `KodBuku` dan `IDMurid`",
           },
           {
             id: "b",
@@ -3524,35 +3523,6 @@ export const checkpoints: Checkpoint[] = [
           "Buku teks menjelaskan bahawa jika tiada salah satu kunci primer (`KodBuku` atau `IDMurid`), `TarikhHantar` buku tidak dapat ditentukan secara tepat — maka ia mempunyai kebergantungan fungsi sepenuh terhadap kedua-dua kunci primer.",
       },
       {
-        id: "f4-2.2.4-q10",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Selain kebergantungan fungsi sepenuh, separa dan transitif, apakah dua lagi jenis kebergantungan fungsi yang dinyatakan dalam ruangan *Tahukah Anda* buku teks?",
-        options: [
-          {
-            id: "a",
-            text: "Kebergantungan fungsi tunggal dan kebergantungan fungsi trivial",
-          },
-          {
-            id: "b",
-            text: "Kebergantungan fungsi hierarki dan kebergantungan fungsi rangkaian",
-            misconception: "mc-f4-2a-hierarchy-vs-network",
-          },
-          {
-            id: "c",
-            text: "Kebergantungan fungsi manual dan kebergantungan fungsi automatik",
-          },
-          {
-            id: "d",
-            text: "Kebergantungan fungsi komposit dan kebergantungan fungsi elips",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Ruangan *Tahukah Anda* pada halaman 229 menyatakan dua lagi jenis kebergantungan fungsi iaitu kebergantungan fungsi tunggal dan kebergantungan fungsi trivial.",
-      },
-      {
         id: "f4-2.2.4-q11",
         kind: "mcq",
         skill: "understand",
@@ -3650,6 +3620,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "`NamaPenempah` hanya dapat ditentukan jika `KodBilik` dan `Tarikh` kedua-duanya diketahui. `JenisBilik` pula bergantung kepada `KodBilik` sahaja, jadi ia separa.",
       },
+      {
+        id: "f4-2.2.4-q17",
+        kind: "mcq",
+        skill: "apply",
+        prompt: "Skema `LATIHAN(IDAtlet<KP>, KodSukan<KP>, NamaAtlet, NamaSukan, JumlahJam)` menyimpan jumlah jam latihan setiap atlet bagi setiap sukan. Atribut yang manakah mempunyai kebergantungan fungsi **separa**?",
+        options: [
+          { id: "a", text: "`NamaAtlet` dan `NamaSukan`" },
+          { id: "b", text: "`JumlahJam` sahaja" },
+          { id: "c", text: "`NamaAtlet` dan `JumlahJam`" },
+          { id: "d", text: "`NamaAtlet`, `NamaSukan` dan `JumlahJam`" },
+        ],
+        answer: "a",
+        explanation: "`NamaAtlet` bergantung kepada `IDAtlet` sahaja dan `NamaSukan` bergantung kepada `KodSukan` sahaja. `JumlahJam` memerlukan kedua-dua bahagian kunci, jadi kebergantungannya sepenuh.",
+      },
     ],
   },
 
@@ -3726,8 +3710,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-2.2.5-q03",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Diberikan jadual tidak ternormal `PEPERIKSAAN` (Aktiviti 39 buku teks) dengan lajur gabungan `Kertas(KodUjian, Subjek)` dan `Murid(IDMurid, NamaMurid, Tingkatan)` serta `TarikhUjian`, `Markah` dan `Gred`. Susun langkah penormalannya sehingga `3NF`.",
+        prompt: "Diberikan jadual tidak ternormal `PEPERIKSAAN` dengan lajur gabungan `Kertas(KodUjian, Subjek)` dan `Murid(IDMurid, NamaMurid, Tingkatan)` serta `TarikhUjian`, `Markah` dan `Gred`. Setiap ujian diadakan pada satu tarikh sahaja untuk semua murid, dan gred ditentukan oleh markah. Susun langkah penormalannya sehingga `3NF`.",
         steps: [
           {
             id: "s1",
@@ -3840,20 +3823,21 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-2.2.5-q07",
         kind: "mcq",
         skill: "understand",
-        prompt: "Mengapakah jadual asal `BUKU PINJAMAN` dalam Rajah 2.38 buku teks dikategorikan berada dalam bentuk tidak ternormal (`0NF`)?",
+        prompt: "Mengapakah jadual `BUKU_PINJAMAN` di bawah dikategorikan berada dalam bentuk tidak ternormal (`0NF`)?",
+        code: "Buku                          | IDMurid | TarikhPinjam | TarikhHantar\n------------------------------+---------+--------------+-------------\nB01, Asas Java, Lim Wei       | M101    | 03-Mac-2025  | 10-Mac-2025\nB02, Dunia Robot, Siti Aminah | M102    | 04-Mac-2025  | 11-Mac-2025\nB01, Asas Java, Lim Wei       | M103    | 12-Mac-2025  | 19-Mac-2025",
         options: [
           {
             id: "a",
-            text: "Lajur `Buku` tidak atomik kerana menggabungkan `KodBuku`, `NamaBuku` dan `Pengarang`",
+            text: "Lajur `Buku` tidak atomik kerana menggabungkan kod buku, nama buku dan pengarang",
           },
           {
             id: "b",
-            text: "Semua lajurnya sudah atomik dan semua kebergantungan separa serta transitif telah dihapuskan",
+            text: "Semua lajurnya sudah atomik dan tiada lagi kebergantungan separa serta transitif",
             misconception: "mc-f4-2a-nf-stage-order",
           },
           {
             id: "c",
-            text: "Jadual tersebut hanya mengandungi satu baris rekod sahaja tanpa sebarang data murid",
+            text: "Jadual itu menyimpan `IDMurid` bersama tarikh pinjam dan tarikh hantar",
           },
           {
             id: "d",
@@ -3862,8 +3846,7 @@ export const checkpoints: Checkpoint[] = [
           },
         ],
         answer: "a",
-        explanation:
-          "Jadual `0NF` mempunyai lajur yang tidak atomik (gabungan beberapa atribut di bawah satu tajuk lajur atau beberapa nilai dalam satu sel) di samping pengulangan data yang tinggi.",
+        explanation: "Setiap sel dalam lajur `Buku` menyimpan tiga nilai serentak, iaitu kod buku, nama buku dan pengarang. Lajur seperti ini tidak atomik, maka jadual itu masih `0NF`. Untuk mencapai `1NF`, lajur `Buku` perlu dipecahkan kepada `KodBuku`, `NamaBuku` dan `Pengarang`.",
       },
       {
         id: "f4-2.2.5-q08",
@@ -3924,34 +3907,6 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation:
           "Pada peringkat `3NF`, kesemua kriteria `1NF` (atomik + `<KP>`) dan `2NF` (tiada kebergantungan separa) dipenuhi, dan semua kebergantungan fungsi transitif telah dihapuskan sepenuhnya.",
-      },
-      {
-        id: "f4-2.2.5-q10",
-        kind: "mcq",
-        skill: "recall",
-        prompt: "Apakah contoh bentuk penormalan yang lebih tinggi daripada `3NF` seperti yang dinyatakan dalam buku teks?",
-        options: [
-          {
-            id: "a",
-            text: "Bentuk Penormalan Boyce-Codd (BCNF)",
-          },
-          {
-            id: "b",
-            text: "Bentuk Penormalan Tidak Ternormal (0NF)",
-            misconception: "mc-f4-2a-nf-stage-order",
-          },
-          {
-            id: "c",
-            text: "Bentuk Penormalan Chen-Ellison (CENF)",
-          },
-          {
-            id: "d",
-            text: "Bentuk Penormalan Hierarki Pertama (1HF)",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Ruangan *Tahukah Anda* pada halaman 235 menyatakan bahawa terdapat bentuk penormalan yang lebih tinggi daripada `3NF`, contohnya Bentuk Penormalan Boyce-Codd (`BCNF`).",
       },
       {
         id: "f4-2.2.5-q11",
@@ -4107,7 +4062,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "multi",
         skill: "understand",
         prompt:
-          "Berdasarkan Latihan Formatif 2.2 buku teks, pilih TIGA penyataan yang **BENAR** tentang reka bentuk dan penormalan pangkalan data.",
+          "Pilih TIGA penyataan yang **BENAR** tentang reka bentuk dan penormalan pangkalan data.",
         options: [
           {
             id: "a",

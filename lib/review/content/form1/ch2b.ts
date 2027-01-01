@@ -159,14 +159,14 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2.1-q10",
         kind: "match",
         skill: "recall",
-        prompt: "Padankan kod perduaan skala kelabu 2-bit daripada Jadual 2.9 buku teks dengan tona warnanya.",
+        prompt: "Skala kelabu 2-bit menggunakan empat kod. Kod paling kecil ialah warna putih, dan tonanya menjadi semakin gelap apabila nilai kod bertambah. Padankan setiap kod dengan tona warnanya.",
         pairs: [
           { id: "p1", left: "00", right: "Putih" },
           { id: "p2", left: "01", right: "Kelabu cerah" },
           { id: "p3", left: "10", right: "Kelabu gelap" },
           { id: "p4", left: "11", right: "Hitam" },
         ],
-        explanation: "Jadual 2.9 menunjukkan perwakilan skala kelabu 2-bit menggunakan empat kod: 00 (Putih), 01 (Kelabu cerah), 10 (Kelabu gelap) dan 11 (Hitam).",
+        explanation: "Nilai kod bertambah daripada 00, 01, 10 hingga 11, jadi tonanya berubah daripada Putih, Kelabu cerah, Kelabu gelap hingga Hitam.",
       },
       {
         id: "f1-2.2.1-q11",
@@ -396,7 +396,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2.2-q11",
         kind: "mcq",
         skill: "recall",
-        prompt: "Dalam Praktis Aplikasi 2.1, perisian aplikasi manakah digunakan untuk menyimpan satu gambar foto sebagai JPG, GIF, BMP, TIFF dan PNG?",
+        prompt: "Perisian aplikasi manakah boleh digunakan untuk menyimpan satu gambar foto sebagai JPG, GIF, BMP, TIFF dan PNG?",
         options: [
           { id: "a", text: "Audacity" },
           { id: "b", text: "IrfanView" },
@@ -1127,7 +1127,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-2.2.5-q11",
         kind: "mcq",
         skill: "recall",
-        prompt: "Apakah perisian penyuntingan audio percuma yang digunakan dalam Bab 2.2 buku teks ASK Tingkatan 1 untuk meneliti fail WAV, MP3 dan MIDI?",
+        prompt: "Apakah perisian penyuntingan audio percuma yang boleh digunakan untuk meneliti fail audio seperti WAV dan MP3?",
         options: [
           { id: "a", text: "Audacity" },
           { id: "b", text: "IrfanView", misconception: "data-unit-mismatch" },
@@ -1135,7 +1135,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "d", text: "Scratch" },
         ],
         answer: "a",
-        explanation: "Perisian IrfanView digunakan bagi imej dalam 2.2.2–2.2.3, manakala Audacity digunakan bagi audio dalam 2.2.4–2.2.5.",
+        explanation: "Audacity ialah perisian penyuntingan audio. IrfanView digunakan bagi imej, Notepad bagi teks dan Scratch bagi membina atur cara.",
       },
       {
         id: "f1-2.2.5-q12",

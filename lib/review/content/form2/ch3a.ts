@@ -2886,7 +2886,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-3.1.5-q13",
         kind: "mcq",
         skill: "recall",
-        prompt: "Dalam Contoh 3.21, apakah yang dilakukan selepas pernyataan masalah dan sebelum segmen kod ditulis?",
+        prompt: "Pernyataan masalah sudah difahami. Apakah yang patut dilakukan **sebelum** menulis segmen kod supaya aliran penyelesaian jelas?",
         options: [
           { id: "a", text: "Melukis carta alir" },
           { id: "b", text: "Menguji segmen kod" },

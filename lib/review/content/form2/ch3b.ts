@@ -1843,7 +1843,8 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.2-q10",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Apakah perubahan utama yang menukarkan satu `gelung_tak_terhingga.py` kepada `gelung_terhingga.py` dalam Amali Komputer 3.3?",
+        "prompt": "Gelung `while` di bawah berulang tanpa henti. Apakah perubahan yang menjadikannya gelung terhingga?",
+        code: "kira = 1\nwhile kira <= 5:\n    print(kira)",
         "options": [
           {
             "id": "a",
@@ -2173,7 +2174,7 @@ export const checkpoints: Checkpoint[] = [
         "id": "f2-3.2.3-q08",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Dalam permainan meneka nombor Contoh 3.29, struktur kawalan manakah yang digunakan bersama-sama?",
+        "prompt": "Satu atur cara permainan meneka nombor menetapkan nombor rahsia, meminta tekaan berulang kali sehingga betul, memberi petunjuk sama ada tekaan terlalu besar atau terlalu kecil, kemudian mencetak \"Syabas!\" sebanyak 5 kali. Struktur kawalan manakah yang digunakan bersama-sama?",
         "options": [
           {
             "id": "a",
@@ -2196,13 +2197,13 @@ export const checkpoints: Checkpoint[] = [
           }
         ],
         "answer": "a",
-        "explanation": "Contoh 3.29 menggabungkan pengisytiharan jujukan, gelung `while` untuk meneka sehingga betul, struktur pilihan untuk memberi petunjuk lebih besar/kecil, dan gelung `for` untuk mencetak 'Syabas!' 5 kali."
+        "explanation": "Atur cara ini menggabungkan pengisytiharan jujukan, gelung `while` untuk meneka sehingga betul, struktur pilihan untuk memberi petunjuk lebih besar/kecil, dan gelung `for` untuk mencetak 'Syabas!' 5 kali."
       },
       {
         "id": "f2-3.2.3-q09",
         "kind": "mcq",
         "skill": "understand",
-        "prompt": "Dalam Amali Komputer 3.6 (`main_tekaan.py`), mengapakah syarat ulangan digabungkan dengan semakan bilangan peluang meneka?",
+        "prompt": "Dalam satu permainan meneka nombor, pemain diberi 3 peluang. Mengapakah syarat gelung `while` digabungkan dengan semakan bilangan peluang?",
         "options": [
           {
             "id": "a",

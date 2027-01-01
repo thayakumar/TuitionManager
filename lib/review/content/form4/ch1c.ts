@@ -2008,38 +2008,6 @@ export const checkpoints: Checkpoint[] = [
           "Pengepala subatur cara terdiri daripada skop/kata kunci khas (`public static`), jenis data pulangan (`int`), nama subatur cara (`kiraLuas`) dan bekas parameter `(int panjang, int lebar)`.",
       },
       {
-        id: "f4-1.6-b08",
-        kind: "sort",
-        skill: "trace",
-        prompt:
-          "Diberi `String[] negara = new String[4]; negara[0] = \"Malaysia\"; negara[2] = \"Brunei\";` dan `int[] kod = new int[4]; kod[1] = 60;`. Asingkan setiap capaian elemen mengikut nilai yang tersimpan di dalam sel memorinya.",
-        buckets: [
-          { id: "bernilai", label: "Menyimpan data yang diumpukkan" },
-          { id: "null", label: "Menyimpan nilai lalai null" },
-          { id: "sifar", label: "Menyimpan nilai lalai 0" },
-        ],
-        cards: [
-          { id: "c1", text: "negara[0]", bucket: "bernilai" },
-          {
-            id: "c2",
-            text: "negara[1]",
-            bucket: "null",
-            misconception: "mc-f4-1c-array-index-one",
-          },
-          { id: "c3", text: "negara[3]", bucket: "null" },
-          { id: "c4", text: "kod[1]", bucket: "bernilai" },
-          {
-            id: "c5",
-            text: "kod[0]",
-            bucket: "sifar",
-            misconception: "mc-f4-1c-array-index-one",
-          },
-          { id: "c6", text: "kod[3]", bucket: "sifar" },
-        ],
-        explanation:
-          "Sel tatasusunan `String[]` yang belum diumpukkan nilai memegang `null` (`negara[1]`, `negara[3]`), manakala sel `int[]` yang belum diumpukkan memegang nilai lalai `0` (`kod[0]`, `kod[2]`, `kod[3]`).",
-      },
-      {
         id: "f4-1.6-b09",
         kind: "order",
         skill: "apply",

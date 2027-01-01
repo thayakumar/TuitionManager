@@ -2485,21 +2485,6 @@ export const checkpoints: Checkpoint[] = [
           "Jadual mesti dibina dahulu kerana objek lain bergantung padanya, dan laporan dijana terakhir daripada hasil pertanyaan. Borang dan pertanyaan ialah objek berasingan, jadi kedua-duanya boleh dibina dalam mana-mana urutan; buku teks menggunakan aliran Table → Form (kemasukan data) → Query (capaian/tapisan) → Report (persembahan/cetakan).",
       },
       {
-        id: "f3-4.1.9-q05",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Susun cara menamakan semula (*Rename*) sebuah laporan yang telah disimpan dalam panel All Access Objects (Uji Minda 4.16).",
-        steps: [
-          { id: "s1", text: "Pastikan tab laporan yang ingin dinamakan semula telah ditutup terlebih dahulu" },
-          { id: "s2", text: "Klik kanan tetikus pada nama laporan tersebut di ruangan All Access Objects" },
-          { id: "s3", text: "Pilih menu Rename, taip nama baharu laporan dan tekan Enter" },
-        ],
-        misconception: "mc-f3-41-objek-access",
-        explanation:
-          "Objek laporan dalam Access perlu ditutup dahulu sebelum boleh dinamakan semula melalui klik kanan >> Rename.",
-      },
-      {
         id: "f3-4.1.9-q06",
         kind: "mcq",
         skill: "recall",
@@ -2663,6 +2648,20 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "b",
         explanation: "Laporan menetapkan format data dalam bentuk yang menarik dan bermaklumat untuk cetakan dan paparan skrin. Borang pula lebih sesuai untuk memasukkan data.",
+      },
+      {
+        id: "f3-4.1.9-q17",
+        kind: "mcq",
+        skill: "apply",
+        prompt: "Guru mahu satu laporan yang **mengumpulkan** nama murid di bawah kelas masing-masing. Apakah yang perlu dibuat dalam Report Wizard?",
+        options: [
+          { id: "a", text: "Pilih medan `Kelas` sebagai tahap kumpulan (grouping)" },
+          { id: "b", text: "Isih medan `Nama` secara Ascending" },
+          { id: "c", text: "Tukar Orientation kepada Landscape" },
+          { id: "d", text: "Taip `Kelas` sebagai tajuk laporan" },
+        ],
+        answer: "a",
+        explanation: "Tahap kumpulan (grouping) menentukan medan yang mengumpulkan rekod. Apabila `Kelas` dipilih, murid disenaraikan di bawah kelas masing-masing. Isihan hanya mengubah susunan rekod.",
       },
     ],
   },

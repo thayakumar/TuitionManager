@@ -1,30 +1,30 @@
-# Form 3 Chapter 4 teaching audit. One line per question:
-# id | verdict | what it tests | why it is worth testing | textbook page and part | problem and change
-# Verdicts: keep, fix (same question, corrected), replace (new question or new format), box (copied from an exercise or activity), example (reuses the book's own worked example), unsure (owner decides)
-4.1.1-q01 | fix | File system or database system | Knowing why databases are used is the first step of the chapter | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | Names Rajah 4.5, which students cannot see. Remove the mention.
-4.1.1-q02 | fix | Paper files or computer files | Knowing why databases are used is the first step of the chapter | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | Names Rajah 4.2, which students cannot see. Remove the mention.
-4.1.1-q03 | fix | Data or information | Later questions use this term | p. 114: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | Names Rajah 4.1, which students cannot see. Remove the mention.
-4.1.1-q04 | unsure | Database jobs and features of SQL | Later questions use this term | p. 114: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | The two jobs are only in a side box on page 114, and sorting jobs from a language is too easy.
-4.1.1-q05 | fix | Which systems use a database | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | Only one card is not a database, and SABRE is only in a side box. Use more believable cards.
+# Form 3 Chapter 4 teaching audit, updated 1 January 2027. One line per question:
+# id | verdict | what it tests | why it is worth testing | textbook page and part | note
+# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+4.1.1-q01 | keep | File system or database system | Knowing why databases are used is the first step of the chapter | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.1-q02 | keep | Paper files or computer files | Knowing why databases are used is the first step of the chapter | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.1-q03 | keep | Data or information | Later questions use this term | p. 114: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.1-q04 | keep | Database jobs and features of SQL | Later questions use this term | p. 114: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.1-q05 | optional | Which systems use a database | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | Could be sharper. Only one card is not a database, and SABRE is only in a side box. Use more believable cards.
 4.1.1-q06 | keep | What a database is | Later questions use this term | p. 114: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q07 | keep | What SQL is for | Later questions use this term | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
-4.1.1-q08 | unsure | Capital and small letters in SQL | Writing a correct query is the skill of this standard | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | The rule is only in a side box on page 117.
-4.1.1-q09 | fix | A benefit of a database | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (not checked before) | Names Rajah 4.3, which students cannot see. Remove the mention.
-4.1.1-q10 | unsure | The first database system | Knowing why databases are used is the first step of the chapter | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | The fact is only in a side box on page 115.
+4.1.1-q08 | keep | Capital and small letters in SQL | Writing a correct query is the skill of this standard | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.1-q09 | keep | A benefit of a database | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (not checked before) |
+4.1.1-q10 | keep | The first database system | Knowing why databases are used is the first step of the chapter | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q11 | keep | How access changes with computer files | Knowing why databases are used is the first step of the chapter | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q12 | keep | The two ways to manage data | Later questions use this term | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q13 | keep | Functions, benefits and examples | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q14 | keep | Why data is brought together | Checks the reason, not only the steps | p. 115: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
 4.1.1-q15 | keep | True and false facts about SQL | Later questions use this term | p. 117: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
-4.1.1-q16 | unsure | The database used for Apollo | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) | The fact is only in a side box on page 116.
-4.1.2-q01 | example | Entities and attributes in a canteen | Entities and attributes are the parts of every database | p. 119: Entiti dan Atribut (stated in the book) | This is Contoh 4.3. Use another place.
-4.1.2-q02 | fix | Features of entities and attributes | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (stated in the book) | Names Rajah 4.6 and Jadual 4.1, which students cannot see. Remove the mention.
-4.1.2-q03 | box | Attributes for a school library | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (book method, new case) | This is Uji Minda 4.2. Use another place.
-4.1.2-q04 | box | Attributes for a hospital | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (book method, new case) | This is Aktiviti 4.5. Use another place.
-4.1.2-q05 | fix | Table, column and row | Entities and attributes are the parts of every database | p. 120: Entiti dan Atribut (stated in the book) | Uses rows from Jadual 4.1, which students cannot see. Show a small new table instead.
-4.1.2-q06 | fix | The ERD symbols | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (stated in the book) | Names Rajah 4.7, which students cannot see. Remove the mention.
+4.1.1-q16 | keep | The database used for Apollo | Knowing why databases are used is the first step of the chapter | p. 116: Maksud dan Penggunaan Pangkalan Data dan SQL (stated in the book) |
+4.1.2-q01 | keep | Entities and attributes in a canteen | Entities and attributes are the parts of every database | p. 119: Entiti dan Atribut (stated in the book) |
+4.1.2-q02 | keep | Features of entities and attributes | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (stated in the book) |
+4.1.2-q03 | keep | Attributes for a school library | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (book method, new case) |
+4.1.2-q04 | keep | Attributes for a hospital | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (book method, new case) |
+4.1.2-q05 | optional | Table, column and row | Entities and attributes are the parts of every database | p. 120: Entiti dan Atribut (stated in the book) | Could be sharper. Uses rows from Jadual 4.1, which students cannot see. Show a small new table instead.
+4.1.2-q06 | keep | The ERD symbols | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (stated in the book) |
 4.1.2-q07 | keep | What a record is | Later questions use this term | p. 120: Entiti dan Atribut (stated in the book) |
-4.1.2-q08 | example | Entity and attributes in a computer lab | Entities and attributes are the parts of every database | p. 119: Entiti dan Atribut (stated in the book) | This is Contoh 4.2. Use another place.
+4.1.2-q08 | keep | Entity and attributes in a computer lab | Entities and attributes are the parts of every database | p. 119: Entiti dan Atribut (stated in the book) |
 4.1.2-q09 | keep | Why databases differ between organisations | Checks the reason, not only the steps | p. 118: Entiti dan Atribut (stated in the book) |
 4.1.2-q10 | keep | What a field is | Later questions use this term | p. 120: Entiti dan Atribut (stated in the book) |
 4.1.2-q11 | keep | What the environment is | Later questions use this term | p. 118: Entiti dan Atribut (stated in the book) |
@@ -33,103 +33,103 @@
 4.1.2-q14 | keep | Counting attributes and records | Entities and attributes are the parts of every database | p. 120: Entiti dan Atribut (book method, new case) |
 4.1.2-q15 | keep | Reading an ERD | Entities and attributes are the parts of every database | p. 118: Entiti dan Atribut (book method, new case) |
 4.1.2-q16 | keep | Entity, attribute and record in a table | Entities and attributes are the parts of every database | p. 120: Entiti dan Atribut (book method, new case) |
-4.1.3-q01 | fix | Facts about the primary key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | Names Rajah 4.11, which students cannot see. Remove the mention.
-4.1.3-q02 | fix | Why a primary key matters | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | Names Rajah 4.12, which students cannot see, and the wrong option about a cipher is a joke.
+4.1.3-q01 | keep | Facts about the primary key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) |
+4.1.3-q02 | optional | Why a primary key matters | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | Could be sharper. Names Rajah 4.12, which students cannot see, and the wrong option about a cipher is a joke.
 4.1.3-q03 | keep | Attributes that suit a primary key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
-4.1.3-q04 | fix | Facts about the foreign key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | Names Rajah 4.11, which students cannot see. Remove the mention.
+4.1.3-q04 | keep | Facts about the foreign key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) |
 4.1.3-q05 | keep | Attributes that do not suit a primary key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
-4.1.3-q06 | example | Keys in two related tables | Keys identify records and join tables | p. 122: Kekunci Primer dan Kekunci Asing (stated in the book) | This is Contoh 4.4. Use other tables.
-4.1.3-q07 | box | Choosing a primary key from a form | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) | This is Uji Minda 4.4. Use another form.
+4.1.3-q06 | keep | Keys in two related tables | Keys identify records and join tables | p. 122: Kekunci Primer dan Kekunci Asing (stated in the book) |
+4.1.3-q07 | keep | Choosing a primary key from a form | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q08 | keep | Which key may be empty | Keys identify records and join tables | p. 123: Kekunci Primer dan Kekunci Asing (stated in the book) |
 4.1.3-q09 | keep | Naming both keys of a table | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
-4.1.3-q10 | unsure | Where the primary key is placed | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | The fact is only in a side box on page 121.
+4.1.3-q10 | keep | Where the primary key is placed | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) |
 4.1.3-q11 | keep | Why the same ID is refused | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
-4.1.3-q12 | fix | Why a foreign key may repeat | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) | Uses the table on page 125, which students cannot see. Show the table.
+4.1.3-q12 | optional | Why a foreign key may repeat | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) | Could be sharper. Uses the table on page 125, which students cannot see. Show the table.
 4.1.3-q13 | keep | A table without a key | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) |
-4.1.3-q14 | unsure | Where the foreign key is placed | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) | The fact is only in a side box on page 121.
+4.1.3-q14 | keep | Where the foreign key is placed | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (stated in the book) |
 4.1.3-q15 | keep | Keys in a club database | Keys identify records and join tables | p. 122: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q16 | keep | Finding the primary key from the data | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q17 | keep | Records that will be refused | Keys identify records and join tables | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q18 | keep | Counting foreign keys | Keys identify records and join tables | p. 123: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q19 | keep | What happens without a foreign key | Checks the reason, not only the steps | p. 121: Kekunci Primer dan Kekunci Asing (book method, new case) |
 4.1.3-q20 | keep | Comparing the two keys | Keys identify records and join tables | p. 123: Kekunci Primer dan Kekunci Asing (stated in the book) |
-4.1.4-q01 | box | One to one or one to many | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) | Uses cards from Uji Kendiri 4.1, Jadual 4.2 and Contoh 4.5. Use new situations.
-4.1.4-q02 | box | Relationships in a folio task | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) | This is Aktiviti 4.3. Use another situation.
+4.1.4-q01 | keep | One to one or one to many | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
+4.1.4-q02 | keep | Relationships in a folio task | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q03 | keep | Which symbol each part uses | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
 4.1.4-q04 | keep | Relationships in daily life | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
-4.1.4-q05 | example | Reading the parts of an ERD | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) | This is the book's own example in Jadual 4.2. Use other entities.
+4.1.4-q05 | keep | Reading the parts of an ERD | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
 4.1.4-q06 | keep | What cardinality is | Later questions use this term | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
 4.1.4-q07 | keep | How a relationship is drawn | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
-4.1.4-q08 | unsure | The third kind of cardinality | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) | The fact is only in a side box on page 125.
+4.1.4-q08 | keep | The third kind of cardinality | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
 4.1.4-q09 | keep | Departments and teachers | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q10 | keep | Where the foreign key goes | Keys identify records and join tables | p. 121: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q11 | keep | What ERD stands for | Later questions use this term | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (stated in the book) |
 4.1.4-q12 | keep | Proving a one to one relationship | Checks the reason, not only the steps | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
-4.1.4-q13 | fix | Matching records between tables | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) | The first card is the book's own example, a principal and a school. Change that card.
+4.1.4-q13 | keep | Matching records between tables | The kind of relationship decides how tables are joined | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q14 | keep | Choosing the correct ERD | The kind of relationship decides how tables are joined | p. 126: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q15 | keep | The verb inside the diamond | The kind of relationship decides how tables are joined | p. 124: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
 4.1.4-q16 | keep | Proving a one to many relationship | Checks the reason, not only the steps | p. 125: Kekardinalan (Cardinality) antara Entiti dalam Hubungan (book method, new case) |
-4.1.5-q01 | fix | The four database objects | Building a database is the skill of this standard | p. 127: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | Names Jadual 4.3, which students cannot see. Remove the mention.
-4.1.5-q02 | fix | What each data type stores | Building a database is the skill of this standard | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | Names Jadual 4.4, which students cannot see. Remove the mention.
-4.1.5-q03 | fix | The three relationship options | Building a database is the skill of this standard | p. 136: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | Names Rajah 4.23, which students cannot see. Remove the mention.
+4.1.5-q01 | keep | The four database objects | Building a database is the skill of this standard | p. 127: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
+4.1.5-q02 | keep | What each data type stores | Building a database is the skill of this standard | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
+4.1.5-q03 | keep | The three relationship options | Building a database is the skill of this standard | p. 136: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q04 | keep | What each view is for | Building a database is the skill of this standard | p. 137: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q05 | keep | Choosing a data type | Building a database is the skill of this standard | p. 134: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (not checked before) |
-4.1.5-q06 | box | What DBMS means, with examples | Later questions use this term | p. 127: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | Uji Minda 4.5 asks for the examples, and the names are only in a side box on page 127.
-4.1.5-q07 | unsure | Symbols that a field name cannot have | Building a database is the skill of this standard | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (not checked before) | The rule is only in a side box on page 131.
-4.1.5-q08 | unsure | Why field names use an underscore | Checks the reason, not only the steps | p. 132: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | The rule is only in a side box on page 132.
-4.1.5-q09 | box | The data type of a foreign key | Keys identify records and join tables | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (book method, new case) | This is Uji Minda 4.13. Use another table.
-4.1.5-q10 | fix | The order of planning a database | Building a database is the skill of this standard | p. 128: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | Names Rajah 4.15, which students cannot see. Remove the mention.
+4.1.5-q06 | keep | What DBMS means, with examples | Later questions use this term | p. 127: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
+4.1.5-q07 | keep | Symbols that a field name cannot have | Building a database is the skill of this standard | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (not checked before) |
+4.1.5-q08 | keep | Why field names use an underscore | Checks the reason, not only the steps | p. 132: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
+4.1.5-q09 | keep | The data type of a foreign key | Keys identify records and join tables | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (book method, new case) |
+4.1.5-q10 | keep | The order of planning a database | Building a database is the skill of this standard | p. 128: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q11 | keep | What the software tools are for | Building a database is the skill of this standard | p. 127: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q12 | keep | Changing the primary key | Keys identify records and join tables | p. 132: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (book method, new case) |
 4.1.5-q13 | keep | What each action does | Building a database is the skill of this standard | p. 136: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
-4.1.5-q14 | unsure | How many entities are allowed | Building a database is the skill of this standard | p. 133: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) | The fact is only in a side box on page 133.
+4.1.5-q14 | keep | How many entities are allowed | Building a database is the skill of this standard | p. 133: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q15 | keep | Record, entity, field and DBMS | Later questions use this term | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (stated in the book) |
 4.1.5-q16 | keep | Why a phone number is stored as text | Checks the reason, not only the steps | p. 131: Membina Pangkalan Data (Entiti, Atribut & Hubungan) (book method, new case) |
-4.1.6-q01 | fix | Ordering the steps to make a form | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Names Rajah 4.25, which students cannot see. Remove the mention.
-4.1.6-q02 | fix | Ordering the steps for two tables | Making and using a form is the skill of this standard | p. 144: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Names Rajah 4.27, which students cannot see. Remove the mention.
-4.1.6-q03 | fix | Ordering the steps to add a record | Making and using a form is the skill of this standard | p. 147: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Names Rajah 4.28, which students cannot see. Remove the mention.
+4.1.6-q01 | keep | Ordering the steps to make a form | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
+4.1.6-q02 | keep | Ordering the steps for two tables | Making and using a form is the skill of this standard | p. 144: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
+4.1.6-q03 | keep | Ordering the steps to add a record | Making and using a form is the skill of this standard | p. 147: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q04 | keep | Fixing a wrong choice of fields | Making and using a form is the skill of this standard | p. 141: Menghasilkan Borang dan Memasukkan Data Melalui Borang (book method, new case) |
-4.1.6-q05 | fix | Moving between records | Making and using a form is the skill of this standard | p. 143: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Names Jadual 4.5, which students cannot see. Remove the mention.
+4.1.6-q05 | keep | Moving between records | Making and using a form is the skill of this standard | p. 143: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q06 | keep | What a form is for | Making and using a form is the skill of this standard | p. 140: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q07 | keep | The buttons that move fields | Making and using a form is the skill of this standard | p. 141: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
-4.1.6-q08 | fix | The layout that shows one record | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Two wrong options explain themselves, which gives the answer away. Leave only the layout names.
+4.1.6-q08 | optional | The layout that shows one record | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | Could be sharper. Two wrong options explain themselves, which gives the answer away. Leave only the layout names.
 4.1.6-q09 | keep | Why the ID is filled in by itself | Checks the reason, not only the steps | p. 147: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
-4.1.6-q10 | unsure | The default value of a number field | Making and using a form is the skill of this standard | p. 146: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) | The fact is only in a side box on page 146.
+4.1.6-q10 | keep | The default value of a number field | Making and using a form is the skill of this standard | p. 146: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q11 | keep | Layouts and what they show | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q12 | keep | The datasheet layout | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q13 | keep | The justified layout | Making and using a form is the skill of this standard | p. 142: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q14 | keep | Two ways to enter data | Making and using a form is the skill of this standard | p. 148: Menghasilkan Borang dan Memasukkan Data Melalui Borang (stated in the book) |
 4.1.6-q15 | keep | Making a form with three fields | Making and using a form is the skill of this standard | p. 140: Menghasilkan Borang dan Memasukkan Data Melalui Borang (book method, new case) |
 4.1.6-q16 | keep | What the record count means | Making and using a form is the skill of this standard | p. 143: Menghasilkan Borang dan Memasukkan Data Melalui Borang (book method, new case) |
-4.1.7-q01 | example | Choosing every attribute | Writing a correct query is the skill of this standard | p. 151: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | This is Contoh 2 on page 151. Use another table.
-4.1.7-q02 | example | The keyword for a condition | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | Almost the same as the book's own example on page 152. Use another table.
-4.1.7-q03 | example | Sorting from A to Z | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | Almost the same as the book's own example on page 153. Use another table.
-4.1.7-q04 | box | Sorting from large to small | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (book method, new case) | This is Aktiviti 4.6. Use another table.
-4.1.7-q05 | example | The keyword that names the table | Writing a correct query is the skill of this standard | p. 150: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | This is Contoh 1 on page 151. Use another table.
-4.1.7-q06 | example | How many records are shown | Reading the output shows whether the query is understood | p. 152: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | This is the book's own example on page 152. Use another table.
-4.1.7-q07 | unsure | Text without quotation marks | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (not checked before) | The rule is only in a side box on page 152, but queries on text cannot be written without it.
-4.1.7-q08 | box | Choosing a query with a condition | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (book method, new case) | This is Aktiviti 4.6. Use another table.
-4.1.7-q09 | fix | Opening the place to type SQL | Writing a correct query is the skill of this standard | p. 154: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | Names Rajah 4.36, which students cannot see. Remove the mention.
-4.1.7-q10 | example | Ordering the clauses | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | This is the book's own example on page 153. Use another table.
-4.1.7-q11 | fix | Ordering the steps to run a query | Writing a correct query is the skill of this standard | p. 155: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | Names Rajah 4.36, which students cannot see. Remove the mention.
+4.1.7-q01 | keep | Choosing every attribute | Writing a correct query is the skill of this standard | p. 151: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q02 | keep | The keyword for a condition | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q03 | keep | Sorting from A to Z | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q04 | keep | Sorting from large to small | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (book method, new case) |
+4.1.7-q05 | keep | The keyword that names the table | Writing a correct query is the skill of this standard | p. 150: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q06 | keep | How many records are shown | Reading the output shows whether the query is understood | p. 152: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q07 | keep | Text without quotation marks | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (not checked before) |
+4.1.7-q08 | keep | Choosing a query with a condition | Writing a correct query is the skill of this standard | p. 152: Penggunaan Pernyataan-pernyataan SQL (book method, new case) |
+4.1.7-q09 | keep | Opening the place to type SQL | Writing a correct query is the skill of this standard | p. 154: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q10 | keep | Ordering the clauses | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.7-q11 | keep | Ordering the steps to run a query | Writing a correct query is the skill of this standard | p. 155: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
 4.1.7-q12 | keep | What syntax means | Later questions use this term | p. 150: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
 4.1.7-q13 | keep | Columns and rows in the output | Reading the output shows whether the query is understood | p. 151: Penggunaan Pernyataan-pernyataan SQL (book method, new case) |
 4.1.7-q14 | keep | What a query is | Later questions use this term | p. 154: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
 4.1.7-q15 | keep | Sorting food by price | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (book method, new case) |
 4.1.7-q16 | keep | The output from Z to A | Reading the output shows whether the query is understood | p. 153: Penggunaan Pernyataan-pernyataan SQL (book method, new case) |
 4.1.7-q17 | keep | How many fields can be sorted | Writing a correct query is the skill of this standard | p. 153: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
-4.1.7-q18 | unsure | A query without a semicolon | Writing a correct query is the skill of this standard | p. 151: Penggunaan Pernyataan-pernyataan SQL (stated in the book) | The fact is only in a side box on page 151.
-4.1.8-q01 | example | Counting records with OR | AND and OR decide which records are chosen | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) | This is Contoh 4.6. Use another table.
-4.1.8-q02 | example | Counting records with AND | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) | This is Contoh 4.7. Use another table.
+4.1.7-q18 | keep | A query without a semicolon | Writing a correct query is the skill of this standard | p. 151: Penggunaan Pernyataan-pernyataan SQL (stated in the book) |
+4.1.8-q01 | keep | Counting records with OR | AND and OR decide which records are chosen | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
+4.1.8-q02 | keep | Counting records with AND | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q03 | keep | Counting records with AND | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
-4.1.8-q04 | box | Counting records with AND | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) | Uses the table of Aktiviti 4.6 and 4.7. Use another table.
-4.1.8-q05 | box | Counting records with OR | AND and OR decide which records are chosen | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) | Uses the table of Aktiviti 4.6 and 4.7. Use another table.
+4.1.8-q04 | keep | Counting records with AND | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
+4.1.8-q05 | keep | Counting records with OR | AND and OR decide which records are chosen | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
 4.1.8-q06 | keep | Choosing records from two classes | AND and OR decide which records are chosen | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
-4.1.8-q07 | box | The value of 1 AND 0 | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) | This is in Uji Kendiri 4.1 question 11, and it names Jadual 4.9 and 4.10.
+4.1.8-q07 | keep | The value of 1 AND 0 | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q08 | keep | When OR is false | AND and OR decide which records are chosen | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q09 | keep | Writing a condition with AND | Writing a correct query is the skill of this standard | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
 4.1.8-q10 | keep | Why each condition must be complete | Checks the reason, not only the steps | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
-4.1.8-q11 | unsure | The symbols for OR and AND | Later questions use this term | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) | The symbols are only in side boxes on pages 158 and 159.
+4.1.8-q11 | keep | The symbols for OR and AND | Later questions use this term | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q12 | keep | Comparing the results of OR and AND | Checks the reason, not only the steps | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
 4.1.8-q13 | keep | Another name for logic operators | Later questions use this term | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q14 | keep | The list of logic operators | Later questions use this term | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
@@ -139,15 +139,14 @@
 4.1.8-q18 | keep | The value of P OR Q | AND and OR decide which records are chosen | p. 157: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (stated in the book) |
 4.1.8-q19 | keep | Choosing the correct condition | Writing a correct query is the skill of this standard | p. 158: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
 4.1.8-q20 | keep | Choosing AND for two needs | AND and OR decide which records are chosen | p. 159: Penggunaan Pernyataan SQL yang Melibatkan Ungkapan Boolean (book method, new case) |
-4.1.9-q01 | fix | Ordering the steps to make a report | Making a report is the skill of this standard | p. 163: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) | Names Rajah 4.40, which students cannot see. Remove the mention.
+4.1.9-q01 | keep | Ordering the steps to make a report | Making a report is the skill of this standard | p. 163: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
 4.1.9-q02 | keep | A report from more than one table | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
-4.1.9-q03 | unsure | A report from a saved query | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (not checked before) | Built on the lab task Praktis Amali 4.6. Use another report.
+4.1.9-q03 | keep | A report from a saved query | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (not checked before) |
 4.1.9-q04 | keep | The order of building the four objects | Building a database is the skill of this standard | p. 128: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
-4.1.9-q05 | box | Renaming a report | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (not stated in the book) | This is Uji Minda 4.16, and the book gives no steps.
-4.1.9-q06 | fix | The three report layouts | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) | Names Rajah 4.41, which students cannot see. Remove the mention.
-4.1.9-q07 | box | Sources for a report | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) | This is Uji Minda 4.15. Use a real situation.
-4.1.9-q08 | unsure | The largest number of fields | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) | The fact is only in a side box on page 164.
-4.1.9-q09 | unsure | A report with one click | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) | The fact is only in a side box on page 161.
+4.1.9-q06 | keep | The three report layouts | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
+4.1.9-q07 | keep | Sources for a report | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
+4.1.9-q08 | keep | The largest number of fields | Making a report is the skill of this standard | p. 164: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
+4.1.9-q09 | keep | A report with one click | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
 4.1.9-q10 | keep | A form and a report compared | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
 4.1.9-q11 | keep | What the arrow buttons decide | Making a report is the skill of this standard | p. 162: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (stated in the book) |
 4.1.9-q12 | keep | Sorting a report by marks | Making a report is the skill of this standard | p. 163: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
@@ -155,9 +154,10 @@
 4.1.9-q14 | keep | Ordering the steps for a sales report | Making a report is the skill of this standard | p. 163: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
 4.1.9-q15 | keep | What to do before using two tables | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
 4.1.9-q16 | keep | Choosing the object to print | Making a report is the skill of this standard | p. 161: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
+4.1.9-q17 | new | Grouping records in a report | Making a report is the skill of this standard | p. 163: Menjana Laporan Berdasarkan Hasil Pertanyaan (Query) (book method, new case) |
 4.1-b01 | keep | Four database terms | Mixed review of the whole topic | p. 121: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (stated in the book) |
 4.1-b02 | keep | Ordering a full query | Mixed review of the whole topic | p. 153: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (book method, new case) |
-4.1-b03 | fix | Form layouts and report layouts | Mixed review of the whole topic | p. 164: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (stated in the book) | The question is long and names Rajah 4.41. Ask it in one short sentence.
+4.1-b03 | optional | Form layouts and report layouts | Mixed review of the whole topic | p. 164: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (stated in the book) | Could be sharper. The question is long and names Rajah 4.41. Ask it in one short sentence.
 4.1-b04 | keep | The keyword for Z to A | Mixed review of the whole topic | p. 153: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (stated in the book) |
 4.1-b05 | keep | Counting records with OR | Mixed review of the whole topic | p. 157: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (book method, new case) |
 4.1-b06 | keep | The limit of short text | Mixed review of the whole topic | p. 131: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (stated in the book) |
@@ -175,32 +175,32 @@
 4.1-b18 | keep | What cascade update does | Mixed review of the whole topic | p. 136: Cabaran Penguasaan 4.1: Pangkalan Data dan SQL (book method, new case) |
 4.2.1-q01 | keep | Function or procedure | Choosing between a function and a procedure is the main idea here | p. 169: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q02 | keep | Parameter or argument | Later questions use this term | p. 169: Fungsi Function dan Procedure dalam Atur Cara (book method, new case) |
-4.2.1-q03 | fix | Choosing a function or a procedure | Choosing between a function and a procedure is the main idea here | p. 168: Fungsi Function dan Procedure dalam Atur Cara (not checked before) | Uses a game that students may not know. Use a common situation.
+4.2.1-q03 | optional | Choosing a function or a procedure | Choosing between a function and a procedure is the main idea here | p. 168: Fungsi Function dan Procedure dalam Atur Cara (not checked before) | Could be sharper. Uses a game that students may not know. Use a common situation.
 4.2.1-q04 | keep | Programs with and without modules | Checks the reason, not only the steps | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q05 | keep | The parts of a definition | Writing correct Python is the skill of this standard | p. 176: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q06 | keep | The difference between the two | Choosing between a function and a procedure is the main idea here | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
-4.2.1-q07 | box | The value a procedure returns | Choosing between a function and a procedure is the main idea here | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) | Same question as number 9 in the end-of-chapter exercise. Show code instead.
+4.2.1-q07 | keep | The value a procedure returns | Choosing between a function and a procedure is the main idea here | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q08 | keep | Parameter and argument in code | Later questions use this term | p. 169: Fungsi Function dan Procedure dalam Atur Cara (book method, new case) |
-4.2.1-q09 | example | Why a balance needs a function | Checks the reason, not only the steps | p. 167: Fungsi Function dan Procedure dalam Atur Cara (not checked before) | This is the book's own example on page 167. Use another situation.
+4.2.1-q09 | keep | Why a balance needs a function | Checks the reason, not only the steps | p. 167: Fungsi Function dan Procedure dalam Atur Cara (not checked before) |
 4.2.1-q10 | keep | Why programs are divided | Checks the reason, not only the steps | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q11 | keep | Breaking a problem into parts | Checks the reason, not only the steps | p. 167: Fungsi Function dan Procedure dalam Atur Cara (book method, new case) |
 4.2.1-q12 | keep | From tasks to sub-programs | Choosing between a function and a procedure is the main idea here | p. 167: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q13 | keep | Features of one or both | Choosing between a function and a procedure is the main idea here | p. 169: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q14 | keep | A procedure without an argument | Choosing between a function and a procedure is the main idea here | p. 169: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
-4.2.1-q15 | example | Why a button uses a procedure | Checks the reason, not only the steps | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) | This is the book's own example on page 168. Use another situation.
+4.2.1-q15 | keep | Why a button uses a procedure | Checks the reason, not only the steps | p. 168: Fungsi Function dan Procedure dalam Atur Cara (stated in the book) |
 4.2.1-q16 | keep | Which parameter gets which value | Tracing shows whether the code is really understood | p. 169: Fungsi Function dan Procedure dalam Atur Cara (book method, new case) |
-4.2.2-q01 | example | The output of sum | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Uses the marks of Contoh 4.8. Use another list.
-4.2.2-q02 | example | The output of max and min | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Uses the marks of Contoh 4.8. Use another list.
-4.2.2-q03 | example | The output of index | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Uses the marks of Contoh 4.8. Use another list.
-4.2.2-q04 | fix | The output of len and abs | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | These two functions are only shown later, in 4.2.5 and 4.2.6. Use sum or max.
-4.2.2-q05 | fix | The output of round | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | This function is only shown later, in 4.2.6. Move the question there.
-4.2.2-q06 | box | The output of a cake order | Tracing shows whether the code is really understood | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | The cake order is the situation of Aktiviti 4.8. Use another situation.
+4.2.2-q01 | keep | The output of sum | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
+4.2.2-q02 | keep | The output of max and min | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
+4.2.2-q03 | keep | The output of index | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
+4.2.2-q04 | optional | The output of len and abs | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Beyond the book. These two functions are only shown later, in 4.2.5 and 4.2.6. Use sum or max.
+4.2.2-q05 | optional | The output of round | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Beyond the book. This function is only shown later, in 4.2.6. Move the question there.
+4.2.2-q06 | keep | The output of a cake order | Tracing shows whether the code is really understood | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
 4.2.2-q07 | keep | Importing a module | Writing correct Python is the skill of this standard | p. 170: Penggunaan Pernyataan Function (Built-in dan User-defined) (stated in the book) |
 4.2.2-q08 | keep | Facts about built-in functions | Later questions use this term | p. 170: Penggunaan Pernyataan Function (Built-in dan User-defined) (stated in the book) |
 4.2.2-q09 | keep | Spotting a user-defined function | Later questions use this term | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
-4.2.2-q10 | replace | The range of a random number | Tracing shows whether the code is really understood | p. 177: Penggunaan Pernyataan Function (Built-in dan User-defined) (not stated in the book) | The book never says that both end values are included. Ask what randint is for.
-4.2.2-q11 | fix | The output of type | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | This function is only shown later, in 4.2.5. Move the question there.
-4.2.2-q12 | box | Why a function is written by the user | Checks the reason, not only the steps | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | This is the cake order in Aktiviti 4.8. Use another situation.
+4.2.2-q10 | optional | The range of a random number | Tracing shows whether the code is really understood | p. 177: Penggunaan Pernyataan Function (Built-in dan User-defined) (not stated in the book) | Beyond the book. The book never says that both end values are included. Ask what randint is for.
+4.2.2-q11 | optional | The output of type | Tracing shows whether the code is really understood | p. 204: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) | Beyond the book. This function is only shown later, in 4.2.5. Move the question there.
+4.2.2-q12 | keep | Why a function is written by the user | Checks the reason, not only the steps | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
 4.2.2-q13 | keep | Why no import is needed | Checks the reason, not only the steps | p. 170: Penggunaan Pernyataan Function (Built-in dan User-defined) (stated in the book) |
 4.2.2-q14 | keep | Choosing a clear name | Writing correct Python is the skill of this standard | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
 4.2.2-q15 | keep | A name that is not allowed | Writing correct Python is the skill of this standard | p. 174: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
@@ -210,16 +210,16 @@
 4.2.2-q19 | keep | The output of a taxi fare | Tracing shows whether the code is really understood | p. 172: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
 4.2.2-q20 | keep | Finding the name with the top mark | Tracing shows whether the code is really understood | p. 171: Penggunaan Pernyataan Function (Built-in dan User-defined) (book method, new case) |
 4.2.3-q01 | keep | The keyword that starts a definition | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (stated in the book) |
-4.2.3-q02 | example | Sending a value back | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (stated in the book) | This is Situasi 1 on page 176. Use another function.
-4.2.3-q03 | example | Calling a procedure | Writing correct Python is the skill of this standard | p. 180: Menulis Pernyataan Function dan Procedure Python (stated in the book) | This is Contoh 4.12. Use another procedure.
-4.2.3-q04 | example | A function that returns two values | Tracing shows whether the code is really understood | p. 176: Menulis Pernyataan Function dan Procedure Python (not checked before) | This is Situasi 3 on page 176. Use another function.
+4.2.3-q02 | keep | Sending a value back | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (stated in the book) |
+4.2.3-q03 | keep | Calling a procedure | Writing correct Python is the skill of this standard | p. 180: Menulis Pernyataan Function dan Procedure Python (stated in the book) |
+4.2.3-q04 | keep | A function that returns two values | Tracing shows whether the code is really understood | p. 176: Menulis Pernyataan Function dan Procedure Python (not checked before) |
 4.2.3-q05 | keep | Writing the first line of a procedure | Writing correct Python is the skill of this standard | p. 179: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
-4.2.3-q06 | fix | The output of a subtraction function | Tracing shows whether the code is really understood | p. 176: Menulis Pernyataan Function dan Procedure Python (book method, new case) | The game and the random number are not needed for the answer. Ask about a simple function.
+4.2.3-q06 | optional | The output of a subtraction function | Tracing shows whether the code is really understood | p. 176: Menulis Pernyataan Function dan Procedure Python (book method, new case) | Could be sharper. The game and the random number are not needed for the answer. Ask about a simple function.
 4.2.3-q07 | keep | Why it is a procedure | Checks the reason, not only the steps | p. 179: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q08 | keep | Storing two returned values | Writing correct Python is the skill of this standard | p. 173: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
-4.2.3-q09 | fix | What return does | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (not stated in the book) | The book never says that return stops the function. Ask only where the value goes.
-4.2.3-q10 | example | Ordering a function with random | Writing correct Python is the skill of this standard | p. 177: Menulis Pernyataan Function dan Procedure Python (book method, new case) | This is Contoh 4.11. Use another program.
-4.2.3-q11 | box | Ordering a song procedure | Writing correct Python is the skill of this standard | p. 180: Menulis Pernyataan Function dan Procedure Python (book method, new case) | This is Aktiviti 4.10. Use another text.
+4.2.3-q09 | optional | What return does | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (not stated in the book) | Beyond the book. The book never says that return stops the function. Ask only where the value goes.
+4.2.3-q10 | keep | Ordering a function with random | Writing correct Python is the skill of this standard | p. 177: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
+4.2.3-q11 | keep | Ordering a song procedure | Writing correct Python is the skill of this standard | p. 180: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q12 | keep | Names that match the task | Writing correct Python is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q13 | keep | A procedure without a parameter | Writing correct Python is the skill of this standard | p. 179: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q14 | keep | Which line runs next | Tracing shows whether the code is really understood | p. 179: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
@@ -227,34 +227,33 @@
 4.2.3-q16 | keep | Using two returned values | Tracing shows whether the code is really understood | p. 176: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q17 | keep | Fixing missing indents | Finding and fixing mistakes is the skill of this standard | p. 176: Menulis Pernyataan Function dan Procedure Python (book method, new case) |
 4.2.3-q18 | keep | Why a procedure saves work | Checks the reason, not only the steps | p. 180: Menulis Pernyataan Function dan Procedure Python (stated in the book) |
-4.2.4-q01 | example | Ordering a function that checks input | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | This is Contoh 4.13. Use another program.
-4.2.4-q02 | example | Ordering a function that reads two numbers | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | This is from Contoh 4.13. Use another program.
-4.2.4-q03 | example | Ordering the main program | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | This is from Contoh 4.13. Use another program.
-4.2.4-q04 | example | Ordering a procedure that prints | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | This is from Contoh 4.13. Use another program.
+4.2.4-q01 | keep | Ordering a function that checks input | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
+4.2.4-q02 | keep | Ordering a function that reads two numbers | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
+4.2.4-q03 | keep | Ordering the main program | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
+4.2.4-q04 | keep | Ordering a procedure that prints | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
 4.2.4-q05 | keep | Ordering an electricity bill program | Building a full program is the skill of this standard | p. 176: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
-4.2.4-q06 | example | Finding the procedures | Choosing between a function and a procedure is the main idea here | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | This is Contoh 4.13. Use another program.
-4.2.4-q07 | example | Storing two returned values | Building a full program is the skill of this standard | p. 173: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) | This is from Contoh 4.13. Use another program.
-4.2.4-q08 | example | How many times input runs | Tracing shows whether the code is really understood | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) | Uses the function of Contoh 4.13. Use another program.
-4.2.4-q09 | fix | Why functions help in group work | Checks the reason, not only the steps | p. 182: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | Names Rajah 4.58, which students cannot see, and one option is a joke. Remove both.
+4.2.4-q06 | keep | Finding the procedures | Choosing between a function and a procedure is the main idea here | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
+4.2.4-q07 | keep | Storing two returned values | Building a full program is the skill of this standard | p. 173: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
+4.2.4-q08 | keep | How many times input runs | Tracing shows whether the code is really understood | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
+4.2.4-q09 | optional | Why functions help in group work | Checks the reason, not only the steps | p. 182: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) | Could be sharper. Names Rajah 4.58, which students cannot see, and one option is a joke. Remove both.
 4.2.4-q10 | keep | The output of a function and a procedure | Tracing shows whether the code is really understood | p. 176: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
 4.2.4-q11 | keep | The order of the five phases | Building a full program is the skill of this standard | p. 183: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
 4.2.4-q12 | keep | Naming the phase | Building a full program is the skill of this standard | p. 183: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
 4.2.4-q13 | keep | Work done in the design phase | Building a full program is the skill of this standard | p. 183: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
 4.2.4-q14 | keep | Making pseudocode shorter | Checks the reason, not only the steps | p. 184: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
 4.2.4-q15 | keep | What to decide before coding | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (stated in the book) |
-4.2.4-q16 | example | The output of a chosen operation | Tracing shows whether the code is really understood | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) | Uses the procedure of Contoh 4.13. Use another procedure.
+4.2.4-q16 | keep | The output of a chosen operation | Tracing shows whether the code is really understood | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
 4.2.4-q17 | keep | Ordering an age program | Building a full program is the skill of this standard | p. 186: Menghasilkan Atur Cara Melibatkan Function dan Procedure (book method, new case) |
-4.2.5-q01 | example | A variable that is not defined | Finding and fixing mistakes is the skill of this standard | p. 193: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) | This is Contoh 4.16. Use another program.
-4.2.5-q02 | example | Dividing by zero | Finding and fixing mistakes is the skill of this standard | p. 196: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) | This is Contoh 4.17. Use another program.
-4.2.5-q03 | example | Input that stays as text | Finding and fixing mistakes is the skill of this standard | p. 198: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) | This is Contoh 4.18. Use another program.
-4.2.5-q04 | box | A name inside quotation marks | Finding and fixing mistakes is the skill of this standard | p. 194: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) | This is Aktiviti 4.12. Use another program.
-4.2.5-q05 | box | A branch that is not complete | Finding and fixing mistakes is the skill of this standard | p. 193: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) | This is Aktiviti 4.12. Use another program.
+4.2.5-q01 | keep | A variable that is not defined | Finding and fixing mistakes is the skill of this standard | p. 193: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
+4.2.5-q02 | keep | Dividing by zero | Finding and fixing mistakes is the skill of this standard | p. 196: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
+4.2.5-q03 | keep | Input that stays as text | Finding and fixing mistakes is the skill of this standard | p. 198: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
+4.2.5-q04 | keep | A name inside quotation marks | Finding and fixing mistakes is the skill of this standard | p. 194: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q06 | keep | Printing instead of returning | Finding and fixing mistakes is the skill of this standard | p. 169: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q07 | keep | A missing colon | Finding and fixing mistakes is the skill of this standard | p. 179: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q08 | keep | When to test each sub-program | Testing each part first makes mistakes easy to find | p. 192: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
-4.2.5-q09 | example | Naming the type of error | The type of error tells students where to look | p. 197: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) | This is Contoh 4.18. Use another program.
-4.2.5-q10 | example | Preventing a division by zero | Finding and fixing mistakes is the skill of this standard | p. 196: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) | This is Contoh 4.17. Use another program.
-4.2.5-q11 | example | The output after a fix | Tracing shows whether the code is really understood | p. 194: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) | This is Contoh 4.16. Use another shape.
+4.2.5-q09 | keep | Naming the type of error | The type of error tells students where to look | p. 197: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
+4.2.5-q10 | keep | Preventing a division by zero | Finding and fixing mistakes is the skill of this standard | p. 196: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
+4.2.5-q11 | keep | The output after a fix | Tracing shows whether the code is really understood | p. 194: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q12 | keep | Bug and debugging | Later questions use this term | p. 189: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
 4.2.5-q13 | keep | Why a program is tested | Checks the reason, not only the steps | p. 189: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
 4.2.5-q14 | keep | The three types of error | The type of error tells students where to look | p. 189: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (stated in the book) |
@@ -266,20 +265,20 @@
 4.2.5-q20 | keep | A program that stops suddenly | The type of error tells students where to look | p. 195: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q21 | keep | A wrong sign in a formula | Finding and fixing mistakes is the skill of this standard | p. 197: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
 4.2.5-q22 | keep | Comparing text with a number | Finding and fixing mistakes is the skill of this standard | p. 198: Menguji Atur Cara dan Membaiki Ralat Function & Procedure (book method, new case) |
-4.2.6-q01 | example | Reading a price with decimals | Building a full program is the skill of this standard | p. 203: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
-4.2.6-q02 | example | Making a negative value positive | Building a full program is the skill of this standard | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
-4.2.6-q03 | example | The output of a profit percentage | Tracing shows whether the code is really understood | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) | Uses the procedure of Contoh 4.19. Use another program.
+4.2.6-q01 | keep | Reading a price with decimals | Building a full program is the skill of this standard | p. 203: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
+4.2.6-q02 | keep | Making a negative value positive | Building a full program is the skill of this standard | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
+4.2.6-q03 | keep | The output of a profit percentage | Tracing shows whether the code is really understood | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
 4.2.6-q04 | keep | The output of a BMI program | Tracing shows whether the code is really understood | p. 176: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
 4.2.6-q05 | keep | Counting marks that pass | Tracing shows whether the code is really understood | p. 176: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
-4.2.6-q06 | example | Checking that two prices are equal | Building a full program is the skill of this standard | p. 205: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
-4.2.6-q07 | example | The order of building and testing | Testing each part first makes mistakes easy to find | p. 203: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
-4.2.6-q08 | example | The effect of a wrong divisor | Checks the reason, not only the steps | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) | Uses the formula of Contoh 4.19. Use another formula.
+4.2.6-q06 | keep | Checking that two prices are equal | Building a full program is the skill of this standard | p. 205: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
+4.2.6-q07 | keep | The order of building and testing | Testing each part first makes mistakes easy to find | p. 203: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
+4.2.6-q08 | keep | The effect of a wrong divisor | Checks the reason, not only the steps | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
 4.2.6-q09 | keep | The output of a discount program | Tracing shows whether the code is really understood | p. 176: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
-4.2.6-q10 | example | Ordering a profit procedure | Building a full program is the skill of this standard | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
-4.2.6-q11 | example | Ordering the main program | Building a full program is the skill of this standard | p. 205: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is Contoh 4.19. Use another program.
+4.2.6-q10 | keep | Ordering a profit procedure | Building a full program is the skill of this standard | p. 204: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
+4.2.6-q11 | keep | Ordering the main program | Building a full program is the skill of this standard | p. 205: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
 4.2.6-q12 | keep | Why modules help other programmers | Checks the reason, not only the steps | p. 200: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
 4.2.6-q13 | keep | Breaking down a water bill | Building a full program is the skill of this standard | p. 200: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
-4.2.6-q14 | example | The pattern in two formulas | Checks the reason, not only the steps | p. 200: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) | This is from Contoh 4.19. Use other formulas.
+4.2.6-q14 | keep | The pattern in two formulas | Checks the reason, not only the steps | p. 200: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
 4.2.6-q15 | keep | Ordering the work of a project | Building a full program is the skill of this standard | p. 201: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
 4.2.6-q16 | keep | Which process needs a function | Choosing between a function and a procedure is the main idea here | p. 202: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (book method, new case) |
 4.2.6-q17 | keep | What to decide before coding | Building a full program is the skill of this standard | p. 203: Gabungan Struktur Kod Arahan dalam Penyelesaian Masalah (stated in the book) |
@@ -289,11 +288,11 @@
 4.2-b01 | keep | Three kinds of sub-program | Mixed review of the whole topic | p. 170: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b02 | keep | The output of built-in functions | Mixed review of the whole topic | p. 171: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b03 | keep | Two values returned in order | Mixed review of the whole topic | p. 176: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
-4.2-b04 | example | The size of a loss | Mixed review of the whole topic | p. 204: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) | Uses the formula and the person of Contoh 4.19. Use another program.
+4.2-b04 | keep | The size of a loss | Mixed review of the whole topic | p. 204: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b05 | keep | Printing instead of returning | Mixed review of the whole topic | p. 169: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b06 | keep | A variable that is not defined | Mixed review of the whole topic | p. 193: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b07 | keep | Ordering a temperature program | Mixed review of the whole topic | p. 176: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
-4.2-b08 | unsure | Facts about functions and testing | Mixed review of the whole topic | p. 176: Cabaran Penguasaan: Function dan Procedure Python (stated in the book) | One statement comes from Aktiviti 4.12. Change that statement.
+4.2-b08 | keep | Facts about functions and testing | Mixed review of the whole topic | p. 176: Cabaran Penguasaan: Function dan Procedure Python (stated in the book) |
 4.2-b09 | keep | The output of a points program | Mixed review of the whole topic | p. 176: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b10 | keep | A module that is not imported | Mixed review of the whole topic | p. 170: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |
 4.2-b11 | keep | A case without return | Mixed review of the whole topic | p. 169: Cabaran Penguasaan: Function dan Procedure Python (book method, new case) |

@@ -462,17 +462,16 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-2.1.1-ii-q12",
         kind: "mcq",
         skill: "recall",
-        prompt:
-          "Dalam Contoh 2.2 buku teks (lampu isyarat di persimpangan jalan raya), apakah syarat yang menyebabkan ulangan kitaran lampu hijau → kuning → merah akhirnya tamat?",
+        prompt: "Algoritma ini mengawal lampu isyarat di sebuah persimpangan. Apakah syarat yang menyebabkan ulangan kitaran lampu akhirnya tamat?",
+        code: "1. Mula\n2. Nyalakan lampu hijau selama 30 saat\n3. Nyalakan lampu kuning selama 3 saat\n4. Nyalakan lampu merah selama 40 saat\n5. Periksa kerosakan lampu\n     Jika ada lampu rosak, pergi ke langkah 6\n     Jika tidak, ulang dari langkah 2\n6. Tamat",
         options: [
-          { id: "a", text: "Apabila pemeriksaan mendapati lampu rosak (`Jika ya, tamat`)" },
+          { id: "a", text: "Apabila pemeriksaan mendapati ada lampu yang rosak" },
           { id: "b", text: "Sebaik sahaja lampu merah menyala selama 40 saat pada pusingan pertama", misconception: "alg2-loop-offbyone" },
-          { id: "c", text: "Selepas tepat tiga buah kereta melintasi persimpangan" },
-          { id: "d", text: "Apabila lampu hijau menyala kurang daripada 10 saat" },
+          { id: "c", text: "Selepas ketiga-tiga warna lampu menyala sekali" },
+          { id: "d", text: "Apabila lampu hijau menyala kurang daripada 30 saat" },
         ],
         answer: "a",
-        explanation:
-          "Pada Langkah 8 Contoh 2.2: `Periksa kerosakan lampu — Jika ya, tamat; Jika tidak, ulang Langkah 2`.",
+        explanation: "Langkah 5 memeriksa kerosakan lampu selepas setiap kitaran. Selagi tiada lampu yang rosak, algoritma mengulang dari langkah 2. Ulangan hanya tamat apabila ada lampu yang rosak.",
       },
       {
         id: "f2-2.1.1-ii-q13",
@@ -543,15 +542,16 @@ export const checkpoints: Checkpoint[] = [
         id: "f2-2.1.1-ii-q18",
         kind: "mcq",
         skill: "understand",
-        prompt: "Rajah 2.14 buku teks menunjukkan algoritma umum ulangan `while`. Syarat didapati benar dan pernyataan yang berulang telah dilaksanakan. Apakah yang berlaku selepas itu?",
+        prompt: "Algoritma ini menggunakan gelung `while`. Apakah yang berlaku sejurus selepas pengguna memasukkan input semula pada langkah 4?",
+        code: "1. Masukkan input\n2. Selagi syarat benar\n3.    Laksanakan pernyataan\n4.    Masukkan input semula\n5. Tamat",
         options: [
           { id: "a", text: "Gelung tamat tanpa menguji syarat lagi" },
-          { id: "b", text: "Pengguna memasukkan input semula" },
-          { id: "c", text: "Pernyataan diulang dengan input yang lama", misconception: "alg2-infinite-loop" },
+          { id: "b", text: "Syarat pada langkah 2 diuji semula" },
+          { id: "c", text: "Pernyataan diulang tanpa menguji syarat", misconception: "alg2-infinite-loop" },
           { id: "d", text: "Pembilang dikurangkan sehingga menjadi sifar" },
         ],
         answer: "b",
-        explanation: "Selepas pernyataan dilaksanakan, algoritma mengulang langkah 1, iaitu pengguna memasukkan input semula. Input baharu itu kemudian diuji dengan syarat sekali lagi.",
+        explanation: "Selepas langkah 4, aliran kembali ke langkah 2 dan syarat diuji dengan input yang baharu. Jika syarat masih benar, pernyataan diulang. Jika tidak, gelung tamat.",
       },
       {
         id: "f2-2.1.1-ii-q19",
@@ -810,7 +810,7 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation:
-          "Aliran terus ke TAMAT menjadikan gelung seperti struktur jujukan. Garisan aliran ulangan wajib berpatah balik ke atas sebelum simbol ujian syarat supaya syarat dinilai semula bagi lelaran seterusnya.",
+          "Aliran terus ke TAMAT menjadikan gelung seperti struktur pilihan tunggal: langkah di dalamnya dilaksanakan paling banyak sekali. Garisan aliran ulangan wajib berpatah balik ke atas sebelum simbol ujian syarat supaya syarat dinilai semula bagi lelaran seterusnya.",
       },
       {
         id: "f2-2.1.2-q12",

@@ -3157,8 +3157,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-2.4.1-q09",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Mengapakah jadual yang dibiarkan dalam bentuk `1NF` masih tidak sesuai dilaksanakan terus di dalam sistem pangkalan data?",
+        prompt: "Sebuah jadual `1NF` menyimpan butiran peserta, butiran kursus dan keputusan ujian bersama-sama. Mengapakah jadual ini masih tidak sesuai dilaksanakan terus di dalam sistem pangkalan data?",
         options: [
           {
             id: "a",

@@ -49,10 +49,6 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "So that the role of each technique in each phase is clear", b: "So that the programmer does not need to write any Python code", c: "So that all run-time errors disappear by themselves", d: "So that end users are forced to read the source code" },
     explanation: "Systematic reporting shows clearly how decomposition, pattern recognition, abstraction and generalisation contribute to solving the problem.",
   },
-  "f3-1.1-b11": {
-    prompt: "Door 11: Based on the electricity bill tariff in Activity 1.1 (`1–200 kWj` = RM0.218/unit, `> 200 kWj` = RM0.492/unit), how much is the total bill for the use of **150 kWh**?",
-    explanation: "Since `150 <= 200`, the whole 150 kWh is calculated at the rate of RM0.218: `150 × 0.218 = RM32.70`.",
-  },
   "f3-1.1-b12": {
     prompt: "Door 12: Area of a trapezium = 0.5 × (a + b) × t. With the values below the area should be `50.0`, but the program shows `62.0`. Click the line with the **logic error**.",
     explanation: "Without brackets, Python works out `0.5 * 4.0 + 6.0 * 10.0 = 62.0`. The correct code is `luas = 0.5 * (a + b) * t`.",
@@ -85,6 +81,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Door 18: Mr Tan's shop program works correctly. But his workers do not know how to install it and the new programmer does not understand the code. Which phase was not completed?",
     options: { a: "Coding phase", b: "Program design phase", c: "Documentation phase", d: "Testing and debugging phase" },
     explanation: "A user guide helps the workers install the program, and internal documentation helps the new programmer understand the code. Both are prepared in the documentation phase.",
+  },
+  "f3-1.1-b19": {
+    prompt: "Door 11: The user enters `2.50` as the price and `4` as the quantity. What does this program display?",
+    explanation: "`harga` is a `float`, so the product 2.5 × 4 is also a `float`. Python displays it as `10.0`.",
   },
   "f3-1.1.1-i-q01": {
     prompt: "Referring to the problem of building a program to calculate the area and perimeter of a rectangular football field (page 3 of the textbook), separate the following items into Input, Process and Output.",
@@ -279,10 +279,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Complete the separator symbol between the string text and the variable `luas` of type `float` in the `print()` function so that there is no `TypeError`:\n\n`print(\"Luas padang bola ialah\"____ luas)`",
     explanation: "Referring to Table 1.4 in the textbook, the comma symbol (`,`) separates text of type `string` from a variable of type `float` in `print()`.",
   },
-  "f3-1.1.1-iii-q05": {
-    prompt: "In the Coding Phase, besides the IDLE Python software, page 6 of the textbook names one more programming software for Python, that is `____`.",
-    explanation: "Page 6 of the textbook states examples of Python programming software such as Pyscripter and IDLE.",
-  },
   "f3-1.1.1-iii-q06": {
     prompt: "Who was the first figure to introduce the concept of **computational thinking** for learning, according to the facts on page 6 of the textbook?",
     explanation: "Seymour Papert was the first individual to introduce the term and concept of computational thinking for learning.",
@@ -298,9 +294,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "In the coding phase, the programmer chooses a programming language/software (such as Python IDLE) and translates the pseudocode and flowchart into instruction code.",
   },
   "f3-1.1.1-iii-q09": {
-    prompt: "Referring to the Coding Phase report (page 20 of the textbook), what pattern of similarity is identified in all the variables (`panjang`, `lebar`, `luas`, `perimeter`)?",
+    prompt: "Look at the code below. What is the similarity in the data type of the four variables `panjang`, `lebar`, `luas` and `perimeter`?",
     options: { a: "All the variables use the `float` data type", b: "All the variables are of the `boolean` data type", c: "All the variables store character text only", d: "All the variables are constants that do not change" },
-    explanation: "The pattern recognised in the coding phase is the use of the `float` data type (decimal numeric values) across the measurement and calculated result variables.",
+    explanation: "`panjang` and `lebar` are converted to `float` at input. Multiplying and adding `float` values also gives `float`, so `luas` and `perimeter` are `float` too.",
   },
   "f3-1.1.1-iii-q10": {
     prompt: "Arrange the lines of Python code for calculating the area and perimeter of a football field in the order Input → Process → Output (Figure 1.8).",
@@ -559,13 +555,8 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "To report the use of computational thinking techniques systematically", b: "To hide the algorithm so that no other group member can read it", c: "To replace the testing phase so that the code does not need to be tested", d: "To convert Python files to an SQL database automatically" },
     explanation: "Reporting means reporting the use of computational thinking techniques in an organised and planned way following a particular format, so that it is clear how each technique is applied in each phase.",
   },
-  "f3-1.1.2-q07": {
-    prompt: "Referring to the Sample Report on pages 19–22 of the textbook, which computational thinking technique is NOT listed in Phase 3 (Coding)?",
-    options: { a: "Generalisation technique", b: "Decomposition technique", c: "Pattern recognition technique", d: "Abstraction technique" },
-    explanation: "Referring to page 20 and the Graphic Summary on page 26, the Coding Phase uses the decomposition, pattern recognition and abstraction techniques (without generalisation).",
-  },
   "f3-1.1.2-q08": {
-    prompt: "In the Phase 2 report (Program Design), what is stated under the **Differences** section when doing pattern recognition?",
+    prompt: "A program calculates the area and perimeter of a rectangular field. In the Phase 2 report (Program Design) for this program, what is stated under the **Differences** section when doing pattern recognition?",
     options: { a: "The different formulas for calculating area and perimeter", b: "The names of the input variables used", c: "A different programming language for each line", d: "Different computer operating systems" },
     explanation: "The similarity is the input variables (`panjang` and `lebar`), while the difference is the mathematical formula: `Luas = panjang × lebar` compared with `Perimeter = (panjang + lebar) × 2`.",
   },
@@ -612,6 +603,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The group that hands in only the code without any explanation", b: "The group that talks at random about the problems it had", c: "The group that shows pictures of its members and its team name", d: "The group that writes the result of each phase in a set format" },
     explanation: "Reporting means telling about something in an orderly and planned way that follows a certain format.",
   },
+  "f3-1.1.2-q17": {
+    prompt: "Devi's group writes in the report: \"The brand of the calculator and the colour of the book are left out because they do not affect the calculation.\" Which computational thinking technique is being reported?",
+    options: { a: "Decomposition", b: "Pattern recognition", c: "Abstraction", d: "Generalisation" },
+    explanation: "Abstraction means leaving out unimportant things so that the focus stays on what affects the solution.",
+  },
   "f3-1.1.3-q01": {
     prompt: "Arrange the five phases of program development in the order in which a mini project is carried out, from beginning to end.",
     steps: { s1: "Problem Analysis", s2: "Program Design", s3: "Coding", s4: "Testing and Debugging", s5: "Documentation" },
@@ -636,15 +632,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Referring to Figure 1.19 in the textbook, arrange the User Guide steps for downloading, installing and opening a new Python file.",
     steps: { s1: "Visit the Python download site and download the installer file python-3.6.5.exe", s2: "Double-click the installer file, click Run and choose Install Now", s3: "Open the menu Start >> Python 3.6 >> IDLE (Python 3.6)", s4: "In the Python Shell window, click File >> New File to start writing code" },
     explanation: "The user guide leads the end user from downloading the installer, installing the software and launching IDLE through to opening a new file.",
-  },
-  "f3-1.1.3-q06": {
-    prompt: "In Activity 1.1 (electricity bill: 1–200 kWh at the rate of RM0.218, 201 kWh and above at the rate of RM0.492), how much is the payment for the use of **250 kWh**?",
-    explanation: "First 200 kWh: `200 × 0.218 = RM43.60`. Remaining 50 kWh: `50 × 0.492 = RM24.60`. Total = `43.60 + 24.60 = RM68.20`.",
-  },
-  "f3-1.1.3-q07": {
-    prompt: "Referring to Computer Practice 1.1 (page 24 of the textbook), what are the **three written reports** that the group needs to print after building the mini project program?",
-    options: { a: "Library Documentation, User Guide and Report", b: "Sales receipt, certificate of participation and class timetable", c: "Only a printout of the `SyntaxError` error message", d: "Examination question paper and marking scheme" },
-    explanation: "Each group produces the Library Documentation, the User Guide and the Report on the use of computational thinking techniques in program development.",
   },
   "f3-1.1.3-q08": {
     prompt: "What is the purpose of the **Hour of Code** campaign organised by KPM and MDEC, as stated on page 23 of the textbook?",
@@ -689,6 +676,15 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Your group's mini project is finished. The Resource Centre teacher wants to install and use it without help. Which document should you give?",
     options: { a: "The user guide", b: "The comments in the code", c: "The Phase 1 report", d: "A list of syntax errors" },
     explanation: "The user guide explains how to install and use the program to the end user.",
+  },
+  "f3-1.1.3-q17": {
+    prompt: "A mini project calculates parking fees: RM2 for the first hour and RM1 for each hour after that. During the problem analysis phase, what **input** must be identified?",
+    options: { a: "The total parking fee", b: "How to multiply and add", c: "The number of hours parked", d: "The user guide document" },
+    explanation: "The rates are already fixed, so the user only needs to give the number of hours. The total fee is the output, while multiplying and adding are the process.",
+  },
+  "f3-1.1.3-q18": {
+    prompt: "Sara's group tests their parking fee program. The rate is RM2 for the first hour and RM1 for each hour after that. If the test data is 5 hours, what output should be displayed?",
+    explanation: "The first hour is RM2. The next four hours are 4 × RM1 = RM4. The total is RM2 + RM4 = RM6.",
   },
   "f3-2.1-b01": {
     prompt: "Door 1: Match each cipher method with its correct encryption mechanism.",
@@ -1029,7 +1025,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`KATAK` reads the same from the front and from the back. So its ciphertext is the same as its plaintext.",
   },
   "f3-2.1.3-ii-q01": {
-    prompt: "According to the textbook's Caesar Cipher table (Figure 2.7, the row of cipher letters is shifted `K = 5` places to the right:\nPlain: `A B C D E F G H I ...`\nCipher: `V W X Y Z A B C D ...`),\nwhat is the ciphertext for the word `BIJAK`?",
+    prompt: "Use the Caesar Cipher table below with `K = 5`. The top row is plaintext and the bottom row is ciphertext. What is the ciphertext for the word `BIJAK`?",
     explanation: "With the cipher row shifted 5 to the right: `B`→`W`, `I`→`D`, `J`→`E`, `A`→`V`, `K`→`F`, producing `WDEVF`.",
   },
   "f3-2.1.3-ii-q02": {
@@ -1046,17 +1042,13 @@ export const english: Record<string, ItemEnglish> = {
     accept: ["BUKU (BOOK)"],
     explanation: "From the ciphertext row to the plaintext row: `Z`→`B`, `S`→`U`, `I`→`K`, `S`→`U` = `BUKU`.",
   },
-  "f3-2.1.3-ii-q05": {
-    prompt: "Referring to Self-Test 2.1 Question 6 (page 55 of the textbook), given the key tip `K = (30 - (90 ÷ 30)) ÷ 3`. What is the value of the key `K`?",
-    explanation: "Calculate the division in the brackets first: `90 ÷ 30 = 3`, then `30 - 3 = 27`, and `27 ÷ 3 = 9`.",
-  },
   "f3-2.1.3-ii-q06": {
-    prompt: "In the standard **Pigpen Cipher** grid (Figure 2.8 in the textbook), the centre box surrounded by four full border lines WITHOUT a dot represents the letter `E`. What letter is represented by the centre box with four full borders WITH ONE DOT inside it?",
+    prompt: "In the **Pigpen Cipher**, the first grid without dots is filled with `A` to `I`. The second grid, which has one dot in each cell, is filled with `J` to `R` in the same order (left to right, top to bottom). Which letter does the **middle cell with one dot** stand for?",
     explanation: "The first `#` grid holds `A–I` (centre = `E`), while the second `#` grid with dots holds `J–R` (centre = `N`).",
   },
   "f3-2.1.3-ii-q07": {
-    prompt: "In the `X` cross section without dots of the **Pigpen Cipher** (`S, T, U, V`), which letter does the `V` shaped symbol that is open at the top (the top part of the `X` cross without a dot) represent?",
-    explanation: "In Figure 2.8, the first `X` cross (without dots) places `S` at the top (`∨`), `T` on the left, `U` on the right and `V` at the bottom; the second cross with dots represents `W, X, Y, Z`.",
+    prompt: "The **Pigpen Cipher** cross below is filled with `S`, `T`, `U` and `V`. Each letter is represented by the shape of the lines beside it. Which letter does the symbol `<` stand for?",
+    explanation: "The space on the right of the cross is enclosed by two lines that meet on the left, which is the shape `<`. The letter in that space is `U`. The `T` space on the left has the shape `>`.",
   },
   "f3-2.1.3-ii-q08": {
     prompt: "Caesar Cipher is also known in English as the `____ cipher` (sifer anjakan).",
@@ -1116,6 +1108,10 @@ export const english: Record<string, ItemEnglish> = {
   "f3-2.1.3-ii-q20": {
     prompt: "In a Caesar Cipher with `K = 1`, the alphabet is shifted one place to the right, so `B` is replaced by `A` and `A` is replaced by `Z`. What is the ciphertext for `BOLA`?",
     explanation: "Each letter is replaced by the letter before it: `B`→`A`, `O`→`N`, `L`→`K`, `A`→`Z`.",
+  },
+  "f3-2.1.3-ii-q21": {
+    prompt: "Use the Caesar Cipher table below with `K = 2`. The top row is plaintext and the bottom row is ciphertext. Encrypt `RUMAH`.",
+    explanation: "Find each letter on the Plain row and take the letter below it: R→P, U→S, M→K, A→Y, H→F. The ciphertext is `PSKYF`.",
   },
   "f3-2.1.3-iii-q01": {
     prompt: "In **Columnar Transposition**, if the word `TIKAR` is chosen as the key (Example 2.6 in the textbook), what is the sequence of column numbers based on A–Z alphabetical order? (Separate them with commas, for example: `2,4,3,1`)",
@@ -1387,10 +1383,6 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Use the Reverse cipher for all three of the messages", b: "Choose a method by the length of the receiver's name", c: "Choose a method by the secrecy level of each message", d: "Send all three messages as plaintext only" },
     explanation: "Each message has a different secrecy level. The sender chooses a cipher by the secrecy level of the message.",
   },
-  "f3-2.1.6-q01": {
-    prompt: "Referring to Example 2.10 in the textbook (Safri's new cipher method uses keys `1` to `6`), if `kunci (k) = 5` is chosen (Uji Minda 2.7 on page 52), what is the sequence of the 6 key numbers in the base table? (Separate with commas, example: `2,3,4,5,6,1`)",
-    explanation: "The base table starts with the chosen value of `k`, which is `5`, followed by `6`, and then wraps around to `1, 2, 3, 4`.",
-  },
   "f3-2.1.6-q02": {
     prompt: "In Safri's new cipher method (Example 2.10), each key row produces **4 rotated symbols** (`0°, 90°, 180°, 270°`) for 6 keys (`6 × 4 = 24` letters: `A` to `X`). How many last letters remain that are represented specially?",
     explanation: "Of the 26 letters of the Roman alphabet, 24 letters (`A–X`) use the combinations of rotations of the 6 keys, leaving the last `2` letters, `Y` and `Z`.",
@@ -1469,15 +1461,14 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Their messages turn into plaintext by themselves", b: "The other group can easily decrypt their messages", c: "The other group cannot build the zig-zag table", d: "Nobody can read their messages any more" },
     explanation: "The secret of the Rail Fence Cipher is the key number used to build its table. If the secret leaks, the information can be decrypted easily.",
   },
+  "f3-2.1.6-q19": {
+    prompt: "Farah creates a two-step cipher: (1) reverse the word, then (2) replace each letter with the letter **after** it in the alphabet (`A` becomes `B`). What is the ciphertext for `NASI`?",
+    explanation: "Reverse `NASI` to get `ISAN`. Then I→J, S→T, A→B, N→O. The ciphertext is `JTBO`.",
+  },
   "f3-3.1-b01": {
     prompt: "Door 1: Sort the following characteristics or formulas into the correct algorithm.",
     cards: { c1: "Checks from index 0 one by one in a random list", c2: "Calculates the middle index m = (i + j) // 2 in a sorted list", c3: "Swaps L[j] and L[j+1] using the variable temp", c4: "Distributes items by range into nB = ⌈√n⌉ buckets" },
     explanation: "Each of the four algorithms in Chapter 3 has its own core mechanism.",
-  },
-  "f3-3.1-b02": {
-    prompt: "Door 2: Arrange the binary search steps to find the letter `'F'` (index `5`) in the list of 26 letters `A..Z` (`i = 0`, `j = 25`, Uji Minda 3.8 in the textbook).",
-    steps: { s1: "m = (0 + 25) // 2 = 12 ('M'); since 'F' < 'M', set j = 11", s2: "m = (0 + 11) // 2 = 5 ('F'); compare 'F' == L5 ('F')", s3: "Match found! Display 'Item is in the list' and exit the loop" },
-    explanation: "At `i=0, j=25`, `m=12` (`'M'`). After `j = 12 - 1 = 11`, the second iteration calculates `m = (0 + 11) // 2 = 5`, which finds `'F'` (index number 5) straight away!",
   },
   "f3-3.1-b03": {
     prompt: "Door 3: Click the line that causes this ascending bubble sort algorithm to fail to swap the values correctly.",
@@ -1554,6 +1545,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Door 18: A shop has 400 receipts that are not in order. The owner wants all receipts above RM500, then wants them arranged from the highest value. Which combination is suitable?",
     options: { a: "Binary search, then sort in descending order", b: "Linear search, then sort in ascending order", c: "Binary search, without any sorting", d: "Linear search, then sort in descending order" },
     explanation: "The receipts are not in order and many must be picked, so every receipt is checked with linear search. The chosen receipts are then sorted in descending order so that the highest value comes first.",
+  },
+  "f3-3.1-b19": {
+    prompt: "Door 2: The list `[4, 1, 3, 2]` is sorted in ascending order with **bubble sort**. Arrange the states of the list in the **first pass**, starting with the original list.",
+    explanation: "4 is larger than 1, 3 and 2, so 4 swaps places with each of them: `[1, 4, 3, 2]`, `[1, 3, 4, 2]`, then `[1, 3, 2, 4]`.",
   },
   "f3-3.1.1-q01": {
     prompt: "Sort the following characteristics into the **Linear Search** or **Binary Search** method (pages 63–68 of the textbook).",
@@ -1680,7 +1675,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The number `90` does not exist in list `L`. After 10 checks, `i` reaches `10` (`i >= n`) and then displays `'Item tiada dalam senarai'` (item is not in the list).",
   },
   "f3-3.1.2-i-q08": {
-    prompt: "Based on the list `L = [10, 82, 5, 18, 27, 15, 44, 100, 42, 99]` (Uji Minda 3.6 Question 2), how many `Li == T` comparison checks take place when searching for `T = 44`?",
+    prompt: "**Linear search** is used to find `T = 44` in the list `L = [10, 82, 5, 18, 27, 15, 44, 100, 42, 99]`. How many `Li == T` comparison checks take place until `44` is found?",
     options: { a: "7 times", b: "6 times", c: "10 times", d: "1 time" },
     explanation: "`44` is the 7th item (index `6`). The checks take place on `10 (0), 82 (1), 5 (2), 18 (3), 27 (4), 15 (5), 44 (6)`, which is 7 times.",
   },
@@ -1766,7 +1761,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Step 1 of the binary search algorithm (Figure 3.5) states that the items in the list must be sorted first (for example in ascending order). The number of items can be odd or even because the middle index is rounded down, and binary search is most useful for large lists.",
   },
   "f3-3.1.2-ii-q09": {
-    prompt: "In the binary search pseudocode (Figure 3.6), what control structure is found inside the `while` loop?",
+    prompt: "Look at the binary search pseudocode below. Which control structure is found inside the `while` loop?",
     options: { a: "Nested selection control structure", b: "Sequence control structure only", c: "Nested repetition control structure (a loop inside a loop)", d: "Single selection control structure (one `Jika` only)" },
     explanation: "Inside the `while` loop, binary search uses nested selection: `Jika b == Lm`, and inside `Jika tidak` there is `Jika b < Lm` (`j = m - 1`) or `b > Lm` (`i = m + 1`). A nested loop is a characteristic of bubble sort, not binary search.",
   },
@@ -1839,7 +1834,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The first pass compares the pairs at `j = 0`, `j = 1` and `j = 2` in order. Each time `7` is larger than its neighbour, it is swapped to the right, so by the end of the first pass (`i = 0`) the largest number `7` has floated to the rightmost position `[2, 5, 4, 7]`.",
   },
   "f3-3.1.3-i-q05": {
-    prompt: "Referring to the analogy in Uji Minda 3.10 (page 83 of the textbook): you have **a glass of milk** and **a cup of coffee**. Arrange the steps to swap the contents of the two containers using one **empty container (`temp`)**.",
+    prompt: "**Bubble sort** swaps two items with the help of the variable `temp`. Picture this with **a glass of milk**, **a cup of coffee** and one **empty container (`temp`)**. Arrange the steps to swap the contents of the glass and the cup, starting with the milk.",
     steps: { s1: "Pour the milk from the glass into the temporary empty container (temp)", s2: "Pour the coffee from the cup into the glass that is now empty", s3: "Pour the milk from the temporary container (temp) into the cup" },
     explanation: "The analogy of the glass of milk and the cup of coffee explains why the `temp` variable must be used so that the first value is not overwritten and lost.",
   },
@@ -2005,7 +2000,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The line `Papar T` is an output instruction, so `T` is only displayed and never receives a value. The line should be `Masukkan satu nilai carian T` (input) so that `Li == T` has a target value before the loop starts.",
   },
   "f3-3.1.4-i-q04": {
-    prompt: "Dayang Arni's binary search pseudocode (Activity 3.8 in the textbook) has been partly corrected: the input `nilaiCari` and the line `nilaiTengah = L[indeksTengah]` have been added. Click the line that still wrongly uses the assignment operator `=` instead of the comparison operator `==`.",
+    prompt: "This binary search pseudocode has one line that wrongly uses the assignment operator `=` instead of the comparison operator `==`. Click that line.",
     lines: { "0": "Enter nilaiCari", "1": "Set indeksAwal = 0, indeksAkhir = n - 1", "5": "    If nilaiTengah = nilaiCari", "6": "        Display nilaiCari & Exit loop", "7": "    If nilaiCari < nilaiTengah: indeksAkhir = indeksTengah - 1", "8": "    If nilaiCari > nilaiTengah: indeksAwal = indeksTengah + 1" },
     explanation: "In a selection condition `Jika`, an equality comparison must be written `Jika nilaiTengah == nilaiCari` and not `=`. The `=` sign on the other lines is a correct assignment of a value.",
   },
@@ -2030,14 +2025,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Page 90 lists the desk check (*desk checking*) and the step-by-step check (*stepping through*). Both are used on pseudocode and flowcharts before the program is coded; decomposition and pattern recognition are computational thinking techniques, not techniques for detecting errors.",
   },
   "f3-3.1.4-i-q09": {
-    prompt: "Referring to Uji Minda 3.12 (page 91 of the textbook), what type of error did Melanie make when her algorithm repeated endlessly and displayed the wrong variable?",
+    prompt: "What type of error is made when an algorithm repeats endlessly and displays the wrong variable?",
     options: { a: "Logic error", b: "Hardware error", c: "Database error", d: "Network error" },
     explanation: "The mistake in the loop flow (no `i = i + 1`) and displaying the wrong variable (`Papar n` instead of `Papar T`) come from the programmer's logic mistakes.",
-  },
-  "f3-3.1.4-i-q10": {
-    prompt: "In Activity 3.8 (Dayang Arni's binary search pseudocode), apart from the missing input `nilaiCari` and the use of `=`, what is one more important error inside her `while` loop?",
-    options: { a: "`nilaiTengah` is never assigned `L[indeksTengah]`", b: "The number list `[1, 6, 10, 18, ...]` has not been sorted", c: "`indeksAwal` should start at 1, not 0", d: "The midpoint formula should multiply `indeksAwal * indeksAkhir`" },
-    explanation: "Dayang Arni calculates `indeksTengah`, but forgets to set `nilaiTengah = L[indeksTengah]` before making the check `Jika nilaiTengah == nilaiCari`.",
   },
   "f3-3.1.4-i-q11": {
     prompt: "Why are logic errors considered the hardest to detect and fix compared with syntax errors (Uji Minda 3.11)?",
@@ -2075,15 +2065,20 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The search value `T` is not entered", b: "List `L` is not sorted yet", c: "The variable `n` is what is displayed", d: "The value of `i` is not increased by 1" },
     explanation: "The three errors are that the search value `T` is not entered, `n` is displayed instead of `T`, and `i` is not increased by 1. Linear search does not need a sorted list, so the order of the list is not an error.",
   },
+  "f3-3.1.4-i-q19": {
+    prompt: "The list `L` has 10 sorted items, but this binary search ends at once without checking any item. Click the line that has an error.",
+    lines: { "0": "Enter b", "1": "Set i = 0, j = n - 1", "3": "    Calculate m = (i + j) // 2", "4": "    If b == Lm: Display m and Exit loop", "5": "    If b < Lm: Calculate j = m - 1", "6": "    If b > Lm: Calculate i = m + 1" },
+    explanation: "At the start `i = 0` and `j = 9`, so the condition `i > j` is False and the loop is never entered. The correct condition is `while i <= j`.",
+  },
   "f3-3.1.4-ii-q01": {
     prompt: "Referring to Example 3.12 in the textbook: Soon Huat wants to sort `[11, 5, 77, 8, 44, 7]` in **ascending order**, but the output obtained is `77, 44, 11, 8, 7, 5` (descending). Click the line that has the error.",
     lines: { "0": "Set i = 0, temp = 0", "2": "    Set j = 0", "4": "        If L[j] < L[j+1]", "6": "        Calculate j = j + 1", "7": "    Calculate i = i + 1" },
     explanation: "The condition `Jika L[j] < L[j+1]` swaps the pair when the left item is smaller, so the list is arranged in descending order (`77, 44, 11, 8, 7, 5`). For ascending order, the correct condition is `Jika L[j] > L[j+1]` (Figure 3.23 in the textbook).",
   },
   "f3-3.1.4-ii-q02": {
-    prompt: "Based on Activity 3.9 in the textbook: Nurul's bucket sort program for coins runs to the end, but the coins displayed are still in the original unsorted order. Click the line that causes this problem.",
-    lines: { "0": "Set j = 0", "1": "for j < nB: If Baldi[j] is not empty, Sort items; j = j + 1", "2": "Combine and put the items into senaraiBaharu[]", "3": "Display senarai[]", "4": "END" },
-    explanation: "The sorted items are combined into `senaraiBaharu[]`, but the output line displays the original unsorted `senarai[]`. The line should be `Papar senaraiBaharu[]`. (In Nurul's original flowchart on page 100 of the textbook, this output step is missing altogether before `TAMAT`.)",
+    prompt: "Nurul sorts 30 coins using **bucket sort** with the flowchart below. The flowchart runs to the end, but the coins displayed are still in the original order. Choose the step that causes this problem.",
+    lines: { "0": "Set j = 0", "2": "Baldi[j] empty ?", "3": "Sort items", "5": "Combine the items into senaraiBaharu[]", "6": "Display senarai[]" },
+    explanation: "The sorted items are combined into `senaraiBaharu[]`, but the output step displays the original unsorted `senarai[]`. The step should be `Papar senaraiBaharu[]`.",
   },
   "f3-3.1.4-ii-q03": {
     prompt: "Click the swap line (`swap`) in bubble sort that has a **logic error** so that both `L[j]` and `L[j+1]` hold the same value.",
@@ -2269,14 +2264,14 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "For large data (5,000 books) that will be searched repeatedly, sorting once with bucket sort allows the very fast binary search to be run many times.",
   },
   "f3-3.1.6-q06": {
-    prompt: "Referring to Uji Minda 3.15 (page 103 of the textbook) about the fishermen in Example 3.13: is it reasonable for the fishermen to sort the whole catch by type first BEFORE searching for and throwing out the poor quality fish?",
-    options: { a: "Less efficient, because fish that will be released are also sorted", b: "More efficient, because fish that have been sorted are easier to search", c: "Impossible to do because fish cannot be searched before they are sorted", d: "Must be done because linear search needs a sorted list" },
+    prompt: "Is it more efficient if the fishermen sort all the fish caught by type first, BEFORE searching for the good quality fish and releasing the others back into the sea?",
+    options: { a: "No, less efficient because fish that will be released are also sorted", b: "Yes, more efficient because fish that have been sorted are easier to search", c: "Impossible to do because fish cannot be searched before they are sorted", d: "Must be done because linear search needs a sorted list" },
     explanation: "Although it can be done, sorting first is inefficient because it involves the work of arranging worthless items that will be thrown away; filtering (search) first reduces the number of items that need to be sorted.",
   },
   "f3-3.1.6-q07": {
-    prompt: "In Activity 3.11 (`[16, 5, 27, 13, 9, 1, 6]`, searching for `13` after sorting), which combination of techniques is the most suitable to choose?",
-    options: { a: "Bubble sort followed by binary search", b: "Binary search first followed by bucket sort", c: "Bucket sort followed by linear search", d: "Binary search directly on `[16, 5, 27, 13, 9, 1, 6]` without sorting" },
-    explanation: "A list of 7 items is small, so bubble sort is suitable (bucket sort is more suitable for large lists). As soon as the list is in ascending order, binary search can find `13` efficiently; binary search cannot be run on a random list.",
+    prompt: "The list `[16, 5, 27, 9, 13, 1, 6]` must be sorted first before the number `13` is searched for. Which combination of techniques is correct and needs the fewest checks during the search?",
+    options: { a: "Bubble sort followed by binary search", b: "Binary search first followed by bucket sort", c: "Bucket sort followed by linear search", d: "Binary search directly on `[16, 5, 27, 9, 13, 1, 6]` without sorting" },
+    explanation: "After sorting, the list is `[1, 5, 6, 9, 13, 16, 27]`. Binary search checks 9, 16 and 13, which is 3 checks. Linear search checks 1, 5, 6, 9 and 13, which is 5 checks. Binary search cannot be run on an unsorted list.",
   },
   "f3-3.1.6-q08": {
     prompt: "In word processing software (fact note on page 103 of the textbook), what shortcut key is used to search for words quickly?",
@@ -2366,11 +2361,6 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What does the abbreviation **DDC** mean, which is widely used by libraries in more than 138 countries (fact note on page 104 of the textbook)?",
     explanation: "DDC is the Dewey Decimal Classification (Dewey Decimal system) for classifying library books by subject number.",
   },
-  "f3-3.1.7-q10": {
-    prompt: "In Activity 3.13 (postman Matthew Lucas), what is the **bucket** criterion at the first stage and what is the **order** criterion at the second stage?",
-    options: { a: "Buckets: odd or even house numbers; order: ascending house numbers", b: "Buckets: street names; order: recipients' names in alphabetical order", c: "Buckets: ascending house numbers; order: odd or even", d: "Buckets: house number ranges 1–50 and 51–100; order: descending house numbers" },
-    explanation: "Houses on the left/right of a road are usually divided into odd and even numbers (buckets), followed by a route of ascending numbers along the lane.",
-  },
   "f3-3.1.7-q11": {
     prompt: "In the DDC system, 513.2 Operasi (Operations) is under 513 Aritmetik (Arithmetic), 513 is under 510 Matematik (Mathematics), and 510 is under 500 Sains Tulen (Pure Sciences). What form does a classification system like this take?",
     options: { a: "Hierarchy", b: "Random", c: "Two-way choice", d: "Side by side" },
@@ -2397,9 +2387,14 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Linear search suits a list with few items that is not in order. Binary search suits a list with many items that is already in ascending order.",
   },
   "f3-3.1.7-q16": {
-    prompt: "Naresh is looking for a book at the shelf labelled 500 Sains Tulen (Pure Sciences). Why does he use **linear search** to find section 510 Matematik (Mathematics)?",
-    options: { a: "The section is in the middle of the shelves", b: "The labels on the shelf must be sorted first", c: "The section is on the first shelf", d: "The section has over 900 labels" },
-    explanation: "Section 510 is on the first shelf of label 500. If the search starts from the beginning, the section is found quickly, so linear search is enough.",
+    prompt: "The shelf labelled 500 Sains Tulen (Pure Sciences) has ten sections arranged by number: 500, 510, 520, 530 and so on up to 590. Why does Naresh use **linear search** to find section 510 Matematik (Mathematics)?",
+    options: { a: "The section is in the middle of the arrangement", b: "The labels on the shelf must be sorted first", c: "The section is near the start of the arrangement", d: "The section has over 900 labels" },
+    explanation: "Section 510 is near the start of the arrangement. If the search starts from the beginning, the section is found quickly, so linear search is enough.",
+  },
+  "f3-3.1.7-q17": {
+    prompt: "Puan Lina wants to arrange 200 member cards by **birth month**, and by **name A–Z** within each month. She uses bucket sort followed by bubble sort. What is the role of each technique?",
+    options: { a: "Bucket sort arranges names, bubble sort separates months", b: "Bucket sort separates months, bubble sort arranges names", c: "Both arrange names without regard to the month", d: "Bucket sort searches for cards, bubble sort counts the cards" },
+    explanation: "Bucket sort separates the cards into 12 buckets, one for each month. Bubble sort then arranges the names inside each bucket.",
   },
   "f3-4.1-b01": {
     prompt: "Door 1: Match each relational database term with its definition.",
@@ -3183,11 +3178,6 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Build the entity Tables, set the primary keys and build the Relationships", s2: "Build Forms and enter the data records through the forms", s3: "Build Queries using SQL commands to filter specific data", s4: "Generate Reports based on the query results for presentation/printing" },
     explanation: "Tables must be built first because the other objects depend on them, and reports are generated last from the query results. Forms and queries are separate objects, so they can be built in any order; the textbook uses the flow Table → Form (data entry) → Query (access/filtering) → Report (presentation/printing).",
   },
-  "f3-4.1.9-q05": {
-    prompt: "Arrange the way to rename (*Rename*) a report that has been saved in the All Access Objects panel (Uji Minda 4.16).",
-    steps: { s1: "Make sure the tab of the report you want to rename has been closed first", s2: "Right-click the mouse on the name of the report in the All Access Objects area", s3: "Choose the Rename menu, type the new report name and press Enter" },
-    explanation: "A report object in Access needs to be closed first before it can be renamed through right-click >> Rename.",
-  },
   "f3-4.1.9-q06": {
     prompt: "Referring to Figure 4.41 (page 164 of the textbook), what are the **three report layout options** provided in the Report Wizard?",
     options: { a: "Stepped, Block and Outline", b: "Columnar, Datasheet and Justified", c: "Short Text, Long Text and AutoNumber", d: "Portrait, Landscape and Stepped" },
@@ -3242,6 +3232,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A shop manager wants the stock list **printed** in an attractive format for a meeting. Which database object suits this best?",
     options: { a: "Form", b: "Report", c: "Table", d: "Relationships" },
     explanation: "A report sets the data in an attractive and informative format for printing and screen display. A form is better for entering data.",
+  },
+  "f3-4.1.9-q17": {
+    prompt: "A teacher wants a report that **groups** student names under their own classes. What must be done in Report Wizard?",
+    options: { a: "Choose the `Kelas` field as the grouping level", b: "Sort the `Nama` field in Ascending order", c: "Change the Orientation to Landscape", d: "Type `Kelas` as the report title" },
+    explanation: "The grouping level sets the field that groups the records. When `Kelas` is chosen, students are listed under their own classes. Sorting only changes the order of the records.",
   },
   "f3-4.2-b01": {
     prompt: "Classify each of the following calls or definitions as a Built-in Function, User-defined Function or Procedure.",
@@ -3664,10 +3659,6 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.2.5-q04": {
     prompt: "Based on Activity 4.12 in the textbook, the programmer wants to print the symbol entered by the user (for example `*`), but the program prints the word `aksara` instead. Click the line that has an argument error.",
     explanation: "Line 6 writes `bilangturun(\"aksara\")` with quotation marks, so it passes the literal string `\"aksara\"` instead of the value of the variable `aksara`. It must be called as `bilangturun(aksara)`.",
-  },
-  "f3-4.2.5-q05": {
-    prompt: "Look at the function `banding(x, y)` (Activity 4.12). When it is tested with `banding(10, 4)`, the error `UnboundLocalError: local variable 'kecil' referenced before assignment` occurs. Click the line in the `if` branch that is incomplete.",
-    explanation: "When `x > y` is `True` (for example `10 > 4`), the `if` branch on line 3 only sets `besar = x` but forgets to set `kecil = y`, which causes `return kecil, besar` to fail to find a value for `kecil`. The error is reported on the `return` line, but the cause is that `if` branch: every variable that is returned must be given a value in every branch.",
   },
   "f3-4.2.5-q06": {
     prompt: "The function `kira_luas_segitiga` should return the area value so that `jumlah = kira_luas_segitiga(10, 6) + 5` can be calculated, but a `TypeError` occurs because of `None + 5`. Click the line in the function that is wrong.",

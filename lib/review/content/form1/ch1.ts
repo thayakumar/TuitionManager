@@ -294,7 +294,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1.2-q04",
         kind: "order",
         skill: "apply",
-        prompt: "Susun langkah meminjam buku di Pusat Sumber Sekolah secara tertib.",
+        prompt: "Di kaunter Pusat Sumber Sekolah, kad murid dan buku mesti diserahkan dan diimbas dahulu sebelum tarikh pemulangan dicop. Susun langkah meminjam buku secara tertib.",
         steps: [
           { id: "s1", text: "Cari buku di rak atau melalui katalog dan pilih buku yang dikehendaki" },
           { id: "s2", text: "Serahkan kad pusat sumber murid bersama buku kepada pengawas bertugas" },
@@ -820,7 +820,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c2", text: "Stesen pertukaran antara laluan", bucket: "keep", misconception: "ct-drops-essential" },
           { id: "c3", text: "Setiap pokok dan deretan kedai di tepi landasan", bucket: "drop", misconception: "ct-keeps-irrelevant" },
           { id: "c4", text: "Setiap selekoh kecil jalan raya di permukaan bumi", bucket: "drop", misconception: "ct-keeps-irrelevant" },
-          { id: "c5", text: "Warna dan nombor laluan bagi membezakan arah tren", bucket: "keep", misconception: "ct-drops-essential" },
+          { id: "c5", text: "Warna dan nombor bagi membezakan setiap laluan", bucket: "keep", misconception: "ct-drops-essential" },
         ],
         explanation:
           "Peta transit meninggalkan butiran geografi yang berserabut supaya penumpang dapat melihat urutan stesen dan stesen pertukaran dengan jelas.",
@@ -1249,7 +1249,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1.5-q17",
         kind: "multi",
         skill: "analyse",
-        prompt: "Situasi 1 memasukkan bungkusan ke dalam kotak. Situasi 2 menempatkan kumpulan pelancong ke dalam bas. Pilih SEMUA **kesamaan** antara kedua-dua situasi ini.",
+        prompt: "Situasi 1: Bungkusan dimasukkan ke dalam kotak setinggi 200 cm, bermula dengan bungkusan yang paling tinggi, sehingga semua bungkusan habis.\nSituasi 2: Kumpulan pelancong ditempatkan ke dalam bas yang memuatkan 40 orang, bermula dengan kumpulan yang paling ramai, sehingga semua kumpulan mendapat tempat.\nPilih SEMUA **kesamaan** antara kedua-dua situasi ini.",
         options: [
           { id: "a", text: "Setiap ruang mempunyai had muatan" },
           { id: "b", text: "Kedua-duanya mengukur tinggi dalam sentimeter", misconception: "ct-surface-similarity" },
@@ -1264,7 +1264,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f1-1.1.5-q18",
         kind: "mcq",
         skill: "analyse",
-        prompt: "Kotak A setinggi 200 cm sudah berisi bungkusan 120 cm. Bungkusan seterusnya setinggi 110 cm. Mengikut kaedah syarikat pembungkusan, apakah yang perlu dilakukan?",
+        prompt: "Kotak A setinggi 200 cm sudah berisi bungkusan 120 cm. Bungkusan seterusnya setinggi 110 cm. Syarikat ini memasukkan bungkusan mengikut turutan daripada yang paling tinggi kepada yang paling rendah. Apakah yang perlu dilakukan?",
         options: [
           { id: "a", text: "Masukkan ke dalam Kotak A kerana kotak itu belum penuh", misconception: "ct-drops-essential" },
           { id: "b", text: "Masukkan ke dalam kotak baharu kerana Kotak A tidak cukup ruang" },
@@ -1322,7 +1322,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "p1", left: "Membahagikan pengurusan kepada acara balapan, acara padang, pertolongan cemas dan perbarisan", right: "Teknik Leraian" },
           { id: "p2", left: "Menyedari setiap saringan 100 meter mengambil masa sekitar 4 minit pada setiap tahun", right: "Teknik Pengecaman Corak" },
           { id: "p3", left: "Menyusun jadual berdasarkan bilangan pelari dan lorong sambil mengabaikan jenama kasut", right: "Teknik Peniskalaan" },
-          { id: "p4", left: "Membina formula: Bilangan Saringan = bundar_atas(Bilangan Pelari ÷ 8 lorong)", right: "Teknik Pengitlakan" },
+          { id: "p4", left: "Membina formula: Bilangan Saringan = Bilangan Pelari ÷ 8 lorong, dibundarkan ke atas", right: "Teknik Pengitlakan" },
         ],
         explanation: "Penganjuran Hari Sukan menggabungkan keempat-empat teknik daripada leraian tugas hinggalah formula jadual saringan.",
       },
@@ -1345,7 +1345,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "sort",
         skill: "analyse",
         prompt:
-          "Kunci 3: Anda perlu menentukan bilangan bas sewa khas untuk membawa 170 orang murid Tingkatan 1 ke Petrosains. Kategorikan maklumat berikut.",
+          "Kunci 3: Anda perlu menentukan bilangan bas sewa khas dan kosnya untuk membawa 170 orang murid Tingkatan 1 ke Petrosains. Kategorikan maklumat berikut.",
         buckets: [
           { id: "imp", label: "Aspek Penting (Kekalkan)" },
           { id: "unimp", label: "Perkara Tidak Penting (Abaikan)" },
@@ -1357,7 +1357,7 @@ export const checkpoints: Checkpoint[] = [
           { id: "c4", text: "Kedai makan kegemaran pemandu bas", bucket: "unimp", misconception: "ct-keeps-irrelevant" },
           { id: "c5", text: "Corak bunga pada langsir tingkap bas", bucket: "unimp", misconception: "ct-keeps-irrelevant" },
         ],
-        explanation: "Jumlah penumpang, kapasiti tempat duduk dan kos sewa menentukan bilangan bas; langsir dan kegemaran pemandu tidak berkaitan.",
+        explanation: "Jumlah penumpang, kapasiti tempat duduk dan kos sewa menentukan bilangan bas dan kosnya; langsir dan kegemaran pemandu tidak berkaitan.",
       },
       {
         id: "f1-1.1-q04",
@@ -1400,7 +1400,7 @@ export const checkpoints: Checkpoint[] = [
         kind: "mcq",
         skill: "analyse",
         prompt:
-          "Kunci 7: Aisha mendapati bateri telefonnya menyusut 12% setiap jam semasa panggilan video: 100%, 88%, 76%, 64%… Apakah DUA teknik yang digunakannya apabila dia menulis rumus `Bateri = 100 − 12j`?",
+          "Kunci 7: Aisha mendapati bateri telefonnya menyusut 12% setiap jam semasa panggilan video: 100%, 88%, 76%, 64%… Apakah DUA teknik yang digunakannya apabila dia menulis rumus `Bateri = 100 − 12j` (j = bilangan jam)?",
         options: [
           { id: "a", text: "Pengecaman corak dan pengitlakan" },
           { id: "b", text: "Leraian dan peniskalaan", misconception: "ct-technique-confusion" },

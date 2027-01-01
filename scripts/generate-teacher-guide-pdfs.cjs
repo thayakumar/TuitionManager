@@ -7,6 +7,7 @@ const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
+const { pathToFileURL } = require("node:url");
 const Module = require("node:module");
 const ts = require("typescript");
 
@@ -521,6 +522,13 @@ function buildChapterHtml(formLevel, subject, chapter) {
 </html>`;
 }
 
+const chrome =
+  process.env.CHROME_PATH ||
+  ["/usr/bin/google-chrome", "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"].find((p) =>
+    fs.existsSync(p),
+  );
+if (!chrome) throw new Error("Google Chrome was not found. Set CHROME_PATH to its location.");
+
 const outDir = path.resolve(root, "teacher-guides");
 fs.mkdirSync(outDir, { recursive: true });
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "teacher-guides-"));
@@ -545,14 +553,15 @@ try {
         "utf8",
       );
       execFileSync(
-        "/usr/bin/google-chrome",
+        chrome,
         [
           "--headless",
           "--no-sandbox",
+          `--user-data-dir=${path.join(tmpDir, "profile")}`,
           "--disable-gpu",
           "--no-pdf-header-footer",
           `--print-to-pdf=${pdfPath}`,
-          `file://${htmlPath}`,
+          pathToFileURL(htmlPath).href,
         ],
         { stdio: "pipe" },
       );
@@ -561,5 +570,5 @@ try {
     }
   }
 } finally {
-  fs.rmSync(tmpDir, { recursive: true, force: true });
+  fs.rmSync(tmpDir, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 });
 }

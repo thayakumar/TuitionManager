@@ -1854,8 +1854,7 @@ export const checkpoints: Checkpoint[] = [
         id: "f4-3.2.2-q01",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun lima langkah utama menghasilkan prototaip paparan 'Program Mengira Dua Nombor' menggunakan perisian Java NetBeans mengikut urutan buku teks.",
+        prompt: "Susun lima langkah utama menghasilkan prototaip paparan 'Program Mengira Dua Nombor' menggunakan perisian Java NetBeans. Semua label diletakkan dahulu, diikuti kotak teks dan akhir sekali butang.",
         steps: [
           {
             id: "s1",

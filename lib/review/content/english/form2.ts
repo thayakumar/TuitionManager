@@ -19,7 +19,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "5₈ = 101₂, 0₈ = 000₂, 6₈ = 110₂ → 101000110₂.",
   },
   "f2-1.1-q05": {
-    prompt: "Lock 5: Match each expression with its equivalent value.",
+    prompt: "Lock 5: Match each expression with its equivalent value. (The ASCII code of the character 'A' is 65₁₀.)",
     pairs: { p1: { left: "100₈ in decimal base" }, p2: { left: "64₁₀ + 1₁₀ in ASCII code", right: "Character 'A' (101₈)" }, p3: { left: "111010₂ in octal base" }, p4: { left: "The octal number after 77₈" } },
     explanation: "100₈ = 64₁₀; 65₁₀ is 'A' = 101₈; 111 010₂ = 72₈; and after 77₈ comes 100₈.",
   },
@@ -583,9 +583,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Computers process characters as electronic signals of binary numbers (machine language) through the bus system between the keyboard, CPU, RAM and monitor.",
   },
   "f2-1.1.4-q02": {
-    prompt: "Based on Example 1.8 in the textbook (the word `TOLONG`), match each octal ASCII code with its character.",
+    prompt: "The ASCII code of the character `A` is 65₁₀ and the code of each capital letter after it goes up by 1 (B = 66₁₀, C = 67₁₀ and so on). Match each octal ASCII code with its character.",
     pairs: { p1: { right: "Character 'T'" }, p2: { right: "Character 'O'" }, p3: { right: "Character 'L'" }, p4: { right: "Character 'N'" }, p5: { right: "Character 'G'" } },
-    explanation: "The word TOLONG is represented in octal numbers as `124₈ 117₈ 114₈ 117₈ 116₈ 107₈`: only 18 octal digits compared with 48 binary digits!",
+    explanation: "Count from A = 65: G = 71, L = 76, N = 78, O = 79 and T = 84. In octal numbers the word TOLONG is written as `124₈ 117₈ 114₈ 117₈ 116₈ 107₈`.",
   },
   "f2-1.1.4-q03": {
     prompt: "Match each encoding and computing language term with its description according to the textbook.",
@@ -593,7 +593,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Machine language uses 0 and 1; ASCII represents standard Western/Malay characters, while Unicode supports the characters of many world languages.",
   },
   "f2-1.1.4-q04": {
-    prompt: "Decode each of the following sequences of octal ASCII numbers into the correct 3-letter word (hint: `'A' = 101₈`).",
+    prompt: "ASCII codes in octal: `A = 101₈`, `B = 102₈`, `D = 104₈`, `I = 111₈`, `K = 113₈`, `O = 117₈`, `S = 123₈`, `T = 124₈`. Decode each sequence below into the correct 3-letter word.",
     explanation: "101₈='A', 102₈='B', 104₈='D', 111₈='I', 113₈='K', 117₈='O', 123₈='S', 124₈='T'.",
   },
   "f2-1.1.4-q05": {
@@ -690,7 +690,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "00₁₆ = 0 (Red), 80₁₆ = 8 × 16 = 128₁₀ (Green), FF₁₆ = 255₁₀ (Blue), producing a bright sky blue hue.",
   },
   "f2-1.2-q09": {
-    prompt: "Lock 9: Decode the hexadecimal ASCII code message `4B₁₆ 49₁₆ 54₁₆ 41₁₆`.",
+    prompt: "Lock 9: ASCII codes in hexadecimal: `A = 41₁₆`, `I = 49₁₆`, `K = 4B₁₆`, `O = 4F₁₆`, `R = 52₁₆`, `T = 54₁₆`. Decode the message `4B₁₆ 49₁₆ 54₁₆ 41₁₆`.",
     explanation: "4B₁₆ = 75 ('K'), 49₁₆ = 73 ('I'), 54₁₆ = 84 ('T'), 41₁₆ = 65 ('A') → KITA.",
   },
   "f2-1.2-q10": {
@@ -1179,8 +1179,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "80 ÷ 16 = 5 remainder 0; 5 ÷ 16 = 0 remainder 5 → 50₁₆.",
   },
   "f2-1.2.3-q08": {
-    prompt: "In Activity 1.17 in the textbook, the five ASCII codes `82, 65, 74, 73, 78` are converted to `52₁₆ 41₁₆ 4A₁₆ 49₁₆ 4E₁₆`. What word do they represent? (Capital letters)",
-    explanation: "82='R' (52₁₆), 65='A' (41₁₆), 74='J' (4A₁₆), 73='I' (49₁₆), 78='N' (4E₁₆) → RAJIN.",
+    prompt: "ASCII codes in decimal: `A = 65`, `I = 73`, `J = 74`, `N = 78`, `R = 82`. A message is written in hexadecimal: `41₁₆ 49₁₆ 52₁₆`. What is the word? (Capital letters)",
+    explanation: "41₁₆ = 4 × 16 + 1 = 65 = 'A', 49₁₆ = 4 × 16 + 9 = 73 = 'I' and 52₁₆ = 5 × 16 + 2 = 82 = 'R'. The word is AIR (water).",
   },
   "f2-1.2.3-q09": {
     prompt: "Given that the ASCII code for `'I'` is `49₁₆` (`73₁₀`). What is the hexadecimal ASCII code for `'K'`, which is 2 letters after `'I'`?",
@@ -1254,13 +1254,8 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The tip on page 32 of the textbook emphasises that a space is a character and is represented by a binary number (`00100000₂` = `20₁₆`).",
   },
   "f2-1.2.4-q05": {
-    prompt: "Decode each of the following strings of hexadecimal ASCII codes into the correct text.",
+    prompt: "ASCII codes in hexadecimal: `0 = 30₁₆`, `2 = 32₁₆`, `A = 41₁₆`, `H = 48₁₆`, `I = 49₁₆`, `K = 4B₁₆`, `M = 4D₁₆`, `P = 50₁₆`, `S = 53₁₆`. Decode each string below into the correct text.",
     explanation: "41='A', 53='S', 4B='K' → ASK; 4B='K', 50='P', 4D='M' → KPM; 48='H', 49='I' → HI; 32='2', 30='0' → 20.",
-  },
-  "f2-1.2.4-q06": {
-    prompt: "The words `Saya suka` (part of a sentence in Activity 1.20 in the textbook) are converted to hexadecimal ASCII codes. What is the total number of pairs of hexadecimal digits produced?",
-    options: { a: "9 pairs of digits (one for each character)", b: "8 pairs of digits, because the space has no ASCII code", c: "18 pairs of digits (two for each character)", d: "2 pairs of digits (one for each word)" },
-    explanation: "The space between `Saya` and `suka` is counted as one full character (`20₁₆`), making the total 4 + 1 + 4 = 9 characters (9 hexadecimal pairs).",
   },
   "f2-1.2.4-q07": {
     prompt: "Based on the Challenge Yourself question (page 32 of the textbook) that compares Example 1.8 (octal) and Example 1.16 (hexadecimal), which representation is more efficient for humans to read for 1 byte of data?",
@@ -1528,9 +1523,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "There is no instruction `kira = kira + 1` inside the loop body, so `kira` stays at 1 and the condition `kira <= 5` is always true (an infinite loop).",
   },
   "f2-2.1.1-ii-q12": {
-    prompt: "In Example 2.2 of the textbook (traffic lights at a road junction), what condition causes the repetition of the green → yellow → red light cycle to finally end?",
-    options: { a: "When the check finds that the lights are faulty (`If yes, end`)", b: "As soon as the red light has been on for 40 seconds in the first round", c: "After exactly three cars have crossed the junction", d: "When the green light is on for less than 10 seconds" },
-    explanation: "In Step 8 of Example 2.2: `Check the lights for faults: If yes, end; If not, repeat Step 2`.",
+    prompt: "This algorithm controls the traffic lights at a junction. What condition causes the repeated light cycle to finally end?",
+    options: { a: "When the check finds a faulty light", b: "As soon as the red light has been on for 40 seconds in the first round", c: "After all three colours have been on once", d: "When the green light is on for less than 30 seconds" },
+    explanation: "Step 5 checks for a faulty light after every cycle. As long as no light is faulty, the algorithm repeats from step 2. The repetition ends only when there is a faulty light.",
   },
   "f2-2.1.1-ii-q13": {
     prompt: "Farid pushes his little brother's swing again and again until his brother says \"enough\". Why does this situation show a repetition control structure?",
@@ -1556,9 +1551,9 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "The loop must repeat while `kira <= nom` so that the last number, `nom` itself, is added too. With `kira < nom`, the loop stops one number too early.",
   },
   "f2-2.1.1-ii-q18": {
-    prompt: "Figure 2.14 in the textbook shows the general algorithm of a `while` loop. The condition was true and the repeated statement has been carried out. What happens after that?",
-    options: { a: "The loop ends without testing the condition again", b: "The user enters an input again", c: "The statement repeats with the old input", d: "The counter is reduced until it becomes zero" },
-    explanation: "After the statement is carried out, the algorithm repeats step 1, so the user enters an input again. That new input is then tested against the condition once more.",
+    prompt: "This algorithm uses a `while` loop. What happens right after the user enters the input again in step 4?",
+    options: { a: "The loop ends without testing the condition again", b: "The condition in step 2 is tested again", c: "The statement is repeated without testing the condition", d: "The counter is reduced until it becomes zero" },
+    explanation: "After step 4, the flow goes back to step 2 and the condition is tested with the new input. If the condition is still true, the statement is repeated. If not, the loop ends.",
   },
   "f2-2.1.1-ii-q19": {
     prompt: "In Example 2.3 in the textbook, `kira` starts at 1 and goes up by 1 at each repeat of `for kira <= nom`. If the user enters 7, what is the value of `kira` when the repetition stops?",
@@ -1614,7 +1609,7 @@ export const english: Record<string, ItemEnglish> = {
   "f2-2.1.2-q11": {
     prompt: "In a repetition flowchart, the flow line for the `Ya` branch after updating the counter is drawn straight to the `TAMAT` symbol instead of turning back to the condition decision symbol. The effect is:",
     options: { a: "The loop is carried out only once and does not repeat (logic error)", b: "The loop repeats without stopping because the condition is not tested again", c: "A syntax error occurs at the MULA (Start) symbol because the flow line is wrong", d: "The flowchart still repeats 10 times correctly" },
-    explanation: "Flowing straight to TAMAT (End) makes the loop behave like a sequence structure. The repetition flow line must turn back up to a point before the condition test symbol so that the condition is evaluated again for the next iteration.",
+    explanation: "Flowing straight to TAMAT (End) makes the loop behave like a single selection structure: the steps inside are carried out at most once. The repetition flow line must turn back up to a point before the condition test symbol so that the condition is evaluated again for the next iteration.",
   },
   "f2-2.1.2-q12": {
     prompt: "Which is the correct definition of an error?",
@@ -2346,7 +2341,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "`17 // 5` is `3` and `17 % 5` is `2`. The sum `3 + 2` is `5`.",
   },
   "f2-3.1.5-q13": {
-    prompt: "In Contoh 3.21, what is done after the problem statement and before the code segment is written?",
+    prompt: "The problem statement is understood. What should be done **before** writing the code segment so that the flow of the solution is clear?",
     options: { a: "Draw the flow chart", b: "Test the code segment", c: "Fix the syntax errors", d: "Display a sample output" },
     explanation: "The flow chart is drawn first so that the solution is clear. The code segment is then written based on that flow chart.",
   },
@@ -2821,7 +2816,7 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Leader (1 person) + 5 friends = 6 team members. Dividing by 5 produces the wrong individual commission (logic error).",
   },
   "f2-3.2.2-q10": {
-    prompt: "What is the main change that turns `gelung_tak_terhingga.py` into `gelung_terhingga.py` in Computer Practical 3.3?",
+    prompt: "The `while` loop below repeats without end. What change turns it into a finite loop?",
     options: { a: "Adding an update of the control variable inside the loop body", b: "Changing the `print()` function inside the loop to `input()` so that the loop waits", c: "Deleting the colon `:` at the end of the `while` line", d: "Changing the loop condition to `while True:` so that the loop is always tested" },
     explanation: "A `while` loop needs an update of the condition/counter inside the loop body so that the `while` condition finally becomes `False` and the loop stops.",
   },
@@ -2891,12 +2886,12 @@ export const english: Record<string, ItemEnglish> = {
     explanation: "Combining sequence, selection, nested selection and repetition makes real-world applications more dynamic, interesting and multi-functional.",
   },
   "f2-3.2.3-q08": {
-    prompt: "In the number guessing game in Example 3.29, which control structures are used together?",
+    prompt: "A number guessing game program sets a secret number, asks for guesses again and again until one is correct, gives a hint whether the guess is too big or too small, then prints \"Syabas!\" (Well done!) 5 times. Which control structures are used together?",
     options: { a: "Sequence, a `while` loop, `if-elif` selection and a `for` loop", b: "The sequence control structure alone without any condition", c: "Sequence and one single `if` statement without any loop", d: "Sequence and a `for` loop only, without a selection structure" },
-    explanation: "Example 3.29 combines sequential declarations, a `while` loop to keep guessing until correct, a selection structure to give a bigger/smaller hint, and a `for` loop to print 'Syabas!' 5 times.",
+    explanation: "This program combines sequential declarations, a `while` loop to keep guessing until correct, a selection structure to give a bigger/smaller hint, and a `for` loop to print 'Syabas!' 5 times.",
   },
   "f2-3.2.3-q09": {
-    prompt: "In Computer Practical 3.6 (`main_tekaan.py`), why is the repetition condition combined with a check of the number of guessing chances?",
+    prompt: "In a number guessing game, the player gets 3 chances. Why is the `while` loop condition combined with a check on the number of chances?",
     options: { a: "So that the game ends when the guess is correct or the chances run out", b: "So that the player keeps guessing without limit until the guess is correct", c: "So that the loop stops after the first guess even if the guess is wrong", d: "So that the `input()` function does not need to be called inside the loop" },
     explanation: "Combining the condition for attempts with `if-else` inside a `while` allows the game to end either when the guess is correct or when the player's number of attempts runs out, so the flow of the game is fair and finite.",
   },
