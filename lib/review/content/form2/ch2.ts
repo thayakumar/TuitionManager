@@ -288,6 +288,26 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "`750 < 400` dan `750 < 750` kedua-duanya tidak benar, jadi algoritma masuk ke ujian ketiga. `750 < 1000` adalah benar, maka komisen ialah 12.5%.",
       },
+      {
+        id: "f2-2.1.1-i-q17",
+        kind: "sort",
+        skill: "trace",
+        prompt: "Pseudokod ini menentukan harga tiket kolam renang. Asingkan setiap pengunjung mengikut harga tiketnya.",
+        code: "Jika umur < 12\n    Paparkan \"RM5\"\nJika tidak\n    Jika ahli == \"Ya\"\n        Paparkan \"RM8\"\n    Jika tidak\n        Paparkan \"RM10\"",
+        buckets: [
+          { id: "b1", label: "RM5" },
+          { id: "b2", label: "RM8" },
+          { id: "b3", label: "RM10" },
+        ],
+        cards: [
+          { id: "c1", text: "Umur 8, bukan ahli", bucket: "b1" },
+          { id: "c2", text: "Umur 11, ahli", bucket: "b1" },
+          { id: "c3", text: "Umur 12, ahli", bucket: "b2" },
+          { id: "c4", text: "Umur 40, ahli", bucket: "b2" },
+          { id: "c5", text: "Umur 30, bukan ahli", bucket: "b3" },
+        ],
+        explanation: "Umur disemak dahulu. Keahlian hanya disemak jika umur 12 tahun dan ke atas, jadi semua kanak-kanak bawah 12 tahun membayar RM5.",
+      },
     ],
   },
 
@@ -356,19 +376,19 @@ export const checkpoints: Checkpoint[] = [
           "12 + 8 + 5 = 25. Apabila pengguna memasukkan 0, syarat `nombor bukan 0` menjadi tidak benar dan ulangan berhenti.",
       },
       {
-        id: "f2-2.1.1-ii-q05",
-        kind: "input",
-        skill: "trace",
-        inputMode: "numeric",
-        prompt:
-          "Jejak pseudokod berikut:\n`Setkan n = 2`\n`for pembilang daripada 1 hingga 3`\n`    n = n * 2`\n`Paparkan n`\nApakah output akhirnya?",
-        accept: ["16"],
-        traps: [
-          { answer: "8", misconception: "alg2-loop-offbyone" },
-          { answer: "6", misconception: "alg2-for-vs-while" },
+        id: "f2-2.1.1-ii-q21",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun pseudokod ini supaya outputnya ialah 3, 6, 9.",
+        steps: [
+          { id: "s1", text: "Mula" },
+          { id: "s2", text: "Setkan i = 3" },
+          { id: "s3", text: "while i <= 9" },
+          { id: "s4", text: "    Paparkan i" },
+          { id: "s5", text: "    Kirakan i = i + 3" },
+          { id: "s6", text: "Tamat" },
         ],
-        explanation:
-          "Lelaran 1: n = 4; Lelaran 2: n = 8; Lelaran 3: n = 16.",
+        explanation: "Nilai `i` dipaparkan dahulu, kemudian ditambah 3. Gelung berhenti apabila `i` menjadi 12. Jika `i` ditambah sebelum dipaparkan, outputnya menjadi 6, 9, 12.",
       },
       {
         id: "f2-2.1.1-ii-q06",
@@ -662,24 +682,23 @@ export const checkpoints: Checkpoint[] = [
           "Syarat `Jika markah > 80` menyebabkan murid yang mendapat tepat `80` memperoleh `'Lulus'` dan bukannya `'Cemerlang'`. Ia mesti ditulis `Jika markah >= 80`.",
       },
       {
-        id: "f2-2.1.2-q04",
-        kind: "bug",
-        skill: "debug",
-        prompt:
-          "Pseudokod ini sepatutnya mengira purata markah bagi 4 ujian. Tekan baris yang mengandungi ralat logik formula!",
-        lines: [
-          "Mula",
-          "Baca u1, u2, u3, u4",
-          "purata = u1 + u2 + u3 + u4 / 4",
-          "Paparkan purata",
-          "Tamat",
+        id: "f2-2.1.2-q20",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap situasi mengikut jenis ralatnya.",
+        buckets: [
+          { id: "b1", label: "Ralat sintaks" },
+          { id: "b2", label: "Ralat masa larian" },
+          { id: "b3", label: "Ralat logik" },
         ],
-        answer: 2,
-        lineTraps: {
-          1: "alg2-error-type-mix",
-        },
-        explanation:
-          "Tanpa tanda kurungan `(u1 + u2 + u3 + u4) / 4`, hanya `u4` sahaja dibahagi dengan 4 mengikut tertib operasi matematik!",
+        cards: [
+          { id: "c1", text: "Kata kunci bahasa pengaturcaraan dieja dengan salah", bucket: "b1" },
+          { id: "c2", text: "Atur cara terhenti kerana memori komputer tidak mencukupi", bucket: "b2" },
+          { id: "c3", text: "Atur cara terhenti kerana virus mengubah settings komputer", bucket: "b2" },
+          { id: "c4", text: "Syarat `>` ditulis sebagai `<`, jadi outputnya salah", bucket: "b3" },
+          { id: "c5", text: "Dua langkah tersusun terbalik, jadi jumlah yang dipaparkan salah", bucket: "b3" },
+        ],
+        explanation: "Ralat sintaks melanggar peraturan bahasa, ralat masa larian menghentikan atur cara semasa berjalan, dan ralat logik memberi output yang tidak dijangka.",
       },
       {
         id: "f2-2.1.2-q05",
@@ -727,26 +746,22 @@ export const checkpoints: Checkpoint[] = [
           "Memulakan `hasil_darab = 0` menyebabkan `0 * i` sentiasa menghasilkan `0`! Bagi pendaraban terkumpul, nilai awal mesti disetkan kepada `1`.",
       },
       {
-        id: "f2-2.1.2-q07",
+        id: "f2-2.1.2-q21",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Pseudokod ini sepatutnya memaparkan jumlah akhir SAHAJA selepas semua 5 nombor dijumlahkan, tetapi ia memaparkan jumlah separa pada setiap pusingan. Tekan baris yang salah kedudukannya!",
+        prompt: "Pseudokod ini sepatutnya memaparkan jumlah akhir SEKALI sahaja, tetapi ia memaparkan jumlah pada setiap pusingan. Tekan baris yang salah kedudukannya.",
         lines: [
           "Mula",
-          "Setkan jumlah = 0",
-          "for i daripada 1 hingga 5",
+          "Setkan jumlah = 0, i = 1",
+          "while i <= 5",
           "    Baca nombor",
-          "    jumlah = jumlah + nombor",
+          "    Kirakan jumlah = jumlah + nombor",
           "    Paparkan jumlah",
+          "    Kirakan i = i + 1",
           "Tamat",
         ],
         answer: 5,
-        lineTraps: {
-          4: "alg2-print-vs-update-order",
-        },
-        explanation:
-          "`Paparkan jumlah` berada di dalam badan gelung `for`. Ia perlu dikeluarkan selepas gelung tamat supaya jumlah akhir sahaja dipaparkan sekali.",
+        explanation: "`Paparkan jumlah` berada di dalam gelung, jadi ia diulang 5 kali. Pindahkannya ke luar gelung, iaitu sebelum `Tamat`.",
       },
       {
         id: "f2-2.1.2-q08",
@@ -765,36 +780,28 @@ export const checkpoints: Checkpoint[] = [
           "Ralat logik berpunca daripada kesilapan urutan tindakan atau syarat algoritma yang salah dan paling sukar dikesan kerana tiada mesej ralat dipaparkan.",
       },
       {
-        id: "f2-2.1.2-q09",
-        kind: "mcq",
+        id: "f2-2.1.2-q19",
+        kind: "multi",
         skill: "recall",
-        prompt:
-          "Apakah DUA teknik yang dinyatakan dalam buku teks (muka surat 60) untuk mengesan ralat logik pada pseudokod dan carta alir?",
+        prompt: "Pilih DUA teknik manual yang digunakan untuk menyemak logik dalam pseudokod dan carta alir.",
         options: [
-          { id: "a", text: "Semakan meja (desk check) dan langkah demi langkah (step through)" },
-          { id: "b", text: "Teknik bahagi dengan 8 dan teknik pengumpulan 4 bit perduaan" },
-          { id: "c", text: "Memasang perisian antivirus dan menambah saiz RAM komputer", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Menukar warna simbol carta alir yang disyaki mengandungi ralat kepada merah" },
+          { id: "a", text: "Semakan langkah demi langkah (step through)" },
+          { id: "b", text: "Menamakan semula semua pemboleh ubah" },
+          { id: "c", text: "Menyalin pseudokod ke dalam fail baharu" },
+          { id: "d", text: "Menambah lebih banyak simbol pada carta alir" },
+          { id: "e", text: "Semakan meja (desk check)" },
         ],
-        answer: "a",
-        explanation:
-          "Ralat logik dikesan secara manual dengan menguji nilai sampel menggunakan jadual semakan meja (`desk check`) atau meneliti baris demi baris (`step through`).",
+        answer: ["a", "e"],
+        explanation: "Semakan meja dan semakan langkah demi langkah menggunakan sampel data untuk menyemak logik setiap langkah. Menyalin, menambah simbol atau menukar nama tidak menyemak logik.",
       },
       {
-        id: "f2-2.1.2-q10",
-        kind: "mcq",
+        id: "f2-2.1.2-q22",
+        kind: "input",
         skill: "understand",
-        prompt:
-          "Semasa jalanan ujian (`test run`), sebuah atur cara tiba-tiba terhenti akibat pembahagian dengan sifar atau memori tidak mencukupi. Apakah jenis ralat ini?",
-        options: [
-          { id: "a", text: "Ralat masa larian (runtime error)" },
-          { id: "b", text: "Ralat sintaks (syntax error)", misconception: "alg2-error-type-mix" },
-          { id: "c", text: "Ralat logik (logic error)", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Ralat komen (comment error)" },
-        ],
-        answer: "a",
-        explanation:
-          "Ralat masa larian menyebabkan pelaksanaan atur cara terhenti secara tiba-tiba semasa jalanan ujian.",
+        prompt: "Semasa jalanan ujian (test run), atur cara terhenti secara tiba-tiba kerana memori komputer tidak mencukupi. Lengkapkan jenis ralatnya: **Ralat ____**",
+        inputMode: "text",
+        accept: ["masa larian", "ralat masa larian", "runtime", "run-time", "run time", "runtime error", "run-time error"],
+        explanation: "Ralat masa larian menyebabkan atur cara terhenti semasa sedang berjalan. Antara puncanya ialah memori yang tidak mencukupi, virus dan perisian hasad.",
       },
       {
         id: "f2-2.1.2-q11",
@@ -952,22 +959,23 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Menyediakan bahan ialah jujukan, `Selagi adunan masih ada` ialah ulangan, manakala semakan bahan dan semakan jumlah capati ialah pilihan (halaman 66 dan 67).",
       },
       {
-        id: "f2-2.1.3-q02",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Susun pseudokod permainan kuiz matematik 5 soalan yang mengira jumlah jawapan betul.",
-        steps: [
-          { id: "s1", text: "Mula & setkan skor = 0" },
-          { id: "s2", text: "for soalan daripada 1 hingga 5:" },
-          { id: "s3", text: "    Paparkan soalan matematik dan baca jawapan_murid" },
-          { id: "s4", text: "    Jika jawapan_murid == jawapan_sebenar, tambah 1 kepada skor dan papar 'Betul!'" },
-          { id: "s5", text: "    Jika tidak, papar 'Cuba lagi'" },
-          { id: "s6", text: "Paparkan jumlah skor akhir & Tamat" },
+        id: "f2-2.1.3-q18",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Kuiz ini mempunyai 5 soalan. Skor akhirnya sentiasa 0 atau 1 walaupun semua jawapan betul. Tekan baris yang salah kedudukannya.",
+        lines: [
+          "Mula",
+          "Setkan i = 1",
+          "while i <= 5",
+          "    Setkan skor = 0",
+          "    Baca jawapan",
+          "    Jika jawapan betul, kirakan skor = skor + 1",
+          "    Kirakan i = i + 1",
+          "Paparkan skor",
+          "Tamat",
         ],
-        misconception: "alg2-print-vs-update-order",
-        explanation:
-          "Gelung `for` mengawal 5 pusingan soalan, struktur dwipilihan menyemak setiap jawapan, dan skor akhir dipaparkan selepas gelung tamat.",
+        answer: 3,
+        explanation: "`Setkan skor = 0` berada di dalam gelung, jadi skor dikosongkan pada setiap soalan. Letakkannya sebelum gelung bermula.",
       },
       {
         id: "f2-2.1.3-q03",
@@ -988,22 +996,23 @@ export const checkpoints: Checkpoint[] = [
           "Algoritma ini menggabungkan gelung `while` bersyarat berganda dengan struktur pilihan di dalam dan selepas gelung.",
       },
       {
-        id: "f2-2.1.3-q04",
+        id: "f2-2.1.3-q19",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun pseudokod mengira bilangan nombor genap dan nombor ganjil daripada 6 input pengguna.",
+        prompt: "Susun pseudokod yang mengira bilangan nombor genap daripada 6 nombor yang dimasukkan.",
         steps: [
-          { id: "s1", text: "Mula & setkan bil_genap = 0, bil_ganjil = 0" },
-          { id: "s2", text: "for k daripada 1 hingga 6:" },
+          { id: "s1", text: "Setkan genap = 0, i = 1" },
+          { id: "s2", text: "while i <= 6" },
           { id: "s3", text: "    Baca nombor" },
-          { id: "s4", text: "    Jika (nombor baki bahagi 2 == 0), tambah 1 kepada bil_genap" },
-          { id: "s5", text: "    Jika tidak, tambah 1 kepada bil_ganjil" },
-          { id: "s6", text: "Paparkan bil_genap dan bil_ganjil & Tamat" },
+          { id: "s4", text: "    Jika baki nombor ÷ 2 ialah 0, kirakan genap = genap + 1" },
+          { id: "s5", text: "    Kirakan i = i + 1" },
+          { id: "s6", text: "Paparkan genap" },
         ],
-        misconception: "alg2-print-vs-update-order",
-        explanation:
-          "Pembilang `bil_genap` dan `bil_ganjil` diisytiharkan sifar di awal, dikemas kini mengikut syarat di dalam gelung `for`, dan dipaparkan di akhir.",
+        altOrders: [
+          ["s1", "s2", "s3", "s5", "s4", "s6"],
+          ["s1", "s2", "s5", "s3", "s4", "s6"],
+        ],
+        explanation: "Nilai awal ditetapkan sekali sebelum gelung. Di dalam gelung, nombor mesti dibaca sebelum disemak. Hasil dipaparkan selepas gelung tamat. Baris `i = i + 1` boleh berada di mana-mana di dalam gelung.",
       },
       {
         id: "f2-2.1.3-q05",
@@ -1019,52 +1028,50 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Buku teks (halaman 65 hingga 67): Langkah 1 Penyiasatan, Langkah 2 Mendraf algoritma dan melakukan semakan semula, Langkah 3 Memurnikan langkah algoritma. Selepas itu barulah pseudokod ditulis dan carta alir dilukis.",
       },
       {
-        id: "f2-2.1.3-q06",
-        kind: "mcq",
+        id: "f2-2.1.3-q20",
+        kind: "input",
         skill: "trace",
-        prompt:
-          "Teliti pseudokod gabungan berikut:\n`Setkan jumlah = 0`\n`for x daripada 1 hingga 5`\n`    Jika x > 2`\n`        jumlah = jumlah + x`\n`Paparkan jumlah`\nApakah nilai `jumlah` yang dipaparkan?",
-        options: [
-          { id: "a", text: "12 (3 + 4 + 5)" },
-          { id: "b", text: "15 (1 + 2 + 3 + 4 + 5)", misconception: "alg2-nested-runs-when-false" },
-          { id: "c", text: "14 (2 + 3 + 4 + 5)", misconception: "alg2-loop-offbyone" },
-          { id: "d", text: "7 (3 + 4)", misconception: "alg2-loop-offbyone" },
-        ],
-        answer: "a",
-        explanation:
-          "Gelung `for` berjalan bagi x = 1, 2, 3, 4, 5, tetapi syarat `x > 2` hanya memilih x = 3, 4 dan 5. Maka 3 + 4 + 5 = 12.",
+        prompt: "Jejak pseudokod ini. Apakah nilai `jumlah` yang dipaparkan?",
+        code: "Setkan jumlah = 0, i = 1\nwhile i <= 5\n    Jika i > 2\n        Kirakan jumlah = jumlah + i\n    Kirakan i = i + 1\nPaparkan jumlah",
+        inputMode: "numeric",
+        accept: ["12"],
+        explanation: "Hanya 3, 4 dan 5 memenuhi syarat `i > 2`, jadi 3 + 4 + 5 = 12.",
       },
       {
-        id: "f2-2.1.3-q07",
-        kind: "mcq",
+        id: "f2-2.1.3-q21",
+        kind: "multi",
         skill: "trace",
-        prompt:
-          "Teliti pseudokod berikut. Lima markah dibaca mengikut turutan: 42, 85, 60, 91, 38.\n`Setkan lulus = 0`\n`Setkan cemerlang = 0`\n`for i daripada 1 hingga 5`\n`    Baca markah`\n`    Jika markah >= 50`\n`        lulus = lulus + 1`\n`        Jika markah >= 80`\n`            cemerlang = cemerlang + 1`\nApakah nilai akhir `(lulus, cemerlang)`?",
+        prompt: "Lima markah diproses oleh pseudokod ini, satu demi satu. Pilih SEMUA markah yang menambah nilai `cemerlang`.",
+        code: "Jika markah >= 50\n    Kirakan lulus = lulus + 1\n    Jika markah >= 80\n        Kirakan cemerlang = cemerlang + 1",
         options: [
-          { id: "a", text: "lulus = 3, cemerlang = 2" },
-          { id: "b", text: "lulus = 1, cemerlang = 2", misconception: "alg2-outer-else-confused" },
-          { id: "c", text: "lulus = 5, cemerlang = 2", misconception: "alg2-nested-runs-when-false" },
-          { id: "d", text: "lulus = 3, cemerlang = 3" },
+          { id: "a", text: "60" },
+          { id: "b", text: "80" },
+          { id: "c", text: "42" },
+          { id: "d", text: "85" },
+          { id: "e", text: "79" },
         ],
-        answer: "a",
-        explanation:
-          "Markah >= 50 ialah 85, 60 dan 91 (`lulus = 3`). Daripada tiga nilai itu, 85 dan 91 memenuhi `markah >= 80` (`cemerlang = 2`).",
+        answer: ["b", "d"],
+        explanation: "`cemerlang` bertambah hanya apabila kedua-dua syarat benar. Markah 80 dikira kerana `>=` bermaksud lebih besar atau sama dengan. Markah 79 dan 60 hanya menambah `lulus`.",
       },
       {
-        id: "f2-2.1.3-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Mengapakah penyelesaian masalah dunia sebenar (seperti permainan matematik 60 saat atau sistem mesin automatik) memerlukan gabungan pelbagai struktur kawalan?",
-        options: [
-          { id: "a", text: "Kerana masalah kompleks memerlukan jujukan, ulangan dan pilihan bersyarat serentak" },
-          { id: "b", text: "Kerana struktur jujukan sahaja tidak dibenarkan dalam carta alir Tingkatan 2" },
-          { id: "c", text: "Supaya kod menjadi lebih panjang dan menggunakan lebih banyak memori" },
-          { id: "d", text: "Kerana satu carta alir wajib mempunyai sekurang-kurangnya 20 simbol" },
+        id: "f2-2.1.3-q17",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Sebuah permainan matematik dibina. Asingkan setiap tugas mengikut struktur kawalan yang diperlukan.",
+        buckets: [
+          { id: "b1", label: "Jujukan" },
+          { id: "b2", label: "Pilihan" },
+          { id: "b3", label: "Ulangan" },
         ],
-        answer: "a",
-        explanation:
-          "Satu struktur kawalan tunggal hanya menyelesaikan fungsi terhad; gabungan jujukan, pilihan dan ulangan menghasilkan algoritma yang dinamik dan lengkap.",
+        cards: [
+          { id: "c1", text: "Setkan markah kepada 0, kemudian paparkan tajuk permainan", bucket: "b1" },
+          { id: "c2", text: "Baca nama pemain, kemudian paparkan nama itu", bucket: "b1" },
+          { id: "c3", text: "Jika jawapan betul, tambah 1 markah", bucket: "b2" },
+          { id: "c4", text: "Paparkan \"Lulus\" atau \"Gagal\" mengikut markah", bucket: "b2" },
+          { id: "c5", text: "Berikan soalan baharu selagi masa belum tamat", bucket: "b3" },
+          { id: "c6", text: "Kira detik undur daripada 60 hingga 0", bucket: "b3" },
+        ],
+        explanation: "Langkah yang dibuat satu demi satu ialah jujukan, langkah yang bergantung pada syarat ialah pilihan, dan langkah yang dibuat berkali-kali ialah ulangan. Masalah sebenar biasanya menggabungkan ketiga-tiganya.",
       },
       {
         id: "f2-2.1.3-q09",
@@ -1083,20 +1090,19 @@ export const checkpoints: Checkpoint[] = [
           "Bilangan soalan yang sempat dijawab dalam 60 saat berbeza mengikut kepantasan murid (`while masa_baki > 0`), manakala setiap jawapan disemak dengan struktur pilihan (`Jika jawapan == betul, tambah 1 markah`) di dalam gelung.",
       },
       {
-        id: "f2-2.1.3-q10",
+        id: "f2-2.1.3-q22",
         kind: "mcq",
         skill: "trace",
-        prompt:
-          "Teliti pseudokod:\n`Setkan n = 10`\n`while n > 0 dan n != 4`\n`    n = n - 3`\n`Paparkan n`\nApakah nilai `n` yang dipaparkan?",
+        prompt: "Jejak pseudokod ini. Apakah nilai `n` yang dipaparkan?",
+        code: "Setkan n = 10\nwhile n > 4\n    Kirakan n = n - 3\nPaparkan n",
         options: [
           { id: "a", text: "4" },
           { id: "b", text: "1", misconception: "alg2-loop-offbyone" },
-          { id: "c", text: "-2" },
-          { id: "d", text: "0" },
+          { id: "c", text: "7", misconception: "alg2-loop-offbyone" },
+          { id: "d", text: "10" },
         ],
         answer: "a",
-        explanation:
-          "n bermula 10 → tolak 3 menjadi 7 → tolak 3 menjadi 4. Apabila n = 4, syarat `n != 4` bernilai Palsu, jadi keseluruhan syarat `n > 0 dan n != 4` Palsu dan gelung tamat. Nilai `4` dipaparkan.",
+        explanation: "Nilai `n` berubah daripada 10 kepada 7, kemudian 4. Syarat `4 > 4` palsu, jadi gelung berhenti dan 4 dipaparkan.",
       },
       {
         id: "f2-2.1.3-q11",
@@ -1198,16 +1204,14 @@ export const checkpoints: Checkpoint[] = [
     draw: 9,
     items: [
       {
-        id: "f2-2.1-q01",
+        id: "f2-2.1-q19",
         kind: "input",
         skill: "trace",
+        prompt: "Kunci 1: Jejak pseudokod ini. Apakah nilai akhir `hasil`?",
+        code: "Setkan hasil = 1, p = 1\nwhile p <= 4\n    Jika p != 2\n        Kirakan hasil = hasil * p\n    Kirakan p = p + 1\nPaparkan hasil",
         inputMode: "numeric",
-        prompt:
-          "Kunci 1: Jejak pseudokod berikut:\n`Setkan hasil = 1`\n`for p daripada 1 hingga 4`\n`    Jika p bukan 2`\n`        hasil = hasil * p`\n`Paparkan hasil`\nApakah nilai akhir `hasil`?",
         accept: ["12"],
-        traps: [{ answer: "24", misconception: "alg2-nested-runs-when-false" }],
-        explanation:
-          "Bagi p = 1, 2, 3, 4: p = 2 dilangkau kerana syarat `p bukan 2`. Maka `hasil = 1 × 1 × 3 × 4 = 12`.",
+        explanation: "Apabila `p` ialah 2, pendaraban dilangkau. Jadi 1 × 1 × 3 × 4 = 12.",
       },
       {
         id: "f2-2.1-q02",
@@ -1222,27 +1226,24 @@ export const checkpoints: Checkpoint[] = [
           "Nilai `a` semasa mencetak ialah 3, 7, 11 dan 15 (4 kali). Selepas itu `a = 19` dan gelung berhenti.",
       },
       {
-        id: "f2-2.1-q03",
+        id: "f2-2.1-q20",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Kunci 3: Algoritma ini sepatutnya mencari nilai MAKSIMUM daripada 4 nombor positif yang dimasukkan, tetapi ia sentiasa memaparkan nombor terkecil! Tekan baris syarat yang terbalik!",
+        prompt: "Kunci 3: Algoritma ini sepatutnya memaparkan nombor PALING BESAR daripada 4 nombor, tetapi ia memaparkan nombor paling kecil. Tekan baris yang salah.",
         lines: [
           "Mula",
-          "Baca nombor_pertama dan setkan maks = nombor_pertama",
-          "for i daripada 1 hingga 3",
+          "Baca nombor",
+          "Setkan maks = nombor, i = 1",
+          "while i <= 3",
           "    Baca nombor",
           "    Jika nombor < maks",
-          "        maks = nombor",
+          "        Setkan maks = nombor",
+          "    Kirakan i = i + 1",
           "Paparkan maks",
           "Tamat",
         ],
-        answer: 4,
-        lineTraps: {
-          2: "alg2-loop-offbyone",
-        },
-        explanation:
-          "Untuk mengemas kini nilai maksimum, syarat sepatutnya `Jika nombor > maks`, bukannya `nombor < maks`.",
+        answer: 5,
+        explanation: "`maks` sepatutnya diganti apabila nombor baharu LEBIH BESAR, jadi syaratnya ialah `nombor > maks`.",
       },
       {
         id: "f2-2.1-q04",
@@ -1270,25 +1271,23 @@ export const checkpoints: Checkpoint[] = [
           "Syarat terbenam itu terbalik. Dengan `jumlah_belian < 100`, ahli VIP yang membeli RM150 jatuh ke `Jika tidak` dalaman dan hanya menerima 10%, manakala ahli VIP yang membeli kurang daripada RM100 pula menerima 25%. Baris ini sepatutnya `Jika jumlah_belian > 100`.",
       },
       {
-        id: "f2-2.1-q05",
+        id: "f2-2.1-q21",
         kind: "sort",
         skill: "understand",
-        prompt:
-          "Kunci 5: Kelaskan setiap situasi ralat berikut kepada jenis ralat yang betul mengikut Bab 2 buku teks.",
+        prompt: "Kunci 5: Asingkan setiap situasi mengikut jenis ralatnya.",
         buckets: [
-          { id: "syn", label: "Ralat Sintaks" },
-          { id: "run", label: "Ralat Masa Larian" },
-          { id: "log", label: "Ralat Logik" },
+          { id: "b1", label: "Ralat sintaks" },
+          { id: "b2", label: "Ralat masa larian" },
+          { id: "b3", label: "Ralat logik" },
         ],
         cards: [
-          { id: "c1", text: "Kesilapan ejaan kata kunci bahasa pengaturcaraan yang menyebabkan mesej ralat dipaparkan", bucket: "syn" },
-          { id: "c2", text: "Atur cara terhenti secara tiba-tiba semasa diuji kerana pembahagian dengan sifar", bucket: "run", misconception: "alg2-error-type-mix" },
-          { id: "c3", text: "Atur cara terhenti tiba-tiba kerana memori komputer tidak mencukupi", bucket: "run", misconception: "alg2-error-type-mix" },
-          { id: "c4", text: "Atur cara berjalan lancar tanpa mesej ralat tetapi memaparkan luas segi empat menggunakan formula perimeter", bucket: "log", misconception: "alg2-error-type-mix" },
-          { id: "c5", text: "Syarat `>` ditulis terbalik sebagai `<` sehingga menghasilkan output tidak dijangka", bucket: "log" },
+          { id: "c1", text: "Mesej ralat muncul kerana satu kata kunci dieja dengan salah", bucket: "b1" },
+          { id: "c2", text: "Atur cara terhenti di pertengahan kerana memori tidak mencukupi", bucket: "b2" },
+          { id: "c3", text: "Atur cara terhenti selepas perisian hasad mengubah settings komputer", bucket: "b2" },
+          { id: "c4", text: "Luas segi empat dikira dengan formula perimeter", bucket: "b3" },
+          { id: "c5", text: "Gelung berulang 4 kali, tetapi sepatutnya 5 kali", bucket: "b3" },
         ],
-        explanation:
-          "Ralat sintaks = kesalahan tatabahasa kod; ralat masa larian = terhenti tiba-tiba semasa pelaksanaan; ralat logik = output salah tanpa mesej ralat.",
+        explanation: "Atur cara yang tidak dapat difahami oleh komputer mempunyai ralat sintaks. Atur cara yang terhenti mempunyai ralat masa larian. Atur cara yang berjalan tetapi memberi output salah mempunyai ralat logik.",
       },
       {
         id: "f2-2.1-q06",
@@ -1308,20 +1307,18 @@ export const checkpoints: Checkpoint[] = [
           "Rangka carta alir `for`: set nilai awal → uji syarat → jika Ya laksanakan pernyataan → tambah 1 kepada pembilang → patah balik ke ujian syarat. Langkah ini berulang sehingga pembilang mencapai 10; syarat menjadi Palsu dan aliran menuju ke TAMAT.",
       },
       {
-        id: "f2-2.1-q07",
+        id: "f2-2.1-q22",
         kind: "multi",
         skill: "analyse",
-        prompt:
-          "Kunci 7: Pilih DUA ciri yang membezakan struktur kawalan ulangan praujian (`for` dan `while`) dalam carta alir.",
+        prompt: "Kunci 7: Pilih DUA pernyataan yang benar tentang gelung `while`.",
         options: [
-          { id: "a", text: "Syarat diuji terlebih dahulu sebelum badan gelung dilaksanakan" },
-          { id: "b", text: "Jika syarat bernilai Palsu dari permulaan, pernyataan di dalam gelung tidak dilaksanakan langsung (0 kali)" },
-          { id: "c", text: "Badan gelung dijamin berjalan sekurang-kurangnya sekali walaupun syarat asal Palsu", misconception: "alg2-loop-offbyone" },
-          { id: "d", text: "Garisan aliran tidak perlu berpatah balik ke simbol keputusan", misconception: "alg2-flowchart-symbol" },
+          { id: "a", text: "Jika syarat palsu dari awal, langkah di dalam gelung tidak dilaksanakan" },
+          { id: "b", text: "Syarat diuji sebelum langkah di dalam gelung dilaksanakan" },
+          { id: "c", text: "Langkah di dalam gelung mesti dilaksanakan sekurang-kurangnya sekali", misconception: "alg2-loop-offbyone" },
+          { id: "d", text: "Syarat diuji sekali sahaja, iaitu pada permulaan gelung" },
         ],
         answer: ["a", "b"],
-        explanation:
-          "Dalam gelung praujian (`pretest`), syarat disemak di pintu masuk gelung; jika syarat awal sudah Palsu, lelaran ialah 0 kali.",
+        explanation: "Gelung `while` menguji syarat sebelum setiap pusingan. Jadi jika syarat palsu dari awal, tiada langsung pusingan.",
       },
       {
         id: "f2-2.1-q08",
@@ -1340,36 +1337,32 @@ export const checkpoints: Checkpoint[] = [
           "`0 < 0` adalah Tidak Benar → masuk cabang `Jika tidak` → uji `0 == 0` (Benar) → `tanda = 0`.",
       },
       {
-        id: "f2-2.1-q09",
-        kind: "mcq",
-        skill: "analyse",
-        prompt:
-          "Kunci 9: Semasa membuat semakan meja (`desk check`), mengapakah kita perlu menguji kes sempadan seperti `markah = 50` dan `markah = 80` selain nilai biasa seperti `markah = 65`?",
-        options: [
-          { id: "a", text: "Untuk mengesan ralat logik pada operator sempadan, contohnya `>` yang sepatutnya `>=`" },
-          { id: "b", text: "Kerana komputer tidak dapat membaca nombor genap seperti 50 dan 80 tanpa semakan meja" },
-          { id: "c", text: "Untuk menukar ralat logik menjadi ralat perkakasan", misconception: "alg2-error-type-mix" },
-          { id: "d", text: "Kes sempadan tidak memberi sebarang perbezaan keputusan" },
+        id: "f2-2.1-q23",
+        kind: "match",
+        skill: "trace",
+        prompt: "Kunci 9: Padankan setiap nilai `markah` dengan output pseudokod ini.",
+        code: "Jika markah >= 80\n    Paparkan \"Cemerlang\"\nJika tidak\n    Jika markah >= 50\n        Paparkan \"Lulus\"\n    Jika tidak\n        Paparkan \"Gagal\"",
+        pairs: [
+          { id: "p1", left: "80", right: "Cemerlang" },
+          { id: "p2", left: "79", right: "Lulus" },
+          { id: "p3", left: "49", right: "Gagal" },
         ],
-        answer: "a",
-        explanation:
-          "Nilai biasa seperti 65 tidak akan mendedahkan kesilapan antara `> 50` dengan `>= 50`; hanya nilai sempadan `50` mendedahkan ralat logik tersebut!",
+        explanation: "80 memenuhi `>= 80`. 79 gagal syarat pertama tetapi memenuhi `>= 50`. 49 gagal kedua-dua syarat.",
       },
       {
-        id: "f2-2.1-q10",
+        id: "f2-2.1-q24",
         kind: "mcq",
         skill: "trace",
-        prompt:
-          "Kunci 10: Jejak pseudokod:\n`Setkan s = 0, i = 1`\n`while i <= 3`\n`    for j daripada 1 hingga 2`\n`        s = s + 1`\n`    i = i + 1`\n`Paparkan s`",
+        prompt: "Kunci 10: Jejak pseudokod ini. Apakah nilai `s` yang dipaparkan?",
+        code: "Setkan s = 0, i = 1\nwhile i <= 3\n    Kirakan s = s + 2\n    Kirakan i = i + 1\nPaparkan s",
         options: [
           { id: "a", text: "6" },
-          { id: "b", text: "5", misconception: "alg2-loop-offbyone" },
-          { id: "c", text: "3", misconception: "alg2-loop-offbyone" },
-          { id: "d", text: "2" },
+          { id: "b", text: "3" },
+          { id: "c", text: "8", misconception: "alg2-loop-offbyone" },
+          { id: "d", text: "4", misconception: "alg2-loop-offbyone" },
         ],
         answer: "a",
-        explanation:
-          "Gelung luar berjalan 3 kali (`i = 1, 2, 3`), dan bagi setiap pusingan luar, gelung dalam berjalan 2 kali (`j = 1, 2`). Jumlah pertambahan `s` = 3 × 2 = 6.",
+        explanation: "Gelung berulang 3 kali dan 2 ditambah pada setiap pusingan: 2, 4, 6.",
       },
       {
         id: "f2-2.1-q11",

@@ -132,43 +132,18 @@ export const checkpoints: Checkpoint[] = [
           "Parameter ialah pemboleh ubah penerima dalam kepala takrifan def, manakala argumen ialah nilai atau data sebenar yang dihantar apabila subatur cara dipanggil.",
       },
       {
-        id: "f3-4.2.1-q03",
-        kind: "sort",
+        id: "f3-4.2.1-q17",
+        kind: "multi",
         skill: "analyse",
-        prompt:
-          "Dalam permainan simulasi ladang *MyStemVille*, kelaskan setiap tugasan berikut sama ada lebih sesuai dibina sebagai Function atau Procedure.",
-        buckets: [
-          { id: "fn", label: "Sesuai sebagai Function" },
-          { id: "proc", label: "Sesuai sebagai Procedure" },
+        prompt: "Sebuah atur cara digunakan di kantin. Pilih SEMUA tugas yang sesuai ditulis sebagai **function** kerana ia memulangkan nilai.",
+        options: [
+          { id: "a", text: "Memaparkan senarai menu pada skrin", misconception: "fn-vs-proc-return" },
+          { id: "b", text: "Mengira baki wang dan memulangkannya untuk disimpan" },
+          { id: "c", text: "Mengira jumlah harga dan memulangkannya untuk dikira lagi" },
+          { id: "d", text: "Mencetak \"Terima kasih\"", misconception: "fn-vs-proc-return" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Mengira dan memulangkan baki dana selepas membeli Paddy Field (220 - 200 = 20)",
-            bucket: "fn",
-            misconception: "fn-vs-proc-return",
-          },
-          {
-            id: "c2",
-            text: "Memaparkan skrin ucapan selamat datang dan peraturan permainan",
-            bucket: "proc",
-            misconception: "fn-vs-proc-return",
-          },
-          {
-            id: "c3",
-            text: "Menentukan dan memulangkan jumlah mata ganjaran pemain",
-            bucket: "fn",
-            misconception: "fn-vs-proc-return",
-          },
-          {
-            id: "c4",
-            text: "Mencetak senarai pilihan tanaman pada menu utama",
-            bucket: "proc",
-            misconception: "fn-vs-proc-return",
-          },
-        ],
-        explanation:
-          "Sebarang subatur cara yang perlu menghantar semula nilai kiraan (seperti baki dana 20 dalam MyStemVille) dibina sebagai function, manakala paparan menu atau arahan dibina sebagai procedure.",
+        answer: ["b", "c"],
+        explanation: "Function memulangkan nilai kepada baris yang memanggilnya. Procedure hanya melaksanakan tugas, seperti memaparkan menu atau ucapan.",
       },
       {
         id: "f3-4.2.1-q04",
@@ -539,36 +514,35 @@ export const checkpoints: Checkpoint[] = [
           "`min(jumlah)` ialah 70. Dalam senarai Python berindeks mula 0 (`87` pada indeks 0, `70` pada indeks 1), `jumlah.index(70)` memulangkan `1`.",
       },
       {
-        id: "f3-4.2.2-q04",
-        kind: "input",
+        id: "f3-4.2.2-q21",
+        kind: "match",
         skill: "trace",
-        prompt:
-          "Jejak panggilan built-in function `abs()` dan `len()` di bawah, kemudian taip outputnya.",
-        code: "kata = \"KRIPTO\"\nbeza = abs(-14)\nprint(len(kata) + beza)",
-        accept: ["20"],
-        placeholder: "Masukkan nilai...",
-        traps: [
-          { answer: "-8", misconception: "fn-abs-round-profit" },
-          { answer: "14", misconception: "fn-builtin-vs-user" },
+        prompt: "Diberi `markah = [60, 75, 90]`. Padankan setiap panggilan built-in function dengan nilainya.",
+        pairs: [
+          { id: "p1", left: "`sum(markah)`", right: "225" },
+          { id: "p2", left: "`max(markah)`", right: "90" },
+          { id: "p3", left: "`min(markah)`", right: "60" },
+          { id: "p4", left: "`markah.index(75)`", right: "1" },
         ],
-        explanation:
-          "`len(\"KRIPTO\")` memulangkan 6 aksara dan `abs(-14)` mempositifkan nilai negatif menjadi 14. Maka 6 + 14 = 20.",
+        explanation: "`sum()` menjumlahkan, `max()` memberi nilai terbesar, `min()` memberi nilai terkecil dan `index()` memberi kedudukan. Kedudukan bermula dengan 0, jadi 75 berada pada indeks 1.",
       },
       {
-        id: "f3-4.2.2-q05",
-        kind: "input",
-        skill: "trace",
-        prompt:
-          "Apakah nilai yang dipaparkan oleh built-in function `round()` dalam pernyataan berikut?",
-        code: "purata = 78.8674\nprint(round(purata, 2))",
-        accept: ["78.87"],
-        placeholder: "Masukkan nilai bundar...",
-        traps: [
-          { answer: "78.86", misconception: "fn-abs-round-profit" },
-          { answer: "79", misconception: "fn-abs-round-profit" },
+        id: "f3-4.2.2-q22",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Dalam satu atur cara, murid menulis `def kira_luas(p, l):` dan `def papar_menu():`. Asingkan setiap function mengikut jenisnya.",
+        buckets: [
+          { id: "b1", label: "Built-in function" },
+          { id: "b2", label: "User-defined function" },
         ],
-        explanation:
-          "`round(78.8674, 2)` membundarkan nilai perpuluhan kepada 2 tempat perpuluhan; digit ketiga ialah 7 (>= 5), maka hasilnya `78.87`.",
+        cards: [
+          { id: "c1", text: "`print()`", bucket: "b1", misconception: "fn-builtin-vs-user" },
+          { id: "c2", text: "`sum()`", bucket: "b1", misconception: "fn-builtin-vs-user" },
+          { id: "c3", text: "`input()`", bucket: "b1", misconception: "fn-builtin-vs-user" },
+          { id: "c4", text: "`kira_luas()`", bucket: "b2", misconception: "fn-builtin-vs-user" },
+          { id: "c5", text: "`papar_menu()`", bucket: "b2", misconception: "fn-builtin-vs-user" },
+        ],
+        explanation: "Built-in function sudah disediakan oleh Python. User-defined function ditulis sendiri oleh pengatur cara dengan `def`.",
       },
       {
         id: "f3-4.2.2-q06",
@@ -650,52 +624,31 @@ export const checkpoints: Checkpoint[] = [
           "`max()`, `round()` dan `len()` ialah built-in function yang tersedia dalam pustaka Python. `kira_diskaun()` tiada dalam pustaka Python, maka ia mesti ditulis sendiri oleh pengatur cara menggunakan `def kira_diskaun(harga, kadar):`, iaitu user-defined function.",
       },
       {
-        id: "f3-4.2.2-q10",
+        id: "f3-4.2.2-q23",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Apakah julat integer rawak yang boleh dijana oleh panggilan `random.randint(0, 5)` selepas `import random`?",
+        prompt: "Apakah kegunaan `random.randint(1, 6)` dalam atur cara permainan dadu?",
         options: [
-          {
-            id: "a",
-            text: "Mana-mana integer daripada 0 hingga 5 termasuk kedua-dua 0 dan 5.",
-          },
-          {
-            id: "b",
-            text: "Integer daripada 0 hingga 4 sahaja (5 tidak termasuk seperti range).",
-            misconception: "fn-import-random",
-          },
-          {
-            id: "c",
-            text: "Nombor perpuluhan rawak antara 0.0 hingga 5.0.",
-            misconception: "fn-import-random",
-          },
-          {
-            id: "d",
-            text: "Hanya nilai 0 atau nilai 5 sahaja.",
-            misconception: "fn-import-random",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Berbeza dengan `range(0, 5)`, fungsi `random.randint(a, b)` memulangkan integer rawak `N` yang memenuhi `a <= N <= b` (termasuk 0 dan 5).",
-      },
-      {
-        id: "f3-4.2.2-q11",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Apakah output yang dipaparkan oleh kod Python berikut?",
-        code: "x = 25.0\nprint(type(x))",
-        options: [
-          { id: "a", text: "`<class 'int'>`", misconception: "fn-builtin-vs-user" },
-          { id: "b", text: "`<class 'float'>`" },
-          { id: "c", text: "`<class 'str'>`", misconception: "fn-input-str-type" },
-          { id: "d", text: "`25`", misconception: "fn-builtin-vs-user" },
+          { id: "a", text: "Mengisih nombor 1 hingga 6", misconception: "fn-import-random" },
+          { id: "b", text: "Mendapatkan satu nombor bulat secara rawak" },
+          { id: "c", text: "Menjumlahkan nombor 1 hingga 6", misconception: "fn-import-random" },
+          { id: "d", text: "Mengulang permainan sebanyak 6 kali", misconception: "fn-import-random" },
         ],
         answer: "b",
-        explanation:
-          "Nilai `25.0` mempunyai titik perpuluhan, maka built-in function `type(x)` memulangkan `<class 'float'>`.",
+        explanation: "`randint()` memulangkan satu nombor bulat rawak, sama seperti melambung dadu. Baris `import random` diperlukan dahulu.",
+      },
+      {
+        id: "f3-4.2.2-q24",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun kod ini supaya luas segi empat 4 × 3 dikira dan dipaparkan.",
+        steps: [
+          { id: "s1", text: "def luas(p, l):" },
+          { id: "s2", text: "    return p * l" },
+          { id: "s3", text: "jawapan = luas(4, 3)" },
+          { id: "s4", text: "print(jawapan)" },
+        ],
+        explanation: "Function mesti ditakrifkan sebelum dipanggil. Nilai yang dipulangkan, 12, disimpan dalam `jawapan` dan kemudian dipaparkan.",
       },
       {
         id: "f3-4.2.2-q12",
@@ -937,20 +890,14 @@ export const checkpoints: Checkpoint[] = [
           "Kepala takrifan subatur cara mesti mempunyai `def`, nama subatur cara, `(panjang)` dan diakhiri titik bertindih `:`.",
       },
       {
-        id: "f3-4.2.3-q06",
+        id: "f3-4.2.3-q19",
         kind: "input",
         skill: "trace",
-        prompt:
-          "Dalam simulasi *Batu Seremban*, katakan `random.randint(0, x)` memulangkan nilai `4` apabila `x = 5`. Apakah output kod di bawah?",
-        code: "def baki_batu(asal, dikutip):\n    return asal - dikutip\n\nprint(baki_batu(5, 4))",
-        accept: ["1"],
-        placeholder: "Masukkan output...",
-        traps: [
-          { answer: "9", misconception: "fn-operator-slip" },
-          { answer: "-1", misconception: "fn-param-vs-arg" },
-        ],
-        explanation:
-          "`asal` menerima 5 dan `dikutip` menerima 4, maka `5 - 4` memulangkan `1`.",
+        prompt: "Apakah output kod ini?",
+        code: "def baki(wang, harga):\n    return wang - harga\n\nprint(baki(10, 7))",
+        inputMode: "numeric",
+        accept: ["3"],
+        explanation: "`wang` menerima 10 dan `harga` menerima 7. Function memulangkan 10 − 7 = 3, kemudian `print()` memaparkannya.",
       },
       {
         id: "f3-4.2.3-q07",
@@ -1016,35 +963,19 @@ export const checkpoints: Checkpoint[] = [
           "Apabila function memulangkan dua nilai dipisahkan koma (`return luas, perimeter`), pemanggil menerimanya dengan dua pemboleh ubah di sebelah kiri `=` mengikut tertib yang sepadan.",
       },
       {
-        id: "f3-4.2.3-q09",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Apakah yang berlaku sebaik sahaja pernyataan `return` dilaksanakan di dalam sesebuah `function`?",
-        options: [
-          {
-            id: "a",
-            text: "Function tamat serta-merta dan nilai pulangan dihantar kembali kepada baris pemanggil.",
-          },
-          {
-            id: "b",
-            text: "Function akan mengulang semula baris pertama `def` secara automatik seperti gelung `while`.",
-            misconception: "fn-vs-proc-return",
-          },
-          {
-            id: "c",
-            text: "Semua baris kod selepas `return` di dalam blok yang sama tetap dijalankan sehingga habis.",
-            misconception: "fn-vs-proc-return",
-          },
-          {
-            id: "d",
-            text: "Nilai pulangan dicetak terus ke skrin walaupun tanpa fungsi `print()` dalam skrip `.py`.",
-            misconception: "fn-missing-return",
-          },
+        id: "f3-4.2.3-q20",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Function ini sepatutnya memulangkan hasil tambah 4 dan 6, iaitu 10. Namun begitu, outputnya ialah 4. Tekan baris yang salah.",
+        lines: [
+          "def tambah(a, b):",
+          "    jumlah = a + b",
+          "    return a",
+          "hasil = tambah(4, 6)",
+          "print(hasil)",
         ],
-        answer: "a",
-        explanation:
-          "`return` menamatkan pelaksanaan subatur cara dengan serta-merta dan memulangkan nilai kepada pernyataan yang memanggilnya.",
+        answer: 2,
+        explanation: "Jumlah telah dikira dengan betul, tetapi function memulangkan `a`. Baris itu sepatutnya `return jumlah`.",
       },
       {
         id: "f3-4.2.3-q10",
@@ -1372,33 +1303,19 @@ export const checkpoints: Checkpoint[] = [
           "Nilai awal `0` memulakan gelung: cubaan pertama `0` (< 1, ulang), cubaan kedua `7` (> 5, ulang), cubaan ketiga `3` (syarat menjadi False lalu keluar gelung dan memulangkan 3) — sejumlah 3 kali.",
       },
       {
-        id: "f3-4.2.4-q09",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Berdasarkan Rajah 4.58 dalam buku teks, manakah antara berikut menerangkan kepentingan penggunaan `function` dan `procedure` apabila membangunkan projek berkumpulan?",
+        id: "f3-4.2.4-q18",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Empat orang murid membina satu atur cara bersama-sama. Pilih SEMUA kebaikan menggunakan function dan procedure.",
         options: [
-          {
-            id: "a",
-            text: "Subatur cara boleh diagihkan antara ahli kumpulan, dikongsi dan diguna semula.",
-          },
-          {
-            id: "b",
-            text: "Setiap ahli kumpulan terpaksa menulis keseluruhan atur cara dari mula hingga tamat secara berasingan.",
-          },
-          {
-            id: "c",
-            text: "Atur cara tidak perlu diuji lagi kerana penggunaan `def` menghapuskan semua ralat logik secara automatik.",
-            misconception: "fn-modular-testing",
-          },
-          {
-            id: "d",
-            text: "Saiz fail kod sumber sentiasa menjadi sifar bait.",
-          },
+          { id: "a", text: "Subatur cara yang siap boleh digunakan semula" },
+          { id: "b", text: "Setiap ahli mesti menulis keseluruhan atur cara" },
+          { id: "c", text: "Atur cara tidak perlu diuji lagi", misconception: "fn-modular-testing" },
+          { id: "d", text: "Setiap ahli boleh menulis bahagian yang berlainan" },
+          { id: "e", text: "Setiap subatur cara boleh diuji secara berasingan" },
         ],
-        answer: "a",
-        explanation:
-          "Pendekatan modular membolehkan subatur cara dipecahkan mengikut tugas, diuji berasingan, dikongsi serta diguna semula oleh rakan sepasukan, lalu menjimatkan masa dan mengurangkan ralat.",
+        answer: ["a", "d", "e"],
+        explanation: "Atur cara yang dipecahkan kepada subatur cara mudah diagihkan, diuji dan digunakan semula. Namun begitu, ia masih perlu diuji.",
       },
       {
         id: "f3-4.2.4-q10",
@@ -1930,6 +1847,16 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: 6,
         explanation: "`input()` memberi data jenis `str`, jadi `\"7\" == 7` bernilai palsu. Tukarkan baris itu kepada `teka = int(input(\"Teka nombor: \"))`.",
+      },
+      {
+        id: "f3-4.2.5-q23",
+        kind: "input",
+        skill: "trace",
+        prompt: "Function ini sepatutnya memulangkan purata 4 dan 6, iaitu 5. Apakah nombor yang **sebenarnya** dipaparkan?",
+        code: "def purata(a, b):\n    return a + b / 2\n\nprint(purata(4, 6))",
+        inputMode: "numeric",
+        accept: ["7", "7.0"],
+        explanation: "Bahagi dibuat dahulu: 6 ÷ 2 = 3, kemudian 4 + 3 = 7. Ini ralat logik. Kod yang betul ialah `return (a + b) / 2`.",
       },
     ],
   },

@@ -135,10 +135,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "To find out the customer's real needs and the target users", b: "To check for syntax errors in the Python software", c: "To print the library documentation for new programmers", d: "To convert source code to machine language" },
     explanation: "Interviews, questionnaires and observations help the developer understand what the customer wants so that the program built meets the needs of the target users.",
   },
-  "f3-1.1.1-i-q10": {
-    prompt: "The teacher asks students to build a program to calculate the Body Mass Index (BMI) of the students of class 3 Bestari. What are the two important inputs that need to be identified during the problem analysis phase?",
-    options: { a: "The students' body weight (kg) and height (m)", b: "Shoe colour and school bag brand", c: "The class teacher's name and the number of classroom windows", d: "The version of the word processing software" },
-    explanation: "For the BMI calculation, the inputs needed are the students' body weight (kg) and height measurement (m).",
+  "f3-1.1.1-i-q18": {
+    prompt: "A program calculates BMI with the formula **BMI = weight ÷ (height × height)**. In the problem analysis phase, choose ALL the inputs needed.",
+    options: { a: "Height in m", b: "The result of height × height", c: "The BMI value", d: "Age in years", e: "Weight in kg" },
+    explanation: "Inputs are the data the user enters: weight and height. Height × height is a process, BMI is the output, and age is not used in this formula.",
   },
   "f3-1.1.1-i-q11": {
     prompt: "What does **computational thinking** mean?",
@@ -262,6 +262,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "First small problem: floor area = length × width. Second small problem: room volume = length × width × height. What is the same pattern in both?",
     options: { a: "They need length and width", b: "They need the height", c: "They use addition", d: "They give answers of the same value" },
     explanation: "Pattern recognition looks for similarities between small problems. Length and width are used in both formulas, while height is only used for the volume.",
+  },
+  "f3-1.1.1-ii-q18": {
+    prompt: "Match each flowchart symbol with its use.",
+    pairs: { p1: { left: "Oval", right: "Start or End" }, p2: { left: "Parallelogram", right: "Input or output" }, p3: { left: "Rectangle", right: "Process, such as a calculation" }, p4: { left: "Rhombus", right: "A Yes or No decision" } },
+    explanation: "Each shape stands for one type of action, so a flowchart is easy for others to understand.",
   },
   "f3-1.1.1-iii-q01": {
     prompt: "Referring to Figure 1.8 in the textbook, complete the data type function so that a decimal measurement of the length of the football field can be received from the user:\n\n`panjang = ____(input(\"Masukkan panjang: \"))`",
@@ -443,6 +448,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Click the line with a **syntax error** because one quotation mark is missing.",
     explanation: "Text in `print()` must open and close with quotation marks: `print(\"Jumlah:\", jumlah)`. The opening quotation mark is missing.",
   },
+  "f3-1.1.1-iv-q23": {
+    prompt: "This code has a logic error. What number is **displayed** when the length is 2 and the width is 3?",
+    explanation: "Python multiplies first: 3 × 2 = 6, then 2 + 6 = 8. The real perimeter is 10, so the correct code is `(panjang + lebar) * 2`.",
+  },
   "f3-1.1.1-v-q01": {
     prompt: "Match each type of documentation in the Documentation Phase (Table 1.6 in the textbook) with its purpose, target or description.",
     pairs: { p1: { left: "Internal Documentation", right: "A reference for new programmers in the organisation to understand the code and make maintenance easier" }, p2: { left: "Library Documentation", right: "Gives information on the software, hardware, algorithm and instruction code of the program" }, p3: { left: "User Guide", right: "Gives the steps for downloading, installing and running the program to end users" }, p4: { left: "External Documentation", right: "Documentation outside the source code, which is divided into library documentation and the user guide" } },
@@ -458,10 +467,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Decomposition Technique", right: "Breaking down the preparation of documentation into internal documentation and external documentation" }, p2: { left: "Pattern Recognition Technique", right: "Identifying the different information needs according to the target: programmers vs end users" }, p3: { left: "Abstraction Technique", right: "Determining the important details such as code comments, date, software requirements and method of use" }, p4: { left: "Generalisation Technique", right: "Producing the actual library documentation and user guide as a template for future reference" } },
     explanation: "All four computational thinking techniques are applied systematically to produce complete internal and external documentation.",
   },
-  "f3-1.1.1-v-q04": {
-    prompt: "Match the following Python IDLE syntax and keyboard shortcuts with their functions (pages 14 & 17 of the textbook).",
-    pairs: { p1: { left: "# Single-line comment", right: "Writing a single one-line comment in Python" }, p2: { left: "\"\"\"Comment of several lines\"\"\"", right: "Writing a multi-line comment in Python" }, p3: { left: "Ctrl + N in the IDLE Shell", right: "Opening a new program file window (New File)" }, p4: { left: "Ctrl + S in IDLE", right: "Saving an instruction code file (Save)" } },
-    explanation: "The `#` symbol is used for a single-line comment while three quotation marks `\"\"\"...\"\"\"` are used for a multi-line comment.",
+  "f3-1.1.1-v-q17": {
+    prompt: "Sort each Python line: is it a **comment** (ignored when the program runs) or an **instruction** (carried out)?",
+    buckets: { b1: "Comment", b2: "Instruction" },
+    explanation: "A line that starts with `#` and text between triple quotes are comments. `# print(luas)` is also a comment because it starts with `#`, so it displays nothing.",
   },
   "f3-1.1.1-v-q05": {
     prompt: "Match each user question with the type of documentation that answers it.",
@@ -483,10 +492,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Enclose the comment text with `\"\"\" ... \"\"\"`", b: "Enclose the comment text with the symbols `<!-- ... -->`", c: "Enclose the comment text with the symbols `// ... //`", d: "Place a colon `:` at the start of the line" },
     explanation: "In Python, a single-line comment uses `#`, while a multi-line comment is enclosed with three double quotation marks `\"\"\" ... \"\"\"`.",
   },
-  "f3-1.1.1-v-q09": {
-    prompt: "Who are the main target readers of the **User Guide**?",
-    options: { a: "The end users of the program", b: "The machine language translator inside the CPU chip", c: "Network system hackers", d: "Electrical hardware auditors only" },
-    explanation: "Table 1.6 states that external documentation (particularly the user guide) is prepared for the end users who will install and use the program.",
+  "f3-1.1.1-v-q18": {
+    prompt: "Who is the main reader of the **User Guide**?",
+    options: { a: "The programmer who will maintain the code", b: "The designer who sketches the pseudocode and flowchart", c: "The programmer who writes the comments in the code", d: "The person who installs and uses the program" },
+    explanation: "The User Guide explains how to install and use the program, so its reader is the end user. Programmers refer to the Library Document and the comments in the code.",
   },
   "f3-1.1.1-v-q10": {
     prompt: "Which of the following information is contained in the **Library Documentation** but is usually NOT needed by ordinary users in the User Guide?",
@@ -544,11 +553,11 @@ export const english: Record<string, ItemEnglish> = {
     buckets: { input: "Input Part", proses: "Process Part", output: "Output Part" },
     explanation: "The Phase 3 report documents the input prompt message code, the process calculation code, and the output printing code in a structured way.",
   },
-  "f3-1.1.2-q05": {
-    prompt: "Referring to the Chapter 1 Graphic Summary (page 26 of the textbook), determine whether each of the following techniques is reported in the Problem Analysis Phase or the Coding Phase.",
-    buckets: { analisis: "Reported in the Problem Analysis Phase", kod: "Reported in the Coding Phase only (no Generalisation)" },
-    cards: { c1: "Breaking the customer's problem statement down into sub-problems (Decomposition)", c2: "Identifying the target users and the system requirements", c3: "Recognising the use of the float data type for every variable in the code", c4: "Writing the syntax of the Python input() prompt messages and print()" },
-    explanation: "In the textbook's sample report, Phase 1 uses the decomposition technique on the main problem, while Phase 3 applies decomposition, pattern recognition and abstraction when writing code.",
+  "f3-1.1.2-q18": {
+    prompt: "Computational thinking techniques are reported in every phase. Sort each report by its phase.",
+    buckets: { b1: "Problem Analysis Phase", b2: "Coding Phase" },
+    cards: { c1: "Decomposition: the customer's problem is broken into input, process and output", c2: "Abstraction: only the important information in the problem statement is chosen", c3: "Pattern recognition: all the measurement variables in the code use `float`", c4: "Decomposition: the code is broken into `input()` lines, calculation and `print()` lines" },
+    explanation: "The problem analysis phase studies the problem statement. The coding phase writes instructions such as `float`, `input()` and `print()`.",
   },
   "f3-1.1.2-q06": {
     prompt: "What is the meaning and main purpose of **reporting** in program development according to page 18 of the textbook?",
@@ -560,10 +569,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The different formulas for calculating area and perimeter", b: "The names of the input variables used", c: "A different programming language for each line", d: "Different computer operating systems" },
     explanation: "The similarity is the input variables (`panjang` and `lebar`), while the difference is the mathematical formula: `Luas = panjang × lebar` compared with `Perimeter = (panjang + lebar) × 2`.",
   },
-  "f3-1.1.2-q09": {
-    prompt: "When completing the Phase 4 report for testing the declaration of variables (page 21), what are the three important things that need to be checked under the abstraction technique?",
-    options: { a: "The data type, spelling of the name and initial value of the variables", b: "The screen font size, the editor background colour, and the mouse brand", c: "The computer price, the Internet speed, and the installation date", d: "The number of pages in the user guide and the report cover" },
-    explanation: "Page 21 lists three main checks for variable declarations: the data type, the suitability/spelling of the name, and the initial value (initialised).",
+  "f3-1.1.2-q19": {
+    prompt: "Lina's group tests the part of the code that declares the variables. Choose THREE important things to check.",
+    options: { a: "The file name of the program", b: "The starting value of the variable", c: "The data type of the variable", d: "The spelling of the variable name", e: "The number of pages in the user guide" },
+    explanation: "Declaring a variable involves its name, data type and starting value. The file name and the user guide do not affect the variables.",
   },
   "f3-1.1.2-q10": {
     prompt: "Which application software is most suitable for typing and formatting the report document, the Library Documentation and the User Guide (Computer Practice 1.1)?",
@@ -623,10 +632,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Execute the program that has been coded", s2: "Read and understand the error message displayed", s3: "Identify the location of the error in the lines of code and fix the error", s4: "Repeat the execution and fixing until there are no more error messages", s5: "Check the accuracy of the output using several sets of sample test data" },
     explanation: "Figure 1.15 sets out the cycle of execute → read the error message → fix the error location → repeat until free of error messages → test the accuracy of the output with sample data.",
   },
-  "f3-1.1.3-q04": {
-    prompt: "Arrange the steps for building the School Book Mass Calculator mini project to calculate the total weight of a student's pack of textbooks.",
-    steps: { s1: "Analysis: determine the inputs, number of books and weight per copy, and the output, total weight", s2: "Design: build a flowchart with a loop that adds up the weight of each book", s3: "Coding: write a Python code segment using a loop and the function float(input())", s4: "Testing: enter 5 sample books and confirm that the total weight matches the manual calculation", s5: "Documentation: add `#` comments and produce a simple user guide" },
-    explanation: "Following all five phases ensures that the mini project works accurately and is easily understood by users as well as other group members.",
+  "f3-1.1.3-q19": {
+    prompt: "A mini project calculates the total weight of books with the formula **total = number of books × weight of one book**. Match each phase with its work.",
+    pairs: { p1: { left: "Problem analysis", right: "Identify the inputs, the number of books and the weight of one book" }, p2: { left: "Design", right: "Draw the flowchart for the calculation" }, p3: { left: "Coding", right: "Type the Python code that multiplies the two values" }, p4: { left: "Testing and debugging", right: "Compare the output with an answer worked out by hand" }, p5: { left: "Documentation", right: "Write the user guide" } },
+    explanation: "Each phase produces something for the next one: requirements, a design, code, tested code and finally documentation.",
   },
   "f3-1.1.3-q05": {
     prompt: "Referring to Figure 1.19 in the textbook, arrange the User Guide steps for downloading, installing and opening a new Python file.",
@@ -799,10 +808,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Hidden and to write", b: "Count and to arrange", c: "Lock and to open", d: "Fast and to be sent" },
     explanation: "'Kriptos' means hidden while 'graphein' means to write: the study of techniques for keeping data communication secret.",
   },
-  "f3-2.1.1-q07": {
-    prompt: "Why has the need for cryptography become more and more pressing in the age of modern computing?",
-    options: { a: "Because confidential data is now stored and sent over the Internet", b: "Because all letters are still sent using pigeons", c: "To slow down the speed of access to websites", d: "To increase the size of image and audio files stored in a computer" },
-    explanation: "Confidential information of individuals, society and the country is now stored digitally and sent over Internet networks that are exposed to intrusion, so cryptography is needed to protect information.",
+  "f3-2.1.1-q17": {
+    prompt: "Why is cryptography needed more and more today?",
+    options: { a: "Encrypted data uses less storage space", b: "Computers can only process data that has been encrypted", c: "Encrypted data reaches the receiver faster", d: "Confidential data is stored and sent over the Internet, so it can be stolen" },
+    explanation: "Cryptography protects confidential information from being read by people without permission. Its purpose is security, not smaller files or faster sending.",
   },
   "f3-2.1.1-q08": {
     prompt: "Which cryptographic security service makes sure that transaction data is **not changed or added to** by a third party during transmission?",
@@ -849,6 +858,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Confidentiality", b: "Authentication", c: "Integrity", d: "Non-repudiation" },
     explanation: "Authentication identifies the parties in a communication. In this way, impersonation can be prevented.",
   },
+  "f3-2.1.1-q18": {
+    prompt: "Choose ALL the situations that need cryptography.",
+    options: { a: "Putting a sports day poster on a notice board", b: "Sending a patient's health report to a doctor", c: "Sending a bank account number over the Internet", d: "Announcing the school holiday dates to everyone", e: "Storing users' passwords on a server" },
+    explanation: "Cryptography protects confidential information from being read or changed. Public information does not need to be kept secret.",
+  },
   "f3-2.1.2-q01": {
     prompt: "Referring to Figure 2.2 in the textbook, separate the following characteristics into **Symmetric Key Cipher** or **Asymmetric Key Cipher**.",
     buckets: { simetri: "Symmetric Key Cipher", tidak: "Asymmetric Key Cipher" },
@@ -873,11 +887,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Can be shared and used by anyone", c2: "Used by the sender to carry out the message encryption process", c3: "Kept secret by the recipient only", c4: "Used by the recipient to carry out the ciphertext decryption process" },
     explanation: "In asymmetric cryptography, anyone can encrypt a message with the recipient's public key, but only the recipient's secret private key can decrypt it.",
   },
-  "f3-2.1.2-q05": {
-    prompt: "Separate the following cipher process terms according to their role as **Data** or **Control Mechanism**.",
-    buckets: { data: "Form of Message Data", kawalan: "Algorithm & Control Key" },
-    cards: { c1: "Plaintext", c2: "Ciphertext", c3: "Pair of cipher algorithms", c4: "Key (number, letter, word or symbol)" },
-    explanation: "Plaintext and ciphertext are the states of a message before and after it is processed using a cipher algorithm together with a key.",
+  "f3-2.1.2-q18": {
+    prompt: "Match each term with its meaning.",
+    pairs: { p1: { left: "Plaintext", right: "The original message that can be read" }, p2: { left: "Ciphertext", right: "The message after it is encrypted" }, p3: { left: "Encryption", right: "The process of changing the original message into a secret form" }, p4: { left: "Decryption", right: "The process of getting the original message back" }, p5: { left: "Key", right: "A number, letter, word or symbol that controls the cipher" } },
+    explanation: "Encryption turns plaintext into ciphertext. Decryption does the opposite. Both are controlled by a key.",
   },
   "f3-2.1.2-q06": {
     prompt: "What is the term for the pair of algorithms used to carry out the encryption and decryption processes in cryptography?",
@@ -899,10 +912,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Siti's own private key, which is kept secret", b: "A public key belonging to all Internet users", c: "No key is needed", d: "Ali's social media username" },
     explanation: "A message encrypted using the recipient's public key can only be decrypted using the secret private key belonging to that recipient.",
   },
-  "f3-2.1.2-q10": {
-    prompt: "What happens if an unauthorised party intercepts a ciphertext but does NOT have the decryption key?",
-    options: { a: "The ciphertext stays in a meaningless form and cannot be decrypted to the original message", b: "The ciphertext turns into plaintext by itself after 5 minutes", c: "The sender's computer will switch off", d: "The message can be read straight away as usual" },
-    explanation: "Without the correct decryption key, the third party sees only a meaningless string of cipher characters.",
+  "f3-2.1.2-q17": {
+    prompt: "A hacker intercepts a ciphertext but does not have the decryption key. What does the hacker see?",
+    options: { a: "The decryption key, because it is the same as the ciphertext", b: "The original message, because the key is sent inside the ciphertext", c: "The original message, because encryption only hides the sender's name", d: "Characters that have no meaning" },
+    explanation: "Ciphertext can only be turned back into plaintext with the correct decryption key. Without the key, it looks meaningless.",
   },
   "f3-2.1.2-q11": {
     prompt: "What is meant by a **classical cipher**?",
@@ -1024,6 +1037,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Its letters turn into geometric symbols", b: "Its key is too short for five letters", c: "Its spelling stays the same after reversing", d: "A five-letter word cannot be reversed" },
     explanation: "`KATAK` reads the same from the front and from the back. So its ciphertext is the same as its plaintext.",
   },
+  "f3-2.1.3-i-q21": {
+    prompt: "`CUTI` is encrypted with the alphabet Reverse cipher, where A becomes Z, B becomes Y and so on. Tap the wrong step.",
+    lines: { "0": "C becomes X", "1": "U becomes F", "2": "T becomes H", "3": "I becomes R" },
+    explanation: "T is the 7th letter from the end, so it becomes the 7th letter from the start, which is G. The correct ciphertext is `XFGR`.",
+  },
   "f3-2.1.3-ii-q01": {
     prompt: "Use the Caesar Cipher table below with `K = 5`. The top row is plaintext and the bottom row is ciphertext. What is the ciphertext for the word `BIJAK`?",
     explanation: "With the cipher row shifted 5 to the right: `B`→`W`, `I`→`D`, `J`→`E`, `A`→`V`, `K`→`F`, producing `WDEVF`.",
@@ -1069,10 +1087,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Caesar Cipher replaces letters with other letters, while Pigpen Cipher replaces letters with geometric graphic symbols", b: "Caesar Cipher uses triangle symbols, while Pigpen Cipher uses octal numbers", c: "Caesar Cipher does not use a key, while Pigpen Cipher uses a number key", d: "Both keep the original letters and only change their positions" },
     explanation: "Caesar Cipher shifts letters to other letters, whereas Pigpen Cipher changes each letter to a graphic symbol based on the border lines.",
   },
-  "f3-2.1.3-ii-q12": {
-    prompt: "What is the total number of letters placed in the two `#` grids (9 + 9) and the two `X` crosses (4 + 4) in the standard Pigpen Cipher (Figure 2.8)?",
-    options: { a: "26 letters (A to Z)", b: "Only 16 letters", c: "Only 20 letters", d: "36 characters including numbers by default" },
-    explanation: "The `#` grid without dots (A–I = 9), the `#` grid with dots (J–R = 9), the `X` cross without dots (S–V = 4), and the `X` cross with dots (W–Z = 4) add up to 26 letters; the 0–9 variation is an addition by Thomas Hunter II.",
+  "f3-2.1.3-ii-q22": {
+    prompt: "In the Pigpen Cipher, the 26 letters are filled in order from A to Z. Each `#` grid has 9 spaces and each `X` cross has 4 spaces. The order is: `#` without dots, `#` with dots, `X` without dots, `X` with dots. Match each shape with its letters.",
+    pairs: { p1: { left: "`#` without dots", right: "A to I" }, p2: { left: "`#` with dots", right: "J to R" }, p3: { left: "`X` without dots", right: "S to V" }, p4: { left: "`X` with dots", right: "W to Z" } },
+    explanation: "9 + 9 + 4 + 4 = 26, enough for every letter. The dots tell the second grid apart from the first.",
   },
   "f3-2.1.3-ii-q13": {
     prompt: "A substitution cipher replaces one **unit** of plaintext with another unit of text. What can be one unit?",
@@ -1204,6 +1222,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The plaintext `RIMAU` is encrypted with a **transposition cipher**. Which ciphertext could be the result?",
     explanation: "A transposition cipher only changes the positions of letters. Only `RMUIA` has the same letters as `RIMAU`, which are R, I, M, A and U.",
   },
+  "f3-2.1.3-iii-q22": {
+    prompt: "Each word is encrypted with the **Rail Fence Cipher**, key = 2. Match the word with its ciphertext.",
+    explanation: "The 1st and 3rd letters are on the top row, the 2nd and 4th on the bottom row. Read the top row first, then the bottom row.",
+  },
   "f3-2.1.4-q01": {
     prompt: "Select ALL the cipher methods that **use a key** during encryption and decryption according to the comparison table on pages 46–47 of the textbook.",
     explanation: "Caesar Cipher, Pigpen Cipher, Rail Fence Cipher and Columnar Transposition use a key, while Reverse cipher does NOT use a key.",
@@ -1246,10 +1268,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Because the Caesar shift has only 25 possible keys", b: "Because Caesar Cipher has no key at all", c: "Because Caesar Cipher keeps the letters in the same positions", d: "Because Columnar Transposition has only 2 keys" },
     explanation: "The Roman alphabet has 26 letters, so an intruder only needs to test a maximum of 25 shifts to read the plaintext of a Caesar Cipher.",
   },
-  "f3-2.1.4-q10": {
-    prompt: "What is the main strength of **Rail Fence Cipher** compared with Reverse cipher according to page 47 of the textbook?",
-    options: { a: "It uses a key, namely the number of rows", b: "It replaces letters with pictures of animals", c: "It does not need any decryption steps", d: "It converts the message into an audio file" },
-    explanation: "Rail Fence Cipher uses the number of table rows as its key, which mixes up the positions of the characters following a zig-zag pattern. This number of rows is hard to predict directly from the ciphertext.",
+  "f3-2.1.4-q21": {
+    prompt: "Sort each feature into the correct cipher method.",
+    cards: { c1: "The letters A to Z are reversed, so A becomes Z", c2: "The message is written from back to front", c3: "The letters of the message are written in a zig-zag pattern", c4: "The key is the number of rows" },
+    explanation: "The Reverse Cipher only reverses the order. The Rail Fence Cipher needs a key, the number of rows, so it is harder to guess.",
   },
   "f3-2.1.4-q11": {
     prompt: "What is the main advantage of the **Reverse cipher** method even though its level of security is low?",
@@ -1337,10 +1359,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Columnar Transposition with a secret keyword", b: "Reverse cipher of the whole message without a key", c: "Sending the plaintext without any encryption", d: "Writing in capital letters only" },
     explanation: "For information of high confidentiality, Columnar Transposition is chosen because its column key structure is the most complicated to break.",
   },
-  "f3-2.1.5-q08": {
-    prompt: "What are the main factors on which a message sender bases the choice of a cipher method (page 48 of the textbook)?",
-    options: { a: "The confidentiality level of the message and the situation in which it is used", b: "The brand of the sender's computer keyboard", c: "The length of the message and the number of vowels in it", d: "The colour of the printer ink" },
-    explanation: "The sender assesses the confidentiality level of the information (low, medium or high) as well as the situation and time constraints before choosing a matching cipher method.",
+  "f3-2.1.5-q17": {
+    prompt: "What should a sender consider first before choosing a cipher method?",
+    options: { a: "How secret the message is and the situation in which it is used", b: "The type of computer the receiver uses", c: "The language used in the message", d: "Only the number of words in the message" },
+    explanation: "A very secret message needs a stronger cipher. The situation, such as having little time, also affects the choice.",
   },
   "f3-2.1.5-q09": {
     prompt: "In Activity 2.5, Puan Aminah keeps a list of all the school Wi-Fi passwords in one file. Why is **Pigpen Cipher** LESS suitable for this purpose?",
@@ -1367,11 +1389,11 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Low secrecy: Pigpen Cipher", c2: "High secrecy: Reverse cipher", c3: "Low secrecy: Reverse cipher", c4: "High secrecy: Columnar Transposition" },
     explanation: "The Reverse cipher and the Pigpen Cipher suit low secrecy. A message of high secrecy needs a method that is harder to break into, such as Columnar Transposition.",
   },
-  "f3-2.1.5-q14": {
-    prompt: "Sort each item: must it be considered when choosing a cipher?",
-    buckets: { perlu: "Must be considered", tak: "Not relevant" },
-    cards: { c1: "The time available to encrypt the message", c2: "The colour of the pen the sender uses", c3: "The secrecy level of the message", c4: "The age of the receiver's mobile phone", c5: "The strengths and weaknesses of the cipher" },
-    explanation: "The choice of a cipher depends on the situation, such as the secrecy level and the time available, and on the strengths and weaknesses of the method.",
+  "f3-2.1.5-q18": {
+    prompt: "Sort each item: does it need to be considered when choosing a cipher method?",
+    buckets: { b1: "Needs to be considered", b2: "Does not need to be considered" },
+    cards: { c1: "The time available to encrypt the message", c2: "How secret the message is", c3: "The strengths and weaknesses of the cipher method", c4: "The font used to type the message", c5: "The age of the receiver" },
+    explanation: "The choice of cipher depends on how secret the message is, the time available, and the strengths and weaknesses of the method. The font and the receiver's age do not change how safe the message is.",
   },
   "f3-2.1.5-q15": {
     prompt: "A company wants to send the secret formula of its product to a factory. Why is Columnar Transposition more suitable than the Reverse cipher?",
@@ -1382,6 +1404,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Teacher Aida has to send three messages: a clean-up schedule, the name of the prefect list file and a confidential financial report. What is the best way to choose a cipher?",
     options: { a: "Use the Reverse cipher for all three of the messages", b: "Choose a method by the length of the receiver's name", c: "Choose a method by the secrecy level of each message", d: "Send all three messages as plaintext only" },
     explanation: "Each message has a different secrecy level. The sender chooses a cipher by the secrecy level of the message.",
+  },
+  "f3-2.1.5-q19": {
+    prompt: "Match each cipher method with its description.",
+    pairs: { p1: { right: "Quick and does not need a key" }, p2: { right: "The key is the number of places letters shift" }, p3: { right: "The key can be a word" }, p4: { right: "Letters are replaced with symbols" } },
+    explanation: "The Reverse cipher suits less important messages. Methods that need a key suit more secret messages.",
   },
   "f3-2.1.6-q02": {
     prompt: "In Safri's new cipher method (Example 2.10), each key row produces **4 rotated symbols** (`0°, 90°, 180°, 270°`) for 6 keys (`6 × 4 = 24` letters: `A` to `X`). How many last letters remain that are represented specially?",
@@ -1403,10 +1430,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Referring to Praktis Komputer 2.1 (page 54 of the textbook), what is the name of the cipher game web application that encrypts messages using **emoji** symbols?",
     explanation: "Praktis Komputer 2.1 introduces Codemoji (`codemoji.org`), which replaces the plaintext characters with emoji symbols based on a key.",
   },
-  "f3-2.1.6-q07": {
-    prompt: "Referring to page 51 of the textbook, what are the **two main things** that must be emphasised when creating a new cipher method?",
-    options: { a: "The advantages and disadvantages of the cipher method to be developed", b: "The price of the paper and the thickness of the pen used", c: "Only the size of the recipient's smartphone screen", d: "Removing the recipient's ability to decrypt the message" },
-    explanation: "Every creator of a new cipher needs to assess the advantages (the strength in protecting secrets) and the disadvantages (the risk if the method/key is leaked) of the cipher.",
+  "f3-2.1.6-q20": {
+    prompt: "You want to create a new cipher method. What are the two main things to think about?",
+    options: { a: "The strengths and weaknesses of the method", b: "The date and time the message is sent", c: "The name of the method and of its creator", d: "The number of vowels and consonants in the message" },
+    explanation: "The strengths show how well the cipher protects a secret. The weaknesses show how the cipher could be broken.",
   },
   "f3-2.1.6-q08": {
     prompt: "The new cipher method created by Safri in Example 2.10 (replacing the letters A–Z with combinations of symbol 1 rotated inside symbol 2) is based on the category:",
@@ -1423,10 +1450,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Choose the secret key value k (between 1 and 6) and build the base table of the key order", s2: "Form the representation table for the 26 letters A–Z by rotating Symbol 1 (0°, 90°, 180°, 270°) inside Symbol 2", s3: "Change the candidate's name (plaintext) into ciphertext symbols by referring to the representation table", s4: "Hand over the ciphertext together with the key value k confidentially to the advisor teacher for decryption" },
     explanation: "Safri sets the key `k`, builds the A–Z mapping table with symbol rotations, encrypts the candidate's name, and shares the key with the advisor teacher.",
   },
-  "f3-2.1.6-q11": {
-    prompt: "If a message is encrypted with **(1) Caesar Cipher** followed by **(2) Rail Fence Cipher**, arrange the correct steps for the recipient to **decrypt** the message.",
-    steps: { s1: "Receive the ciphertext and both keys (the Rail Fence row key and the Caesar shift key)", s2: "Do the Rail Fence Cipher decryption first to restore the order of the letter positions", s3: "Do the Caesar Cipher decryption on that result to restore the original letters", s4: "Read the plaintext that has been fully restored" },
-    explanation: "Decryption of a layered cipher must be done in the reverse order of its encryption process (decrypt the outer Rail Fence layer first, then the inner Caesar layer).",
+  "f3-2.1.6-q21": {
+    prompt: "New cipher: every letter is replaced by the letter **after** it in the alphabet. A student encrypts `BUKU`. Tap the wrong step.",
+    lines: { "0": "Letter 1: B becomes C", "1": "Letter 2: U becomes V", "2": "Letter 3: K becomes J", "3": "Letter 4: U becomes V" },
+    explanation: "The letter after K is L. J is the letter before K. The correct ciphertext is `CVLV`.",
   },
   "f3-2.1.6-q12": {
     prompt: "The Internet, smartphones and debit cards make life easier, but they can give intruders a chance. Which list shows information at risk of intrusion?",
@@ -1639,6 +1666,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Given the list `[8, 15, 23, 42, 57]`. Which item is at **index 3**?",
     explanation: "An index fixes the position of each item and starts at 0. So index 0 is 8, index 1 is 15, index 2 is 23 and index 3 is 42.",
   },
+  "f3-3.1.1-q19": {
+    prompt: "A linear search looks for the number 9 in the list `[4, 7, 9, 2]`, starting from the left. How many items are checked until 9 is found?",
+    explanation: "4 is checked, then 7, then 9. The item is found, so 2 does not need to be checked.",
+  },
   "f3-3.1.2-i-q01": {
     prompt: "Referring to Figure 3.3 in the textbook, arrange the lines of the **linear search** pseudocode to find the search value `T` in a list `L` that has `n = 10` items.",
     steps: { s1: "Start & Set list L, n = 10, i = 0", s2: "Enter the search value T", s3: "for i < n: If Li == T, display 'Item is in the list' and skip to End", s4: "    Else, calculate i = i + 1 and End if", s5: "If i >= n, display 'Item is not in the list'", s6: "End" },
@@ -1727,6 +1758,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "So that the programming language library can be deleted", b: "To understand how problems can be solved", c: "Because the search and sort in the library cannot be used", d: "Because a computer cannot process data in a list" },
     explanation: "By learning to build algorithms, pupils understand how problems can be solved and how a computer processes data. This knowledge can be used for other similar problems.",
   },
+  "f3-3.1.2-i-q19": {
+    prompt: "This linear search pseudocode can find only the first item. If the first item is not the value `T`, the search goes wrong. Tap the wrong line.",
+    explanation: "The index needs to move to the next item, so the line is `Kira i = i + 1`.",
+  },
   "f3-3.1.2-ii-q01": {
     prompt: "Referring to Figure 3.6 in the textbook, if a list `L` contains `n = 26` items (`A` to `Z`) and the first index is `i = 0`, what is the starting value of the last index `j` (`j = n - 1`)?",
     explanation: "Since the index starts at `0`, the last index `j` for 26 items is `26 - 1 = 25`.",
@@ -1785,9 +1820,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`m`: value searched for; `b`: position of the middle item; `i`: number of items", b: "`m`: number of items in the list; `b`: number of buckets; `i`: value searched for", c: "`m`: position of the middle item; `b`: value searched for; `i`: position of an item", d: "`m`: position of the last item; `b`: value of the first item; `i`: value searched for" },
     explanation: "`m` stands for the position of the middle item, `b` for the value being searched for and `i` for the position of an item in the list. The number of items is `n`.",
   },
-  "f3-3.1.2-ii-q14": {
-    prompt: "Complete the keyword of the repetition structure used in the binary search pseudocode:\n\n`____ i <= j`",
-    explanation: "The binary search pseudocode uses a `while` loop. The steps inside it repeat as long as the loop condition is true.",
+  "f3-3.1.2-ii-q21": {
+    prompt: "Arrange the steps of a binary search to find a number in a list.",
+    steps: { s1: "Make sure the list is sorted", s2: "Find the item in the middle of the list", s3: "Compare the middle item with the number you are looking for", s4: "Leave out the half of the list that cannot contain the number", s5: "Repeat on the remaining half until the search ends" },
+    explanation: "Each round throws away half of the list. This only works if the list is sorted.",
   },
   "f3-3.1.2-ii-q15": {
     prompt: "When writing pseudocode, when does **indentation** become very important?",
@@ -1901,6 +1937,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The list is split in two like a bubble", b: "Each item is kept in a separate bubble", c: "Equal items disappear like bursting bubbles", d: "Items move like bubbles that float up" },
     explanation: "Items swap places until they are in the right order, like light bubbles that float to the surface of water. The name bubble sort comes from this idea.",
   },
+  "f3-3.1.3-i-q19": {
+    prompt: "A bubble sort arranges `[5, 2, 4]` in **ascending** order. What is the list after the first round ends? Type three numbers, separated by commas.",
+    explanation: "5 and 2 are compared and swapped: 2, 5, 4. Then 5 and 4 are swapped: 2, 4, 5.",
+  },
   "f3-3.1.3-ii-q01": {
     prompt: "Referring to Figure 3.12 in the textbook, arrange the five algorithm steps of the **bucket sort** process in the correct order.",
     steps: { s1: "Create several empty buckets to store items temporarily", s2: "Determine the category range for each bucket", s3: "Put each item from the list into a bucket based on the set range", s4: "Sort the items inside each bucket separately", s5: "Combine all the sorted items from the buckets and put them back into the list" },
@@ -1983,6 +2023,11 @@ export const english: Record<string, ItemEnglish> = {
   "f3-3.1.3-ii-q17": {
     prompt: "The list `[14, 7, 11, 2]` is sorted in ascending order with two buckets: Bucket 1 (1 to 8) and Bucket 2 (9 to 16). If the **second sort** inside each bucket is not done, what list results after joining?",
     explanation: "The first sort only separates the items by range: [7, 2] and [14, 11]. Without the second sort inside the buckets, joining gives [7, 2, 14, 11], which is not fully in order.",
+  },
+  "f3-3.1.3-ii-q18": {
+    prompt: "The first step of a bucket sort: put each number into the correct bucket.",
+    buckets: { b1: "Bucket 1 (1 to 10)", b2: "Bucket 2 (11 to 20)", b3: "Bucket 3 (21 to 30)" },
+    explanation: "Each number goes into the bucket whose range contains it. After that, each bucket is sorted and all the buckets are joined.",
   },
   "f3-3.1.4-i-q01": {
     prompt: "Referring to Example 3.11 in the textbook (Melanie's pseudocode only checks the first value again and again without stopping), click the line that causes `i` never to increase to the next item.",
@@ -2070,6 +2115,10 @@ export const english: Record<string, ItemEnglish> = {
     lines: { "0": "Enter b", "1": "Set i = 0, j = n - 1", "3": "    Calculate m = (i + j) // 2", "4": "    If b == Lm: Display m and Exit loop", "5": "    If b < Lm: Calculate j = m - 1", "6": "    If b > Lm: Calculate i = m + 1" },
     explanation: "At the start `i = 0` and `j = 9`, so the condition `i > j` is False and the loop is never entered. The correct condition is `while i <= j`.",
   },
+  "f3-3.1.4-i-q20": {
+    prompt: "This linear search pseudocode has an error: one number in the list is never checked. Type that number.",
+    explanation: "The indexes checked are 0, 1 and 2, so `L[3]`, which is 2, is missed. The correct condition is `i < 4`.",
+  },
   "f3-3.1.4-ii-q01": {
     prompt: "Referring to Example 3.12 in the textbook: Soon Huat wants to sort `[11, 5, 77, 8, 44, 7]` in **ascending order**, but the output obtained is `77, 44, 11, 8, 7, 5` (descending). Click the line that has the error.",
     lines: { "0": "Set i = 0, temp = 0", "2": "    Set j = 0", "4": "        If L[j] < L[j+1]", "6": "        Calculate j = j + 1", "7": "    Calculate i = i + 1" },
@@ -2154,6 +2203,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A bubble sort pseudocode swaps two neighbouring items when `L[j] < L[j+1]`. What is the output for the list `[14, 3, 20, 8]`?",
     explanation: "The condition `L[j] < L[j+1]` moves the smaller item to the right, so the list ends up in descending order. For ascending order the condition must be `L[j] > L[j+1]`.",
   },
+  "f3-3.1.4-ii-q19": {
+    prompt: "Match each bubble sort problem with its cause.",
+    pairs: { p1: { left: "The list is in descending order, but it should be ascending", right: "The comparison sign is reversed" }, p2: { left: "One value is lost after a swap", right: "The value is not stored in `temp` first" }, p3: { left: "The loop never stops", right: "The loop counter is not increased" } },
+    explanation: "Look at the wrong output first, then find the step that causes it.",
+  },
   "f3-3.1.5-q01": {
     prompt: "Referring to the Double Bubble Map in Figure 3.27 (page 101 of the textbook), sort the following characteristics into **Search Algorithms only**, **Similarities of Both**, or **Sort Algorithms only**.",
     buckets: { search: "Search Algorithms Only", sama: "Similarities of Both", sort: "Sort Algorithms Only" },
@@ -2202,10 +2256,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "If a pseudocode has the pattern `temp = L[j]`, `L[j] = L[j+1]`, `L[j+1] = temp` inside two nested loops, what algorithm is it?",
     explanation: "Swapping pairs of adjacent items using `temp` inside two nested loops is the classic pattern of bubble sort.",
   },
-  "f3-3.1.5-q10": {
-    prompt: "Why does Figure 3.27 state that *search* algorithms 'can be used for lists that have been sorted or have not been sorted', while *sort* algorithms are 'used for lists that have not been sorted'?",
-    options: { a: "Linear search can be used on random lists and binary search on sorted lists, while sort aims to arrange random lists", b: "Binary search only works on unsorted lists, while sort only rearranges lists that are already sorted", c: "Linear search and binary search both need a sorted list, so sort must always be done first", d: "Bubble sort deletes lists that have been sorted, so sort can only be used on random lists" },
-    explanation: "The search family covers both cases (linear for unsorted, binary for sorted), whereas sort aims to change an unsorted list into a sorted list.",
+  "f3-3.1.5-q17": {
+    prompt: "Match each algorithm with the list it suits.",
+    pairs: { p1: { right: "Finds an item in a list that is sorted or not sorted" }, p2: { right: "Finds an item, but only in a list that is already sorted" }, p3: { right: "Arranges a list that is not sorted yet" } },
+    explanation: "Linear search checks items one by one, so the order does not matter. Binary search leaves out half of the list, so the list must be sorted. Bubble sort produces the sorted list.",
   },
   "f3-3.1.5-q11": {
     prompt: "What is done in the **pattern recognition** technique?",
@@ -2317,6 +2371,12 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "50", b: "32", c: "68", d: "18" },
     explanation: "The search is done first, followed by the sort. The fish that are not of good quality have been released, so only the 18 quality fish are sorted.",
   },
+  "f3-3.1.6-q17": {
+    prompt: "Sort each problem by the suitable order of work.",
+    buckets: { b1: "Sort first, then search", b2: "Search first, then sort" },
+    cards: { c1: "Arrange 3000 records by number so that records are easy to find again and again", c2: "Use binary search on a list that is not in order yet", c3: "Find all the students who passed, then arrange only their names", c4: "Pick the big fish, then arrange those fish by weight" },
+    explanation: "Binary search needs a sorted list, so sort first. If only some items are needed, find them first so that fewer items need sorting.",
+  },
   "f3-3.1.7-q01": {
     prompt: "Referring to Example 3.14 in the textbook (Naresh looks for a book in the category `513.2 Operasi` using the Dewey Decimal system DDC, Figure 3.30), arrange the steps of his combined **binary search and linear search**.",
     steps: { s1: "Use binary search on the DDC chart (more than 900 ordered labels) to find the main shelf 500 Pure Science", s2: "Use linear search on the first shelf of 500 to get section 510 Mathematics", s3: "Use binary search on the range 510–519 to find the middle section 513 Arithmetic", s4: "Use linear search on subsection 513 to get the shelf 513.2 Operations and the reference book" },
@@ -2396,6 +2456,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Bucket sort arranges names, bubble sort separates months", b: "Bucket sort separates months, bubble sort arranges names", c: "Both arrange names without regard to the month", d: "Bucket sort searches for cards, bubble sort counts the cards" },
     explanation: "Bucket sort separates the cards into 12 buckets, one for each month. Bubble sort then arranges the names inside each bucket.",
   },
+  "f3-3.1.7-q18": {
+    prompt: "Match each problem with the suitable combination of techniques.",
+    pairs: { p1: { left: "The numbered shelves are in order, but the books on a shelf are not", right: "Binary search, then linear search" }, p2: { left: "The halls are not in order, but the numbered chairs inside are", right: "Linear search, then binary search" }, p3: { left: "Cards are grouped by month, then the names in each month are arranged", right: "Bucket sort, then bubble sort" } },
+    explanation: "Use binary search when items are in order and linear search when they are not. Bucket sort groups items, bubble sort arranges the items in each group.",
+  },
   "f3-4.1-b01": {
     prompt: "Door 1: Match each relational database term with its definition.",
     pairs: { p1: { left: "Entity", right: "A unique group of objects of the same type, represented as one table" }, p2: { left: "Attribute", right: "A characteristic that describes an entity and is represented as a column (field)" }, p3: { left: "Primary Key", right: "A unique attribute that cannot be empty (null), used to identify each record" }, p4: { left: "Foreign Key", right: "An attribute that links one table to the primary key of another table" } },
@@ -2406,10 +2471,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s2: "FROM MURID" },
     explanation: "The SQL statement is arranged by clause: `SELECT` → `FROM` → `WHERE (... AND ...)` → `ORDER BY ... ASC;`.",
   },
-  "f3-4.1-b03": {
-    prompt: "Door 3: Sort the following layouts (*layout*) according to the window that displays them in the textbook: **Form Wizard (Form)** or **grouped Report Wizard (Report, Figure 4.41)**, that is the Report Wizard after a grouping level (*grouping*) has been chosen.",
-    buckets: { form: "Form Wizard layouts", report: "Grouped Report Wizard layouts (Figure 4.41)" },
-    explanation: "The Form Wizard provides Columnar, Datasheet and Justified (as well as Tabular). The Report Wizard that uses a grouping level (Figure 4.41) provides Stepped Layout, Block Layout and Outline Layout. Without a grouping level, the Report Wizard also offers Columnar and Justified, which is why the second bucket is limited to the grouped Report Wizard.",
+  "f3-4.1-b19": {
+    prompt: "Door 3: Sort each layout: is it for a **form** or for a **grouped report**?",
+    buckets: { b1: "Form (Form Wizard)", b2: "Grouped report (Report Wizard)" },
+    explanation: "The Form Wizard offers Columnar, Tabular, Datasheet and Justified. When report data is grouped, the Report Wizard offers Stepped, Block and Outline.",
   },
   "f3-4.1-b04": {
     prompt: "Door 4: What SQL keyword is used after the attribute name in `ORDER BY` to arrange records in descending alphabetical order (`Z` to `A`)?",
@@ -2506,11 +2571,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "A database administrator makes sure the system is always working and up to date", c2: "A database analyst analyses and prepares data reports", c3: "A fourth-generation high-level programming language (4GL)", c4: "Not sensitive to uppercase or lowercase letters in its keywords" },
     explanation: "Administrators and analysts manage the system, while SQL is a fourth-generation language that is not case sensitive.",
   },
-  "f3-4.1.1-q05": {
-    prompt: "Sort the following system examples according to whether they are real **Database System** applications or **Not a Database**.",
-    buckets: { ya: "Example of a Database System", bukan: "Not a Database System" },
-    cards: { c1: "School Examination Analysis System (SAPS)", c2: "Goods Inventory System in a supermarket", c3: "SABRE System (IBM flight booking 1960)", c4: "A basic pocket calculator without record storage" },
-    explanation: "SAPS, the Supermarket Inventory System, SABRE (1960) and IMS Apollo (1968) are examples of database systems in the textbook.",
+  "f3-4.1.1-q17": {
+    prompt: "Choose ALL the situations that use a **database system**.",
+    options: { a: "A calculator works out 25 × 4 without saving the answer", b: "A library records the books borrowed by each member", c: "A digital clock shows the current time", d: "A school stores and searches all students' marks in SAPS", e: "A supermarket records the stock of every item in an inventory system" },
+    explanation: "A database system stores many related records so that they are easy to search and update. A calculator and a clock do not store records.",
   },
   "f3-4.1.1-q06": {
     prompt: "What is the definition of a **database** according to page 114 of the textbook?",
@@ -2590,11 +2654,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c4: "No_Wad and No_Katil" },
     explanation: "The patient's personal details are placed in the entity PESAKIT, while the information about bed placement and the treating doctor is placed in the entity RAWATAN_WAD.",
   },
-  "f3-4.1.2-q05": {
-    prompt: "Referring to Table 4.1 in the textbook, sort the following relational table terms according to their structure.",
-    buckets: { jadual: "Represents an Entity", lajur: "Represents an Attribute", baris: "Represents One Record" },
-    cards: { c1: "The whole relational table MURID", c2: "Vertical fields such as ID_Murid, Nama and Jantina", c3: "One complete row belonging to '2016020, Lee Yong Yong, 4.10.01, Lelaki'", c4: "One complete row belonging to '2016288, Elizabeth Paul, 30.4.01, Perempuan'" },
-    explanation: "In a relational table: table = entity, column (field) = attribute, and row = one record.",
+  "f3-4.1.2-q17": {
+    prompt: "Study the relational table `MURID` below. Match each part with its term.",
+    pairs: { p1: { left: "The `MURID` table", right: "Entity" }, p2: { left: "The `Kelas` column", right: "Attribute" }, p3: { left: "The row `M02, Devi, 3 Bestari`", right: "One record" } },
+    explanation: "A table represents an entity, a column represents an attribute and each row is one record.",
   },
   "f3-4.1.2-q06": {
     prompt: "In an Entity Relationship Diagram (ERD), what are the standard symbols for an **entity** and an **attribute** (Figure 4.7 in the textbook)?",
@@ -2656,10 +2719,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "It has a unique value to identify each record in the table", b: "It cannot contain repeated or identical data", c: "It cannot be left empty (null)", d: "There can be three separate primary keys in the same table" },
     explanation: "A primary key must be unique, must not be repeated, cannot be empty (`null`), and there is only one primary key in a table.",
   },
-  "f3-4.1.3-q02": {
-    prompt: "Select ALL the statements that describe the **importance of the Primary Key** according to Figure 4.12 in the textbook.",
-    options: { a: "It avoids overlap between old and new records", b: "It maintains data integrity", c: "It saves computer storage space and gives a unique value for data storage", d: "It encrypts the database using Caesar Cipher" },
-    explanation: "Figure 4.12 lists four reasons why the primary key is important: avoiding overlapping records, maintaining data integrity, saving storage and giving a unique value.",
+  "f3-4.1.3-q21": {
+    prompt: "Choose ALL the reasons a **primary key** is important in a table.",
+    options: { a: "It lets the key be left empty", b: "It lets two records share the same key value", c: "It keeps the integrity of the data", d: "It gives every record a unique value", e: "It prevents the same record from being stored twice" },
+    explanation: "A primary key must be unique and cannot be empty. So every record can be identified and records are not repeated.",
   },
   "f3-4.1.3-q03": {
     prompt: "Select ALL the attributes that are **SUITABLE** as the **Primary Key** for the entity `MURID`.",
@@ -2706,10 +2769,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`ID_Murid` is a primary key that must be unique", b: "`ID_Murid` is a foreign key that cannot be repeated", c: "The letter `S` is not allowed in a field of type `Short Text`", d: "The table `MURID` can only store one record" },
     explanation: "A primary key guarantees that each record is unique and rejects duplicate values automatically. A foreign key, on the other hand, can be repeated, and `Short Text` accepts letters and numbers.",
   },
-  "f3-4.1.3-q12": {
-    prompt: "In the table `BUKU` on page 125, student `PSS002` (Adam Aqil) appears in two different book rows (`F101` and `F102`). Why is `PSS002` allowed to be repeated in the table `BUKU`?",
-    options: { a: "In `BUKU`, `ID_Murid` is a foreign key", b: "In `BUKU`, `ID_Murid` is a primary key", c: "Each table can have more than one primary key", d: "The primary key `ID_Murid` in `MURID` can be repeated" },
-    explanation: "In the table `BUKU`, `ID_Murid` is a foreign key. Foreign key values can be repeated to represent a student who borrows more than one book. A primary key, on the other hand, must be unique and there is only one for each table.",
+  "f3-4.1.3-q22": {
+    prompt: "The tables below record the books borrowed by students. Match each attribute with its description.",
+    pairs: { p1: { left: "`ID_Murid` in `MURID`", right: "Primary key: its value cannot repeat" }, p2: { left: "`ID_Murid` in `BUKU`", right: "Foreign key: its value can repeat" }, p3: { left: "`Judul` in `BUKU`", right: "Ordinary attribute: not a key" } },
+    explanation: "In `BUKU`, `M01` appears twice because Adam borrowed two books. This is allowed because `ID_Murid` there is a foreign key that refers to the `MURID` table.",
   },
   "f3-4.1.3-q13": {
     prompt: "Farah builds the entity `UBAT` with the attributes `Nama_Ubat`, `Harga` and `Tarikh_Luput` without setting any key. What **must** be corrected?",
@@ -2830,6 +2893,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "1:1, because each `ID_Lagu` appears only once", b: "1:1, because each song has only one title", c: "M:N, because the table has more than one column", d: "1:M, because `S01` appears in several `LAGU` records" },
     explanation: "One singer (`S01`) relates to three song records, while each song has only one singer. So the relationship is one to many (1:M).",
   },
+  "f3-4.1.4-q17": {
+    prompt: "Match each situation with its cardinality.",
+    pairs: { p1: { left: "A school has one principal, and a principal leads one school" }, p2: { left: "A class has many students, and each student is in one class" }, p3: { left: "A student joins many clubs, and each club has many students" } },
+    explanation: "Check from both directions. If both directions are \"many\", the relationship is M:N.",
+  },
   "f3-4.1.5-q01": {
     prompt: "Referring to Table 4.3 in the textbook, match the four main database objects in Microsoft Access with their uses.",
     pairs: { p1: { left: "Table", right: "Stores the data of an entity in columns (fields/attributes) and rows (records)" }, p2: { left: "Query", right: "Requests and accesses particular data from one or more tables" }, p3: { left: "Form", right: "A user interface that makes it easier to enter, display and change data" }, p4: { left: "Report", right: "Provides a formatted presentation of data from tables or queries for printing" } },
@@ -2909,6 +2977,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Number stores numerals only, not the symbol `-`", b: "Number only makes counters automatically", c: "Short Text can store up to one gigabyte", d: "Short Text is a special data type for time and date" },
     explanation: "Number stores numeric values only, but this phone number has a `-` sign. Short Text stores up to 255 characters, so it fits.",
   },
+  "f3-4.1.5-q17": {
+    prompt: "The table `AHLI` is built in Microsoft Access. Sort each field by its suitable data type.",
+    cards: { c1: "Nama (name), for example Siti", c2: "No_Telefon (phone number), for example 012-345 6789", c3: "Umur (age), for example 15", c4: "Bilangan_Buku (number of books), for example 3", c5: "Tarikh_Lahir (date of birth), for example 5/3/2010" },
+    explanation: "A phone number is not used in calculations and contains the `-` symbol, so it is stored as text. Age and quantity can be calculated, so use Number.",
+  },
   "f3-4.1.6-q01": {
     prompt: "Referring to Figure 4.25 in the textbook, arrange the steps to produce `BORANG MURID` (the student form) using the **Form Wizard** in Microsoft Access.",
     steps: { s1: "On the menu bar, click the Create tab and choose Form Wizard", s2: "Choose the table MURID and click the >> button to move all fields to Selected Fields, then click Next", s3: "Choose the Columnar layout type and click Next", s4: "Type the form title as BORANG MURID and click Finish" },
@@ -2944,10 +3017,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`>` moves one selected field; `>>` moves all the fields", b: "`>` moves all the fields; `>>` moves one selected field", c: "`>` moves one field; `>>` returns all the fields to the original list", d: "`>` is for ascending sort; `>>` is for descending sort" },
     explanation: "`>` moves the single selected field; `>>` moves all the fields at once to the selected fields area. The `<` and `<<` buttons, on the other hand, return fields to the original list.",
   },
-  "f3-4.1.6-q08": {
-    prompt: "Referring to the table of form layout types on page 142 of the textbook, which layout **displays records one by one** on the screen?",
-    options: { b: "Tabular (displays all records in table form)", c: "Datasheet (displays all records like a data sheet)" },
-    explanation: "The `Columnar` layout displays one record at a time so that the user can focus on filling in the fields without getting the wrong row.",
+  "f3-4.1.6-q17": {
+    prompt: "Which form layout displays **one record at a time**?",
+    explanation: "`Columnar` displays one record at a time. `Tabular` and `Datasheet` display many records in rows and columns.",
   },
   "f3-4.1.6-q09": {
     prompt: "When entering a new record using `Borang Murid`, which has a `Borang Markah (Subform)` (pages 146–147), why does the user NOT need to type `ID_Murid` again in the Subform?",
@@ -2986,6 +3058,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "`BORANG PELANGGAN` is built from the table `PELANGGAN`. The bottom of the form shows a record count of 40. What does it mean?",
     options: { a: "The table `PELANGGAN` has 40 fields", b: "The form has been opened 40 times", c: "The table `PELANGGAN` has 40 records", d: "Only 40 more records can be added on the form" },
     explanation: "The record count shown on a form is the same as the number of records in its source table.",
+  },
+  "f3-4.1.6-q18": {
+    prompt: "In the Form Wizard, the **Available Fields** list is on the left and **Selected Fields** is on the right. Match each button with its function.",
+    pairs: { p1: { right: "Selects one field" }, p2: { right: "Selects all the fields" }, p3: { right: "Takes out one selected field" }, p4: { right: "Takes out all the selected fields" } },
+    explanation: "One arrow moves one field and two arrows move all fields. The arrow points in the direction the fields move.",
   },
   "f3-4.1.7-q01": {
     prompt: "Complete the special character symbol in the following SQL statement to access **all the attributes** of the entity `MURID` (Example 2 on page 151 of the textbook):\n\n`SELECT ____ FROM MURID;`",
@@ -3158,6 +3235,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A coach wants pupils who are **both**: male and older than 15. Fill in the missing operator.",
     explanation: "Both criteria must be met together, so use `AND`. With `OR`, a 16-year-old girl would be chosen too.",
   },
+  "f3-4.1.8-q21": {
+    prompt: "Choose ALL the students displayed by this SQL statement.",
+    explanation: "With `OR`, meeting one criterion is enough. Ali and Bina are in 3A, and Chong scored 90. Devi meets neither criterion.",
+  },
   "f3-4.1.9-q01": {
     prompt: "Referring to Figure 4.40 in the textbook, arrange the steps for generating a report using the **Report Wizard** in Microsoft Access.",
     steps: { s1: "On the menu bar, click the Create tab and choose Report Wizard", s2: "Choose the source query or table and click >> to select fields into Selected Fields", s3: "Determine the grouping level/order of the fields and choose the sort field (Ascending or Descending)", s4: "Choose the layout (Stepped/Block/Outline) and the page orientation (Portrait/Landscape)", s5: "Enter the report title and click Finish" },
@@ -3237,6 +3318,12 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A teacher wants a report that **groups** student names under their own classes. What must be done in Report Wizard?",
     options: { a: "Choose the `Kelas` field as the grouping level", b: "Sort the `Nama` field in Ascending order", c: "Change the Orientation to Landscape", d: "Type `Kelas` as the report title" },
     explanation: "The grouping level sets the field that groups the records. When `Kelas` is chosen, students are listed under their own classes. Sorting only changes the order of the records.",
+  },
+  "f3-4.1.9-q18": {
+    prompt: "Sort each task: is a **form** or a **report** more suitable?",
+    buckets: { b1: "Form", b2: "Report" },
+    cards: { c1: "Entering a new student's record", c2: "Correcting a student's phone number", c3: "Printing a summary of marks for parents", c4: "Showing total sales to a manager in a meeting" },
+    explanation: "A form is used to enter and change data. A report is used to present and print information.",
   },
   "f3-4.2-b01": {
     prompt: "Classify each of the following calls or definitions as a Built-in Function, User-defined Function or Procedure.",
@@ -3331,11 +3418,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "The variable `nama` in the definition `def sambut(nama):`", c2: "The actual data `\"Aina\"` during the call `sambut(\"Aina\")`", c3: "The variables `(panjang, lebar)` in the header `def kiraLuas(panjang, lebar):`", c4: "The values `(12, 5)` passed in the statement `luas = kiraLuas(12, 5)`" },
     explanation: "A parameter is the receiving variable in the header of a def definition, while an argument is the actual value or data passed when the subprogram is called.",
   },
-  "f3-4.2.1-q03": {
-    prompt: "In the farm simulation game *MyStemVille*, classify each of the following tasks as more suitable to be built as a Function or a Procedure.",
-    buckets: { fn: "Suitable as a Function", proc: "Suitable as a Procedure" },
-    cards: { c1: "Calculates and returns the balance of funds after buying a Paddy Field (220 - 200 = 20)", c2: "Displays the welcome screen and the game rules", c3: "Determines and returns the player's total reward points", c4: "Prints the list of crop choices in the main menu" },
-    explanation: "Any subprogram that needs to send back a calculated value (such as the fund balance of 20 in MyStemVille) is built as a function, while displaying a menu or instructions is built as a procedure.",
+  "f3-4.2.1-q17": {
+    prompt: "A program is used in a canteen. Choose ALL the tasks suited to a **function** because they return a value.",
+    options: { a: "Display the menu list on the screen", b: "Work out the change and return it to be stored", c: "Work out the total price and return it for further calculation", d: "Print \"Terima kasih\"" },
+    explanation: "A function returns a value to the line that called it. A procedure only carries out a task, such as displaying a menu or a message.",
   },
   "f3-4.2.1-q04": {
     prompt: "Classify the following statements as Advantages of Modular Subprograms or Non-Modular Programming Practices.",
@@ -3416,13 +3502,13 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What index value is displayed by the sub-function `.index()` in the code below?",
     explanation: "`min(jumlah)` is 70. In a Python list, which is indexed from 0 (`87` at index 0, `70` at index 1), `jumlah.index(70)` returns `1`.",
   },
-  "f3-4.2.2-q04": {
-    prompt: "Trace the calls to the built-in functions `abs()` and `len()` below, then type the output.",
-    explanation: "`len(\"KRIPTO\")` returns 6 characters and `abs(-14)` makes the negative value positive, giving 14. So 6 + 14 = 20.",
+  "f3-4.2.2-q21": {
+    prompt: "Given `markah = [60, 75, 90]`. Match each built-in function call with its value.",
+    explanation: "`sum()` adds up, `max()` gives the largest value, `min()` gives the smallest and `index()` gives the position. Positions start from 0, so 75 is at index 1.",
   },
-  "f3-4.2.2-q05": {
-    prompt: "What value is displayed by the built-in function `round()` in the following statement?",
-    explanation: "`round(78.8674, 2)` rounds the decimal value to 2 decimal places; the third digit is 7 (>= 5), so the result is `78.87`.",
+  "f3-4.2.2-q22": {
+    prompt: "In a program, a student writes `def kira_luas(p, l):` and `def papar_menu():`. Sort each function by its type.",
+    explanation: "Built-in functions are already provided by Python. User-defined functions are written by the programmer with `def`.",
   },
   "f3-4.2.2-q06": {
     prompt: "Trace the *user-defined function* for cake orders below and state its final output.",
@@ -3441,14 +3527,14 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Which of the following calls in a Python program calls a *user-defined function*?",
     explanation: "`max()`, `round()` and `len()` are built-in functions available in the Python library. `kira_diskaun()` is not in the Python library, so it must be written by the programmer using `def kira_diskaun(harga, kadar):`, which is a user-defined function.",
   },
-  "f3-4.2.2-q10": {
-    prompt: "What is the range of random integers that can be generated by the call `random.randint(0, 5)` after `import random`?",
-    options: { a: "Any integer from 0 to 5, including both 0 and 5.", b: "Integers from 0 to 4 only (5 is not included, as with range).", c: "Random decimal numbers between 0.0 and 5.0.", d: "Only the value 0 or the value 5." },
-    explanation: "Unlike `range(0, 5)`, the function `random.randint(a, b)` returns a random integer `N` that satisfies `a <= N <= b` (including 0 and 5).",
+  "f3-4.2.2-q23": {
+    prompt: "What is `random.randint(1, 6)` used for in a dice game program?",
+    options: { a: "To sort the numbers 1 to 6", b: "To get one whole number at random", c: "To add up the numbers 1 to 6", d: "To repeat the game 6 times" },
+    explanation: "`randint()` returns one random whole number, just like rolling a dice. The line `import random` is needed first.",
   },
-  "f3-4.2.2-q11": {
-    prompt: "What output is displayed by the following Python code?",
-    explanation: "The value `25.0` has a decimal point, so the built-in function `type(x)` returns `<class 'float'>`.",
+  "f3-4.2.2-q24": {
+    prompt: "Arrange this code so that the area of a 4 × 3 rectangle is calculated and displayed.",
+    explanation: "A function must be defined before it is called. The returned value, 12, is stored in `jawapan` and then displayed.",
   },
   "f3-4.2.2-q12": {
     prompt: "In the example of the cake order program in the textbook, why does the programmer build `def jumlah_harga():` as *user-defined* even though Python already has `sum()`?",
@@ -3509,9 +3595,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Complete the definition header of the `procedure` `cetak_garis` that receives one parameter named `panjang` (do not forget the symbol that closes the block header).",
     explanation: "A subprogram definition header must have `def`, the subprogram name, `(panjang)` and end with a colon `:`.",
   },
-  "f3-4.2.3-q06": {
-    prompt: "In the *Batu Seremban* (five stones) simulation, suppose `random.randint(0, x)` returns the value `4` when `x = 5`. What is the output of the code below?",
-    explanation: "`asal` receives 5 and `dikutip` receives 4, so `5 - 4` returns `1`.",
+  "f3-4.2.3-q19": {
+    prompt: "What is the output of this code?",
+    explanation: "`wang` receives 10 and `harga` receives 7. The function returns 10 − 7 = 3, then `print()` displays it.",
   },
   "f3-4.2.3-q07": {
     prompt: "Look at the code segment below. Why is `cetak_salam` categorised as a `procedure` and not a `function`?",
@@ -3522,10 +3608,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Which is the correct way of calling to store the two values returned by `def kira_luas_perimeter(sisi): return luas, perimeter`?",
     explanation: "When a function returns two values separated by a comma (`return luas, perimeter`), the caller receives them with two variables on the left of `=` in the matching order.",
   },
-  "f3-4.2.3-q09": {
-    prompt: "What happens as soon as a `return` statement is executed inside a `function`?",
-    options: { a: "The function ends immediately and the return value is sent back to the calling line.", b: "The function will automatically repeat the first `def` line like a `while` loop.", c: "All the lines of code after `return` in the same block still run until the end.", d: "The return value is printed straight to the screen even without the `print()` function in a `.py` script." },
-    explanation: "`return` ends the execution of the subprogram immediately and returns the value to the statement that called it.",
+  "f3-4.2.3-q20": {
+    prompt: "This function should return the sum of 4 and 6, which is 10. However, the output is 4. Tap the wrong line.",
+    explanation: "The total is calculated correctly, but the function returns `a`. The line should be `return jumlah`.",
   },
   "f3-4.2.3-q10": {
     prompt: "Arrange the following lines of Python code to form the complete *function* for the *Batu Seremban* (five stones) simulation and its call. Follow the usual practice: put the `import` statement on the first line.",
@@ -3602,10 +3687,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "1 time", b: "2 times", c: "3 times", d: "5 times" },
     explanation: "The initial value `0` starts the loop: first attempt `0` (< 1, repeat), second attempt `7` (> 5, repeat), third attempt `3` (the condition becomes False, so it exits the loop and returns 3), a total of 3 times.",
   },
-  "f3-4.2.4-q09": {
-    prompt: "Based on Figure 4.58 in the textbook, which of the following explains the importance of using `function` and `procedure` when developing a group project?",
-    options: { a: "Subprograms can be divided among group members, shared and reused.", b: "Every group member is forced to write the whole program from start to finish separately.", c: "The program no longer needs to be tested because using `def` automatically removes all logic errors.", d: "The size of the source code file always becomes zero bytes." },
-    explanation: "A modular approach allows subprograms to be split by task, tested separately, shared and reused by teammates, which saves time and reduces errors.",
+  "f3-4.2.4-q18": {
+    prompt: "Four students build one program together. Choose ALL the benefits of using functions and procedures.",
+    options: { a: "A finished sub-program can be used again", b: "Each member must write the whole program", c: "The program does not need testing any more", d: "Each member can write a different part", e: "Each sub-program can be tested separately" },
+    explanation: "A program broken into sub-programs is easy to share out, test and reuse. However, it still needs to be tested.",
   },
   "f3-4.2.4-q10": {
     prompt: "Trace the complete code below and determine the output displayed.",
@@ -3738,6 +3823,10 @@ export const english: Record<string, ItemEnglish> = {
   "f3-4.2.5-q22": {
     prompt: "The secret code is the integer `7`. Even when the user types `7`, the program still shows `Salah`. Click the line that must be changed so that the input is compared as an **integer**.",
     explanation: "`input()` gives data of type `str`, so `\"7\" == 7` is false. Change the line to `teka = int(input(\"Teka nombor: \"))`.",
+  },
+  "f3-4.2.5-q23": {
+    prompt: "This function should return the average of 4 and 6, which is 5. What number is **actually** displayed?",
+    explanation: "Division is done first: 6 ÷ 2 = 3, then 4 + 3 = 7. This is a logic error. The correct code is `return (a + b) / 2`.",
   },
   "f3-4.2.6-q01": {
     prompt: "Based on Example 4.19 in the textbook (*Peratus Keuntungan dan Kerugian Tarmini*, Tarmini's Percentage of Profit and Loss), complete the line `harga = ...` in the function `inputPengguna` so that the price input is returned as a decimal number.",

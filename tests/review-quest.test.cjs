@@ -1419,6 +1419,15 @@ test("restarting a round counts as a try, blind spots clear once fixed, and retr
       for (const id of ["q8", "q9", "q10", "q11"]) assert(drawn.includes(id), `unseen ${id} must be drawn`);
       assert.equal(drawn.filter((id) => ["q0", "q1", "q2"].includes(id)).length, 2);
     }
+    // A round spreads the formats: 9 mcq, 4 bug and 1 sort give 6 questions as 3 + 2 + 1 (or 2 + 3 + 1).
+    const mixed = ["mcq", "mcq", "mcq", "mcq", "mcq", "mcq", "mcq", "mcq", "mcq", "bug", "bug", "bug", "bug", "sort"].map((kind, i) => ({ id: `${kind}${i}`, kind }));
+    for (let seed = 1; seed < 40; seed++) {
+      const drawn = f.engine.selectAttemptItems(mixed, 6, seed);
+      const count = (kind) => drawn.filter((id) => id.startsWith(kind)).length;
+      assert.equal(new Set(drawn).size, 6);
+      assert.equal(count("sort"), 1);
+      assert(count("mcq") >= 2 && count("bug") >= 2);
+    }
   } finally {
     f.close();
   }

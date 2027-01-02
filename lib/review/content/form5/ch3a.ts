@@ -531,6 +531,23 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "Pengguna menaip URL dan pelayar memajukannya. Pelayan melaksanakan penskripan pelayan lalu menghantar laman web, kemudian pelayar menterjemahkan HTML dan melaksanakan penskripan klien.",
       },
+      {
+        id: "f5-3.1.1-q20",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Halaman ini sepatutnya menjalankan kod JavaScript, tetapi kodnya tidak dilaksanakan. Tekan baris yang salah.",
+        lines: [
+          "<html>",
+          "<body>",
+          "<style>",
+          "document.write(\"Selamat datang\");",
+          "</script>",
+          "</body>",
+          "</html>",
+        ],
+        answer: 2,
+        explanation: "Kod JavaScript ditulis di antara `<script>` dengan `</script>`. Tag `<style>` digunakan untuk CSS.",
+      },
     ],
   },
 
@@ -916,6 +933,18 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "b",
         explanation: "Isihan internal digunakan apabila data muat di dalam ruang memori. Jika data terlalu besar, isihan external digunakan.",
+      },
+      {
+        id: "f5-3.1.2-q22",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap baris JavaScript dengan simbol carta alirnya.",
+        pairs: [
+          { id: "p1", left: "`x = prompt(\"Nombor:\");`", right: "Segi empat selari (input)" },
+          { id: "p2", left: "`luas = x * x;`", right: "Segi empat tepat (proses)" },
+          { id: "p3", left: "`if (luas > 50)`", right: "Rombus (keputusan)" },
+        ],
+        explanation: "`prompt()` menerima input, pengiraan ialah proses, dan `if` membuat keputusan antara dua laluan.",
       },
     ],
   },
@@ -1307,6 +1336,26 @@ do {
         answer: "d",
         explanation: "Atur cara JavaScript klien ditulis dan dibenam (embed) dalam dokumen HTML, lalu diinterpretasikan oleh pelayar pada komputer klien.",
       },
+      {
+        id: "f5-3.1.3-q22",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap nilai JavaScript mengikut jenis datanya.",
+        buckets: [
+          { id: "b1", label: "Rentetan (String)" },
+          { id: "b2", label: "Nombor" },
+          { id: "b3", label: "Boolean" },
+        ],
+        cards: [
+          { id: "c1", text: "`\"Ali bin Abu\"`", bucket: "b1" },
+          { id: "c2", text: "`\"25\"`", bucket: "b1" },
+          { id: "c3", text: "`25`", bucket: "b2" },
+          { id: "c4", text: "`3.5`", bucket: "b2" },
+          { id: "c5", text: "`true`", bucket: "b3" },
+          { id: "c6", text: "`false`", bucket: "b3" },
+        ],
+        explanation: "Nilai di dalam tanda petik ialah rentetan, walaupun kelihatan seperti nombor. Sebab itu `\"25\"` perlu ditukar dengan `parseInt()` sebelum dikira.",
+      },
     ],
   },
 
@@ -1393,27 +1442,14 @@ for (pembilang = 1; pembilang <= 5; pembilang++) {
           "Pada `pembilang = 1`, `Salam ` dicetak (kali ke-1). Pada `pembilang = 2`, `Salam ` dicetak terlebih dahulu (kali ke-2) sebelum `if (pembilang == 2) break;` menamatkan keseluruhan gelung.",
       },
       {
-        id: "f5-3.1.4-q04",
+        id: "f5-3.1.4-q23",
         kind: "input",
         skill: "trace",
+        prompt: "Jejak gelung ini. Apakah nilai `jumlah` yang dipaparkan?",
+        code: "var i, jumlah = 0;\nfor (i = 1; i <= 4; i++) {\n  if (i == 3) {\n    continue;\n  }\n  jumlah = jumlah + i;\n}\ndocument.write(jumlah);",
         inputMode: "numeric",
-        prompt:
-          "Jejak gelung `for` yang mengandungi kata kunci `continue` di bawah. Apakah nilai akhir `jumlah` yang dipaparkan?",
-        code: `var i, jumlah = 0;
-for (i = 1; i <= 4; i++) {
-  if (i == 3) {
-    continue;
-  }
-  jumlah = jumlah + i;
-}
-document.write(jumlah);`,
         accept: ["7"],
-        traps: [
-          { answer: "3", misconception: "mc-f5-3a-break-vs-continue" },
-          { answer: "10", misconception: "mc-f5-3a-break-vs-continue" },
-        ],
-        explanation:
-          "Apabila `i == 3`, `continue` melangkau baris `jumlah = jumlah + i` untuk pusingan itu sahaja dan meneruskan `i = 4`. Maka `jumlah = 1 + 2 + 4 = 7`. Nota: buku teks (hlm. 190) menulis bahawa `continue` menghabiskan blok kod, tetapi JavaScript sebenarnya melangkau baris selepas `continue`.",
+        explanation: "Apabila `i` ialah 3, `continue` melangkau baris `jumlah = jumlah + i` dan terus ke pusingan seterusnya. Gelung **tidak** berhenti. Jadi 1 + 2 + 4 = 7. Nota: buku teks (hlm. 190) menulis bahawa `continue` menghabiskan blok kod, tetapi sebenarnya baris yang tinggal dalam pusingan itu dilangkau.",
       },
       {
         id: "f5-3.1.4-q05",
@@ -1500,32 +1536,19 @@ if (umur >= 21 || statusDaftar == true) {
           "Operator logikal OR (`||`) hanya memerlukan **salah satu** syarat bernilai `true`. Walaupun `umur >= 21` adalah `false`, `statusDaftar == true` adalah `true`, maka syarat `if` dipenuhi.",
       },
       {
-        id: "f5-3.1.4-q09",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Teliti struktur kawalan pilihan `switch-case` berikut. Apakah teks yang akan dipaparkan?",
-        code: `var kodMenu = 2, hidangan;
-switch (kodMenu) {
-  case 1:
-    hidangan = "Menu Daging";
-    break;
-  case 2:
-    hidangan = "Menu Ayam";
-    break;
-  default:
-    hidangan = "Menu Sayur";
-}
-document.write(hidangan);`,
-        options: [
-          { id: "a", text: "Menu Ayam" },
-          { id: "b", text: "Menu AyamMenu Sayur", misconception: "mc-f5-3a-break-vs-continue" },
-          { id: "c", text: "Menu Daging" },
-          { id: "d", text: "Menu Sayur" },
+        id: "f5-3.1.4-q24",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun kod JavaScript ini supaya markah 50 dan ke atas memaparkan `Lulus`, dan markah lain memaparkan `Gagal`.",
+        steps: [
+          { id: "s1", text: "var markah = 65;" },
+          { id: "s2", text: "if (markah >= 50) {" },
+          { id: "s3", text: "  document.write(\"Lulus\");" },
+          { id: "s4", text: "} else {" },
+          { id: "s5", text: "  document.write(\"Gagal\");" },
+          { id: "s6", text: "}" },
         ],
-        answer: "a",
-        explanation:
-          "Nilai `kodMenu` sepadan dengan `case 2:`, menetapkan `hidangan = \"Menu Ayam\"`, dan pernyataan `break;` keluar daripada blok `switch` tanpa jatuh ke cabang `default`.",
+        explanation: "Nilai `markah` ditetapkan dahulu. Jika syarat benar, blok `if` dilaksanakan. Jika palsu, blok `else` dilaksanakan.",
       },
       {
         id: "f5-3.1.4-q10",
@@ -1802,48 +1825,35 @@ document.write(hidangan);`,
           "`math.divide(x, y)` ialah fungsi pembahagian dua nombor dalam `math.js`, bukannya fungsi tarikh dalam `date.js`.",
       },
       {
-        id: "f5-3.1.5-q04",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Tiga daripada objek atau fungsi berikut merupakan kemudahan bina dalam (*built-in*) persekitaran pelayar & JavaScript untuk interaksi input/output. Pilih **SATU** yang **GANJIL**.",
-        options: [
-          { id: "a", text: "System.out.println()" },
-          { id: "b", text: "window.alert()" },
-          { id: "c", text: "window.prompt()" },
-          { id: "d", text: "document.write()" },
+        id: "f5-3.1.5-q22",
+        kind: "sort",
+        skill: "recall",
+        prompt: "Asingkan setiap fungsi kepada *standard library* JavaScript yang betul.",
+        buckets: [
+          { id: "b1", label: "math.js" },
+          { id: "b2", label: "date.js" },
         ],
-        answer: "a",
-        explanation:
-          "`System.out.println()` ialah pernyataan output bahasa Java (Tingkatan 4), manakala JavaScript menggunakan `document.write()`, `window.alert()`, dan `window.prompt()`.",
+        cards: [
+          { id: "c1", text: "`math.sqrt()`", bucket: "b1" },
+          { id: "c2", text: "`math.pow()`", bucket: "b1" },
+          { id: "c3", text: "`date.now()`", bucket: "b2" },
+          { id: "c4", text: "`date.format()`", bucket: "b2" },
+        ],
+        explanation: "`math.js` menyediakan fungsi matematik seperti punca kuasa dua dan kuasa. `date.js` menyediakan fungsi tarikh.",
       },
       {
-        id: "f5-3.1.5-q05",
+        id: "f5-3.1.5-q21",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Tiga daripada komponen berikut terkandung dalam skop takrifan *standard library* sesuatu bahasa pengaturcaraan mengikut buku teks. Pilih **SATU** yang **TIDAK** berkaitan.",
+        prompt: "Tiga daripada berikut terkandung dalam *standard library* sesuatu bahasa pengaturcaraan. Pilih SATU yang **tidak**.",
         options: [
-          {
-            id: "a",
-            text: "Pemasangan fizikal cip pemproses dan papan induk pada pelayan web",
-          },
-          {
-            id: "b",
-            text: "Definisi bagi algoritma yang biasa digunakan seperti pengisihan dan matematik",
-          },
-          {
-            id: "c",
-            text: "Kemudahan struktur data yang sedia diguna pakai",
-          },
-          {
-            id: "d",
-            text: "Mekanisme standard bagi operasi input dan output",
-          },
+          { id: "a", text: "Definisi algoritma yang biasa digunakan" },
+          { id: "b", text: "Struktur data" },
+          { id: "c", text: "Kod yang ditulis sendiri oleh pengatur cara untuk satu projek" },
+          { id: "d", text: "Mekanisme input dan output" },
         ],
-        answer: "a",
-        explanation:
-          "Standard library merangkumi koleksi kaedah/fungsi perisian — termasuk algoritma lazim, struktur data, serta mekanisme input dan output — bukannya perkakasan fizikal komputer.",
+        answer: "c",
+        explanation: "Standard library ialah koleksi fungsi yang sudah disediakan: algoritma biasa, struktur data, serta input dan output. Kod yang ditulis sendiri untuk satu projek bukan sebahagian daripadanya.",
       },
       {
         id: "f5-3.1.5-q06",
@@ -1875,80 +1885,48 @@ document.write(hidangan);`,
           "Menulis semula gelung manual berulang-ulang kali membazirkan masa pembangunan dan meningkatkan risiko ralat, bertentangan dengan tujuan utama standard library.",
       },
       {
-        id: "f5-3.1.5-q07",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Tiga daripada kaedah berikut ialah cara sah untuk mendapatkan atau memuatkan pustaka `math.js` dalam projek JavaScript mengikut buku teks. Pilih **SATU** yang **SALAH**.",
-        options: [
-          {
-            id: "a",
-            text: "Memuatkannya menggunakan tag penggayaan <style src=\"math.js\"></style>",
-          },
-          {
-            id: "b",
-            text: "Memuat turun fail math.js dan memautkannya melalui <script src=\"math.js\"></script>",
-            misconception: "mc-f5-3a-stdlib-reinvent",
-          },
-          {
-            id: "c",
-            text: "Memasang pakej melalui pengurus pakej seperti npm atau bower",
-          },
-          {
-            id: "d",
-            text: "Merujuk pautan CDN secara terus pada atribut src tag <script>",
-          },
+        id: "f5-3.1.5-q23",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Kod ini tidak dapat menggunakan `math.sqrt()` kerana `math.js` tidak dimuatkan dengan betul. Tekan baris yang salah.",
+        lines: [
+          "<html>",
+          "<head>",
+          "<style src=\"math.js\"></style>",
+          "</head>",
+          "<body>",
+          "<script>",
+          "document.write(math.sqrt(49));",
+          "</script>",
+          "</body>",
+          "</html>",
         ],
-        answer: "a",
-        explanation:
-          "Fail pustaka JavaScript `.js` mesti dimuatkan menggunakan tag `<script src=\"...\"></script>`, bukannya tag CSS `<style>`.",
+        answer: 2,
+        explanation: "Fail JavaScript dimuatkan dengan tag `<script>`, iaitu `<script src=\"math.js\"></script>`. Tag `<style>` hanya untuk CSS.",
       },
       {
-        id: "f5-3.1.5-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Tiga daripada objek berikut ialah objek piawai (*standard built-in objects*) dalam JavaScript untuk memanipulasi data. Pilih **SATU** yang **BUKAN** objek piawai JavaScript.",
-        options: [
-          { id: "a", text: "Scanner" },
-          { id: "b", text: "Math" },
-          { id: "c", text: "String" },
-          { id: "d", text: "Array" },
-        ],
-        answer: "a",
-        explanation:
-          "`java.util.Scanner` ialah kelas pustaka bahasa Java, manakala `Math`, `String`, `Number`, `Date`, dan `Array` merupakan objek piawai dalam JavaScript.",
+        id: "f5-3.1.5-q24",
+        kind: "input",
+        skill: "apply",
+        prompt: "Pustaka `math.js` telah dimuatkan. Lengkapkan nama fungsi supaya output kod ini ialah 9, iaitu punca kuasa dua bagi 81.",
+        code: "document.write(math.____(81));",
+        inputMode: "text",
+        accept: ["sqrt"],
+        explanation: "`math.sqrt()` memberi punca kuasa dua. Oleh sebab 9 × 9 = 81, `math.sqrt(81)` ialah 9.",
       },
       {
-        id: "f5-3.1.5-q09",
+        id: "f5-3.1.5-q25",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Apakah kelebihan konsep *abstraksi* apabila pengatur cara memanggil `math.sqrt(144)` daripada *standard library*?",
+        prompt: "Seorang murid menulis `math.sqrt(144)` dan mendapat 12. Apakah kelebihan *standard library* yang ditunjukkan?",
         options: [
-          {
-            id: "a",
-            text: "Pengatur cara memperoleh 12 tanpa perlu mengetahui langkah pengiraan punca kuasa dua",
-          },
-          {
-            id: "b",
-            text: "Pelayar web akan menukar kod JavaScript tersebut kepada pangkalan data SQL secara automatik",
-            misconception: "mc-f5-3a-client-vs-server",
-          },
-          {
-            id: "c",
-            text: "Kod HTML tidak lagi memerlukan tag <script> untuk menjalankan sebarang fungsi",
-            misconception: "mc-f5-3a-html-css-vs-js",
-          },
-          {
-            id: "d",
-            text: "Semua pemboleh ubah dalam atur cara akan bertukar menjadi pemalar const secara automatik",
-            misconception: "mc-f5-3a-const-reassign",
-          },
+          { id: "a", text: "Fungsi boleh digunakan tanpa memuatkan `math.js`", misconception: "mc-f5-3a-stdlib-reinvent" },
+          { id: "b", text: "Langkah pengiraan mesti ditulis semula dalam setiap atur cara", misconception: "mc-f5-3a-stdlib-reinvent" },
+          { id: "c", text: "Fungsi boleh digunakan tanpa mengetahui cara ia mengira" },
+          { id: "d", text: "Hasil fungsi dipaparkan tanpa `document.write()`" },
         ],
-        answer: "a",
-        explanation:
-          "Standard library menyembunyikan kerumitan pelaksanaan dalaman; pengatur cara hanya perlu tahu nama fungsi, input parameter, dan hasil yang dipulangkan. Fungsi `math.sqrt()` tidak menukar kod kepada SQL, tidak menggantikan tag `<script>`, dan tidak menjadikan pemboleh ubah sebagai pemalar.",
+        answer: "c",
+        explanation: "Pengatur cara hanya perlu tahu nama fungsi dan nilai yang diberikan. Langkah pengiraannya sudah ada di dalam *standard library*.",
       },
       {
         id: "f5-3.1.5-q10",
@@ -2276,20 +2254,17 @@ document.write(y);`,
           "Dalam formula `E = MC²`, hanya pemboleh ubah `C` dikuasaduakan menggunakan `math.pow(C, 2)`, kemudian didarabkan dengan `M`.",
       },
       {
-        id: "f5-3.1.6-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Apakah fungsi `window.alert(\"Selamat Datang!\")` apabila dipanggil dalam atur cara JavaScript klien?",
-        options: [
-          { id: "a", text: "Memaparkan kotak mesej pop-up pemberitahuan pada tetingkap pelayar web" },
-          { id: "b", text: "Meminta pengguna menaip teks input ke dalam medan dan memulangkan rentetan", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "c", text: "Menyimpan teks secara terus ke dalam fail teks di komputer pelayan", misconception: "mc-f5-3a-client-vs-server" },
-          { id: "d", text: "Menukar tajuk dokumen di dalam tag <title> secara kekal" },
+        id: "f5-3.1.6-q21",
+        kind: "match",
+        skill: "apply",
+        prompt: "Pustaka `math.js` telah dimuatkan. Padankan setiap fungsi dengan hasilnya.",
+        pairs: [
+          { id: "p1", left: "`math.sqrt(49)`", right: "7" },
+          { id: "p2", left: "`math.pow(2, 3)`", right: "8" },
+          { id: "p3", left: "`math.sqrt(16)`", right: "4" },
+          { id: "p4", left: "`math.pow(3, 2)`", right: "9" },
         ],
-        answer: "a",
-        explanation:
-          "`window.alert()` memaparkan kotak dialog pop-up dengan mesej pemberitahuan dan butang OK kepada pengguna pelayar. Meminta input teks ialah tugas `window.prompt()`, manakala JavaScript klien tidak menulis fail di pelayan dan `alert()` tidak mengubah tag `<title>`.",
+        explanation: "`math.sqrt()` memberi punca kuasa dua. `math.pow(2, 3)` bermaksud 2 × 2 × 2 = 8, manakala `math.pow(3, 2)` bermaksud 3 × 3 = 9.",
       },
       {
         id: "f5-3.1.6-q09",
@@ -2898,6 +2873,20 @@ document.write(hasil);`,
         answer: "d",
         explanation: "Nilai yang dipulangkan oleh fungsi perlu diumpukkan kepada pemboleh ubah, iaitu `bayar = hargaAkhir(80);`. Panggilan `hargaAkhir(80);` sahaja tidak menyimpan hasilnya.",
       },
+      {
+        id: "f5-3.1.7-q18",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun kod JavaScript ini. Tulis fungsi dahulu, kemudian panggil fungsi itu dan paparkan hasilnya.",
+        steps: [
+          { id: "s1", text: "function KiraLuas(p, l) {" },
+          { id: "s2", text: "  return p * l;" },
+          { id: "s3", text: "}" },
+          { id: "s4", text: "var luas = KiraLuas(4, 3);" },
+          { id: "s5", text: "document.write(luas);" },
+        ],
+        explanation: "Fungsi memulangkan p × l. Nilai yang dipulangkan, 12, disimpan dalam `luas` dan kemudian dipaparkan.",
+      },
     ],
   },
 
@@ -3086,33 +3075,19 @@ for (var i = 0; i < no.length; i++) {
           "Mengikut Bab 3.1.8 buku teks, memanggil nama pemboleh ubah tatasusunan sahaja dalam `document.write(no)` akan memaparkan keseluruhan senarai nilai dalam tatasusunan tersebut.",
       },
       {
-        id: "f5-3.1.8-q10",
-        kind: "mcq",
+        id: "f5-3.1.8-q22",
+        kind: "bug",
         skill: "debug",
-        prompt:
-          "Seorang murid menulis gelung `for (i = 0; i <= no.length; i++)` untuk memaparkan semua unsur `var no = [10, 20, 30];`. Apakah kesilapan logik pada syarat gelung tersebut?",
-        options: [
-          {
-            id: "a",
-            text: "Syarat <= menyebabkan gelung mencapai no[3] yang bernilai undefined",
-          },
-          {
-            id: "b",
-            text: "Nilai awal i sepatutnya dimulakan pada 1 dan bukannya 0",
-            misconception: "mc-f5-3a-array-one-indexed",
-          },
-          {
-            id: "c",
-            text: "Sifat no.length tidak boleh digunakan di dalam syarat gelung for",
-          },
-          {
-            id: "d",
-            text: "Kemas kini pembilang sepatutnya ditulis sebagai i-- untuk membaca dari kiri ke kanan",
-          },
+        prompt: "Kod ini sepatutnya memaparkan tiga nombor sahaja, tetapi gelung berulang empat kali dan mencapai indeks yang tidak wujud. Tekan baris yang salah.",
+        lines: [
+          "var no = [10, 20, 30];",
+          "var i;",
+          "for (i = 0; i <= 3; i++) {",
+          "  document.write(no[i]);",
+          "}",
         ],
-        answer: "a",
-        explanation:
-          "Apabila `no.length` ialah `3`, indeks yang wujud hanyalah `0, 1, 2`. Syarat yang betul ialah `i < no.length` (atau `i <= no.length - 1`).",
+        answer: 2,
+        explanation: "Tiga nilai berada pada indeks 0, 1 dan 2. Syarat `i <= 3` turut mencapai `no[3]`. Gunakan `i < 3`.",
       },
       {
         id: "f5-3.1.8-q11",
@@ -3144,37 +3119,17 @@ for (var i = 0; i < no.length; i++) {
           "`negara[]` dan `suhu[]` ialah tatasusunan selari; jika kedudukan `suhu` ditukar tanpa menukar `negara` pada indeks yang sama, nilai suhu akan berpasangan dengan negara yang salah. Susunan negara mengikut suhu, bukan abjad, dan kedua-dua tatasusunan tidak digabungkan.",
       },
       {
-        id: "f5-3.1.8-q12",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Pengguna menaip angka `4` dan kemudian `6` pada dua kotak `prompt` di bawah. Apakah output yang terhasil dan mengapa?",
-        code: `var no = [];
-no[0] = prompt("Nombor pertama:");
-no[1] = prompt("Nombor kedua:");
-document.write(no[0] + no[1]);`,
-        options: [
-          {
-            id: "a",
-            text: "46, kerana prompt() memulangkan String dan + menyambung rentetan",
-          },
-          {
-            id: "b",
-            text: "10, kerana tatasusunan menukarkan semua input kepada integer secara automatik",
-            misconception: "mc-f5-3a-string-concat",
-          },
-          {
-            id: "c",
-            text: "4,6 kerana operator + mencetak semua unsur tatasusunan dipisahkan koma",
-          },
-          {
-            id: "d",
-            text: "NaN kerana rentetan tidak boleh disimpan di dalam tatasusunan",
-          },
+        id: "f5-3.1.8-q23",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun kod supaya pengguna diminta nama pertama, kemudian nama kedua, dan akhirnya nama kedua dipaparkan.",
+        steps: [
+          { id: "s1", text: "var nama = [];" },
+          { id: "s2", text: "nama[0] = prompt(\"Nama pertama:\");" },
+          { id: "s3", text: "nama[1] = prompt(\"Nama kedua:\");" },
+          { id: "s4", text: "document.write(nama[1]);" },
         ],
-        answer: "a",
-        explanation:
-          "Tanpa `parseInt()` atau `parseFloat()`, `no[0]` menyimpan `\"4\"` dan `no[1]` menyimpan `\"6\"`, maka `\"4\" + \"6\"` menghasilkan penyambungan rentetan `\"46\"`. Tatasusunan tidak menukar input kepada integer, dan rentetan boleh disimpan dalam tatasusunan, jadi output bukan `10`, `4,6` atau `NaN`.",
+        explanation: "Tatasusunan mesti diisytiharkan dahulu. Nama pertama disimpan pada indeks 0 dan nama kedua pada indeks 1.",
       },
       {
         id: "f5-3.1.8-q13",
@@ -3988,35 +3943,18 @@ document.write(math.pow(math.sqrt(pertama), kedua));`,
           "Parameter `menu` bernilai `2` (Ayam), menetapkan `kos = 20.00`. Dengan `bilTetamu = 220`, nilai `jumlahKos = 20.00 * 220 = 4400` dicetak terus oleh `document.write()` di dalam prosedur. Nilai `3300` terhasil jika harga menu 1 (`15.00`) digunakan.",
       },
       {
-        id: "f5-3.1-b11",
+        id: "f5-3.1-b21",
         kind: "mcq",
         skill: "analyse",
-        prompt:
-          "Kunci 11: Sebuah borang pendaftaran kelab sekolah memerlukan semakan segera supaya medan nombor kad pengenalan mengandungi tepat 12 digit sebaik sahaja murid menekan butang **Semak**, sebelum sebarang data dihantar ke pelayan. Pendekatan manakah yang paling cekap?",
+        prompt: "Kunci 11: Nombor kad pengenalan mesti mempunyai 12 digit. Semakan perlu dibuat sebaik sahaja murid menekan **Semak**, sebelum data dihantar ke pelayan. Cara manakah yang sesuai?",
         options: [
-          {
-            id: "a",
-            text: "Fungsi JavaScript klien dipanggil melalui onclick untuk menyemak .length input dan memaparkan window.alert() jika bukan 12",
-          },
-          {
-            id: "b",
-            text: "Menggunakan CSS <style> sahaja untuk mengira bilangan digit dalam medan dan memaparkan kotak dialog ralat kepada murid",
-            misconception: "mc-f5-3a-html-css-vs-js",
-          },
-          {
-            id: "c",
-            text: "Menulis kod HTML statik tanpa sebarang bahasa penskripan kerana tag <p> boleh mengesahkan panjang teks yang dimasukkan",
-            misconception: "mc-f5-3a-html-css-vs-js",
-          },
-          {
-            id: "d",
-            text: "Menghantar borang ke pelayan dahulu, kemudian skrip pelayan menyemak panjang nombor kad pengenalan dan memulangkan halaman ralat",
-            misconception: "mc-f5-3a-client-vs-server",
-          },
+          { id: "a", text: "CSS menyemak medan dan menukar warnanya jika salah", misconception: "mc-f5-3a-html-css-vs-js" },
+          { id: "b", text: "Fungsi JavaScript dipanggil melalui `onclick` dan memaparkan `window.alert()` jika salah" },
+          { id: "c", text: "Skrip pelayan menyemak nombor selepas borang dihantar", misconception: "mc-f5-3a-client-vs-server" },
+          { id: "d", text: "Tag `<p>` mengira digit dan memaparkan mesej", misconception: "mc-f5-3a-html-css-vs-js" },
         ],
-        answer: "a",
-        explanation:
-          "Pengesahan input borang secara segera pada pelayar web menggunakan fungsi JavaScript klien dan peristiwa `onclick` memberikan maklum balas pantas tanpa membebankan komputer pelayan. Semakan oleh skrip pelayan hanya berlaku selepas data dihantar, jadi ia tidak memenuhi syarat soalan, manakala CSS dan HTML statik tidak boleh mengira panjang input.",
+        answer: "b",
+        explanation: "JavaScript berjalan dalam pelayar, jadi ia boleh menyemak input tanpa menghantar data. CSS hanya mengatur rupa, `<p>` hanya memaparkan teks, dan skrip pelayan menyemak selepas data dihantar.",
       },
       {
         id: "f5-3.1-b12",

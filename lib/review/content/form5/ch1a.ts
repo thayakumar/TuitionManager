@@ -68,50 +68,16 @@ export const checkpoints: Checkpoint[] = [
     draw: 8,
     items: [
       {
-        id: "f5-1.1.1-q01",
-        kind: "sort",
+        id: "f5-1.1.1-q18",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Asingkan setiap perkembangan teknologi berikut kepada kategori inovasi positif pengkomputeran yang betul.",
-        buckets: [
-          { id: "rangkaian", label: "Teknologi Rangkaian" },
-          { id: "storan", label: "Teknologi Storan" },
-          { id: "os", label: "Sistem Pengoperasian" },
+        prompt: "Padankan setiap bidang inovasi dengan contohnya.",
+        pairs: [
+          { id: "p1", left: "Teknologi rangkaian", right: "Komputer yang berasingan disambungkan menjadi LAN, WAN dan Internet" },
+          { id: "p2", left: "Teknologi storan", right: "Cakera keras 5 MB berkembang sehingga wujudnya storan awan" },
+          { id: "p3", left: "Sistem pengoperasian", right: "Android dan iOS pada peranti mudah alih" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Peralihan komputer stand alone kepada LAN, WAN dan Internet",
-            bucket: "rangkaian",
-          },
-          {
-            id: "c2",
-            text: "Pertukaran alamat IPv4 kepada IPv6 bagi menyokong peranti IoT",
-            bucket: "rangkaian",
-            misconception: "mc-f5-1a-ipv4-vs-ipv6",
-          },
-          {
-            id: "c3",
-            text: "Evolusi cakera keras 5 MB IBM (1956) sehingga wujudnya storan awan (cloud storage)",
-            bucket: "storan",
-          },
-          {
-            id: "c4",
-            text: "Penyimpanan data menggunakan cakera optik dan pemacu pena (pendrive)",
-            bucket: "storan",
-          },
-          {
-            id: "c5",
-            text: "Platform Android, iOS dan BlackBerry pada peranti mudah alih",
-            bucket: "os",
-          },
-          {
-            id: "c6",
-            text: "Sistem pengoperasian rangkaian (NOS) yang dipasang pada komputer pelayan (server)",
-            bucket: "os",
-          },
-        ],
-        explanation: "Lihat apa yang berubah. Rangkaian ialah cara komputer bersambung dan beralamat, storan ialah tempat data disimpan, manakala sistem pengoperasian ialah perisian yang mengawal peranti.",
+        explanation: "Inovasi rangkaian menghubungkan komputer, inovasi storan menyimpan data dengan lebih baik, dan sistem pengoperasian mengawal operasi komputer.",
       },
       {
         id: "f5-1.1.1-q02",
@@ -620,32 +586,18 @@ export const checkpoints: Checkpoint[] = [
           "Sepuluh panduan etika pengguna komputer dalam Jadual 1.1.1 telah dicadangkan oleh Institut Etika Komputer (Computer Ethics Institute).",
       },
       {
-        id: "f5-1.1.2-q04",
+        id: "f5-1.1.2-q21",
         kind: "mcq",
         skill: "analyse",
-        prompt:
-          "Tiga daripada tindakan berikut melanggar panduan 'Dilarang menggunakan komputer untuk bertindak sebagai saksi palsu'. Pilih satu tindakan yang melanggar panduan etika BERBEZA.",
+        prompt: "Tiga tindakan berikut melanggar larangan menggunakan komputer untuk menjadi **saksi palsu**. Pilih SATU tindakan yang melanggar panduan **lain**.",
         options: [
-          {
-            id: "a",
-            text: "Menyebarkan berita palsu di media sosial untuk menjatuhkan maruah seseorang",
-          },
-          {
-            id: "b",
-            text: "Mengubah maklumat profil seseorang secara tidak benar sehingga merosakkan nama baiknya",
-          },
-          {
-            id: "c",
-            text: "Membuat kenyataan fitnah tentang rakan sekerja menerusi forum dalam talian",
-          },
-          {
-            id: "d",
-            text: "Menggunakan komputer di makmal pengguna lain tanpa meminta izin pemiliknya terlebih dahulu",
-          },
+          { id: "a", text: "Menghantar e-mel yang menuduh rakan mencuri, walaupun tuduhan itu tidak benar" },
+          { id: "b", text: "Menggunakan komputer orang lain tanpa meminta izin" },
+          { id: "c", text: "Mengubah maklumat profil seseorang supaya namanya buruk" },
+          { id: "d", text: "Menyebarkan berita palsu tentang seseorang di media sosial" },
         ],
-        answer: "d",
-        explanation:
-          "Menggunakan komputer orang lain tanpa izin melanggar panduan ke-7 (penggunaan sumber komputer tanpa kebenaran), bukannya panduan ke-5 (bertindak sebagai saksi palsu).",
+        answer: "b",
+        explanation: "Tiga tindakan pertama menyebarkan maklumat yang tidak benar. Menggunakan komputer orang lain tanpa izin pula ialah menggunakan sumber komputer tanpa kebenaran.",
       },
       {
         id: "f5-1.1.2-q05",
@@ -764,23 +716,18 @@ export const checkpoints: Checkpoint[] = [
           "Menyalin atau memasang perisian berlesen melebihi had bilangan perkakasan yang ditetapkan melanggar hak cipta serta panduan etika ke-6 (menyalin perisian tanpa kebenaran).",
       },
       {
-        id: "f5-1.1.2-q09",
+        id: "f5-1.1.2-q22",
         kind: "mcq",
         skill: "recall",
-        prompt:
-          "Tiga daripada agensi atau entiti berikut berperanan menangani isu keselamatan siber dan kawal selia multimedia di Malaysia. Pilih satu yang BUKAN agensi berkaitan.",
+        prompt: "Tiga daripada badan berikut menangani isu keselamatan siber di Malaysia. Pilih SATU yang **tidak**.",
         options: [
-          { id: "a", text: "Suruhanjaya Komunikasi dan Multimedia Malaysia (SKMM)" },
-          { id: "b", text: "CyberSecurity Malaysia (CSM)" },
+          { id: "a", text: "CyberSecurity Malaysia" },
+          { id: "b", text: "Suruhanjaya Komunikasi dan Multimedia Malaysia (SKMM)" },
           { id: "c", text: "Cyber999" },
-          {
-            id: "d",
-            text: "Department of Homeland Security (USA)",
-          },
+          { id: "d", text: "Lembaga Hasil Dalam Negeri (LHDN)" },
         ],
         answer: "d",
-        explanation:
-          "SKMM, CyberSecurity Malaysia dan pusat aduan Cyber999 beroperasi di Malaysia, manakala Department of Homeland Security ialah agensi keselamatan di Amerika Syarikat.",
+        explanation: "LHDN menguruskan cukai. SKMM, CyberSecurity Malaysia dan Cyber999 menangani isu multimedia dan keselamatan siber.",
       },
       {
         id: "f5-1.1.2-q10",
@@ -988,6 +935,24 @@ export const checkpoints: Checkpoint[] = [
         answer: ["a", "c", "e"],
         explanation: "Panduan ini meminta kita berbudi bahasa, menghormati ruang peribadi, masa dan sumber orang lain, serta bertimbang rasa dengan pengguna baharu.",
       },
+      {
+        id: "f5-1.1.2-q23",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap tindakan menggunakan komputer.",
+        buckets: [
+          { id: "b1", label: "Beretika" },
+          { id: "b2", label: "Tidak beretika" },
+        ],
+        cards: [
+          { id: "c1", text: "Meminta izin sebelum menggunakan komputer rakan", bucket: "b1" },
+          { id: "c2", text: "Menyatakan sumber gambar yang diambil dari Internet", bucket: "b1" },
+          { id: "c3", text: "Membaca mesej peribadi orang lain tanpa izin", bucket: "b2" },
+          { id: "c4", text: "Memasang perisian tanpa lesen", bucket: "b2" },
+          { id: "c5", text: "Menyebarkan berita palsu", bucket: "b2" },
+        ],
+        explanation: "Pengguna yang beretika menghormati privasi, hak milik dan kebenaran. Tindakan yang merugikan orang lain adalah tidak beretika.",
+      },
     ],
   },
 
@@ -1005,34 +970,22 @@ export const checkpoints: Checkpoint[] = [
     draw: 8,
     items: [
       {
-        id: "f5-1.1.3-q01",
-        kind: "match",
-        skill: "recall",
-        prompt:
-          "Padankan setiap langkah keselamatan data rangkaian dengan keterangannya yang tepat.",
-        pairs: [
-          {
-            id: "p1",
-            left: "Penyulitan e-mel (Encrypted email)",
-            right: "Menyulitkan kandungan maklumat sensitif yang dihantar menerusi mel elektronik",
-          },
-          {
-            id: "p2",
-            left: "Dua pengesahan (Double verification)",
-            right: "Menggabungkan kata laluan dengan lapisan kedua seperti nombor kunci keselamatan",
-          },
-          {
-            id: "p3",
-            left: "Kata laluan (Password)",
-            right: "Lapisan pengesahan utama menggunakan gabungan huruf, simbol dan nombor (8–12 aksara)",
-          },
-          {
-            id: "p4",
-            left: "Pengesahan biometrik",
-            right: "Menggunakan ciri fizikal unik pengguna seperti imbasan cap jari atau iris mata",
-          },
+        id: "f5-1.1.3-q17",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap keterangan mengikut langkah keselamatan data.",
+        buckets: [
+          { id: "b1", label: "Kata laluan" },
+          { id: "b2", label: "Dua pengesahan" },
+          { id: "b3", label: "Penyulitan e-mel" },
         ],
-        explanation: "Setiap langkah melindungi bahagian yang berbeza. Penyulitan melindungi kandungan mesej, manakala kata laluan, dua pengesahan dan biometrik memastikan hanya pengguna yang sah dapat masuk. Biometrik bergantung pada ciri badan, bukan pada apa yang diingati.",
+        cards: [
+          { id: "c1", text: "Gabungan 8 hingga 12 huruf, nombor dan simbol", bucket: "b1" },
+          { id: "c2", text: "Tidak menggunakan nama atau tarikh lahir", bucket: "b1" },
+          { id: "c3", text: "Nombor kunci keselamatan diminta selepas kata laluan", bucket: "b2" },
+          { id: "c4", text: "Kandungan e-mel ditukar supaya orang lain tidak dapat membacanya", bucket: "b3" },
+        ],
+        explanation: "Kata laluan ialah lapisan pertama. Dua pengesahan menambah satu lagi lapisan. Penyulitan melindungi kandungan mesej.",
       },
       {
         id: "f5-1.1.3-q02",
@@ -1095,34 +1048,19 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Hanya bergantung pada satu lapisan kata laluan merujuk kepada akaun terus dapat diceroboh sebaik sahaja kata laluan berjaya diteka penggodam; Melakukan transaksi perbankan menerusi Wi-Fi awam terbuka merujuk kepada data komunikasi rangkaian mudah dipintas oleh peranti khusus penggodam; Menghantar dokumen sulit melalui e-mel biasa tanpa penyulitan merujuk kepada kandungan mesej dapat dibaca terus dalam bentuk teks asal jika dipintas.",
       },
       {
-        id: "f5-1.1.3-q04",
-        kind: "match",
+        id: "f5-1.1.3-q18",
+        kind: "multi",
         skill: "apply",
-        prompt:
-          "Padankan situasi pengguna berikut dengan langkah keselamatan data yang paling sesuai diamalkan.",
-        pairs: [
-          {
-            id: "p1",
-            left: "Peguam perlu menghantar dokumen perjanjian peribadi pelanggan melalui e-mel",
-            right: "Menggunakan perkhidmatan penyulitan e-mel seperti iSafeguard atau safe-mail.net",
-          },
-          {
-            id: "p2",
-            left: "Pengguna mahu akaun e-perbankannya kekal selamat walaupun kata laluan bocor",
-            right: "Mengaktifkan dua pengesahan (double verification) dengan kod kunci keselamatan",
-          },
-          {
-            id: "p3",
-            left: "Murid baru mendaftar akaun portal pembelajaran dalam talian",
-            right: "Mencipta kata laluan 8 hingga 12 aksara yang menggabungkan huruf, nombor dan simbol",
-          },
-          {
-            id: "p4",
-            left: "Syarikat mahu mengesahkan kehadiran akses bilik pelayan tanpa kad fizikal",
-            right: "Memasang pengimbas biometrik cap jari atau pengecaman wajah",
-          },
+        prompt: "Farid mahu melindungi akaun e-melnya. Pilih SEMUA tindakan yang baik.",
+        options: [
+          { id: "a", text: "Menggunakan nama sendiri dan tahun lahir" },
+          { id: "b", text: "Menggunakan kata laluan sepanjang 8 hingga 12 aksara" },
+          { id: "c", text: "Mengaktifkan dua pengesahan" },
+          { id: "d", text: "Menggabungkan huruf, nombor dan simbol dalam kata laluan" },
+          { id: "e", text: "Menggunakan nombor kad pengenalan supaya mudah diingat" },
         ],
-        explanation: "Peguam perlu menghantar dokumen perjanjian peribadi pelanggan melalui e-mel merujuk kepada menggunakan perkhidmatan penyulitan e-mel seperti iSafeguard atau safe-mail.net; Pengguna mahu akaun e-perbankannya kekal selamat walaupun kata laluan bocor merujuk kepada mengaktifkan dua pengesahan (double verification) dengan kod kunci keselamatan; Murid baru mendaftar akaun portal pembelajaran dalam talian merujuk kepada mencipta kata laluan 8 hingga 12 aksara yang menggabungkan huruf, nombor dan simbol.",
+        answer: ["b", "c", "d"],
+        explanation: "Maklumat peribadi mudah diteka. Kata laluan yang bercampur dan dua pengesahan menjadikan akaun lebih sukar diceroboh.",
       },
       {
         id: "f5-1.1.3-q05",
@@ -1763,6 +1701,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Bandingkan kunci untuk menyulit dengan kunci untuk menyahsulit. Jika sama, penyulitan itu simetri. Jika berlainan (berpasangan), penyulitan itu tidak simetri.",
       },
+      {
+        id: "f5-1.1.4-q21",
+        kind: "bug",
+        skill: "debug",
+        prompt: "`KUIZ` disulitkan dengan Caesar Cipher, anjakan n = 3. Tekan langkah yang salah.",
+        lines: [
+          "K menjadi N",
+          "U menjadi X",
+          "I menjadi M",
+          "Z menjadi C",
+        ],
+        answer: 2,
+        explanation: "Tiga huruf selepas I ialah J, K, L, jadi I menjadi L. Z berpusing semula ke A, B, C. Teks sifer yang betul ialah `NXLC`.",
+      },
     ],
   },
 
@@ -2209,6 +2161,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "R&D memerlukan modal besar. Jika hasilnya mudah disalin atau dicuri, pelabur tidak yakin wang mereka akan kembali, lalu mereka tidak melabur.",
       },
+      {
+        id: "f5-1.1.5-q17",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap pihak dengan kesan penggodaman atau cetak rompak kepadanya.",
+        pairs: [
+          { id: "p1", left: "Kerajaan", right: "Kutipan cukai berkurang" },
+          { id: "p2", left: "Syarikat e-dagang yang digodam", right: "Kehilangan kepercayaan pelanggan" },
+          { id: "p3", left: "Pelabur", right: "Tidak yakin untuk melabur dalam negara itu" },
+          { id: "p4", left: "Pengeluar barangan asli", right: "Jualan barangan asli berkurang" },
+        ],
+        explanation: "Kegiatan ini tidak hanya merugikan satu syarikat. Negara, pelabur dan pelanggan turut terkesan.",
+      },
     ],
   },
 
@@ -2261,34 +2226,17 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Akta Jenayah Komputer & Akta Tandatangan Digital merujuk kepada 1997; Akta Komunikasi dan Multimedia merujuk kepada 1998; Akta Cakera Optik merujuk kepada 2000.",
       },
       {
-        id: "f5-1.1.6-q02",
+        id: "f5-1.1.6-q18",
         kind: "match",
         skill: "recall",
-        prompt:
-          "Padankan setiap negara berikut dengan penubuhan undang-undang siber atau agensi kawal selianya berdasarkan Jadual 1.1.2.",
+        prompt: "Padankan setiap negara dengan undang-undang siber atau badan penguat kuasanya.",
         pairs: [
-          {
-            id: "p1",
-            left: "Amerika Syarikat",
-            right: "Akta Jenayah Komputer 1986, Department of Justice",
-          },
-          {
-            id: "p2",
-            left: "China",
-            right: "Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB)",
-          },
-          {
-            id: "p3",
-            left: "Arab Saudi",
-            right: "Anti-Cyber Crime Law by Royal Decree No. M/17 (2007)",
-          },
-          {
-            id: "p4",
-            left: "Malaysia",
-            right: "Akta Jenayah Komputer 1997 (SKMM & CyberSecurity Malaysia)",
-          },
+          { id: "p1", left: "Amerika Syarikat", right: "Department of Justice" },
+          { id: "p2", left: "China", right: "Public Security Bureau (PSB)" },
+          { id: "p3", left: "Arab Saudi", right: "Anti-Cyber Crime Law by Royal Decree No. M/17" },
+          { id: "p4", left: "Malaysia", right: "Akta Jenayah Komputer 1997" },
         ],
-        explanation: "Amerika Syarikat: Akta Jenayah Komputer 1986 di bawah Department of Justice. China: Cybersecurity Law yang dikuatkuasakan oleh Public Security Bureau (PSB). Arab Saudi: Anti-Cyber Crime Law melalui Royal Decree No. M/17 (2007). Malaysia: Akta Jenayah Komputer 1997, dikawal selia oleh SKMM dan CyberSecurity Malaysia. Nota: Jadual 1.1.2 buku teks mengaitkan undang-undang China dengan tahun 1997, tetapi Cybersecurity Law China sebenarnya diluluskan pada 2016 dan berkuat kuasa pada 2017.",
+        explanation: "Setiap negara mempunyai undang-undang siber dan badan penguat kuasa sendiri. Di Malaysia, Akta Jenayah Komputer 1997 digunakan.",
       },
       {
         id: "f5-1.1.6-q03",
@@ -2624,6 +2572,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Kes jenayah siber semakin kompleks. Dengan menganalisis undang-undang negara yang lebih maju, negara membangun dapat memperbaik cara pendakwaannya.",
       },
+      {
+        id: "f5-1.1.6-q19",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA perbuatan yang menjadi kesalahan di bawah **Akta Jenayah Komputer 1997** di Malaysia.",
+        options: [
+          { id: "a", text: "Mengubah data dalam komputer sendiri" },
+          { id: "b", text: "Membuat salinan sandaran fail sendiri" },
+          { id: "c", text: "Mencapai data dalam komputer orang lain tanpa kebenaran" },
+          { id: "d", text: "Mengubah data dalam komputer orang lain tanpa kebenaran" },
+        ],
+        answer: ["c", "d"],
+        explanation: "Akta ini melarang capaian tidak sah dan pengubahsuaian program atau data tanpa kebenaran. Menggunakan data sendiri bukan kesalahan.",
+      },
     ],
   },
 
@@ -2761,50 +2723,39 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Menjalankan penilaian risiko, audit keselamatan dan membangunkan dasar menangani pencerobohan data merujuk kepada juruanalisis keselamatan maklumat; Menyelenggara sistem maklumat perniagaan serta mencadangkan perkakasan bagi mencapai objektif syarikat merujuk kepada pentadbir sistem komputer / juruanalisis sokongan komputer; Merancang, mereka bentuk, menulis kod dan mengemas kini perisian sistem merujuk kepada pembangun perisian / pengatur cara komputer.",
       },
       {
-        id: "f5-1.1.7-q05",
-        kind: "match",
-        skill: "recall",
-        prompt:
-          "Padankan portal atau agensi berikut dengan bidang rujukan kerjaya pengkomputeran dalam Jadual 1.1.4.",
-        pairs: [
-          {
-            id: "p1",
-            left: "MOSTI (CyberSecurity Malaysia) & SKMM",
-            right: "Bidang keselamatan data",
-          },
-          {
-            id: "p2",
-            left: "MDeC (Multimedia Development Corporation)",
-            right: "Bidang kreatif multimedia",
-          },
-          {
-            id: "p3",
-            left: "Jabatan Forensik Digital",
-            right: "Penyiasatan bukti digital berkaitan jenayah komputer",
-          },
-          {
-            id: "p4",
-            left: "PIKOM",
-            right: "Kaji selidik industri dan pekerjaan IT di Malaysia",
-          },
+        id: "f5-1.1.7-q17",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Asingkan setiap kerja mengikut bidang kerjaya yang sesuai.",
+        buckets: [
+          { id: "b1", label: "Keselamatan data" },
+          { id: "b2", label: "Data raya dan analitik" },
+          { id: "b3", label: "Kandungan mudah alih" },
         ],
-        explanation: "MOSTI (CyberSecurity Malaysia) & SKMM merujuk kepada bidang keselamatan data; MDeC (Multimedia Development Corporation) merujuk kepada bidang kreatif multimedia; Jabatan Forensik Digital merujuk kepada penyiasatan bukti digital berkaitan jenayah komputer.",
+        cards: [
+          { id: "c1", text: "Mengurus firewall dan anti-malware syarikat", bucket: "b1" },
+          { id: "c2", text: "Menyulitkan maklumat sulit pelanggan", bucket: "b1" },
+          { id: "c3", text: "Menganalisis jualan setahun untuk membantu pengurus membuat keputusan", bucket: "b2" },
+          { id: "c4", text: "Menukar data mentah yang banyak kepada laporan", bucket: "b2" },
+          { id: "c5", text: "Membina aplikasi untuk telefon pintar", bucket: "b3" },
+        ],
+        explanation: "Keselamatan data melindungi maklumat, analitik mencari makna daripada data, dan kandungan mudah alih menghasilkan aplikasi bagi peranti seperti telefon.",
       },
       {
-        id: "f5-1.1.7-q06",
-        kind: "mcq",
+        id: "f5-1.1.7-q18",
+        kind: "multi",
         skill: "recall",
-        prompt:
-          "Pengkomputeran dibahagikan kepada empat bidang kerjaya utama dalam Rajah 1.1.8. Antara berikut, yang manakah BUKAN salah satu daripada empat bidang utama tersebut?",
+        prompt: "Pilih EMPAT bidang utama dalam pengkomputeran.",
         options: [
-          { id: "a", text: "Sistem rangkaian dan keselamatan rangkaian" },
+          { id: "a", text: "Pembuatan kabel dan perumah komputer" },
           { id: "b", text: "Sokongan maklumat dan perkhidmatan" },
-          { id: "c", text: "Pengaturcaraan dan pembangunan perisian" },
-          { id: "d", text: "Perkilangan semikonduktor mekanikal berat" },
+          { id: "c", text: "Penjualan dan pemasaran komputer" },
+          { id: "d", text: "Web dan komunikasi digital" },
+          { id: "e", text: "Sistem rangkaian dan keselamatan rangkaian" },
+          { id: "f", text: "Pengaturcaraan dan pembangunan perisian" },
         ],
-        answer: "d",
-        explanation:
-          "Empat bidang utama dalam pengkomputeran ialah (1) Sistem rangkaian dan keselamatan rangkaian, (2) Sokongan maklumat dan perkhidmatan, (3) Pengaturcaraan dan pembangunan perisian, serta (4) Web dan komunikasi digital.",
+        answer: ["b", "d", "e", "f"],
+        explanation: "Empat bidang utama ialah rangkaian, sokongan maklumat, pengaturcaraan, serta web dan komunikasi digital. Menjual atau membuat barang komputer bukan bidang pengkomputeran.",
       },
       {
         id: "f5-1.1.7-q07",
@@ -3808,6 +3759,18 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "RAM bersifat meruap, jadi karangan yang belum disimpan hilang apabila kuasa terputus. Set arahan dalam ROM kekal selama-lamanya.",
       },
+      {
+        id: "f5-1.2.1-q17",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap fasa kitaran Capai-Nyahkod-Laksana dengan perkara yang berlaku.",
+        pairs: [
+          { id: "p1", left: "Capai", right: "Arahan diambil dari ingatan utama" },
+          { id: "p2", left: "Nyahkod", right: "Unit kawalan menterjemahkan arahan" },
+          { id: "p3", left: "Laksana", right: "CPU melakukan operasi yang diarahkan" },
+        ],
+        explanation: "Ketiga-tiga fasa diulang bagi setiap arahan sehingga atur cara tamat.",
+      },
     ],
   },
 
@@ -3950,34 +3913,17 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Hertz (Hz) ialah bilangan kitaran sesaat. Mega bermaksud juta dan giga bermaksud bilion, jadi 160 MHz = 160 × 1,000,000 dan 1.3 GHz = 1.3 × 1,000,000,000.",
       },
       {
-        id: "f5-1.2.2-q05",
-        kind: "match",
+        id: "f5-1.2.2-q17",
+        kind: "order",
         skill: "trace",
-        prompt:
-          "Padankan aliran pergerakan maklumat antara daftar-daftar CPU semasa komunikasi memori berlaku.",
-        pairs: [
-          {
-            id: "p1",
-            left: "Alamat arahan daripada PC",
-            right: "Disalin ke dalam daftar MAR sebelum nilai PC bertambah satu",
-          },
-          {
-            id: "p2",
-            left: "Kandungan arahan di dalam MDR",
-            right: "Dihantar ke daftar IR untuk dinyahkod oleh Unit Kawalan",
-          },
-          {
-            id: "p3",
-            left: "Kandungan data di dalam MDR",
-            right: "Dihantar ke daftar ACC untuk diproses oleh ALU",
-          },
-          {
-            id: "p4",
-            left: "Denyutan isyarat daripada Sistem Jam",
-            right: "Menjadi input utama kepada Unit Kawalan bagi menyelaraskan pemasaan",
-          },
+        prompt: "Susun aliran apabila CPU mengambil satu arahan daripada ingatan utama.",
+        steps: [
+          { id: "s1", text: "Alamat arahan disalin dari PC ke MAR" },
+          { id: "s2", text: "Arahan dibaca dari ingatan utama ke MDR" },
+          { id: "s3", text: "Arahan dihantar dari MDR ke IR" },
+          { id: "s4", text: "Unit Kawalan menyahkod arahan dalam IR" },
         ],
-        explanation: "Alamat arahan daripada PC merujuk kepada disalin ke dalam daftar MAR sebelum nilai PC bertambah satu; Kandungan arahan di dalam MDR merujuk kepada dihantar ke daftar IR untuk dinyahkod oleh Unit Kawalan; Kandungan data di dalam MDR merujuk kepada dihantar ke daftar ACC untuk diproses oleh ALU.",
+        explanation: "MAR menyimpan alamat, MDR menyimpan kandungan yang dibaca, dan IR menyimpan arahan yang akan dinyahkod oleh Unit Kawalan.",
       },
       {
         id: "f5-1.2.2-q06",
@@ -4525,33 +4471,18 @@ export const checkpoints: Checkpoint[] = [
           "Ingatan para (cache) ialah memori kecil berkelajuan tinggi dalam CPU yang menyimpan sementara arahan dan data yang kerap digunakan semula oleh CPU.",
       },
       {
-        id: "f5-1.2.3-q10",
+        id: "f5-1.2.3-q17",
         kind: "mcq",
         skill: "recall",
-        prompt:
-          "Dalam jenis komputer atau pemproses manakah teknik talian paip (pipelining) digunakan pada masa ini?",
+        prompt: "Di manakah teknik talian paip (pipelining) digunakan?",
         options: [
-          {
-            id: "a",
-            text: "Digunakan dalam pemproses masa kini seperti Intel Core, dalam mikrokomputer dan superkomputer",
-          },
-          {
-            id: "b",
-            text: "Hanya digunakan dalam mesin kira mekanikal tahun 1940-an",
-          },
-          {
-            id: "c",
-            text: "Hanya digunakan pada cakera keras 5 MB tahun 1956",
-          },
-          {
-            id: "d",
-            text: "Tidak digunakan lagi kerana teknik ini lebih perlahan daripada pemproses linear yang memproses satu arahan",
-            misconception: "mc-f5-1a-linear-vs-pipelining",
-          },
+          { id: "a", text: "Dalam pemproses semasa, untuk memproses arahan secara bertindih" },
+          { id: "b", text: "Dalam cakera keras, untuk menyalin fail dengan lebih cepat" },
+          { id: "c", text: "Dalam ingatan utama, untuk menambah ruang simpanan" },
+          { id: "d", text: "Dalam pemproses linear, untuk memproses arahan satu demi satu", misconception: "mc-f5-1a-linear-vs-pipelining" },
         ],
         answer: "a",
-        explanation:
-          "Buku teks menyatakan teknik talian paip digunakan secara meluas dalam pemproses semasa seperti Intel Core, baik dalam mikrokomputer mahupun superkomputer.",
+        explanation: "Talian paip membahagikan pemprosesan kepada beberapa fasa supaya arahan dapat bertindih. Pemproses linear pula menyelesaikan satu arahan sebelum memulakan arahan seterusnya.",
       },
       {
         id: "f5-1.2.3-q11",
@@ -4650,6 +4581,15 @@ export const checkpoints: Checkpoint[] = [
           { id: "c5", text: "Setiap arahan melangkau fasa nyahkod untuk menjimatkan masa", bucket: "b2" },
         ],
         explanation: "Talian paip menjimatkan masa kerana fasa dilaksanakan serentak, bukan kerana ada fasa yang dibuang. Setiap arahan masih melalui capai, nyahkod dan laksana.",
+      },
+      {
+        id: "f5-1.2.3-q18",
+        kind: "input",
+        skill: "apply",
+        prompt: "Setiap arahan melalui 3 fasa (IF, ID, EX) dan setiap fasa mengambil 1 milisaat. Dengan teknik **talian paip**, berapakah milisaat diperlukan untuk menyelesaikan **4 arahan**?",
+        inputMode: "numeric",
+        accept: ["6"],
+        explanation: "Arahan pertama siap dalam 3 milisaat. Setiap arahan seterusnya siap 1 milisaat kemudian: 3 + 1 + 1 + 1 = 6. Pemproses linear memerlukan 4 × 3 = 12 milisaat.",
       },
     ],
   },
@@ -5102,6 +5042,18 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Pentafsir menterjemah satu baris dalam satu masa. Pengkompil menukar kesemua 10 baris dahulu sebelum atur cara dilaksanakan.",
       },
+      {
+        id: "f5-1.2.4-q17",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap penterjemah dengan cara kerjanya.",
+        pairs: [
+          { id: "p1", left: "Penghimpun (Assembler)", right: "Menterjemahkan bahasa himpunan kepada bahasa mesin" },
+          { id: "p2", left: "Pengkompil (Compiler)", right: "Menterjemahkan seluruh kod aras tinggi sebelum dilaksanakan" },
+          { id: "p3", left: "Pentafsir (Interpreter)", right: "Menterjemahkan dan melaksanakan kod baris demi baris" },
+        ],
+        explanation: "Komputer hanya memahami bahasa mesin, jadi kod perlu diterjemahkan. Pengkompil bekerja pada seluruh kod, pentafsir pada satu baris setiap kali.",
+      },
     ],
   },
 
@@ -5296,33 +5248,18 @@ export const checkpoints: Checkpoint[] = [
           "Pemboleh ubah m bernilai 10 dan c bernilai 3. Operasi y = m * c dilaksanakan oleh ALU sebagai 10 × 3 = 30, lalu dipaparkan pada skrin.",
       },
       {
-        id: "f5-1.2.5-q07",
+        id: "f5-1.2.5-q17",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Dalam pelaksanaan atur cara C menggunakan perisian seperti DEV C++, Microsoft Visual C atau Turbo C, ke manakah kod bahasa mesin dihantar sebaik sahaja selesai dikompil?",
+        prompt: "Atur cara C telah dikompil kepada bahasa mesin. Ke manakah kod itu dihantar sebelum diproses oleh CPU?",
         options: [
-          {
-            id: "a",
-            text: "Dihantar terus ke monitor tanpa melalui ingatan atau pemproses",
-          },
-          {
-            id: "b",
-            text: "Dihantar ke ingatan utama (RAM) untuk disimpan sementara sedang menunggu diproses oleh CPU",
-          },
-          {
-            id: "c",
-            text: "Dihantar ke papan kekunci untuk dinyahsulit menggunakan Caesar Cipher",
-          },
-          {
-            id: "d",
-            text: "Disimpan secara kekal di dalam ROM menggantikan BIOS komputer",
-            misconception: "mc-f5-1a-cache-memory",
-          },
+          { id: "a", text: "Unit Aritmetik dan Logik (ALU)" },
+          { id: "b", text: "Ingatan utama (RAM)" },
+          { id: "c", text: "Pengkompil semula" },
+          { id: "d", text: "Peranti output" },
         ],
         answer: "b",
-        explanation:
-          "Pengkompil menukarkan bahasa aras tinggi kepada bahasa mesin, lalu menghantarnya ke ingatan utama (RAM) untuk disimpan sementara sebelum dicapai oleh CPU.",
+        explanation: "Kod bahasa mesin disimpan sementara dalam ingatan utama. CPU kemudian mengambil arahan itu satu demi satu dari situ.",
       },
       {
         id: "f5-1.2.5-q08",
@@ -5493,6 +5430,18 @@ export const checkpoints: Checkpoint[] = [
           { id: "s6", text: "Nilai luas muncul pada skrin" },
         ],
         explanation: "Ikut perjalanannya: input, terjemah, simpan dalam ingatan, bawa ke pemproses, proses, dan akhirnya output.",
+      },
+      {
+        id: "f5-1.2.5-q18",
+        kind: "match",
+        skill: "understand",
+        prompt: "Atur cara bahasa himpunan mengira `jumlah = a + b`. Padankan setiap arahan dengan tindakannya.",
+        pairs: [
+          { id: "p1", left: "`LOAD a`", right: "Menyalin nilai `a` dari ingatan ke ACC" },
+          { id: "p2", left: "`ADD b`", right: "Menambah nilai `b` kepada nilai dalam ACC" },
+          { id: "p3", left: "`STORE jumlah`", right: "Menyimpan nilai ACC ke dalam `jumlah` di ingatan" },
+        ],
+        explanation: "ACC ialah daftar dalam CPU. Data dibawa masuk dengan `LOAD`, dikira, kemudian disimpan semula ke ingatan dengan `STORE`.",
       },
     ],
   },

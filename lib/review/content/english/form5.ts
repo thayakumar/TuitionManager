@@ -93,11 +93,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Copyright Act", b: "Telemedicine Act", c: "Digital Signature Act", d: "Computer Crimes Act" },
     explanation: "Unauthorised access to a computer, or changing its programs or data, is an offence under the Computer Crimes Act.",
   },
-  "f5-1.1.1-q01": {
-    prompt: "Sort each of the following technological developments into the correct category of positive computing innovation.",
-    buckets: { rangkaian: "Network Technology", storan: "Storage Technology", os: "Operating System" },
-    cards: { c1: "The shift from stand-alone computers to LAN, WAN and the Internet", c2: "The change from IPv4 addresses to IPv6 to support IoT devices", c3: "The evolution from IBM's 5 MB hard disk (1956) to the existence of cloud storage", c4: "Storing data using optical discs and pen drives", c5: "The Android, iOS and BlackBerry platforms on mobile devices", c6: "The network operating system (NOS) installed on a server computer" },
-    explanation: "Look at what changed. Networking is how computers connect and are addressed, storage is where data is kept, and an operating system is the software that controls a device.",
+  "f5-1.1.1-q18": {
+    prompt: "Match each area of innovation with its example.",
+    pairs: { p1: { left: "Network technology", right: "Separate computers are connected into LANs, WANs and the Internet" }, p2: { left: "Storage technology", right: "The 5 MB hard disk developed until cloud storage appeared" }, p3: { left: "Operating system", right: "Android and iOS on mobile devices" } },
+    explanation: "Network innovation connects computers, storage innovation keeps data in better ways, and operating systems control how a computer works.",
   },
   "f5-1.1.1-q02": {
     prompt: "Classify the following examples of cyber threats according to the two perspectives on cybercrime outlined in the textbook.",
@@ -200,10 +199,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Computer Ethics Institute", d: "Malaysian Communications and Multimedia Commission (SKMM)" },
     explanation: "The ten ethical guidelines for computer users in Table 1.1.1 were proposed by the Computer Ethics Institute.",
   },
-  "f5-1.1.2-q04": {
-    prompt: "Three of the following actions break the guideline 'Do not use a computer to bear false witness'. Choose the one action that breaks a DIFFERENT ethical guideline.",
-    options: { a: "Spreading false news on social media to damage someone's dignity", b: "Falsely changing someone's profile information so that it harms their good name", c: "Making defamatory statements about a co-worker through an online forum", d: "Using a computer in another user's lab without first asking the owner's permission" },
-    explanation: "Using someone else's computer without permission breaks guideline 7 (using computer resources without permission), not guideline 5 (bearing false witness).",
+  "f5-1.1.2-q21": {
+    prompt: "Three of these actions break the rule against using a computer to bear **false witness**. Choose the ONE action that breaks a **different** rule.",
+    options: { a: "Sending an email that accuses a friend of stealing, although it is not true", b: "Using another person's computer without asking permission", c: "Changing someone's profile information to spoil their name", d: "Spreading false news about someone on social media" },
+    explanation: "Three of the actions spread untrue information. Using another person's computer without permission is using computer resources without authorisation.",
   },
   "f5-1.1.2-q05": {
     prompt: "A software developer produces a video game for children without filtering out extreme violence that has a negative effect on their emotions. Which ethical guideline has been ignored?",
@@ -225,10 +224,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Ethical because the company has paid for at least 5 original licences", b: "Unethical and in breach of the copyright terms because the number of devices exceeds the number of licences allowed", c: "Ethical as long as the computers are in the same office building", d: "Only considered wrong if the company resells the software to the public" },
     explanation: "Copying or installing licensed software beyond the set limit on the number of devices breaks copyright and ethical guideline 6 (copying software without permission).",
   },
-  "f5-1.1.2-q09": {
-    prompt: "Three of the following agencies or entities have a role in handling cybersecurity issues and multimedia regulation in Malaysia. Choose the one that is NOT a relevant agency.",
-    options: { a: "Malaysian Communications and Multimedia Commission (SKMM)" },
-    explanation: "SKMM, CyberSecurity Malaysia and the Cyber999 complaints centre operate in Malaysia, while the Department of Homeland Security is a security agency in the United States.",
+  "f5-1.1.2-q22": {
+    prompt: "Three of these bodies handle cyber security matters in Malaysia. Choose the ONE that does **not**.",
+    options: { b: "Malaysian Communications and Multimedia Commission (SKMM)", d: "Inland Revenue Board of Malaysia (LHDN)" },
+    explanation: "LHDN manages taxes. SKMM, CyberSecurity Malaysia and Cyber999 handle multimedia and cyber security matters.",
   },
   "f5-1.1.2-q10": {
     prompt: "Choose ALL the components that are among the seven important components of ethics in computing.",
@@ -285,10 +284,17 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Patiently helping your grandfather, who is just learning to send e-mail", b: "Using rude language after losing an online game", c: "Replying politely to a comment by someone who disagrees with you", d: "Entering other people's private chat group without being invited", e: "Not sending big files again and again, so that other people's time and resources are not wasted" },
     explanation: "This guideline asks us to be polite, to respect other people's personal space, time and resources, and to be considerate to new users.",
   },
-  "f5-1.1.3-q01": {
-    prompt: "Match each network data security measure with its correct description.",
-    pairs: { p1: { left: "Encrypted email", right: "Encrypts the content of sensitive information sent through electronic mail" }, p2: { left: "Double verification", right: "Combines a password with a second layer such as a security key number" }, p3: { left: "Password", right: "The main verification layer, using a combination of letters, symbols and numbers (8–12 characters)" }, p4: { left: "Biometric verification", right: "Uses a user's unique physical features, such as a fingerprint or iris scan" } },
-    explanation: "Each measure protects a different part. Encryption protects the content of a message, while a password, double verification and biometrics make sure only the right user gets in. Biometrics relies on a feature of the body, not on something remembered.",
+  "f5-1.1.2-q23": {
+    prompt: "Sort each action of using a computer.",
+    buckets: { b1: "Ethical", b2: "Unethical" },
+    cards: { c1: "Asking permission before using a friend's computer", c2: "Stating the source of a picture taken from the Internet", c3: "Reading another person's private messages without permission", c4: "Installing software without a licence", c5: "Spreading false news" },
+    explanation: "An ethical user respects privacy, ownership and the truth. Actions that harm others are unethical.",
+  },
+  "f5-1.1.3-q17": {
+    prompt: "Sort each description by its data security measure.",
+    buckets: { b1: "Password", b2: "Double verification", b3: "Email encryption" },
+    cards: { c1: "A mix of 8 to 12 letters, numbers and symbols", c2: "Does not use a name or date of birth", c3: "A security key number is asked for after the password", c4: "The email content is changed so that others cannot read it" },
+    explanation: "A password is the first layer. Double verification adds another layer. Encryption protects the content of a message.",
   },
   "f5-1.1.3-q02": {
     prompt: "Match the following examples of applications or elements with the correct category of security measure.",
@@ -300,10 +306,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Relying on only one password layer", right: "The account can be broken into straight away once a hacker successfully guesses the password" }, p2: { left: "Carrying out banking transactions over open public Wi-Fi", right: "Network communication data is easily intercepted by a hacker's special device" }, p3: { left: "Sending confidential documents through ordinary e-mail without encryption", right: "The message content can be read directly as the original text if it is intercepted" }, p4: { left: "Using your own name as a password", right: "The probability of an intruder guessing the password becomes very high" } },
     explanation: "Relying on only one password layer refers to the account being broken into straight away once a hacker successfully guesses the password; Carrying out banking transactions over open public Wi-Fi refers to network communication data being easily intercepted by a hacker's special device; Sending confidential documents through ordinary e-mail without encryption refers to the message content being readable directly as the original text if it is intercepted.",
   },
-  "f5-1.1.3-q04": {
-    prompt: "Match the following user situations with the most suitable data security measure to practise.",
-    pairs: { p1: { left: "A lawyer needs to send a client's private agreement document by e-mail", right: "Use an e-mail encryption service such as iSafeguard or safe-mail.net" }, p2: { left: "A user wants their e-banking account to stay safe even if the password is leaked", right: "Enable double verification with a security key code" }, p3: { left: "A new student registers for an online learning portal account", right: "Create a password of 8 to 12 characters that combines letters, numbers and symbols" }, p4: { left: "A company wants to verify access to the server room without a physical card", right: "Install a fingerprint biometric scanner or facial recognition" } },
-    explanation: "A lawyer needs to send a client's private agreement document by e-mail refers to using an e-mail encryption service such as iSafeguard or safe-mail.net; A user wants their e-banking account to stay safe even if the password is leaked refers to enabling double verification with a security key code; A new student registers for an online learning portal account refers to creating a password of 8 to 12 characters that combines letters, numbers and symbols.",
+  "f5-1.1.3-q18": {
+    prompt: "Farid wants to protect an email account. Choose ALL the good actions.",
+    options: { a: "Use one's own name and year of birth", b: "Use a password of 8 to 12 characters", c: "Turn on double verification", d: "Mix letters, numbers and symbols in the password", e: "Use the identity card number so it is easy to remember" },
+    explanation: "Personal information is easy to guess. A mixed password and double verification make the account harder to break into.",
   },
   "f5-1.1.3-q05": {
     prompt: "Match the following security services or terms with their role in a computer network.",
@@ -457,6 +463,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Symmetric, because each person uses one key", b: "Symmetric, because the original message comes back", c: "Asymmetric, because it uses a pair of keys", d: "Asymmetric, because the message cannot be opened" },
     explanation: "Compare the key that encrypts with the key that decrypts. If they are the same, it is symmetric. If they differ (a pair), it is asymmetric.",
   },
+  "f5-1.1.4-q21": {
+    prompt: "`KUIZ` is encrypted with the Caesar Cipher, shift n = 3. Tap the wrong step.",
+    lines: { "0": "K becomes N", "1": "U becomes X", "2": "I becomes M", "3": "Z becomes C" },
+    explanation: "The three letters after I are J, K, L, so I becomes L. Z goes around to A, B, C. The correct ciphertext is `NXLC`.",
+  },
   "f5-1.1.5-q01": {
     prompt: "Sort the following statements into characteristics of Piracy or Hacking activities.",
     buckets: { "cetak-rompak": "Piracy (Copyright Infringement)", penggodaman: "Hacking" },
@@ -544,15 +555,20 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Do not invest, because the cost is high but the return is doubtful", b: "Invest, because piracy will advertise its product to many people for free", c: "Do not invest, because R&D is not needed to make quality products", d: "Invest, because stolen intellectual property can be claimed back through tax" },
     explanation: "R&D needs a lot of money. If the results are easy to copy or steal, investors are not sure of getting their money back, so they stay away.",
   },
+  "f5-1.1.5-q17": {
+    prompt: "Match each party with the effect of hacking or piracy on it.",
+    pairs: { p1: { left: "The government", right: "Collects less tax" }, p2: { left: "An e-commerce company that is hacked", right: "Loses its customers' trust" }, p3: { left: "Investors", right: "Are not confident to invest in the country" }, p4: { left: "Makers of original goods", right: "Sell fewer original goods" } },
+    explanation: "These activities do not harm just one company. The country, investors and customers are also affected.",
+  },
   "f5-1.1.6-q01": {
     prompt: "Match each cyber law act in Malaysia with the year it was drafted or amended according to Figure 1.1.7.",
     pairs: { p1: { left: "Computer Crimes Act & Digital Signature Act" }, p2: { left: "Communications and Multimedia Act" }, p3: { left: "Optical Discs Act" }, p4: { left: "Electronic Commerce Act" }, p5: { left: "Personal Data Protection Act" } },
     explanation: "Computer Crimes Act & Digital Signature Act refers to 1997; Communications and Multimedia Act refers to 1998; Optical Discs Act refers to 2000.",
   },
-  "f5-1.1.6-q02": {
-    prompt: "Match each of the following countries with its establishment of cyber law or its regulatory agency based on Table 1.1.2.",
-    pairs: { p1: { left: "United States", right: "Computer Crimes Act 1986, Department of Justice" }, p2: { right: "Cybersecurity Law enforced by the Public Security Bureau (PSB)" }, p3: { left: "Saudi Arabia" }, p4: { right: "Computer Crimes Act 1997 (SKMM & CyberSecurity Malaysia)" } },
-    explanation: "United States: Computer Crimes Act 1986 under the Department of Justice. China: Cybersecurity Law enforced by the Public Security Bureau (PSB). Saudi Arabia: Anti-Cyber Crime Law by Royal Decree No. M/17 (2007). Malaysia: Computer Crimes Act 1997, regulated by SKMM and CyberSecurity Malaysia. Note: Table 1.1.2 in the textbook links China's law to the year 1997, but China's Cybersecurity Law was actually passed in 2016 and came into force in 2017.",
+  "f5-1.1.6-q18": {
+    prompt: "Match each country with its cyber law or enforcement body.",
+    pairs: { p1: { left: "United States" }, p3: { left: "Saudi Arabia" }, p4: { right: "Computer Crimes Act 1997" } },
+    explanation: "Each country has its own cyber laws and enforcement bodies. Malaysia uses the Computer Crimes Act 1997.",
   },
   "f5-1.1.6-q03": {
     prompt: "Match the following countries or initiatives with their control policy on the use of the Internet and social media.",
@@ -629,6 +645,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Developing countries are not allowed to make cyber laws of their own", b: "The laws of the three countries apply automatically to all Malaysians", c: "Those advanced countries have more experience in prosecuting complex cyber crime cases", d: "Cyber crime happens only in advanced countries and not yet in Malaysia" },
     explanation: "Cyber crime cases are getting more complex. By studying the laws of more advanced countries, a developing country can improve the way it prosecutes.",
   },
+  "f5-1.1.6-q19": {
+    prompt: "Choose ALL the acts that are offences under Malaysia's **Computer Crimes Act 1997**.",
+    options: { a: "Changing data in one's own computer", b: "Making a backup copy of one's own files", c: "Accessing data in another person's computer without permission", d: "Changing data in another person's computer without permission" },
+    explanation: "The act forbids unauthorised access and changing programs or data without permission. Using one's own data is not an offence.",
+  },
   "f5-1.1.7-q01": {
     prompt: "Match each of the four main fields of computing with its example careers according to Table 1.1.3.",
     pairs: { p1: { left: "Network systems and network security", right: "Information security analyst" }, p2: { left: "Information support and services", right: "Database administrator and big data analyst" }, p3: { left: "Programming and software development", right: "Computer systems engineer, software developer and computer programmer" }, p4: { left: "Web and digital communication", right: "Website developer, digital media specialist and multimedia graphic designer" } },
@@ -649,15 +670,16 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Carries out risk assessments and security audits and develops policies for dealing with data breaches", right: "Information security analyst" }, p2: { left: "Maintains business information systems and suggests hardware to achieve the company's objectives", right: "Computer systems administrator / computer support analyst" }, p3: { left: "Plans, designs, writes code for and updates system software", right: "Software developer / computer programmer" }, p4: { left: "Produces interactive media, web-based applications and digital graphics", right: "Multimedia software developer / website developer" } },
     explanation: "Carries out risk assessments and security audits and develops policies for dealing with data breaches refers to information security analyst; Maintains business information systems and suggests hardware to achieve the company's objectives refers to computer systems administrator / computer support analyst; Plans, designs, writes code for and updates system software refers to software developer / computer programmer.",
   },
-  "f5-1.1.7-q05": {
-    prompt: "Match the following portals or agencies with the computing career reference field in Table 1.1.4.",
-    pairs: { p1: { right: "The field of data security" }, p2: { right: "The creative multimedia field" }, p3: { left: "Digital Forensics Department", right: "Investigation of digital evidence related to computer crime" }, p4: { right: "Surveys of the IT industry and IT jobs in Malaysia" } },
-    explanation: "MOSTI (CyberSecurity Malaysia) & SKMM refers to the field of data security; MDeC (Multimedia Development Corporation) refers to the creative multimedia field; Digital Forensics Department refers to the investigation of digital evidence related to computer crime.",
+  "f5-1.1.7-q17": {
+    prompt: "Sort each job by the suitable career field.",
+    buckets: { b1: "Data security", b2: "Big data and analytics", b3: "Mobile content" },
+    cards: { c1: "Manages a company's firewall and anti-malware", c2: "Encrypts customers' confidential information", c3: "Analyses a year of sales to help a manager decide", c4: "Turns large amounts of raw data into reports", c5: "Builds apps for smartphones" },
+    explanation: "Data security protects information, analytics finds meaning in data, and mobile content produces apps for devices such as phones.",
   },
-  "f5-1.1.7-q06": {
-    prompt: "Computing is divided into four main career fields in Figure 1.1.8. Which of the following is NOT one of these four main fields?",
-    options: { a: "Network systems and network security", b: "Information support and services", c: "Programming and software development", d: "Heavy mechanical semiconductor manufacturing" },
-    explanation: "The four main fields in computing are (1) Network systems and network security, (2) Information support and services, (3) Programming and software development, and (4) Web and digital communication.",
+  "f5-1.1.7-q18": {
+    prompt: "Choose the FOUR main fields in computing.",
+    options: { a: "Making computer cables and casings", b: "Information support and services", c: "Computer sales and marketing", d: "Web and digital communication", e: "Network systems and network security", f: "Programming and software development" },
+    explanation: "The four main fields are networking, information support, programming, and web and digital communication. Selling or making computer goods is not a computing field.",
   },
   "f5-1.1.7-q07": {
     prompt: "Why has the demand for careers as data security analysts, network security administrators and system security administrators increased sharply?",
@@ -881,6 +903,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The contents of RAM are lost, the instruction set in ROM stays", b: "The contents of RAM stay, the instruction set in ROM is lost", c: "Both the contents of RAM and the instruction set in ROM are lost", d: "Both the contents of RAM and the instruction set in ROM stay" },
     explanation: "RAM is volatile, so the unsaved essay is lost when the power goes. The instruction set in ROM stays for ever.",
   },
+  "f5-1.2.1-q17": {
+    prompt: "Match each phase of the Fetch-Decode-Execute cycle with what happens.",
+    pairs: { p1: { left: "Fetch", right: "The instruction is taken from main memory" }, p2: { left: "Decode", right: "The control unit translates the instruction" }, p3: { left: "Execute", right: "The CPU carries out the operation" } },
+    explanation: "The three phases repeat for every instruction until the program ends.",
+  },
   "f5-1.2.2-q01": {
     prompt: "Match each special register in the processor (CPU) with its function in the machine cycle.",
     pairs: { p1: { left: "PC (Program Counter)", right: "Holds the address of the next instruction to be fetched from main memory" }, p2: { left: "MAR (Memory Address Register)", right: "Holds the address of the location of information in main memory, copied from the PC" }, p3: { left: "MDR (Memory Data Register)", right: "Holds data and instructions that are read from memory or are about to be written to memory" }, p4: { left: "IR (Instruction Register)", right: "Contains the current instruction that will be decoded by the Control Unit" }, p5: { left: "ACC (Accumulator)", right: "Stores the data that is the input and output during ALU operations" } },
@@ -901,10 +928,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "1 pulse or machine cycle per second" }, p2: { right: "1,000,000 (1 million) machine cycles per second" }, p3: { right: "160,000,000 (160 million) machine cycles per second" }, p4: { right: "1,300,000,000 (1.3 billion) machine cycles per second" } },
     explanation: "Hertz (Hz) is the number of cycles per second. Mega means million and giga means billion, so 160 MHz = 160 × 1,000,000 and 1.3 GHz = 1.3 × 1,000,000,000.",
   },
-  "f5-1.2.2-q05": {
-    prompt: "Match the flow of information between the CPU registers when memory communication takes place.",
-    pairs: { p1: { left: "The instruction address from the PC", right: "Copied into the MAR register before the PC value increases by one" }, p2: { left: "The instruction content in the MDR", right: "Sent to the IR register to be decoded by the Control Unit" }, p3: { left: "The data content in the MDR", right: "Sent to the ACC register to be processed by the ALU" }, p4: { left: "Signal pulses from the Clock System", right: "Become the main input to the Control Unit to coordinate timing" } },
-    explanation: "The instruction address from the PC refers to being copied into the MAR register before the PC value increases by one; The instruction content in the MDR refers to being sent to the IR register to be decoded by the Control Unit; The data content in the MDR refers to being sent to the ACC register to be processed by the ALU.",
+  "f5-1.2.2-q17": {
+    prompt: "Arrange the flow when the CPU fetches an instruction from main memory.",
+    steps: { s1: "The address of the instruction is copied from PC to MAR", s2: "The instruction is read from main memory into MDR", s3: "The instruction is sent from MDR to IR", s4: "The Control Unit decodes the instruction in IR" },
+    explanation: "MAR holds the address, MDR holds what was read, and IR holds the instruction to be decoded by the Control Unit.",
   },
   "f5-1.2.2-q06": {
     prompt: "What is the basic idea introduced by John Von Neumann in 1945 that became the basis of modern computer architecture?",
@@ -1011,10 +1038,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "A small temporary storage place in the CPU for instructions and data that the CPU will use again", b: "The main memory (RAM) on the motherboard that stores all programs and data while the computer is switched on", c: "A chip device that generates electronic pulses in hertz", d: "A translator that converts assembly language to machine code" },
     explanation: "Cache memory is a small, high-speed memory in the CPU that temporarily stores instructions and data that are frequently reused by the CPU.",
   },
-  "f5-1.2.3-q10": {
-    prompt: "In which types of computer or processor is the pipelining technique used today?",
-    options: { a: "Used in present-day processors such as Intel Core, in microcomputers and supercomputers", b: "Only used in mechanical calculators from the 1940s", c: "Only used on the 5 MB hard disk from 1956", d: "No longer used because this technique is slower than a linear processor that processes one instruction" },
-    explanation: "The textbook states that the pipelining technique is widely used in current processors such as Intel Core, in both microcomputers and supercomputers.",
+  "f5-1.2.3-q17": {
+    prompt: "Where is the pipelining technique used?",
+    options: { a: "In current processors, to process instructions in an overlapping way", b: "In the hard disk, to copy files faster", c: "In main memory, to add storage space", d: "In linear processors, to process instructions one at a time" },
+    explanation: "Pipelining divides processing into phases so that instructions can overlap. A linear processor finishes one instruction before it starts the next.",
   },
   "f5-1.2.3-q11": {
     prompt: "Choose the type of processor that suits each case.",
@@ -1048,6 +1075,10 @@ export const english: Record<string, ItemEnglish> = {
     buckets: { b1: "Right", b2: "Wrong" },
     cards: { c1: "Phases of different instructions can overlap", c2: "Processing is divided into several phases", c3: "It is used in Intel Core processors", c4: "The second instruction must wait until the first is completely done", c5: "Each instruction skips the decode phase to save time" },
     explanation: "Pipelining saves time because phases run at the same time, not because a phase is dropped. Every instruction still goes through fetch, decode and execute.",
+  },
+  "f5-1.2.3-q18": {
+    prompt: "Each instruction goes through 3 phases (IF, ID, EX) and each phase takes 1 millisecond. With **pipelining**, how many milliseconds are needed to finish **4 instructions**?",
+    explanation: "The first instruction is done in 3 milliseconds. Each following one is done 1 millisecond later: 3 + 1 + 1 + 1 = 6. A linear processor needs 4 × 3 = 12 milliseconds.",
   },
   "f5-1.2.4-q01": {
     prompt: "Classify the following programming languages by the categories High-Level Language or Low-Level Language based on Figure 1.2.10.",
@@ -1133,6 +1164,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Compiler", b: "Interpreter", d: "Encryption" },
     explanation: "An interpreter translates one line at a time. A compiler changes all 10 lines first, before the program runs.",
   },
+  "f5-1.2.4-q17": {
+    prompt: "Match each translator with how it works.",
+    pairs: { p1: { left: "Assembler", right: "Translates assembly language into machine language" }, p2: { left: "Compiler", right: "Translates all the high-level code before it runs" }, p3: { left: "Interpreter", right: "Translates and runs the code line by line" } },
+    explanation: "A computer understands only machine language, so code must be translated. A compiler works on the whole code, an interpreter on one line at a time.",
+  },
   "f5-1.2.5-q01": {
     prompt: "Arrange the complete flow of executing a C program, from entering the source code until the output is displayed on the computer screen.",
     steps: { s1: "Data and instructions in a programming language are entered as input into the computer system.", s2: "A compiler or interpreter translates the data and instructions into machine language form.", s3: "The machine code and data are sent to be stored temporarily in main memory (RAM).", s4: "The Control Unit signals for data and instructions to be fetched through the data bus into the CPU registers to go through the Fetch-Decode-Execute cycle.", s5: "The processing result is sent back to main memory through the data bus to be displayed on an output device (computer screen)." },
@@ -1162,10 +1198,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Study the C program below. What output will be displayed on the computer screen after this program is compiled and executed by the processor?",
     explanation: "The variable m has the value 10 and c has the value 3. The operation y = m * c is carried out by the ALU as 10 × 3 = 30, then displayed on the screen.",
   },
-  "f5-1.2.5-q07": {
-    prompt: "When a C program is executed using software such as DEV C++, Microsoft Visual C or Turbo C, where is the machine language code sent as soon as it has been compiled?",
-    options: { a: "Sent straight to the monitor without going through memory or the processor", b: "Sent to main memory (RAM) to be stored temporarily while waiting to be processed by the CPU", c: "Sent to the keyboard to be decrypted using the Caesar Cipher", d: "Stored permanently in ROM, replacing the computer's BIOS" },
-    explanation: "The compiler converts the high-level language into machine language, then sends it to main memory (RAM) to be stored temporarily before it is fetched by the CPU.",
+  "f5-1.2.5-q17": {
+    prompt: "A C program has been compiled into machine language. Where is the code sent before the CPU processes it?",
+    options: { a: "Arithmetic and Logic Unit (ALU)", b: "Main memory (RAM)", c: "Back to the compiler", d: "The output device" },
+    explanation: "The machine code is stored temporarily in main memory. The CPU then fetches the instructions from there one by one.",
   },
   "f5-1.2.5-q08": {
     prompt: "Through which bus are data and instructions fetched from main memory sent to the memory registers in the processor, and the final processing results sent back to main memory?",
@@ -1207,6 +1243,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A pupil writes a C program to work out an area. Arrange the stages of running it from start to finish.",
     steps: { s1: "The C code is typed on the keyboard", s2: "The compiler changes the C code into machine language", s3: "The machine language waits in RAM", s4: "The data bus carries the instructions to the processor's registers", s5: "The instructions are decoded and executed", s6: "The value of the area appears on the screen" },
     explanation: "Follow the journey: input, translate, keep in memory, carry to the processor, process, and finally output.",
+  },
+  "f5-1.2.5-q18": {
+    prompt: "An assembly language program calculates `jumlah = a + b`. Match each instruction with its action.",
+    pairs: { p1: { right: "Copies the value of `a` from memory to ACC" }, p2: { right: "Adds the value of `b` to the value in ACC" }, p3: { right: "Saves the value in ACC into `jumlah` in memory" } },
+    explanation: "ACC is a register in the CPU. Data is brought in with `LOAD`, calculated, then saved back to memory with `STORE`.",
   },
   "f5-1.3-b01": {
     prompt: "Classify each of the following logic gates into the Basic Logic Gates or Combination Logic Gates group according to the Form 5 Computer Science DSKP.",
@@ -1369,6 +1410,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The four inputs of a circuit receive: high current, no current, low current, high current. What are the binary values of these inputs, in order?",
     explanation: "High current, or current present, is 1. No current and low current are both 0. So the order is 1, 0, 0, 1.",
   },
+  "f5-1.3.1-q17": {
+    prompt: "Choose ALL the reasons integrated circuits (ICs) suit smartphones.",
+    options: { a: "They work at a low voltage", b: "They are small", c: "They can contain only one logic gate", d: "Each component is fitted one by one by hand", e: "They are cheap" },
+    explanation: "One IC holds many components and logic gates in a small chip. So devices can be small but powerful.",
+  },
   "f5-1.3.2-q01": {
     prompt: "Match each basic IEEE/ANSI logic gate name (Table 1.3.2, p. 41) with the shape features of its symbol.",
     pairs: { p1: { left: "AND gate", right: "A straight vertical input side on the left and a curved, D-shaped nose on the right" }, p2: { left: "OR gate", right: "An input side curved inwards on the left and a sharply tapered nose on the right" }, p3: { left: "NOT gate", right: "A triangle shape pointing to the right with a small inverting circle at the output end" }, p4: { left: "Number of inputs of a NOT gate", right: "Has one single input line and only one output line" } },
@@ -1404,10 +1450,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "NOT gate", b: "AND gate", c: "NOR gate", d: "XOR gate" },
     explanation: "According to the Did You Know section (p. 42), the number of inputs for all logic gates is two or more, except the NOT gate (inverter), which has only one input.",
   },
-  "f5-1.3.2-q08": {
-    prompt: "What is the function of the **small circle** symbol at the tip of the output nose on the symbols for the `TAK` (NOT), `TAK DAN` (NAND), `TAK ATAU` (NOR) and `XTAKATAU` (XNOR) gates?",
-    options: { a: "It indicates an operation that inverts the logic value (changes 0 to 1 and 1 to 0)", b: "It indicates that the gate has four input lines", c: "It indicates that the gate performs the Boolean addition operation A + B", d: "It indicates a wire connection to ground" },
-    explanation: "The small circle (inversion bubble) on the nose of an IEEE/ANSI symbol shows that the gate's output is inverted by the action of a NOT gate.",
+  "f5-1.3.2-q17": {
+    prompt: "Sort each logic gate: does its symbol have a **small circle** at the output?",
+    buckets: { b1: "Has a small circle", b2: "No small circle" },
+    cards: { c1: "TAK (NOT)", c2: "TAK DAN (NAND)", c3: "TAK ATAU (NOR)", c4: "XTAKATAU (XNOR)", c5: "DAN (AND)", c6: "ATAU (OR)", c7: "XATAU (XOR)" },
+    explanation: "Gates with TAK (NOT) in their Malay name have a small circle at the output.",
   },
   "f5-1.3.2-q09": {
     prompt: "A student draws the `ATAU` (OR) gate symbol, then adds one parallel curved line on the input side without any small circle on the output. Which logic gate has been drawn?",
@@ -1497,10 +1544,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "3 rows (all combinations except `A = 1, B = 1`)", b: "1 row only (namely `A = 1, B = 1`)", c: "2 rows only", d: "4 rows in total" },
     explanation: "The truth table of the NAND gate gives the output `1, 1, 1, 0` for `(0,0), (0,1), (1,0), (1,1)`, which is 3 rows with the value `1`.",
   },
-  "f5-1.3.3-q12": {
-    prompt: "What are the two main uses of building a **truth table** according to page 42 of the textbook?",
-    options: { a: "Checking the output of gates/logic circuits and proving Boolean algebra theorems.", b: "Calculating the electricity cost of a silicon chip and determining the number of physical pins on the plastic casing.", c: "Converting Java source code directly into an SQL database.", d: "Replacing all the logic gates in a computer with mechanical switches." },
-    explanation: "The textbook (p. 42) states that truth tables are used to check the output of gates/logic circuits and to prove the equivalence of Boolean algebra theorems.",
+  "f5-1.3.3-q21": {
+    prompt: "Choose TWO uses of a **truth table**.",
+    options: { a: "Measuring how fast a logic circuit is", b: "Proving Boolean algebra theorems", c: "Counting how many gates need to be bought", d: "Checking the output of a logic gate or circuit" },
+    explanation: "A truth table lists every combination of inputs and its output. So we can check a circuit, or show that two expressions have the same output.",
   },
   "f5-1.3.3-q13": {
     prompt: "In a truth table, letters such as `A`, `B` or `X` are written at the top of the input columns. What are these letters for?",
@@ -1622,6 +1669,10 @@ export const english: Record<string, ItemEnglish> = {
   "f5-1.3.4-q20": {
     prompt: "Make the truth table of the circuit below. How many rows give `F = 1`?",
     explanation: "P = 1,1,0,0 and Q = 1,1,0,1. Q . A = 0,0,0,1, which is inverted to F = 1,1,1,0. There are 3 rows with F = 1.",
+  },
+  "f5-1.3.4-q21": {
+    prompt: "This circuit has the output F = A' + B. Sort each input combination by its output.",
+    explanation: "F is 0 only when both A' and B are 0, which is when A = 1 and B = 0.",
   },
   "f5-1.3.5-q01": {
     prompt: "Referring to Figure 1.3.3 of the textbook (p. 48): Part 1 passes input `B` through a NOT gate to produce `P = B'`. Part 2 passes `A` and `P` into an AND gate to produce `Q`. Write the Boolean expression for `Q` (use the sign `'` for the bar and `.` for AND).",
@@ -1870,6 +1921,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Replace all three gates with one NAND gate", b: "Replace all three gates with one NOR gate", c: "Remove both NOT gates and keep the AND gate", d: "Change the AND gate to an OR gate and keep the NOT gates" },
     explanation: "A'.B' is 1 only when A = 0 and B = 0. The NOR gate, (A + B)', has the same truth table, so one gate is enough.",
   },
+  "f5-1.3.7-q21": {
+    prompt: "An alarm has the inputs A (door open) and B (switch on). Match each condition for the alarm to sound with its Boolean expression.",
+    pairs: { p1: { left: "Door open AND switch on" }, p2: { left: "Door open OR switch on" }, p3: { left: "Door not open but switch on" }, p4: { left: "Door open but switch not on" } },
+    explanation: "AND is written as `·`, OR as `+`, and NOT as `'`. The word \"but\" here means both conditions must happen.",
+  },
   "f5-2.1-b01": {
     prompt: "Classify each of the following SQL commands as Data Definition Language (DDL), Data Manipulation Language (DML) or Data Control Language (DCL).",
     buckets: { ddl: "DDL (Structure Definition)", dml: "DML (Record Manipulation)", dcl: "DCL (Access Control)" },
@@ -1898,9 +1954,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Click the line in the SQL query below that triggers a syntax error because it uses the wrong filter clause on an aggregate function.",
     explanation: "On line 4, filtering on an aggregate function group after `GROUP BY` must use the clause `HAVING COUNT(*) >= 5` and not `WHERE`.",
   },
-  "f5-2.1-b07": {
-    prompt: "Arrange the complete SQL statement that displays the total sales for each `KodKawasan` that exceeds `RM500`, sorted in descending order by total sales.",
-    explanation: "The full order of the `SELECT` clauses is `SELECT` → `FROM` → (`WHERE`) → `GROUP BY` → `HAVING` → `ORDER BY`.",
+  "f5-2.1-b20": {
+    prompt: "The `JUALAN` table stores each shop's sales by area. Arrange the SQL statement that displays the areas whose total sales are more than RM500.",
+    explanation: "`GROUP BY` groups the sales by area. Then `HAVING` chooses the groups whose total is more than 500.",
   },
   "f5-2.1-b08": {
     prompt: "Select **all** the characteristics that a relational table must fulfil to satisfy the conditions of the Relational Data Model / `1NF` (pp. 69–70).",
@@ -2067,6 +2123,12 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Enter all the old sales records", b: "Choose colours for the sales report display", c: "Identify the problems of the existing system", d: "Back up the new database" },
     explanation: "The problems, processes and data flow of the existing system must be understood first. Only then is the solution shown as an ERD.",
   },
+  "f5-2.1.1-q23": {
+    prompt: "A clinic records the patients that doctors treat. Sort each word for the clinic's ERD.",
+    buckets: { b1: "Entity", b2: "Attribute", b3: "Relationship" },
+    cards: { c1: "DOKTOR (doctor)", c2: "PESAKIT (patient)", c3: "NamaPesakit (patient's name)", c4: "NoTelefon (phone number)", c5: "merawat (treats)" },
+    explanation: "An entity is a person or thing whose data is stored, an attribute is its characteristic, and a relationship is a verb that links entities.",
+  },
   "f5-2.1.2-q01": {
     prompt: "Arrange the steps for mapping an Entity Relationship Diagram (ERD) to a relational schema (textbook pp. 69 and 70).",
     steps: { s1: "Convert each entity in the ERD into a relation (table) name", s2: "Convert each attribute of the entity into a field name in the table", s3: "Underline the unique attribute chosen as the primary key for each relation", s4: "Determine the foreign keys (dashed underline) based on the 1:1, 1:M or M:N relationship type" },
@@ -2161,6 +2223,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "One `KELAS` (class) has many `MURID` (students), and each student is in one class only. Which schema is correct?",
     explanation: "In a one-to-many relationship, the primary key of the one side (NoKelas) becomes the foreign key on the many side (MURID).",
   },
+  "f5-2.1.2-q20": {
+    prompt: "An ERD is changed into a relational schema. Match each relationship with how it is mapped.",
+    pairs: { p1: { left: "One-to-many", right: "The primary key of the \"one\" side becomes a foreign key on the \"many\" side" }, p2: { left: "One-to-one", right: "The primary key of the mandatory side becomes a foreign key on the other side" }, p3: { left: "Many-to-many", right: "A new table is formed with the primary keys of both entities" } },
+    explanation: "A foreign key links tables. Only a many-to-many relationship needs a new table.",
+  },
   "f5-2.1.3-q01": {
     prompt: "Complete the SQL DDL statement (Example 2, p. 80) to create a new table named `barang`.",
     explanation: "The DDL statement `CREATE TABLE nama_jadual (...)` is used to create the structure of a new table in SQL (nama_jadual = table name).",
@@ -2222,9 +2289,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The choice sets how many tables can be created", b: "The choice sets who can log in", c: "The choice sets the colour of the field on the screen", d: "The choice affects storage space and performance" },
     explanation: "The data type decides what the field can store and how much storage it needs. The right choice also helps the performance of the database.",
   },
-  "f5-2.1.3-q15": {
-    prompt: "The field `Ulasan` (review) stores strings that can be as long as 3000 characters. Which data type is suitable?",
-    explanation: "TINYTEXT stores strings only up to 255 characters, while TEXT stores strings up to 65,535. INT is for numbers and DATE is for dates. Note: the textbook (p. 78) states these limits in words, but MySQL counts characters.",
+  "f5-2.1.3-q22": {
+    prompt: "The field `Ulasan` needs to store text that is 3000 characters long. Which data type is suitable?",
+    explanation: "`TINYTEXT` holds only up to 255 ordinary characters, while `TEXT` holds up to 65,535. Note: the textbook (p. 78) says \"words\", but the real limit counts characters, not words.",
   },
   "f5-2.1.3-q16": {
     prompt: "The field `Kuantiti` (quantity) stores a number without a decimal point, for example 120. Fill in its data type.",
@@ -2372,9 +2439,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Referring to Activity 5 Question 8 (p. 102), arrange the SQL clauses to list the `Nama` (name) and `Harga` (price) of products made of `'GETAH'` (rubber) wood, sorted in ascending order by `Nama`.",
     explanation: "The valid order of SQL clauses is `SELECT` → `FROM` → `WHERE` → `ORDER BY`.",
   },
-  "f5-2.1.5-q11": {
-    prompt: "Arrange the SQL clauses when combining `WHERE` filtering, `GROUP BY` grouping and `ORDER BY` sorting in one query.",
-    explanation: "`WHERE` must come before `GROUP BY`, and `ORDER BY` is always in the very last position.",
+  "f5-2.1.5-q20": {
+    prompt: "Match each SQL clause with its use.",
+    pairs: { p1: { right: "Chooses the fields to display" }, p2: { right: "States the table used" }, p3: { right: "Chooses the records that meet a condition" }, p4: { right: "Groups records with the same value" }, p5: { right: "Sorts the result" } },
+    explanation: "`SELECT` chooses columns, `WHERE` chooses rows, `GROUP BY` forms groups and `ORDER BY` arranges the result.",
   },
   "f5-2.1.5-q12": {
     prompt: "A shop manager only wants to see the list of items and does not want to change any record. Which SQL statement is suitable?",
@@ -2496,6 +2564,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A teacher wants to know how many students registered. Fill in the correct aggregate function.",
     explanation: "COUNT counts the records. SUM does not suit because we want the number of students, not the total of a field.",
   },
+  "f5-2.1.6-q21": {
+    prompt: "The field `Harga` in the table `BARANG` stores 10, 20, 30 and 40. Match each aggregate function with its result.",
+    explanation: "The total is 100 and there are 4 values, so the average is 100 ÷ 4 = 25. `COUNT` counts how many values there are, not their total.",
+  },
   "f5-2.1.7-q01": {
     prompt: "Based on the School Sports Records case study on pages 112–115 of the textbook, arrange the complete workflow for building a relational database using MySQL from the original form.",
     steps: { s1: "Study the original sports record form (0NF) and carry out normalisation through 1NF and 2NF until a 3NF relational schema is formed", s2: "Create a new database named sukan in phpMyAdmin through the Databases tab", s3: "Build the structure of all the 3NF tables using CREATE TABLE statements with primary keys in the SQL tab", s4: "Insert the participant, event and position records using INSERT INTO statements", s5: "Retrieve, update and analyse the sports house medal information using SELECT and UPDATE statements and aggregate functions" },
@@ -2506,32 +2578,31 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Identify the repeating attributes on the participant/event form and set the combined primary key (IDPeserta, NoAcara)", s2: "Separate the partial dependencies into the tables PESERTA(IDPeserta, ...), ACARA(NoAcara, NamaAcara) and KEDUDUKAN(IDPeserta, NoAcara, Pingat)", s3: "Identify the transitive dependency in the table PESERTA, where Kategori (Under 15/18) depends on Kelas", s4: "Form a new table KATEGORI_PESERTA to separate the relationship between Kategori and Kelas" },
     explanation: "The repeating attributes are identified and the combined primary key is set first (`1NF`). Table 2.1.17 (`2NF`) then splits `PESERTA`, `KEDUDUKAN` and `ACARA`, while Table 2.1.18 (`3NF`) identifies the transitive dependency `Kategori ↔ Kelas` and separates it into `KATEGORI_PESERTA`.",
   },
-  "f5-2.1.7-q03": {
-    prompt: "When a `3NF` database has the parent tables `PESERTA` and `ACARA` and the child table `KEDUDUKAN`, which references foreign keys from both, arrange the correct order for running the SQL.",
-    steps: { s1: "Create the parent tables PESERTA and ACARA first using CREATE TABLE", s2: "Create the linking table KEDUDUKAN, which has the composite key (IDPeserta, NoAcara) and the foreign key references", s3: "Insert the parent records into PESERTA and ACARA using INSERT INTO", s4: "Insert the medal result records into the KEDUDUKAN table" },
-    explanation: "To maintain referential integrity, the parent tables must be created before the child table that references them through foreign keys, and the parent records must be inserted before the child records that reference them. The parent records can be inserted either before or after the `KEDUDUKAN` table is created.",
+  "f5-2.1.7-q20": {
+    prompt: "These four SQL statements run from top to bottom in an empty database. Tap the statement that **fails** because its table does not exist yet.",
+    explanation: "A table must be created with `CREATE TABLE` before data is added with `INSERT INTO`. Only then can the data be displayed with `SELECT`.",
   },
-  "f5-2.1.7-q04": {
-    prompt: "Arrange the SQL statements to build the `ACARA` table in the `sukan` database and insert the first two events (`100 m` and `400 m`).",
-    explanation: "The table is created with `CREATE TABLE` first, before records are inserted with `INSERT INTO` and checked with `SELECT`. The two `INSERT INTO` statements can be run in any order because `ORDER BY NoAcara` displays the same result.",
+  "f5-2.1.7-q21": {
+    prompt: "Complete one SQL keyword at `____` to add an event to the table `ACARA`.",
+    explanation: "`INSERT INTO` is followed by the table name and its fields. `VALUES` gives the data to be added.",
   },
-  "f5-2.1.7-q05": {
-    prompt: "Arrange the clauses of the SQL query that joins the `PESERTA` and `KEDUDUKAN` tables to list the names of the participants who won an `'Emas'` medal in alphabetical order.",
-    explanation: "A two-table query matches the primary key `PESERTA.IDPeserta` with the foreign key `KEDUDUKAN.IDPeserta` in `WHERE`, filters for the `'Emas'` medal, and sorts the names.",
+  "f5-2.1.7-q22": {
+    prompt: "Arrange the SQL query that displays the winners of an `'Emas'` (gold) medal in order of `IDPeserta`.",
+    explanation: "The fields are chosen first, followed by the table, the condition and finally the sorting. The `;` sign ends the statement.",
   },
-  "f5-2.1.7-q06": {
-    prompt: "In Table 2.1.17 (`2NF`, p. 113) for the School Sports Records, why is the attribute `Pingat` placed in the table `KEDUDUKAN(IDPeserta, NoAcara, Pingat)` and not in the `PESERTA` or `ACARA` table?",
-    options: { a: "Because `Pingat` depends fully on the combination of `IDPeserta` and `NoAcara`.", b: "Because `Pingat` depends on `IDPeserta` only, which is part of the key.", c: "Because `Pingat` depends on `NoAcara` only, which is part of the key.", d: "Because `Pingat` is the primary key of the `ACARA` table." },
-    explanation: "For example, Komala (`1000`) won `'Gangsa'` in `A01` but `'Emas'` in `A02`, and other participants can win different medals in the same event. So `Pingat` does not depend on `IDPeserta` alone or `NoAcara` alone, but has full functional dependency on the composite key `(IDPeserta, NoAcara)`. `Pingat` is also not the primary key of `ACARA`.",
+  "f5-2.1.7-q18": {
+    prompt: "A participant can join many events, and each event has many participants. Why is `Pingat` (medal) stored in the table `KEDUDUKAN(IDPeserta, NoAcara, Pingat)`?",
+    options: { a: "`Pingat` is the primary key of that table", b: "`Pingat` depends on `IDPeserta` only", c: "`Pingat` depends on `NoAcara` only", d: "`Pingat` depends on `IDPeserta` and `NoAcara` together" },
+    explanation: "The same participant can win gold in one event and bronze in another. So we need to know the participant **and** the event to determine the medal.",
   },
   "f5-2.1.7-q07": {
     prompt: "In the `sukan` database (Table 2.1.18), which SQL statement can count the number of `'Emas'` medals won in the `KEDUDUKAN` table?",
     explanation: "Because `Pingat` stores text (`'Emas'`), the function `COUNT(*)` together with `WHERE Pingat = 'Emas'` is used to count the number of gold win records. `SUM` and `AVG` are only meaningful for numeric fields, while `ALTER TABLE` changes the table structure and does not count records.",
   },
-  "f5-2.1.7-q08": {
-    prompt: "What is the main problem if the school keeps building one single `0NF` table in MySQL without carrying out normalisation first?",
-    options: { a: "High data redundancy and the risk of update, insertion and deletion anomalies.", b: "MySQL does not allow the `SELECT` statement to be used on a table that has more than three fields.", c: "XAMPP will delete the database automatically after 24 hours.", d: "All `VARCHAR` string data will turn into `INT`." },
-    explanation: "Without normalisation, participant information such as name, class and sports house has to be repeated for each event, which invites anomalies when data is updated or deleted.",
+  "f5-2.1.7-q19": {
+    prompt: "A school keeps its sports data in one 0NF table. A participant's name and class are written again for every event they join. Choose ALL the problems that occur.",
+    options: { a: "Some rows may be missed and still hold the old class", b: "Each participant can join only one event", c: "The same participant's data is repeated many times", d: "If a participant's class changes, many rows must be updated", e: "The data cannot be displayed with `SELECT`" },
+    explanation: "Normalisation stores a participant's data only once in its own table. So a change needs to be made in only one place.",
   },
   "f5-2.1.7-q09": {
     prompt: "Referring to Enrichment Exercise 2 Question 8 (Asrama Kolej Cemerlang, p. 120): each `ASRAMA` has many `BILIK`, and each `BILIK` is occupied by several `PELAJAR`. What is the correct placement of the foreign keys?",
@@ -2620,10 +2691,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Key 10: Based on the `MAJLISMAKAN` procedure in Question 6 of Reinforcement Exercise 3.1, what total cost (`jumlahKos`) is displayed when `MAJLISMAKAN(\"Akuan Sdn Bhd\", 2, 220);` is called?",
     explanation: "The parameter `menu` has the value `2` (Ayam, chicken), which sets `kos = 20.00`. With `bilTetamu = 220`, the value `jumlahKos = 20.00 * 220 = 4400` is printed directly by `document.write()` inside the procedure. The value `3300` results if the price of menu 1 (`15.00`) is used.",
   },
-  "f5-3.1-b11": {
-    prompt: "Key 11: A school club registration form needs an immediate check that the identity card number field contains exactly 12 digits as soon as the student presses the **Semak** (Check) button, before any data is sent to the server. Which approach is the most efficient?",
-    options: { a: "A client-side JavaScript function is called through onclick to check the .length of the input and display window.alert() if it is not 12", b: "Using only CSS <style> to count the number of digits in the field and display an error dialogue box to the student", c: "Writing static HTML code without any scripting language because the <p> tag can validate the length of the text entered", d: "Sending the form to the server first, then a server script checks the length of the identity card number and returns an error page" },
-    explanation: "Immediate form input validation in the web browser using a client-side JavaScript function and the `onclick` event gives fast feedback without burdening the server computer. A check by a server script only happens after the data is sent, so it does not meet the condition in the question, while CSS and static HTML cannot count the length of the input.",
+  "f5-3.1-b21": {
+    prompt: "Lock 11: An identity card number must have 12 digits. It needs to be checked as soon as the student clicks **Semak**, before the data is sent to the server. Which way is suitable?",
+    options: { a: "CSS checks the field and changes its colour if it is wrong", b: "A JavaScript function is called through `onclick` and displays `window.alert()` if it is wrong", c: "A server script checks the number after the form is sent", d: "The `<p>` tag counts the digits and displays a message" },
+    explanation: "JavaScript runs in the browser, so it can check the input without sending any data. CSS only controls appearance, `<p>` only displays text, and a server script checks after the data is sent.",
   },
   "f5-3.1-b12": {
     prompt: "Kunci 12: Arrange the flow of communication between the user, the web browser and the web server when a dynamic web page is opened.",
@@ -2767,6 +2838,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Types the URL of the web page", c2: "Forwards the URL to be processed", c3: "Runs the server scripting language", c4: "Sends the specific web page based on the URL", c5: "Translates the HTML content it receives", c6: "Runs the client script on that web page" },
     explanation: "The user types the URL and the browser forwards it. The server runs the server script and sends the web page, then the browser translates the HTML and runs the client script.",
   },
+  "f5-3.1.1-q20": {
+    prompt: "This page should run JavaScript code, but the code does not run. Tap the wrong line.",
+    explanation: "JavaScript code is written between `<script>` and `</script>`. The `<style>` tag is used for CSS.",
+  },
   "f5-3.1.2-q01": {
     prompt: "Arrange the flowchart steps for the **ascending bubble sort (*bubble sort*)** algorithm for the list `no = [5, 1, 4, 3, 2]`.",
     steps: { s1: "Start & set no = [5, 1, 4, 3, 2], bilNombor = no.length, sementara = no[0]", s2: "Set the outer loop i = 0 and test the condition i < bilNombor - 1?", s3: "If TRUE, set the inner loop j = 0 and test the condition j < bilNombor - i - 1?", s4: "Compare adjacent elements: is no[j] > no[j + 1]?", s5: "If TRUE, swap the positions: sementara = no[j], no[j] = no[j + 1], no[j + 1] = sementara", s6: "Update j = j + 1 (and i = i + 1 after the inner loop ends), then display no & End" },
@@ -2871,6 +2946,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { b: "External sort", a: "Internal sort", c: "Binary search", d: "Queue" },
     explanation: "Internal sort is used when the data fits in memory. If the data is too large, external sort is used.",
   },
+  "f5-3.1.2-q22": {
+    prompt: "Match each JavaScript line with its flowchart symbol.",
+    pairs: { p1: { right: "Parallelogram (input)" }, p2: { right: "Rectangle (process)" }, p3: { right: "Rhombus (decision)" } },
+    explanation: "`prompt()` receives input, a calculation is a process, and `if` decides between two paths.",
+  },
   "f5-3.1.3-q01": {
     prompt: "Trace the following program for finding the maximum value. What is the final value displayed?",
     explanation: "`jarakTerpanjang` starts at `-1`, changes to `10` at `i = 0`, stays `10` for `8` and `8`, is updated to `12` at `i = 3`, and stays `12` after comparing `5`.",
@@ -2962,6 +3042,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { d: "In an HTML document, by the browser", a: "In an HTML document, by the web server", b: "In a database, by the browser", c: "In a CSS file, by the database" },
     explanation: "A client JavaScript program is written and embedded in an HTML document, then interpreted by the browser on the client computer.",
   },
+  "f5-3.1.3-q22": {
+    prompt: "Sort each JavaScript value by its data type.",
+    buckets: { b1: "String", b2: "Number" },
+    explanation: "A value inside quotes is a string, even if it looks like a number. That is why `\"25\"` must be changed with `parseInt()` before calculating.",
+  },
   "f5-3.1.4-q01": {
     prompt: "Trace the following sequence control structure. What value of `bayaranAkhir` is displayed?",
     explanation: "In sequence, line by line: `diskaun = 0.25 * 80 = 20`, followed by `bayaranAkhir = 80 - 20 = 60`. The value `20` is the discount only, while `55` results if `25` is subtracted directly from `80` instead of 25% of it.",
@@ -2975,9 +3060,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Trace the `for` loop that contains the keyword `break` (as in Example 29). How many times is the word `Salam` printed?",
     explanation: "At `pembilang = 1`, `Salam ` is printed (1st time). At `pembilang = 2`, `Salam ` is printed first (2nd time) before `if (pembilang == 2) break;` ends the whole loop.",
   },
-  "f5-3.1.4-q04": {
-    prompt: "Trace the `for` loop that contains the keyword `continue` below. What is the final value of `jumlah` displayed?",
-    explanation: "When `i == 3`, `continue` skips the line `jumlah = jumlah + i` for that round only and carries on with `i = 4`. So `jumlah = 1 + 2 + 4 = 7`. Note: the textbook (page 190) says that `continue` finishes the block of code, but JavaScript really skips the lines after `continue`.",
+  "f5-3.1.4-q23": {
+    prompt: "Trace this loop. What value of `jumlah` is displayed?",
+    explanation: "When `i` is 3, `continue` skips the line `jumlah = jumlah + i` and goes to the next round. The loop does **not** stop. So 1 + 2 + 4 = 7. Note: the textbook (p. 190) says `continue` finishes the block of code, but in fact the remaining lines of that round are skipped.",
   },
   "f5-3.1.4-q05": {
     prompt: "Look at the initial value `ulang = 4` in the `do...while` loop (Example 31). How many times is the message `Salam Sejahtera!` displayed?",
@@ -2996,10 +3081,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Anda layak mengundi. (You are eligible to vote.)", b: "Anda tidak layak mengundi. (You are not eligible to vote.)", c: "No output is displayed", d: "Syntax error because umur is less than 21" },
     explanation: "The logical operator OR (`||`) only needs **one of** the conditions to be `true`. Although `umur >= 21` is `false`, `statusDaftar == true` is `true`, so the `if` condition is met.",
   },
-  "f5-3.1.4-q09": {
-    prompt: "Study the following `switch-case` selection control structure. What text will be displayed?",
-    options: { a: "Menu Ayam (Chicken Menu)", b: "Menu AyamMenu Sayur (Chicken Menu Vegetable Menu)", c: "Menu Daging (Meat Menu)", d: "Menu Sayur (Vegetable Menu)" },
-    explanation: "The value of `kodMenu` matches `case 2:`, sets `hidangan = \"Menu Ayam\"`, and the `break;` statement exits the `switch` block without falling through to the `default` branch.",
+  "f5-3.1.4-q24": {
+    prompt: "Arrange this JavaScript code so that a mark of 50 and above displays `Lulus` (Pass), and any other mark displays `Gagal` (Fail).",
+    explanation: "The value of `markah` is set first. If the condition is true, the `if` block is carried out. If it is false, the `else` block is carried out.",
   },
   "f5-3.1.4-q10": {
     prompt: "The `for` loop statement in JavaScript consists of three main components inside the brackets. What are the three components in order?",
@@ -3075,33 +3159,32 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Three of the following functions are related to date processing in the `date.js` library (Table 3.1.33). Choose the **ONE** that is **DIFFERENT**.",
     explanation: "`math.divide(x, y)` is a function for dividing two numbers in `math.js`, not a date function in `date.js`.",
   },
-  "f5-3.1.5-q04": {
-    prompt: "Three of the following objects or functions are built-in (*built-in*) facilities of the browser environment & JavaScript for input/output interaction. Choose the **ONE** that is the **ODD ONE OUT**.",
-    explanation: "`System.out.println()` is an output statement in the Java language (Form 4), while JavaScript uses `document.write()`, `window.alert()`, and `window.prompt()`.",
+  "f5-3.1.5-q22": {
+    prompt: "Sort each function into the correct JavaScript *standard library*.",
+    explanation: "`math.js` provides mathematics functions such as square root and power. `date.js` provides date functions.",
   },
-  "f5-3.1.5-q05": {
-    prompt: "Three of the following components fall within the scope of the definition of a programming language's *standard library* according to the textbook. Choose the **ONE** that is **NOT** related.",
-    options: { a: "Physical installation of the processor chip and motherboard in a web server", b: "Definitions for commonly used algorithms such as sorting and mathematics", c: "Ready-to-use data structure facilities", d: "Standard mechanisms for input and output operations" },
-    explanation: "The standard library covers a collection of software methods/functions, including common algorithms, data structures, and input and output mechanisms, not the physical hardware of a computer.",
+  "f5-3.1.5-q21": {
+    prompt: "Three of these are part of the *standard library* of a programming language. Choose the ONE that is **not**.",
+    options: { a: "Definitions of commonly used algorithms", b: "Data structures", c: "Code that a programmer writes for one project", d: "Input and output mechanisms" },
+    explanation: "A standard library is a collection of ready-made functions: common algorithms, data structures, and input and output. Code written for one project is not part of it.",
   },
   "f5-3.1.5-q06": {
     prompt: "A student needs to calculate powers, square roots, and floor values in ten different parts of a program. Three of the actions below make wise use of the *standard library*; choose the **ONE** action that does **NOT** make use of its advantages.",
     options: { a: "Writing a new manual multiplication loop in each of the ten parts of the code", b: "Loading math.js once in the <head> section and calling math.pow() every time it is needed", c: "Calling math.sqrt() directly by passing the argument value without writing a square root algorithm", d: "Using Math.floor() to get the whole-number middle index value in a binary search" },
     explanation: "Rewriting a manual loop over and over again wastes development time and increases the risk of errors, which goes against the main purpose of the standard library.",
   },
-  "f5-3.1.5-q07": {
-    prompt: "Three of the following methods are valid ways to get or load the `math.js` library in a JavaScript project according to the textbook. Choose the **ONE** that is **WRONG**.",
-    options: { a: "Loading it using the styling tag <style src=\"math.js\"></style>", b: "Downloading the math.js file and linking it through <script src=\"math.js\"></script>", c: "Installing the package through a package manager such as npm or bower", d: "Referring to a CDN link directly in the src attribute of the <script> tag" },
-    explanation: "A JavaScript library file `.js` must be loaded using the `<script src=\"...\"></script>` tag, not the CSS `<style>` tag.",
+  "f5-3.1.5-q23": {
+    prompt: "This code cannot use `math.sqrt()` because `math.js` is not loaded correctly. Tap the wrong line.",
+    explanation: "A JavaScript file is loaded with the `<script>` tag, that is `<script src=\"math.js\"></script>`. The `<style>` tag is only for CSS.",
   },
-  "f5-3.1.5-q08": {
-    prompt: "Three of the following objects are standard objects (*standard built-in objects*) in JavaScript for manipulating data. Choose the **ONE** that is **NOT** a standard JavaScript object.",
-    explanation: "`java.util.Scanner` is a library class in the Java language, while `Math`, `String`, `Number`, `Date`, and `Array` are standard objects in JavaScript.",
+  "f5-3.1.5-q24": {
+    prompt: "The `math.js` library has been loaded. Complete the function name so that the output of this code is 9, the square root of 81.",
+    explanation: "`math.sqrt()` gives the square root. Because 9 × 9 = 81, `math.sqrt(81)` is 9.",
   },
-  "f5-3.1.5-q09": {
-    prompt: "What is the advantage of the concept of *abstraction* when a programmer calls `math.sqrt(144)` from the *standard library*?",
-    options: { a: "The programmer gets 12 without needing to know the steps for calculating the square root", b: "The web browser will convert the JavaScript code into an SQL database automatically", c: "The HTML code no longer needs the <script> tag to run any function", d: "All variables in the program will turn into const constants automatically" },
-    explanation: "The standard library hides the complexity of the internal implementation; programmers only need to know the function name, the input parameters, and the result returned. The `math.sqrt()` function does not convert code to SQL, does not replace the `<script>` tag, and does not make variables into constants.",
+  "f5-3.1.5-q25": {
+    prompt: "A student writes `math.sqrt(144)` and gets 12. Which advantage of a *standard library* does this show?",
+    options: { a: "A function can be used without loading `math.js`", b: "The calculation steps must be rewritten in every program", c: "A function can be used without knowing how it works out the answer", d: "The result of a function is displayed without `document.write()`" },
+    explanation: "The programmer only needs to know the function's name and the value to give it. The calculation steps are already in the *standard library*.",
   },
   "f5-3.1.5-q10": {
     prompt: "Choose the **THREE** advantages of using the *standard library* for programmers as specifically stated in Chapter 3.1.5 of the textbook.",
@@ -3185,10 +3268,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Based on Question 4 of Reinforcement Exercise 3.1, which JavaScript expression correctly uses a function in `math.js` to calculate the energy `E = MC²`?",
     explanation: "In the formula `E = MC²`, only the variable `C` is squared using `math.pow(C, 2)`, then multiplied by `M`.",
   },
-  "f5-3.1.6-q08": {
-    prompt: "What does `window.alert(\"Selamat Datang!\")` do when it is called in a client-side JavaScript program?",
-    options: { a: "Displays a pop-up notification message box in the web browser window", b: "Asks the user to type input text into a field and returns a string", c: "Saves text directly into a text file on the server computer", d: "Permanently changes the document title in the <title> tag" },
-    explanation: "`window.alert()` displays a pop-up dialogue box with a notification message and an OK button to the browser user. Asking for text input is the job of `window.prompt()`, while client-side JavaScript does not write files on the server and `alert()` does not change the `<title>` tag.",
+  "f5-3.1.6-q21": {
+    prompt: "The `math.js` library has been loaded. Match each function with its result.",
+    explanation: "`math.sqrt()` gives the square root. `math.pow(2, 3)` means 2 × 2 × 2 = 8, while `math.pow(3, 2)` means 3 × 3 = 9.",
   },
   "f5-3.1.6-q09": {
     prompt: "Which of the following statements correctly uses a `date.js` function to convert the string `'today'` into the form of a `Date` object (Table 3.1.33)?",
@@ -3328,6 +3410,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The function `hargaAkhir(harga)` returns the price after a discount. Which statement calls this function with the value 80 and keeps the result in `bayar`?",
     explanation: "The value a function returns must be assigned to a variable: `bayar = hargaAkhir(80);`. The call `hargaAkhir(80);` alone does not keep the result.",
   },
+  "f5-3.1.7-q18": {
+    prompt: "Arrange this JavaScript code. Write the function first, then call it and display the result.",
+    explanation: "The function returns p × l. The returned value, 12, is stored in `luas` and then displayed.",
+  },
   "f5-3.1.8-q01": {
     prompt: "Based on Question 7 of Reinforcement Exercise 3.1, what value is printed by the following JavaScript snippet?",
     explanation: "Array indexes start from `0`: `ketumpatan[0] = 0.25`, `ketumpatan[1] = 2.35`, and `ketumpatan[2] = 0.77`.",
@@ -3365,20 +3451,18 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "All the values in the array are displayed separated by commas, that is 5,-1,4", b: "Only the first value, which is 5, is displayed", c: "Only the number of elements, which is 3, is displayed", d: "The program stops with a syntax error because an index must be written" },
     explanation: "According to Chapter 3.1.8 of the textbook, calling just the array variable name in `document.write(no)` will display the whole list of values in the array.",
   },
-  "f5-3.1.8-q10": {
-    prompt: "A student writes the loop `for (i = 0; i <= no.length; i++)` to display all the elements of `var no = [10, 20, 30];`. What is the logic error in the loop condition?",
-    options: { a: "The <= condition causes the loop to reach no[3], which has the value undefined", b: "The initial value of i should start at 1 and not 0", c: "The no.length property cannot be used in a for loop condition", d: "The counter update should be written as i-- to read from left to right" },
-    explanation: "When `no.length` is `3`, the only indexes that exist are `0, 1, 2`. The correct condition is `i < no.length` (or `i <= no.length - 1`).",
+  "f5-3.1.8-q22": {
+    prompt: "This code should display only three numbers, but the loop repeats four times and reaches an index that does not exist. Tap the wrong line.",
+    explanation: "The three values are at indexes 0, 1 and 2. The condition `i <= 3` also reaches `no[3]`. Use `i < 3`.",
   },
   "f5-3.1.8-q11": {
     prompt: "In Example 42 (sorting temperatures together with country names), why does the block `if (suhu[j] > suhu[j+1])` also swap the positions of `negara[j]` and `negara[j+1]` using `sementara2`?",
     options: { a: "So that each country name still matches its temperature value after the temperatures are sorted", b: "So that the country names are arranged in alphabetical order from A to Z regardless of temperature", c: "Because JavaScript forbids using only one array in a nested loop", d: "To combine the negara and suhu arrays into one long string that is displayed" },
     explanation: "`negara[]` and `suhu[]` are parallel arrays; if the positions in `suhu` are swapped without swapping `negara` at the same index, the temperature values will be paired with the wrong countries. The countries are ordered by temperature, not alphabetically, and the two arrays are not combined.",
   },
-  "f5-3.1.8-q12": {
-    prompt: "The user types the digit `4` and then `6` in the two `prompt` boxes below. What output is produced and why?",
-    options: { a: "46, because prompt() returns a String and + joins strings", b: "10, because the array converts all input to integers automatically", c: "4,6 because the + operator prints all the array elements separated by commas", d: "NaN because strings cannot be stored in an array" },
-    explanation: "Without `parseInt()` or `parseFloat()`, `no[0]` stores `\"4\"` and `no[1]` stores `\"6\"`, so `\"4\" + \"6\"` produces the string concatenation `\"46\"`. An array does not convert input to integers, and strings can be stored in an array, so the output is not `10`, `4,6` or `NaN`.",
+  "f5-3.1.8-q23": {
+    prompt: "Arrange the code so that the user is asked for the first name, then the second name, and finally the second name is displayed.",
+    explanation: "The array must be declared first. The first name is stored at index 0 and the second name at index 1.",
   },
   "f5-3.1.8-q13": {
     prompt: "A teacher wants a program to keep the marks of 30 students. Why is an **array** suitable?",
@@ -3505,10 +3589,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { c: "On a new document or page", a: "Inside an alert pop-up box", b: "Inside the text field of a form", d: "On the label of the clicked button" },
     explanation: "When a button click calls the function, `document.write()` shows the result on a new document or page. A pop-up box is made by `window.alert()`.",
   },
-  "f5-3.2-b01": {
-    prompt: "Key 1: Match each PHP function with its exact task in server-side web development.",
-    pairs: { p1: { right: "Opens a text file to add new data at the end of the file" }, p2: { right: "Reads one line of text from a file and splits it into an array by commas" }, p3: { right: "Takes one record row from an SQL query result as an array" }, p4: { right: "Checks whether the input string follows a valid e-mail address format" }, p5: { right: "Starts or continues a user session before accessing the $_SESSION variable" } },
-    explanation: "Look for the clue in each name: mode `'a'` is append (add at the end), `explode` splits text, `fetch` takes a record, and `filter_var` with `VALIDATE_EMAIL` checks an e-mail address. `session_start()` must be called before `$_SESSION` is used.",
+  "f5-3.2-b19": {
+    prompt: "Lock 1: Match each piece of PHP code with its job.",
+    pairs: { p1: { right: "Opens a file to add data at the end" }, p2: { right: "Splits text at the commas" }, p3: { right: "Takes one row of records from the query result" }, p4: { right: "Checks the format of an email" }, p5: { right: "Opens the page `Senarai.php`" } },
+    explanation: "Look at the function names: `fopen` opens a file, `explode` splits text, `fetch` takes a record, `filter` screens input and `location` goes to another page.",
   },
   "f5-3.2-b02": {
     prompt: "Key 2: Separate the following SQL statements into the category **Action Query** or **Select Query**.",
@@ -3516,10 +3600,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "CREATE TABLE MURID (NOMURID int(11), NAMA varchar(30));", c3: "UPDATE MURID SET KELAS = '5 Sains 1' WHERE NOMURID = 'CL001';", c4: "SELECT * FROM MURID WHERE NEGERILAHIR = 'Kedah';", c5: "SELECT NAMA, KELAS FROM MURID;" },
     explanation: "`CREATE`, `INSERT` and `UPDATE` change the database, so all three are action queries. `SELECT` only reads and shows records without changing them.",
   },
-  "f5-3.2-b03": {
-    prompt: "Key 3: Choose ALL the statements that are TRUE about PHP server-side scripting language processing and its security.",
-    options: { a: "PHP code is run entirely on the web server computer and the result is sent to the browser as HTML", b: "Data validation should be done on the client side (responsive) and also on the server side (database security)", c: "The function htmlspecialchars() converts special characters such as < and > into HTML entities such as &lt; and &gt;", d: "The client's web browser can see the source code of the mysqli_connect() connection through the 'View Page Source' function", e: "The access mode fopen('fail.txt', 'w') keeps all the old records and adds new text at the end of the file" },
-    explanation: "PHP runs on the server, so its code cannot be seen with 'View Page Source'. Checking on the client side gives a quick response, while checking on the server side gives security. `htmlspecialchars()` stops script injection, and mode `'w'` deletes the original content of the file.",
+  "f5-3.2-b20": {
+    prompt: "Lock 3: Choose ALL the TRUE statements about PHP.",
+    options: { a: "`fopen(\"fail.txt\", \"r\")` allows new data to be written", b: "PHP code is run by the user's web browser", c: "PHP code runs on the server and its result is sent to the browser as HTML", d: "`htmlspecialchars()` changes `<` into `&lt;`", e: "PHP can check input sent through a form" },
+    explanation: "PHP is a server scripting language, so the browser only receives the result. The `\"r\"` mode is only for reading a file.",
   },
   "f5-3.2-b04": {
     prompt: "Key 4: Choose ALL the actions that are CORRECT in managing a MySQL database using XAMPP and `phpMyAdmin`.",
@@ -3530,9 +3614,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Key 5: Trace the PHP script below, which imports marks from a line of text and calculates the average. What is the final value of `$purata` printed?",
     explanation: "`$medan[0]` is `\"Ali\"`, while `$medan[1] = 80`, `$medan[2] = 70`, and `$medan[3] = 90`. The total is `80 + 70 + 90 = 240`, and `$purata = 240 / 3 = 80`.",
   },
-  "f5-3.2-b06": {
-    prompt: "Key 6: Complete the PHP superglobal variable at `____` (including the `$` sign) to read the value of `nomurid` when the user opens the link `Kemaskini.php?nomurid=M105`.",
-    explanation: "A parameter sent through the URL query string (`?nomurid=M105`) is read on the target page using the superglobal variable `$_GET['nomurid']`.",
+  "f5-3.2-b21": {
+    prompt: "Lock 6: A user opens the link `Kemaskini.php?nomurid=M105`. Complete the PHP variable at `____` (including the `$` sign) to read the value of `nomurid`.",
+    explanation: "A value after the `?` sign in a link is read with `$_GET`. `$_POST` reads form data sent with `method=\"POST\"`.",
   },
   "f5-3.2-b07": {
     prompt: "Key 7: The club member registration script `ProsesDaftar.php` below fails to save the membership type chosen on the form `DaftarAhli.php`. Press the line that contains the error.",
@@ -3601,10 +3685,9 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Does not depend on the type or support of the user's web browser", c2: "Depends on the web browser and can be blocked if the browser does not support it", c3: "Directly accesses and manipulates records in a MySQL database", c4: "Gives form validation feedback immediately before the form is sent", c5: "The original source code such as <?php ... ?> is not visible when the user views the page source" },
     explanation: "Ask where the code runs. A server script runs on the server, so it can reach the database and its code is not sent to the user. A client script runs in the browser, so it responds at once but depends on that browser.",
   },
-  "f5-3.2.1-q03": {
-    prompt: "Separate the following technologies into examples of a Server-side Scripting Language that processes data on the web server and a page Markup / Styling Language.",
-    buckets: { skrip: "Server-side Scripting Language", penanda: "Markup & Styling Language (Not Server-side Scripting)" },
-    explanation: "A scripting language can process data, for example calculate and make decisions. HTML only marks the structure of a page and CSS only sets its look, so neither processes data on the server.",
+  "f5-3.2.1-q18": {
+    prompt: "Choose ALL the **server scripting languages**.",
+    explanation: "PHP, ASP and Perl process data on the web server. HTML forms the structure of a page and CSS controls its look.",
   },
   "f5-3.2.1-q04": {
     prompt: "Classify the following examples of web page applications according to whether they need a Dynamic Web Page (Server-side Scripting) or whether a Static Web Page is enough.",
@@ -3852,6 +3935,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "True, because they have the same number of letters", b: "False, because the two texts are different", c: "True, because the first letters are the same", d: "An error, because strcmp accepts only numbers" },
     explanation: "strcmp returns 0 only when the two texts are the same. The last letter is different, so the result is not 0 and the condition is false.",
   },
+  "f5-3.2.3-q21": {
+    prompt: "Arrange what happens when a student logs in to see their own biodata.",
+    steps: { s1: "The student types a username and password in the form", s2: "The form sends the data to the server with `POST`", s3: "The PHP script compares the data with the stored records", s4: "The server sends that student's biodata page to the browser" },
+    explanation: "The server must identify the user first. Only then can it produce a page that is unique to that user.",
+  },
   "f5-3.2.4-q01": {
     prompt: "Complete the access mode at `____` to open the file `Nombor.txt` for the purpose of only READING its content in `Purata.php`.",
     explanation: "Mode `r` (read) opens a text file for reading only, without the risk of deleting the original data as with mode `w`.",
@@ -3881,10 +3969,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Data in a file can be read and processed repeatedly and automatically without being retyped", b: "A text file carries out average calculations and grade determination by itself without needing any PHP code", c: "A text file prevents the use of repetition structures such as `while` and `for` in PHP", d: "A text file can only store alphabetic data and rejects any integer numbers" },
     explanation: "Storing a large data set in a file allows a PHP program to import and manipulate it (such as finding the total, the average or a list of grades) quickly without repeated manual entry.",
   },
-  "f5-3.2.4-q08": {
-    prompt: "What will happen if the developer mistakenly writes `$f = fopen(\"Matematik.txt\", \"w\");` at the start of `gred.php` when wanting to import student marks?",
-    options: { a: "The original content of the file `Matematik.txt` will be erased and become empty as soon as the file is opened", b: "The program still reads all the student names and marks as usual without any change", c: "New data will be added at the end of the text file automatically", d: "PHP will turn the file `Matematik.txt` into a MySQL table" },
-    explanation: "Mode `\"w\"` deletes the existing content and opens the file for writing only; to import or read text file data, mode `\"r\"` must be used.",
+  "f5-3.2.4-q19": {
+    prompt: "Match each `fopen()` access mode with its use.",
+    pairs: { p1: { right: "Only reads the file" }, p2: { right: "Writes from the start of the file" }, p3: { right: "Writes at the end of the file" } },
+    explanation: "To import data, use `\"r\"`. Use `\"a\"` to add data at the end of a file. Use `\"w\"` to write a file from the start.",
   },
   "f5-3.2.4-q09": {
     prompt: "Given the statement `$lokasi = explode(',', '1, Johor, Johor Bahru');`. What values are stored in the first element and the third element of the array?",
@@ -4030,25 +4118,25 @@ export const english: Record<string, ItemEnglish> = {
     lines: { "1": "<title>Register New Student Information</title>", "7": "<td class=\"tajuk\">Student Name *</td>" },
     explanation: "The selector for a `class` attribute must start with a full stop, like `.tajuk` on line 5, which works. Line 4 `error { ... }` selects an element named `<error>`, which does not exist, so it must be written `.error { color: #FF0000; }` so that `<span class=\"error\">` is displayed in red.",
   },
-  "f5-3.2.6-q05": {
-    prompt: "This test mark validation must accept numbers in the range `0` to `100` only. However, negative marks such as `-15` or a mark of `120` are still accepted as valid! Press the wrong condition line.",
-    lines: { "2": "    $errMarkah = \"Please enter mark\";", "4": "    $errMarkah = \"Mark must be a number\";", "6": "    $errMarkah = \"Mark must be between 0 and 100\";" },
-    explanation: "No number can be less than 0 AND greater than 100 at the same time! The logical operator on line 6 should use OR (`||`), that is `elseif ($markah < 0 || $markah > 100)`.",
+  "f5-3.2.6-q21": {
+    prompt: "The mark must be between 0 and 100, but this script still accepts 120. Tap the wrong line.",
+    explanation: "No number is less than 0 and more than 100 at the same time, so the condition is never true. Use `||` (or).",
   },
   "f5-3.2.6-q06": {
     prompt: "Even though the user has typed the student number in the text box, the program always displays the error `\"Sila Masukkan Nombor Murid\"` (Please enter student number). The HTML form (last two lines) is correct and follows the textbook. Press the wrong PHP line.",
     lines: { "2": "        $errNoMurid = \"Please enter student number\";", "6": "<td>Student No *</td>" },
     explanation: "The `<input>` element uses the attribute `name=\"NoMurid\"`, but line 2 checks `$_POST[\"NomborMurid\"]`, which does not exist (so `empty()` is always true). It must be `$_POST[\"NoMurid\"]`.",
   },
-  "f5-3.2.6-q07": {
-    prompt: "This script wants to make sure the password is at least 8 characters long, but it rejects a 10-character password and accepts a 3-character password! Press the wrong line.",
-    lines: { "2": "    $errPass = \"Password must be filled in\";", "4": "    $errPass = \"Password must be at least 8 characters\";" },
-    explanation: "To make sure of a minimum length of 8 characters, the error should be triggered when the length is less than 8 (`strlen($pass) < 8`), not `> 8`.",
+  "f5-3.2.6-q22": {
+    prompt: "A club registration form needs a name, an email and an age between 13 and 17. Sort each input.",
+    buckets: { b1: "Accepted", b2: "Rejected" },
+    cards: { c1: "Age: 15", c2: "Email: aina@sekolah.my", c3: "Age: 25", c4: "Email: aina.sekolah.my", c5: "Name: (empty)" },
+    explanation: "25 is out of range, `aina.sekolah.my` has no `@` symbol, and the name is a required field that cannot be empty.",
   },
-  "f5-3.2.6-q08": {
-    prompt: "What is the function of `htmlspecialchars($_SERVER[\"PHP_SELF\"])` in the `action` attribute of the form in `DaftarPelajar.php`?",
-    options: { a: "Converts special characters such as `<` and `>` into HTML entities to prevent script injection", b: "Checks whether the user's e-mail address has the `@` symbol and a valid domain name", c: "Saves form data automatically into a MySQL table without using `mysqli_query()`", d: "Makes sure all text boxes marked `*` are not left empty before the form is sent to the server" },
-    explanation: "The function `htmlspecialchars()` converts HTML special characters (`<` → `&lt;`, `>` → `&gt;`, `&` → `&amp;`, `\"` → `&quot;`, `'` → `&#039;`) to prevent the exploitation of malicious scripts through the form URL.",
+  "f5-3.2.6-q23": {
+    prompt: "The function `htmlspecialchars()` changes special symbols into HTML entities. Match each symbol with its entity.",
+    pairs: { p1: { left: "`<` (less than)" }, p2: { left: "`>` (greater than)" }, p3: { left: "`&` (ampersand)" }, p4: { left: "`\"` (double quote)" } },
+    explanation: "`lt` is short for *less than*, `gt` for *greater than*, `amp` for *ampersand* and `quot` for *quotation mark*.",
   },
   "f5-3.2.6-q09": {
     prompt: "What is the meaning of the asterisk symbol (`*`) placed on field labels such as `No Murid *`, `Nama Murid *`, and `E-mail *` in a registration form?",
@@ -4060,10 +4148,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The user receives immediate feedback because a form that fails validation is not sent to the server", b: "Because JavaScript validation in the browser is completely sufficient and cannot be bypassed at all by hackers", c: "Because PHP does not have any function to check for empty fields or e-mail format", d: "So that the MySQL database can be moved into the client's browser" },
     explanation: "Client-side validation with JavaScript gives instant feedback without waiting for the form to be sent to the server, while server-side validation remains compulsory for data security.",
   },
-  "f5-3.2.6-q11": {
-    prompt: "Which of the following is NOT one of the four common ways of validating (validation) user input in a web page form?",
-    options: { a: "Making a `.sql` backup file using the Export menu every time the user types a character", b: "Making sure that the content of input fields that must be filled with data is not left empty", c: "Checking whether the field content follows the set format, such as an e-mail or telephone number", d: "Checking whether the content of a numeric field meets certain range criteria, such as marks between 0 and 100" },
-    explanation: "The four common ways of validating input are: checking that required fields are not empty, checking that the format is followed (e-mail/telephone), checking numeric criteria (for example 0–100), and checking whether the form has been sent to the server.",
+  "f5-3.2.6-q20": {
+    prompt: "Choose ALL the ways of validating input in a web form.",
+    options: { a: "Sorting the records alphabetically", b: "Checking that required fields are not left empty", c: "Checking that a mark is between 0 and 100", d: "Checking the format of an email or phone number", e: "Making a backup of the database" },
+    explanation: "Validation makes sure the input is complete, in the right format and in the right range. Backing up and sorting do not check input.",
   },
   "f5-3.2.6-q12": {
     prompt: "Which group lists four input fields that are usually found in a web form?",
@@ -4132,10 +4220,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Backing up (`backup`) uses the `Export` menu, while restoring (`restore`) uses the `Import` menu", b: "Backing up (`backup`) uses the `Import` menu, while restoring (`restore`) uses the `Export` menu", c: "Both backing up and restoring are done through the `Drop` button on the `Structure` tab", d: "Backing up (`backup`) uses the `Collation` menu, while restoring (`restore`) uses the `Change` menu" },
     explanation: "The `Export` command outputs the database structure and data into a `.sql` backup file, while the `Import` command puts the `.sql` file back in to restore the database.",
   },
-  "f5-3.2.7-q07": {
-    prompt: "What is the function of choosing the `Collation` (such as `utf8_general_ci`) when building a new database in `phpMyAdmin`?",
-    options: { a: "Sets the standard for encoding and ordering letters and numbers in the database", b: "Sets the administrator password for the Apache and MySQL servers in the XAMPP package before the database is built", c: "Makes an automatic backup table every hour into a `.txt` text file", d: "Removes all fields that have repeated data" },
-    explanation: "`Collation` contains the standard for ordering letters and numbers in database tables; the textbook specifies choosing `utf8_general_ci`.",
+  "f5-3.2.7-q18": {
+    prompt: "Match each phpMyAdmin option with its use.",
+    pairs: { p1: { right: "Makes a backup of the database" }, p2: { right: "Restores the database from a backup file" }, p3: { right: "Changes the fields in a table" }, p4: { right: "Sets the standard for ordering letters and numbers" } },
+    explanation: "`Export` sends data out into a file and `Import` brings it back. `Structure` changes a table, and `Collation` is chosen when the database is created.",
   },
   "f5-3.2.7-q08": {
     prompt: "Why do system administrators usually name backup files with the date and time included, such as `BackupdbPelajar_2016-12-31_08_45_11.sql`?",
@@ -4202,9 +4290,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In `Negeri.php`, the drop-down list element is written as `<select id=\"PilihanNegeri\" name=\"Negeri\">`. Complete the key `$_POST[\"____\"]` in `PelajarNegeri.php` to get the state chosen by the user.",
     explanation: "PHP takes the value of the `<select>` choice based on the attribute `name=\"Negeri\"` (not the attribute `id=\"PilihanNegeri\"`).",
   },
-  "f5-3.2.8-q05": {
-    prompt: "Complete the SQL operator at `____` to find all students whose names start with the word `'Siti'` followed by any characters (`'Siti%'`).",
-    explanation: "The `LIKE` operator is used with the wildcard character `%` in the `WHERE` clause to search for partial text pattern matches.",
+  "f5-3.2.8-q19": {
+    prompt: "This query should display students born in Kedah, but no records are displayed. The field `NEGERILAHIR` stores the state of birth. Tap the wrong line.",
+    explanation: "That condition looks for a student **named** KEDAH. Use `WHERE NEGERILAHIR = 'KEDAH';`.",
   },
   "f5-3.2.8-q06": {
     prompt: "Trace the MySQL command below (Reinforcement Exercise 3.2 Question 9). What value is stored in the field/column `b` in the table `TEST` after this command is run?",
@@ -4220,10 +4308,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`SELECT *` retrieves all the fields of the table `MURID`, while `SELECT NAMA, KELAS` only retrieves those two fields", b: "`SELECT *` only retrieves the first row of the table, while `SELECT NAMA, KELAS` retrieves all the rows", c: "`SELECT NAMA, KELAS` is an Action Query that removes the fields `NOMURID` and `NEGERILAHIR` from the table", d: "Both produce an error because SQL does not allow more than one field to be selected" },
     explanation: "The symbol `*` in `SELECT *` represents all the columns/fields in the table, while listing `NAMA, KELAS` limits the query result to those two columns only.",
   },
-  "f5-3.2.8-q09": {
-    prompt: "In the statement `CREATE TABLE MURID ( ..., UNIQUE KEY NOMURID (NOMURID) );`, what is the function of the `UNIQUE KEY` constraint on the field `NOMURID`?",
-    options: { a: "Makes sure no two student records in the table have the same `NOMURID` value", b: "Allows all students to share the same `NOMURID` value in the table", c: "Encrypts student names automatically when they are displayed in an HTML table", d: "Prevents the field `NOMURID` from being used in a `WHERE` clause" },
-    explanation: "`UNIQUE KEY` guarantees that values in the `NOMURID` column are unique so that each student record has a different identifier.",
+  "f5-3.2.8-q20": {
+    prompt: "Match each need with the suitable SQL query.",
+    pairs: { p1: { left: "Build a new table" }, p2: { left: "Add the record of a new student" }, p3: { left: "Change a student's class" }, p4: { left: "Remove the record of a student who has moved" }, p5: { left: "Display a list of students" } },
+    explanation: "`SELECT` only displays data. The other four queries change the database.",
   },
   "f5-3.2.8-q10": {
     prompt: "Rearrange the lines of PHP code in `PelajarNegeri.php` to receive the state choice from the form, run a Select Query with the parameter `NEGERILAHIR`, and display the result.",
@@ -4289,10 +4377,11 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "The user fills in the new member's information on the DaftarAhli.php form", s2: "ProsesDaftar.php saves the member record to the table PENGGUNA using INSERT INTO", s3: "The user enters the username and password on the LogMasuk.php form", s4: "ProsesMasuk.php confirms the record exists with SELECT and mysqli_num_rows() > 0", s5: "Masuk.php displays the username obtained through $_GET['namapengguna']" },
     explanation: "Registration (`INSERT INTO`) creates the account in the database first, followed by login (`SELECT` + `mysqli_num_rows`), which redirects a valid member to the page `Masuk.php`.",
   },
-  "f5-3.2.9-q06": {
-    prompt: "What is the function of `mysqli_num_rows($rekod)` in the script `ProsesMasuk.php`?",
-    options: { a: "Counts the number of record rows returned by the `SELECT` query in `$rekod`", b: "Adds one new user record row to the table `PENGGUNA`", c: "Gets the text value of the field `NAMAPENGGUNA` as an associative array", d: "Deletes all the rows that have the wrong password" },
-    explanation: "If `mysqli_num_rows($rekod)` returns a value `> 0`, it means there is a member record that matches the username and password entered.",
+  "f5-3.2.9-q17": {
+    prompt: "The `PENGGUNA` table below is used for login. Sort each login attempt.",
+    buckets: { b1: "Successful", b2: "Failed" },
+    cards: { c1: "aina with Kucing12", c2: "ravi with Bola345", c3: "aina with Bola345", c4: "ravi with Kucing12", c5: "siti with Kucing12" },
+    explanation: "A login succeeds only when the username **and** password match the same record. The name `siti` is not in the table.",
   },
   "f5-3.2.9-q07": {
     prompt: "In `ProsesMasuk.php`, when the login is successful, the statement `header(\"location:Masuk.php?namapengguna=\" . $namapengguna);` is run. How does `Masuk.php` read the `namapengguna` value?",
@@ -4378,20 +4467,19 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Limits database changes to valid users according to their respective levels of access rights", b: "Allows all visitors without a password to delete database tables more quickly", c: "Replaces the need for the `WHERE` clause in an SQL `UPDATE` statement", d: "Converts all MySQL databases into `.txt` text files after the user logs in so that they are easier to edit" },
     explanation: "User verification makes sure that only authorised users (for example company employees or administrators) can access and change data according to their respective levels of access rights.",
   },
-  "f5-3.2.10-q09": {
-    prompt: "In the form `Kemaskini.php`, why is the element `<input type=\"hidden\" name=\"nomurid\" value=\"<?php print $noM; ?>\">` needed when `No Murid` is already displayed as ordinary text on the screen?",
-    options: { a: "To send `nomurid` to `ProsesKemaskini.php` through `$_POST` without allowing the user to edit it", b: "To display the student number as asterisk symbols `*` like a password field so that it cannot be read", c: "To change the form method from `POST` to `GET` automatically", d: "Because ordinary text in the tag `<p><b>...</b></p>` is already sent automatically into `$_POST` together with the form" },
-    explanation: "Ordinary text inside `<p>` is not sent with the form data. The field `<input type=\"hidden\">` stores and sends `nomurid` to `ProsesKemaskini.php` to be used in the clause `WHERE NOMURID = '$nomurid'` without being changeable by the user.",
+  "f5-3.2.10-q19": {
+    prompt: "The class of the student with number `CL005` needs to change. Complete the field name at `____` so that only that student's record is updated. The `MURID` table has the fields `NOMURID`, `NAMA` and `KELAS`.",
+    explanation: "`NOMURID` identifies one student only. Without the correct `WHERE`, other students' records may change too.",
   },
   "f5-3.2.10-q10": {
     prompt: "What is the sequence of the three main steps in the process of updating database data through a web page as in Figure 3.2.55?",
     options: { a: "List all records → Display one selected record in a form → Save the update to the database", b: "Delete all table records → Create a new table → Import a `.sql` backup file that contains the latest data", c: "Run `UPDATE` without `WHERE` → Open an empty form → Display the list of updated records", d: "Close the connection `mysqli_close()` → Choose a record → Open the connection `mysqli_connect()`" },
     explanation: "The update flow starts with `Senarai.php` (displays all records with a select link), followed by `Kemaskini.php` (gets & displays 1 selected record in a form), and ends with `ProsesKemaskini.php` (`UPDATE ... SET ... WHERE`).",
   },
-  "f5-3.2.10-q11": {
-    prompt: "In `Kemaskini.php`, why is the function `htmlspecialchars($row['NAMA'], ENT_QUOTES)` used before the value of `$nama` is put into the attribute `value='<?php print $nama; ?>'`?",
-    options: { a: "So that a quotation mark in a name such as `Dato' Ali` does not end the attribute `value='...'` too early", b: "To change all lowercase letters in the student's name to uppercase before it is displayed in the form text box", c: "To separate the student's full name into several array elements based on commas", d: "To check whether the student's name is a valid e-mail address" },
-    explanation: "The `ENT_QUOTES` flag in `htmlspecialchars()` converts both single and double quotation marks to HTML entities so that a value containing the `'` mark is displayed completely and safely in the input box.",
+  "f5-3.2.10-q20": {
+    prompt: "Arrange the steps when a teacher updates a student's address through a website.",
+    steps: { s1: "The teacher logs in and is verified as a user", s2: "The teacher chooses the student's record from the list", s3: "A form displays the student's original data", s4: "The teacher types the new address and clicks the Kemaskini button", s5: "The script saves the new data with `UPDATE`" },
+    explanation: "The user is verified first so that people without permission cannot change the data. The record is chosen, changed and finally saved.",
   },
   "f5-3.2.10-q12": {
     prompt: "A website has to verify users before data can be changed. Which table must be in the database?",
@@ -4437,10 +4525,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Information Inventory", right: "A complete list of the website's content and functions resulting from gathering user input" }, p2: { left: "Site Diagram", right: "A picture of the structural relationship between pages in hierarchical, sequential or complex form" }, p3: { left: "Wireframe", right: "A schematic layout sketch of the page interface before coding" }, p4: { right: "A line of navigation links that tracks the position of the user's current page" } },
     explanation: "The four application framework processes produce an information inventory (content), a site diagram (page structure), a *wireframe* (interface) and navigation elements such as *breadcrumbs*.",
   },
-  "f5-3.3-q03": {
-    prompt: "Arrange the priority in which CSS styles are applied (*cascading order*) from **highest priority to lowest priority** when all three set the colour of the same `<h1>` element.",
-    steps: { s1: "Inline Style: <h1 style=\"color: blue;\">Heading</h1>", s2: "Internal Style Sheet: <style> h1 { color: red; } </style> at the bottom of <head>", s3: "External Style Sheet: <link rel=\"stylesheet\" type=\"text/css\" href=\"style1.css\"> at the top of <head>" },
-    explanation: "*Inline Style* always holds the highest priority on that element, followed by the internal `<style>` rule declared after the `<link>` to the external CSS file.",
+  "f5-3.3-q19": {
+    prompt: "The file `style1.css` sets `h1` to red. What colour is the heading displayed by this code?",
+    options: { a: "Blue", b: "Red", c: "Green", d: "Black" },
+    explanation: "An *inline style* is written directly on the tag, so it takes priority over the style in `<head>` and the external file.",
   },
   "f5-3.3-q04": {
     prompt: "Arrange the lines of PHP code for the login verification process for the administrator and ordinary users in `JenisPengguna.php`.",
@@ -4469,15 +4557,13 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The higher the screen resolution (such as `1680 × 1050` compared with `1440 × 900`), the more pixels can be displayed on the screen.", b: "The checkbox `<input type=\"checkbox\">` allows the user to choose more than one option at a time.", c: "In a dual-role system, `Admin.php` is reserved for the administrator to register new users and delete user records.", d: "The `<br>` and `<img>` tags must be closed with the `</br>` and `</img>` tags in an HTML document.", e: "`position: static;` in CSS causes an element to stay fixed on the screen even when the page is scrolled (*scroll*)." },
     explanation: "The statements about higher screen resolution, the `checkbox` and `Admin.php` for the administrator are true according to Chapter 3.3 of the textbook. The `<br>` and `<img>` tags are *empty elements* (no closing tag), while the element that stays in the *viewport* while scrolling is `position: fixed;`, not `static`.",
   },
-  "f5-3.3-q10": {
-    prompt: "Study the following JavaScript snippet:\n`var jawapan = window.confirm(\"Padam rekod ini?\");`\nWhat is the data type and value of `jawapan` when the user presses the **Cancel** button?",
-    options: { a: "The Boolean value `false`", b: "The string value `\"Cancel\"`", c: "The value `null`", d: "The Boolean value `true`" },
-    explanation: "`window.confirm()` always returns a Boolean value: `true` if the user presses **OK**, and `false` if the user presses **Cancel**.",
+  "f5-3.3-q20": {
+    prompt: "The user clicks the **Cancel** button. What is displayed?",
+    explanation: "`window.confirm()` gives `true` only when OK is clicked. When Cancel is clicked, the value is not `true`, so the `else` block is carried out.",
   },
-  "f5-3.3-q11": {
-    prompt: "In `Senarai.php`, a link is written as `<a href=\"Kemaskini.php?nomurid=M105\">Kemaskini</a>`. How does the file `Kemaskini.php` access the value `'M105'`?",
-    options: { a: "Through the superglobal variable `$_GET['nomurid']`", b: "Through the superglobal variable `$_POST['M105']`", c: "Through the JavaScript function `window.prompt('nomurid')`", d: "Through the CSS tag `<link href=\"nomurid\">`" },
-    explanation: "A parameter sent through the URL query string (`?nomurid=M105`) uses the HTTP `GET` method and is read in PHP using `$_GET['nomurid']`.",
+  "f5-3.3-q21": {
+    prompt: "In `Senarai.php`, a link is written as `<a href=\"Kemaskini.php?nomurid=M105\">`. Which code in `Kemaskini.php` reads the value `M105`?",
+    explanation: "A value sent through a link is read with `$_GET`. Inside the brackets goes its name, `nomurid`, not its value.",
   },
   "f5-3.3-q12": {
     prompt: "A school portal has hundreds of pages. Select ALL that are **navigation techniques** for helping visitors move between pages.",
@@ -4531,17 +4617,15 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Using strong contrast between the Log In button and the page background", c2: "Using more graphics and attractive images than long text for a children's website", c3: "Keeping a simple interface focused on the search box, like the Google home page", c4: "Using a text colour in the same tone as the background colour so that it is hard to read", c5: "Putting too many bright colours and cluttered graphics on one page", c6: "Mixing too many different typefaces in the same paragraph" },
     explanation: "Effective design prioritises clear contrast, font consistency and visual balance according to the target user, and avoids text in the same tone as the background or cluttered colours.",
   },
-  "f5-3.3.1-q04": {
-    prompt: "Separate the following design techniques into the principle **Differentiation of Elements** or **Visual Balance & Target Users**.",
-    buckets: { diff: "Differentiation of Elements", bal: "Visual Balance & Target Users" },
-    cards: { c1: "Using reversed text (a light colour on a dark box) for the main action button", c2: "Differentiating the colour and label shape of the Register button from the Log In button, like Twitter", c3: "Distributing the weight of text, graphic and empty space elements evenly on the left and right of the screen", c4: "Adjusting the density of information according to visitors' age, literacy level and purpose" },
-    explanation: "Differentiation of elements uses contrast in shape, different labels and reversed text to make action buttons stand out, while visual balance distributes elements harmoniously according to the user profile.",
+  "f5-3.3.1-q17": {
+    prompt: "Match each web design principle with its example.",
+    pairs: { p1: { left: "Emphasis", right: "A special offer is given a *drop shadow* so that it stands out" }, p2: { right: "The same font is used on every page" }, p3: { left: "Navigation", right: "Breadcrumbs show which page is open" }, p4: { left: "Visual balance", right: "A children's site uses more pictures than text" } },
+    explanation: "Emphasis attracts attention, typography arranges text, navigation shows location and direction, and visual balance combines elements to suit the target users.",
   },
-  "f5-3.3.1-q05": {
-    prompt: "Categorise the following typographic content layout patterns as **Z-Shaped Pattern** or **F-Shaped Pattern** in screen-based reading.",
-    buckets: { z: "Z-Shaped Pattern", f: "F-Shaped Pattern" },
-    cards: { c1: "Suitable for a simple landing page that has little text and one call-to-action button in the bottom right corner", c2: "The eye moves across the top bar, diagonally to the bottom left, then across again to the bottom right", c3: "Suitable for news article or blog pages that are dense with text paragraphs and subheadings", c4: "The eye scans the heading line at the top, followed by a vertical scan along the left side of the page" },
-    explanation: "The Z-shaped pattern suits simple visual pages (top left -> top right -> bottom left -> bottom right), while the F-shaped pattern is common on text-heavy pages where users scan the headings and the left column.",
+  "f5-3.3.1-q18": {
+    prompt: "Choose TWO good **typography** practices for a website.",
+    options: { a: "Use a different font on every page", b: "Use the same text size for headings and content", c: "Use the same font on all pages", d: "Use different text sizes for headings and content" },
+    explanation: "A consistent font makes a site look neat. Different sizes help readers tell headings from descriptions.",
   },
   "f5-3.3.1-q06": {
     prompt: "What is the relationship between the screen resolution value (such as `1440 × 900` compared with `1680 × 1050`) and the display of a web page?",
@@ -4600,10 +4684,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { c: "An online game", a: "A news site that shows daily articles", b: "A page with the school's address and phone number", d: "A list of textbooks for each form" },
     explanation: "Entertainment sites such as online games need faster access than information sites such as news.",
   },
-  "f5-3.3.2-q01": {
-    prompt: "Based on Figure 3.3.13 (p. 283), arrange the **four main processes** of designing a web application framework in the correct order.",
-    steps: { s1: "Content / information structuring", s2: "Page structuring", s3: "Interface design (wireframe)", s4: "Navigation design" },
-    explanation: "Application framework design starts with content/information structuring, followed by page structuring (site diagram), interface design (wireframe), and finally navigation design.",
+  "f5-3.3.2-q24": {
+    prompt: "Match each web design process with its work.",
+    pairs: { p1: { left: "Structuring the content or information", right: "Gather and classify the information" }, p2: { left: "Structuring the pages", right: "Show how pages are linked in a site diagram" }, p3: { left: "Interface design", right: "Sketch a wireframe" }, p4: { left: "Navigation design", right: "Provide menus, labels and links" } },
+    explanation: "These four processes form the framework of a website: its information, its pages, its look and how users move around it.",
   },
   "f5-3.3.2-q02": {
     prompt: "Arrange the steps for carrying out the **Content / Information Structuring** phase (pp. 284–285) from start to finish.",
@@ -4615,10 +4699,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Home Page", s2: "Form 5", s3: "Chapter 3: Web Programming" },
     explanation: "*Breadcrumbs* navigation displays the hierarchical path of the user's current location, starting from the Home Page on the left to the most specific current page on the right.",
   },
-  "f5-3.3.2-q04": {
-    prompt: "In the **wireframe** sketch (page schematic) of an e-commerce portal, arrange the vertical layout blocks of the page from the very top to the very bottom.",
-    steps: { s1: "Header (Header): website logo and main search box", s2: "Main Navigation Bar: product category links and shopping cart icon", s3: "Main Content Area: grid of product images, prices and buy buttons", s4: "Footer (Footer): copyright information, contact us and site map (sitemap)" },
-    explanation: "A *wireframe* sketch plans the position of interface blocks vertically, starting with the header (header) and navigation bar at the top, the main content in the middle, and the footer (footer) at the bottom.",
+  "f5-3.3.2-q25": {
+    prompt: "Choose ALL the uses of a **wireframe** when designing a website.",
+    options: { a: "Storing the website users' data", b: "Being a visual guide to the framework of the website", c: "Running PHP code on the server", d: "Arranging the elements that will go on a page" },
+    explanation: "A wireframe is a sketch of a page. It shows where elements go before the website is built, but it does not store data or run code.",
   },
   "f5-3.3.2-q05": {
     prompt: "Arrange the flow of **Sequential** structured pages for an online tutorial module that must be followed step by step.",
@@ -4735,9 +4819,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Complete the name of the HTML tag that displays the document `pertama.html` inside a frame on the current page. Only the opening tag is shown.",
     explanation: "The element `<iframe src=\"pertama.html\"></iframe>` (*inline frame*) embeds and displays another HTML document inside a frame area of the current web page.",
   },
-  "f5-3.3.3-q06": {
-    prompt: "Complete the name of the HTML5 semantic element (p. 293) that works as an introductory container for the logo, site title or navigation links at the top of a document.",
-    explanation: "The element `<header>...</header>` is inside `<body>` to hold the page's introductory content such as the logo, author name and navigation links (different from `<head>`, which stores the document metadata).",
+  "f5-3.3.3-q20": {
+    prompt: "This element holds the logo or title at the **top** of a page. Complete the element name in its opening tag.",
+    explanation: "The element name in the opening tag must be the same as in the closing tag, so `</header>` pairs with `<header>`.",
   },
   "f5-3.3.3-q07": {
     prompt: "Which of the following pairs are **empty elements (*empty element*)** in HTML that only have a *start tag* without a *close tag*?",
@@ -4806,10 +4890,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "Stored in a separate `.css` file and linked with `<link rel=\"stylesheet\" type=\"text/css\" href=\"style1.css\">`" }, p2: { right: "Written inside the tag pair `<style>...</style>` in the same HTML document" }, p3: { right: "Written directly on an HTML element using the attribute `style=\"...\"` and has the highest priority" } },
     explanation: "CSS can be written as External (`<link ... href=\"style1.css\">`), Internal (`<style>...</style>`) or Inline (`<h1 style=\"color: blue;\">`, which overrides the other two methods if they conflict).",
   },
-  "f5-3.3.4-q02": {
-    prompt: "Match the values of the CSS `position` property with how the element is positioned on the web page.",
-    pairs: { p1: { right: "Default position following the document flow order and not affected by the top/left properties" }, p2: { right: "Stays in a fixed position in the browser viewport even when the page is scrolled (scroll)" }, p3: { right: "Shifts from the element's original/normal position without affecting the box space of other elements" }, p4: { right: "Position is measured directly relative to the origin (0,0) of the parent container or document" } },
-    explanation: "The four CSS position modes in the textbook are `static` (default), `fixed` (stays in the viewport while scrolling), `relative` (shift from the original position) and `absolute` (measured from the origin `(0,0)`).",
+  "f5-3.3.4-q20": {
+    prompt: "Match each CSS `position` value with its effect.",
+    pairs: { p1: { right: "The normal position in the order of the page" }, p2: { right: "Stays in the same place even when the page is scrolled" }, p3: { right: "Moves away from its original position" }, p4: { right: "Measured from the starting point of the page" } },
+    explanation: "`static` is the normal position. `relative` is measured from the element's original position, `absolute` from the starting point of the page, and `fixed` does not move when the page is scrolled.",
   },
   "f5-3.3.4-q03": {
     prompt: "Match the CSS text and font styling properties (pp. 303–308) with their display effects.",
@@ -4821,10 +4905,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "Colours the element's background light green" }, p2: { right: "Sets an image file as the background of the page or element" }, p3: { right: "Draws a dashed border line" }, p4: { right: "Sets the border line thickness to 5 pixels" } },
     explanation: "Backgrounds are styled with `background-color` or `background-image: url(...)`, while borders are styled with `border-style` (`solid`/`dashed`), `border-width` and `border-color`.",
   },
-  "f5-3.3.4-q05": {
-    prompt: "Match the HTML elements and CSS table properties (*Tables*, pp. 313–324) with their roles.",
-    pairs: { p1: { left: "<tr>, <th> and <td>", right: "Build table rows, table header cells and table data cells" }, p2: { right: "Combines the double border lines of table cells into one single line" }, p3: { right: "Gives inner spacing between the cell's text content and its border line" } },
-    explanation: "HTML tables are built using `<tr>`, `<th>` and `<td>`, while the CSS `border-collapse: collapse;` joins the cell border lines and `padding` adds inner space to the cells. Note: the textbook (p. 323) calls `padding` the distance between cells, but the space is really inside each cell.",
+  "f5-3.3.4-q21": {
+    prompt: "Sort each CSS property by what it changes.",
+    buckets: { b1: "Text", b2: "Background", b3: "Border" },
+    explanation: "The property name gives a hint: `font` and `text` for text, `background` for the background, and `border` for the border line.",
   },
   "f5-3.3.4-q06": {
     prompt: "An HTML document loads `style1.css`, which sets `h1 { color: green; }`, has `<style> h1 { color: red; } </style>` inside `<head>`, and writes `<h1 style=\"color: blue;\">Tajuk</h1>` inside `<body>`. What colour is the text `Tajuk` displayed in by the web browser?",
@@ -4844,10 +4928,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The look of all 30 pages can be changed by editing just one `.css` file.", b: "Each page loads without the browser needing to read any other file besides the HTML file itself.", c: "It has priority that overrides *Inline Style* on every element.", d: "It removes the need to write HTML tags such as `<body>` and `<p>`." },
     explanation: "With an *External Style Sheet*, one `.css` file is shared by many HTML pages, so design and colour changes for all 30 pages are made only once in that file, and the style of the whole website stays consistent and easy to maintain.",
   },
-  "f5-3.3.4-q10": {
-    prompt: "Why is an element's border line not visible if someone only writes `border-width: 5px; border-color: red;` without setting `border-style`?",
-    options: { a: "The default value of `border-style` is `none`, so a line type such as `solid` must be stated.", b: "Because `border-color` only accepts hexadecimal codes such as `#FF0000`, not the colour name `red`.", c: "Because `border-width` must be written in the unit `%`, not `px`, before it is displayed.", d: "Because border properties are only displayed on `<table>` elements, not on other elements." },
-    explanation: "The `border-style` property (such as `solid` or `dashed`) must be stated because its default value in CSS is `none`; without it, `border-width` and `border-color` are not drawn. The textbook example (p. 324) writes all three properties together. The order in which these properties are written in a CSS rule is not important.",
+  "f5-3.3.4-q22": {
+    prompt: "A paragraph needs a border that is **red**, **5 pixels thick** and **unbroken**. Choose the THREE CSS settings needed.",
+    explanation: "`border-color` sets the colour, `border-width` sets the thickness, and `solid` gives an unbroken line. `dashed` gives a broken line.",
   },
   "f5-3.3.4-q11": {
     prompt: "HTML has already produced the structure of a web page. Why does a web builder add **CSS** to that HTML?",
@@ -4920,9 +5003,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`radio` (with the same `name`) allows only one choice, while `checkbox` allows several choices at once.", b: "The `radio` button allows several choices at once, while `checkbox` limits the user to one choice only.", c: "`checkbox` cannot be checked using the `.checked` property in JavaScript.", d: "`radio` sends data directly to MySQL without needing a `<form>` element." },
     explanation: "The `radio` button is used for a single exclusive choice (for example Gender or Study Mode), while `checkbox` is used when the user can mark several subjects or hobbies at once.",
   },
-  "f5-3.3.5-q08": {
-    prompt: "What value is returned by `window.prompt(\"Masukkan umur:\", \"\")` if the user presses the **Cancel** button straight away without entering data?",
-    explanation: "When the user cancels the `window.prompt()` box by pressing **Cancel**, the function returns the value `null`, so code usually checks `if (nama != null && nama != \"\")` before displaying the output.",
+  "f5-3.3.5-q20": {
+    prompt: "Match each need with the suitable JavaScript popup box.",
+    pairs: { p1: { left: "Tell the user \"The form has been sent\"" }, p2: { left: "Ask \"Delete this record?\" with OK and Cancel buttons" }, p3: { left: "Ask the user to type a name" } },
+    explanation: "`alert` only informs, `confirm` asks for confirmation, and `prompt` gives a space for typing.",
   },
   "f5-3.3.5-q09": {
     prompt: "Two radio buttons are written as `<input type=\"radio\" name=\"pilihan1\"> Ya` and `<input type=\"radio\" name=\"pilihan2\"> Tidak`. Why can both buttons be marked at the same time when tested in a browser?",
@@ -4999,10 +5083,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s4: "  echo \"<td><a href='Kemaskini.php?nomurid=\" . $row[\"NOMURID\"] . \"'>Update</a></td></tr>\";" },
     explanation: "The loop `while ($row = mysqli_fetch_array($hasil))` reads each record of the table `MURID` and generates the dynamic link `Kemaskini.php?nomurid=...` for that row.",
   },
-  "f5-3.3.6-q06": {
-    prompt: "Why does the textbook use the function `htmlspecialchars($row['NAMA'], ENT_QUOTES)` when displaying the original value inside the attribute `value=\"...\"` in the update form?",
-    options: { a: "So that quotation marks in a student's name do not end the `value` attribute value too early.", b: "To change all the letters of the student's name to uppercase before it is displayed in the text box.", c: "To encrypt the student's name so that it cannot be read by other users.", d: "Because PHP does not allow `echo` to be used inside an HTML attribute without this function." },
-    explanation: "`htmlspecialchars(..., ENT_QUOTES)` converts `\"` to `&quot;` and `'` to `&#039;`. So a name containing quotation marks does not end the `value` attribute value too early, whether the attribute is written with double or single quotes, and the name is displayed in full in the text box.",
+  "f5-3.3.6-q18": {
+    prompt: "Match each PHP file with its job in a student record system.",
+    pairs: { p1: { right: "Displays all the records with a Kemaskini link" }, p2: { right: "Displays a form that contains the original data" }, p3: { right: "Saves the new data into the database" } },
+    explanation: "The user starts from the list, changes the data in the form, then the process file saves it.",
   },
   "f5-3.3.6-q07": {
     prompt: "Referring to Enrichment Exercise 3 Question 5 (p. 358), what is the mistake in the connection line `$con = mysqli_connect(\"root\", \"localhost\", \"\");`?",
@@ -5053,10 +5137,9 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "The user types the pupil number in the form in `Cari.php`.", s2: "The user clicks the Cari (Search) button.", s3: "`Papar.php` receives the pupil number from the form.", s4: "The pupil's record is read from the table in the database.", s5: "The pupil's name, class and state of birth are displayed." },
     explanation: "`Cari.php` only takes the pupil number. After the Cari button is clicked, `Papar.php` gets the record from the database and displays it.",
   },
-  "f5-3.3.6-q17": {
-    prompt: "The MySQL server is shut down when the code below runs. What happens?",
-    options: { b: "The failure message is shown and the `SELECT` does not run.", a: "The failure message is shown, then the pupil record is still read.", c: "No message is shown and the page opens again.", d: "The database `dbPelajar` is chosen and all its records are deleted." },
-    explanation: "The connection fails, so `!$con` is true. `die` shows the error message and stops the script, so the lines after it do not run. Note: in PHP 8.1 and later the script stops with a PHP error before `die`; `SELECT` is still not run.",
+  "f5-3.3.6-q19": {
+    prompt: "Complete one SQL keyword at `____` so that the class of student `M105` is changed.",
+    explanation: "`UPDATE` changes an existing record. `SET` gives the new value and `WHERE` chooses the record.",
   },
   "f5-3.3.7-q01": {
     prompt: "Based on Figures 3.3.85–3.3.88 (pp. 349–353), arrange the system login verification flow, starting from the form `LogMasuk.php` until the user arrives at the page that matches their role.",
@@ -5073,28 +5156,28 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s2: "  Username: <input type=\"text\" name=\"namapengguna\"><br>", s3: "  Password: <input type=\"password\" name=\"katalaluan\"><br>", s4: "  <input type=\"submit\" value=\"Log In\">" },
     explanation: "The login form uses `method=\"POST\"` so that the password is not exposed in the URL, and `<input type=\"password\">` so that the characters typed are hidden as dots/asterisks. The username and password boxes can be arranged in any order.",
   },
-  "f5-3.3.7-q04": {
-    prompt: "Arrange the lines of PHP code in `Padam.php`, which is called by the administrator from `Admin.php`, to delete the selected user record.",
-    explanation: "When the administrator presses the *Hapus Rekod* (Delete Record) link (`Padam.php?namapengguna=...`), the script reads `$_GET['namapengguna']`, runs `DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = '$namaP'`, and returns to `Admin.php`. Reading `$_GET['namapengguna']` can be done before, between or after the two connection steps, as long as it is before the `DELETE` query.",
+  "f5-3.3.7-q17": {
+    prompt: "After login, an administrator is taken to `Admin.php` and other users to `Pengguna.php`. Sort each person by the page that opens.",
+    explanation: "The user type is checked in the database. Only `Pentadbir` (administrator) is taken to `Admin.php`. Mei is a teacher, not an administrator, so `Pengguna.php` opens.",
   },
-  "f5-3.3.7-q05": {
-    prompt: "Arrange the lines of PHP code for `Pengguna.php` so that the page displays the name of an ordinary user who has just logged in, as in Figure 3.3.88(b) (p. 352).",
-    steps: { s5: "echo \"System User :\" . $row[\"NAMAPENGGUNA\"];" },
-    explanation: "`Pengguna.php` receives the parameter `namapengguna` from the `JenisPengguna.php` redirect, makes a `SELECT` query specifically for that user only, and displays the permitted information. Reading `$_GET` and making the connection can be written in any order because both are only needed at the `SELECT` query.",
+  "f5-3.3.7-q18": {
+    prompt: "Match each page with its job in a system that has an administrator and ordinary users.",
+    pairs: { p1: { right: "Receives the username and password" }, p2: { right: "Determines the type of user" }, p3: { right: "A page only for the system administrator" }, p4: { right: "A page for ordinary users" } },
+    explanation: "The user logs in, the type is determined, then the suitable page opens.",
   },
   "f5-3.3.7-q06": {
     prompt: "Based on the dual-role system in the textbook (pp. 349–353), what is the main difference in access rights between the **Administrator (`Admin.php`)** interface and the **Ordinary User (`Pengguna.php`)** interface?",
     options: { a: "`Admin.php` can register and delete user accounts, while `Pengguna.php` only displays that user's information.", b: "`Pengguna.php` can delete the administrator account, while `Admin.php` can only read data without changing it.", c: "Both `Admin.php` and `Pengguna.php` give full access to the table `PENGGUNA` without any role restrictions.", d: "`Admin.php` only contains CSS code, while `Pengguna.php` contains the MySQL database." },
     explanation: "The system administrator manages user accounts in `Admin.php`: registering new users (`Daftar.php`), viewing the list of all users and deleting records (`Padam.php`). An ordinary user, on the other hand, is limited to viewing only the information set for them in `Pengguna.php`.",
   },
-  "f5-3.3.7-q07": {
-    prompt: "Which PHP MySQLi function is used in `JenisPengguna.php` to check whether the `SELECT` query successfully found at least one row matching the username and password?",
-    explanation: "`mysqli_num_rows($hasil)` returns the number of rows in the `SELECT` query result set; a value `> 0` confirms that the combination of `NAMAPENGGUNA` and `KATALALUAN` exists.",
+  "f5-3.3.7-q19": {
+    prompt: "These steps plan `JenisPengguna.php`. After it is built, the administrator is taken to the ordinary user page. Tap the wrong step.",
+    lines: { "0": "Receive the username and password from the form", "1": "Find the matching record in the PENGGUNA table", "2": "If the type is Pentadbir, open Pengguna.php", "3": "If the type is not Pentadbir, open Pengguna.php" },
+    explanation: "An administrator should be taken to `Admin.php`. Other users are taken to `Pengguna.php`.",
   },
-  "f5-3.3.7-q08": {
-    prompt: "Why must the element `<input type=\"password\" name=\"katalaluan\">` and `method=\"POST\"` be used in the form `LogMasuk.php`?",
-    options: { a: "`password` hides the characters typed, while `POST` does not display the form data in the URL.", b: "Because `method=\"GET\"` is not supported by any modern web browser.", c: "`type=\"password\"` encrypts the password before it is stored in MySQL, while `method=\"POST\"` deletes the password after it is sent.", d: "So that the user does not need to type a username when logging in." },
-    explanation: "`type=\"password\"` hides the password characters on the screen from being seen by people nearby, while the `POST` method sends form data without displaying it in the query string in the URL address bar. Neither of them encrypts the password.",
+  "f5-3.3.7-q20": {
+    prompt: "Complete the `type` value at `____` so that the typed password cannot be read on the screen.",
+    explanation: "`type=\"password\"` displays symbols such as dots, not the letters typed. `type=\"text\"` displays every letter.",
   },
   "f5-3.3.7-q09": {
     prompt: "In the table `PENGGUNA`, Farah's record has `NAMAPENGGUNA = 'farah'`, `KATALALUAN = '1234'` and `JENISPENGGUNA = 'Pengguna'`. What happens when Farah logs in with `'farah'` and `'1234'`?",

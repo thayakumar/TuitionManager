@@ -137,34 +137,19 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Tanya di mana kod itu dilaksanakan. Skrip pelayan dilaksanakan di pelayan, jadi ia boleh mencapai pangkalan data dan kodnya tidak dihantar kepada pengguna. Skrip klien dilaksanakan dalam pelayar, jadi responsnya segera tetapi bergantung pada pelayar itu.",
       },
       {
-        id: "f5-3.2.1-q03",
-        kind: "sort",
+        id: "f5-3.2.1-q18",
+        kind: "multi",
         skill: "recall",
-        prompt:
-          "Asingkan teknologi berikut kepada contoh Bahasa Penskripan Pelayan yang memproses data di pelayan web dan Bahasa Penanda / Penggayaan halaman.",
-        buckets: [
-          { id: "skrip", label: "Bahasa Penskripan Pelayan" },
-          { id: "penanda", label: "Bahasa Penanda & Penggayaan (Bukan Penskripan Pelayan)" },
+        prompt: "Pilih SEMUA **bahasa penskripan pelayan**.",
+        options: [
+          { id: "a", text: "ASP" },
+          { id: "b", text: "Perl" },
+          { id: "c", text: "HTML" },
+          { id: "d", text: "PHP" },
+          { id: "e", text: "CSS" },
         ],
-        cards: [
-          { id: "c1", text: "PHP (Hypertext Preprocessor)", bucket: "skrip" },
-          { id: "c2", text: "ASP (Active Server Pages)", bucket: "skrip" },
-          { id: "c3", text: "Perl", bucket: "skrip" },
-          { id: "c4", text: "Python", bucket: "skrip" },
-          {
-            id: "c5",
-            text: "HTML (HyperText Markup Language)",
-            bucket: "penanda",
-            misconception: "mc-f5-3b-client-vs-server",
-          },
-          {
-            id: "c6",
-            text: "CSS (Cascading Style Sheets)",
-            bucket: "penanda",
-            misconception: "mc-f5-3b-client-vs-server",
-          },
-        ],
-        explanation: "Bahasa penskripan boleh memproses data, contohnya mengira dan membuat keputusan. HTML hanya menandakan struktur halaman dan CSS hanya menetapkan rupanya, jadi kedua-duanya tidak memproses data di pelayan.",
+        answer: ["a", "b", "d"],
+        explanation: "PHP, ASP dan Perl memproses data di pelayan web. HTML membentuk struktur halaman dan CSS mengatur rupanya.",
       },
       {
         id: "f5-3.2.1-q04",
@@ -1197,6 +1182,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "strcmp memulangkan 0 hanya apabila kedua-dua teks sama. Huruf terakhir berbeza, jadi hasilnya bukan 0 dan syarat menjadi palsu.",
       },
+      {
+        id: "f5-3.2.3-q21",
+        kind: "order",
+        skill: "understand",
+        prompt: "Susun perkara yang berlaku apabila murid log masuk untuk melihat biodatanya sendiri.",
+        steps: [
+          { id: "s1", text: "Murid menaip nama pengguna dan kata laluan dalam borang" },
+          { id: "s2", text: "Borang menghantar data ke pelayan dengan `POST`" },
+          { id: "s3", text: "Skrip PHP membandingkan data itu dengan rekod yang disimpan" },
+          { id: "s4", text: "Pelayan menghantar halaman biodata murid itu kepada pelayar" },
+        ],
+        explanation: "Pelayan perlu mengenal pasti pengguna dahulu. Selepas itu barulah ia dapat menghasilkan halaman yang unik bagi pengguna tersebut.",
+      },
     ],
   },
 
@@ -1343,34 +1341,16 @@ export const checkpoints: Checkpoint[] = [
           "Menyimpan set data yang banyak di dalam fail membolehkan atur cara PHP mengimport dan memanipulasikannya (seperti mencari jumlah, purata atau senarai gred) dengan pantas tanpa kemasukan manual berulang.",
       },
       {
-        id: "f5-3.2.4-q08",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Apakah yang akan berlaku jika pembangun tersilap menulis `$f = fopen(\"Matematik.txt\", \"w\");` pada permulaan `gred.php` ketika mahu mengimport markah murid?",
-        options: [
-          {
-            id: "a",
-            text: "Kandungan asal fail `Matematik.txt` akan terpadam menjadi kosong sebaik sahaja fail dibuka",
-          },
-          {
-            id: "b",
-            text: "Atur cara tetap membaca semua nama dan markah murid seperti biasa tanpa sebarang perubahan",
-            misconception: "mc-f5-3b-fopen-mode-overwrite",
-          },
-          {
-            id: "c",
-            text: "Data baharu akan ditambah di bahagian penghujung fail teks secara automatik",
-            misconception: "mc-f5-3b-fopen-mode-overwrite",
-          },
-          {
-            id: "d",
-            text: "PHP akan menukarkan fail `Matematik.txt` menjadi jadual MySQL",
-          },
+        id: "f5-3.2.4-q19",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap mod capaian `fopen()` dengan kegunaannya.",
+        pairs: [
+          { id: "p1", left: "`\"r\"`", right: "Membaca fail sahaja" },
+          { id: "p2", left: "`\"w\"`", right: "Menulis dari awal fail" },
+          { id: "p3", left: "`\"a\"`", right: "Menulis di akhir fail" },
         ],
-        answer: "a",
-        explanation:
-          "Mod `\"w\"` memadamkan kandungan sedia ada dan membuka fail untuk ditulis sahaja; untuk mengimport atau membaca data fail teks, mod `\"r\"` wajib digunakan.",
+        explanation: "Untuk mengimport data, gunakan `\"r\"`. Gunakan `\"a\"` untuk menambah data di hujung fail. Gunakan `\"w\"` untuk menulis fail dari awal.",
       },
       {
         id: "f5-3.2.4-q09",
@@ -1989,27 +1969,20 @@ export const checkpoints: Checkpoint[] = [
           "Pemilih bagi atribut `class` mesti dimulakan dengan tanda titik, seperti `.tajuk` pada baris ke-5 yang berfungsi. Baris ke-4 `error { ... }` memilih elemen bernama `<error>` yang tidak wujud, maka ia mesti ditulis `.error { color: #FF0000; }` supaya `<span class=\"error\">` dipaparkan merah.",
       },
       {
-        id: "f5-3.2.6-q05",
+        id: "f5-3.2.6-q21",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Pengesahsahihan markah ujian ini mesti menerima angka dalam julat `0` hingga `100` sahaja. Namun, markah negatif seperti `-15` atau markah `120` masih diterima sebagai sah! Tekan baris syarat yang salah.",
+        prompt: "Markah mesti berada antara 0 dengan 100, tetapi skrip ini tetap menerima 120. Tekan baris yang salah.",
         lines: [
-          '$markah = $_POST["markah"];',
-          "if (empty($markah) && $markah !== '0') {",
-          '    $errMarkah = "Sila masukkan markah";',
-          "} elseif (!is_numeric($markah)) {",
-          '    $errMarkah = "Markah mestilah angka";',
+          "$markah = $_POST[\"markah\"];",
+          "if ($markah == \"\") {",
+          "    $ralat = \"Sila masukkan markah\";",
           "} elseif ($markah < 0 && $markah > 100) {",
-          '    $errMarkah = "Markah mestilah antara 0 hingga 100";',
+          "    $ralat = \"Markah mestilah antara 0 hingga 100\";",
           "}",
         ],
-        answer: 5,
-        lineTraps: {
-          "3": "mc-f5-3b-validation-logic",
-        },
-        explanation:
-          "Tiada nombor yang boleh menjadi kurang daripada 0 DAN lebih besar daripada 100 serentak! Operator logik pada baris ke-6 sepatutnya menggunakan ATAU (`||`), iaitu `elseif ($markah < 0 || $markah > 100)`.",
+        answer: 3,
+        explanation: "Tiada nombor yang kurang daripada 0 dan pada masa yang sama lebih daripada 100, jadi syarat itu tidak pernah benar. Gunakan `||` (atau).",
       },
       {
         id: "f5-3.2.6-q06",
@@ -2035,58 +2008,35 @@ export const checkpoints: Checkpoint[] = [
           "Elemen `<input>` menggunakan atribut `name=\"NoMurid\"`, tetapi baris ke-2 menyemak `$_POST[\"NomborMurid\"]` yang tidak wujud (maka `empty()` sentiasa benar). Ia mesti `$_POST[\"NoMurid\"]`.",
       },
       {
-        id: "f5-3.2.6-q07",
-        kind: "bug",
-        skill: "debug",
-        prompt:
-          "Skrip ini mahu memastikan kata laluan sekurang-kurangnya 8 aksara panjang, tetapi ia menolak kata laluan 10 aksara dan menerima kata laluan 3 aksara! Tekan baris yang salah.",
-        lines: [
-          '$pass = $_POST["katalaluan"];',
-          "if (empty($pass)) {",
-          '    $errPass = "Kata laluan wajib diisi";',
-          "} elseif (strlen($pass) > 8) {",
-          '    $errPass = "Kata laluan mestilah sekurang-kurangnya 8 aksara";',
-          "} else {",
-          '    $errPass = "";',
-          "}",
+        id: "f5-3.2.6-q22",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Borang pendaftaran kelab memerlukan nama, e-mel dan umur antara 13 dengan 17 tahun. Asingkan setiap input.",
+        buckets: [
+          { id: "b1", label: "Diterima" },
+          { id: "b2", label: "Ditolak" },
         ],
-        answer: 3,
-        lineTraps: {
-          "1": "mc-f5-3b-validation-logic",
-        },
-        explanation:
-          "Untuk memastikan panjang minimum 8 aksara, ralat patut dicetuskan apabila panjang kurang daripada 8 (`strlen($pass) < 8`), bukannya `> 8`.",
+        cards: [
+          { id: "c1", text: "Umur: 15", bucket: "b1", misconception: "mc-f5-3b-validation-logic" },
+          { id: "c2", text: "E-mel: aina@sekolah.my", bucket: "b1", misconception: "mc-f5-3b-validation-logic" },
+          { id: "c3", text: "Umur: 25", bucket: "b2", misconception: "mc-f5-3b-validation-logic" },
+          { id: "c4", text: "E-mel: aina.sekolah.my", bucket: "b2", misconception: "mc-f5-3b-validation-logic" },
+          { id: "c5", text: "Nama: (kosong)", bucket: "b2", misconception: "mc-f5-3b-validation-logic" },
+        ],
+        explanation: "25 berada di luar julat, `aina.sekolah.my` tiada simbol `@`, dan nama ialah medan wajib yang tidak boleh kosong.",
       },
       {
-        id: "f5-3.2.6-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Apakah fungsi `htmlspecialchars($_SERVER[\"PHP_SELF\"])` pada atribut `action` borang dalam `DaftarPelajar.php`?",
-        options: [
-          {
-            id: "a",
-            text: "Menukar aksara khas seperti `<` dan `>` kepada entiti HTML untuk menghalang suntikan skrip",
-          },
-          {
-            id: "b",
-            text: "Menyemak sama ada alamat e-mel pengguna mempunyai simbol `@` dan nama domain yang sah",
-            misconception: "mc-f5-3b-validation-logic",
-          },
-          {
-            id: "c",
-            text: "Menyimpan data borang secara automatik ke dalam jadual MySQL tanpa menggunakan `mysqli_query()`",
-            misconception: "mc-f5-3b-mysqli-sequence",
-          },
-          {
-            id: "d",
-            text: "Memastikan semua kotak teks yang bertanda `*` tidak dibiarkan kosong sebelum borang dihantar ke pelayan",
-            misconception: "mc-f5-3b-validation-logic",
-          },
+        id: "f5-3.2.6-q23",
+        kind: "match",
+        skill: "recall",
+        prompt: "Fungsi `htmlspecialchars()` menukar simbol khas kepada entiti HTML. Padankan setiap simbol dengan entitinya.",
+        pairs: [
+          { id: "p1", left: "`<` (kurang daripada)", right: "`&lt;`" },
+          { id: "p2", left: "`>` (lebih daripada)", right: "`&gt;`" },
+          { id: "p3", left: "`&` (dan)", right: "`&amp;`" },
+          { id: "p4", left: "`\"` (tanda petik berganda)", right: "`&quot;`" },
         ],
-        answer: "a",
-        explanation:
-          "Fungsi `htmlspecialchars()` menukarkan aksara khas HTML (`<` → `&lt;`, `>` → `&gt;`, `&` → `&amp;`, `\"` → `&quot;`, `'` → `&#039;`) untuk mengelakkan eksploitasi skrip berbahaya melalui URL borang.",
+        explanation: "`lt` ialah singkatan *less than*, `gt` ialah *greater than*, `amp` ialah *ampersand* dan `quot` ialah *quotation mark*.",
       },
       {
         id: "f5-3.2.6-q09",
@@ -2149,32 +2099,19 @@ export const checkpoints: Checkpoint[] = [
           "Pengesahsahihan sebelah pelanggan dengan JavaScript memberikan maklum balas serta-merta tanpa menunggu penghantaran ke pelayan, manakala pengesahsahihan sebelah pelayan kekal wajib untuk keselamatan data.",
       },
       {
-        id: "f5-3.2.6-q11",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Antara berikut, yang manakah BUKAN antara empat cara lazim pengesahsahihan (validation) pada input pengguna dalam borang laman web?",
+        id: "f5-3.2.6-q20",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA cara pengesahsahihan (validation) input dalam borang laman web.",
         options: [
-          {
-            id: "a",
-            text: "Membuat fail sandaran `.sql` menggunakan menu Export setiap kali pengguna menaip satu aksara",
-          },
-          {
-            id: "b",
-            text: "Memastikan kandungan medan input yang wajib diisi dengan data tidak dibiarkan kosong",
-          },
-          {
-            id: "c",
-            text: "Menyemak sama ada kandungan medan mematuhi format yang ditetapkan seperti e-mel atau nombor telefon",
-          },
-          {
-            id: "d",
-            text: "Menyemak kandungan medan angka sama ada mematuhi kriteria julat tertentu seperti markah antara 0 hingga 100",
-          },
+          { id: "a", text: "Mengisih rekod mengikut abjad" },
+          { id: "b", text: "Menyemak medan wajib tidak dibiarkan kosong" },
+          { id: "c", text: "Menyemak markah berada antara 0 dengan 100" },
+          { id: "d", text: "Menyemak format e-mel atau nombor telefon" },
+          { id: "e", text: "Membuat sandaran pangkalan data" },
         ],
-        answer: "a",
-        explanation:
-          "Empat cara lazim pengesahsahihan input ialah: menyemak medan wajib tidak kosong, menyemak pematuhan format (e-mel/telefon), menyemak kriteria angka (contohnya 0–100), dan menyemak sama ada borang telah dihantar ke pelayan.",
+        answer: ["b", "c", "d"],
+        explanation: "Pengesahsahihan memastikan input lengkap, mengikut format dan berada dalam julat yang betul. Sandaran dan isihan tidak menyemak input.",
       },
       {
         id: "f5-3.2.6-q12",
@@ -2420,33 +2357,17 @@ export const checkpoints: Checkpoint[] = [
           "Arahan `Export` mengeluarkan struktur serta data pangkalan data ke dalam fail sandaran `.sql`, manakala arahan `Import` memasukkan semula fail `.sql` tersebut untuk memulihkan pangkalan data.",
       },
       {
-        id: "f5-3.2.7-q07",
-        kind: "mcq",
+        id: "f5-3.2.7-q18",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Apakah fungsi pemilihan `Collation` (seperti `utf8_general_ci`) semasa membina pangkalan data baharu dalam `phpMyAdmin`?",
-        options: [
-          {
-            id: "a",
-            text: "Menetapkan piawaian pengekodan dan penyusunan huruf serta angka dalam pangkalan data",
-          },
-          {
-            id: "b",
-            text: "Menetapkan kata laluan pentadbir bagi pelayan Apache dan MySQL dalam pakej XAMPP sebelum pangkalan data dibina",
-          },
-          {
-            id: "c",
-            text: "Membuat jadual sandaran automatik setiap jam ke dalam fail teks `.txt`",
-            misconception: "mc-f5-3b-backup-vs-restore",
-          },
-          {
-            id: "d",
-            text: "Menghapuskan semua medan yang mempunyai data berulang",
-          },
+        prompt: "Padankan setiap pilihan phpMyAdmin dengan kegunaannya.",
+        pairs: [
+          { id: "p1", left: "Export", right: "Membuat sandaran pangkalan data" },
+          { id: "p2", left: "Import", right: "Memulihkan pangkalan data daripada fail sandaran" },
+          { id: "p3", left: "Structure", right: "Mengubah medan dalam jadual" },
+          { id: "p4", left: "Collation", right: "Menetapkan standard penyusunan huruf dan angka" },
         ],
-        answer: "a",
-        explanation:
-          "`Collation` mengandungi piawaian penyusunan huruf dan angka dalam jadual pangkalan data; buku teks menetapkan pemilihan `utf8_general_ci`.",
+        explanation: "`Export` mengeluarkan data ke dalam fail dan `Import` memasukkannya semula. `Structure` mengubah jadual, dan `Collation` dipilih semasa pangkalan data dibina.",
       },
       {
         id: "f5-3.2.7-q08",
@@ -2705,20 +2626,17 @@ export const checkpoints: Checkpoint[] = [
           "PHP mengambil nilai pilihan `<select>` berdasarkan atribut `name=\"Negeri\"` (bukannya atribut `id=\"PilihanNegeri\"`).",
       },
       {
-        id: "f5-3.2.8-q05",
-        kind: "input",
-        skill: "apply",
-        prompt:
-          "Lengkapkan pengendali SQL pada `____` untuk mencari semua murid yang namanya bermula dengan perkataan `'Siti'` diikuti sebarang aksara (`'Siti%'`).",
-        code: "SELECT * FROM MURID WHERE NAMA ____ 'Siti%';",
-        accept: ["LIKE"],
-        placeholder: "Pengendali padanan corak SQL",
-        traps: [
-          { answer: "=", misconception: "mc-f5-3b-query-action-vs-select" },
-          { answer: "==", misconception: "mc-f5-3b-query-action-vs-select" },
+        id: "f5-3.2.8-q19",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Pertanyaan ini sepatutnya memaparkan murid yang lahir di Kedah, tetapi tiada rekod dipaparkan. Medan `NEGERILAHIR` menyimpan negeri lahir. Tekan baris yang salah.",
+        lines: [
+          "SELECT NAMA, KELAS",
+          "FROM MURID",
+          "WHERE NAMA = 'KEDAH';",
         ],
-        explanation:
-          "Pengendali `LIKE` digunakan bersama aksara kad liar `%` dalam klausa `WHERE` untuk pencarian padanan corak teks separa.",
+        answer: 2,
+        explanation: "Syarat itu mencari murid yang **bernama** KEDAH. Gunakan `WHERE NEGERILAHIR = 'KEDAH';`.",
       },
       {
         id: "f5-3.2.8-q06",
@@ -2798,32 +2716,18 @@ export const checkpoints: Checkpoint[] = [
           "Simbol `*` dalam `SELECT *` mewakili semua lajur/medan dalam jadual, manakala menyenaraikan `NAMA, KELAS` mengehadkan hasil pertanyaan kepada dua lajur tersebut sahaja.",
       },
       {
-        id: "f5-3.2.8-q09",
-        kind: "mcq",
+        id: "f5-3.2.8-q20",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Dalam pernyataan `CREATE TABLE MURID ( ..., UNIQUE KEY NOMURID (NOMURID) );`, apakah fungsi kekangan `UNIQUE KEY` pada medan `NOMURID`?",
-        options: [
-          {
-            id: "a",
-            text: "Memastikan tiada dua rekod murid dalam jadual mempunyai nilai `NOMURID` yang sama",
-          },
-          {
-            id: "b",
-            text: "Membenarkan semua murid berkongsi nilai `NOMURID` yang sama di dalam jadual",
-          },
-          {
-            id: "c",
-            text: "Menyulitkan nama murid secara automatik apabila dipaparkan dalam jadual HTML",
-          },
-          {
-            id: "d",
-            text: "Menghalang medan `NOMURID` daripada digunakan dalam klausa `WHERE`",
-          },
+        prompt: "Padankan setiap keperluan dengan pertanyaan SQL yang sesuai.",
+        pairs: [
+          { id: "p1", left: "Membina jadual baharu", right: "`CREATE TABLE`" },
+          { id: "p2", left: "Menambah rekod seorang murid baharu", right: "`INSERT INTO`" },
+          { id: "p3", left: "Menukar kelas seorang murid", right: "`UPDATE`" },
+          { id: "p4", left: "Membuang rekod murid yang telah berpindah", right: "`DELETE`" },
+          { id: "p5", left: "Memaparkan senarai murid", right: "`SELECT`" },
         ],
-        answer: "a",
-        explanation:
-          "`UNIQUE KEY` menjamin keunikan nilai dalam lajur `NOMURID` supaya setiap rekod murid mempunyai pengecam yang berbeza.",
+        explanation: "`SELECT` hanya memaparkan data. Empat pertanyaan yang lain mengubah pangkalan data.",
       },
       {
         id: "f5-3.2.8-q10",
@@ -3073,34 +2977,23 @@ export const checkpoints: Checkpoint[] = [
           "Pendaftaran (`INSERT INTO`) mencipta akaun dalam pangkalan data terlebih dahulu, diikuti log masuk (`SELECT` + `mysqli_num_rows`) yang melencongkan ahli yang sah ke halaman `Masuk.php`.",
       },
       {
-        id: "f5-3.2.9-q06",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Apakah fungsi `mysqli_num_rows($rekod)` dalam skrip `ProsesMasuk.php`?",
-        options: [
-          {
-            id: "a",
-            text: "Mengira bilangan baris rekod yang dipulangkan oleh pertanyaan `SELECT` dalam `$rekod`",
-          },
-          {
-            id: "b",
-            text: "Menambah satu baris rekod pengguna baharu ke dalam jadual `PENGGUNA`",
-            misconception: "mc-f5-3b-query-action-vs-select",
-          },
-          {
-            id: "c",
-            text: "Mengambil nilai teks medan `NAMAPENGGUNA` sebagai sebuah tatasusunan bersekutu",
-            misconception: "mc-f5-3b-mysqli-sequence",
-          },
-          {
-            id: "d",
-            text: "Menghapuskan semua baris yang mempunyai kata laluan yang salah",
-          },
+        id: "f5-3.2.9-q17",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Jadual `PENGGUNA` di bawah digunakan semasa log masuk. Asingkan setiap cubaan log masuk.",
+        code: "NAMAPENGGUNA | KATALALUAN\naina         | Kucing12\nravi         | Bola345",
+        buckets: [
+          { id: "b1", label: "Berjaya" },
+          { id: "b2", label: "Gagal" },
         ],
-        answer: "a",
-        explanation:
-          "Jika `mysqli_num_rows($rekod)` memulangkan nilai `> 0`, bermakna terdapat rekod ahli yang sepadan dengan nama pengguna dan kata laluan yang dimasukkan.",
+        cards: [
+          { id: "c1", text: "aina dengan Kucing12", bucket: "b1" },
+          { id: "c2", text: "ravi dengan Bola345", bucket: "b1" },
+          { id: "c3", text: "aina dengan Bola345", bucket: "b2" },
+          { id: "c4", text: "ravi dengan Kucing12", bucket: "b2" },
+          { id: "c5", text: "siti dengan Kucing12", bucket: "b2" },
+        ],
+        explanation: "Log masuk berjaya hanya apabila nama pengguna **dan** kata laluan sepadan dengan rekod yang sama. Nama `siti` tiada dalam jadual.",
       },
       {
         id: "f5-3.2.9-q07",
@@ -3524,35 +3417,14 @@ export const checkpoints: Checkpoint[] = [
           "Pengesahan pengguna memastikan hanya pengguna yang dibenarkan (contohnya pekerja syarikat atau pentadbir) dapat mencapai dan mengubah data mengikut peringkat hak capaian masing-masing.",
       },
       {
-        id: "f5-3.2.10-q09",
-        kind: "mcq",
-        skill: "analyse",
-        prompt:
-          "Dalam borang `Kemaskini.php`, mengapakah elemen `<input type=\"hidden\" name=\"nomurid\" value=\"<?php print $noM; ?>\">` diperlukan sedangkan `No Murid` sudah dipaparkan sebagai teks biasa di skrin?",
-        options: [
-          {
-            id: "a",
-            text: "Menghantar `nomurid` ke `ProsesKemaskini.php` melalui `$_POST` tanpa membenarkan pengguna menyuntingnya",
-          },
-          {
-            id: "b",
-            text: "Memaparkan nombor murid sebagai simbol asterisk `*` seperti medan kata laluan supaya tidak dapat dibaca",
-            misconception: "mc-f5-3b-input-type",
-          },
-          {
-            id: "c",
-            text: "Menukar kaedah borang daripada `POST` kepada `GET` secara automatik",
-            misconception: "mc-f5-3b-post-vs-get",
-          },
-          {
-            id: "d",
-            text: "Kerana teks biasa dalam tag `<p><b>...</b></p>` sudah dihantar secara automatik ke dalam `$_POST` bersama borang",
-            misconception: "mc-f5-3b-form-name-mismatch",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Teks biasa di dalam `<p>` tidak dihantar bersama data borang. Medan `<input type=\"hidden\">` menyimpan dan menghantar `nomurid` ke `ProsesKemaskini.php` untuk digunakan dalam klausa `WHERE NOMURID = '$nomurid'` tanpa boleh diubah oleh pengguna.",
+        id: "f5-3.2.10-q19",
+        kind: "input",
+        skill: "apply",
+        prompt: "Kelas murid bernombor `CL005` perlu ditukar. Lengkapkan nama medan pada `____` supaya hanya rekod murid itu dikemas kini. Jadual `MURID` mempunyai medan `NOMURID`, `NAMA` dan `KELAS`.",
+        code: "UPDATE MURID SET KELAS = '5 Amanah'\nWHERE ____ = 'CL005';",
+        inputMode: "text",
+        accept: ["NOMURID"],
+        explanation: "`NOMURID` mengenal pasti seorang murid sahaja. Tanpa `WHERE` yang betul, rekod murid lain mungkin turut berubah.",
       },
       {
         id: "f5-3.2.10-q10",
@@ -3586,34 +3458,18 @@ export const checkpoints: Checkpoint[] = [
           "Aliran pengemaskinian bermula dengan `Senarai.php` (memaparkan semua rekod dengan pautan pilih), diikuti `Kemaskini.php` (mengambil & memaparkan 1 rekod terpilih dalam borang), dan diakhiri `ProsesKemaskini.php` (`UPDATE ... SET ... WHERE`).",
       },
       {
-        id: "f5-3.2.10-q11",
-        kind: "mcq",
+        id: "f5-3.2.10-q20",
+        kind: "order",
         skill: "understand",
-        prompt:
-          "Dalam `Kemaskini.php`, mengapakah fungsi `htmlspecialchars($row['NAMA'], ENT_QUOTES)` digunakan sebelum nilai `$nama` dimasukkan ke dalam atribut `value='<?php print $nama; ?>'`?",
-        options: [
-          {
-            id: "a",
-            text: "Supaya tanda petikan dalam nama seperti `Dato' Ali` tidak menamatkan atribut `value='...'` lebih awal",
-          },
-          {
-            id: "b",
-            text: "Menukar semua huruf kecil dalam nama murid kepada huruf besar sebelum dipaparkan di dalam kotak teks borang",
-          },
-          {
-            id: "c",
-            text: "Memisahkan nama penuh murid kepada beberapa elemen tatasusunan berdasarkan koma",
-            misconception: "mc-f5-3b-explode-index",
-          },
-          {
-            id: "d",
-            text: "Menyemak sama ada nama murid tersebut merupakan alamat e-mel yang sah",
-            misconception: "mc-f5-3b-validation-logic",
-          },
+        prompt: "Susun langkah guru mengemas kini alamat seorang murid melalui laman web.",
+        steps: [
+          { id: "s1", text: "Guru log masuk dan disahkan sebagai pengguna" },
+          { id: "s2", text: "Guru memilih rekod murid daripada senarai" },
+          { id: "s3", text: "Borang memaparkan data asal murid" },
+          { id: "s4", text: "Guru menaip alamat baharu dan menekan butang Kemaskini" },
+          { id: "s5", text: "Skrip menyimpan data baharu dengan `UPDATE`" },
         ],
-        answer: "a",
-        explanation:
-          "Bendera `ENT_QUOTES` dalam `htmlspecialchars()` menukar kedua-dua tanda petikan tunggal dan berkembar kepada entiti HTML supaya nilai yang mengandungi tanda `'` dipaparkan dengan lengkap dan selamat di dalam kotak input.",
+        explanation: "Pengguna disahkan dahulu supaya orang yang tidak berhak tidak dapat mengubah data. Rekod dipilih, diubah dan akhirnya disimpan.",
       },
       {
         id: "f5-3.2.10-q12",
@@ -3740,39 +3596,18 @@ export const checkpoints: Checkpoint[] = [
     draw: 9,
     items: [
       {
-        id: "f5-3.2-b01",
+        id: "f5-3.2-b19",
         kind: "match",
         skill: "recall",
-        prompt:
-          "Kunci 1: Padankan setiap fungsi PHP dengan tugas tepatnya dalam pembangunan laman web pelayan.",
+        prompt: "Kunci 1: Padankan setiap kod PHP dengan tugasnya.",
         pairs: [
-          {
-            id: "p1",
-            left: "fopen('data.txt', 'a')",
-            right: "Membuka fail teks untuk menambah data baharu di penghujung fail",
-          },
-          {
-            id: "p2",
-            left: "explode(',', fgets($f))",
-            right: "Membaca sebaris teks daripada fail dan memecahkannya kepada tatasusunan mengikut koma",
-          },
-          {
-            id: "p3",
-            left: "mysqli_fetch_array($hasil)",
-            right: "Mengambil satu baris rekod daripada keputusan pertanyaan SQL sebagai tatasusunan",
-          },
-          {
-            id: "p4",
-            left: "filter_var($e, FILTER_VALIDATE_EMAIL)",
-            right: "Menyemak sama ada rentetan input mematuhi format alamat e-mel yang sah",
-          },
-          {
-            id: "p5",
-            left: "session_start()",
-            right: "Memulakan atau menyambung sesi pengguna sebelum mencapai pemboleh ubah $_SESSION",
-          },
+          { id: "p1", left: "`fopen(\"data.txt\", \"a\")`", right: "Membuka fail untuk menambah data di akhir fail" },
+          { id: "p2", left: "`explode(\",\", $baris)`", right: "Memecahkan teks mengikut koma" },
+          { id: "p3", left: "`mysqli_fetch_array($hasil)`", right: "Mengambil satu baris rekod daripada hasil pertanyaan" },
+          { id: "p4", left: "`filter_var($e, FILTER_VALIDATE_EMAIL)`", right: "Menyemak format e-mel" },
+          { id: "p5", left: "`header(\"location:Senarai.php\")`", right: "Membuka laman `Senarai.php`" },
         ],
-        explanation: "Perhatikan petunjuk dalam nama fungsi: mod `'a'` ialah append (tambah di hujung), `explode` memecahkan teks, `fetch` mengambil rekod, dan `filter_var` dengan `VALIDATE_EMAIL` menyemak e-mel. `session_start()` mesti dipanggil dahulu sebelum `$_SESSION` digunakan.",
+        explanation: "Lihat nama fungsi: `fopen` membuka fail, `explode` memecahkan teks, `fetch` mengambil rekod, `filter` menyaring input dan `location` menuju ke laman lain.",
       },
       {
         id: "f5-3.2-b02",
@@ -3819,38 +3654,19 @@ export const checkpoints: Checkpoint[] = [
         explanation: "`CREATE`, `INSERT` dan `UPDATE` mengubah pangkalan data, jadi ketiga-tiganya ialah pertanyaan tindakan. `SELECT` hanya membaca dan memaparkan rekod tanpa mengubahnya.",
       },
       {
-        id: "f5-3.2-b03",
+        id: "f5-3.2-b20",
         kind: "multi",
         skill: "understand",
-        prompt:
-          "Kunci 3: Pilih SEMUA pernyataan yang BENAR mengenai pemprosesan bahasa penskripan pelayan PHP dan keselamatannya.",
+        prompt: "Kunci 3: Pilih SEMUA pernyataan yang BENAR tentang PHP.",
         options: [
-          {
-            id: "a",
-            text: "Kod PHP dilaksanakan sepenuhnya pada komputer pelayan web dan keputusannya dihantar kepada pelayar sebagai HTML",
-          },
-          {
-            id: "b",
-            text: "Pengesahsahihan data wajar dilakukan di sebelah klien (responsif) dan juga di sebelah pelayan (keselamatan pangkalan data)",
-          },
-          {
-            id: "c",
-            text: "Fungsi htmlspecialchars() menukarkan aksara khas seperti < dan > kepada entiti HTML seperti &lt; dan &gt;",
-          },
-          {
-            id: "d",
-            text: "Pelayar web pelanggan boleh melihat kod sumber sambungan mysqli_connect() melalui fungsi 'View Page Source'",
-            misconception: "mc-f5-3b-client-vs-server",
-          },
-          {
-            id: "e",
-            text: "Mod capaian fopen('fail.txt', 'w') mengekalkan semua rekod lama dan menambah teks baharu di hujung fail",
-            misconception: "mc-f5-3b-fopen-mode-overwrite",
-          },
+          { id: "a", text: "`fopen(\"fail.txt\", \"r\")` membenarkan data baharu ditulis", misconception: "mc-f5-3b-fopen-mode-overwrite" },
+          { id: "b", text: "Kod PHP dilaksanakan oleh pelayar web pengguna", misconception: "mc-f5-3b-client-vs-server" },
+          { id: "c", text: "Kod PHP dilaksanakan di pelayan dan hasilnya dihantar ke pelayar sebagai HTML" },
+          { id: "d", text: "`htmlspecialchars()` menukar `<` kepada `&lt;`" },
+          { id: "e", text: "PHP boleh menyemak input yang dihantar melalui borang" },
         ],
-        answer: ["a", "b", "c"],
-        explanation:
-          "PHP dilaksanakan di pelayan, jadi kodnya tidak kelihatan melalui 'View Page Source'. Pengesahan di sebelah klien memberi respons cepat, manakala pengesahan di sebelah pelayan memberi keselamatan. `htmlspecialchars()` menghalang suntikan skrip, dan mod `'w'` memadamkan kandungan asal fail.",
+        answer: ["c", "d", "e"],
+        explanation: "PHP ialah bahasa penskripan pelayan, jadi pelayar hanya menerima hasilnya. Mod `\"r\"` hanya untuk membaca fail.",
       },
       {
         id: "f5-3.2-b04",
@@ -3903,21 +3719,14 @@ export const checkpoints: Checkpoint[] = [
           "`$medan[0]` ialah `\"Ali\"`, manakala `$medan[1] = 80`, `$medan[2] = 70`, dan `$medan[3] = 90`. Jumlah ialah `80 + 70 + 90 = 240`, dan `$purata = 240 / 3 = 80`.",
       },
       {
-        id: "f5-3.2-b06",
+        id: "f5-3.2-b21",
         kind: "input",
         skill: "apply",
-        prompt:
-          "Kunci 6: Lengkapkan pemboleh ubah superglobal PHP pada `____` (termasuk tanda `$`) untuk membaca nilai `nomurid` apabila pengguna membuka pautan `Kemaskini.php?nomurid=M105`.",
-        code: '<?php\n$noM = ____[\'nomurid\'];\n?>',
+        prompt: "Kunci 6: Pengguna membuka pautan `Kemaskini.php?nomurid=M105`. Lengkapkan pemboleh ubah PHP pada `____` (termasuk tanda `$`) untuk membaca nilai `nomurid`.",
+        code: "<?php\n$noM = ____['nomurid'];\n?>",
+        inputMode: "text",
         accept: ["$_GET"],
-        placeholder: "Contoh: $_...",
-        traps: [
-          { answer: "$_POST", misconception: "mc-f5-3b-post-vs-get" },
-          { answer: "$_SESSION", misconception: "mc-f5-3b-session-start-missing" },
-          { answer: "$_SERVER", misconception: "mc-f5-3b-post-vs-get" },
-        ],
-        explanation:
-          "Parameter yang dihantar melalui rentetan pertanyaan URL (`?nomurid=M105`) dibaca pada halaman sasaran menggunakan pemboleh ubah superglobal `$_GET['nomurid']`.",
+        explanation: "Nilai selepas tanda `?` dalam pautan dibaca dengan `$_GET`. `$_POST` pula membaca data borang yang dihantar dengan `method=\"POST\"`.",
       },
       {
         id: "f5-3.2-b07",

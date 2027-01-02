@@ -1,16 +1,16 @@
-# Form 1 Chapter 2 teaching audit, updated 1 January 2027. One line per question:
+# Form 1 Chapter 2 teaching audit, updated 2 January 2027. One line per question:
 # id | verdict | what it tests | why it is worth testing | textbook page and part | note
-# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+# Verdicts: keep (complete in itself), rewritten (corrected, or written again in a clearer form), new (replaces a removed question, or adds a new format to the level)
 2.1.1-q01 | keep | Finding the column worth 8 | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
-2.1.1-q02 | optional | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) | Could be sharper. The question gives the sum 4 + 1, so students only copy it. Ask for 5 and leave out the sum.
+2.1.1-q02 | keep | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q03 | keep | The digits used in binary | Later questions use this term | p. 21: Nombor Perduaan dan Nombor Perpuluhan (stated in the book) |
 2.1.1-q04 | keep | The place value of a digit | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
-2.1.1-q05 | optional | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) | Could be sharper. Gives the sum 16 + 2. Remove it.
+2.1.1-q05 | keep | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q06 | keep | Spotting an invalid binary number | Checks the reason, not only the steps | p. 21: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q07 | keep | The value of one digit | Place value is the base for every conversion later | p. 21: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
-2.1.1-q08 | optional | The largest 4-bit value | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) | Could be sharper. Tells students to switch every bit on. Ask for the largest value and let them work it out.
+2.1.1-q08 | keep | The largest 4-bit value | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q09 | keep | How place values grow in base 2 and base 10 | Checks the reason, not only the steps | p. 23: Nombor Perduaan dan Nombor Perpuluhan (stated in the book) |
-2.1.1-q10 | optional | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) | Could be sharper. Gives the sum 32 + 4. Remove it.
+2.1.1-q10 | keep | Building a number from place values | Place value is the base for every conversion later | p. 23: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q11 | keep | What adding a 0 on the right does | Checks the reason, not only the steps | p. 33: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q12 | keep | Working out a power of 2 | Place value is the base for every conversion later | p. 24: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
 2.1.1-q13 | keep | Writing On and Off as 1 and 0 | Links binary to real hardware | p. 20: Nombor Perduaan dan Nombor Perpuluhan (book method, new case) |
@@ -40,14 +40,14 @@
 2.1.3-q01 | keep | Decimal to binary, 4 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q02 | keep | Decimal to binary, 5 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q03 | keep | Decimal to binary, 6 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
-2.1.3-q04 | optional | Reading remainders in the right direction | The most common mistake in this method | p. 26: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) | Could be sharper. Two options explain which direction they use, so the right one is easy to spot. Show the numbers only.
+2.1.3-q04 | keep | Reading remainders in the right direction | The most common mistake in this method | p. 26: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q05 | keep | Decimal to binary, typed | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q06 | keep | Decimal to binary, 6 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q08 | keep | When to stop dividing | Checks the reason, not only the steps | p. 26: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (stated in the book) |
 2.1.3-q09 | keep | Decimal to binary, typed | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q10 | keep | Decimal to binary, 7 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q11 | keep | The fewest bits a number needs | Joins place value with conversion | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
-2.1.3-q12 | optional | Decimal to binary, 5 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) | Could be sharper. One switch question too many on the same skill. Ask students to put the division steps in order instead.
+2.1.3-q12 | keep | Decimal to binary, 5 bits | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q13 | keep | Telling the two conversion methods apart | Later questions use this term | p. 27: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (stated in the book) |
 2.1.3-q14 | keep | Testing against the current remainder | The step students get wrong in this method | p. 27: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
 2.1.3-q15 | keep | Decimal to binary by taking away | Conversion is the core skill of this standard | p. 25: Penukaran Nombor Perpuluhan kepada Nombor Perduaan (book method, new case) |
@@ -65,8 +65,8 @@
 2.1.4-q08 | keep | Adding 5-bit numbers | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
 2.1.4-q09 | keep | Adding 6-bit numbers | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
 2.1.4-q10 | keep | How to check a sum | Students learn to check their own answers | p. 38: Penambahan Dua Nombor Perduaan (stated in the book) |
-2.1.4-q11 | optional | Adding with a double carry | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) | Could be sharper. Eleven questions here are plain sums. Give a finished sum with one wrong line and ask students to tap it.
-2.1.4-q12 | optional | A carry that runs through every column | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) | Could be sharper. Repeats q05. Give a sum with missing digits to fill in.
+2.1.4-q11 | keep | Adding with a double carry | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
+2.1.4-q12 | keep | A carry that runs through every column | Carrying is where most students go wrong | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
 2.1.4-q13 | keep | What binary and decimal adding share | Checks the reason, not only the steps | p. 28: Penambahan Dua Nombor Perduaan (stated in the book) |
 2.1.4-q14 | keep | Lining up numbers of different length | A real source of mistakes | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
 2.1.4-q15 | keep | Adding two 8-bit numbers | The size the standard uses | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
@@ -75,7 +75,7 @@
 2.1.4-q18 | keep | Checking in decimal | Students learn to check their own answers | p. 29: Penambahan Dua Nombor Perduaan (book method, new case) |
 2.1.5-q01 | keep | Finding a wrong line in a subtraction | Finding a mistake shows deeper understanding than calculating | p. 31: Penolakan Dua Nombor Perduaan (book method, new case) |
 2.1.5-q02 | keep | What to do with 0 - 1 | Every borrow depends on it | p. 31: Penolakan Dua Nombor Perduaan (stated in the book) |
-2.1.5-q03 | optional | Finding a borrow that was not recorded | Borrowing is where most students go wrong | p. 31: Penolakan Dua Nombor Perduaan (book method, new case) | Could be sharper. Line 3 packs four columns into brackets and is hard to read. Lay the digits out in columns.
+2.1.5-q03 | keep | Finding a borrow that was not recorded | Borrowing is where most students go wrong | p. 31: Penolakan Dua Nombor Perduaan (book method, new case) |
 2.1.5-q04 | keep | Subtracting with a borrow | Borrowing is where most students go wrong | p. 31: Penolakan Dua Nombor Perduaan (book method, new case) |
 2.1.5-q05 | keep | The four subtraction rules | Students need the rules by heart | p. 31: Penolakan Dua Nombor Perduaan (stated in the book) |
 2.1.5-q06 | keep | Borrowing across several zeros | Borrowing is where most students go wrong | p. 31: Penolakan Dua Nombor Perduaan (book method, new case) |
@@ -141,14 +141,14 @@
 2.2.1-q14 | keep | The resolution needed for printing | A real use of dpi | p. 40: Unit Ukuran bagi Imej Digital dan Audio Digital (stated in the book) |
 2.2.2-q01 | keep | Which formats can be compressed | Compression explains the size difference | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q02 | keep | The best format for each use | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (book method, new case) |
-2.2.2-q03 | optional | Why JPG is smaller than BMP | Checks the reason, not only the steps | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) | Could be sharper. "JPG supports only 2 colours" is not believable. Use a real misunderstanding.
+2.2.2-q03 | keep | Why JPG is smaller than BMP | Checks the reason, not only the steps | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q04 | keep | GIF and BMP features | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
-2.2.2-q05 | optional | Why printers prefer TIFF | Checks the reason, not only the steps | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) | Could be sharper. "TIFF is an audio format" gives the question away. Use a believable wrong reason.
+2.2.2-q05 | keep | Why printers prefer TIFF | Checks the reason, not only the steps | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q06 | keep | What a 256-colour limit does to a photo | Checks the reason, not only the steps | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (book method, new case) |
 2.2.2-q07 | keep | Full names of the formats | Later questions use this term | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q08 | keep | Ordering files by size | Shows how one setting changes size or quality | p. 146: Perkaitan Saiz Fail Imej dengan Format Fail (not checked before) |
 2.2.2-q09 | keep | Which format can be animated | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
-2.2.2-q10 | optional | Formats that load fast on a website | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (book method, new case) | Could be sharper. The TIFF card already says the file is large. Remove those words.
+2.2.2-q10 | keep | Formats that load fast on a website | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (book method, new case) |
 2.2.2-q11 | rewritten | The name of a program | Later questions use this term | p. 49: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q12 | keep | A fifth image format | Later questions use this term | p. 49: Perkaitan Saiz Fail Imej dengan Format Fail (stated in the book) |
 2.2.2-q13 | keep | Which pictures suit GIF | Choosing the right format is a real decision | p. 48: Perkaitan Saiz Fail Imej dengan Format Fail (book method, new case) |
@@ -181,7 +181,7 @@
 2.2.4-q08 | keep | Why 16-bit sounds better than 8-bit | Checks the reason, not only the steps | p. 46: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) |
 2.2.4-q09 | keep | Size of a mono recording | Size calculation is the core skill of this standard | p. 62: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (book method, new case) |
 2.2.4-q10 | keep | Three settings changed at once | Factors multiply, they do not add | p. 62: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (book method, new case) |
-2.2.4-q11 | optional | What L and R mean on a figure | Later questions use this term | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) | Could be sharper. Asks about a label on the book's figure. Ask when stereo is worth the bigger file.
+2.2.4-q11 | keep | What L and R mean on a figure | Later questions use this term | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) |
 2.2.4-q12 | keep | Channels in mono | Later questions use this term | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) |
 2.2.4-q13 | keep | The unit of bit rate | Students must know which unit measures what | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) |
 2.2.4-q14 | keep | What 128,000 bps means | Students must know which unit measures what | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (stated in the book) |
@@ -193,19 +193,19 @@
 2.2.4-q20 | keep | Finding the number of channels | Uses the formula backwards | p. 53: Perhubungan antara Saiz Audio dengan Kadar Kedalaman Bit (bit rate) (book method, new case) |
 2.2.5-q01 | keep | Which format is audio | Later questions use this term | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q02 | keep | Why MIDI is small and holds no voice | Checks the reason, not only the steps | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
-2.2.5-q03 | optional | Ordering WAV, MP3 and MIDI by size | Shows how one setting changes size or quality | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) | Could be sharper. An ordering question in multiple choice. Let students drag the order.
+2.2.5-q03 | keep | Ordering WAV, MP3 and MIDI by size | Shows how one setting changes size or quality | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q04 | keep | Facts about MP3 | Choosing the right format is a real decision | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q05 | keep | The best format for a master recording | Choosing the right format is a real decision | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) |
-2.2.5-q06 | optional | Compressed and uncompressed pairs | Choosing the right format is a real decision | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) | Could be sharper. Students must work out what the pair means first. Ask them to sort six formats instead.
+2.2.5-q06 | keep | Compressed and uncompressed pairs | Choosing the right format is a real decision | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) |
 2.2.5-q07 | keep | Formats that hold real sound | Choosing the right format is a real decision | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) |
 2.2.5-q08 | keep | How many songs fit in 1 GB | Joins format with unit conversion | p. 61: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q09 | keep | A use that MIDI cannot do | Choosing the right format is a real decision | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) |
 2.2.5-q10 | keep | Why MP3 to WAV restores nothing | Checks the reason, not only the steps | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (book method, new case) |
 2.2.5-q11 | rewritten | The name of a program | Later questions use this term | p. 53: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
-2.2.5-q12 | optional | Facts about WAV | Choosing the right format is a real decision | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) | Could be sharper. Same style as q04 and q18. Ask students to sort facts into WAV, MP3 and MIDI.
+2.2.5-q12 | keep | Facts about WAV | Choosing the right format is a real decision | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q13 | keep | What WAV stands for | Later questions use this term | p. 55: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
-2.2.5-q14 | optional | What MP3 stands for | Later questions use this term | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) | Could be sharper. Three questions ask what letters stand for. Join them in one matching question.
-2.2.5-q15 | optional | What MIDI stands for | Later questions use this term | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) | Could be sharper. Same as q14.
+2.2.5-q14 | keep | What MP3 stands for | Later questions use this term | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
+2.2.5-q15 | keep | What MIDI stands for | Later questions use this term | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q16 | keep | When MIDI can sound better than WAV | Checks the reason, not only the steps | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q17 | keep | Which conversions are easy | Choosing the right format is a real decision | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
 2.2.5-q18 | keep | Who developed which format | Later questions use this term | p. 56: Saiz Fail dan Kualiti untuk Audio yang Sama dalam Pelbagai Format Fail (stated in the book) |
@@ -215,8 +215,8 @@
 2.2.6-q02 | keep | Ordering sizes with different units | Unit conversion is the core skill of this standard | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q03 | keep | Ordering when the number misleads | Students often compare the number and ignore the unit | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q04 | keep | Bytes in 1 KB | Unit conversion is the core skill of this standard | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (stated in the book) |
-2.2.6-q05 | optional | KB to MB | Unit conversion is the core skill of this standard | p. 63: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) | Could be sharper. Each option shows its working, so students can pick the right method without calculating. Show the numbers only.
-2.2.6-q06 | optional | KB to bits | Unit conversion is the core skill of this standard | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) | Could be sharper. The options explain their own mistakes, such as "forgot to multiply by 8". Show the numbers only.
+2.2.6-q05 | keep | KB to MB | Unit conversion is the core skill of this standard | p. 63: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
+2.2.6-q06 | keep | KB to bits | Unit conversion is the core skill of this standard | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q07 | keep | The steps from bits to MB | Unit conversion is the core skill of this standard | p. 63: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q08 | keep | GB to MB | Unit conversion is the core skill of this standard | p. 61: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q09 | keep | Ordering files of different types | Students often judge by type, not size | p. 60: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
@@ -224,7 +224,7 @@
 2.2.6-q11 | keep | Characters to KB | Unit conversion is the core skill of this standard | p. 61: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
 2.2.6-q12 | keep | Ordering five recording settings by size | Joins the size formula with comparison | p. 62: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (stated in the book) |
 2.2.6-q13 | keep | The steps to find a size in MB | Unit conversion is the core skill of this standard | p. 63: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (book method, new case) |
-2.2.6-q14 | optional | Storage that holds about 100 films | Students must know which unit measures what | p. 61: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (stated in the book) | Could be sharper. Asks students to remember one line of a table. Ask them to calculate how many files fit.
+2.2.6-q14 | keep | Storage that holds about 100 films | Students must know which unit measures what | p. 61: Penukaran Saiz Data dari Bit ke Bait, Kilobait, Megabait, Gigabait dan Terabait bagi Fail Audio dan Imej (stated in the book) |
 2.2-q01 | keep | Image size in KB | Mixed review of the whole section | p. 61: Ukuran Data (book method, new case) |
 2.2-q02 | keep | Audio size in KB | Mixed review of the whole section | p. 62: Ukuran Data (book method, new case) |
 2.2-q03 | keep | Image formats and audio formats | Mixed review of the whole section | p. 55: Ukuran Data (stated in the book) |
@@ -237,7 +237,7 @@
 2.2-q10 | keep | TB to GB | Mixed review of the whole section | p. 61: Ukuran Data (book method, new case) |
 2.2-q11 | keep | Changes that make an image bigger | Mixed review of the whole section | p. 50: Ukuran Data (stated in the book) |
 2.2-q12 | keep | The steps of digitising sound | Mixed review of the whole section | p. 46: Ukuran Data (stated in the book) |
-2.2-q13 | optional | Sample rates for each use | Mixed review of the whole section | p. 46: Ukuran Data (stated in the book) | Could be sharper. Asks students to remember exact numbers from a table. Ask them to order the uses from low to high quality.
+2.2-q13 | keep | Sample rates for each use | Mixed review of the whole section | p. 46: Ukuran Data (stated in the book) |
 2.2-q14 | keep | Media that store images | Mixed review of the whole section | p. 39: Ukuran Data (stated in the book) |
 2.2-q15 | keep | Image size in KB | Mixed review of the whole section | p. 61: Ukuran Data (book method, new case) |
 2.2-q16 | keep | Finding width and height added instead of multiplied | Mixed review of the whole section | p. 61: Ukuran Data (book method, new case) |

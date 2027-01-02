@@ -160,6 +160,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Each hand has eight fingers", b: "They count all ten fingers", c: "There are eight spaces between the fingers", d: "They write only the digits 1 to 8" },
     explanation: "Each hand has four spaces between the fingers, so two hands have eight. Counting with eight spaces gives a Base 8 system.",
   },
+  "f2-1.1.1-q17": {
+    prompt: "Match each octal number with the octal number that comes after it.",
+    explanation: "The largest octal digit is 7. After 7, the digit goes back to 0 and 1 is carried to the place on the left.",
+  },
   "f2-1.1.2-i-q01": {
     prompt: "Convert the decimal number `58₁₀` to an octal number using the method of dividing by 8 and using the remainders. (Write the digits only, without the subscript)",
     explanation: "58 ÷ 8 = 7 remainder 2; 7 ÷ 8 = 0 remainder 7. Reading the remainders from bottom to top gives 72₈.",
@@ -245,6 +249,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Complete the working for `147₁₀`:\n`147 ÷ 8 = 18 remainder X`\n`18 ÷ 8 = 2 remainder Y`\n`2 ÷ 8 = 0 remainder 2`\nWhat are X and Y?",
     explanation: "18 × 8 = 144, so X is 147 − 144 = 3. 2 × 8 = 16, so Y is 18 − 16 = 2. The full answer is 223₈.",
   },
+  "f2-1.1.2-i-q21": {
+    prompt: "A student converts 100₁₀ to octal. Tap the wrong step.",
+    lines: { "0": "100 ÷ 8 = 12, remainder 4", "1": "12 ÷ 8 = 1, remainder 3", "2": "1 ÷ 8 = 0, remainder 1", "3": "The remainders are read from bottom to top" },
+    explanation: "1 × 8 = 8 and 12 − 8 = 4, so the remainder is 4. The correct answer is 144₈.",
+  },
   "f2-1.1.2-ii-q01": {
     prompt: "Convert the octal number `74₈` to a decimal number. (Write the number value only)",
     explanation: "(7 × 8¹) + (4 × 8⁰) = 56 + 4 = 60₁₀.",
@@ -328,6 +337,11 @@ export const english: Record<string, ItemEnglish> = {
   "f2-1.1.2-ii-q20": {
     prompt: "The number on a locker is `1010₈`. What is its value in decimal?",
     explanation: "Subscript 8 shows that this is not a binary number. (1 × 512) + (1 × 8) = 520₁₀.",
+  },
+  "f2-1.1.2-ii-q21": {
+    prompt: "A student converts 235₈ to decimal. Tap the wrong step.",
+    lines: { "3": "Add up the three values" },
+    explanation: "Octal place values from the right are 1, 8 and 64. So 2 × 64 = 128, and 128 + 24 + 5 = 157.",
   },
   "f2-1.1.2-iii-q01": {
     prompt: "Convert the octal number `132₈` to a binary number (without leading zeros at the far left, write the digits 0 and 1 only).",
@@ -492,6 +506,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Which binary number becomes an octal number with exactly THREE digits?",
     explanation: "Seven digits make three groups: 001 010 101, which is 125₈. Five and six digits make two groups, and ten digits make four.",
   },
+  "f2-1.1.2-iv-q21": {
+    prompt: "A student converts 1011110₂ to octal. Tap the wrong step.",
+    lines: { "0": "Group three bits from the right and add zeros on the left: 001, 011, 110" },
+    explanation: "011₂ = 0 + 2 + 1 = 3, not 6. The correct answer is 136₈.",
+  },
   "f2-1.1.3-q01": {
     prompt: "Given that the ASCII code for the character `'A'` is `65₁₀`. Convert the ASCII code of `'A'` to an octal number. (Write the digits only)",
     explanation: "65 ÷ 8 = 8 remainder 1; 8 ÷ 8 = 1 remainder 0; 1 ÷ 8 = 0 remainder 1. Read from bottom to top = 101₈.",
@@ -520,9 +539,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Given that the character `'H'` is represented by the binary ASCII code `01001000₂`. Convert it to an octal number. (Write the digits only, without the subscript)",
     explanation: "Group 3 bits from the right: `001 001 000` → 1, 1, 0 = 110₈ (equivalent to 72₁₀).",
   },
-  "f2-1.1.3-q08": {
-    prompt: "One byte (8 bits) in the standard and extended ASCII encoding scheme can represent up to how many different character combinations? (Calculate 2⁸)",
-    explanation: "1 byte consists of 8 bits, so the number of combinations is 2⁸ = 256 different characters (page 12 of the textbook).",
+  "f2-1.1.3-q21": {
+    prompt: "Match each character with its ASCII code in octal. The decimal ASCII code is given in brackets.",
+    explanation: "Divide the decimal code by 8 and read the remainders from bottom to top. For example 77 ÷ 8 = 9 remainder 5, 9 ÷ 8 = 1 remainder 1, 1 ÷ 8 = 0 remainder 1, so 115₈.",
   },
   "f2-1.1.3-q09": {
     prompt: "If the octal ASCII code for the character `'E'` is `105₈`, what is the octal ASCII code for the character `'H'`, which is 3 positions after `'E'`?",
@@ -653,6 +672,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The character “T” can be written in several forms. Match each form with its description.",
     pairs: { p1: { right: "ASCII code in decimal" }, p2: { right: "ASCII code in binary" }, p3: { right: "ASCII code in octal" }, p4: { right: "The character shown on the monitor" } },
     explanation: "One character has a code of the same value in three number systems: 84₁₀, 01010100₂ and 124₈. The binary form is the one a computer processes.",
+  },
+  "f2-1.1.4-q17": {
+    prompt: "The ASCII code of `'E'` is 69₁₀. What is the code in **octal**? Write the digits only.",
+    explanation: "69 ÷ 8 = 8 remainder 5, 8 ÷ 8 = 1 remainder 0, 1 ÷ 8 = 0 remainder 1. Read from bottom to top: 105₈.",
   },
   "f2-1.2-q01": {
     prompt: "Lock 1: Convert the octal number `372₈` directly to a hexadecimal number (through binary)! (Write the answer without the subscript)",
@@ -822,6 +845,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Three of these numbers have the same value. Choose the ODD one out.",
     explanation: "20₁₆ = 2 × 16 = 32₁₀ and 40₈ = 4 × 8 = 32₁₀. But 32₁₆ = (3 × 16) + 2 = 50₁₀.",
   },
+  "f2-1.2.1-q21": {
+    prompt: "Arrange these hexadecimal numbers from the **smallest** to the **largest**.",
+    explanation: "B₁₆ = 11, F₁₆ = 15, 10₁₆ = 16 and 1A₁₆ = 26. After F₁₆, the next number is 10₁₆.",
+  },
   "f2-1.2.2-i-q01": {
     prompt: "Convert the decimal number `45₁₀` to a hexadecimal number. (Write the answer without the subscript, for example: `2F`)",
     explanation: "45 ÷ 16 = 2 remainder 13 (D); 2 ÷ 16 = 0 remainder 2. Read the remainders from bottom to top = 2D₁₆.",
@@ -905,6 +932,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Remainder 10 must be written as B", b: "The remainders must be read from top to bottom", c: "Remainder 10 must be written as A", d: "26 must be divided by 8 first" },
     explanation: "In Base 16, the value 10 is written with one digit, A. The correct answer is 1A₁₆.",
   },
+  "f2-1.2.2-i-q21": {
+    prompt: "Match each decimal number with the hexadecimal number of the same value.",
+    explanation: "100 ÷ 16 = 6 remainder 4, so 64₁₆. 31 ÷ 16 = 1 remainder 15, and 15 is written as F, so 1F₁₆.",
+  },
   "f2-1.2.2-ii-q01": {
     prompt: "Convert the hexadecimal number `2A₁₆` to a decimal number.",
     explanation: "(2 × 16¹) + (10 × 16⁰) = 32 + 10 = 42₁₀.",
@@ -986,6 +1017,11 @@ export const english: Record<string, ItemEnglish> = {
   "f2-1.2.2-ii-q20": {
     prompt: "Which hexadecimal number has a value LESS than `512₁₀`?",
     explanation: "200₁₆ = 2 × 256 = 512₁₀. 1FF₁₆ is the number just before 200₁₆, which is 511₁₀.",
+  },
+  "f2-1.2.2-ii-q21": {
+    prompt: "A student converts 3B₁₆ to decimal. Tap the wrong step.",
+    lines: { "0": "3 is in the 16s place and B is in the 1s place", "3": "Add the two values" },
+    explanation: "A = 10 and B = 11. So 48 + 11 = 59.",
   },
   "f2-1.2.2-iii-q01": {
     prompt: "What is the 4-bit binary representation of the hexadecimal digit `A₁₆`? (Write the answer without the subscript)",
@@ -1150,6 +1186,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "She started grouping from the right-hand side", b: "She added zeros on the far left", c: "She forgot to write remainder 10 as the letter A", d: "She grouped three digits, not four" },
     explanation: "110 and 111 give 67₈, which is octal, not hexadecimal. With groups of four, 0011 0111 gives 37₁₆.",
   },
+  "f2-1.2.2-iv-q21": {
+    prompt: "Match each binary number with the hexadecimal number of the same value.",
+    explanation: "Each group of four bits becomes one hexadecimal digit. For example 1100 = 12 = C and 1001 = 9, so C9₁₆.",
+  },
   "f2-1.2.3-q01": {
     prompt: "In Example 1.14 in the textbook, the ASCII code for the character `'a'` is `97₁₀`. Convert it to a hexadecimal number. (Write the answer without the subscript)",
     explanation: "97 ÷ 16 = 6 remainder 1; 6 ÷ 16 = 0 remainder 6 → 61₁₆.",
@@ -1194,9 +1234,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The ASCII code for the character `'Y'` is `89₁₀` (Activity 1.18b in the textbook). What is its hexadecimal representation?",
     explanation: "89 ÷ 16 = 5 remainder 9; 5 ÷ 16 = 0 remainder 5 → 59₁₆.",
   },
-  "f2-1.2.3-q12": {
-    prompt: "What is the difference, in hexadecimal, between any ASCII uppercase letter (for example `'A'` = `41₁₆`) and its lowercase letter (`'a'` = `61₁₆`)?",
-    explanation: "61₁₆ − 41₁₆ = 20₁₆ (because 2 × 16 = 32₁₀). So `'B'` = 42₁₆ → `'b'` = 62₁₆, `'K'` = 4B₁₆ → `'k'` = 6B₁₆!",
+  "f2-1.2.3-q21": {
+    prompt: "The ASCII code of `'M'` is 77₁₀. A student converts it to hexadecimal. Tap the wrong step.",
+    lines: { "0": "77 ÷ 16 = 4, remainder 13", "1": "Remainder 13 is written as C", "2": "4 ÷ 16 = 0, remainder 4", "3": "The remainders are read from bottom to top" },
+    explanation: "In hexadecimal, 10 = A, 11 = B, 12 = C and 13 = D. So the correct code for `'M'` is 4D₁₆.",
   },
   "f2-1.2.3-q13": {
     prompt: "The ASCII code of “a” is 97. Why can 97 not be written straight away as `97₁₆`?",
@@ -1311,51 +1352,54 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "people to interact with a computer", b: "a computer to store letters without binary numbers", c: "a keyboard to work without a computer", d: "people to write every instruction in machine language" },
     explanation: "ASCII gives each character a number code. With this code, a computer can process the letters people type, so people can interact with the computer.",
   },
-  "f2-2.1-q01": {
-    prompt: "Key 1: Trace the following pseudocode:\n`Setkan hasil = 1`\n`for p daripada 1 hingga 4`\n`    Jika p bukan 2`\n`        hasil = hasil * p`\n`Paparkan hasil`\nWhat is the final value of `hasil`?",
-    explanation: "For p = 1, 2, 3, 4: p = 2 is skipped because of the condition `p bukan 2` (p is not 2). So `hasil = 1 × 1 × 3 × 4 = 12`.",
+  "f2-1.2.4-q18": {
+    prompt: "The ASCII code of `'K'` is 75₁₀. What is the code in **hexadecimal**? Write it without the subscript.",
+    explanation: "75 ÷ 16 = 4 remainder 11, and 11 is written as B. So the code is 4B₁₆.",
+  },
+  "f2-2.1-q19": {
+    prompt: "Lock 1: Trace this pseudocode. What is the final value of `hasil`?",
+    explanation: "When `p` is 2, the multiplication is skipped. So 1 × 1 × 3 × 4 = 12.",
   },
   "f2-2.1-q02": {
     prompt: "Key 2: How many times is the word `'Ulang'` printed by the following pseudocode?\n`Setkan a = 3`\n`while a <= 15`\n`    Paparkan 'Ulang'`\n`    a = a + 4`",
     explanation: "The values of `a` when printing are 3, 7, 11 and 15 (4 times). After that `a = 19` and the loop stops.",
   },
-  "f2-2.1-q03": {
-    prompt: "Key 3: This algorithm is supposed to find the MAXIMUM value of 4 positive numbers entered, but it always displays the smallest number! Tap the condition line that is reversed!",
-    explanation: "To update the maximum value, the condition should be `Jika nombor > maks`, not `nombor < maks`.",
+  "f2-2.1-q20": {
+    prompt: "Lock 3: This algorithm should display the LARGEST of 4 numbers, but it displays the smallest. Tap the wrong line.",
+    explanation: "`maks` should be replaced when the new number is LARGER, so the condition is `nombor > maks`.",
   },
   "f2-2.1-q04": {
     prompt: "Key 4: VIP members who buy more than RM100 are supposed to get a 25% discount, other VIP members get 10%, and non-members get no discount. However, a VIP member who buys RM150 gets only 10%. Tap the wrong line!",
     explanation: "The nested condition is reversed. With `jumlah_belian < 100`, a VIP member who buys RM150 falls into the inner `Jika tidak` and gets only 10%, while a VIP member who buys less than RM100 gets 25% instead. This line should be `Jika jumlah_belian > 100`.",
   },
-  "f2-2.1-q05": {
-    prompt: "Key 5: Classify each of the following error situations under the correct type of error according to Chapter 2 of the textbook.",
-    buckets: { syn: "Syntax Error", run: "Run-time Error", log: "Logic Error" },
-    cards: { c1: "A spelling mistake in a programming language keyword that causes an error message to be displayed", c2: "The program stops suddenly while being tested because of a division by zero", c3: "The program stops suddenly because there is not enough computer memory", c4: "The program runs smoothly without an error message but displays the area of a rectangle using the perimeter formula", c5: "The condition `>` is written the wrong way round as `<`, producing unexpected output" },
-    explanation: "Syntax error = a grammar mistake in the code; run-time error = a sudden stop during execution; logic error = wrong output without an error message.",
+  "f2-2.1-q21": {
+    prompt: "Lock 5: Sort each situation by its type of error.",
+    buckets: { b1: "Syntax error", b2: "Run-time error", b3: "Logic error" },
+    cards: { c1: "An error message appears because a keyword is spelled wrongly", c2: "The program stops halfway because there is not enough memory", c3: "The program stops after malware changed the computer's settings", c4: "The area of a rectangle is calculated with the perimeter formula", c5: "The loop repeats 4 times, but it should repeat 5 times" },
+    explanation: "A program the computer cannot understand has a syntax error. A program that stops has a run-time error. A program that runs but gives wrong output has a logic error.",
   },
   "f2-2.1-q06": {
     prompt: "Key 6: Arrange the flowchart steps of the `for` repetition control structure according to Figure 2.13 of the textbook.",
     steps: { s1: "START → Set the counter to 0", s2: "Test the decision condition: Is the counter < 10?", s3: "If Yes: Carry out the repeated statement", s4: "Add 1 to the counter and return to the condition test", s5: "When the counter reaches 10, the condition becomes False: leave the loop and go to END" },
     explanation: "The `for` flowchart framework: set the initial value → test the condition → if Yes carry out the statement → add 1 to the counter → turn back to the condition test. These steps repeat until the counter reaches 10; the condition becomes False and the flow goes to END.",
   },
-  "f2-2.1-q07": {
-    prompt: "Key 7: Choose the TWO features that distinguish pre-test repetition control structures (`for` and `while`) in a flowchart.",
-    options: { a: "The condition is tested first, before the loop body is carried out", b: "If the condition is False from the start, the statements inside the loop are not carried out at all (0 times)", c: "The loop body is guaranteed to run at least once even if the original condition is False", d: "The flow line does not need to turn back to the decision symbol" },
-    explanation: "In a pre-test loop (`pretest`), the condition is checked at the entrance to the loop; if the initial condition is already False, there are 0 iterations.",
+  "f2-2.1-q22": {
+    prompt: "Lock 7: Choose TWO true statements about the `while` loop.",
+    options: { a: "If the condition is false from the start, the steps in the loop are not carried out", b: "The condition is tested before the steps in the loop are carried out", c: "The steps in the loop must be carried out at least once", d: "The condition is tested only once, at the start of the loop" },
+    explanation: "The `while` loop tests the condition before every round. So if the condition is false from the start, there are no rounds at all.",
   },
   "f2-2.1-q08": {
     prompt: "Key 8: Given `x = 0`. In Example 2.1 of the textbook (`Jika x < 0: tanda = '-'`; `Jika tidak: Jika x == 0: tanda = '0'`; `Jika tidak: tanda = '+'`), what is the value of `tanda`?",
     options: { d: "No value" },
     explanation: "`0 < 0` is Not True → go into the `Jika tidak` branch → test `0 == 0` (True) → `tanda = 0`.",
   },
-  "f2-2.1-q09": {
-    prompt: "Key 9: When doing a desk check (`desk check`), why do we need to test boundary cases such as `markah = 50` and `markah = 80` as well as ordinary values such as `markah = 65`?",
-    options: { a: "To detect logic errors in boundary operators, for example `>` that should be `>=`", b: "Because a computer cannot read even numbers such as 50 and 80 without a desk check", c: "To change a logic error into a hardware error", d: "Boundary cases do not make any difference to the result" },
-    explanation: "An ordinary value such as 65 will not reveal the mistake between `> 50` and `>= 50`; only the boundary value `50` reveals that logic error!",
+  "f2-2.1-q23": {
+    prompt: "Lock 9: Match each value of `markah` with the output of this pseudocode.",
+    explanation: "80 meets `>= 80`. 79 fails the first condition but meets `>= 50`. 49 fails both conditions.",
   },
-  "f2-2.1-q10": {
-    prompt: "Key 10: Trace the pseudocode:\n`Setkan s = 0, i = 1`\n`while i <= 3`\n`    for j daripada 1 hingga 2`\n`        s = s + 1`\n`    i = i + 1`\n`Paparkan s`",
-    explanation: "The outer loop runs 3 times (`i = 1, 2, 3`), and for each outer round, the inner loop runs 2 times (`j = 1, 2`). The total increase in `s` = 3 × 2 = 6.",
+  "f2-2.1-q24": {
+    prompt: "Lock 10: Trace this pseudocode. What value of `s` is displayed?",
+    explanation: "The loop repeats 3 times and 2 is added in each round: 2, 4, 6.",
   },
   "f2-2.1-q11": {
     prompt: "Key 11: Trace the pseudocode:\n`Setkan nilai = 64`\n`Setkan langkah = 0`\n`while nilai > 1`\n`    nilai = nilai / 2`\n`    langkah = langkah + 1`\n`Paparkan langkah`\nWhat is the final output?",
@@ -1474,6 +1518,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "This pseudocode finds the commission (%) from the sales table on page 44 of the textbook:\n`Jika jualan < 400`\n`    komisen = 7.0`\n`Jika tidak`\n`    Jika jualan < 750`\n`        komisen = 10.0`\n`    Jika tidak`\n`        Jika jualan < 1000`\n`            komisen = 12.5`\n`        Jika tidak`\n`            komisen = 16.0`\n`Paparkan komisen`\nWhat is the output when `jualan = 750`?",
     explanation: "`750 < 400` and `750 < 750` are both false, so the algorithm goes into the third test. `750 < 1000` is true, so the commission is 12.5%.",
   },
+  "f2-2.1.1-i-q17": {
+    prompt: "This pseudocode decides the price of a swimming pool ticket. Sort each visitor by ticket price.",
+    cards: { c1: "Age 8, not a member", c2: "Age 11, a member", c3: "Age 12, a member", c4: "Age 40, a member", c5: "Age 30, not a member" },
+    explanation: "Age is checked first. Membership is checked only if the age is 12 and above, so all children under 12 pay RM5.",
+  },
   "f2-2.1.1-ii-q01": {
     prompt: "Based on Figure 2.12 in the textbook, the counter is set to `0` and the `for` loop repeats while `pembilang < 10`, increasing by `1` each time. How many times are the statements inside the loop carried out?",
     explanation: "The counter values are 0, 1, 2, 3, 4, 5, 6, 7, 8 and 9, which is exactly 10 iterations before `pembilang < 10` becomes False at the value 10.",
@@ -1490,9 +1539,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In the example of a `while` loop that adds up the inputs until the user enters `0` (page 59 of the textbook), the user enters the sequence: `12`, `8`, `5`, `0`. What is the value of `jumlah` that is displayed?",
     explanation: "12 + 8 + 5 = 25. When the user enters 0, the condition `nombor bukan 0` (number is not 0) becomes untrue and the repetition stops.",
   },
-  "f2-2.1.1-ii-q05": {
-    prompt: "Trace the following pseudocode:\n`Setkan n = 2`\n`for pembilang daripada 1 hingga 3`\n`    n = n * 2`\n`Paparkan n`\nWhat is the final output?",
-    explanation: "Iteration 1: n = 4; Iteration 2: n = 8; Iteration 3: n = 16.",
+  "f2-2.1.1-ii-q21": {
+    prompt: "Arrange this pseudocode so that the output is 3, 6, 9.",
+    steps: { s1: "Start", s2: "Set i = 3", s4: "    Display i", s5: "    Calculate i = i + 3", s6: "End" },
+    explanation: "The value of `i` is displayed first, then 3 is added. The loop stops when `i` becomes 12. If `i` is increased before it is displayed, the output becomes 6, 9, 12.",
   },
   "f2-2.1.1-ii-q06": {
     prompt: "Trace the following pseudocode:\n`Setkan baki = 18`\n`Setkan kira = 0`\n`while baki >= 5`\n`    baki = baki - 5`\n`    kira = kira + 1`\n`Paparkan baki`\nWhat is the value of `baki` displayed at the end of the algorithm?",
@@ -1575,9 +1625,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "This nested selection pseudocode is supposed to give the grade `'Cemerlang'` for marks `>= 80`, `'Lulus'` for `50..79`, and `'Gagal'` for `< 50`. Tap the wrong line!",
     explanation: "The condition `Jika markah > 80` causes a student who scores exactly `80` to get `'Lulus'` instead of `'Cemerlang'`. It must be written as `Jika markah >= 80`.",
   },
-  "f2-2.1.2-q04": {
-    prompt: "This pseudocode is supposed to calculate the average mark for 4 tests. Tap the line that contains the logic error in the formula!",
-    explanation: "Without the brackets `(u1 + u2 + u3 + u4) / 4`, only `u4` is divided by 4, following the mathematical order of operations!",
+  "f2-2.1.2-q20": {
+    prompt: "Sort each situation by its type of error.",
+    buckets: { b1: "Syntax error", b2: "Run-time error", b3: "Logic error" },
+    cards: { c1: "A keyword of the programming language is spelled wrongly", c2: "The program stops because the computer does not have enough memory", c3: "The program stops because a virus changed the computer's settings", c4: "The condition `>` is written as `<`, so the output is wrong", c5: "Two steps are in the wrong order, so the total displayed is wrong" },
+    explanation: "A syntax error breaks the rules of the language, a run-time error stops the program while it runs, and a logic error gives unexpected output.",
   },
   "f2-2.1.2-q05": {
     prompt: "This pseudocode is supposed to print the countdown `5, 4, 3, 2, 1`. Tap the line with the wrong condition!",
@@ -1587,24 +1639,24 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "This pseudocode is supposed to calculate the product `1 × 2 × 3 × 4` (= 24). Tap the initial value line that makes the answer always `0`!",
     explanation: "Starting with `hasil_darab = 0` means that `0 * i` always gives `0`! For a running product, the initial value must be set to `1`.",
   },
-  "f2-2.1.2-q07": {
-    prompt: "This pseudocode is supposed to display ONLY the final total after all 5 numbers have been added, but it displays the partial total in every round. Tap the line that is in the wrong position!",
-    explanation: "`Paparkan jumlah` is inside the body of the `for` loop. It needs to be moved out, after the loop ends, so that only the final total is displayed once.",
+  "f2-2.1.2-q21": {
+    prompt: "This pseudocode should display the final total only ONCE, but it displays the total in every round. Tap the line that is in the wrong position.",
+    explanation: "`Paparkan jumlah` is inside the loop, so it is repeated 5 times. Move it outside the loop, just before `Tamat`.",
   },
   "f2-2.1.2-q08": {
     prompt: "According to page 60 of the textbook, what type of error causes a program to give unexpected output WITHOUT displaying any error message?",
     options: { a: "Logic error", b: "Syntax error", c: "Run-time error", d: "Memory hardware error" },
     explanation: "A logic error comes from a mistake in the order of actions or a wrong condition in the algorithm, and it is the hardest to detect because no error message is displayed.",
   },
-  "f2-2.1.2-q09": {
-    prompt: "What are the TWO techniques stated in the textbook (page 60) for detecting logic errors in pseudocode and flowcharts?",
-    options: { a: "Desk check and step through", b: "The divide by 8 technique and the technique of grouping 4 binary bits", c: "Installing antivirus software and increasing the size of the computer's RAM", d: "Changing the colour of flowchart symbols suspected of containing errors to red" },
-    explanation: "Logic errors are detected manually by testing sample values using a desk check table (`desk check`) or by examining the lines one by one (`step through`).",
+  "f2-2.1.2-q19": {
+    prompt: "Choose TWO manual techniques used to check the logic in pseudocode and flowcharts.",
+    options: { a: "Step through", b: "Renaming all the variables", c: "Copying the pseudocode into a new file", d: "Adding more symbols to the flowchart", e: "Desk check" },
+    explanation: "Desk check and step through use sample data to check the logic of each step. Copying, adding symbols or renaming does not check the logic.",
   },
-  "f2-2.1.2-q10": {
-    prompt: "During a test run (`test run`), a program suddenly stops because of a division by zero or insufficient memory. What type of error is this?",
-    options: { a: "Run-time error", b: "Syntax error", c: "Logic error", d: "Comment error" },
-    explanation: "A run-time error causes the execution of the program to stop suddenly during a test run.",
+  "f2-2.1.2-q22": {
+    prompt: "During a test run, a program stops suddenly because the computer does not have enough memory. Complete the type of error: **____ error**",
+    accept: ["run-time"],
+    explanation: "A run-time error makes a program stop while it is running. Its causes include not enough memory, viruses and malware.",
   },
   "f2-2.1.2-q11": {
     prompt: "In a repetition flowchart, the flow line for the `Ya` branch after updating the counter is drawn straight to the `TAMAT` symbol instead of turning back to the condition decision symbol. The effect is:",
@@ -1649,47 +1701,47 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Start. Prepare the ingredients, put them into the machine and switch on the machine", s2: "Check the ingredients: if there are any, start kneading; if not, display the message 'Sila masukkan bahan' (Please add ingredients)", s3: "Repeat kneading the ingredients until the dough is well mixed", s4: "While there is still dough, keep making chapati", s5: "Dough finished: display the number of chapati produced", s6: "Check the number of chapati: if there are enough, switch off the machine; if not, prepare the ingredients again", s7: "End" },
     explanation: "Preparing the ingredients is a sequence, `While there is still dough` is a repetition, while checking the ingredients and checking the number of chapati are selections (pages 66 and 67).",
   },
-  "f2-2.1.3-q02": {
-    prompt: "Arrange the pseudocode for a 5-question mathematics quiz game that counts the total number of correct answers.",
-    steps: { s1: "Start & set skor = 0", s2: "for soalan from 1 to 5:", s3: "    Display the mathematics question and read jawapan_murid", s4: "    If jawapan_murid == jawapan_sebenar, add 1 to skor and display 'Betul!' (Correct!)", s5: "    If not, display 'Cuba lagi' (Try again)", s6: "Display the final total skor & End" },
-    explanation: "The `for` loop controls the 5 rounds of questions, the two-way selection structure checks each answer, and the final score is displayed after the loop ends.",
+  "f2-2.1.3-q18": {
+    prompt: "This quiz has 5 questions. The final score is always 0 or 1 even when every answer is correct. Tap the line that is in the wrong position.",
+    explanation: "`Setkan skor = 0` is inside the loop, so the score is reset at every question. Put it before the loop starts.",
   },
   "f2-2.1.3-q03": {
     prompt: "Arrange the pseudocode for an ATM machine that allows a maximum of 3 PIN number attempts.",
     steps: { s1: "Start & set cubaan = 1, berjaya = False", s2: "while cubaan <= 3 and berjaya == False:", s3: "    Read pin_pengguna", s4: "    If pin_pengguna == pin_sah, set berjaya = True", s5: "    If not, display 'PIN salah' (Wrong PIN) and set cubaan = cubaan + 1", s6: "If berjaya == True, display the transaction menu; If not, retain the card & End" },
     explanation: "This algorithm combines a `while` loop that has a multiple condition with selection structures inside and after the loop.",
   },
-  "f2-2.1.3-q04": {
-    prompt: "Arrange the pseudocode that counts how many even numbers and odd numbers there are in 6 user inputs.",
-    steps: { s1: "Start & set bil_genap = 0, bil_ganjil = 0", s2: "for k from 1 to 6:", s3: "    Read nombor", s4: "    If (remainder of nombor divided by 2 == 0), add 1 to bil_genap", s5: "    If not, add 1 to bil_ganjil", s6: "Display bil_genap and bil_ganjil & End" },
-    explanation: "The counters `bil_genap` and `bil_ganjil` are declared as zero at the start, updated according to the condition inside the `for` loop, and displayed at the end.",
+  "f2-2.1.3-q19": {
+    prompt: "Arrange the pseudocode that counts how many of 6 numbers entered are even.",
+    steps: { s1: "Set genap = 0, i = 1", s3: "    Read nombor", s4: "    If the remainder of nombor ÷ 2 is 0, calculate genap = genap + 1", s5: "    Calculate i = i + 1", s6: "Display genap" },
+    explanation: "The starting values are set once before the loop. Inside the loop, the number must be read before it is checked. The result is displayed after the loop ends. The line `i = i + 1` can be anywhere inside the loop.",
   },
   "f2-2.1.3-q05": {
     prompt: "Arrange the steps for producing pseudocode and a flowchart for a complex problem, according to Subtopic 2.1.3 of the textbook.",
     steps: { s1: "Investigation: determine the input needed, the processes involved and the output produced", s2: "Draft the algorithm and review it", s3: "Refine the steps of the algorithm", s4: "Write the pseudocode and draw the flowchart from the refined algorithm" },
     explanation: "Textbook (pages 65 to 67): Step 1 Investigation, Step 2 Draft the algorithm and review it, Step 3 Refine the steps of the algorithm. Only after that is the pseudocode written and the flowchart drawn.",
   },
-  "f2-2.1.3-q06": {
-    prompt: "Examine the following combined pseudocode:\n`Setkan jumlah = 0`\n`for x daripada 1 hingga 5`\n`    Jika x > 2`\n`        jumlah = jumlah + x`\n`Paparkan jumlah`\nWhat value of `jumlah` is displayed?",
-    explanation: "The `for` loop runs for x = 1, 2, 3, 4, 5, but the condition `x > 2` selects only x = 3, 4 and 5. So 3 + 4 + 5 = 12.",
+  "f2-2.1.3-q20": {
+    prompt: "Trace this pseudocode. What value of `jumlah` is displayed?",
+    explanation: "Only 3, 4 and 5 meet the condition `i > 2`, so 3 + 4 + 5 = 12.",
   },
-  "f2-2.1.3-q07": {
-    prompt: "Examine the following pseudocode. Five marks are read in this order: 42, 85, 60, 91, 38.\n`Setkan lulus = 0`\n`Setkan cemerlang = 0`\n`for i daripada 1 hingga 5`\n`    Baca markah`\n`    Jika markah >= 50`\n`        lulus = lulus + 1`\n`        Jika markah >= 80`\n`            cemerlang = cemerlang + 1`\nWhat is the final value of `(lulus, cemerlang)`?",
-    explanation: "The marks >= 50 are 85, 60 and 91 (`lulus = 3`). Of those three values, 85 and 91 satisfy `markah >= 80` (`cemerlang = 2`).",
+  "f2-2.1.3-q21": {
+    prompt: "Five marks go through this pseudocode one by one. Choose ALL the marks that increase the value of `cemerlang`.",
+    explanation: "`cemerlang` increases only when both conditions are true. The mark 80 counts because `>=` means greater than or equal to. The marks 79 and 60 only increase `lulus`.",
   },
-  "f2-2.1.3-q08": {
-    prompt: "Why does solving real-world problems (such as a 60-second mathematics game or an automated machine system) need a combination of various control structures?",
-    options: { a: "Because complex problems need sequence, repetition and conditional selection together", b: "Because a sequence structure on its own is not allowed in a Form 2 flowchart", c: "So that the code becomes longer and uses more memory", d: "Because one flowchart must have at least 20 symbols" },
-    explanation: "A single control structure solves only limited functions; combining sequence, selection and repetition produces an algorithm that is dynamic and complete.",
+  "f2-2.1.3-q17": {
+    prompt: "A mathematics game is being built. Sort each task by the control structure it needs.",
+    buckets: { b1: "Sequence", b2: "Selection", b3: "Repetition" },
+    cards: { c1: "Set the score to 0, then display the game title", c2: "Read the player's name, then display it", c3: "If the answer is correct, add 1 mark", c4: "Display \"Pass\" or \"Fail\" depending on the score", c5: "Give a new question while there is time left", c6: "Count down from 60 to 0" },
+    explanation: "Steps done one after another are a sequence, steps that depend on a condition are selection, and steps done many times are repetition. Real problems usually combine all three.",
   },
   "f2-2.1.3-q09": {
     prompt: "In the algorithm for the 60-second mathematics game (Activity 2.4 in the textbook), which combination of control structures is the most accurate?",
     options: { a: "A `while masa_baki > 0` loop with the selection `Jika jawapan == betul` inside it", b: "Only the selection structure `Jika masa == 60` without any repetition loop", c: "A `for 1 hingga 60` loop that adds 1 mark every second without checking the student's answer", d: "A straight sequence structure that displays only one question without repetition" },
     explanation: "The number of questions answered within 60 seconds differs according to the student's speed (`while masa_baki > 0`), while each answer is checked with a selection structure (`Jika jawapan == betul, tambah 1 markah`) inside the loop.",
   },
-  "f2-2.1.3-q10": {
-    prompt: "Examine the pseudocode:\n`Setkan n = 10`\n`while n > 0 dan n != 4`\n`    n = n - 3`\n`Paparkan n`\nWhat value of `n` is displayed?",
-    explanation: "n starts at 10 → subtract 3 to get 7 → subtract 3 to get 4. When n = 4, the condition `n != 4` is False, so the whole condition `n > 0 dan n != 4` is False and the loop ends. The value `4` is displayed.",
+  "f2-2.1.3-q22": {
+    prompt: "Trace this pseudocode. What value of `n` is displayed?",
+    explanation: "The value of `n` changes from 10 to 7, then 4. The condition `4 > 4` is false, so the loop stops and 4 is displayed.",
   },
   "f2-2.1.3-q11": {
     prompt: "The Computer Club wants to build a complex charity sale program. The teacher advisor says, \"Start with a plan for the solution first.\" What does the teacher mean?",
@@ -1720,9 +1772,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Study this combined pseudocode:\n`Setkan kira = 1`\n`Setkan mata = 0`\n`for kira <= 6`\n`    Jika kira < 3`\n`        mata = mata + 2`\n`    Jika tidak`\n`        mata = mata + 5`\n`    kira = kira + 1`\n`Paparkan mata`\nWhat output is displayed?",
     explanation: "For `kira` 1 and 2, the points go up by 2 each time (4 points). For `kira` 3, 4, 5 and 6, the points go up by 5 each time (20 points). The total is 24.",
   },
-  "f2-3.1-b01": {
-    prompt: "Door 1: Separate each of the following Python expressions according to the data type of the resulting value.",
-    explanation: "`//` and `**` on integers produce an `int`, `float()`/`round()` produce a `float`, comparison/logical operators produce a `bool`, and `join()`/`str()` produce a `str`.",
+  "f2-3.1-b19": {
+    prompt: "Door 1: Sort each Python expression by the data type of its result.",
+    explanation: "`//` and `**` with whole numbers give an `int`. Comparisons and `not` give a `bool`. `\"7\" + \"5\"` joins text into `\"75\"`, so the result is a `str`.",
   },
   "f2-3.1-b02": {
     prompt: "Door 2: Arrange the lines of Python code to calculate the surface area of a circle using the constant `pi = 3.142` and a radius input by the user, rounded to 2 decimal places.",
@@ -1813,10 +1865,10 @@ export const english: Record<string, ItemEnglish> = {
     buckets: { bulat: "Whole Number", perpuluhan: "Decimal Number", rentetan: "Character String (String)" },
     explanation: "int() converts a value to an integer, float() and round(..., 2) process decimal numbers, while str() and join() produce a character string (string).",
   },
-  "f2-3.1.1-q04": {
-    prompt: "Determine whether each of the following single characters (char) belongs to the category Letter, Digit or Symbol based on Table 3.2 ASCII.",
-    buckets: { huruf: "Letter", angka: "Digit", simbol: "Symbol" },
-    explanation: "The char data type represents one character based on the ASCII code, which covers letters (A–Z, a–z), digits (0–9) and symbols (@, #, %, $).",
+  "f2-3.1.1-q17": {
+    prompt: "Sort each of the following characters (`char`) into Letter, Digit or Symbol.",
+    buckets: { b1: "Letter", b2: "Digit", b3: "Symbol" },
+    explanation: "The `char` data type stores one character only. The character can be a letter, a digit or a symbol.",
   },
   "f2-3.1.1-q05": {
     prompt: "Separate the following Python declaration statements according to the data type of the value held by the variable.",
@@ -1871,6 +1923,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Why is a data type set when a variable is declared?",
     options: { a: "So the value of the variable can never be changed again", b: "So the program can run without any logic error", c: "So the program can identify what the variable is used for", d: "So the user can see the value of the variable on the screen" },
     explanation: "The data type tells the program what a variable is used for and lets it be stored in memory effectively.",
+  },
+  "f2-3.1.1-q18": {
+    prompt: "Match each Python expression with its result.",
+    explanation: "`len()` counts characters, `int()` changes text into a whole number, `[0]` takes the first character, and `str()` changes a number into text.",
   },
   "f2-3.1.2-q01": {
     prompt: "Choose ALL the variable identifier names that are VALID according to the naming rules in Python. The underscore `_` is allowed, as in `jum_buku` in the textbook code.",
@@ -1967,6 +2023,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "So that the code runs faster", b: "So that the value of the variable becomes fixed", c: "So that hackers find the code hard to read", d: "So that syntax errors will not happen" },
     explanation: "Names that are hard to recognise make it difficult for hackers to read the code segment. They do not change the value or the speed of the program.",
   },
+  "f2-3.1.2-q21": {
+    prompt: "This code gives an error because one variable name is not valid. Tap the line that declares that name.",
+    explanation: "A variable name cannot start with a digit. Names such as `jejari` or `jejari2` are valid.",
+  },
   "f2-3.1.3-i-q01": {
     prompt: "Complete the name of the Python function for receiving keyboard data from the user:\n\n`nama = ____(\"Masukkan nama anda: \")`",
     explanation: "The `input` function is used in Python to read user input through the keyboard. The brackets are already in the code, so type only the name of the function.",
@@ -2028,9 +2088,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Interpreter", b: "Sensory perception", c: "Constant", d: "Interface medium (perantaraan)" },
     explanation: "The interface medium (perantaraan) helps communication between people and computers to happen correctly and accurately.",
   },
-  "f2-3.1.3-i-q15": {
-    prompt: "The syntax of the input function differs between programming languages. Which matching is correct?",
-    explanation: "Jadual 3.5 shows that C++ uses `cin`, C uses `scanf()` and Java uses `System.in`. Python uses `input()`.",
+  "f2-3.1.3-i-q19": {
+    prompt: "Which Python line displays `Nama: ` to the user and stores the typed text in the variable `nama`?",
+    explanation: "`input()` displays the message in the brackets and receives the typed text. The `=` sign stores that text in `nama`. `print()` only displays output.",
   },
   "f2-3.1.3-i-q16": {
     prompt: "Type the full output of this code segment:\n\n```python\nwang = 50\nbelanja = 38\nbaki = wang - belanja\nprint(\"Baki:\", baki)\n```",
@@ -2100,9 +2160,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`and` and `or`", b: "`+` and `-`", c: "`>=` and `<=`", d: "`=` and `%`" },
     explanation: "The six comparison operators are `==`, `!=`, `>`, `<`, `>=` and `<=`. The `=` sign gives a value, while `and` and `or` are logic operators.",
   },
-  "f2-3.1.3-ii-q14": {
-    prompt: "The textbook says one comparison operator can also be written as `<>`, but this is used less and less. Which operator is it?",
-    explanation: "`<>` means not equal, the same as `!=`. In Python code today, use `!=`.",
+  "f2-3.1.3-ii-q21": {
+    prompt: "Given `a = 7` and `b = 4`. Sort each Python expression by its value.",
+    explanation: "`!=` means not equal to. `7 != 4` is `True`, but `7 != 7` is `False`. The operators `<=` and `>=` are also true when both values are equal.",
   },
   "f2-3.1.3-ii-q15": {
     prompt: "A water pump is switched on when the water level is **less than** 20 cm. Complete the comparison operator:\n\n`paras ____ 20`",
@@ -2212,6 +2272,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is the output of this code segment?\n\n```python\nkad = \"emas\"\nmata = 60\nprint(mata >= 50 and not (kad == \"biasa\"))\n```",
     explanation: "`mata >= 50` is `True`. `kad == \"biasa\"` is `False`, and `not` turns it into `True`. Both operands of `and` are true.",
   },
+  "f2-3.1.3-iii-q21": {
+    prompt: "Given `x = 10`. Sort each Python expression by its value.",
+    explanation: "`and` needs both conditions to be true, `or` needs at least one to be true, and `not` reverses the value.",
+  },
   "f2-3.1.4-q01": {
     prompt: "Based on Example 3.18 in the textbook (calculating the average height), click the line that has a **syntax error** because of a missing comma `,`.",
     explanation: "On line 4, the comma (`,`) has been left out between `\"Purata Ketinggian:\"` and `round(purata, 2)`, causing a syntax error.",
@@ -2245,10 +2309,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Leaving out the closing bracket on the `print()` function", b: "Dividing a total by a variable that has the value zero", c: "Using an addition formula when the question asks for a subtraction operation", d: "Leaving out the colon `:` after an `if` condition" },
     explanation: "Division by zero, operations between incompatible data types and variables that are not yet defined stop the execution suddenly (run-time errors). Leaving out a closing bracket or a colon is a syntax error, while a wrong formula is a logic error.",
   },
-  "f2-3.1.4-q09": {
-    prompt: "What is the main characteristic of a **logic error** when a code segment is executed?",
-    options: { a: "The Python interpreter displays a red `SyntaxError` message before the code starts", b: "The program runs smoothly without an error message, but produces inaccurate output", c: "The computer switches off immediately because it has run out of storage", d: "The source code file cannot be saved to the hard disk" },
-    explanation: "A logic error does not display any error message from the interpreter, but the output obtained is different from the output wanted.",
+  "f2-3.1.4-q19": {
+    prompt: "Match each type of error with what happens.",
+    pairs: { p1: { left: "Syntax error", right: "The code cannot run because the writing rules of the language are broken" }, p2: { left: "Run-time error", right: "The code starts running, then stops suddenly" }, p3: { left: "Logic error", right: "The code runs to the end but the output is wrong" } },
+    explanation: "Logic errors are the hardest to find because there is no error message. We need to compare the output with the expected answer.",
   },
   "f2-3.1.4-q10": {
     prompt: "Two quality checking techniques that can be used to detect errors in a code segment are:",
@@ -2373,6 +2437,10 @@ export const english: Record<string, ItemEnglish> = {
   "f2-3.1.5-q20": {
     prompt: "A clothing size application uses the following code. What is its output?\n\n```python\npinggang = 28\nprint(\"Lingkar pinggang\", pinggang < 26)\n```",
     explanation: "The expression `pinggang < 26` is evaluated first. 28 is not less than 26, so the boolean value `False` is displayed after the text.",
+  },
+  "f2-3.1.5-q21": {
+    prompt: "Match each Python expression with its result.",
+    explanation: "17 ÷ 5 = 3 remainder 2. `//` gives the whole quotient and `%` gives the remainder. `**` is a power, and `/` always gives a decimal number.",
   },
   "f2-3.2-b01": {
     prompt: "Door 1: Arrange the Python code of the Charity Sale Program (Example 3.28, which has been fixed) to determine the commission rate based on `jum_jualan`.",
@@ -2525,6 +2593,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Arrange the lines of Python code to calculate the area of a triangle. The user enters the **length of the base first**, then the height. The area is rounded before it is displayed.",
     explanation: "A sequence runs from top to bottom. The base and height must be received before the area is calculated, and the area must be calculated before it is rounded and displayed.",
   },
+  "f2-3.2.1-i-q17": {
+    prompt: "This code should display the area 24, but it stops with an error. Tap the line that is in the wrong **position**.",
+    explanation: "Sequence code runs from top to bottom. At line 2, `lebar` has no value yet. Calculate `luas` after `lebar = 3`.",
+  },
   "f2-3.2.1-ii-q01": {
     prompt: "What is the output when `markah = 72`?\n\n```python\nif markah >= 80:\n    print(\"Cemerlang\")\nelif markah >= 60:\n    print(\"Kepujian\")\nelse:\n    print(\"Lulus\")\n```",
     accept: ["Kepujian (Credit)"],
@@ -2618,6 +2690,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Free bus tickets are given to passengers who are **under 7 years old** or **60 years old and above**. Which condition is right?",
     explanation: "Under 7 is written `umur < 7`, and 60 and above is written `umur >= 60`. `or` is used because a person needs to meet only one of the conditions.",
   },
+  "f2-3.2.1-ii-q21": {
+    prompt: "Arrange the Python code so that a mark of 80 and above displays `Cemerlang` (Excellent), 50 to 79 displays `Lulus` (Pass), and any other mark displays `Gagal` (Fail).",
+    explanation: "The highest condition is tested first with `if`, followed by `elif`. `else` comes last for all other marks.",
+  },
   "f2-3.2.1-iii-q01": {
     prompt: "Referring to Figure 3.13 in the textbook (comparing the numbers `a` and `b`), arrange the lines of Python code for that nested selection control structure.",
     explanation: "If `a < b` is false, the flow goes into the outer `else:` block, which contains the nested `if a > b:` (4-space indent) and its print statement (8-space indent).",
@@ -2653,10 +2729,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Anugerah Pengetua (Principal's Award)", b: "Cemerlang Akademik (Academic Excellence)", c: "Cuba Lagi (Try Again)", d: "Indentation error" },
     explanation: "The outer condition `68 >= 80` is `False`, so the whole inner block is skipped straight to the outer `else:`, which prints `Cuba Lagi`.",
   },
-  "f2-3.2.1-iii-q09": {
-    prompt: "What is the usual indentation distance (in number of spaces) for a print statement that is inside the second `if` (inner level) of a nested selection structure?",
-    options: { a: "0 spaces", b: "4 spaces (the same as the first level)", c: "8 spaces (two levels of indentation)", d: "Free to vary on each line" },
-    explanation: "The outer block is indented by 4 spaces, while the statements inside the nested `if` block are indented one more level, that is 8 spaces.",
+  "f2-3.2.1-iii-q17": {
+    prompt: "The numbers on the left are line numbers. Which line is carried out only when BOTH `if` conditions are true? Type the line number.",
+    explanation: "Line 4 is indented under the second `if`, and the second `if` is inside the first. So both conditions must be true. Line 2 needs only the first condition.",
   },
   "f2-3.2.1-iii-q10": {
     prompt: "The combination of the nested conditions `if a > 0:` followed by `if b > 0:` inside it is equivalent to which single expression?",
@@ -2777,6 +2852,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Kavitha spends RM15 every week while she has enough money. What is the output of this code segment?\n\n```python\nduit = 50\nminggu = 0\nwhile duit >= 15:\n    duit = duit - 15\n    minggu = minggu + 1\nprint(minggu)\n```",
     explanation: "`duit` changes from 50 to 35, 20 and 5. When `duit` is 5, the condition `duit >= 15` is false and the loop stops after 3 iterations.",
   },
+  "f2-3.2.1-iv-q21": {
+    prompt: "Match each `range()` with the numbers it produces.",
+    explanation: "`range(start, stop, step)` stops before the `stop` value. If no start value is given, it starts from 0.",
+  },
   "f2-3.2.2-q01": {
     prompt: "Referring to Example 3.28 in the textbook (Charity Sale Program), click the line that triggers the **run-time error** `ValueError: could not convert string to float`.",
     explanation: "On the first line, `float(...)` is placed inside `input(...)` and tries to convert the prompt string to a decimal number. It must be written as `float(input(...))`, like line 2.",
@@ -2855,6 +2934,12 @@ export const english: Record<string, ItemEnglish> = {
   "f2-3.2.2-q18": {
     prompt: "This program calculates the average mark of **five** students, but the answer is too large (**logic error**). Click the line that needs to be fixed.",
     explanation: "There are five marks, so the total must be divided by 5. Dividing by the wrong number gives wrong output with no error message.",
+  },
+  "f2-3.2.2-q19": {
+    prompt: "Sort each piece of Python code by its type of error.",
+    buckets: { b1: "Syntax error", b2: "Run-time error", b3: "Logic error" },
+    cards: { c2: "`if x > 5` written without `:`", c5: "Average of two numbers: `a + b / 2`", c6: "Area of a rectangle: `panjang + lebar`" },
+    explanation: "A syntax error breaks the language rules. A run-time error stops the program while it runs. A logic error gives a wrong answer without an error message.",
   },
   "f2-3.2.3-q01": {
     prompt: "Referring to Example 3.29 in the textbook (Yoke Lian's number guessing game), complete the boolean value to stop the loop `while teka == True:` as soon as the user guesses the secret number correctly:\n\n```python\nif rahsia == nombor:\n    teka = ____\n```",

@@ -380,6 +380,25 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Masalah, proses dan aliran data dalam sistem sedia ada perlu difahami dahulu. Barulah penyelesaiannya digambarkan dengan ERD.",
       },
+      {
+        id: "f5-2.1.1-q23",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Sebuah klinik merekod pesakit yang dirawat oleh doktor. Asingkan setiap perkataan untuk ERD klinik itu.",
+        buckets: [
+          { id: "b1", label: "Entiti" },
+          { id: "b2", label: "Atribut" },
+          { id: "b3", label: "Hubungan" },
+        ],
+        cards: [
+          { id: "c1", text: "DOKTOR", bucket: "b1" },
+          { id: "c2", text: "PESAKIT", bucket: "b1" },
+          { id: "c3", text: "NamaPesakit", bucket: "b2" },
+          { id: "c4", text: "NoTelefon", bucket: "b2" },
+          { id: "c5", text: "merawat", bucket: "b3" },
+        ],
+        explanation: "Entiti ialah orang atau benda yang datanya disimpan, atribut ialah cirinya, dan hubungan ialah kata kerja yang mengaitkan entiti.",
+      },
     ],
   },
 
@@ -686,6 +705,18 @@ export const checkpoints: Checkpoint[] = [
         answer: "d",
         explanation: "Dalam hubungan satu-ke-banyak, kunci primer pada bahagian satu (NoKelas) menjadi kunci asing pada bahagian banyak (MURID).",
       },
+      {
+        id: "f5-2.1.2-q20",
+        kind: "match",
+        skill: "understand",
+        prompt: "ERD ditukar kepada skema hubungan. Padankan setiap hubungan dengan cara memetakannya.",
+        pairs: [
+          { id: "p1", left: "Satu-ke-banyak", right: "Kunci primer pihak \"satu\" menjadi kunci asing di pihak \"banyak\"" },
+          { id: "p2", left: "Satu-ke-satu", right: "Kunci primer pihak mandatori menjadi kunci asing di pihak yang lain" },
+          { id: "p3", left: "Banyak-ke-banyak", right: "Jadual baharu dibentuk dengan kunci primer kedua-dua entiti" },
+        ],
+        explanation: "Kunci asing menghubungkan jadual. Hanya hubungan banyak-ke-banyak memerlukan jadual baharu.",
+      },
     ],
   },
 
@@ -937,18 +968,18 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Jenis data menentukan data yang boleh disimpan dalam medan dan ruang storan yang diperlukan. Pilihan yang betul juga membantu prestasi pangkalan data.",
       },
       {
-        id: "f5-2.1.3-q15",
+        id: "f5-2.1.3-q22",
         kind: "mcq",
         skill: "apply",
-        prompt: "Medan `Ulasan` menyimpan string yang panjangnya mencecah 3000 aksara. Jenis data manakah yang sesuai?",
+        prompt: "Medan `Ulasan` perlu menyimpan teks sepanjang 3000 aksara. Jenis data manakah yang sesuai?",
         options: [
-          { id: "a", text: "`TINYTEXT`", misconception: "mc-f5-2-mysql-datatypes" },
-          { id: "b", text: "`TEXT`" },
-          { id: "c", text: "`INT`", misconception: "mc-f5-2-mysql-datatypes" },
-          { id: "d", text: "`DATE`", misconception: "mc-f5-2-mysql-datatypes" },
+          { id: "a", text: "`INT`", misconception: "mc-f5-2-mysql-datatypes" },
+          { id: "b", text: "`DATE`", misconception: "mc-f5-2-mysql-datatypes" },
+          { id: "c", text: "`TINYTEXT`", misconception: "mc-f5-2-mysql-datatypes" },
+          { id: "d", text: "`TEXT`" },
         ],
-        answer: "b",
-        explanation: "TINYTEXT hanya menyimpan string sehingga 255 aksara, manakala TEXT menyimpan string sehingga 65,535. INT ialah nombor dan DATE ialah tarikh. Nota: buku teks (hlm. 78) menyebut had ini sebagai patah perkataan, tetapi MySQL mengira aksara.",
+        answer: "d",
+        explanation: "`TINYTEXT` hanya muat sehingga 255 aksara biasa, manakala `TEXT` muat sehingga 65,535. Nota: buku teks (hlm. 78) menulis \"patah perkataan\", tetapi had sebenar dikira mengikut aksara, bukan perkataan.",
       },
       {
         id: "f5-2.1.3-q16",
@@ -1541,21 +1572,18 @@ export const checkpoints: Checkpoint[] = [
           "Tertib klausa SQL yang sah ialah `SELECT` → `FROM` → `WHERE` → `ORDER BY`.",
       },
       {
-        id: "f5-2.1.5-q11",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Susun klausa SQL apabila menggabungkan penapisan `WHERE`, pengumpulan `GROUP BY` dan pengisihan `ORDER BY` dalam satu pertanyaan.",
-        steps: [
-          { id: "s1", text: "SELECT JenisKayu, COUNT(*) AS Bilangan" },
-          { id: "s2", text: "FROM PRODUK" },
-          { id: "s3", text: "WHERE Harga >= 100" },
-          { id: "s4", text: "GROUP BY JenisKayu" },
-          { id: "s5", text: "ORDER BY Bilangan DESC;" },
+        id: "f5-2.1.5-q20",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap klausa SQL dengan kegunaannya.",
+        pairs: [
+          { id: "p1", left: "`SELECT`", right: "Memilih medan yang dipaparkan" },
+          { id: "p2", left: "`FROM`", right: "Menyatakan jadual yang digunakan" },
+          { id: "p3", left: "`WHERE`", right: "Memilih rekod yang memenuhi syarat" },
+          { id: "p4", left: "`GROUP BY`", right: "Mengumpulkan rekod yang nilainya sama" },
+          { id: "p5", left: "`ORDER BY`", right: "Mengisih hasil" },
         ],
-        misconception: "mc-f5-2-group-order-having",
-        explanation:
-          "`WHERE` wajib mendahului `GROUP BY`, dan `ORDER BY` sentiasa berada pada kedudukan paling akhir.",
+        explanation: "`SELECT` memilih lajur, `WHERE` memilih baris, `GROUP BY` membentuk kumpulan dan `ORDER BY` menyusun hasil.",
       },
       {
         id: "f5-2.1.5-q12",
@@ -2014,6 +2042,20 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "COUNT mengira bilangan rekod. SUM tidak sesuai kerana kita mahu bilangan murid, bukan jumlah nilai sesuatu medan.",
       },
+      {
+        id: "f5-2.1.6-q21",
+        kind: "match",
+        skill: "apply",
+        prompt: "Medan `Harga` dalam jadual `BARANG` menyimpan 10, 20, 30 dan 40. Padankan setiap fungsi agregat dengan hasilnya.",
+        pairs: [
+          { id: "p1", left: "`SUM(Harga)`", right: "100" },
+          { id: "p2", left: "`AVG(Harga)`", right: "25" },
+          { id: "p3", left: "`MAX(Harga)`", right: "40" },
+          { id: "p4", left: "`MIN(Harga)`", right: "10" },
+          { id: "p5", left: "`COUNT(Harga)`", right: "4" },
+        ],
+        explanation: "Jumlahnya 100 dan ada 4 nilai, jadi puratanya 100 ÷ 4 = 25. `COUNT` mengira bilangan nilai, bukan jumlahnya.",
+      },
     ],
   },
 
@@ -2064,85 +2106,55 @@ export const checkpoints: Checkpoint[] = [
           "Atribut berulang dikenal pasti dan kunci primer gabungan ditetapkan dahulu (`1NF`). Jadual 2.1.17 (`2NF`) kemudian memecahkan `PESERTA`, `KEDUDUKAN` dan `ACARA`, manakala Jadual 2.1.18 (`3NF`) mengenal pasti dan memisahkan kebergantungan transitif `Kategori ↔ Kelas` ke dalam `KATEGORI_PESERTA`.",
       },
       {
-        id: "f5-2.1.7-q03",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Apabila sebuah pangkalan data `3NF` mempunyai jadual induk `PESERTA` serta `ACARA` dan jadual anak `KEDUDUKAN` yang merujuk kunci asing kedua-duanya, susun tertib pelaksanaan SQL yang betul.",
-        steps: [
-          { id: "s1", text: "Cipta jadual induk PESERTA dan ACARA terlebih dahulu menggunakan CREATE TABLE" },
-          { id: "s2", text: "Cipta jadual penghubung KEDUDUKAN yang mempunyai kunci komposit (IDPeserta, NoAcara) serta rujukan kunci asing" },
-          { id: "s3", text: "Sisipkan rekod induk ke dalam PESERTA dan ACARA menggunakan INSERT INTO" },
-          { id: "s4", text: "Sisipkan rekod keputusan pingat ke dalam jadual KEDUDUKAN" },
+        id: "f5-2.1.7-q20",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Empat pernyataan SQL ini dilaksanakan dari atas ke bawah dalam pangkalan data yang masih kosong. Tekan pernyataan yang **gagal** kerana jadualnya belum wujud.",
+        lines: [
+          "INSERT INTO ACARA VALUES ('A01', '100 m');",
+          "CREATE TABLE ACARA (NoAcara VARCHAR(4) PRIMARY KEY, NamaAcara VARCHAR(25));",
+          "INSERT INTO ACARA VALUES ('A02', '400 m');",
+          "SELECT * FROM ACARA;",
         ],
-        altOrders: [["s1", "s3", "s2", "s4"]],
-        misconception: "mc-f5-2-erd-to-schema-fk",
-        explanation:
-          "Bagi memelihara integriti rujukan, jadual induk mesti dicipta sebelum jadual anak yang merujuknya melalui kunci asing, dan rekod induk mesti disisipkan sebelum rekod anak yang merujuknya. Rekod induk boleh disisipkan sama ada sebelum atau selepas jadual `KEDUDUKAN` dicipta.",
+        answer: 0,
+        explanation: "Jadual mesti dibina dengan `CREATE TABLE` sebelum data dimasukkan dengan `INSERT INTO`. Selepas itu barulah data boleh dipaparkan dengan `SELECT`.",
       },
       {
-        id: "f5-2.1.7-q04",
-        kind: "order",
+        id: "f5-2.1.7-q21",
+        kind: "input",
         skill: "apply",
-        prompt:
-          "Susun pernyataan SQL untuk membina jadual `ACARA` dalam pangkalan data `sukan` dan menyisipkan dua acara pertama (`100 m` dan `400 m`).",
-        steps: [
-          { id: "s1", text: "CREATE TABLE ACARA (NoAcara VARCHAR(4) PRIMARY KEY, NamaAcara VARCHAR(25) NOT NULL);" },
-          { id: "s2", text: "INSERT INTO ACARA (NoAcara, NamaAcara) VALUES ('A01', '100 m');" },
-          { id: "s3", text: "INSERT INTO ACARA (NoAcara, NamaAcara) VALUES ('A02', '400 m');" },
-          { id: "s4", text: "SELECT * FROM ACARA ORDER BY NoAcara ASC;" },
-        ],
-        altOrders: [["s1", "s3", "s2", "s4"]],
-        misconception: "mc-f5-2-sql-sublanguages",
-        explanation:
-          "Jadual dicipta dengan `CREATE TABLE` terlebih dahulu sebelum rekod disisipkan dengan `INSERT INTO` dan disemak dengan `SELECT`. Kedua-dua `INSERT INTO` boleh dilaksanakan dalam sebarang tertib kerana `ORDER BY NoAcara` memaparkan hasil yang sama.",
+        prompt: "Lengkapkan satu kata kunci SQL pada `____` untuk menambah satu acara ke dalam jadual `ACARA`.",
+        code: "INSERT ____ ACARA (NoAcara, NamaAcara)\nVALUES ('A01', '100 m');",
+        inputMode: "text",
+        accept: ["INTO"],
+        explanation: "`INSERT INTO` diikuti nama jadual dan medannya. `VALUES` memberikan data yang dimasukkan.",
       },
       {
-        id: "f5-2.1.7-q05",
+        id: "f5-2.1.7-q22",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun klausa pertanyaan SQL yang menggabungkan jadual `PESERTA` dan `KEDUDUKAN` untuk menyenaraikan nama peserta yang memenangi pingat `'Emas'` mengikut tertib abjad.",
+        prompt: "Susun pertanyaan SQL yang memaparkan pemenang pingat `'Emas'` mengikut susunan `IDPeserta`.",
         steps: [
-          { id: "s1", text: "SELECT PESERTA.NamaPeserta, KEDUDUKAN.NoAcara" },
-          { id: "s2", text: "FROM PESERTA, KEDUDUKAN" },
-          { id: "s3", text: "WHERE PESERTA.IDPeserta = KEDUDUKAN.IDPeserta AND KEDUDUKAN.Pingat = 'Emas'" },
-          { id: "s4", text: "ORDER BY PESERTA.NamaPeserta ASC;" },
+          { id: "s1", text: "SELECT IDPeserta, NoAcara" },
+          { id: "s2", text: "FROM KEDUDUKAN" },
+          { id: "s3", text: "WHERE Pingat = 'Emas'" },
+          { id: "s4", text: "ORDER BY IDPeserta;" },
         ],
-        misconception: "mc-f5-2-group-order-having",
-        explanation:
-          "Pertanyaan dua jadual memadankan kunci primer `PESERTA.IDPeserta` dengan kunci asing `KEDUDUKAN.IDPeserta` di dalam `WHERE`, menapis pingat `'Emas'`, dan mengisih nama.",
+        explanation: "Medan dipilih dahulu, diikuti jadual, syarat dan akhirnya isihan. Tanda `;` menamatkan pernyataan.",
       },
       {
-        id: "f5-2.1.7-q06",
+        id: "f5-2.1.7-q18",
         kind: "mcq",
         skill: "analyse",
-        prompt:
-          "Dalam Jadual 2.1.17 (`2NF`, hlm. 113) bagi Rekod Sukan Sekolah, mengapakah atribut `Pingat` diletakkan di dalam jadual `KEDUDUKAN(IDPeserta, NoAcara, Pingat)` dan bukannya di dalam jadual `PESERTA` atau `ACARA`?",
+        prompt: "Seorang peserta boleh menyertai banyak acara, dan setiap acara ada banyak peserta. Mengapakah `Pingat` disimpan dalam jadual `KEDUDUKAN(IDPeserta, NoAcara, Pingat)`?",
         options: [
-          {
-            id: "a",
-            text: "Kerana `Pingat` bergantung sepenuhnya pada gabungan `IDPeserta` dan `NoAcara`.",
-          },
-          {
-            id: "b",
-            text: "Kerana `Pingat` bergantung pada `IDPeserta` sahaja, iaitu sebahagian daripada kunci.",
-            misconception: "mc-f5-2-normalisation-stages",
-          },
-          {
-            id: "c",
-            text: "Kerana `Pingat` bergantung pada `NoAcara` sahaja, iaitu sebahagian daripada kunci.",
-            misconception: "mc-f5-2-normalisation-stages",
-          },
-          {
-            id: "d",
-            text: "Kerana `Pingat` merupakan kunci primer bagi jadual `ACARA`.",
-            misconception: "mc-f5-2-erd-to-schema-fk",
-          },
+          { id: "a", text: "`Pingat` ialah kunci primer jadual itu", misconception: "mc-f5-2-erd-to-schema-fk" },
+          { id: "b", text: "`Pingat` bergantung pada `IDPeserta` sahaja", misconception: "mc-f5-2-normalisation-stages" },
+          { id: "c", text: "`Pingat` bergantung pada `NoAcara` sahaja", misconception: "mc-f5-2-normalisation-stages" },
+          { id: "d", text: "`Pingat` bergantung pada gabungan `IDPeserta` dan `NoAcara`" },
         ],
-        answer: "a",
-        explanation:
-          "Contohnya Komala (`1000`) memenangi `'Gangsa'` dalam `A01` tetapi `'Emas'` dalam `A02`, dan peserta lain boleh memenangi pingat berbeza dalam acara yang sama. Jadi `Pingat` tidak bergantung pada `IDPeserta` sahaja atau `NoAcara` sahaja, tetapi mempunyai kebergantungan fungsi sepenuh terhadap kunci komposit `(IDPeserta, NoAcara)`. `Pingat` juga bukan kunci primer `ACARA`.",
+        answer: "d",
+        explanation: "Peserta yang sama boleh mendapat emas dalam satu acara dan gangsa dalam acara lain. Jadi kita perlu tahu peserta **dan** acara untuk menentukan pingat.",
       },
       {
         id: "f5-2.1.7-q07",
@@ -2161,35 +2173,19 @@ export const checkpoints: Checkpoint[] = [
           "Oleh sebab `Pingat` menyimpan teks (`'Emas'`), fungsi `COUNT(*)` bersama `WHERE Pingat = 'Emas'` digunakan untuk mengira bilangan rekod kemenangan emas. `SUM` dan `AVG` hanya bermakna bagi medan angka, manakala `ALTER TABLE` mengubah struktur jadual dan tidak mengira rekod.",
       },
       {
-        id: "f5-2.1.7-q08",
-        kind: "mcq",
+        id: "f5-2.1.7-q19",
+        kind: "multi",
         skill: "understand",
-        prompt:
-          "Apakah masalah utama jika pihak sekolah terus membina satu jadual tunggal `0NF` dalam MySQL tanpa melakukan penormalan terlebih dahulu?",
+        prompt: "Sekolah menyimpan data sukan dalam satu jadual 0NF. Nama dan kelas peserta ditulis semula bagi setiap acara yang disertainya. Pilih SEMUA masalah yang berlaku.",
         options: [
-          {
-            id: "a",
-            text: "Kelewahan data tinggi serta risiko anomali kemas kini, sisipan dan penghapusan.",
-          },
-          {
-            id: "b",
-            text: "MySQL tidak membenarkan penggunaan pernyataan `SELECT` pada jadual yang mempunyai lebih daripada tiga medan.",
-            misconception: "mc-f5-2-sql-sublanguages",
-          },
-          {
-            id: "c",
-            text: "XAMPP akan memadamkan pangkalan data tersebut secara automatik selepas 24 jam.",
-            misconception: "mc-f5-2-sql-sublanguages",
-          },
-          {
-            id: "d",
-            text: "Semua data rentetan `VARCHAR` akan bertukar menjadi `INT`.",
-            misconception: "mc-f5-2-mysql-datatypes",
-          },
+          { id: "a", text: "Sebahagian baris mungkin tertinggal dan menyimpan kelas lama" },
+          { id: "b", text: "Setiap peserta hanya boleh menyertai satu acara" },
+          { id: "c", text: "Data peserta yang sama berulang banyak kali" },
+          { id: "d", text: "Jika kelas peserta berubah, banyak baris perlu dikemas kini" },
+          { id: "e", text: "Data itu tidak boleh dipaparkan dengan `SELECT`", misconception: "mc-f5-2-sql-sublanguages" },
         ],
-        answer: "a",
-        explanation:
-          "Tanpa penormalan, maklumat peserta seperti nama, kelas dan rumah sukan terpaksa diulang bagi setiap acara, lalu mengundang anomali apabila data dikemas kini atau dipadam.",
+        answer: ["a", "c", "d"],
+        explanation: "Penormalan menyimpan data peserta sekali sahaja dalam jadual sendiri. Jadi perubahan hanya perlu dibuat di satu tempat.",
       },
       {
         id: "f5-2.1.7-q09",
@@ -2475,21 +2471,17 @@ export const checkpoints: Checkpoint[] = [
           "Pada baris 4, penapisan ke atas kumpulan fungsi agregat selepas `GROUP BY` wajib menggunakan klausa `HAVING COUNT(*) >= 5` dan bukannya `WHERE`.",
       },
       {
-        id: "f5-2.1-b07",
+        id: "f5-2.1-b20",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun pernyataan SQL lengkap yang memaparkan jumlah jualan bagi setiap `KodKawasan` yang melebihi `RM500`, disusun secara menurun mengikut jumlah jualan.",
+        prompt: "Jadual `JUALAN` menyimpan jualan setiap kedai mengikut kawasan. Susun pernyataan SQL yang memaparkan kawasan yang jumlah jualannya melebihi RM500.",
         steps: [
-          { id: "s1", text: "SELECT KodKawasan, SUM(Jumlah) AS JumlahJualan" },
-          { id: "s2", text: "FROM PELANGGAN" },
+          { id: "s1", text: "SELECT KodKawasan, SUM(Jumlah)" },
+          { id: "s2", text: "FROM JUALAN" },
           { id: "s3", text: "GROUP BY KodKawasan" },
-          { id: "s4", text: "HAVING SUM(Jumlah) > 500" },
-          { id: "s5", text: "ORDER BY JumlahJualan DESC;" },
+          { id: "s4", text: "HAVING SUM(Jumlah) > 500;" },
         ],
-        misconception: "mc-f5-2-group-order-having",
-        explanation:
-          "Urutan penuh klausa `SELECT` ialah `SELECT` → `FROM` → (`WHERE`) → `GROUP BY` → `HAVING` → `ORDER BY`.",
+        explanation: "`GROUP BY` mengumpulkan jualan mengikut kawasan. Selepas itu `HAVING` memilih kumpulan yang jumlahnya melebihi 500.",
       },
       {
         id: "f5-2.1-b08",

@@ -1,6 +1,6 @@
-# Form 3 Chapter 3 teaching audit, updated 1 January 2027. One line per question:
+# Form 3 Chapter 3 teaching audit, updated 2 January 2027. One line per question:
 # id | verdict | what it tests | why it is worth testing | textbook page and part | note
-# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+# Verdicts: keep (complete in itself), rewritten (corrected, or written again in a clearer form), new (replaces a removed question, or adds a new format to the level)
 3.1.1-q01 | keep | Linear search or binary search | Knowing how each method works is the skill of this standard | p. 65: Ciri-ciri Search dan Sort (stated in the book) |
 3.1.1-q02 | keep | Bubble sort or bucket sort | Knowing how each method works is the skill of this standard | p. 72: Ciri-ciri Search dan Sort (stated in the book) |
 3.1.1-q03 | keep | Searching or sorting in daily life | Knowing how each method works is the skill of this standard | p. 69: Ciri-ciri Search dan Sort (stated in the book) |
@@ -19,6 +19,7 @@
 3.1.1-q16 | keep | Naming the method from a situation | Knowing how each method works is the skill of this standard | p. 71: Ciri-ciri Search dan Sort (book method, new case) |
 3.1.1-q17 | keep | What search and sort need | Later questions use this term | p. 62: Ciri-ciri Search dan Sort (stated in the book) |
 3.1.1-q18 | keep | The item at a given index | Every search and sort counts positions from 0 | p. 66: Ciri-ciri Search dan Sort (book method, new case) |
+3.1.1-q19 | new | A linear search looks for the number 9 in the list `[4, 7, 9, 2]`, starting from the left. How many items are... | Students follow the steps and predict the result | p. 65: Ciri-ciri Search dan Sort (page of the closest question in this level) |
 3.1.2-i-q01 | keep | Ordering linear search pseudocode | Putting steps in a working order is the skill of this standard | p. 74: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (stated in the book) |
 3.1.2-i-q02 | keep | Ordering the steps in plain words | Putting steps in a working order is the skill of this standard | p. 73: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (stated in the book) |
 3.1.2-i-q03 | keep | The path of a search that fails | Tracing shows whether the algorithm is really understood | p. 76: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (stated in the book) |
@@ -37,6 +38,7 @@
 3.1.2-i-q16 | keep | The value of i when an item is found | Tracing shows whether the algorithm is really understood | p. 76: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (book method, new case) |
 3.1.2-i-q17 | keep | The value of i when an item is missing | Loop limits cause many real mistakes | p. 76: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (book method, new case) |
 3.1.2-i-q18 | keep | Why students still build algorithms | Checks the reason, not only the steps | p. 74: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (stated in the book) |
+3.1.2-i-q19 | new | This linear search pseudocode can find only the first item. If the first item is not the value `T`, the search goes... | Students find a mistake and know how to fix it | p. 74: Menulis Pseudokod dan Melukis Carta Alir bagi Linear Search (page of the closest question in this level) |
 3.1.2-ii-q01 | keep | The last index of a list | Every search and sort counts positions from 0 | p. 78: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
 3.1.2-ii-q02 | keep | The first middle item | Tracing shows whether the algorithm is really understood | p. 80: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
 3.1.2-ii-q03 | keep | The new value of j | Tracing shows whether the algorithm is really understood | p. 80: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
@@ -50,7 +52,7 @@
 3.1.2-ii-q11 | keep | Why binary search is faster | Checks the reason, not only the steps | p. 65: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
 3.1.2-ii-q12 | keep | When the middle item matches | Tracing shows whether the algorithm is really understood | p. 80: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (stated in the book) |
 3.1.2-ii-q13 | keep | What m, b and i stand for | Students must know what each letter stands for to read the pseudocode | p. 78: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (stated in the book) |
-3.1.2-ii-q14 | optional | The keyword for the loop | Later questions use this term | p. 78: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (stated in the book) | Beyond the book. The book writes i < j, but the question shows i <= j. Leave the condition out.
+3.1.2-ii-q21 | new | Arrange the steps of a binary search to find a number in a list. | Shows that students understand the idea, not only the words | p. 77: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (page of the closest question in this level) |
 3.1.2-ii-q15 | keep | Why indents matter | Checks the reason, not only the steps | p. 78: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (stated in the book) |
 3.1.2-ii-q16 | keep | The second middle item | Tracing shows whether the algorithm is really understood | p. 80: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
 3.1.2-ii-q17 | keep | The first middle index of 16 items | Every search and sort counts positions from 0 | p. 78: Menulis Pseudokod dan Melukis Carta Alir bagi Binary Search (book method, new case) |
@@ -75,6 +77,7 @@
 3.1.3-i-q16 | keep | The first pass from large to small | Tracing shows whether the algorithm is really understood | p. 69: Menulis Pseudokod dan Melukis Carta Alir bagi Bubble Sort (book method, new case) |
 3.1.3-i-q17 | keep | The loop with a fixed count | Later questions use this term | p. 83: Menulis Pseudokod dan Melukis Carta Alir bagi Bubble Sort (stated in the book) |
 3.1.3-i-q18 | keep | Why it is called bubble sort | Later questions use this term | p. 82: Menulis Pseudokod dan Melukis Carta Alir bagi Bubble Sort (stated in the book) |
+3.1.3-i-q19 | new | A bubble sort arranges `[5, 2, 4]` in ascending order. What is the list after the first round ends? Type three... | Students follow the steps and predict the result | p. 69: Menulis Pseudokod dan Melukis Carta Alir bagi Bubble Sort (page of the closest question in this level) |
 3.1.3-ii-q01 | keep | Ordering the steps in plain words | Putting steps in a working order is the skill of this standard | p. 86: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (stated in the book) |
 3.1.3-ii-q02 | keep | Ordering bucket sort pseudocode | Putting steps in a working order is the skill of this standard | p. 87: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (stated in the book) |
 3.1.3-ii-q03 | keep | Sorting nine numbers from large to small | Tracing shows whether the algorithm is really understood | p. 86: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (book method, new case) |
@@ -92,6 +95,7 @@
 3.1.3-ii-q15 | keep | Where the sorted items are joined | Students must know what each letter stands for to read the pseudocode | p. 89: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (stated in the book) |
 3.1.3-ii-q16 | keep | Which buckets get sorted | Tracing shows whether the algorithm is really understood | p. 89: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (book method, new case) |
 3.1.3-ii-q17 | keep | The result without the second sort | Shows why the second sort matters | p. 86: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (book method, new case) |
+3.1.3-ii-q18 | new | The first step of a bucket sort: put each number into the correct bucket. | Students use the method on a new case | p. 86: Menulis Pseudokod dan Melukis Carta Alir bagi Bucket Sort (page of the closest question in this level) |
 3.1.4-i-q01 | keep | A counter that never grows | Finding a mistake is the skill of this standard | p. 92: Mengesan dan Membaiki Ralat bagi Algoritma Search (book method, new case) |
 3.1.4-i-q02 | keep | Showing the wrong variable | Finding a mistake is the skill of this standard | p. 92: Mengesan dan Membaiki Ralat bagi Algoritma Search (stated in the book) |
 3.1.4-i-q03 | keep | A search value that is never entered | Finding a mistake is the skill of this standard | p. 92: Mengesan dan Membaiki Ralat bagi Algoritma Search (book method, new case) |
@@ -110,6 +114,7 @@
 3.1.4-i-q17 | keep | A wrong midpoint formula | Finding a mistake is the skill of this standard | p. 80: Mengesan dan Membaiki Ralat bagi Algoritma Search (book method, new case) |
 3.1.4-i-q18 | keep | What is not a mistake | Finding a mistake is the skill of this standard | p. 92: Mengesan dan Membaiki Ralat bagi Algoritma Search (stated in the book) |
 3.1.4-i-q19 | new | Finding the wrong line in a binary search | Finding a mistake is the skill of this standard | p. 80: Mengesan dan Membaiki Ralat bagi Algoritma Search (book method, new case) |
+3.1.4-i-q20 | new | This linear search pseudocode has an error: one number in the list is never checked. Type that number. | Students find a mistake and know how to fix it | p. 93: Mengesan dan Membaiki Ralat bagi Algoritma Search (page of the closest question in this level) |
 3.1.4-ii-q01 | keep | Sorting in the wrong direction | Finding a mistake is the skill of this standard | p. 97: Mengesan dan Membaiki Ralat bagi Algoritma Sort (stated in the book) |
 3.1.4-ii-q02 | rewritten | Showing the old list | Finding a mistake is the skill of this standard | p. 89: Mengesan dan Membaiki Ralat bagi Algoritma Sort (book method, new case) |
 3.1.4-ii-q03 | keep | A swap that loses a value | Finding a mistake is the skill of this standard | p. 85: Mengesan dan Membaiki Ralat bagi Algoritma Sort (book method, new case) |
@@ -128,6 +133,7 @@
 3.1.4-ii-q16 | keep | Skipping the first bucket | Finding a mistake is the skill of this standard | p. 89: Mengesan dan Membaiki Ralat bagi Algoritma Sort (book method, new case) |
 3.1.4-ii-q17 | keep | A missing output step | Finding a mistake is the skill of this standard | p. 89: Mengesan dan Membaiki Ralat bagi Algoritma Sort (book method, new case) |
 3.1.4-ii-q18 | keep | The output of a given test | Tracing shows whether the algorithm is really understood | p. 97: Mengesan dan Membaiki Ralat bagi Algoritma Sort (book method, new case) |
+3.1.4-ii-q19 | new | Match each bubble sort problem with its cause. | Students find a mistake and know how to fix it | p. 85: Mengesan dan Membaiki Ralat bagi Algoritma Sort (page of the closest question in this level) |
 3.1.5-q01 | keep | Search, sort or both | Seeing the pattern is the skill of this standard | p. 101: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
 3.1.5-q02 | keep | Comparing two search methods | Seeing the pattern is the skill of this standard | p. 75: Pengecaman Corak dalam Algoritma Search dan Sort (book method, new case) |
 3.1.5-q03 | keep | Comparing two sort methods | Seeing the pattern is the skill of this standard | p. 86: Pengecaman Corak dalam Algoritma Search dan Sort (book method, new case) |
@@ -137,7 +143,7 @@
 3.1.5-q07 | keep | What both kinds share | Seeing the pattern is the skill of this standard | p. 101: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
 3.1.5-q08 | keep | Naming a method from its formula | Seeing the pattern is the skill of this standard | p. 80: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
 3.1.5-q09 | keep | Naming a method from its swap | Seeing the pattern is the skill of this standard | p. 83: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
-3.1.5-q10 | optional | Sorted and unsorted lists | Checks the reason, not only the steps | p. 65: Pengecaman Corak dalam Algoritma Search dan Sort (book method, new case) | Could be sharper. Quotes Rajah 3.27, which students cannot see. Ask it without the figure.
+3.1.5-q17 | rewritten | Match each algorithm with the list it suits. | Shows that students understand the idea, not only the words | p. 102: Pengecaman Corak dalam Algoritma Search dan Sort (page of the closest question in this level) |
 3.1.5-q11 | keep | What pattern recognition is | Later questions use this term | p. 101: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
 3.1.5-q12 | keep | How patterns help a programmer | Checks the reason, not only the steps | p. 101: Pengecaman Corak dalam Algoritma Search dan Sort (stated in the book) |
 3.1.5-q13 | keep | Naming a method from one line | Seeing the pattern is the skill of this standard | p. 101: Pengecaman Corak dalam Algoritma Search dan Sort (book method, new case) |
@@ -160,6 +166,7 @@
 3.1.6-q14 | keep | The benefit for a clinic | Checks the reason, not only the steps | p. 102: Algoritma bagi Gabungan Search dan Sort (stated in the book) |
 3.1.6-q15 | keep | Two methods for a long list | Choosing a method starts with the size and order of the list | p. 72: Algoritma bagi Gabungan Search dan Sort (book method, new case) |
 3.1.6-q16 | keep | How many fish are sorted | Tracing shows whether the algorithm is really understood | p. 103: Algoritma bagi Gabungan Search dan Sort (book method, new case) |
+3.1.6-q17 | new | Sort each problem by the suitable order of work. | Students compare cases and choose correctly | p. 72: Algoritma bagi Gabungan Search dan Sort (page of the closest question in this level) |
 3.1.7-q01 | keep | Ordering a search for a library book | Combining methods is the skill of this standard | p. 105: Algoritma bagi Gabungan Search atau Sort (stated in the book) |
 3.1.7-q02 | keep | Ordering patient files | Combining methods is the skill of this standard | p. 105: Algoritma bagi Gabungan Search atau Sort (stated in the book) |
 3.1.7-q03 | keep | Finding a hall, then a desk | Combining methods is the skill of this standard | p. 72: Algoritma bagi Gabungan Search atau Sort (book method, new case) |
@@ -176,6 +183,7 @@
 3.1.7-q15 | keep | Finding a gate and a seat | Combining methods is the skill of this standard | p. 72: Algoritma bagi Gabungan Search atau Sort (book method, new case) |
 3.1.7-q16 | rewritten | Why linear search is used on the shelf | Checks the reason, not only the steps | p. 105: Algoritma bagi Gabungan Search atau Sort (stated in the book) |
 3.1.7-q17 | new | The role of each sort in a combined method | Combining methods is the skill of this standard | p. 104: Algoritma bagi Gabungan Search atau Sort (book method, new case) |
+3.1.7-q18 | new | Match each problem with the suitable combination of techniques. | Students use the method on a new case | p. 72: Algoritma bagi Gabungan Search atau Sort (page of the closest question in this level) |
 3.1-b01 | keep | Features of all four methods | Mixed review of the chapter | p. 80: Cabaran Penguasaan Bab 3: Algoritma Search dan Sort (stated in the book) |
 3.1-b03 | keep | A swap that loses a value | Mixed review of the chapter | p. 83: Cabaran Penguasaan Bab 3: Algoritma Search dan Sort (book method, new case) |
 3.1-b04 | keep | Moving the wrong index | Mixed review of the chapter | p. 80: Cabaran Penguasaan Bab 3: Algoritma Search dan Sort (book method, new case) |

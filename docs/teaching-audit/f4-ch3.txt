@@ -1,9 +1,9 @@
-# Form 4 Chapter 3 teaching audit, updated 1 January 2027. One line per question:
+# Form 4 Chapter 3 teaching audit, updated 2 January 2027. One line per question:
 # id | verdict | what it tests | why it is worth testing | textbook page and part | note
-# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+# Verdicts: keep (complete in itself), rewritten (corrected, or written again in a clearer form), new (replaces a removed question, or adds a new format to the level)
 3.1.1-q01 | keep | Cost saved before or after sale | Students must know why people and computers need to interact | p. 319: Keperluan Interaksi antara Manusia dengan Komputer (book method, new case) |
 3.1.1-q02 | keep | Match situations to the reasons | Students must know why people and computers need to interact | p. 320: Keperluan Interaksi antara Manusia dengan Komputer (book method, new case) |
-3.1.1-q03 | optional | Computers long ago and now | Students must know why people and computers need to interact | p. 319: Keperluan Interaksi antara Manusia dengan Komputer (book method, new case) | Beyond the book. The card about early computers having no graphic display is not in the book. Remove that card.
+3.1.1-q18 | new | Choose ALL the statements that describe computer use in the early days. | Shows that students understand the idea, not only the words | p. 319: Keperluan Interaksi antara Manusia dengan Komputer (page of the closest question in this level) |
 3.1.1-q04 | keep | True and false reasons for interaction | Students must know why people and computers need to interact | p. 343: Keperluan Interaksi antara Manusia dengan Komputer (book method, new case) |
 3.1.1-q05 | keep | Design or interaction | Students must know why people and computers need to interact | p. 315: Keperluan Interaksi antara Manusia dengan Komputer (stated in the book) |
 3.1.1-q06 | keep | Meaning of human and computer interaction | Students must know why people and computers need to interact | p. 319: Keperluan Interaksi antara Manusia dengan Komputer (stated in the book) |
@@ -20,7 +20,7 @@
 3.1.1-q17 | keep | Reason shown by an online talk | Students must know why people and computers need to interact | p. 320: Keperluan Interaksi antara Manusia dengan Komputer (book method, new case) |
 3.1.2-q01 | keep | Match each principle to its meaning | The five principles are how a product is judged | p. 316: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (stated in the book) |
 3.1.2-q02 | keep | Match situations to the principles | The five principles are how a product is judged | p. 316: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (stated in the book) |
-3.1.2-q03 | optional | Parts of the Likert scale | A questionnaire is the tool used to judge a product | p. 322: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (not checked before) | Beyond the book. The mean score is not in the book. Remove that card and use only 5 and 4 for the scale.
+3.1.2-q18 | new | Sort each feature into the correct questionnaire scale. | Shows that students understand the idea, not only the words | p. 322: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (page of the closest question in this level) |
 3.1.2-q04 | keep | Match survey items to the principles | A questionnaire is the tool used to judge a product | p. 321: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (stated in the book) |
 3.1.2-q05 | keep | Likert, Guttman and reading the answers | A questionnaire is the tool used to judge a product | p. 322: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (stated in the book) |
 3.1.2-q06 | keep | Principle broken by an ATM | The five principles are how a product is judged | p. 318: Menilai Produk Interaktif Berdasarkan Tujuan dan Prinsip Asas Reka Bentuk Interaktif (book method, new case) |
@@ -40,7 +40,7 @@
 3.1-b03 | keep | Match reasons to their effects | The challenge level mixes the skills of the whole part | p. 319: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (stated in the book) |
 3.1-b04 | keep | Match a spelling game to the principles | The challenge level mixes the skills of the whole part | p. 317: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (book method, new case) |
 3.1-b05 | keep | Goals of usability | The challenge level mixes the skills of the whole part | p. 315: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (stated in the book) |
-3.1-b06 | optional | Ways to judge a product | The challenge level mixes the skills of the whole part | p. 320: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (stated in the book) | Could be sharper. The two wrong options are from other topics, so the answer is given away. Use wrong options from this chapter.
+3.1-b19 | rewritten | Choose FOUR methods for evaluating an interactive product. | Students need this term or fact before they can use it | p. 320: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (page of the closest question in this level) |
 3.1-b07 | keep | Name of the Yes or No scale | The challenge level mixes the skills of the whole part | p. 322: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (stated in the book) |
 3.1-b08 | keep | Name the principle about guessing | The challenge level mixes the skills of the whole part | p. 317: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (stated in the book) |
 3.1-b09 | keep | Find the unfair survey item | The challenge level mixes the skills of the whole part | p. 323: Cabaran Penguasaan 3.1: Reka Bentuk Interaksi (book method, new case) |
@@ -75,6 +75,7 @@
 3.2.1-q20 | keep | What is judged at the end | The four steps are how a screen is designed | p. 333: Mengaplikasi Proses Reka Bentuk Interaksi dalam Atur Cara yang Dibangunkan (stated in the book) |
 3.2.1-q21 | keep | Order the work for a book booking app | The four steps are how a screen is designed | p. 332: Mengaplikasi Proses Reka Bentuk Interaksi dalam Atur Cara yang Dibangunkan (book method, new case) |
 3.2.1-q22 | keep | Order how a user changes feet to metres | The four steps are how a screen is designed | p. 338: Mengaplikasi Proses Reka Bentuk Interaksi dalam Atur Cara yang Dibangunkan (book method, new case) |
+3.2.1-q23 | new | Match each interaction design activity with its example. | Shows that students understand the idea, not only the words | p. 326: Mengaplikasi Proses Reka Bentuk Interaksi dalam Atur Cara yang Dibangunkan (page of the closest question in this level) |
 3.2.2-q01 | rewritten | Order the steps to build the screen | Making a prototype screen is the skill of this standard | p. 337: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q02 | keep | Order the steps to set the answer box | Making a prototype screen is the skill of this standard | p. 336: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q03 | keep | Order what happens after pressing plus | Making a prototype screen is the skill of this standard | p. 331: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (book method, new case) |
@@ -82,7 +83,7 @@
 3.2.2-q05 | keep | Order the work from sketch to test | Making a prototype screen is the skill of this standard | p. 332: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q06 | keep | Why the answer box is locked | Giving a reason shows real understanding | p. 336: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q07 | keep | Information that stays or changes | Making a prototype screen is the skill of this standard | p. 337: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (book method, new case) |
-3.2.2-q08 | optional | Why two buttons are kept apart | Giving a reason shows real understanding | p. 332: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (not stated in the book) | Beyond the book. The book gives no reason. Ask which change follows a user comment instead.
+3.2.2-q19 | new | Users comment on a prototype. Match each comment with the suitable improvement. | Students use the method on a new case | p. 336: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (page of the closest question in this level) |
 3.2.2-q09 | keep | Why colour must be used with care | Giving a reason shows real understanding | p. 338: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q10 | keep | Which component shows short text | Making a prototype screen is the skill of this standard | p. 336: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.2-q11 | keep | When to stop improving a prototype | Making a prototype screen is the skill of this standard | p. 335: Menghasilkan Prototaip Paparan dan Reka Bentuk Skrin (stated in the book) |
@@ -98,7 +99,7 @@
 3.2.3-q03 | keep | Percentage who said Yes | Reading numbers from a survey is the skill of this standard | p. 339: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.3-q04 | keep | Number of pupils from a percentage | Reading numbers from a survey is the skill of this standard | p. 339: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (book method, new case) |
 3.2.3-q05 | keep | Average for No | Reading numbers from a survey is the skill of this standard | p. 340: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (stated in the book) |
-3.2.3-q06 | optional | Mean score of a Likert item | Reading numbers from a survey is the skill of this standard | p. 322: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (not stated in the book) | Beyond the book. The book never works out a mean score. Ask for a percentage instead.
+3.2.3-q22 | new | 20 users answered a questionnaire. Match the number of "Yes" answers with its percentage. | Students use the method on a new case | p. 339: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (page of the closest question in this level) |
 3.2.3-q07 | keep | Name of the other kind of judging | Reading numbers from a survey is the skill of this standard | p. 340: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.3-q08 | keep | Meaning of quantitative evaluation | Reading numbers from a survey is the skill of this standard | p. 339: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (stated in the book) |
 3.2.3-q09 | keep | Improvement for the lowest item | Reading numbers from a survey is the skill of this standard | p. 340: Membincangkan Laporan Penilaian Kuantitatif terhadap Paparan dan Reka Bentuk Skrin (book method, new case) |

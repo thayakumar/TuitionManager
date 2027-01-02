@@ -198,20 +198,19 @@ export const checkpoints: Checkpoint[] = [
           "Temu bual, soal selidik dan pemerhatian membantu pembangun memahami kehendak pelanggan supaya atur cara yang dibina menepati sasaran pengguna.",
       },
       {
-        id: "f3-1.1.1-i-q10",
-        kind: "mcq",
+        id: "f3-1.1.1-i-q18",
+        kind: "multi",
         skill: "analyse",
-        prompt:
-          "Cikgu meminta murid membina atur cara mengira Indeks Jisim Badan (BMI) murid kelas 3 Bestari. Apakah dua bahagian input penting yang perlu dikenal pasti semasa fasa analisis masalah?",
+        prompt: "Sebuah atur cara mengira BMI dengan formula **BMI = berat ÷ (tinggi × tinggi)**. Semasa fasa analisis masalah, pilih SEMUA input yang diperlukan.",
         options: [
-          { id: "a", text: "Berat badan (kg) dan tinggi murid (m)" },
-          { id: "b", text: "Warna kasut dan jenama beg sekolah", misconception: "mc-f3-11-ipo-formula" },
-          { id: "c", text: "Nama guru kelas dan bilangan tingkap bilik darjah", misconception: "mc-f3-11-ipo-formula" },
-          { id: "d", text: "Versi perisian pemprosesan perkataan", misconception: "mc-f3-11-ipo-formula" },
+          { id: "a", text: "Tinggi dalam m" },
+          { id: "b", text: "Hasil darab tinggi × tinggi", misconception: "mc-f3-11-ipo-formula" },
+          { id: "c", text: "Nilai BMI", misconception: "mc-f3-11-ipo-formula" },
+          { id: "d", text: "Umur dalam tahun" },
+          { id: "e", text: "Berat dalam kg" },
         ],
-        answer: "a",
-        explanation:
-          "Bagi pengiraan BMI, input yang diperlukan ialah berat badan (kg) dan ukuran tinggi (m) murid.",
+        answer: ["a", "e"],
+        explanation: "Input ialah data yang dimasukkan oleh pengguna: berat dan tinggi. Tinggi × tinggi ialah proses, BMI ialah output, dan umur tidak digunakan dalam formula ini.",
       },
       {
         id: "f3-1.1.1-i-q11",
@@ -603,6 +602,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "a",
         explanation: "Pengecaman corak mencari persamaan antara masalah kecil. Panjang dan lebar digunakan dalam kedua-dua formula, manakala tinggi hanya digunakan untuk isi padu.",
+      },
+      {
+        id: "f3-1.1.1-ii-q18",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap simbol carta alir dengan kegunaannya.",
+        pairs: [
+          { id: "p1", left: "Bujur", right: "Mula atau Tamat" },
+          { id: "p2", left: "Segi empat selari", right: "Input atau output" },
+          { id: "p3", left: "Segi empat tepat", right: "Proses, seperti pengiraan" },
+          { id: "p4", left: "Rombus", right: "Keputusan Ya atau Tidak" },
+        ],
+        explanation: "Setiap bentuk mewakili satu jenis tindakan, jadi carta alir mudah difahami oleh orang lain.",
       },
     ],
   },
@@ -1258,6 +1270,16 @@ export const checkpoints: Checkpoint[] = [
         lineTraps: { "0": "mc-f3-11-komen-python" },
         explanation: "Teks dalam `print()` mesti dibuka dan ditutup dengan tanda petik: `print(\"Jumlah:\", jumlah)`. Tanda petik pembuka telah tertinggal.",
       },
+      {
+        id: "f3-1.1.1-iv-q23",
+        kind: "input",
+        skill: "trace",
+        prompt: "Kod ini mempunyai ralat logik. Apakah nombor yang **dipaparkan** apabila panjang ialah 2 dan lebar ialah 3?",
+        code: "panjang = 2\nlebar = 3\nperimeter = panjang + lebar * 2\nprint(perimeter)",
+        inputMode: "numeric",
+        accept: ["8"],
+        explanation: "Python mendarab dahulu: 3 × 2 = 6, kemudian 2 + 6 = 8. Perimeter sebenar ialah 10, jadi kod yang betul ialah `(panjang + lebar) * 2`.",
+      },
     ],
   },
 
@@ -1363,35 +1385,22 @@ export const checkpoints: Checkpoint[] = [
           "Keempat-empat teknik pemikiran komputasional diterapkan secara sistematik untuk menghasilkan dokumentasi dalaman dan luaran yang lengkap.",
       },
       {
-        id: "f3-1.1.1-v-q04",
-        kind: "match",
-        skill: "recall",
-        prompt:
-          "Padankan sintaks dan kekunci pintasan IDLE Python berikut dengan fungsinya (halaman 14 & 17 buku teks).",
-        pairs: [
-          {
-            id: "p1",
-            left: "# Komen sebaris",
-            right: "Penulisan komen tunggal satu baris dalam Python",
-          },
-          {
-            id: "p2",
-            left: '"""Komen beberapa baris"""',
-            right: "Penulisan komen berbilang baris dalam Python",
-          },
-          {
-            id: "p3",
-            left: "Ctrl + N dalam IDLE Shell",
-            right: "Membuka tetingkap fail atur cara baharu (New File)",
-          },
-          {
-            id: "p4",
-            left: "Ctrl + S dalam IDLE",
-            right: "Menyimpan fail kod arahan (Save)",
-          },
+        id: "f3-1.1.1-v-q17",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Asingkan setiap baris Python: adakah ia **komen** (diabaikan semasa atur cara berjalan) atau **arahan** (dilaksanakan)?",
+        buckets: [
+          { id: "b1", label: "Komen" },
+          { id: "b2", label: "Arahan" },
         ],
-        explanation:
-          "Simbol `#` digunakan untuk komen sebaris manakala tiga tanda petik `\"\"\"...\"\"\"` digunakan untuk komen berbilang baris.",
+        cards: [
+          { id: "c1", text: "`# Kira luas segi empat`", bucket: "b1" },
+          { id: "c2", text: "`\"\"\"Atur cara ini ditulis oleh Amir\"\"\"`", bucket: "b1" },
+          { id: "c3", text: "`# print(luas)`", bucket: "b1" },
+          { id: "c4", text: "`luas = panjang * lebar`", bucket: "b2" },
+          { id: "c5", text: "`print(luas)`", bucket: "b2" },
+        ],
+        explanation: "Baris yang bermula dengan `#` dan teks di antara tiga tanda petik ialah komen. `# print(luas)` juga komen kerana ada `#` di hadapannya, jadi ia tidak memaparkan apa-apa.",
       },
       {
         id: "f3-1.1.1-v-q05",
@@ -1468,20 +1477,18 @@ export const checkpoints: Checkpoint[] = [
           'Dalam Python, komen sebaris menggunakan `#`, manakala komen berbilang baris diapit dengan tiga tanda petik berganda `""" ... """`.',
       },
       {
-        id: "f3-1.1.1-v-q09",
+        id: "f3-1.1.1-v-q18",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Siapakah sasaran pembaca utama bagi **Panduan Pengguna**?",
+        prompt: "Siapakah pembaca utama **Panduan Pengguna**?",
         options: [
-          { id: "a", text: "Pengguna akhir atur cara (end user)" },
-          { id: "b", text: "Penterjemah bahasa mesin di dalam cip CPU", misconception: "mc-f3-11-dokumentasi" },
-          { id: "c", text: "Penggodam sistem rangkaian", misconception: "mc-f3-11-dokumentasi" },
-          { id: "d", text: "Juruaudit perkakasan elektrik sahaja", misconception: "mc-f3-11-dokumentasi" },
+          { id: "a", text: "Pengatur cara yang akan menyelenggara kod arahan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "b", text: "Pereka yang melakar pseudokod dan carta alir", misconception: "mc-f3-11-dokumentasi" },
+          { id: "c", text: "Pengatur cara yang menulis komen dalam kod arahan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "d", text: "Orang yang memasang dan menggunakan atur cara" },
         ],
-        answer: "a",
-        explanation:
-          "Jadual 1.6 menyatakan dokumentasi luaran (khususnya panduan pengguna) disediakan untuk pengguna akhir yang akan memasang dan menggunakan atur cara tersebut.",
+        answer: "d",
+        explanation: "Panduan Pengguna menerangkan cara memasang dan menggunakan atur cara, jadi pembacanya ialah pengguna akhir. Pengatur cara pula merujuk Dokumen Pustaka dan komen dalam kod.",
       },
       {
         id: "f3-1.1.1-v-q10",
@@ -1684,23 +1691,21 @@ export const checkpoints: Checkpoint[] = [
           "Pelaporan Fasa 3 mendokumenkan kod mesej dorongan input, kod pengiraan proses, dan kod cetakan output secara berstruktur.",
       },
       {
-        id: "f3-1.1.2-q05",
+        id: "f3-1.1.2-q18",
         kind: "sort",
         skill: "understand",
-        prompt:
-          "Merujuk Rumusan Grafik Bab 1 (halaman 26 buku teks), tentukan sama ada teknik berikut dilaporkan dalam Fasa Analisis Masalah atau Fasa Pengekodan.",
+        prompt: "Teknik pemikiran komputasional dilaporkan pada setiap fasa. Asingkan setiap laporan mengikut fasanya.",
         buckets: [
-          { id: "analisis", label: "Dilaporkan dalam Fasa Analisis Masalah" },
-          { id: "kod", label: "Dilaporkan dalam Fasa Pengekodan sahaja (tiada Pengitlakan)" },
+          { id: "b1", label: "Fasa Analisis Masalah" },
+          { id: "b2", label: "Fasa Pengekodan" },
         ],
         cards: [
-          { id: "c1", text: "Memecahkan pernyataan masalah pelanggan kepada submasalah (Leraian)", bucket: "analisis", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c2", text: "Mengenal pasti sasaran pengguna dan keperluan sistem", bucket: "analisis", misconception: "mc-f3-11-tertib-fasa" },
-          { id: "c3", text: "Mengecam penggunaan jenis data float bagi setiap pemboleh ubah kod", bucket: "kod", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c4", text: "Menulis sintaks mesej dorongan input() dan print() Python", bucket: "kod", misconception: "mc-f3-11-tertib-fasa" },
+          { id: "c1", text: "Leraian: masalah pelanggan dipecahkan kepada input, proses dan output", bucket: "b1" },
+          { id: "c2", text: "Peniskalaan: hanya maklumat penting dalam pernyataan masalah dipilih", bucket: "b1" },
+          { id: "c3", text: "Pengecaman corak: semua pemboleh ubah ukuran dalam kod menggunakan `float`", bucket: "b2" },
+          { id: "c4", text: "Leraian: kod dipecahkan kepada baris `input()`, pengiraan dan `print()`", bucket: "b2" },
         ],
-        explanation:
-          "Dalam contoh pelaporan buku teks, Fasa 1 menggunakan teknik leraian pada masalah utama, manakala Fasa 3 menerapkan leraian, pengecaman corak dan peniskalaan semasa menulis kod.",
+        explanation: "Fasa analisis masalah meneliti pernyataan masalah. Fasa pengekodan menulis arahan seperti `float`, `input()` dan `print()`.",
       },
       {
         id: "f3-1.1.2-q06",
@@ -1734,20 +1739,19 @@ export const checkpoints: Checkpoint[] = [
           "Persamaannya ialah pemboleh ubah input (`panjang` dan `lebar`), manakala perbezaannya ialah formula matematik: `Luas = panjang × lebar` berbanding `Perimeter = (panjang + lebar) × 2`.",
       },
       {
-        id: "f3-1.1.2-q09",
-        kind: "mcq",
+        id: "f3-1.1.2-q19",
+        kind: "multi",
         skill: "analyse",
-        prompt:
-          "Semasa melengkapkan pelaporan Fasa 4 bagi pengujian pengisytiharan pemboleh ubah (halaman 21), apakah tiga perkara penting yang perlu disemak di bawah teknik peniskalaan?",
+        prompt: "Kumpulan Lina menguji bahagian kod yang mengisytiharkan pemboleh ubah. Pilih TIGA perkara penting yang perlu disemak.",
         options: [
-          { id: "a", text: "Jenis data, ejaan nama dan nilai permulaan pemboleh ubah" },
-          { id: "b", text: "Saiz fon skrin, warna latar belakang editor, dan jenama tetikus", misconception: "mc-f3-11-teknik-pk" },
-          { id: "c", text: "Harga komputer, kelajuan Internet, dan tarikh pemasangan", misconception: "mc-f3-11-dokumentasi" },
-          { id: "d", text: "Bilangan halaman panduan pengguna dan kulit laporan", misconception: "mc-f3-11-dokumentasi" },
+          { id: "a", text: "Nama fail atur cara" },
+          { id: "b", text: "Nilai permulaan pemboleh ubah" },
+          { id: "c", text: "Jenis data pemboleh ubah" },
+          { id: "d", text: "Ejaan nama pemboleh ubah" },
+          { id: "e", text: "Bilangan halaman panduan pengguna", misconception: "mc-f3-11-dokumentasi" },
         ],
-        answer: "a",
-        explanation:
-          "Halaman 21 menyenaraikan tiga semakan utama pengisytiharan pemboleh ubah: jenis data, kesesuaian/ejaan nama, dan nilai permulaan (initialised).",
+        answer: ["b", "c", "d"],
+        explanation: "Pengisytiharan pemboleh ubah melibatkan nama, jenis data dan nilai permulaan. Nama fail dan panduan pengguna tidak menjejaskan pemboleh ubah.",
       },
       {
         id: "f3-1.1.2-q10",
@@ -1945,21 +1949,18 @@ export const checkpoints: Checkpoint[] = [
           "Rajah 1.15 menetapkan kitaran laksana → baca mesej ralat → baiki lokasi ralat → ulang sehingga bebas mesej ralat → uji ketepatan output dengan sampel data.",
       },
       {
-        id: "f3-1.1.3-q04",
-        kind: "order",
+        id: "f3-1.1.3-q19",
+        kind: "match",
         skill: "apply",
-        prompt:
-          "Susun langkah bagi membina projek mini Kalkulator Jisim Buku Sekolah untuk mengira jumlah berat bungkusan buku teks seorang murid.",
-        steps: [
-          { id: "s1", text: "Analisis: tentukan input bilangan buku serta berat senaskhah, dan output jumlah berat" },
-          { id: "s2", text: "Reka bentuk: bina carta alir gelung menjumlahkan berat setiap buku" },
-          { id: "s3", text: "Pengekodan: tulis segmen kod Python menggunakan gelung dan fungsi float(input())" },
-          { id: "s4", text: "Pengujian: masukkan 5 buku sampel dan sahkan jumlah berat sepadan kiraan manual" },
-          { id: "s5", text: "Dokumentasi: tambah komen `#` dan hasilkan panduan pengguna ringkas" },
+        prompt: "Sebuah projek mini mengira jumlah berat buku dengan formula **jumlah = bilangan buku × berat sebuah buku**. Padankan setiap fasa dengan kerjanya.",
+        pairs: [
+          { id: "p1", left: "Analisis masalah", right: "Mengenal pasti input, iaitu bilangan buku dan berat sebuah buku" },
+          { id: "p2", left: "Reka bentuk", right: "Melukis carta alir bagi pengiraan" },
+          { id: "p3", left: "Pengekodan", right: "Menaip kod Python yang mendarabkan dua nilai itu" },
+          { id: "p4", left: "Pengujian dan penyahpepijatan", right: "Membandingkan output dengan jawapan yang dikira sendiri" },
+          { id: "p5", left: "Dokumentasi", right: "Menulis panduan pengguna" },
         ],
-        misconception: "mc-f3-11-tertib-fasa",
-        explanation:
-          "Mengikuti kelima-lima fasa memastikan projek mini berfungsi tepat dan mudah difahami oleh pengguna mahupun ahli kumpulan lain.",
+        explanation: "Setiap fasa menghasilkan sesuatu untuk fasa seterusnya: keperluan, reka bentuk, kod, kod yang telah diuji dan akhirnya dokumentasi.",
       },
       {
         id: "f3-1.1.3-q05",

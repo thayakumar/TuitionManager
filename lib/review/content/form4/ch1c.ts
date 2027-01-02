@@ -113,21 +113,14 @@ export const checkpoints: Checkpoint[] = [
           "Tatasusunan bersaiz `6` mempunyai enam ruang memori berindeks `0, 1, 2, 3, 4` dan `5` (`saiz - 1`). Indeks `6` tidak wujud dan berada di luar batasan tatasusunan.",
       },
       {
-        id: "f4-1.6.1-q05",
+        id: "f4-1.6.1-q25",
         kind: "input",
-        skill: "recall",
-        prompt:
-          "Lengkapkan atribut tatasusunan Java pada syarat gelung `for` di bawah supaya gelung berulang mengikut bilangan elemen sebenar dalam `senaraiMarkah`.",
-        code: "int[] senaraiMarkah = {86, 78, 80, 92};\nfor (int i = 0; i < senaraiMarkah.______; i++) {\n    System.out.println(senaraiMarkah[i]);\n}",
-        placeholder: "Taip nama atribut",
-        accept: ["length"],
-        traps: [
-          { answer: "length()", misconception: "mc-f4-1c-length-vs-method" },
-          { answer: "size", misconception: "mc-f4-1c-length-vs-method" },
-          { answer: "size()", misconception: "mc-f4-1c-length-vs-method" },
-        ],
-        explanation:
-          "Dalam Java, saiz tatasusunan diperoleh melalui atribut `.length` (tanpa tanda kurung `()`), contohnya `senaraiMarkah.length` menghasilkan `4`.",
+        skill: "apply",
+        prompt: "Lengkapkan syarat gelung supaya keempat-empat markah dipaparkan. Taip satu nombor.",
+        code: "int[] senaraiMarkah = {86, 78, 80, 92};\nfor (int i = 0; i < ____; i++) {\n    System.out.println(senaraiMarkah[i]);\n}",
+        inputMode: "numeric",
+        accept: ["4"],
+        explanation: "Indeks bermula dengan 0, jadi empat markah berada pada indeks 0 hingga 3. Syarat `i < 4` membenarkan 0, 1, 2 dan 3.",
       },
       {
         id: "f4-1.6.1-q06",
@@ -922,6 +915,23 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Pengepala subatur cara mempunyai satu jenis data pulangan sahaja. Farah boleh menulis dua subatur cara, contohnya `getNama()` dan `getUmur()`.",
       },
+      {
+        id: "f4-1.6.2-q30",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Subatur cara `tambah` memerlukan dua nombor, tetapi kod ini tidak dapat dikompil. Tekan baris yang memanggil subatur cara dengan salah.",
+        lines: [
+          "public static void main(String[] args) {",
+          "    int hasil = tambah(5);",
+          "    System.out.println(hasil);",
+          "}",
+          "static int tambah(int a, int b) {",
+          "    return a + b;",
+          "}",
+        ],
+        answer: 1,
+        explanation: "Bilangan nilai yang dihantar mesti sama dengan bilangan parameter. Contoh panggilan yang betul ialah `tambah(5, 3)`.",
+      },
     ],
   },
 
@@ -1463,6 +1473,21 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "`Math.min(8, 5)` memulangkan 5 dan `Math.sqrt(36)` memulangkan 6.0. `Math.max` kemudian memilih nombor yang lebih besar, iaitu 6.0.",
       },
+      {
+        id: "f4-1.6.3-q19",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA pernyataan yang benar tentang **fungsi** yang memulangkan nombor dalam Java.",
+        options: [
+          { id: "a", text: "Nilai pulangan boleh disimpan dalam pemboleh ubah" },
+          { id: "b", text: "Jenis data nilai pulangan ditulis sebelum nama fungsi" },
+          { id: "c", text: "`return` menghantar nilai kembali kepada pemanggil" },
+          { id: "d", text: "Kata kunci `void` mesti ditulis sebelum nama fungsi" },
+          { id: "e", text: "Fungsi hanya boleh dipanggil sekali" },
+        ],
+        answer: ["a", "b", "c"],
+        explanation: "`void` digunakan untuk prosedur kerana prosedur tidak memulangkan nilai. Fungsi dan prosedur boleh dipanggil berkali-kali.",
+      },
     ],
   },
 
@@ -1832,6 +1857,16 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Semua subatur cara membaca dan menulis kepada `mata` yang sama. `mula()` menjadikannya 10, kemudian setiap `kenaPerangkap()` menolak 3, iaitu 7 dan akhirnya 4.",
       },
+      {
+        id: "f4-1.6.4-q20",
+        kind: "input",
+        skill: "trace",
+        prompt: "Jejak atur cara ini. Apakah nombor yang dipaparkan?",
+        code: "public static void main(String[] args) {\n    int[] data = {7, 12, 9, 3};\n    System.out.println(kira(data));\n}\nstatic int kira(int[] n) {\n    int bil = 0;\n    for (int i = 0; i < 4; i++) {\n        if (n[i] > 8) {\n            bil++;\n        }\n    }\n    return bil;\n}",
+        inputMode: "numeric",
+        accept: ["2"],
+        explanation: "Fungsi mengira bilangan nombor yang lebih besar daripada 8. Hanya 12 dan 9 memenuhi syarat itu, jadi jawapannya 2.",
+      },
     ],
   },
 
@@ -1850,33 +1885,26 @@ export const checkpoints: Checkpoint[] = [
     draw: 9,
     items: [
       {
-        id: "f4-1.6-b01",
+        id: "f4-1.6-b20",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Atur cara ini sepatutnya mencetak kesemua 5 markah dalam tatasusunan `markah`, tetapi mencetuskan ralat masa larian `ArrayIndexOutOfBoundsException`. Tekan baris yang mengandungi ralat tersebut.",
+        prompt: "Atur cara ini sepatutnya memaparkan 5 markah, tetapi ia terhenti dengan ralat kerana indeks melebihi saiz tatasusunan. Tekan baris yang salah.",
         lines: [
           "public static void main(String[] args) {",
           "    int[] markah = {72, 85, 90, 68, 95};",
-          "    for (int i = 0; i <= markah.length; i++) {",
+          "    for (int i = 0; i <= 5; i++) {",
           "        System.out.println(markah[i]);",
           "    }",
           "}",
         ],
         answer: 2,
-        lineTraps: {
-          "1": "mc-f4-1c-array-init-syntax",
-          "3": "mc-f4-1c-array-index-one",
-        },
-        explanation:
-          "Pada baris 3 (`i <= markah.length`), apabila `i` mencapai `5`, `markah[5]` berada di luar batasan indeks sah (`0` hingga `4`). Syarat gelung sepatutnya ditulis `i < markah.length`.",
+        explanation: "Lima unsur berada pada indeks 0 hingga 4. Syarat `i <= 5` turut mencapai `markah[5]` yang tidak wujud. Gunakan `i < 5`.",
       },
       {
-        id: "f4-1.6-b02",
+        id: "f4-1.6-b21",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Subatur cara `kiraPurata` bertujuan memulangkan purata tatasusunan kepada `main()`, tetapi gagal dikompil. Tekan baris yang mengandungi ralat pada pengepala subatur cara.",
+        prompt: "Subatur cara `kiraPurata` sepatutnya memulangkan purata tiga suhu, tetapi kod ini tidak dapat dikompil. Tekan baris yang perlu dibaiki.",
         lines: [
           "public static void main(String[] args) {",
           "    double[] suhu = {30.5, 31.0, 28.5};",
@@ -1885,33 +1913,21 @@ export const checkpoints: Checkpoint[] = [
           "}",
           "static void kiraPurata(double[] s) {",
           "    double jumlah = s[0] + s[1] + s[2];",
-          "    return jumlah / s.length;",
+          "    return jumlah / 3;",
           "}",
         ],
         answer: 5,
-        lineTraps: {
-          "2": "mc-f4-1c-uncaught-return-value",
-          "7": "mc-f4-1c-void-vs-return",
-        },
-        explanation:
-          "Baris 6 menggunakan jenis data pulangan `void` sedangkan subatur cara ini memulangkan nilai perpuluhan melalui `return jumlah / s.length;` dan disambut sebagai `double purata`. Pengepalanya mestilah `static double kiraPurata(double[] s)`.",
+        explanation: "`void` bermaksud tiada nilai dipulangkan, tetapi subatur cara ini memulangkan nombor nyata. Gunakan `static double kiraPurata(double[] s)`.",
       },
       {
-        id: "f4-1.6-b03",
+        id: "f4-1.6-b22",
         kind: "input",
         skill: "trace",
+        prompt: "Jejak atur cara ini. Apakah nombor yang dipaparkan?",
+        code: "public static void main(String[] args) {\n    int[] data = {4, 7, 2, 9};\n    gandaElemen(data);\n    System.out.print(jumlahkan(data));\n}\nstatic void gandaElemen(int[] t) {\n    t[1] = t[1] * 2;\n}\nstatic int jumlahkan(int[] t) {\n    int jum = 0;\n    for (int i = 0; i < 4; i++) {\n        jum = jum + t[i];\n    }\n    return jum;\n}",
         inputMode: "numeric",
-        prompt:
-          "Jejak atur cara bermodular yang mengandungi tatasusunan di bawah dengan teliti. Apakah output yang dicetak pada skrin?",
-        code: "public static void main(String[] args) {\n    int[] data = {4, 7, 2, 9};\n    gandaElemenKedua(data);\n    System.out.print(kiraHasilTambah(data));\n}\nstatic void gandaElemenKedua(int[] t) {\n    t[1] = t[1] * 2;\n}\nstatic int kiraHasilTambah(int[] t) {\n    int jum = 0;\n    for (int i = 0; i < t.length; i++) {\n        jum = jum + t[i];\n    }\n    return jum;\n}",
-        placeholder: "Taip output berangka",
         accept: ["29"],
-        traps: [
-          { answer: "22", misconception: "mc-f4-1c-pass-by-value-vs-array" },
-          { answer: "26", misconception: "mc-f4-1c-array-index-one" },
-        ],
-        explanation:
-          "`t[1]` ialah elemen kedua iaitu `7`. Selepas `gandaElemenKedua(data)`, tatasusunan `data` menjadi `{4, 14, 2, 9}`. Hasil tambah kesemua elemen ialah `4 + 14 + 2 + 9 = 29`.",
+        explanation: "`gandaElemen` menukar `data[1]` daripada 7 kepada 14. Jadi jumlahnya ialah 4 + 14 + 2 + 9 = 29.",
       },
       {
         id: "f4-1.6-b04",
@@ -2008,23 +2024,20 @@ export const checkpoints: Checkpoint[] = [
           "Pengepala subatur cara terdiri daripada skop/kata kunci khas (`public static`), jenis data pulangan (`int`), nama subatur cara (`kiraLuas`) dan bekas parameter `(int panjang, int lebar)`.",
       },
       {
-        id: "f4-1.6-b09",
+        id: "f4-1.6-b23",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun baris kod fungsi `kiraLulus` yang menerima tatasusunan markah dan memulangkan bilangan murid yang mendapat markah sekurang-kurangnya 40.",
+        prompt: "Tatasusunan `m` menyimpan 5 markah. Susun kod fungsi yang mengira bilangan markah 40 dan ke atas.",
         steps: [
-          { id: "s1", text: "static int kiraLulus(int[] senaraiMarkah) {" },
-          { id: "s2", text: "    int bilLulus = 0;" },
-          { id: "s3", text: "    for (int i = 0; i < senaraiMarkah.length; i++) {" },
-          { id: "s4", text: "        if (senaraiMarkah[i] >= 40) { bilLulus++; }" },
-          { id: "s5", text: "    } // tamat gelung for" },
-          { id: "s6", text: "    return bilLulus;" },
-          { id: "s7", text: "} // tamat fungsi kiraLulus" },
+          { id: "s1", text: "static int kiraLulus(int[] m) {" },
+          { id: "s2", text: "    int lulus = 0;" },
+          { id: "s3", text: "    for (int i = 0; i < 5; i++) {" },
+          { id: "s4", text: "        if (m[i] >= 40) { lulus++; }" },
+          { id: "s5", text: "    } // tamat gelung" },
+          { id: "s6", text: "    return lulus;" },
+          { id: "s7", text: "} // tamat fungsi" },
         ],
-        misconception: "mc-f4-1c-void-vs-return",
-        explanation:
-          "Pembilang `bilLulus` dimulakan dengan `0`, ditambah `1` setiap kali `senaraiMarkah[i] >= 40` di dalam gelung `for`, dan dikembalikan dengan `return bilLulus;` selepas gelung tamat.",
+        explanation: "Pembilang bermula dengan 0 sebelum gelung. Setiap markah disemak di dalam gelung. Jawapan dipulangkan selepas gelung tamat.",
       },
       {
         id: "f4-1.6-b10",
@@ -2292,30 +2305,17 @@ export const checkpoints: Checkpoint[] = [
           "Semakan kod dilakukan secara berperingkat bermula daripada pengarang sendiri semasa mengekod, diikuti rakan sebaya sebaik tamat modul, dan akhirnya pasukan projek yang diketuai pakar bahasa pengaturcaraan.",
       },
       {
-        id: "f4-1.7.1-q04",
-        kind: "order",
+        id: "f4-1.7.1-q25",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Berdasarkan huraian setiap jenis pengujian dalam buku teks, susun empat **jenis pengujian** perisian berikut daripada pengujian unit terkecil sehingga pengesahan akhir oleh pengguna sistem.",
-        steps: [
-          { id: "s1", text: "Ujian Sendiri (Unit) — memastikan setiap unit dalam sistem berfungsi" },
-          {
-            id: "s2",
-            text: "Ujian Sistem — menguji sistem secara keseluruhan selepas ujian ke atas unit individu",
-          },
-          {
-            id: "s3",
-            text: "Ujian Integrasi — memastikan sistem baharu dapat berfungsi bersama sistem sedia ada",
-          },
-          {
-            id: "s4",
-            text: "Ujian Penerimaan — dijalankan oleh pengguna sistem untuk memastikan kehendak pengguna dipenuhi",
-          },
+        prompt: "Padankan setiap jenis pengujian perisian dengan tujuannya.",
+        pairs: [
+          { id: "p1", left: "Ujian Sendiri (Unit)", right: "Memastikan setiap unit dalam sistem berfungsi" },
+          { id: "p2", left: "Ujian Sistem", right: "Menguji sistem secara keseluruhan" },
+          { id: "p3", left: "Ujian Integrasi", right: "Memastikan sistem baharu berfungsi bersama sistem sedia ada" },
+          { id: "p4", left: "Ujian Penerimaan", right: "Pengguna memastikan sistem memenuhi kehendak mereka" },
         ],
-        altOrders: [["s1", "s2", "s4", "s3"]],
-        misconception: "mc-f4-1c-sdlc-testing-types",
-        explanation:
-          "Pengujian berkembang daripada unit individu (Ujian Sendiri), keseluruhan sistem (Ujian Sistem), gabungan dengan sistem sedia ada (Ujian Integrasi), sehinggalah pengesahan oleh pengguna sebenar (Ujian Penerimaan). Buku teks (hlm. 174) menyatakan Ujian Penerimaan dijalankan semasa Ujian Integrasi, maka mana-mana satu daripada dua ujian terakhir ini boleh disusun dahulu.",
+        explanation: "Perhatikan siapa dan apa yang diuji: satu unit, seluruh sistem, sambungan dengan sistem lain, atau kehendak pengguna.",
       },
       {
         id: "f4-1.7.1-q05",
@@ -2732,35 +2732,16 @@ export const checkpoints: Checkpoint[] = [
           "Rajah 1.75 buku teks menggunakan `JFrame` sebagai borang aplikasi, `JLabel` untuk melabel dan memaparkan output, `JTextField` untuk input pengguna, dan `JButton` untuk pilihan tindakan Kira, Reset dan Keluar.",
       },
       {
-        id: "f4-1.7.2-q02",
-        kind: "match",
+        id: "f4-1.7.2-q18",
+        kind: "order",
         skill: "apply",
-        prompt:
-          "Padankan setiap butang pada antara muka aplikasi menghitung luas bulatan dengan penyataan kod Java yang dilaksanakan apabila butang tersebut ditekan.",
-        pairs: [
-          {
-            id: "p1",
-            left: "Butang Keluar",
-            right: "System.exit(0);",
-          },
-          {
-            id: "p2",
-            left: "Butang Reset (kosongkan kotakTeks1)",
-            right: 'kotakTeks1.setText("");',
-          },
-          {
-            id: "p3",
-            left: "Membaca nilai jejari daripada txtJejari",
-            right: "float j = Float.parseFloat(txtJejari.getText());",
-          },
-          {
-            id: "p4",
-            left: "Memaparkan hasil luas pada lblJawapan",
-            right: "lblJawapan.setText(String.valueOf(luas));",
-          },
+        prompt: "Susun kod yang dilaksanakan apabila butang **Kira** ditekan untuk mengira luas bulatan.",
+        steps: [
+          { id: "s1", text: "float j = Float.parseFloat(txtJejari.getText());" },
+          { id: "s2", text: "float luas = 3.142f * j * j;" },
+          { id: "s3", text: "lblJawapan.setText(String.valueOf(luas));" },
         ],
-        explanation:
-          "Dalam GUI Java Swing, `.getText()` membaca rentetan input (ditukar ke nombor dengan `Float.parseFloat`), `.setText(...)` mengubah paparan teks atau mengosongkannya (`\"\"`), dan `System.exit(0);` menamatkan aplikasi.",
+        explanation: "Jejari dibaca daripada kotak teks dahulu, kemudian luas dikira, dan akhirnya jawapan dipaparkan pada label.",
       },
       {
         id: "f4-1.7.2-q03",
@@ -2799,35 +2780,24 @@ export const checkpoints: Checkpoint[] = [
           "Langkah 1 hingga Langkah 5 dalam Subtopik 1.7.2 menerapkan kelima-lima fasa Model Air Terjun secara terus kepada pembinaan aplikasi GUI Java NetBeans.",
       },
       {
-        id: "f4-1.7.2-q04",
-        kind: "match",
-        skill: "understand",
-        prompt:
-          "Padankan kaedah atau kelas Java berikut dengan peranannya ketika memproses input dan output pada aplikasi GUI.",
-        pairs: [
-          {
-            id: "p1",
-            left: "getText()",
-            right: "Mendapatkan teks yang ditaip pengguna di dalam komponen JTextField sebagai String",
-          },
-          {
-            id: "p2",
-            left: "Double.parseDouble(teks)",
-            right: "Menukarkan rentetan teks angka kepada nilai nombor perpuluhan jenis double",
-          },
-          {
-            id: "p3",
-            left: "Integer.parseInt(teks)",
-            right: "Menukarkan rentetan teks angka kepada nilai nombor bulat jenis int",
-          },
-          {
-            id: "p4",
-            left: "JOptionPane.showMessageDialog(...)",
-            right: "Memaparkan output atau mesej kepada pengguna melalui tetingkap dialog pop-up",
-          },
+        id: "f4-1.7.2-q19",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Sebuah aplikasi mengira luas segi tiga. Asingkan setiap bahagian skrin mengikut komponen yang sesuai.",
+        buckets: [
+          { id: "b1", label: "jLabel" },
+          { id: "b2", label: "jTextField" },
+          { id: "b3", label: "jButton" },
         ],
-        explanation:
-          "Input daripada `JTextField.getText()` sentiasa berjenis `String`, maka ia perlu ditukar menggunakan `Integer.parseInt` atau `Double.parseDouble`/`Float.parseFloat` sebelum pengiraan matematik dibuat.",
+        cards: [
+          { id: "c1", text: "Tulisan \"Tinggi (cm):\"", bucket: "b1", misconception: "mc-f4-1c-gui-component-role" },
+          { id: "c2", text: "Tempat jawapan luas dipaparkan", bucket: "b1", misconception: "mc-f4-1c-gui-component-role" },
+          { id: "c3", text: "Kotak untuk menaip tinggi", bucket: "b2", misconception: "mc-f4-1c-gui-component-role" },
+          { id: "c4", text: "Kotak untuk menaip tapak", bucket: "b2", misconception: "mc-f4-1c-gui-component-role" },
+          { id: "c5", text: "\"Kira\" yang ditekan untuk mengira", bucket: "b3", misconception: "mc-f4-1c-gui-component-role" },
+          { id: "c6", text: "\"Reset\" yang ditekan untuk bermula semula", bucket: "b3", misconception: "mc-f4-1c-gui-component-role" },
+        ],
+        explanation: "`jLabel` melabel dan memaparkan output, `jTextField` menerima input, dan `jButton` menjalankan tindakan apabila ditekan.",
       },
       {
         id: "f4-1.7.2-q05",
@@ -2890,34 +2860,13 @@ export const checkpoints: Checkpoint[] = [
           "GUI memudahkan interaksi pengguna dengan sistem melalui elemen visual seperti penunjuk, ikon grafik, tetingkap `JFrame`, `JButton` dan `JTextField`.",
       },
       {
-        id: "f4-1.7.2-q07",
-        kind: "mcq",
-        skill: "apply",
-        prompt:
-          "Mengapakah kod `double jejari = txtJejari.getText();` menghasilkan ralat kompilasi apabila membaca input daripada komponen `JTextField`?",
-        options: [
-          {
-            id: "a",
-            text: "getText() memulangkan String, jadi ia perlu ditukar dengan Double.parseDouble() dahulu",
-          },
-          {
-            id: "b",
-            text: "Komponen JTextField hanya boleh memaparkan imej dan tidak boleh menerima input pengguna",
-            misconception: "mc-f4-1c-gui-component-role",
-          },
-          {
-            id: "c",
-            text: "Pemboleh ubah jejari tidak dibenarkan menggunakan jenis data double dalam Java NetBeans",
-          },
-          {
-            id: "d",
-            text: "Kaedah getText() hanya wujud pada komponen System.exit(0)",
-            misconception: "mc-f4-1c-gui-component-role",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "Semua teks yang diambil daripada `JTextField` menggunakan `.getText()` berjenis `String`. Untuk melakukan operasi aritmetik perpuluhan, ia mesti ditukar dahulu, contohnya `Double.parseDouble(txtJejari.getText())`.",
+        id: "f4-1.7.2-q20",
+        kind: "input",
+        skill: "recall",
+        prompt: "Pengguna perlu **menaip** jejari bulatan dalam aplikasi Java NetBeans. Taip nama komponen Swing yang sesuai (bermula dengan huruf `j`).",
+        inputMode: "text",
+        accept: ["jTextField", "jTextField1", "text field", "TextField"],
+        explanation: "`jTextField` ialah medan teks untuk menaip input. `jLabel` hanya memaparkan teks dan `jButton` untuk ditekan.",
       },
       {
         id: "f4-1.7.2-q08",
@@ -2968,34 +2917,18 @@ export const checkpoints: Checkpoint[] = [
           "Buku teks menyatakan dengan jelas: fungsi `jButton` adalah untuk menyediakan tiga pilihan tindakan iaitu `Kira`, `Reset` dan `Keluar`, `jLabel` untuk melabel/memaparkan output, dan `jTextField` untuk menginput data.",
       },
       {
-        id: "f4-1.7.2-q10",
-        kind: "mcq",
+        id: "f4-1.7.2-q21",
+        kind: "bug",
         skill: "debug",
-        prompt:
-          "Seorang murid membina aplet mengira luas segi tiga dengan formula luas = ½ × lebar × tinggi, tetapi menulis kod `double luas = (1 / 2) * lebar * tinggi;` sehingga output sentiasa memaparkan `0.0`. Mengapakah ralat logik ini berlaku?",
-        options: [
-          {
-            id: "a",
-            text: "Pembahagian integer 1 / 2 menghasilkan 0; ia patut ditulis 1.0 / 2 atau 0.5",
-          },
-          {
-            id: "b",
-            text: "Pemboleh ubah lebar dan tinggi tidak boleh didarabkan di dalam acara JButton",
-            misconception: "mc-f4-1c-gui-component-role",
-          },
-          {
-            id: "c",
-            text: "Java NetBeans hanya membenarkan pengiraan luas menggunakan integer tanpa titik perpuluhan",
-          },
-          {
-            id: "d",
-            text: "Butang Kira perlu digantikan dengan komponen JLabel untuk menjalankan pendaraban",
-            misconception: "mc-f4-1c-gui-component-role",
-          },
+        prompt: "Aplikasi ini mengira luas segi tiga (½ × lebar × tinggi). Apabila lebar ialah 6 dan tinggi ialah 4, jawapannya 24, tetapi sepatutnya 12. Tekan baris yang salah.",
+        lines: [
+          "float lebar = Float.parseFloat(txtLebar.getText());",
+          "float tinggi = Float.parseFloat(txtTinggi.getText());",
+          "float luas = lebar * tinggi;",
+          "lblJawapan.setText(String.valueOf(luas));",
         ],
-        answer: "a",
-        explanation:
-          "Apabila kedua-dua pengangka `1` dan penyebut `2` ditulis sebagai integer, `1 / 2` dinilai sebagai `0` sebelum didarabkan dengan `lebar * tinggi`, menjadikan hasil akhir sentiasa `0.0` (ralat logik). Tulis `(1.0 / 2) * lebar * tinggi` atau `0.5 * lebar * tinggi`.",
+        answer: 2,
+        explanation: "Baris itu mengira luas segi empat. Luas segi tiga ialah separuh daripadanya, iaitu `lebar * tinggi / 2`. Ini ialah ralat logik.",
       },
       {
         id: "f4-1.7.2-q11",
@@ -3129,19 +3062,16 @@ export const checkpoints: Checkpoint[] = [
           "Algoritma bermula dengan memaparkan menu pilihan objek, membuka borang objek yang dipilih (segi tiga), membaca input lebar serta tinggi, mengira luas dan memaparkan hasilnya sebelum tamat.",
       },
       {
-        id: "f4-1.7-b02",
+        id: "f4-1.7-b20",
         kind: "order",
         skill: "apply",
-        prompt:
-          "Susun baris kod di dalam acara klik butang **Kira** (`btnKiraActionPerformed`) untuk membaca lebar dan tinggi daripada `JTextField`, mengira luas segi empat tepat, dan memaparkan jawapan pada `lblLuas`.",
+        prompt: "Susun kod di dalam acara klik butang **Kira** supaya luas segi empat dikira dan dipaparkan pada `lblLuas`.",
         steps: [
-          { id: "s1", text: "double lebar = Double.parseDouble(txtLebar.getText());\ndouble tinggi = Double.parseDouble(txtTinggi.getText());" },
-          { id: "s3", text: "double luas = lebar * tinggi;" },
-          { id: "s4", text: 'lblLuas.setText("Luas: " + luas);' },
+          { id: "s1", text: "float lebar = Float.parseFloat(txtLebar.getText());\nfloat tinggi = Float.parseFloat(txtTinggi.getText());" },
+          { id: "s2", text: "float luas = lebar * tinggi;" },
+          { id: "s3", text: "lblLuas.setText(\"Luas: \" + luas);" },
         ],
-        misconception: "mc-f4-1c-gui-component-role",
-        explanation:
-          "Input teks daripada `txtLebar` dan `txtTinggi` mesti dibaca serta ditukar kepada `double` terlebih dahulu, kemudian didarabkan untuk memperoleh `luas`, dan akhirnya dipaparkan pada `lblLuas`.",
+        explanation: "Input dibaca dan ditukar kepada nombor dengan `Float.parseFloat` dahulu. Selepas itu luas dikira, dan akhirnya jawapan dipaparkan.",
       },
       {
         id: "f4-1.7-b03",

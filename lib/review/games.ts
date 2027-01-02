@@ -14,10 +14,16 @@ export type GameInfo = {
   howTo: string;
   /** Rasional pedagogi untuk paparan guru. */
   evidence: string;
+  /** Every game accepts every format. The first one is the game's main format, which `howTo` explains. */
   kinds: ItemKind[];
   /** Nama ikon Lucide. */
   icon: string;
 };
+
+const ALL_KINDS: readonly ItemKind[] = ["mcq", "multi", "order", "match", "sort", "input", "bug", "binary"];
+
+/** A level mixes formats: each question uses the one that tests its point best. */
+const anyKind = (main: ItemKind): ItemKind[] => [main, ...ALL_KINDS.filter((k) => k !== main)];
 
 export const GAMES: Record<GameId, GameInfo> = {
   "recall-blast": {
@@ -27,7 +33,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Imbas kembali konsep penting dengan pantas.",
     howTo: "Jawab setiap soalan berdasarkan ingatan dan pemahaman, kemudian nyatakan tahap keyakinan anda.",
     evidence: "Practice testing beats restudying (Adesope et al., 2017, g = 0.51); retrieval is rated high-utility (Dunlosky et al., 2013).",
-    kinds: ["mcq", "multi", "input"],
+    kinds: anyKind("mcq"),
     icon: "Zap",
   },
   "odd-one-out": {
@@ -37,7 +43,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Tiga berkongsi corak yang sama, satu berbeza.",
     howTo: "Kenal pasti pilihan yang tidak sepadan dengan kumpulan yang lain dan fikirkan sebabnya.",
     evidence: "Category-boundary judgements force elaborative interrogation and pattern recognition (toolkit activity #10).",
-    kinds: ["mcq", "multi"],
+    kinds: anyKind("mcq"),
     icon: "Shapes",
   },
   "group-sort": {
@@ -47,7 +53,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Masukkan setiap kad ke dalam kategori yang betul.",
     howTo: "Tekan sekeping kad, kemudian tekan bakul kategori yang sepadan sehingga semua kad selesai diasingkan.",
     evidence: "Classification reveals fuzzy concept boundaries; Wordwall Group Sort pattern (toolkit #22).",
-    kinds: ["sort", "mcq"],
+    kinds: anyKind("sort"),
     icon: "LayoutGrid",
   },
   "match-up": {
@@ -57,7 +63,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Padankan setiap istilah dengan maksud atau fungsinya.",
     howTo: "Tekan kad di sebelah kiri, kemudian tekan pasangan yang betul di sebelah kanan.",
     evidence: "Paired-associate retrieval for terminology; low cognitive load for revision warm-ups.",
-    kinds: ["match", "mcq"],
+    kinds: anyKind("match"),
     icon: "Link2",
   },
   "bit-flipper": {
@@ -67,7 +73,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Tukar suis bit untuk membina nilai sasaran.",
     howTo: "Setiap suis mewakili satu nilai tempat kuasa dua (2ⁿ). Hidupkan atau matikan bit sehingga jumlahnya menyamai sasaran.",
     evidence: "Manipulating place values makes the 2ⁿ weights concrete before abstract conversion (Binary Speed Round, toolkit).",
-    kinds: ["binary", "input", "mcq"],
+    kinds: anyKind("binary"),
     icon: "ToggleRight",
   },
   "conversion-sprint": {
@@ -77,7 +83,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Kira dengan teliti dan taipkan jawapan tepat.",
     howTo: "Selesaikan pengiraan penukaran dan taip jawapan anda. Gunakan kertas conteng jika perlu.",
     evidence: "Constructed-response practice avoids MCQ elimination tricks; timed conversion challenges (toolkit Form 1 map).",
-    kinds: ["input", "mcq"],
+    kinds: anyKind("input"),
     icon: "Calculator",
   },
   "rank-order": {
@@ -87,7 +93,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Susun item mengikut urutan secara tertib.",
     howTo: "Tukar kedudukan blok atau gunakan anak panah Atas/Bawah untuk menyusun mengikut tertib yang betul.",
     evidence: "Ordering tasks test relational understanding, e.g. Data Unit Ordering Race (toolkit #19).",
-    kinds: ["order", "mcq"],
+    kinds: anyKind("order"),
     icon: "ListOrdered",
   },
   parsons: {
@@ -97,7 +103,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Susun semula baris algoritma atau kod arahan.",
     howTo: "Baris pseudokod atau kod telah dikocok. Susun semula mengikut urutan logik supaya berfungsi dengan betul.",
     evidence: "Parsons problems give the same learning as writing code in significantly less time (Ericson et al., 2017).",
-    kinds: ["order", "mcq"],
+    kinds: anyKind("order"),
     icon: "Puzzle",
   },
   "trace-predict": {
@@ -107,7 +113,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Lakukan semakan meja dan ramalkan output.",
     howTo: "Jejak pelaksanaan langkah demi langkah dengan teliti dan ramalkan nilai atau paparan akhir.",
     evidence: "Tracing is a prerequisite for writing code (Lister et al., 2004); the Predict step of PRIMM (Sentance et al., 2019).",
-    kinds: ["mcq", "input"],
+    kinds: anyKind("mcq"),
     icon: "Footprints",
   },
   "bug-hunt": {
@@ -117,7 +123,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Cari baris yang mengandungi ralat.",
     howTo: "Salah satu baris mempunyai kesilapan logik atau sintaks. Tekan baris yang bermasalah tersebut.",
     evidence: "Debugging interventions g = 0.64; game-based debugging g = 0.94 (Sun et al., 2024).",
-    kinds: ["bug", "mcq"],
+    kinds: anyKind("bug"),
     icon: "Bug",
   },
   "code-complete": {
@@ -127,7 +133,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Lengkapkan bahagian kod atau nilai yang kosong.",
     howTo: "Teliti struktur kod atau algoritma yang diberikan, kemudian taip atau pilih bahagian yang tertinggal.",
     evidence: "Worked examples with fading reduce cognitive load while still requiring construction (toolkit #9).",
-    kinds: ["input", "mcq", "order"],
+    kinds: anyKind("input"),
     icon: "TextCursorInput",
   },
   "escape-room": {
@@ -137,7 +143,7 @@ export const GAMES: Record<GameId, GameInfo> = {
     tagline: "Setiap kunci menguji kemahiran berbeza.",
     howTo: "Cabaran gabungan merangkumi keseluruhan bab. Buka semua kunci dengan skor sekurang-kurangnya 80%!",
     evidence: "Interleaved, multi-skill retrieval improves discrimination between problem types (toolkit #12, Mini Escape Room).",
-    kinds: ["mcq", "multi", "order", "match", "sort", "input", "bug", "binary"],
+    kinds: anyKind("mcq"),
     icon: "DoorOpen",
   },
 };

@@ -198,52 +198,19 @@ export const checkpoints: Checkpoint[] = [
           "Tiga peraturan utama integriti data ialah integriti entiti (keunikan rekod), integriti rujukan (kesepadanan kunci penghubung antara dua jadual) dan integriti domain (kesahan jenis serta julat nilai atribut).",
       },
       {
-        id: "f4-2.1.1-q04",
-        kind: "sort",
-        skill: "analyse",
-        prompt:
-          "Dalam sebuah jadual tunggal yang tidak ternormal dan lewah, asingkan setiap masalah operasi berikut kepada jenis anomali yang berlaku.",
-        buckets: [
-          { id: "kemasukan", label: "Anomali Kemasukan" },
-          { id: "kemaskini", label: "Anomali Kemas Kini" },
-          { id: "hapus", label: "Anomali Hapus" },
+        id: "f4-2.1.1-q18",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Nombor telefon seorang murid disimpan dalam tiga jadual yang berlainan. Pilih SEMUA kesan buruk data berulang ini.",
+        options: [
+          { id: "a", text: "Lebih banyak ruang simpanan digunakan" },
+          { id: "b", text: "Data menjadi lebih boleh dipercayai kerana ada banyak salinan" },
+          { id: "c", text: "Kemas kini mengambil masa yang lebih lama" },
+          { id: "d", text: "Nombor lama mungkin tertinggal dalam salah satu jadual" },
+          { id: "e", text: "Setiap rekod murid menjadi unik" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Subjek baharu tidak dapat didaftarkan ke dalam jadual selagi belum ada murid yang mendaftar subjek itu",
-            bucket: "kemasukan",
-          },
-          {
-            id: "c2",
-            text: "Pertukaran nama guru tingkatan memerlukan perubahan pada 35 baris murid dan sebahagiannya tertinggal",
-            bucket: "kemaskini",
-            misconception: "mc-f4-2a-redundancy-is-backup",
-          },
-          {
-            id: "c3",
-            text: "Memadam rekod pinjaman terakhir sebuah buku turut memadam maklumat judul dan pengarang buku tersebut",
-            bucket: "hapus",
-          },
-          {
-            id: "c4",
-            text: "Pertukaran nombor telefon vendor perlu disunting berulang kali pada setiap baris produk bekalan",
-            bucket: "kemaskini",
-            misconception: "mc-f4-2a-redundancy-is-backup",
-          },
-          {
-            id: "c5",
-            text: "Butiran kelas baharu tidak boleh disimpan kerana kunci primer jadual memerlukan ID Murid",
-            bucket: "kemasukan",
-          },
-          {
-            id: "c6",
-            text: "Mengeluarkan satu-satunya murid dalam sebuah kelab menyebabkan rekod nama guru penasihat kelab turut hilang",
-            bucket: "hapus",
-          },
-        ],
-        explanation:
-          "Kelewahan data mencetuskan tiga anomali: anomali kemasukan (gagal menambah data baharu tanpa data lain), anomali kemas kini (kemas kini berulang tidak menyeluruh) dan anomali hapus (kehilangan data penting apabila satu rekod dipadam).",
+        answer: ["a", "c", "d"],
+        explanation: "Data yang berulang dipanggil kelewahan data. Ia membazirkan ruang simpanan, dan semua salinan mesti dikemas kini supaya data kekal tekal.",
       },
       {
         id: "f4-2.1.1-q05",
@@ -957,6 +924,23 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "Kelas menggambarkan objek secara umum, atribut ialah data tentang sifat objek, kaedah ialah kelakuan objek, dan objek sebenar dengan nilai tersendiri ialah kejadian kelas.",
       },
+      {
+        id: "f4-2.1.2-q18",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap ciri mengikut model pangkalan datanya.",
+        buckets: [
+          { id: "b1", label: "Model Hierarki" },
+          { id: "b2", label: "Model Hubungan" },
+        ],
+        cards: [
+          { id: "c1", text: "Strukturnya seperti pokok", bucket: "b1" },
+          { id: "c2", text: "Setiap anak mempunyai satu induk sahaja", bucket: "b1" },
+          { id: "c3", text: "Data disimpan dalam jadual", bucket: "b2" },
+          { id: "c4", text: "Jadual dihubungkan melalui kunci", bucket: "b2" },
+        ],
+        explanation: "Model hierarki menyusun data dari induk kepada anak. Model hubungan menggunakan baris dan lajur, jadi ia mudah dibina dan digunakan.",
+      },
     ],
   },
 
@@ -1477,6 +1461,18 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Gambar rajah ringkas hanya menunjukkan entiti dan hubungan. Gambar rajah yang lengkap turut menunjukkan atribut bagi entiti, contohnya `nama` dan `alamat`.",
       },
+      {
+        id: "f4-2.1.3-q18",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap hubungan dengan kekardinalannya.",
+        pairs: [
+          { id: "p1", left: "Seorang warganegara mempunyai satu kad pengenalan, dan setiap kad milik seorang sahaja", right: "1:1" },
+          { id: "p2", left: "Seorang pelanggan membuat banyak pesanan, dan setiap pesanan milik seorang pelanggan", right: "1:M" },
+          { id: "p3", left: "Seorang murid mengambil banyak subjek, dan setiap subjek diambil oleh ramai murid", right: "M:N" },
+        ],
+        explanation: "Semak hubungan dari kedua-dua arah untuk menentukan \"satu\" atau \"banyak\".",
+      },
     ],
   },
 
@@ -1623,34 +1619,17 @@ export const checkpoints: Checkpoint[] = [
           "Rekod `Adam bin Ali` sah kerana `123/16` belum wujud ketika ia dimasukkan. Baris ke-5 cuba mendaftarkan `Fatihah bt Roslan` menggunakan `No_Pendaftaran` `123/16` yang telah pun digunakan, jadi DBMS menolaknya. Integriti entiti menuntut kunci primer setiap rekod adalah unik dan tidak kosong.",
       },
       {
-        id: "f4-2.1-b06",
+        id: "f4-2.1-b19",
         kind: "match",
         skill: "understand",
-        prompt: "Padankan setiap profesion dalam bidang teknologi pangkalan data atau konsep persekitaran dengan peranannya.",
+        prompt: "Padankan setiap istilah pangkalan data dengan contohnya dalam sistem sekolah.",
         pairs: [
-          {
-            id: "p1",
-            left: "Persekitaran Pangkalan Data",
-            right: "Organisasi tempat pangkalan data direka bentuk, dibangunkan dan digunakan seperti perpustakaan awam",
-          },
-          {
-            id: "p2",
-            left: "Pereka Bentuk Pangkalan Data",
-            right: "Menentukan struktur entiti, atribut, hubungan dan kekardinalan sebelum pangkalan data dibina",
-          },
-          {
-            id: "p3",
-            left: "Pentadbir Pangkalan Data (DBA)",
-            right: "Mengurus operasi, keselamatan, prestasi dan penyelenggaraan sistem pengurusan pangkalan data",
-          },
-          {
-            id: "p4",
-            left: "Pembangun Aplikasi",
-            right: "Membina antara muka dan perisian sistem maklumat yang berhubung dengan pangkalan data",
-          },
+          { id: "p1", left: "Entiti", right: "`MURID`, iaitu orang yang datanya disimpan" },
+          { id: "p2", left: "Atribut", right: "`namaMurid`, iaitu satu ciri murid" },
+          { id: "p3", left: "Hubungan", right: "Murid **mendaftar** subjek" },
+          { id: "p4", left: "Kekardinalan", right: "`1:M`, iaitu satu guru mengajar banyak murid" },
         ],
-        explanation:
-          "Teknologi pangkalan data dalam pelbagai persekitaran organisasi mewujudkan kerjaya khusus termasuk Pentadbir Data (DA), Pentadbir Pangkalan Data (DBA), Pereka Bentuk Pangkalan Data dan Pembangun Aplikasi.",
+        explanation: "Entiti ialah perkara yang datanya disimpan, atribut ialah cirinya, hubungan mengaitkan dua entiti, dan kekardinalan menunjukkan bilangan yang terlibat.",
       },
       {
         id: "f4-2.1-b07",
@@ -2396,6 +2375,25 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "`NoAhli` memberikan identiti unik kepada setiap rekod. Rekod lama tidak bertindih dengan rekod baharu dan setiap ahli boleh dicari menggunakan `NoAhli` walaupun nama mereka sama.",
       },
+      {
+        id: "f4-2.2.1-q21",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Teliti tiga skema ini. Asingkan setiap atribut kepada kunci primer atau kunci asing.",
+        code: "KELAS(KodKelas, NamaKelas)\nMURID(IDMurid, NamaMurid, KodKelas)\nPINJAMAN(NoPinjaman, TarikhPinjam, IDMurid)",
+        buckets: [
+          { id: "b1", label: "Kunci primer" },
+          { id: "b2", label: "Kunci asing" },
+        ],
+        cards: [
+          { id: "c1", text: "`KodKelas` dalam `KELAS`", bucket: "b1" },
+          { id: "c2", text: "`IDMurid` dalam `MURID`", bucket: "b1" },
+          { id: "c3", text: "`NoPinjaman` dalam `PINJAMAN`", bucket: "b1" },
+          { id: "c4", text: "`KodKelas` dalam `MURID`", bucket: "b2" },
+          { id: "c5", text: "`IDMurid` dalam `PINJAMAN`", bucket: "b2" },
+        ],
+        explanation: "Kunci primer mengenal pasti setiap rekod dalam jadualnya sendiri. Kunci asing merujuk kunci primer jadual lain.",
+      },
     ],
   },
 
@@ -2807,6 +2805,26 @@ export const checkpoints: Checkpoint[] = [
           { id: "p5", left: "Kekardinalan", right: "Kuantiti entiti dalam perhubungan" },
         ],
         explanation: "ERD memodelkan persekitaran melalui entiti, atribut dan hubungan. Kekardinalan pula menunjukkan kuantiti entiti yang terlibat dalam sesuatu hubungan.",
+      },
+      {
+        id: "f4-2.2.2-q18",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Perpustakaan merekod buku yang dipinjam dan dipulangkan oleh murid. Asingkan setiap perkataan untuk ERD sistem ini.",
+        buckets: [
+          { id: "b1", label: "Entiti" },
+          { id: "b2", label: "Atribut" },
+          { id: "b3", label: "Hubungan" },
+        ],
+        cards: [
+          { id: "c1", text: "MURID", bucket: "b1" },
+          { id: "c2", text: "BUKU", bucket: "b1" },
+          { id: "c3", text: "namaMurid", bucket: "b2" },
+          { id: "c4", text: "tajukBuku", bucket: "b2" },
+          { id: "c5", text: "meminjam", bucket: "b3" },
+          { id: "c6", text: "memulangkan", bucket: "b3" },
+        ],
+        explanation: "Entiti ialah kata nama yang datanya disimpan, atribut ialah ciri entiti, dan hubungan ialah kata kerja yang mengaitkan entiti.",
       },
     ],
   },
@@ -3634,6 +3652,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "`NamaAtlet` bergantung kepada `IDAtlet` sahaja dan `NamaSukan` bergantung kepada `KodSukan` sahaja. `JumlahJam` memerlukan kedua-dua bahagian kunci, jadi kebergantungannya sepenuh.",
       },
+      {
+        id: "f4-2.2.4-q18",
+        kind: "match",
+        skill: "analyse",
+        prompt: "Kunci primer jadual ini ialah gabungan `IDMurid` dan `KodSubjek`. Setiap `KodGuru` milik seorang guru. Padankan setiap atribut dengan jenis kebergantungannya.",
+        code: "MARKAH(IDMurid <KP>, KodSubjek <KP>, Markah,\n       NamaMurid, KodGuru, NamaGuru)",
+        pairs: [
+          { id: "p1", left: "`Markah` bergantung pada `IDMurid` dan `KodSubjek`", right: "Sepenuh" },
+          { id: "p2", left: "`NamaMurid` bergantung pada `IDMurid` sahaja", right: "Separa" },
+          { id: "p3", left: "`NamaGuru` bergantung pada `KodGuru`", right: "Transitif" },
+        ],
+        explanation: "Sepenuh memerlukan seluruh kunci primer, separa memerlukan sebahagian kunci sahaja, dan transitif bergantung pada atribut bukan kunci.",
+      },
     ],
   },
 
@@ -4009,6 +4040,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Atribut `KodLaluan` dan `NamaLaluan` diasingkan ke dalam skema `LALUAN`. `KodLaluan` kekal dalam `BAS` sebagai kunci asing supaya kedua-dua jadual masih berhubung.",
       },
+      {
+        id: "f4-2.2.5-q18",
+        kind: "match",
+        skill: "recall",
+        prompt: "Padankan setiap peringkat penormalan dengan cirinya.",
+        pairs: [
+          { id: "p1", left: "0NF", right: "Ada sel yang mengandungi lebih daripada satu nilai" },
+          { id: "p2", left: "1NF", right: "Setiap sel mengandungi satu nilai sahaja" },
+          { id: "p3", left: "2NF", right: "Kebergantungan separa telah dihapuskan" },
+          { id: "p4", left: "3NF", right: "Kebergantungan transitif telah dihapuskan" },
+        ],
+        explanation: "Setiap peringkat membuang satu masalah: nilai berganda dalam sel, kebergantungan separa, kemudian kebergantungan transitif.",
+      },
     ],
   },
 
@@ -4270,35 +4314,18 @@ export const checkpoints: Checkpoint[] = [
           "Reka bentuk pangkalan data yang sistematik bergerak daripada analisis keperluan persekitaran kepada pemodelan konsep (ERD), penukaran ke skema hubungan, dan penormalan sehingga `3NF`.",
       },
       {
-        id: "f4-2.2-b10",
+        id: "f4-2.2-b19",
         kind: "mcq",
         skill: "analyse",
-        prompt:
-          "Sekiranya seorang pereka bentuk tersilap meninggalkan kebergantungan fungsi transitif `KodPoskod → Bandar` di dalam jadual `PELANGGAN(IDPelanggan <KP>, Nama, KodPoskod, Bandar)`, apakah masalah yang masih boleh berlaku?",
+        prompt: "Dalam jadual `PELANGGAN(IDPelanggan <KP>, Nama, KodPoskod, Bandar)`, `Bandar` ditentukan oleh `KodPoskod`. Apakah masalah jika jadual ini dibiarkan begitu?",
         options: [
-          {
-            id: "a",
-            text: "Nilai `Bandar` berulang bagi poskod yang sama dan berisiko anomali kemas kini serta hapus",
-          },
-          {
-            id: "b",
-            text: "Jadual tersebut kembali menjadi 0NF kerana mempunyai kunci primer tunggal",
-            misconception: "mc-f4-2a-nf-stage-order",
-          },
-          {
-            id: "c",
-            text: "`IDPelanggan` kehilangan keunikannya dan bertukar menjadi atribut nilai gandaan",
-            misconception: "mc-f4-2a-pk-non-unique-or-null",
-          },
-          {
-            id: "d",
-            text: "Tiada sebarang data lewah boleh berlaku dalam jadual 2NF",
-            misconception: "mc-f4-2a-nf-stage-order",
-          },
+          { id: "a", text: "Setiap pelanggan hanya boleh mempunyai satu poskod" },
+          { id: "b", text: "Jadual itu kembali kepada bentuk 0NF", misconception: "mc-f4-2a-nf-stage-order" },
+          { id: "c", text: "`IDPelanggan` tidak lagi unik bagi setiap pelanggan", misconception: "mc-f4-2a-pk-non-unique-or-null" },
+          { id: "d", text: "Nama bandar berulang bagi poskod yang sama dan mungkin tidak dikemas kini di semua baris" },
         ],
-        answer: "a",
-        explanation:
-          "Dalam jadual `2NF` yang masih mempunyai kebergantungan transitif (`KodPoskod → Bandar`), nama bandar diulang bagi setiap pelanggan di kawasan poskod sama, dan memadam pelanggan terakhir suatu poskod akan turut memadam maklumat poskod-bandar tersebut.",
+        answer: "d",
+        explanation: "`Bandar` bergantung pada `KodPoskod`, iaitu atribut bukan kunci. Ini kebergantungan transitif. Asingkannya ke dalam jadual `POSKOD(KodPoskod <KP>, Bandar)`.",
       },
       {
         id: "f4-2.2-b11",

@@ -12,8 +12,9 @@ Read this first, then `CLAUDE.md`, `README.md` and `docs/REVIEW-QUEST-PLAN.md`.
   - **Remove** it if students must open a specific example or activity in the textbook.
   - No question may need an ASCII table, figure or table that the student does not have.
 - **Done on 1 January 2027 under that rule:** 70 questions rewritten, 23 removed and 17 new ones written, so every level still holds two full rounds. `MULA_JIKA` and `MULA_JIKA_TIDAK` were taken out of every question at the owner's request. The owner's answers are on a private page (artifact `6f17cae0-62f3-49ee-8982-0b939be8c183`).
-- **A level may mix any question format.** Today `kinds` in `lib/review/games.ts` limits every non-boss level to its game's own formats, mostly one format plus multiple choice. Choose the format that best tests each idea, and keep a single format only where it is truly the best one.
-- **Done: the teaching audit of every question, redone under that rule.** One file per chapter in `docs/teaching-audit/`. Result for 4,473 questions: 4,117 keep, 70 rewritten, 17 new, 269 optional. Optional questions are correct and complete: 135 could be sharper (for example, easy wrong options) and 134 go beyond the textbook. The owner sees them on a private page (artifact `fc236c88-b10b-4382-a363-781dea8b163f`) and has not decided on them, so do not change them without asking.
+- **Done on 2 January 2027: levels mix question formats.** Every game in `lib/review/games.ts` now accepts all 8 formats (its main format comes first, because the "Cara main" text appears on that one). `selectAttemptItems` in `lib/review/engine.ts` spreads the formats inside each round. Every level in Forms 2 to 5 holds at least three formats. 28 Form 1 levels still have only two, because the owner asked to leave Form 1 questions alone. When you write a question, choose the format that best tests the idea.
+- **Done on 2 January 2027: the owner's answers on the 269 optional questions.** Form 1: leave all 100 as they are. Forms 2 to 5: the 56 questions in group D (could be sharper) were written again, and the 113 in group E (beyond the textbook) were removed and replaced one for one. 82 more questions were added to levels that had only two formats. All of them have new ids.
+- **The teaching audit** has one file per chapter in `docs/teaching-audit/`. Result for 4,555 questions: 4,217 keep, 126 rewritten, 212 new, none waiting for a decision. For the questions of 2 January, the textbook page is that of the closest question in the same level, not a page opened again for that question. The owner's private page is artifact `fc236c88-b10b-4382-a363-781dea8b163f`.
 - **Recommended Next Teaching Moves** was corrected: one wrong answer is no longer called a pattern, and the advice fits the weak skill.
 
 ## 1. Short version
@@ -42,7 +43,7 @@ All of these are on `main` and their Vercel deployments succeeded.
 | 3 fixes | `771b6de` to `b5db432` | Questions matched to the textbook page by page for Forms 3 to 5, textbook misprints noted, page numbers corrected. |
 | 4 | `dc049a0`, `698a359`, `9328895` | Forms 3 to 5: crosswords and 1,290 new questions, so every level holds two full rounds. Textbook check across all five forms. |
 
-The question bank now holds **4,473 questions and 2,627 crossword words across 247 levels** (see the table in `docs/REVIEW-QUEST-PLAN.md`).
+The question bank now holds **4,555 questions and 2,627 crossword words across 247 levels** (see the table in `docs/REVIEW-QUEST-PLAN.md`).
 
 Later commits on `main` are not Review Quest work, but they are live: `3ac5def` (reversible student access controls), `16865f5` (lesson planning around recurring series) and `8384918` (admins change student portal passwords).
 

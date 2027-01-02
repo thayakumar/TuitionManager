@@ -215,63 +215,24 @@ export const checkpoints: Checkpoint[] = [
         "explanation": "int() menukar nilai kepada integer, float() dan round(..., 2) mengolah nombor perpuluhan, manakala str() dan join() menghasilkan rentetan aksara (string)."
       },
       {
-        "id": "f2-3.1.1-q04",
-        "kind": "sort",
-        "skill": "understand",
-        "prompt": "Tentukan sama ada setiap aksara tunggal (char) berikut tergolong dalam kategori Huruf, Angka atau Simbol berdasarkan Jadual 3.2 ASCII.",
-        "buckets": [
-          {
-            "id": "huruf",
-            "label": "Huruf"
-          },
-          {
-            "id": "angka",
-            "label": "Angka"
-          },
-          {
-            "id": "simbol",
-            "label": "Simbol"
-          }
+        id: "f2-3.1.1-q17",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap aksara (`char`) berikut kepada Huruf, Angka atau Simbol.",
+        buckets: [
+          { id: "b1", label: "Huruf" },
+          { id: "b2", label: "Angka" },
+          { id: "b3", label: "Simbol" },
         ],
-        "cards": [
-          {
-            "id": "c1",
-            "text": "'Q'",
-            "bucket": "huruf",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c2",
-            "text": "'m'",
-            "bucket": "huruf",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c3",
-            "text": "'7'",
-            "bucket": "angka",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c4",
-            "text": "'0'",
-            "bucket": "angka",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c5",
-            "text": "'@'",
-            "bucket": "simbol",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c6",
-            "text": "'#'",
-            "bucket": "simbol",
-            "misconception": "mc-f2-31-jenis-data"
-          }
+        cards: [
+          { id: "c1", text: "'Q'", bucket: "b1" },
+          { id: "c2", text: "'m'", bucket: "b1" },
+          { id: "c3", text: "'7'", bucket: "b2" },
+          { id: "c4", text: "'0'", bucket: "b2" },
+          { id: "c5", text: "'@'", bucket: "b3" },
+          { id: "c6", text: "'#'", bucket: "b3" },
         ],
-        "explanation": "Jenis data char mewakili satu aksara berasaskan kod ASCII yang merangkumi huruf (A–Z, a–z), angka (0–9) dan simbol (@, #, %, $)."
+        explanation: "Jenis data `char` menyimpan satu aksara sahaja. Aksara itu boleh jadi huruf, angka atau simbol.",
       },
       {
         "id": "f2-3.1.1-q05",
@@ -570,6 +531,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "c",
         explanation: "Jenis data memberitahu atur cara kegunaan sesuatu pemboleh ubah dan membolehkannya disimpan dalam ingatan dengan berkesan.",
+      },
+      {
+        id: "f2-3.1.1-q18",
+        kind: "match",
+        skill: "trace",
+        prompt: "Padankan setiap ungkapan Python dengan hasilnya.",
+        pairs: [
+          { id: "p1", left: "`len(\"BUKU\")`", right: "4" },
+          { id: "p2", left: "`int(\"7\") + 1`", right: "8" },
+          { id: "p3", left: "`\"BUKU\"[0]`", right: "'B'" },
+          { id: "p4", left: "`str(25)`", right: "'25'" },
+        ],
+        explanation: "`len()` mengira aksara, `int()` menukar teks kepada nombor bulat, `[0]` mengambil aksara pertama, dan `str()` menukar nombor kepada teks.",
       },
     ]
   },
@@ -1055,6 +1029,21 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Nama yang sukar dikenal pasti menyukarkan penggodam membaca segmen kod. Nama itu tidak mengubah nilai atau kelajuan atur cara.",
       },
+      {
+        id: "f2-3.1.2-q21",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Kod ini menghasilkan ralat kerana satu nama pemboleh ubah tidak sah. Tekan baris yang mengisytiharkan nama itu.",
+        lines: [
+          "pi = 3.142",
+          "2jejari = 5",
+          "jejari = 5",
+          "luas = pi * jejari * jejari",
+          "print(luas)",
+        ],
+        answer: 1,
+        explanation: "Nama pemboleh ubah tidak boleh bermula dengan angka. Nama seperti `jejari` atau `jejari2` adalah sah.",
+      },
     ]
   },
   {
@@ -1387,18 +1376,18 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Perantaraan ialah medium yang membantu komunikasi antara manusia dengan komputer berlaku dengan betul dan tepat.",
       },
       {
-        id: "f2-3.1.3-i-q15",
+        id: "f2-3.1.3-i-q19",
         kind: "mcq",
-        skill: "understand",
-        prompt: "Sintaks fungsi input berbeza mengikut bahasa pengaturcaraan. Padanan manakah betul?",
+        skill: "apply",
+        prompt: "Baris Python manakah yang memaparkan `Nama: ` kepada pengguna dan menyimpan teks yang ditaip dalam pemboleh ubah `nama`?",
         options: [
-          { id: "a", text: "C++: `cin`, C: `scanf()`, Java: `System.in`" },
-          { id: "b", text: "C++: `scanf()`, C: `cin`, Java: `System.in`" },
-          { id: "c", text: "C++: `System.in`, C: `scanf()`, Java: `cin`" },
-          { id: "d", text: "C++: `cin`, C: `System.in`, Java: `scanf()`" },
+          { id: "a", text: "`nama = input(\"Nama: \")`" },
+          { id: "b", text: "`nama = print(\"Nama: \")`" },
+          { id: "c", text: "`print(\"Nama: \", nama)`" },
+          { id: "d", text: "`input(nama) = \"Nama: \"`" },
         ],
         answer: "a",
-        explanation: "Jadual 3.5 menunjukkan C++ menggunakan `cin`, C menggunakan `scanf()` dan Java menggunakan `System.in`. Python pula menggunakan `input()`.",
+        explanation: "`input()` memaparkan mesej di dalam kurungan dan menerima teks yang ditaip. Tanda `=` menyimpan teks itu dalam `nama`. `print()` hanya memaparkan output.",
       },
       {
         id: "f2-3.1.3-i-q16",
@@ -1742,18 +1731,23 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Enam operator perbandingan ialah `==`, `!=`, `>`, `<`, `>=` dan `<=`. Tanda `=` menetapkan nilai, manakala `and` dan `or` ialah operator logik.",
       },
       {
-        id: "f2-3.1.3-ii-q14",
-        kind: "mcq",
-        skill: "recall",
-        prompt: "Buku teks menyatakan satu operator perbandingan boleh juga ditulis sebagai `<>`, tetapi penggunaannya semakin kurang. Operator manakah itu?",
-        options: [
-          { id: "a", text: "`==`" },
-          { id: "b", text: "`!=`" },
-          { id: "c", text: "`>=`" },
-          { id: "d", text: "`<=`" },
+        id: "f2-3.1.3-ii-q21",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Diberi `a = 7` dan `b = 4`. Asingkan setiap ungkapan Python mengikut nilainya.",
+        buckets: [
+          { id: "b1", label: "True" },
+          { id: "b2", label: "False" },
         ],
-        answer: "b",
-        explanation: "`<>` membawa maksud tidak sama, iaitu sama seperti `!=`. Dalam kod Python hari ini, gunakan `!=`.",
+        cards: [
+          { id: "c1", text: "`a != b`", bucket: "b1" },
+          { id: "c2", text: "`b <= 4`", bucket: "b1" },
+          { id: "c3", text: "`a >= 7`", bucket: "b1" },
+          { id: "c4", text: "`a == b`", bucket: "b2" },
+          { id: "c5", text: "`a != 7`", bucket: "b2" },
+          { id: "c6", text: "`b > a`", bucket: "b2" },
+        ],
+        explanation: "`!=` bermaksud tidak sama dengan. `7 != 4` ialah `True`, tetapi `7 != 7` ialah `False`. Operator `<=` dan `>=` turut benar apabila kedua-dua nilai sama.",
       },
       {
         id: "f2-3.1.3-ii-q15",
@@ -2216,6 +2210,25 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "`mata >= 50` ialah `True`. `kad == \"biasa\"` ialah `False`, lalu `not` menukarkannya kepada `True`. Kedua-dua operan `and` benar.",
       },
+      {
+        id: "f2-3.1.3-iii-q21",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Diberi `x = 10`. Asingkan setiap ungkapan Python mengikut nilainya.",
+        buckets: [
+          { id: "b1", label: "True" },
+          { id: "b2", label: "False" },
+        ],
+        cards: [
+          { id: "c1", text: "`x > 5 and x < 20`", bucket: "b1" },
+          { id: "c2", text: "`x < 5 or x == 10`", bucket: "b1" },
+          { id: "c3", text: "`not (x == 3)`", bucket: "b1" },
+          { id: "c4", text: "`x > 5 and x < 8`", bucket: "b2" },
+          { id: "c5", text: "`x < 5 or x > 20`", bucket: "b2" },
+          { id: "c6", text: "`not (x == 10)`", bucket: "b2" },
+        ],
+        explanation: "`and` memerlukan kedua-dua syarat benar, `or` memerlukan sekurang-kurangnya satu syarat benar, dan `not` menterbalikkan nilai.",
+      },
     ]
   },
   {
@@ -2377,33 +2390,16 @@ export const checkpoints: Checkpoint[] = [
         "explanation": "Pembahagian dengan sifar, operasi antara jenis data tidak serasi dan pemboleh ubah yang belum ditakrifkan menghentikan pelaksanaan secara tiba-tiba (ralat masa larian). Tertinggal kurungan penutup atau titik bertindih ialah ralat sintaks, manakala formula yang salah ialah ralat logik."
       },
       {
-        "id": "f2-3.1.4-q09",
-        "kind": "mcq",
-        "skill": "understand",
-        "prompt": "Apakah ciri utama **ralat logik** apabila sesuatu segmen kod dilaksanakan?",
-        "options": [
-          {
-            "id": "a",
-            "text": "Pentafsir Python memaparkan mesej `SyntaxError` berwarna merah sebelum kod bermula",
-            "misconception": "mc-f2-31-ralat-kod"
-          },
-          {
-            "id": "b",
-            "text": "Atur cara berjalan lancar tanpa mesej ralat, tetapi menghasilkan output yang tidak tepat"
-          },
-          {
-            "id": "c",
-            "text": "Komputer terpadam serta-merta kerana kehabisan storan",
-            "misconception": "mc-f2-31-ralat-kod"
-          },
-          {
-            "id": "d",
-            "text": "Fail kod sumber tidak boleh disimpan ke dalam cakera keras",
-            "misconception": "mc-f2-31-ralat-kod"
-          }
+        id: "f2-3.1.4-q19",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap jenis ralat dengan perkara yang berlaku.",
+        pairs: [
+          { id: "p1", left: "Ralat sintaks", right: "Kod tidak dapat dijalankan kerana peraturan penulisan bahasa dilanggar" },
+          { id: "p2", left: "Ralat masa larian", right: "Kod mula berjalan, kemudian terhenti secara tiba-tiba" },
+          { id: "p3", left: "Ralat logik", right: "Kod berjalan hingga tamat tetapi outputnya salah" },
         ],
-        "answer": "b",
-        "explanation": "Ralat logik tidak memaparkan sebarang mesej ralat daripada pentafsir, namun hasil output yang diperoleh berbeza daripada output yang diingini."
+        explanation: "Ralat logik paling sukar dikesan kerana tiada mesej ralat. Kita perlu membandingkan output dengan jawapan yang sepatutnya.",
       },
       {
         "id": "f2-3.1.4-q10",
@@ -2991,6 +2987,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Ungkapan `pinggang < 26` dinilai dahulu. 28 tidak kurang daripada 26, maka nilai boolean `False` dipaparkan selepas teks.",
       },
+      {
+        id: "f2-3.1.5-q21",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap ungkapan Python dengan hasilnya.",
+        pairs: [
+          { id: "p1", left: "`17 // 5`", right: "3" },
+          { id: "p2", left: "`17 % 5`", right: "2" },
+          { id: "p3", left: "`2 ** 4`", right: "16" },
+          { id: "p4", left: "`20 / 5`", right: "4.0" },
+        ],
+        explanation: "17 ÷ 5 = 3 baki 2. `//` memberi hasil bahagi bulat dan `%` memberi baki. `**` ialah kuasa, dan `/` sentiasa memberi nombor perpuluhan.",
+      },
     ]
   },
   {
@@ -3004,79 +3013,27 @@ export const checkpoints: Checkpoint[] = [
     "draw": 9,
     "items": [
       {
-        "id": "f2-3.1-b01",
-        "kind": "sort",
-        "skill": "understand",
-        "prompt": "Pintu 1: Asingkan setiap ungkapan Python berikut mengikut jenis data nilai yang terhasil.",
-        "buckets": [
-          {
-            "id": "int",
-            "label": "int"
-          },
-          {
-            "id": "float",
-            "label": "float"
-          },
-          {
-            "id": "bool",
-            "label": "bool"
-          },
-          {
-            "id": "str",
-            "label": "str"
-          }
+        id: "f2-3.1-b19",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Pintu 1: Asingkan setiap ungkapan Python mengikut jenis data hasilnya.",
+        buckets: [
+          { id: "b1", label: "int" },
+          { id: "b2", label: "float" },
+          { id: "b3", label: "bool" },
+          { id: "b4", label: "str" },
         ],
-        "cards": [
-          {
-            "id": "c1",
-            "text": "25 // 4",
-            "bucket": "int",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c2",
-            "text": "2 ** 3",
-            "bucket": "int",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c3",
-            "text": "float(12)",
-            "bucket": "float",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c4",
-            "text": "round(9.876, 2)",
-            "bucket": "float",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c5",
-            "text": "15 >= 10 and 3 != 3",
-            "bucket": "bool",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c6",
-            "text": "not (4 == 5)",
-            "bucket": "bool",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c7",
-            "text": "\"-\".join(\" UJIAN \".strip())",
-            "bucket": "str",
-            "misconception": "mc-f2-31-jenis-data"
-          },
-          {
-            "id": "c8",
-            "text": "str(2026)",
-            "bucket": "str",
-            "misconception": "mc-f2-31-jenis-data"
-          }
+        cards: [
+          { id: "c1", text: "`25 // 4`", bucket: "b1" },
+          { id: "c2", text: "`2 ** 3`", bucket: "b1" },
+          { id: "c3", text: "`float(12)`", bucket: "b2" },
+          { id: "c4", text: "`round(9.876, 2)`", bucket: "b2" },
+          { id: "c5", text: "`15 >= 10`", bucket: "b3" },
+          { id: "c6", text: "`not (4 == 5)`", bucket: "b3" },
+          { id: "c7", text: "`\"7\" + \"5\"`", bucket: "b4" },
+          { id: "c8", text: "`str(2026)`", bucket: "b4" },
         ],
-        "explanation": "`//` dan `**` pada integer menghasilkan `int`, `float()`/`round()` menghasilkan `float`, operator perbandingan/logik menghasilkan `bool`, dan `join()`/`str()` menghasilkan `str`."
+        explanation: "`//` dan `**` dengan nombor bulat memberi `int`. Perbandingan dan `not` memberi `bool`. `\"7\" + \"5\"` menyambung teks menjadi `\"75\"`, jadi hasilnya `str`.",
       },
       {
         "id": "f2-3.1-b02",

@@ -110,20 +110,20 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Breaking the electricity audit down by classroom block, computer lab, canteen and office", right: "Decomposition Technique" }, p2: { left: "Finding that fans and lights are often left on during recess in almost every classroom", right: "Pattern Recognition" }, p3: { left: "Setting aside the brand of lights and the wall colour, and focusing on the number of hours the switches are on", right: "Abstraction" }, p4: { left: "Preparing a schedule of steps for the class monitor to turn off the switches at the end of every session", right: "Algorithm" } },
     explanation: "The problem of rising electricity bills is managed systematically when it is broken down by location, the pattern of waste is identified, the main factors are abstracted, and rules of action are set.",
   },
-  "f4-1.1.1-q04": {
-    prompt: "Match the following basic programming and problem-solving terms with their descriptions.",
-    pairs: { p1: { left: "Central Processing Unit (CPU)", right: "The computer hardware component that executes the instructions it receives" }, p2: { left: "Syntax", right: "The specific writing rules a computer needs in order to execute instructions correctly" }, p3: { right: "A representation of a problem or general idea formed after the abstraction process" }, p4: { right: "The founding figure who interpreted the concept of computational thinking" } },
-    explanation: "Programmers translate problem solutions into algorithms and programming language syntax so that they can be executed by the CPU.",
+  "f4-1.1.1-q17": {
+    prompt: "Match each term with its description.",
+    pairs: { p1: { left: "Central Processing Unit (CPU)", right: "The computer component that carries out instructions" }, p2: { left: "Syntax", right: "The writing rules of a programming language" }, p3: { left: "Algorithm", right: "Ordered steps for solving a problem" }, p4: { right: "The general idea of a problem after abstraction" } },
+    explanation: "A problem is modelled first, its solution is written as an algorithm, then translated using the syntax of a programming language so that the CPU can carry it out.",
   },
   "f4-1.1.1-q05": {
     prompt: "Match each benefit of using problem-solving strategies with an example situation.",
     pairs: { p1: { left: "Improving thinking skills", right: "Critically analysing various alternative paths before making a decision" }, p2: { left: "Encouraging self-directed learning", right: "Exploring the cause of an error on your own and trying new approaches without depending entirely on others" }, p3: { left: "Helping to develop a concept", right: "Developing the basic idea of daily calorie calculation into the design of a nutrition application" }, p4: { left: "Creating two-way communication", right: "Discussing and exchanging feedback among team members while drawing up a solution plan" } },
     explanation: "The four main needs for strategic problem solving are improving thinking skills, encouraging self-directed learning, helping to develop concepts, and creating two-way communication.",
   },
-  "f4-1.1.1-q06": {
-    prompt: "Which of the following is NOT a benefit of using strategies in problem solving according to the Computer Science syllabus?",
-    options: { a: "Eliminating program testing", b: "Improving thinking skills", c: "Encouraging self-directed learning", d: "Creating two-way communication" },
-    explanation: "Problem-solving strategies improve thinking skills, self-directed learning, concept development and two-way communication, but testing must still be carried out.",
+  "f4-1.1.1-q18": {
+    prompt: "Choose ALL the benefits of using strategies in problem solving.",
+    options: { a: "It encourages self-learning", b: "It makes testing the solution unnecessary", c: "It creates two-way communication", d: "It improves thinking skills", e: "It guarantees a correct solution on the first try" },
+    explanation: "Strategies help us think, learn by ourselves and discuss. The solution still needs testing and may need improving.",
   },
   "f4-1.1.1-q07": {
     prompt: "When building a model of a bicycle, Amir keeps the features of two wheels, handlebars and pedals but ignores the pink colour and the basket on the handlebars. What technique is Amir using?",
@@ -210,10 +210,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The crashing cost will increase", b: "The crashing cost will decrease proportionally", c: "The crashing cost becomes zero because the project finishes early", d: "There is no change in cost or human resources" },
     explanation: "Completing a project in the shortest time requires maximum effort such as overtime pay or additional workers, so the crashing cost increases as the time decreases.",
   },
-  "f4-1.1.2-q07": {
-    prompt: "Which of the following information CAN be seen at a glance from a Gantt Chart?",
-    options: { a: "The activities, their duration, overlapping activities, and the project's start and end dates", b: "Syntax errors in the Java code written by the programmers", c: "The company's total electricity bills and monthly telephone bills throughout the project", d: "The capacity in bytes of each variable in computer memory" },
-    explanation: "A Gantt Chart shows the list of activities, the start and end time of each activity, the duration, overlapping activities, and the expected start and end of the whole project.",
+  "f4-1.1.2-q18": {
+    prompt: "A project manager looks at a Gantt chart. Choose ALL the information that can be seen on it.",
+    options: { a: "The quality of each team member's work", b: "The pay of each team member", c: "How long each activity takes", d: "Activities that overlap", e: "The expected start and end dates of the project" },
+    explanation: "A Gantt chart shows activities and their timing: when they start, how long they take and which overlap. It does not show pay or quality of work.",
   },
   "f4-1.1.2-q08": {
     prompt: "What is the chain effect when a project suffers from a shortage of resources (such as a shortage of skilled staff or materials)?",
@@ -302,10 +302,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Choosing the best solution by taking cost, time and resources into account", b: "Collecting questionnaires from users to find the cause of the problem", c: "Evaluating whether the solution already implemented has reached its target", d: "Identifying side problems before understanding the main problem" },
     explanation: "In the step of determining the action, the team evaluates the list of solutions generated and chooses the most suitable action to be implemented first.",
   },
-  "f4-1.1.3-q08": {
-    prompt: "After carrying out the solution step, the project team finds during the 'Making an evaluation' phase that the result is still NOT satisfactory and has failed to solve the problem. What is the appropriate action?",
-    options: { a: "Look for other actions or new ideas for improvement", b: "Close the project immediately and ignore the users' problem", c: "Change the original data so that it looks as if the problem has been solved", d: "Delete all the evaluation records so that no weaknesses are detected" },
-    explanation: "If the evaluation finds that the level of effectiveness is not satisfactory, the problem solver needs to look for other actions or put forward discussion and new ideas in the improvement phase.",
+  "f4-1.1.3-q18": {
+    prompt: "At the \"Evaluate\" step, a team finds that their solution has not solved the problem. What should they do?",
+    options: { a: "Accept the result because the evaluation is done", b: "Look for another idea to improve it", c: "Repeat the evaluation until the result is satisfactory", d: "Carry out the same steps again without any change" },
+    explanation: "The evaluation shows whether the solution works. If it does not, the next step is to improve it with another idea or action.",
   },
   "f4-1.1.3-q09": {
     prompt: "The school discipline committee is checking the monthly attendance records of Form 4 students to see how often and when truancy occurs. Which step does this activity belong to?",
@@ -351,6 +351,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Besides helping pupils solve problems, what else does **programming** contribute to the way pupils think?",
     options: { a: "Helps them think creatively and innovatively", b: "Lets the evaluation process be left out", c: "Makes all problems the same type with the same steps", d: "Replaces the pupils' thinking with the computer's thinking" },
     explanation: "Programming helps pupils think **creatively and innovatively**, solve problems and carry out all the processes correctly. Pupils still have to think for themselves.",
+  },
+  "f4-1.1.3-q19": {
+    prompt: "Many students come to school late. Match each action with its problem-solving step.",
+    pairs: { p1: { left: "Record the number of late students each day and look for the cause", right: "Collect and analyse data" }, p2: { left: "List several solution ideas", right: "Generate solutions" }, p3: { left: "Choose the best idea by cost and time", right: "Decide on the action" }, p4: { left: "Check whether fewer students are late", right: "Evaluate" } },
+    explanation: "Data is collected first, ideas are listed, one idea is chosen and carried out, then its effect is evaluated.",
   },
   "f4-1.2-b01": {
     prompt: "Match each concept in the Algorithm subtopic with its correct description.",
@@ -539,6 +544,11 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "The phone number typed by the user", c2: "The top-up amount chosen by the user", c3: "new_balance = old_balance + top_up", c4: "The new balance shown on the screen", c5: "The message \"Top-up successful\" on the screen" },
     explanation: "Input is the data read from the user, the process changes that data with a formula, and output is what is shown on the screen.",
   },
+  "f4-1.2.1-q20": {
+    prompt: "Match each feature of an algorithm with its meaning.",
+    pairs: { p1: { left: "Clear details", right: "Every step is easy to understand and not confusing" }, p2: { left: "Can be carried out", right: "Every step can be done" }, p3: { left: "Has limits", right: "The algorithm stops after a number of steps" } },
+    explanation: "A good algorithm has all three features. Without limits, an algorithm might never end.",
+  },
   "f4-1.2.2-q01": {
     prompt: "Arrange the following lines of sequence control structure pseudocode to receive the radius of a circle, calculate its circumference and area, and display the results.",
     explanation: "In a sequence control structure, the value of the constant PI and the input jejari (radius) must be obtained before the formulas for ukur_lilit (circumference) and luas (area) are calculated, and only then are the results displayed. The order of `PI = 3.142` and `INPUT jejari`, and of the two formula lines, can be swapped because neither depends on the other.",
@@ -613,6 +623,11 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2.2-q16": {
     prompt: "Arrange the sequence pseudocode that takes two numbers and shows their average.",
     explanation: "In the sequence control structure, instructions are carried out one by one. `jumlah` must be worked out before `purata`, and `purata` must have a value before it is shown.",
+  },
+  "f4-1.2.2-q17": {
+    prompt: "Match each task with the control structure it needs.",
+    pairs: { p1: { left: "Read the radius, calculate the area, then display it", right: "Sequence" }, p2: { left: "Display \"Pass\" or \"Fail\" depending on the mark", right: "Selection" }, p3: { left: "Read the marks of 30 students one by one", right: "Repetition" } },
+    explanation: "A sequence is done step by step, selection depends on a condition, and repetition does the same steps many times.",
   },
   "f4-1.2.3-q01": {
     prompt: "This algorithm should ask for the user's name and display 'Hello ' followed by the user's name (for example: `Hello Adam`). Tap the line that contains the algorithm error.",
@@ -711,6 +726,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "This algorithm should show 1, 2, 3, 4 and then stop, but its loop never ends. The value of `i` already increases correctly. Tap the wrong line.",
     explanation: "`i` starts at 1 and keeps growing, so `i > 0` is always Benar (true). The correct condition is `i <= 4` so that the loop stops after showing 4.",
   },
+  "f4-1.2.3-q22": {
+    prompt: "Arrange the steps for testing and fixing an algorithm.",
+    steps: { s1: "Choose the test data and work out the expected output", s2: "Trace the algorithm with that data to get the actual output", s3: "Compare the actual output with the expected output", s4: "Find and fix the step that causes the difference", s5: "Test the fixed algorithm again" },
+    explanation: "We need to know the expected answer before we can say the output is wrong. After fixing, the algorithm is tested again.",
+  },
   "f4-1.2.4-q01": {
     prompt: "Trace the pseudocode below. What is the value of the variable `z` immediately after line 4 has been executed?",
     explanation: "Line 2: z = 100. Line 3: z = 100 / 2 = 50. Line 4: z = 50 * 4 = 200. (Line 5 then makes it 250, but at line 4 its value is 200).",
@@ -796,6 +816,11 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.2.4-q20": {
     prompt: "What is the sequence of all values of `x` from line 2 until the loop ends?",
     explanation: "`x` starts at 3. The loop repeats three times (`i` = 1, 2, 3) and each time the **latest** value of `x` is doubled: 6, 12, then 24.",
+  },
+  "f4-1.2.4-q21": {
+    prompt: "A student traces this pseudocode and writes the variable's value after each line. Tap the wrong value.",
+    lines: { "0": "After line 1: x = 5", "1": "After line 2: y = 10", "2": "After line 3: x = 10", "3": "After line 4: y = 6" },
+    explanation: "At line 3, x = 5 + 10 = 15. The old value of `x` must be added to the value of `y`.",
   },
   "f4-1.2.5-q01": {
     prompt: "If the user enters `x = 15` and `y = 31`, what output is displayed by this algorithm?",
@@ -885,6 +910,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Rule: the minimum age for a licence is 17 years. The programmer writes the wrong condition `umur > 17`. Which test input will show an algorithm output that is **different** from the expected output?",
     explanation: "For 17, the expected output is eligible, but `17 > 17` is Palsu (false), so the algorithm gives not eligible. For 15, 18 and 30 both outputs are the same, so the error is not seen. That is why several different inputs must be tested.",
   },
+  "f4-1.2.5-q21": {
+    prompt: "Match each input `suhu` with the output of this algorithm.",
+    explanation: "30 is not greater than 30, so the first condition is false. However, 30 >= 20 is true, so the output is `Sederhana`.",
+  },
   "f4-1.2.6-q01": {
     prompt: "Complete the blank `____` to translate the algorithm statement `PAPAR \"Hello \" + nama` into Java display code with a new line.",
     explanation: "The algorithm statement `PAPAR` is translated to `System.out.println(...)` in Java to print text together with a new line.",
@@ -905,9 +934,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Translate the algorithm's selection control structure `JIKA umur >= 17` into the Java condition keyword in the space `____`.",
     explanation: "The pseudocode keyword `JIKA <syarat>` is translated to `if (<syarat>) {` in the Java programming language (`<syarat>` stands for the condition).",
   },
-  "f4-1.2.6-q06": {
-    prompt: "Translate the pseudocode repetition keywords `SELAGI pembilang < 5 MULA_SELAGI` into the Java loop keyword in the space `____`.",
-    explanation: "The repetition control structure `SELAGI <syarat> MULA_SELAGI` corresponds to the loop `while (<syarat>) {` in Java (`<syarat>` stands for the condition).",
+  "f4-1.2.6-q20": {
+    prompt: "Match each line of the algorithm with its translation in Java.",
+    explanation: "`PAPAR` becomes an output statement, `INPUT` becomes a `Scanner` read, and `JIKA` becomes `if`. An assignment looks almost the same, but Java needs the `;` sign.",
   },
   "f4-1.2.6-q07": {
     prompt: "Why does the textbook state that an algorithm is 'universal'?",
@@ -977,13 +1006,13 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A Java class declares `int a, b;` and `double c;`. Based on Table 1.6 in the textbook (`int` = 4 bytes, `double` = 8 bytes), what is the total memory space in **bytes** allocated for the three variables?",
     explanation: "Two `int` variables take `2 × 4 = 8` bytes, plus one `double` variable of `8` bytes: `8 + 8 = 16` bytes.",
   },
-  "f4-1.3-b03": {
-    prompt: "Note the effect of *shadowing* between the global and local variables in the Java code below. What value is printed?",
-    explanation: "According to Table 1.7 in the textbook, when a local variable shares the same name as a global variable, references are made to the nearest local variable (`45 + 15 = 60`).",
+  "f4-1.3-b21": {
+    prompt: "The name `mata` is used for a global variable and also for a local variable. What value is displayed?",
+    explanation: "Inside `main()`, the local variable `mata` is used. So 45 + 15 = 60. The global variable stays 100.",
   },
-  "f4-1.3-b04": {
-    prompt: "Trace the following Java code carefully and state the number output that is displayed.",
-    explanation: "Since `x` and `y` are both `int`, `25 / 4` gives the integer division `6` (not `6.25`). Then `6 + 1.5 = 7.5`.",
+  "f4-1.3-b22": {
+    prompt: "Trace this Java code. What number is displayed?",
+    explanation: "The brackets are worked out first: 24 ÷ 4 = 6. Then 6 + 1.5 = 7.5.",
   },
   "f4-1.3-b05": {
     prompt: "One line in this program has **two** mistakes: a wrong data type and a wrong average formula. Click that line.",
@@ -1008,10 +1037,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { d: "`String`, `boolean`, `char`, `float` without a suffix" },
     explanation: "A student's name is a `String`, a one-character gender code is `char`, a whole mark is an integer `int`, while an average mark with decimals is `double`.",
   },
-  "f4-1.3-b10": {
-    prompt: "What happens at run time if a program calls `int umur = input.nextInt();` but the user types the words `\"enam belas\"` (sixteen) on the keyboard?",
-    options: { a: "The program stops with the run-time error `InputMismatchException`.", b: "Java automatically converts the words `\"enam belas\"` to the integer `16`.", c: "The variable `umur` receives the default value `0` without any error.", d: "The data type of `umur` changes to `String`." },
-    explanation: "`nextInt()` only accepts a valid sequence of integer digits; letter input does not match the data type `int`, so it triggers `java.util.InputMismatchException` at run time.",
+  "f4-1.3-b23": {
+    prompt: "Which code reads a **whole number** typed by the user?",
+    explanation: "`nextInt()` reads a whole number, so it is stored in an `int`. `next()` reads text and `println()` only displays output.",
   },
   "f4-1.3-b12": {
     prompt: "Match each Java value with its data type.",
@@ -1038,10 +1066,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "A constant's value stays fixed while the program runs", b: "A variable holds its value after the program ends", c: "Both must be declared before they are used", d: "A variable's name changes when its value changes", e: "A variable's value can change during processing" },
     explanation: "A constant has a fixed value. A variable's value can change but its name stays, and a variable does not hold any value after the program ends.",
   },
-  "f4-1.3-b18": {
-    prompt: "Complete the data type diagram. Sort each data type into its group.",
-    buckets: { i: "Primitive: Integer", n: "Primitive: Real number", b: "Non-primitive" },
-    explanation: "`short` and `long` belong to the integer group together with `byte` and `int`. `float` and `double` are real numbers. `String` and `Array` combine several basic values, so they are non-primitive.",
+  "f4-1.3-b20": {
+    prompt: "Sort each Java data type into its group.",
+    buckets: { b1: "Primitive: integer", b2: "Primitive: real number", b3: "Non-primitive" },
+    cards: { c6: "Array" },
+    explanation: "`short` and `long` store whole numbers. `float` and `double` store real numbers. `String` and arrays combine several values, so they are not primitive.",
   },
   "f4-1.3-b19": {
     prompt: "Hana buys 3 pens and 2 books. The variables `hargaPen` (pen price) and `hargaBuku` (book price) are of type `double`. Which Java expression calculates the **average** price of the five items?",
@@ -1134,6 +1163,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A programmer changes 6 variables from `double` to `float` because their values are small. How many **bait** (bytes) of memory are saved?",
     explanation: "Six `double` variables use 6 × 8 = 48 bait (bytes), while six `float` variables use 6 × 4 = 24 bait. The saving is 48 - 24 = 24 bait.",
   },
+  "f4-1.3.1-q21": {
+    prompt: "Match each Java data type with its memory capacity according to the textbook.",
+    pairs: { p1: { right: "4 bytes" }, p2: { right: "8 bytes" }, p3: { right: "2 bytes" } },
+    explanation: "Data types that store larger or more precise values need more memory. `double` needs twice the memory of `int`.",
+  },
   "f4-1.3.2-q01": {
     prompt: "Put each of the following Java literal values into the basket of the matching data type.",
     cards: { c8: "\"Visitors to Malaysia\"" },
@@ -1159,10 +1193,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "The quantity of shoes in the shopping cart", c2: "The number of items left in stock in the warehouse", c3: "The price of a pair of shoes (example: 56.90)", c4: "A currency exchange rate (example: 3.03)", c5: "The status of whether the customer is a VIP member or not", c6: "The status of whether payment has been completed (true or false)" },
     explanation: "The quantity of units is `int`, money values and currency exchange rates with decimals are `double`, and a two-choice true/false status is `boolean`.",
   },
-  "f4-1.3.2-q06": {
-    prompt: "Why are mobile phone numbers such as `\"012-3456789\"` or `\"0198765432\"` more suitably stored using the data type `String` rather than `int`?",
-    options: { a: "Because the leading zero and the `-` sign need to be kept, and the number is not used in calculations", b: "Because the data type `String` only needs 1 bit of memory space for each number", c: "Because the data type `int` can only store letters of the alphabet and not digits", d: "Because phone numbers need to be multiplied by the value of Pi in every program" },
-    explanation: "If stored as `int`, the leading zero is lost (the input `0198765432` is read as `198765432`). The `-` sign, meanwhile, is treated as a subtraction operator if written in the code (`012-3456789` becomes a subtraction operation), or triggers the run-time error `InputMismatchException` if read with `nextInt()`. Phone numbers are also not used in arithmetic calculations, so `String` is more suitable.",
+  "f4-1.3.2-q17": {
+    prompt: "A student's data needs to be stored. Match each item with a suitable Java data type.",
+    pairs: { p1: { left: "Name, \"Aina binti Ali\"" }, p2: { left: "History grade, 'B'" }, p3: { left: "Number of siblings, 4" }, p4: { left: "Average mark, 72.5" }, p5: { left: "Present today, true or false" } },
+    explanation: "Text uses `String`, one character uses `char`, a whole number uses `int`, a real number uses `double`, and true or false uses `boolean`.",
   },
   "f4-1.3.2-q07": {
     prompt: "You are asked to develop a program that divides two numbers (for example `7` divided by `2` gives `3.5`). Which data type is most suitable for storing the result of the division?",
@@ -1179,10 +1213,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`char` uses single quotes (`'A'`), while `String` uses double quotes (`\"A\"`)", b: "`char` uses double quotes, while `String` uses single quotes", c: "`char` is written with a capital letter as `Char`, while `String` is written with a lowercase letter as `string`", d: "There is no difference in quotation marks between `char` and `String`" },
     explanation: "Java strictly distinguishes between quotation marks: single quotes `' '` are specifically for one `char` character, while double quotes `\" \"` are for a `String` object that stores zero or more characters.",
   },
-  "f4-1.3.2-q10": {
-    prompt: "What is the pair of literal value keywords allowed for a variable of data type `boolean` in Java?",
-    options: { a: "`true` and `false` (all lowercase)", b: "`True` and `False` (first letter capitalised)", c: "`Benar` and `Palsu`", d: "`1` and `0`" },
-    explanation: "In Java, the data type keyword `boolean` only accepts the literals `true` or `false` entirely in lowercase.",
+  "f4-1.3.2-q18": {
+    prompt: "Choose ALL the correct `boolean` declarations in Java.",
+    explanation: "The only `boolean` values are `true` and `false`, in small letters and without quotes. `\"true\"` is a `String` and `1` is an `int`.",
   },
   "f4-1.3.2-q11": {
     prompt: "A scientific reading is a very large decimal number that is above the limit of `float`. Which data type must be declared to store it?",
@@ -1293,6 +1326,10 @@ export const english: Record<string, ItemEnglish> = {
   "f4-1.3.3-q16": {
     prompt: "In the code below, which value of `stok` is referred to by the function `semak()` and the function `lapor()`?",
     explanation: "In `semak()`, the local variable `stok` is the nearest one, so its value is 12. `lapor()` has no local `stok`, so the global variable with the value 40 is used.",
+  },
+  "f4-1.3.3-q17": {
+    prompt: "This code cannot be compiled because a variable is used outside its scope. Tap the wrong line.",
+    explanation: "`beza` is a local variable in `main()`, so `papar()` does not know it. `jumlah` is a global variable, so it can be used.",
   },
   "f4-1.3.4-q01": {
     prompt: "Complete the Java keyword to declare the constant `BILANGAN_HARI_DALAM_SEMINGGU` so that its value stays `7` throughout the execution of the program (page 67 of the textbook).",
@@ -1425,10 +1462,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Multiply `×` is written as `*` and divide `÷` is written as `/`", b: "Multiply `×` is written as `x` and divide `÷` is written as `:`", c: "Multiply `×` is written as `^` and divide `÷` is written as `%`", d: "Add `+` is written as `&&` and subtract `−` is written as `--`" },
     explanation: "In Java, multiplication is represented by the asterisk `*` while division is represented by the slash `/`.",
   },
-  "f4-1.3.5-q11": {
-    prompt: "What is the complete output displayed by `System.out.println(\"Hasil Tambah ialah: \" + 10 + 20);` compared with `System.out.println(\"Hasil Tambah ialah: \" + (10 + 20));`?",
-    options: { a: "Without brackets it prints `Hasil Tambah ialah: 1020`, with brackets it prints `Hasil Tambah ialah: 30`.", b: "Both print `Hasil Tambah ialah: 30`.", c: "Both print `Hasil Tambah ialah: 1020`.", d: "Without brackets it prints `Hasil Tambah ialah: 30`, with brackets it prints `Hasil Tambah ialah: 1020`." },
-    explanation: "When the `+` operator begins with a `String` on the left without brackets, Java joins `10` and `20` as text (`1020`); the brackets `(10 + 20)` force the mathematical addition to be done first (`30`).",
+  "f4-1.3.5-q21": {
+    prompt: "This code calculates the price of 3 books at RM4 each. The output is 7, but it should be 12. Tap the wrong line.",
+    explanation: "The total price is the number of books × the price of one. The multiply operator in Java is `*`, so the line should be `int jumlah = bilangan * harga;`.",
   },
   "f4-1.3.5-q12": {
     prompt: "In Formative Exercise 1.3 Question 8 (page 73), why is the data type `double` more suitable than `int` for storing the result of dividing two numbers in a general program?",
@@ -1480,9 +1516,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Based on Example 22 in the textbook (`infoAnda`, page 71), complete the `Scanner` method to read one string word such as `\"Haziq\"` into `String nama`.",
     explanation: "In the Java `Scanner`, there is no `nextString()` method; a string is read using `input.next()` (one word) or `input.nextLine()` (one line of a sentence).",
   },
-  "f4-1.3.6-q04": {
-    prompt: "Which `Scanner` method is suitable for reading a decimal number of type `double`, such as a weight of `54.5` kg?",
-    explanation: "For a variable of type `double`, the method `input.nextDouble()` is used so that the decimal point can be read without an error.",
+  "f4-1.3.6-q20": {
+    prompt: "Sort each Java line by what it is for.",
+    buckets: { b1: "Receives input", b2: "Displays output" },
+    explanation: "`System.in` is the keyboard and `Scanner` reads from it. `System.out` displays output on the screen.",
   },
   "f4-1.3.6-q05": {
     prompt: "Complete the standard input stream object inside the brackets of the constructor `new Scanner(...)` to read input from the keyboard.",
@@ -1497,10 +1534,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The `Scanner` program accepts different values from the user every time it is run.", b: "The `Scanner` program does not need the method `public static void main(String[] args)`.", c: "The program without `Scanner` cannot display any output on the screen.", d: "The `Scanner` program does not need to declare the data type of the variables that receive input." },
     explanation: "`Scanner` makes a program interactive because the user is free to enter different values through the keyboard every time the program is run, without editing the source code again.",
   },
-  "f4-1.3.6-q09": {
-    prompt: "What is the difference between `System.out.println(\"Nama : \");` and `System.out.print(\"Nama : \");` in Java?",
-    options: { a: "`println` moves to a new line after printing; `print` stays on the same line.", b: "`print` can only print integer numbers, while `println` is only for `String` strings.", c: "`println` reads keyboard input, while `print` displays output.", d: "`print` clears the console screen before displaying output." },
-    explanation: "The ending `ln` in `println` means *line* (new line); `print`, on the other hand, prints without moving to the next line.",
+  "f4-1.3.6-q21": {
+    prompt: "This code should read an age from the keyboard, but it cannot be compiled. Tap the wrong line.",
+    explanation: "`System.out` is output. To read the keyboard, write `new Scanner(System.in)`.",
   },
   "f4-1.3.6-q10": {
     prompt: "Arrange the following lines of Java code to read the length and width of a room from the keyboard and display its area.",
@@ -1669,10 +1705,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Only the block of the second condition is executed and the remaining conditions are not tested", b: "The third and fourth conditions are still tested and executed if true", c: "The statements in the last `else` block are also executed together with the second condition", d: "The program repeats the tests from the first condition" },
     explanation: "In an `if-else-if` chain, only the statements attached to the first true condition will be executed; the remaining conditions are ignored.",
   },
-  "f4-1.4.1-i-q10": {
-    prompt: "Why does the following code always display `Lulus` (Pass) even though `markah` is `20`?",
-    options: { a: "The `;` sign after `if (markah >= 40)` ends the `if` too early", b: "The operator `>=` is not valid when used with the data type `int`", c: "The value `20` is considered greater than `40` in Java", d: "There is no `else` statement placed after the closing brace of the `if` block" },
-    explanation: "The semicolon `;` immediately after `if (...)` acts as an empty statement, so the `{ ... }` block below it is executed unconditionally.",
+  "f4-1.4.1-i-q24": {
+    prompt: "The pass mark is 40 and above. When `markah` is 40, this code displays `Gagal` (Fail). Tap the wrong line.",
+    explanation: "`40 > 40` is false, so the `else` block is carried out. Use `markah >= 40` so that 40 also passes.",
   },
   "f4-1.4.1-i-q11": {
     prompt: "What data type is produced by evaluating the condition expression inside the brackets of `if (<syarat>)` in Java?",
@@ -1918,6 +1953,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "A train door may close when there is **no** passenger at the door **and** the signal light is green. Given the Boolean variables `adaPenumpang` and `lampuHijau`, which condition is correct?",
     explanation: "`!adaPenumpang` means there is no passenger, and `&&` makes sure both conditions are true. If the whole expression is put inside `!( )`, the door may close even when the light is not green.",
   },
+  "f4-1.4.2-q22": {
+    prompt: "Given `int umur = 16;` and `boolean ahli = true;`. Sort each Java expression by its value.",
+    explanation: "`&&` needs both parts to be true, `||` needs at least one part to be true, and `!` reverses the value.",
+  },
   "f4-1.4.3-q01": {
     prompt: "Classify each of the following execution features under the `for`, `while`, or `do-while` loop.",
     buckets: { for: "for loop", while: "while loop", dowhile: "do-while loop" },
@@ -2003,6 +2042,10 @@ export const english: Record<string, ItemEnglish> = {
     buckets: { pemula: "Initialiser (pemula)", penamat: "Stop condition (penamat)", penambah: "Update (penambah)" },
     explanation: "The initialiser declares the counter with a starting value, the stop condition is what is tested, and the update changes the counter. The update does not have to be `++`; you can set its value yourself.",
   },
+  "f4-1.4.3-q18": {
+    prompt: "How many times is the word `Hai` displayed?",
+    explanation: "The values of `i` are 10, 7, 4 and 1. After that `i` becomes −2, so the condition `i > 0` is false and the loop stops.",
+  },
   "f4-1.4.4-q01": {
     prompt: "What is the new value of `i` after the following statements are executed?",
     explanation: "`i += 2` adds 2 to 5 to make `7`. Then the decrement operator `i--` subtracts 1 from 7, giving the final value `6`.",
@@ -2027,9 +2070,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is the final value of the counter `kiraGenap` after the following loop ends?",
     explanation: "Between `1` and `7`, the numbers that meet `i % 2 == 0` are `2`, `4`, and `6`. So `kiraGenap++` is executed `3` times.",
   },
-  "f4-1.4.4-q07": {
-    prompt: "Which of the following expressions does NOT have the same meaning as `i = i + 1;` in Java?",
-    explanation: "`i += 1`, `i++`, and `++i` all increase the value of `i` by 1. In contrast, `i =+ 1` only assigns the positive value `+1` to `i`!",
+  "f4-1.4.4-q19": {
+    prompt: "The value of `i` is 5 before each statement is carried out separately. Match each statement with the new value of `i`.",
+    explanation: "`i++` adds 1 and `i--` subtracts 1. `i += 2` is the same as `i = i + 2`, and `i -= 2` is the same as `i = i - 2`.",
   },
   "f4-1.4.4-q08": {
     prompt: "Which Java expression is correct for generating one random integer in the range `1` to `100`?",
@@ -2206,10 +2249,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "No error message is displayed and the program still runs to the end", b: "The compiler automatically deletes lines that have logic errors", c: "The program closes straight away before it can display any output", d: "Logic errors only occur when the computer is not connected to the Internet" },
     explanation: "Logic errors obey all the grammar rules of Java, so the compiler does not detect them. The programmer needs to test and check the accuracy of the output personally.",
   },
-  "f4-1.5.1-q08": {
-    prompt: "Azian writes a program to calculate the area of a triangle with the line `double luas = (1 / 2) * tapak * tinggi;` and gets the output `0.0` for all input values. What type of error is this?",
-    options: { a: "Logic error: the integer division `1 / 2` gives `0`, not `0.5`", b: "Syntax error: the brackets `(1 / 2)` are not allowed in Java", c: "Run-time error: dividing by `2` triggers an `ArithmeticException`", d: "Syntax error: the data type `double` cannot receive the product of integers" },
-    explanation: "The code is valid in terms of syntax and runs smoothly, but `1 / 2` is an integer division (`0`), causing the output `0.0` (a logic error). It should be written `(1.0 / 2)`.",
+  "f4-1.5.1-q17": {
+    prompt: "Match each mistake with its type of error.",
+    pairs: { p1: { left: "`int umur = 16` is written without the `;` sign", right: "Syntax error" }, p2: { left: "A whole number is divided by 0 while the program runs", right: "Run-time error" }, p3: { left: "The area of a rectangle is calculated with `panjang + lebar`", right: "Logic error" } },
+    explanation: "Without `;`, the code cannot be compiled. Dividing by 0 stops the program while it runs. A wrong formula still runs, but the answer is wrong.",
   },
   "f4-1.5.1-q09": {
     prompt: "What type of error occurs when a program executes the line `int d = (a + b + c) / 0;`?",
@@ -2331,6 +2374,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The compiler displays `Type mismatch: cannot convert from double to int`. Tap the line that causes this error.",
     explanation: "`bilangan * harga` gives a `double` value (13.5), but `jumlah` is declared as `int`. The line should be `double jumlah = bilangan * harga;`.",
   },
+  "f4-1.5.2-q22": {
+    prompt: "Match each Java error message with its cause.",
+    pairs: { p1: { right: "The `;` sign is missing at the end of a statement" }, p2: { right: "The closing brace of the class is missing" }, p3: { right: "The variable name is misspelled or not declared" }, p4: { right: "A whole number is divided by 0" } },
+    explanation: "Read the error message carefully because it hints at what needs fixing.",
+  },
   "f4-1.5.3-q01": {
     prompt: "Based on Example 55 in the textbook, what is the value of the output variable `luasBulatan` at the end of the program?",
     explanation: "`luasBulatan = 3.142 * 5 * 5 = 3.142 * 25 = 78.55`.",
@@ -2379,10 +2427,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { b: "`301.632` (because `j` is only multiplied once)", c: "`201.088` (because multiplying by `t` was forgotten)", d: "`96.0` (because only `j * t` is multiplied)" },
     explanation: "Volume of a cylinder π × j² × t = 3.142 × 8 × 8 × 12 = 3.142 × 768 = 2413.056.",
   },
-  "f4-1.5.3-q12": {
-    prompt: "Why is a desk check table (trace table) very helpful when identifying the values of variables in a loop?",
-    options: { a: "It records the value of each variable for each round of the loop", b: "It automatically fixes syntax errors in the `.java` file without needing to recompile", c: "It replaces the need to declare the data types of variables in Java", d: "It increases the CPU's processing speed when the program is run" },
-    explanation: "Recording the value of each variable step by step in every round lets the programmer see the exact point where a value starts to deviate from what is expected, so the cause of the wrong value is easy to detect.",
+  "f4-1.5.3-q21": {
+    prompt: "This code is carried out line by line. Complete the variable table by matching the values.",
+    pairs: { p1: { left: "`x` after line 1" }, p2: { left: "`y` after line 2" }, p3: { left: "`x` after line 3" }, p4: { left: "`y` after line 4" } },
+    explanation: "A variable table records the values after each line. y = 3 + 2 = 5, x = 5 × 2 = 10 and y = 5 − 1 = 4.",
   },
   "f4-1.5.3-q13": {
     prompt: "A variable is called a facilitator for the computer. What does a variable help the computer to do?",
@@ -2516,17 +2564,22 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Change `p` to `tapak` (base), `q` to `tinggi` (height) and `r` to `luas` (area)", b: "Add the comment `// Mengira luas segi tiga` before the calculation", c: "Change `p`, `q` and `r` to `x`, `y` and `z`", d: "Write each declaration on its own line with consistent indentation", e: "Join this code with all the other lines into one long line" },
     explanation: "Good style uses meaningful variable names, comments and indentation that is comfortable to read. The letters `x`, `y` and `z` still do not explain the data, and one long line is hard to read.",
   },
-  "f4-1.6-b01": {
-    prompt: "This program is supposed to print all 5 marks in the array `markah`, but it triggers the run-time error `ArrayIndexOutOfBoundsException`. Tap the line that contains the error.",
-    explanation: "On line 3 (`i <= markah.length`), when `i` reaches `5`, `markah[5]` is outside the valid index bounds (`0` to `4`). The loop condition should be written `i < markah.length`.",
+  "f4-1.5.4-q22": {
+    prompt: "Sort each name: is it valid as a variable name in Java?",
+    buckets: { b1: "Valid", b2: "Not valid" },
+    explanation: "A variable name cannot start with a digit, contain a space or use a Java keyword such as `class`.",
   },
-  "f4-1.6-b02": {
-    prompt: "The subprogram `kiraPurata` is meant to return the average of an array to `main()`, but it fails to compile. Tap the line that contains the error in the subprogram header.",
-    explanation: "Line 6 uses the return data type `void`, whereas this subprogram returns a decimal value through `return jumlah / s.length;` and it is received as `double purata`. The header must be `static double kiraPurata(double[] s)`.",
+  "f4-1.6-b20": {
+    prompt: "This program should display 5 marks, but it stops with an error because the index goes past the size of the array. Tap the wrong line.",
+    explanation: "Five elements are at indexes 0 to 4. The condition `i <= 5` also reaches `markah[5]`, which does not exist. Use `i < 5`.",
   },
-  "f4-1.6-b03": {
-    prompt: "Carefully trace the modular program containing an array below. What output is printed on the screen?",
-    explanation: "`t[1]` is the second element, which is `7`. After `gandaElemenKedua(data)`, the array `data` becomes `{4, 14, 2, 9}`. The sum of all the elements is `4 + 14 + 2 + 9 = 29`.",
+  "f4-1.6-b21": {
+    prompt: "The sub-program `kiraPurata` should return the average of three temperatures, but this code cannot be compiled. Tap the line that needs fixing.",
+    explanation: "`void` means no value is returned, but this sub-program returns a real number. Use `static double kiraPurata(double[] s)`.",
+  },
+  "f4-1.6-b22": {
+    prompt: "Trace this program. What number is displayed?",
+    explanation: "`gandaElemen` changes `data[1]` from 7 to 14. So the total is 4 + 14 + 2 + 9 = 29.",
   },
   "f4-1.6-b04": {
     prompt: "Based on the `Math` utility functions in Java, calculate the value printed by the statement below.",
@@ -2546,10 +2599,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "A special keyword so that the subprogram can be called directly without an object" }, p2: { left: "int (before kiraLuas)", right: "The return data type that the function will return" }, p3: { right: "The subprogram name given by the programmer" }, p4: { right: "The formal parameter container that receives values from the caller" } },
     explanation: "A subprogram header consists of the scope/special keywords (`public static`), the return data type (`int`), the subprogram name (`kiraLuas`) and the parameter container `(int panjang, int lebar)`.",
   },
-  "f4-1.6-b09": {
-    prompt: "Arrange the lines of code for the function `kiraLulus`, which receives an array of marks and returns the number of students who scored at least 40 marks.",
-    steps: { s5: "    } // end of for loop", s7: "} // end of function kiraLulus" },
-    explanation: "The counter `bilLulus` starts at `0`, is increased by `1` each time `senaraiMarkah[i] >= 40` inside the `for` loop, and is returned with `return bilLulus;` after the loop ends.",
+  "f4-1.6-b23": {
+    prompt: "The array `m` stores 5 marks. Arrange the code of the function that counts how many marks are 40 and above.",
+    steps: { s5: "    } // end of loop", s7: "} // end of function" },
+    explanation: "The counter starts at 0 before the loop. Each mark is checked inside the loop. The answer is returned after the loop ends.",
   },
   "f4-1.6-b10": {
     prompt: "In the textbook's comparison of concepts, what is the difference between an **algorithm** and a **data structure**?",
@@ -2614,9 +2667,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "If the array `String[] atlet = new String[6];` is declared, what is the LAST valid index number for the array?",
     explanation: "An array of size `6` has six memory spaces indexed `0, 1, 2, 3, 4` and `5` (`saiz - 1`, size - 1). Index `6` does not exist and is outside the bounds of the array.",
   },
-  "f4-1.6.1-q05": {
-    prompt: "Complete the Java array attribute in the `for` loop condition below so that the loop repeats according to the actual number of elements in `senaraiMarkah`.",
-    explanation: "In Java, the size of an array is obtained through the attribute `.length` (without the brackets `()`), for example `senaraiMarkah.length` gives `4`.",
+  "f4-1.6.1-q25": {
+    prompt: "Complete the loop condition so that all four marks are displayed. Type one number.",
+    explanation: "Indexes start from 0, so the four marks are at indexes 0 to 3. The condition `i < 4` allows 0, 1, 2 and 3.",
   },
   "f4-1.6.1-q06": {
     prompt: "The array `int[] markah = new int[4];` has just been declared and only `markah[0] = 75;` has been assigned a value. What default value is stored in `markah[2]`?",
@@ -2839,6 +2892,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "A sub-program cannot return `String` data", b: "One sub-program returns only one type of data", c: "A sub-program cannot return data to `main()`", d: "`int` data can only be returned by a `void` sub-program" },
     explanation: "The header of a sub-program has only one return type. Farah can write two sub-programs, such as `getNama()` and `getUmur()`.",
   },
+  "f4-1.6.2-q30": {
+    prompt: "The sub-program `tambah` needs two numbers, but this code cannot be compiled. Tap the line that calls the sub-program wrongly.",
+    explanation: "The number of values sent must be the same as the number of parameters. An example of a correct call is `tambah(5, 3)`.",
+  },
   "f4-1.6.3-q01": {
     prompt: "Sort each of the following Java subprogram features into the category **Procedure (`Procedure`)** or **Function (`Function`)**.",
     buckets: { prosedur: "Procedure", fungsi: "Function" },
@@ -2930,6 +2987,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "What is the value of the expression `Math.max(Math.min(8, 5), Math.sqrt(36))`?",
     explanation: "`Math.min(8, 5)` returns 5 and `Math.sqrt(36)` returns 6.0. `Math.max` then picks the larger number, 6.0.",
   },
+  "f4-1.6.3-q19": {
+    prompt: "Choose ALL the true statements about a **function** that returns a number in Java.",
+    options: { a: "The return value can be stored in a variable", b: "The data type of the return value is written before the function's name", c: "`return` sends a value back to the caller", d: "The keyword `void` must be written before the function's name", e: "A function can be called only once" },
+    explanation: "`void` is used for procedures because they do not return a value. Functions and procedures can be called many times.",
+  },
   "f4-1.6.4-q01": {
     prompt: "Arrange the subprograms inside `main()` in the correct logical order to read a student's name and marks, determine the grade, and finally display the student's complete information.",
     steps: { s6: "} // end of main" },
@@ -3017,14 +3079,18 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "`mata` is a global variable in a game. `main()` calls `mula()`, then `kenaPerangkap()` twice, and finally prints `mata`. What value is printed?",
     explanation: "All the sub-programs read and write the same `mata`. `mula()` makes it 10, then each `kenaPerangkap()` takes away 3, giving 7 and finally 4.",
   },
+  "f4-1.6.4-q20": {
+    prompt: "Trace this program. What number is displayed?",
+    explanation: "The function counts the numbers greater than 8. Only 12 and 9 meet the condition, so the answer is 2.",
+  },
   "f4-1.7-b01": {
     prompt: "Arrange the pseudocode steps of the interface application for choosing and calculating the area of a triangle (Step 2 of Subtopic 1.7.2) in the correct logical order.",
     steps: { s1: "Start", s2: "Display \"Please make your choice\" with a list of 3 objects and read the user's choice", s3: "If the choice is triangle, display the form for calculating the area of a triangle", s4: "Read the input width and height from the user", s5: "Calculate area = 0.5 * width * height and display the area value", s6: "End" },
     explanation: "The algorithm starts by displaying the menu of object choices, opens the form for the chosen object (triangle), reads the input width and height, calculates the area and displays the result before ending.",
   },
-  "f4-1.7-b02": {
-    prompt: "Arrange the lines of code inside the click event of the **Kira** (Calculate) button (`btnKiraActionPerformed`) to read the width and height from `JTextField`, calculate the area of a rectangle, and display the answer in `lblLuas`.",
-    explanation: "The text input from `txtLebar` and `txtTinggi` must be read and converted to `double` first, then multiplied to obtain `luas`, and finally displayed in `lblLuas`.",
+  "f4-1.7-b20": {
+    prompt: "Arrange the code in the click event of the **Kira** button so that the area of a rectangle is calculated and displayed on `lblLuas`.",
+    explanation: "The input is read and turned into numbers with `Float.parseFloat` first. Then the area is calculated, and finally the answer is displayed.",
   },
   "f4-1.7-b03": {
     prompt: "Match each category of error or check in Table 1.23 (Staff Salary Calculation Checklist) with an example of its checklist item.",
@@ -3124,10 +3190,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Self Review by the author while coding is being carried out", s2: "Peer Review after a module is completed", s3: "Review by the project team led by a programming language expert after the two earlier stages" },
     explanation: "Code review is done in stages, starting with the authors themselves while coding, followed by peers as soon as a module is completed, and finally the project team led by a programming language expert.",
   },
-  "f4-1.7.1-q04": {
-    prompt: "Based on the textbook's description of each type of testing, arrange the following four **types of testing** for software from testing the smallest unit to the final confirmation by the system users.",
-    steps: { s1: "Self Test (Unit): makes sure that each unit in the system works", s2: "System Test: tests the system as a whole after the individual units have been tested", s3: "Integration Test: makes sure that the new system can work together with existing systems", s4: "Acceptance Test: carried out by the system users to make sure that user requirements are met" },
-    explanation: "Testing progresses from individual units (Self Test), to the whole system (System Test), to the combination with existing systems (Integration Test), and finally to confirmation by the real users (Acceptance Test). The textbook (page 174) says the Acceptance Test is carried out during the Integration Test, so either of these last two tests can be placed first.",
+  "f4-1.7.1-q25": {
+    prompt: "Match each type of software testing with its purpose.",
+    pairs: { p1: { left: "Unit testing", right: "Make sure each unit in the system works" }, p2: { left: "System testing", right: "Test the system as a whole" }, p3: { left: "Integration testing", right: "Make sure the new system works together with existing systems" }, p4: { left: "Acceptance testing", right: "Users make sure the system meets their needs" } },
+    explanation: "Look at who tests and what is tested: one unit, the whole system, the link with other systems, or the users' needs.",
   },
   "f4-1.7.1-q05": {
     prompt: "Arrange the steps for filling in an **IPO Analysis Chart** when analysing the staff salary calculation problem according to the solution method in Example 65 of the textbook.",
@@ -3234,20 +3300,19 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "The parent window or form where the graphical interface components are arranged" }, p2: { right: "Displays static label text or displays the output of a calculation" }, p3: { right: "A text box for the user to type and enter input data" }, p4: { right: "An action button to trigger commands such as Kira (Calculate), Reset or Keluar (Exit)" } },
     explanation: "Figure 1.75 in the textbook uses `JFrame` as the application form, `JLabel` to label and display output, `JTextField` for user input, and `JButton` for the action choices Kira (Calculate), Reset and Keluar (Exit).",
   },
-  "f4-1.7.2-q02": {
-    prompt: "Match each button in the interface of the application that calculates the area of a circle with the Java code statement that is executed when the button is pressed.",
-    pairs: { p1: { left: "The Keluar (Exit) button" }, p2: { left: "The Reset button (clears kotakTeks1)" }, p3: { left: "Reads the radius value from txtJejari" }, p4: { left: "Displays the area result in lblJawapan" } },
-    explanation: "In a Java Swing GUI, `.getText()` reads the input string (converted to a number with `Float.parseFloat`), `.setText(...)` changes the text displayed or clears it (`\"\"`), and `System.exit(0);` ends the application.",
+  "f4-1.7.2-q18": {
+    prompt: "Arrange the code that runs when the **Kira** button is clicked to calculate the area of a circle.",
+    explanation: "The radius is read from the text box first, then the area is calculated, and finally the answer is displayed on the label.",
   },
   "f4-1.7.2-q03": {
     prompt: "Match each development step of the GUI application **Calculating the Area of Objects** (circle, triangle, rectangle) with the corresponding SDLC phase.",
     pairs: { p1: { left: "Problem Analysis", right: "Determine the choice of object shape, width/height/radius and area in the IPO table" }, p2: { left: "Solution Design", right: "Write pseudocode, draw a flowchart and sketch the positions of the Label, TextField and Button" }, p3: { left: "Solution Implementation", right: "Build the JFrame form in Java NetBeans and type the program code for each choice" }, p4: { left: "Testing and Debugging", right: "Enter sample input in the GUI form, check the accuracy of the area output and fix errors" }, p5: { left: "Documentation", right: "Record the activities of each phase and prepare the complete project presentation material" } },
     explanation: "Step 1 to Step 5 in Subtopic 1.7.2 apply all five phases of the Waterfall Model directly to the building of a Java NetBeans GUI application.",
   },
-  "f4-1.7.2-q04": {
-    prompt: "Match the following Java methods or classes with their roles when processing input and output in a GUI application.",
-    pairs: { p1: { right: "Gets the text typed by the user in a JTextField component as a String" }, p2: { left: "Double.parseDouble(text)", right: "Converts a string of numeric text into a decimal number value of type double" }, p3: { left: "Integer.parseInt(text)", right: "Converts a string of numeric text into a whole number value of type int" }, p4: { right: "Displays output or a message to the user through a pop-up dialog window" } },
-    explanation: "Input from `JTextField.getText()` is always of type `String`, so it needs to be converted using `Integer.parseInt` or `Double.parseDouble`/`Float.parseFloat` before any mathematical calculation is made.",
+  "f4-1.7.2-q19": {
+    prompt: "An application calculates the area of a triangle. Sort each part of the screen by the suitable component.",
+    cards: { c1: "The words \"Tinggi (cm):\"", c2: "The place where the area is displayed", c3: "The box for typing the height", c4: "The box for typing the base", c5: "\"Kira\", clicked to calculate", c6: "\"Reset\", clicked to start again" },
+    explanation: "`jLabel` labels things and displays output, `jTextField` receives input, and `jButton` runs an action when clicked.",
   },
   "f4-1.7.2-q05": {
     prompt: "For the GUI application of the *Al Rahmat* grocery shop (Summative Exercise Question 5), which calculates the total price of goods, match each form element with the correct component or process.",
@@ -3259,10 +3324,9 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The user interacts visually using a pointer, icons, buttons and text boxes", b: "It forces the user to memorise and type all command-line instructions without any visual icons", c: "It removes the need to write program code behind the application's buttons", d: "It can only be run without an operating system and without a mouse or touch screen" },
     explanation: "A GUI makes it easier for users to interact with the system through visual elements such as a pointer, graphic icons, a `JFrame` window, `JButton` and `JTextField`.",
   },
-  "f4-1.7.2-q07": {
-    prompt: "Why does the code `double jejari = txtJejari.getText();` produce a compilation error when reading input from a `JTextField` component?",
-    options: { a: "getText() returns a String, so it needs to be converted with Double.parseDouble() first", b: "The JTextField component can only display images and cannot receive user input", c: "The variable jejari is not allowed to use the double data type in Java NetBeans", d: "The getText() method only exists in the System.exit(0) component" },
-    explanation: "All text taken from a `JTextField` using `.getText()` is of type `String`. To carry out decimal arithmetic operations, it must be converted first, for example `Double.parseDouble(txtJejari.getText())`.",
+  "f4-1.7.2-q20": {
+    prompt: "The user needs to **type** the radius of a circle in a Java NetBeans application. Type the name of the suitable Swing component (it starts with the letter `j`).",
+    explanation: "`jTextField` is a text field for typing input. `jLabel` only displays text and `jButton` is for clicking.",
   },
   "f4-1.7.2-q08": {
     prompt: "Which of the following Java code statements is correct for clearing the contents of the text box `kotakTeks1` when the **Reset** button is clicked?",
@@ -3272,10 +3336,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In building the interface of an application that calculates the area of a circle using Java NetBeans *Swing Controls* (Figure 1.75), which component is used specifically to provide the three action choices **Kira** (Calculate), **Reset** and **Keluar** (Exit)?",
     explanation: "The textbook states clearly: the function of `jButton` is to provide three action choices, namely `Kira`, `Reset` and `Keluar`, `jLabel` is for labelling/displaying output, and `jTextField` is for inputting data.",
   },
-  "f4-1.7.2-q10": {
-    prompt: "A student builds an applet to calculate the area of a triangle with the formula area = ½ × width × height, but writes the code `double luas = (1 / 2) * lebar * tinggi;` so the output always displays `0.0`. Why does this logic error occur?",
-    options: { a: "The integer division 1 / 2 produces 0; it should be written 1.0 / 2 or 0.5", b: "The variables lebar and tinggi cannot be multiplied inside a JButton event", c: "Java NetBeans only allows area calculations using integers without a decimal point", d: "The Kira (Calculate) button needs to be replaced with a JLabel component to carry out the multiplication" },
-    explanation: "When both the numerator `1` and the denominator `2` are written as integers, `1 / 2` is evaluated as `0` before being multiplied by `lebar * tinggi`, making the final result always `0.0` (a logic error). Write `(1.0 / 2) * lebar * tinggi` or `0.5 * lebar * tinggi`.",
+  "f4-1.7.2-q21": {
+    prompt: "This application calculates the area of a triangle (½ × width × height). When the width is 6 and the height is 4, the answer is 24, but it should be 12. Tap the wrong line.",
+    explanation: "That line calculates the area of a rectangle. The area of a triangle is half of it, `lebar * tinggi / 2`. This is a logic error.",
   },
   "f4-1.7.2-q11": {
     prompt: "Alia builds an application in Java NetBeans that changes feet to metres. Match each part of the interface with its component.",
@@ -3336,10 +3399,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "The records below are entered one by one, in order from top to bottom, into the registration table for participants of the Prefects' Leadership Camp. Tap the record that should be **REJECTED** by the DBMS because it breaks the **entity integrity** rule when it is entered.",
     explanation: "The record `Adam bin Ali` is valid because `123/16` did not yet exist when it was entered. The 5th row tries to register `Fatihah bt Roslan` using the `No_Pendaftaran` `123/16`, which has already been used, so the DBMS rejects it. Entity integrity requires the primary key of every record to be unique and not empty.",
   },
-  "f4-2.1-b06": {
-    prompt: "Match each profession in the field of database technology or environment concept with its role.",
-    pairs: { p1: { left: "Database Environment", right: "An organisation where a database is designed, developed and used, such as a public library" }, p2: { left: "Database Designer", right: "Determines the structure of entities, attributes, relationships and cardinality before the database is built" }, p3: { left: "Database Administrator (DBA)", right: "Manages the operation, security, performance and maintenance of the database management system" }, p4: { left: "Application Developer", right: "Builds the interface and information system software that connects to the database" } },
-    explanation: "Database technology in various organisational environments creates specialised careers including Data Administrator (DA), Database Administrator (DBA), Database Designer and Application Developer.",
+  "f4-2.1-b19": {
+    prompt: "Match each database term with its example in a school system.",
+    pairs: { p1: { left: "Entity", right: "`MURID`, the people whose data is stored" }, p2: { left: "Attribute", right: "`namaMurid`, one characteristic of a student" }, p3: { left: "Relationship", right: "A student **registers for** a subject" }, p4: { left: "Cardinality", right: "`1:M`, one teacher teaches many students" } },
+    explanation: "An entity is the thing whose data is stored, an attribute is its characteristic, a relationship links two entities, and cardinality shows how many are involved.",
   },
   "f4-2.1-b07": {
     prompt: "Based on a statement of requirements for a school library database, sort each of the following elements into the correct component category.",
@@ -3418,11 +3481,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Each record in a table must have at least one unique attribute such as Student Number", c2: "Two different tables are linked by sharing the same attribute value, or it is left empty if there is no relationship", c3: "The attribute value entered must be valid according to the type limits and range set for the problem", c4: "The system rejects the registration of a new participant who uses an existing Participant ID", c5: "The KodVendor value in the PRODUK table must match a KodVendor that exists in the VENDOR table", c6: "The Jantina (Gender) attribute only allows the value 'Lelaki' (male) or 'Perempuan' (female)" },
     explanation: "The three main rules of data integrity are entity integrity (uniqueness of records), referential integrity (matching of the linking key between two tables) and domain integrity (validity of the type and range of attribute values).",
   },
-  "f4-2.1.1-q04": {
-    prompt: "In a single table that is not normalised and is redundant, sort each of the following operation problems according to the type of anomaly that occurs.",
-    buckets: { kemasukan: "Insertion Anomaly", kemaskini: "Update Anomaly", hapus: "Deletion Anomaly" },
-    cards: { c1: "A new subject cannot be registered in the table as long as no student has registered for that subject", c2: "A change of form teacher's name requires changes to 35 student rows and some of them are missed", c3: "Deleting the last loan record of a book also deletes the information on the title and author of the book", c4: "A change of a vendor's telephone number has to be edited repeatedly in every row of products supplied", c5: "The details of a new class cannot be stored because the primary key of the table requires a Student ID", c6: "Removing the only student in a club causes the record of the club's advisor teacher's name to be lost as well" },
-    explanation: "Data redundancy triggers three anomalies: insertion anomaly (failure to add new data without other data), update anomaly (repeated updates that are not complete) and deletion anomaly (loss of important data when one record is deleted).",
+  "f4-2.1.1-q18": {
+    prompt: "A student's phone number is stored in three different tables. Choose ALL the bad effects of this repeated data.",
+    options: { a: "More storage space is used", b: "The data becomes more reliable because there are many copies", c: "Updating takes longer", d: "The old number may be left behind in one of the tables", e: "Every student record becomes unique" },
+    explanation: "Repeated data is called data redundancy. It wastes storage space, and every copy must be updated so that the data stays consistent.",
   },
   "f4-2.1.1-q05": {
     prompt: "Classify the following data management features according to the stage of evolution of data processing systems.",
@@ -3574,6 +3636,12 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "Class" }, p2: { left: "`Jenama` (brand) and `Harga` (price)", right: "Attributes" }, p3: { right: "Method" }, p4: { left: "Siti's phone with `Harga` = 899", right: "Class instance" } },
     explanation: "A class describes the object in general, attributes are data about the properties of the object, a method is the behaviour of the object, and a real object with its own values is a class instance.",
   },
+  "f4-2.1.2-q18": {
+    prompt: "Sort each feature by its database model.",
+    buckets: { b1: "Hierarchical model", b2: "Relational model" },
+    cards: { c1: "Its structure is like a tree", c2: "Each child has only one parent", c3: "Data is stored in tables", c4: "Tables are linked through keys" },
+    explanation: "The hierarchical model arranges data from parent to child. The relational model uses rows and columns, so it is easy to build and use.",
+  },
   "f4-2.1.3-q01": {
     prompt: "In school and banking database environments, sort each of the following terms into the category Entity, Attribute or Relationship.",
     buckets: { entiti: "Entity (Common Noun)", atribut: "Attribute (Descriptive Characteristic)", hubungan: "Relationship (Verb)" },
@@ -3665,6 +3733,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The data values of each record", b: "The name of the database software", c: "The attributes of each entity", d: "A second entity with the same name" },
     explanation: "A simple diagram shows only entities and the relationship. A complete diagram also shows the attributes of the entities, for example `nama` (name) and `alamat` (address).",
   },
+  "f4-2.1.3-q18": {
+    prompt: "Match each relationship with its cardinality.",
+    pairs: { p1: { left: "A citizen has one identity card, and each card belongs to one person" }, p2: { left: "A customer makes many orders, and each order belongs to one customer" }, p3: { left: "A student takes many subjects, and each subject is taken by many students" } },
+    explanation: "Check the relationship from both directions to decide \"one\" or \"many\".",
+  },
   "f4-2.2-b01": {
     prompt: "Given the ERD `[JABATAN] (KodJabatan, NamaJabatan) ──1── <mengurus> ──M── [PEKERJA] (IDPekerja, NamaPekerja)`. Which relational schema maintains referential integrity correctly?",
     options: { a: "JABATAN(KodJabatan <KP>, NamaJabatan) and PEKERJA(IDPekerja <KP>, NamaPekerja, KodJabatan <KA>)", b: "JABATAN(KodJabatan <KP>, NamaJabatan, IDPekerja <KA>) and PEKERJA(IDPekerja <KP>, NamaPekerja)", c: "JABATAN(KodJabatan <KA>, NamaJabatan) and PEKERJA(IDPekerja <KA>, NamaPekerja)" },
@@ -3708,10 +3781,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Collect user requirements from the environment to identify entities, attributes, relationships and cardinality", s2: "Sketch an Entity Relationship Diagram (ERD) using rectangle, ellipse and diamond symbols", s3: "Translate the ERD into an initial relational schema by marking the primary key <KP> and foreign key <KA>", s4: "Analyse the functional dependencies and carry out 1NF → 2NF → 3NF normalisation to remove data redundancy" },
     explanation: "Systematic database design moves from analysing the environment's requirements to conceptual modelling (ERD), conversion to a relational schema, and normalisation up to `3NF`.",
   },
-  "f4-2.2-b10": {
-    prompt: "If a designer mistakenly leaves the transitive functional dependency `KodPoskod → Bandar` in the table `PELANGGAN(IDPelanggan <KP>, Nama, KodPoskod, Bandar)`, what problem can still occur?",
-    options: { a: "The `Bandar` value is repeated for the same postcode and there is a risk of update and deletion anomalies", b: "The table goes back to 0NF because it has a single primary key", c: "`IDPelanggan` loses its uniqueness and turns into a multivalued attribute", d: "No redundant data can occur in a 2NF table" },
-    explanation: "In a `2NF` table that still has a transitive dependency (`KodPoskod → Bandar`), the city name is repeated for every customer in the same postcode area, and deleting the last customer of a postcode will also delete the postcode-city information.",
+  "f4-2.2-b19": {
+    prompt: "In the table `PELANGGAN(IDPelanggan <KP>, Nama, KodPoskod, Bandar)`, `Bandar` is determined by `KodPoskod`. What is the problem if the table is left like this?",
+    options: { a: "Each customer can have only one postcode", b: "The table goes back to 0NF", c: "`IDPelanggan` is no longer unique for each customer", d: "The town name repeats for the same postcode and may not be updated in every row" },
+    explanation: "`Bandar` depends on `KodPoskod`, a non-key attribute. This is a transitive dependency. Separate it into the table `POSKOD(KodPoskod <KP>, Bandar)`.",
   },
   "f4-2.2-b11": {
     prompt: "A student can join a maximum of three clubs at school, and each club is joined by many students (`M:N`). When this is converted into a normalised relational schema, which structure is correct?",
@@ -3849,6 +3922,12 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Their records do not overlap and each one is easy to find", b: "Their names change automatically so that they are no longer the same", c: "Their records are joined into one record to save space", d: "The second member's record is refused because the name is already used" },
     explanation: "`NoAhli` gives each record a unique identity. Old records do not overlap with new ones and each member can be found by `NoAhli` even though their names are the same.",
   },
+  "f4-2.2.1-q21": {
+    prompt: "Study these three schemas. Sort each attribute into primary key or foreign key.",
+    buckets: { b1: "Primary key", b2: "Foreign key" },
+    cards: { c1: "`KodKelas` in `KELAS`", c2: "`IDMurid` in `MURID`", c3: "`NoPinjaman` in `PINJAMAN`", c4: "`KodKelas` in `MURID`", c5: "`IDMurid` in `PINJAMAN`" },
+    explanation: "A primary key identifies each record in its own table. A foreign key refers to the primary key of another table.",
+  },
   "f4-2.2.2-q01": {
     prompt: "Match each component of an Entity Relationship Diagram (ERD) in Chen notation with its graphic symbol.",
     pairs: { p1: { left: "Entity", right: "A rectangle with the entity noun written in the middle" }, p2: { left: "Relationship", right: "A diamond with the relationship verb label in the middle" }, p3: { left: "Attribute", right: "An ellipse (oval) connected to the entity using a straight line" }, p4: { left: "Cardinality", right: "A quantity label such as 1:1, 1:M or M:N above the line connecting the entity and the relationship" } },
@@ -3933,6 +4012,12 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Match each ERD term with its meaning.",
     pairs: { p1: { right: "A graphical technique for modelling data" }, p2: { left: "Entity", right: "Something that has data to be stored" }, p3: { left: "Attribute", right: "A feature or property of an entity" }, p4: { left: "Relationship", right: "The link that exists between two entities" }, p5: { left: "Cardinality", right: "The quantity of entities in a relationship" } },
     explanation: "An ERD models the environment through entities, attributes and relationships. Cardinality shows the quantity of entities involved in a relationship.",
+  },
+  "f4-2.2.2-q18": {
+    prompt: "A library records the books that students borrow and return. Sort each word for the ERD of this system.",
+    buckets: { b1: "Entity", b2: "Attribute", b3: "Relationship" },
+    cards: { c1: "MURID (student)", c2: "BUKU (book)", c3: "namaMurid (student's name)", c4: "tajukBuku (book title)", c5: "meminjam (borrows)", c6: "memulangkan (returns)" },
+    explanation: "An entity is a noun whose data is stored, an attribute is a characteristic of an entity, and a relationship is a verb that links entities.",
   },
   "f4-2.2.3-q01": {
     prompt: "Complete the primary key marker in the relational schema text statement below according to the standard format of the KSSM textbook (including the angle brackets):",
@@ -4101,6 +4186,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "`NamaAtlet` and `NamaSukan`", b: "`JumlahJam` only", c: "`NamaAtlet` and `JumlahJam`", d: "`NamaAtlet`, `NamaSukan` and `JumlahJam`" },
     explanation: "`NamaAtlet` depends on `IDAtlet` only and `NamaSukan` depends on `KodSukan` only. `JumlahJam` needs both parts of the key, so its dependency is full.",
   },
+  "f4-2.2.4-q18": {
+    prompt: "The primary key of this table is `IDMurid` and `KodSubjek` together. Each `KodGuru` belongs to one teacher. Match each attribute with its type of dependency.",
+    pairs: { p1: { left: "`Markah` depends on `IDMurid` and `KodSubjek`", right: "Full" }, p2: { left: "`NamaMurid` depends on `IDMurid` only", right: "Partial" }, p3: { left: "`NamaGuru` depends on `KodGuru`", right: "Transitive" } },
+    explanation: "Full needs the whole primary key, partial needs only part of the key, and transitive depends on a non-key attribute.",
+  },
   "f4-2.2.5-q01": {
     prompt: "Arrange the stages of the table normalisation process from the original unnormalised state until it reaches third normal form (`3NF`).",
     steps: { s1: "Identify a table that has non-atomic columns (combined attributes) and a lot of duplicated attribute values", s2: "Make sure that all table columns are atomic and identify the primary key attributes (<KP>) in the relational schema", s3: "Remove partial functional dependencies by separating the attributes concerned into new tables linked through <KA>", s4: "Remove transitive functional dependencies between ordinary attributes so that all tables are free of partial and transitive dependencies" },
@@ -4180,6 +4270,11 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In the schema `BAS(NoBas<KP>, TempatDuduk, KodLaluan, NamaLaluan)` (bus), `NamaLaluan` (route name) depends on `KodLaluan` (route code). Which `3NF` schema is correct?",
     explanation: "The attributes `KodLaluan` and `NamaLaluan` are separated into the schema `LALUAN` (route). `KodLaluan` stays in `BAS` as a foreign key so that the two tables are still linked.",
   },
+  "f4-2.2.5-q18": {
+    prompt: "Match each normalisation stage with its feature.",
+    pairs: { p1: { right: "Some cells contain more than one value" }, p2: { right: "Each cell contains only one value" }, p3: { right: "Partial dependencies have been removed" }, p4: { right: "Transitive dependencies have been removed" } },
+    explanation: "Each stage removes one problem: multiple values in a cell, partial dependencies, then transitive dependencies.",
+  },
   "f4-2.3-b01": {
     prompt: "A library has the tables `PEMINJAM(idPeminjam <KP>, namaPeminjam)` and `PINJAMAN(noPinjaman <KP>, idPeminjam <KA>, tarikhPinjam, tarikhPulang)` with `Enforce Referential Integrity` enabled. What happens if a clerk tries to enter a `PINJAMAN` record with `idPeminjam = \"999999\"`, which does not yet exist in the `PEMINJAM` table?",
     options: { a: "Microsoft Access refuses to save the record because it breaks referential integrity with the parent table PEMINJAM", b: "Microsoft Access automatically creates a new blank borrower record numbered 999999 in the PEMINJAM table", c: "The record is saved as usual because the foreign key has no connection with the data in the parent table", d: "The attribute idPeminjam in the PINJAMAN table automatically changes to AutoNumber" },
@@ -4198,9 +4293,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Examine the `PINJAMAN` table and the `Query Design` grid below. Assume that the computer system's current date `Date()` is `12-Okt-2016`. How many records are displayed when the `query` is run?",
     explanation: "Both conditions are in the same Criteria row (AND logic): idPeminjam = \"125007\" AND tarikhPulang < 12-Okt-2016. Only record 1 and record 2 meet both conditions.",
   },
-  "f4-2.3-b05": {
-    prompt: "A librarian wants to build a single-table `query` to display books that have the subject `\"Komputer\"` AND at the same time are written by an author whose name starts with the letter `\"M\"`. However, the search result also displays a Sains subject book written by Maruyama. Tap the row of the `Query Design` grid settings that contains the logic error.",
-    explanation: "Placing Like \"M*\" in the Or row (the 6th line) creates an OR condition; the condition must be placed in the same Criteria row as \"Komputer\" to form an AND condition.",
+  "f4-2.3-b19": {
+    prompt: "This query should display loans that are **already late**, but it displays loans whose return date has not arrived yet. `Date()` is today's date. Tap the wrong line.",
+    explanation: "A late loan has a return date **before** today, so the criterion is `<Date()`.",
   },
   "f4-2.3-b06": {
     prompt: "The macro `pinjamBaru` below is supposed to open `BorangPinjaman` as a new blank form for entering records, but the user finds that the form displays old records and all fields are locked from any input. Tap the macro setting line that is wrong.",
@@ -4278,10 +4373,10 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { right: "A mode for defining the attribute names, data types, descriptions and primary key of a table" }, p2: { right: "A spreadsheet mode with rows and columns for viewing and entering data records directly into the table" }, p3: { right: "Sets the maximum character length limit or value size for an attribute" }, p4: { left: "The Primary Key icon", right: "Marks the selected attribute as the unique identifier for each record in the table" } },
     explanation: "The table schema structure is built in Design View first before data records are entered in Datasheet View or through a form.",
   },
-  "f4-2.3.1-q03": {
-    prompt: "Based on the School Book Loan System, match each attribute with the most suitable Microsoft Access data type.",
-    pairs: { p1: { left: "telefonPeminjam (example: 012-2222222)" }, p2: { left: "tarikhPulang (example: 10-Oct-2016)" }, p3: { left: "statusPulang (Yes or No)" }, p4: { left: "jumlahDendaLewat (example: RM 2.50)" }, p5: { left: "sinopsisPenuhBuku (a review of more than 1,000 characters)" } },
-    explanation: "A telephone number contains a leading zero and hyphens and is not used in arithmetic, so it is stored as Short Text, whereas long text of more than 255 characters uses Long Text (Memo).",
+  "f4-2.3.1-q21": {
+    prompt: "The `PINJAMAN` table is built in Microsoft Access. Sort each attribute by its suitable data type.",
+    cards: { c1: "telefonPeminjam, for example 012-2222222", c2: "namaPeminjam, for example Aina", c3: "tarikhPinjam, for example 3-Mac-2017", c4: "tarikhPulang, for example 10-Mac-2017" },
+    explanation: "A phone number is stored as text so that the leading zero and the `-` sign stay. Dates use `Date/Time` so that they can be compared.",
   },
   "f4-2.3.1-q04": {
     prompt: "Match each element in the Microsoft Access Relationships window with its role when linking the BUKU, PEMINJAM and PINJAMAN tables.",
@@ -4371,10 +4466,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Select the Pinjaman table in the All Tables navigation pane on the left", s2: "Click the Create tab on the menu bar and click the Form icon to generate an automatic form", s3: "Modify the font, text size, background colour and logo through the Format tab in Layout View", s4: "Right-click the form tab, choose Save and name the form BorangPinjaman" },
     explanation: "The source table is selected first before pressing Create -> Form. After the form is generated, editing on the Format tab and saving it as BorangPinjaman can be done in either order, so both arrangements are accepted.",
   },
-  "f4-2.3.2-q02": {
-    prompt: "Arrange the steps for producing a new form by selecting only certain attributes using the `Form Wizard`.",
-    steps: { s1: "Click the Create tab and choose the Form Wizard icon", s2: "Choose the source table from the Tables/Queries list and move the desired attributes to Selected Fields", s3: "Choose the form layout such as Columnar or Tabular and click Next", s4: "Enter a suitable form title and click Finish to open the form" },
-    explanation: "The Form Wizard guides the developer step by step to choose the table/query, determine the fields to be displayed, choose the layout and name the form.",
+  "f4-2.3.2-q18": {
+    prompt: "Match each Microsoft Access form option with its use.",
+    pairs: { p1: { right: "Shows the form and the table at the same time" }, p2: { right: "Shows several records in one form" }, p3: { right: "Designs your own form from a blank form" }, p4: { right: "Changes the look of a form that has been generated" } },
+    explanation: "Choose the type of form by need: seeing the table with the form, seeing many records, or designing your own form.",
   },
   "f4-2.3.2-q03": {
     prompt: "Arrange the procedure for reopening `BorangPinjaman`, which has been closed, to browse the records of the `Pinjaman` table.",
@@ -4531,6 +4626,11 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The value is not within a logical range", b: "The value is not written in number format", c: "The value is the same as a primary key value of another table", d: "The value was entered through a form, not a table" },
     explanation: "Data validation makes sure input is in a suitable format and within a logical range. The format is right because 160 is a number, but an age of 160 years is not logical.",
   },
+  "f4-2.3.3-q17": {
+    prompt: "Arrange the steps for adding a new record through a Microsoft Access form, as in the textbook.",
+    steps: { s1: "Press the `Last record` button", s2: "Press the `New (blank) record` button", s3: "Enter the data of the new record", s4: "Right-click the form tab and choose `Save`", s5: "Right-click the form tab and choose `Close`" },
+    explanation: "Go to the last record, open a blank form, enter the data, save, then close the form.",
+  },
   "f4-2.3.4-q01": {
     prompt: "In the Microsoft Access `Query Design` grid, what is the name of the row (in English, as in the Access interface) that is used to fill in the main search condition to limit the records displayed?",
     explanation: "The Query Design grid contains the rows Field, Table, Sort, Show, Criteria and Or; the Criteria row is used to enter the main filter condition.",
@@ -4543,9 +4643,9 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "You want to display records from one table, `BUKU`, that include both the subject category `\"Sains\"` and the subject category `\"Matematik\"` in the same `Criteria` row. Type one Access logical operator keyword to complete the following blank:",
     explanation: "A book record has one subject value at a time; to get books of either the Sains or Matematik subject, the logical operator \"Sains\" Or \"Matematik\" (or the Or row) must be used.",
   },
-  "f4-2.3.4-q04": {
-    prompt: "Complete the `Criteria` expression in the `noPanggilanBuku` field using the keyword `Like` and the Access wildcard character (`wildcard`) so that it displays all books whose call number starts with `IPB`:",
-    explanation: "In Microsoft Access, a prefix pattern search uses the Like operator together with the asterisk sign (*), that is Like \"IPB*\", to represent any sequence of characters after IPB.",
+  "f4-2.3.4-q21": {
+    prompt: "This query should display only books with the subject `Sains`, but no books are displayed. Tap the wrong line.",
+    explanation: "`\"Sains\"` is placed under `namaBuku`, so the query looks for a book named \"Sains\". The criterion should be under `subjek`.",
   },
   "f4-2.3.4-q05": {
     prompt: "Examine the `BUKU` table data and the single-table `Query Design` settings with two criteria below. How many book records are displayed when the `Run` icon is clicked?",
@@ -4555,15 +4655,14 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Examine the `query` below, which combines two tables (`PEMINJAM` and `PINJAMAN`) using one criterion. What is the value of `namaPeminjam` displayed in the `query` result?",
     explanation: "Even though the Show box for noPanggilanBuku is not ticked, its criterion \"IPB051375\" still filters the PINJAMAN record belonging to idPeminjam 125096, and so displays the namaPeminjam \"Francis Embong\" from the PEMINJAM table. If the criterion were ignored, both names would be displayed.",
   },
-  "f4-2.3.4-q07": {
-    prompt: "In the `Query Design` grid for one table, `PESERTA`, the condition `\"Perak\"` is placed in the `Criteria` row under the `negeri` field, whereas the condition `\"Lulus\"` is placed in the `Or` row (the row below it) under the `keputusan` field. Which records will be displayed?",
-    options: { a: "All participants from the state of Perak OR any participants who got the result Lulus (pass)", b: "Only participants who come from the state of Perak AND at the same time got the result Lulus (pass)", c: "No records are displayed because two different attributes cannot be tested in one query", d: "All records of participants from states other than Perak who failed the test" },
-    explanation: "Placing two conditions in different rows (one in the Criteria row and another in the Or row) produces an OR logical operation, which means records that meet at least one condition will be displayed.",
+  "f4-2.3.4-q22": {
+    prompt: "In `Query Design`, the criterion `\"Perak\"` is placed under the field `negeri`. Choose ALL the participants displayed.",
+    explanation: "There is only one condition: `negeri` must be `Perak`. Pass or fail is not checked, so Chin is also displayed.",
   },
-  "f4-2.3.4-q08": {
-    prompt: "What is the function of unticking (removing the tick mark from) the `Show` box for an attribute in the `Query Design` grid?",
-    options: { a: "The column is hidden from the query result, but it can still be used in Sort and Criteria", b: "The column is hidden and its Criteria condition is also completely ignored when the query is run", c: "The attribute will be permanently deleted from the original database table", d: "The attribute is automatically changed into a new primary key" },
-    explanation: "The Show option controls whether an attribute column is shown in the query output; users often hide criteria columns whose values are already known so that the result display is neater.",
+  "f4-2.3.4-q23": {
+    prompt: "The tick in the `Show` box for the attribute `telefon` is removed in `Query Design`. What is the effect?",
+    options: { a: "`telefon` is not displayed in the query result", b: "`telefon` is deleted from the original table", c: "Records without a phone number are deleted", d: "The phone numbers are arranged in descending order" },
+    explanation: "`Show` only decides whether an attribute is displayed in the query result. The data in the table does not change.",
   },
   "f4-2.3.4-q09": {
     prompt: "Why does a `query` that combines two tables (`BUKU` and `PINJAMAN`) need a relationship line between the primary key and the foreign key in the upper ERD panel of `Query Design`?",
@@ -4628,10 +4727,10 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "Click the QueryPeminjamLewat object in the All Tables navigation pane on the left", s2: "Choose the Create tab on the menu bar and click the Report icon to generate the report automatically", s3: "Edit the title, column width or presentation format of the report in Layout View or Design View", s4: "Click Save and give a suitable name such as LaporanPinjamanLewat" },
     explanation: "By selecting the query object first and then pressing Create -> Report, Microsoft Access directly builds a report that displays the records filtered by the query. After the report is generated, editing its format and saving it as LaporanPinjamanLewat can be done in either order.",
   },
-  "f4-2.3.5-q02": {
-    prompt: "Arrange the steps for generating a detailed report that is grouped and sorted based on a `query` result using the `Report Wizard`.",
-    steps: { s1: "Click the Create tab and choose the Report Wizard icon", s2: "Choose the source query object from the Tables/Queries list and add the required fields to Selected Fields", s3: "Determine the grouping level (Grouping) and sort order (Sort order) for the report records", s4: "Choose the layout and page orientation (Portrait/Landscape), name the report and click Finish" },
-    explanation: "The Report Wizard makes it easy for developers to choose the source query, group records by category, set the sort order and choose the paper orientation before the report is produced.",
+  "f4-2.3.5-q17": {
+    prompt: "Match each need with the correct Microsoft Access option.",
+    pairs: { p1: { left: "Generate a report from the selected query", right: "The Create tab, then the Report icon" }, p2: { left: "Change the report's presentation by hand" }, p3: { left: "See how the report looks before printing" }, p4: { left: "Print the report on paper" } },
+    explanation: "The query is selected first, the report is generated, its presentation is changed if needed, the preview is checked, and finally the report is printed.",
   },
   "f4-2.3.5-q03": {
     prompt: "Arrange the steps for checking the page layout of a report and printing it to a physical printer.",
@@ -4663,10 +4762,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "A Form is for data input and updating, whereas a Report is for presenting and printing information", b: "A Form can only be built from a Query, whereas a Report can only be built from a single table", c: "A Report is used to enter new records, whereas a Form is only for reading printouts", d: "A Form stores the actual data of the database, whereas a Report stores the data dictionary" },
     explanation: "A form handles record by record input/edit interaction by the user, whereas a report presents search results or data summaries in a print-ready form.",
   },
-  "f4-2.3.5-q09": {
-    prompt: "If three new late loan records are entered into the `PINJAMAN` table today, what needs to be done to make sure that `LaporanPinjamanLewat` displays the latest data?",
-    options: { a: "Reopen LaporanPinjamanLewat because it automatically re-evaluates the latest result from QueryPeminjamLewat", b: "Delete the old report and rebuild a new report from scratch through Create -> Report every day", c: "Type the three new records manually in the Design View of the report", d: "Change the data type of tarikhPulang from Date/Time to Short Text first" },
-    explanation: "The report object is linked directly to its source query; every time the report is opened, the query is run dynamically on the most up-to-date table data.",
+  "f4-2.3.5-q18": {
+    prompt: "Choose ALL the uses of a report generated from a query.",
+    options: { a: "Setting the primary key of a table", b: "Material for a meeting", c: "Adding new records to a table", d: "Helping an organisation make decisions", e: "Helping with publishing" },
+    explanation: "A report presents data in a form that is easy to understand. New records are entered through a form or table, not a report.",
   },
   "f4-2.3.5-q10": {
     prompt: "In which display mode can a database developer manually modify the position of the title, add a logo or readjust the attribute boxes in a report, rather than only viewing the printed sheet?",
@@ -4736,10 +4835,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "In the `OpenForm` macro action, which value of the `Data Mode` argument must be chosen if the developer wants users to only be able to view records in the form without allowing any changes or addition of data?",
     explanation: "The Data Mode argument for OpenForm has three options, namely Read-Only (view only), Edit (can edit existing records) and Add (a blank form for a new record). Datasheet is an option for the View argument, not Data Mode.",
   },
-  "f4-2.3.6-q08": {
-    prompt: "According to Learning Standard 2.3.6, the three main components that need to be included in the interface menu (`Switchboard`) for a simple information system are...",
-    options: { a: "Form, Report and Exit the system", b: "Data dictionary, Data Flow Diagram (DFD) and 0NF Schema", c: "Design View, Relationships and Field Size", d: "AutoNumber, Currency and Validation Rule" },
-    explanation: "A simple information system through a Switchboard provides complete navigation for users to access Forms (input/update), generate Reports and Exit the system safely.",
+  "f4-2.3.6-q21": {
+    prompt: "A main menu (`Switchboard`) is built for the users of a book loan system. Choose ALL the buttons that suit this menu.",
+    options: { a: "Exit the system", b: "Open the loan report", c: "Change the primary key of a table", d: "Open the loan form", e: "Change the data type of an attribute" },
+    explanation: "The main menu helps users open forms, open reports and exit. The table structure is changed only by the database developer, not by ordinary users.",
   },
   "f4-2.3.6-q09": {
     prompt: "A developer wants to create a macro button `Keluar Sistem` (Exit System) on the main menu form to close the database or exit the Microsoft Access application. Which macro action (`Action`) is suitable to choose in the `Macro Builder`?",
@@ -4815,10 +4914,11 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Attribute name", right: "ID Peminjam (Borrower ID)" }, p2: { left: "Data type", right: "Char (6) or Short Text" }, p3: { right: "999999 (six numeric digits)" }, p4: { left: "Description", right: "A unique identification number for each student who borrows books from the library" } },
     explanation: "A data dictionary details each attribute in terms of name, data type, format/size and description so that there is no confusion about data definitions when building tables.",
   },
-  "f4-2.3.7-q04": {
-    prompt: "Match the roles of individuals and the categories of database system documentation with their responsibilities or purposes.",
-    pairs: { p1: { left: "Database designer", right: "Produces the conceptual model, normalised relational schema and initial design documentation" }, p2: { left: "Database developer", right: "Builds, modifies and tests database objects based on the design documents" }, p3: { left: "Database administrator", right: "Refers to the technical documentation to configure, maintain and preserve data integrity" }, p4: { left: "User documentation (user manual)", right: "A step-by-step guide for end users on how to operate the Switchboard menu, forms and reports" } },
-    explanation: "Technical documentation connects database designers, developers and administrators, whereas user documentation guides end users in operating the system.",
+  "f4-2.3.7-q17": {
+    prompt: "Sort each job by the person who does it.",
+    buckets: { b1: "Database designer", b2: "Database developer", b3: "Database administrator" },
+    cards: { c1: "Produces the conceptual model", c2: "Produces the relational schema", c3: "Builds tables, forms and queries from the design", c4: "Maintains the database that is in use" },
+    explanation: "Documentation links all three: the designer plans, the developer builds from the plan, and the administrator maintains.",
   },
   "f4-2.3.7-q05": {
     prompt: "Match each step for automatically generating structure documentation in Microsoft Access with the correct action.",
@@ -5057,6 +5157,12 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "3 times before, 1 time after", b: "1 time before, 3 times after", c: "3 times before, 3 times after", d: "4 times before, 2 times after" },
     explanation: "In `2NF`, the address of Maju Jaya is repeated in three rows. In the table `PEMBEKAL`, each supplier has only one record, so the address is stored once.",
   },
+  "f4-2.4.1-q19": {
+    prompt: "Course data is stored in three normalised tables. Sort each attribute into its table.",
+    buckets: { b1: "PESERTA, participants (key: nokp)", b2: "KURSUS, courses (key: kodKursus)", b3: "UJIAN, tests (key: nokp and kodKursus)" },
+    cards: { c1: "participant's name", c2: "participant's phone number", c3: "course name", c4: "date the participant took the test", c5: "participant's test mark" },
+    explanation: "An attribute is stored with the key that determines it. A mark needs the participant and the course, so it belongs in `UJIAN`.",
+  },
   "f4-2.4.2-q01": {
     prompt: "Arrange the four main phases of database system development for an information system as stated in Figure 2.4.1 of the textbook.",
     steps: { s1: "Plan and analyse (investigate user requirements, objectives and data sources, forms and reports)", s2: "Design (produce the ERD conceptual model and the logical design of normalised relational schemas)", s3: "Build (choose a DBMS, build 3NF tables, build the query/form/report interfaces, enter data and test)", s4: "Maintain (monitor system performance, make tuning adjustments and modify the system when necessary)" },
@@ -5092,10 +5198,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "The primary key mark moves from nokp to kodKursus only", b: "Microsoft Access automatically deletes the attribute nokp from the table", c: "The data type of both attributes immediately changes to AutoNumber", d: "Both attributes successfully become a composite key without any problem" },
     explanation: "Without selecting both rows at the same time using the Ctrl key, pressing the Primary Key icon on a new row will only move the single key to that row.",
   },
-  "f4-2.4.2-q08": {
-    prompt: "In building the `UJIAN` table (Table 2.4.9 of the textbook), what is the function of using the `Lookup Wizard` for the foreign key attribute `kodKursus`?",
-    options: { a: "To display a list of valid kodKursus values from the parent table KURSUS", b: "To automatically generate a printed report for all participants who failed the course", c: "To change the UJIAN table from 3NF back to 0NF", d: "To replace the function of the Switchboard as the application's main menu" },
-    explanation: "The Lookup Wizard makes it easy for users to choose a kodKursus foreign key value that already exists in the KURSUS table through a selection list, which also avoids typing errors.",
+  "f4-2.4.2-q18": {
+    prompt: "The `UJIAN` and `PESERTA` tables are being built in Microsoft Access. Match each need with the correct setting.",
+    pairs: { p1: { left: "Connect `kodKursus` to the attribute `kodKursus` in the `KURSUS` table" }, p2: { left: "Accept only \"Lelaki\" or \"Wanita\"" }, p3: { left: "Make sure every participant has a unique `nokp` value" } },
+    explanation: "The `Lookup Wizard` connects an attribute to another table, a `Validation Rule` limits the values accepted, and a primary key makes sure values do not repeat.",
   },
   "f4-2.4.2-q09": {
     prompt: "Which of the following activities is carried out during the `Menyelenggara` (Maintain) phase in the database system development life cycle (`SDLC`)?",
@@ -5168,10 +5274,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Users find it easy to learn how to use the product", b: "The product gives a good and efficient effect when used", c: "Users gain satisfaction and an enjoyable experience", d: "Users must memorise a complex technical manual every time they open the application", e: "The menu position is changed randomly every day so that users always have to guess" },
     explanation: "The usability goals are achieved when users easily learn to use the product, get a good effect from using it and feel satisfied and happy.",
   },
-  "f4-3.1-b06": {
-    prompt: "Choose FOUR methods stated in the textbook for evaluating an interactive product.",
-    options: { a: "Questionnaire", b: "Interview", c: "Observation", d: "Group member discussion and reflection", e: "Compiling source code into machine language", f: "Normalising a database to 3NF" },
-    explanation: "Various evaluation methods can be used to evaluate interactive products, such as interviews, observation, questionnaires, group member discussion and reflection.",
+  "f4-3.1-b19": {
+    prompt: "Choose FOUR methods for **evaluating** an interactive product.",
+    options: { a: "Building a prototype", b: "Observation", c: "Drawing a storyboard", d: "Questionnaire", e: "Interview", f: "Group discussion and reflection" },
+    explanation: "These four methods collect users' opinions or behaviour. Storyboards and prototypes are made when designing a product, not to evaluate it.",
   },
   "f4-3.1-b07": {
     prompt: "What is the name of the questionnaire scale introduced in 1944 to obtain data that is clear, firm and consistent, such as a 'Yes' or 'No' choice? (Write the name of the scale in the form '... Scale')",
@@ -5246,11 +5352,10 @@ export const english: Record<string, ItemEnglish> = {
     cards: { c1: "Users like to buy applications that are safe, useful, long-lasting and enjoyable", c2: "Workers produce output from a set of input faster by using the system optimally", c3: "Websites create a space for communication between people and other people through computers", c4: "Products that have high usability continue to be the main choice of everyday buyers", c5: "An automatic counter system turns order input into useful receipt output within a few seconds", c6: "Friends from all over the world share information and keep in touch through online chat applications" },
     explanation: "High usability attracts market demand, converting input to output quickly and optimally increases productivity, whereas relationships between people through computers are social computing.",
   },
-  "f4-3.1.1-q03": {
-    prompt: "Compare the features of computer use and user interaction according to the era of computer technology development.",
-    buckets: { awal: "Early Era of Computer Development", kini: "Present Era" },
-    cards: { c1: "Only trained experts who had attended intensive training were able to operate computers", c2: "Computers were large, expensive and limited to the fields of industry and research", c3: "The majority of users from various levels of society use computers without intensive training", c4: "Devices are small, easily available and widely used in various fields", c5: "Interfaces use everyday life metaphors that are clear, intuitive and natural", c6: "Operating instructions were hard for the public to understand because there was no user-friendly graphical display" },
-    explanation: "In the early era, computers were large, expensive and only operated by trained experts; now computers are small and have intuitive interfaces that are easy to use without intensive training.",
+  "f4-3.1.1-q18": {
+    prompt: "Choose ALL the statements that describe computer use in the **early days**.",
+    options: { a: "Computers were used in industry and research", b: "Icons and pictures helped the public use computers", c: "Computers were big and expensive", d: "Only trained experts could operate a computer", e: "All kinds of people used computers without training" },
+    explanation: "In the early days, computers were big, expensive and only for experts. Today, user-friendly interfaces let almost everyone use them.",
   },
   "f4-3.1.1-q04": {
     prompt: "Separate the following statements into valid reasons for the need for human-computer interaction and statements that contradict the concept of HCI.",
@@ -5336,10 +5441,11 @@ export const english: Record<string, ItemEnglish> = {
     pairs: { p1: { left: "Windows users feel awkward when the Close button on a MacBook is in the top left corner", right: "Consistency" }, p2: { left: "Users take time to find the new interaction buttons after the Facebook interface is updated", right: "Perceivability" }, p3: { left: "Users immediately remember how to operate the WhatsApp application after trying it only once", right: "Learnability" }, p4: { left: "Users can guess that a list of emoji will be displayed when they press the emotion icon in the chat area", right: "Predictability" }, p5: { left: "A 'loading' message display appears to show that the program is carrying out the user's instruction", right: "Feedback" } },
     explanation: "The textbook examples relate the position of the Close button to consistency, recognising new buttons to perceivability, how easy WhatsApp is to remember to learnability, the emotion icon to predictability, and the 'loading' status to feedback.",
   },
-  "f4-3.1.2-q03": {
-    prompt: "Match each element of a Likert Scale (1932) questionnaire with its meaning or role.",
-    pairs: { p1: { left: "Scale 5", right: "Strongly Agree, which is the highest level of agreement" }, p2: { left: "Scale 4", right: "Agree" }, p3: { left: "Purpose of the Likert Scale", right: "Measures the user's level of agreement in graded steps" }, p4: { left: "Mean score for one item", right: "The total score of all respondents divided by the number of respondents" }, p5: { left: "Positive and negative items", right: "Give a balanced picture of product acceptance" } },
-    explanation: "The Likert Scale measures the level of agreement in graded steps: scale 5 is Strongly Agree and scale 4 is Agree. The mean score of an item is the total score divided by the number of respondents, and a combination of positive and negative items gives a balanced picture. The textbook (page 322) uses 3 = Disagree, 2 = Strongly Disagree and 1 = Not Sure. Other forms may use a different arrangement, so the meaning of each number must be stated clearly.",
+  "f4-3.1.2-q18": {
+    prompt: "Sort each feature into the correct questionnaire scale.",
+    buckets: { b1: "Likert Scale", b2: "Guttman Scale" },
+    cards: { c1: "Answers are chosen from 5 (Strongly Agree) to 1", c2: "Measures how much users agree", c3: "The only answers are \"Yes\" or \"No\"", c4: "Gives a firm answer" },
+    explanation: "The Likert Scale has several levels of agreement. The Guttman Scale has only two choices, so its answers are firm.",
   },
   "f4-3.1.2-q04": {
     prompt: "Match the items in the usability questionnaire form for a social network application (Table 3.1) with the basic principle being evaluated.",
@@ -5609,6 +5715,11 @@ export const english: Record<string, ItemEnglish> = {
     steps: { s1: "The user types a value in feet", s2: "The user clicks the \"Tukar\" (Convert) button", s3: "The program works out the value in metres", s4: "The answer is shown in the output box", s5: "The user clicks the \"Reset\" button" },
     explanation: "The main functions of the program are taking input, calculating and showing the answer. Reset is an extra function that clears the existing input.",
   },
+  "f4-3.2.1-q23": {
+    prompt: "Match each interaction design activity with its example.",
+    pairs: { p1: { left: "Identifying needs", right: "Ask users what they need" }, p2: { left: "Developing alternative designs", right: "Sketch three different screen ideas" }, p3: { left: "Building a prototype", right: "Produce an early version that can be tried" }, p4: { left: "Evaluating", right: "Collect feedback after users have tried it" } },
+    explanation: "Needs are identified first, several ideas are sketched, a prototype is built, then users evaluate it.",
+  },
   "f4-3.2.2-q01": {
     prompt: "Arrange the five main steps for producing the display prototype of the 'Two Number Calculation Program' using the Java NetBeans software. All the labels are placed first, followed by the text boxes and finally the buttons.",
     steps: { s1: "Select jForm, draw a Swing Containers Panel, set the Title 'Two Number Calculation Program' in the centre and colour the background grey", s2: "Drag and drop the jLabel components and change the text to Number 1, Operation, Number 2, Answer and the symbol '='", s3: "Drag and drop the jTextField components, clear the original text and disable the editable property on jTextField3 (the answer box)", s4: "Adjust the size of all the text fields as set out in the storyboard sketch", s5: "Drag and drop the jButton components, change the labels to the operation symbols and Reset/Exit, and colour the button backgrounds blue" },
@@ -5644,10 +5755,10 @@ export const english: Record<string, ItemEnglish> = {
     options: { a: "Static information: the label text 'Number 1'; Dynamic information: the calculated result value in the 'Answer' box", b: "Static information: the calculated result value that keeps changing; Dynamic information: the fixed title of the program", c: "Both the title label and the calculated result value are static information because they are on the same screen", d: "Dynamic information refers to the text on a questionnaire sheet printed before the test begins" },
     explanation: "Static information does not change during the interaction session (such as the label text 'Number 1'), while dynamic information changes according to user interaction and needs to be displayed again (such as the answer).",
   },
-  "f4-3.2.2-q08": {
-    prompt: "Why did respondents suggest that the 'Reset' and 'Exit' control buttons be separated from the operation control buttons '+', '–', '×' and '÷'?",
-    options: { a: "To avoid the Reset/Exit buttons being pressed by accident when choosing an operator", b: "Because the Java NetBeans software prevents six jButton components from being arranged in one row", c: "So that the 'Reset' and 'Exit' buttons are hidden from Year 3 pupils who are not yet skilled at using them", d: "To force the user to close the program every time one addition operation is finished" },
-    explanation: "Separating the system action buttons (Reset/Exit) from the group of mathematical operation buttons improves visual clarity and reduces user mistakes.",
+  "f4-3.2.2-q19": {
+    prompt: "Users comment on a prototype. Match each comment with the suitable improvement.",
+    pairs: { p1: { left: "\"I pressed Reset when I wanted to press +\"", right: "Move Reset away from the operation buttons" }, p2: { left: "\"I have to move closer to read\"", right: "Make the text bigger" }, p3: { left: "\"I do not know what to type in this box\"", right: "Add a label to the text field" }, p4: { left: "\"The background and the text are almost the same colour\"", right: "Change the colours so the text is clearer" } },
+    explanation: "A prototype is improved using feedback. Each improvement should solve the problem the user mentioned.",
   },
   "f4-3.2.2-q09": {
     prompt: "Why are screen designers advised not to use colour excessively and not to link important meaning to colour alone (such as red meaning hot)?",
@@ -5718,9 +5829,10 @@ export const english: Record<string, ItemEnglish> = {
     prompt: "Based on the pie chart in the quantitative evaluation report for the 'Two Number Calculation Program' (Figure 3.16), the overall average of positive feedback ('Yes') is 95.1%. What is the average percentage of 'No' feedback? (Write the decimal number only, without the % symbol)",
     explanation: "The total percentage is 100%. So the percentage of 'No' = 100% − 95.1% = 4.9%.",
   },
-  "f4-3.2.3-q06": {
-    prompt: "One Likert Scale questionnaire item was rated by 10 users with the following distribution: 5 people chose a score of 5, 3 people chose a score of 4, and 2 people chose a score of 3. Calculate the mean (average) score for this item.",
-    explanation: "Total score = (5 × 5) + (3 × 4) + (2 × 3) = 25 + 12 + 6 = 43. Mean score = 43 / 10 = 4.3.",
+  "f4-3.2.3-q22": {
+    prompt: "20 users answered a questionnaire. Match the number of \"Yes\" answers with its percentage.",
+    pairs: { p1: { left: "18 people" }, p2: { left: "15 people" }, p3: { left: "12 people" }, p4: { left: "9 people" } },
+    explanation: "Percentage = number of \"Yes\" ÷ total users × 100%. For example 15 ÷ 20 × 100% = 75%.",
   },
   "f4-3.2.3-q07": {
     prompt: "Besides quantitative evaluation, the textbook mentions another type of graphical interface evaluation based on rules that come from 'trial and error', such as Jakob Nielsen's ten rules, namely ________ evaluation.",

@@ -204,82 +204,31 @@ export const checkpoints: Checkpoint[] = [
           "Reka bentuk berkesan mengutamakan kontras yang jelas, keseragaman fon serta keseimbangan visual mengikut sasaran pengguna, dan mengelakkan teks senada latar belakang atau warna serabut.",
       },
       {
-        id: "f5-3.3.1-q04",
-        kind: "sort",
-        skill: "understand",
-        prompt:
-          "Asingkan teknik reka bentuk berikut kepada prinsip **Perbezaan Elemen** atau **Keseimbangan Visual & Sasaran Pengguna**.",
-        buckets: [
-          { id: "diff", label: "Perbezaan Elemen" },
-          { id: "bal", label: "Keseimbangan Visual & Sasaran Pengguna" },
+        id: "f5-3.3.1-q17",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap prinsip reka bentuk laman web dengan contohnya.",
+        pairs: [
+          { id: "p1", left: "Penekanan maklumat", right: "Tawaran hebat diberi *drop shadow* supaya menonjol" },
+          { id: "p2", left: "Typography", right: "Fon yang sama digunakan pada setiap halaman" },
+          { id: "p3", left: "Navigasi", right: "Breadcrumbs menunjukkan halaman yang sedang dibuka" },
+          { id: "p4", left: "Keseimbangan visual", right: "Laman kanak-kanak menggunakan lebih banyak gambar daripada teks" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Menggunakan teks terbalik (warna cerah di atas kotak gelap) bagi butang tindakan utama",
-            bucket: "diff",
-            misconception: "mc-f5-3c-emphasis-contrast",
-          },
-          {
-            id: "c2",
-            text: "Membezakan warna dan bentuk label butang Daftar daripada butang Log Masuk seperti Twitter",
-            bucket: "diff",
-            misconception: "mc-f5-3c-emphasis-contrast",
-          },
-          {
-            id: "c3",
-            text: "Mengagihkan berat elemen teks, grafik dan ruang kosong secara seimbang di kiri serta kanan skrin",
-            bucket: "bal",
-            misconception: "mc-f5-3c-emphasis-contrast",
-          },
-          {
-            id: "c4",
-            text: "Menyesuaikan ketumpatan maklumat mengikut umur, tahap literasi dan tujuan pelawat",
-            bucket: "bal",
-            misconception: "mc-f5-3c-emphasis-contrast",
-          },
-        ],
-        explanation:
-          "Perbezaan elemen menggunakan kontras bentuk, label berbeza dan teks terbalik untuk menonjolkan butang tindakan, manakala keseimbangan visual mengagihkan elemen secara harmoni mengikut profil pengguna.",
+        explanation: "Penekanan menarik perhatian, typography mengatur teks, navigasi menunjukkan lokasi dan arah, dan keseimbangan visual menggabungkan elemen mengikut pengguna sasaran.",
       },
       {
-        id: "f5-3.3.1-q05",
-        kind: "sort",
+        id: "f5-3.3.1-q18",
+        kind: "multi",
         skill: "apply",
-        prompt:
-          "Kategorikan corak susun atur kandungan tipografi berikut kepada **Corak Z-Shaped** atau **Corak F-Shaped** dalam pembacaan berasaskan skrin.",
-        buckets: [
-          { id: "z", label: "Corak Z-Shaped" },
-          { id: "f", label: "Corak F-Shaped" },
+        prompt: "Pilih DUA amalan **typography** yang baik untuk laman web.",
+        options: [
+          { id: "a", text: "Menggunakan fon yang berlainan pada setiap halaman" },
+          { id: "b", text: "Menggunakan saiz teks yang sama bagi tajuk dan kandungan" },
+          { id: "c", text: "Menggunakan fon yang seragam pada semua halaman" },
+          { id: "d", text: "Menggunakan saiz teks yang berbeza bagi tajuk dan kandungan" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Sesuai untuk halaman pendaratan ringkas yang mempunyai sedikit teks dan satu butang seruan tindakan di penjuru kanan bawah",
-            bucket: "z",
-            misconception: "mc-f5-3c-typography-pattern",
-          },
-          {
-            id: "c2",
-            text: "Mata bergerak melintang di bar atas, menyerong ke kiri bawah, kemudian melintang semula ke kanan bawah",
-            bucket: "z",
-            misconception: "mc-f5-3c-typography-pattern",
-          },
-          {
-            id: "c3",
-            text: "Sesuai untuk halaman artikel berita atau blog yang padat dengan perenggan teks dan subjudul",
-            bucket: "f",
-            misconception: "mc-f5-3c-typography-pattern",
-          },
-          {
-            id: "c4",
-            text: "Mata mengimbas baris tajuk di bahagian atas diikuti imbasan menegak di sepanjang sisi kiri halaman",
-            bucket: "f",
-            misconception: "mc-f5-3c-typography-pattern",
-          },
-        ],
-        explanation:
-          "Corak Z-shaped sesuai bagi halaman visual ringkas (kiri atas -> kanan atas -> kiri bawah -> kanan bawah), manakala corak F-shaped lazim pada halaman padat teks di mana pengguna mengimbas tajuk dan lajur kiri.",
+        answer: ["c", "d"],
+        explanation: "Fon yang seragam menjadikan laman kemas. Saiz yang berbeza membantu pembaca membezakan tajuk dengan huraian.",
       },
       {
         id: "f5-3.3.1-q06",
@@ -546,20 +495,17 @@ export const checkpoints: Checkpoint[] = [
     draw: 8,
     items: [
       {
-        id: "f5-3.3.2-q01",
-        kind: "order",
-        skill: "recall",
-        prompt:
-          "Berdasarkan Rajah 3.3.13 (hlm. 283), susun **empat proses utama** mereka bentuk kerangka aplikasi laman web mengikut urutan yang betul.",
-        steps: [
-          { id: "s1", text: "Penstrukturan kandungan / maklumat" },
-          { id: "s2", text: "Penstrukturan halaman" },
-          { id: "s3", text: "Reka bentuk antara muka (wireframe / rangka wayar)" },
-          { id: "s4", text: "Reka bentuk navigasi" },
+        id: "f5-3.3.2-q24",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap proses mereka bentuk laman web dengan kerjanya.",
+        pairs: [
+          { id: "p1", left: "Penstrukturan kandungan atau maklumat", right: "Mengumpulkan dan mengelaskan maklumat" },
+          { id: "p2", left: "Penstrukturan halaman", right: "Menunjukkan kaitan antara halaman dalam gambar rajah tapak" },
+          { id: "p3", left: "Reka bentuk antara muka", right: "Melakar wireframe" },
+          { id: "p4", left: "Reka bentuk navigasi", right: "Menyediakan menu, label dan pautan" },
         ],
-        misconception: "mc-f5-3c-framework-order",
-        explanation:
-          "Reka bentuk kerangka aplikasi bermula dengan penstrukturan kandungan/maklumat, diikuti penstrukturan halaman (site diagram), reka bentuk antara muka (wireframe), dan akhirnya reka bentuk navigasi.",
+        explanation: "Keempat-empat proses ini membentuk kerangka laman web: maklumatnya, halamannya, rupanya dan cara pengguna bergerak di dalamnya.",
       },
       {
         id: "f5-3.3.2-q02",
@@ -602,20 +548,18 @@ export const checkpoints: Checkpoint[] = [
           "Navigasi *breadcrumbs* memaparkan laluan hierarki lokasi semasa pengguna bermula daripada Laman Utama di sebelah kiri hingga halaman semasa paling khusus di sebelah kanan.",
       },
       {
-        id: "f5-3.3.2-q04",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Dalam lakaran **wireframe** (skema halaman) sebuah portal e-dagang, susun blok susun atur menegak halaman daripada bahagian paling atas ke bahagian paling bawah.",
-        steps: [
-          { id: "s1", text: "Pengepala (Header): logo laman web dan kotak carian utama" },
-          { id: "s2", text: "Bar Navigasi Utama: pautan kategori produk dan ikon troli belian" },
-          { id: "s3", text: "Ruang Kandungan Utama: grid gambar produk, harga dan butang beli" },
-          { id: "s4", text: "Pengaki (Footer): maklumat hak cipta, hubungi kami dan peta tapak (sitemap)" },
+        id: "f5-3.3.2-q25",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA kegunaan **wireframe** semasa mereka bentuk laman web.",
+        options: [
+          { id: "a", text: "Menyimpan data pengguna laman web" },
+          { id: "b", text: "Menjadi panduan visual bagi rangka laman web" },
+          { id: "c", text: "Melaksanakan kod PHP di pelayan" },
+          { id: "d", text: "Menyusun elemen yang akan dimasukkan dalam halaman" },
         ],
-        misconception: "mc-f5-3c-framework-order",
-        explanation:
-          "Lakaran *wireframe* merancang kedudukan blok antara muka secara menegak bermula dengan pengepala (header) dan bar navigasi di atas, kandungan utama di tengah, serta pengaki (footer) di bawah.",
+        answer: ["b", "d"],
+        explanation: "Wireframe ialah lakaran halaman. Ia menunjukkan kedudukan elemen sebelum laman web dibina, tetapi tidak menyimpan data atau melaksanakan kod.",
       },
       {
         id: "f5-3.3.2-q05",
@@ -1045,20 +989,14 @@ export const checkpoints: Checkpoint[] = [
           "Elemen `<iframe src=\"pertama.html\"></iframe>` (*inline frame*) membenamkan dan memaparkan dokumen HTML lain di dalam ruang bingkai halaman web semasa.",
       },
       {
-        id: "f5-3.3.3-q06",
+        id: "f5-3.3.3-q20",
         kind: "input",
         skill: "recall",
-        prompt:
-          "Lengkapkan nama elemen semantik HTML5 (hlm. 293) yang berfungsi sebagai bekas pengenalan bagi memuatkan logo, tajuk laman atau pautan navigasi di bahagian atas dokumen.",
-        code: "<______>\n  <h1>Kelab Sains Komputer</h1>\n</header>",
-        accept: ["header", "HEADER"],
-        placeholder: "Nama tag pengenalan...",
-        traps: [
-          { answer: "head", misconception: "mc-f5-3c-html-tags-empty" },
-          { answer: "title", misconception: "mc-f5-3c-html-tags-empty" },
-        ],
-        explanation:
-          "Elemen `<header>...</header>` berada di dalam `<body>` untuk menempatkan kandungan pengenalan halaman seperti logo, nama pengarang dan pautan navigasi (berbeza daripada `<head>` yang menyimpan metadata dokumen).",
+        prompt: "Elemen ini memuatkan logo atau tajuk di bahagian **atas** halaman. Lengkapkan nama elemen pada tag pembukanya.",
+        code: "<____>\n  <h1>Kelab Sains Komputer</h1>\n</header>",
+        inputMode: "text",
+        accept: ["header"],
+        explanation: "Nama elemen dalam tag pembuka mesti sama dengan tag penutup, jadi `</header>` berpasangan dengan `<header>`.",
       },
       {
         id: "f5-3.3.3-q07",
@@ -1312,35 +1250,17 @@ export const checkpoints: Checkpoint[] = [
           "CSS boleh ditulis secara External (`<link ... href=\"style1.css\">`), Internal (`<style>...</style>`) atau Inline (`<h1 style=\"color: blue;\">`, yang mengatasi dua kaedah lain jika bertembung).",
       },
       {
-        id: "f5-3.3.4-q02",
+        id: "f5-3.3.4-q20",
         kind: "match",
         skill: "understand",
-        prompt:
-          "Padankan nilai sifat CSS `position` dengan kelakuan kedudukan elemen pada halaman web.",
+        prompt: "Padankan setiap nilai `position` dalam CSS dengan kesannya.",
         pairs: [
-          {
-            id: "p1",
-            left: "position: static;",
-            right: "Kedudukan lalai mengikut turutan aliran dokumen dan tidak dipengaruhi oleh sifat top/left",
-          },
-          {
-            id: "p2",
-            left: "position: fixed;",
-            right: "Kekal pada kedudukan tetap dalam browser viewport walaupun halaman ditatal (scroll)",
-          },
-          {
-            id: "p3",
-            left: "position: relative;",
-            right: "Berganjak daripada posisi asal/normal elemen tanpa menjejaskan ruang kotak elemen lain",
-          },
-          {
-            id: "p4",
-            left: "position: absolute;",
-            right: "Kedudukan diukur terus relatif kepada titik asal (0,0) bekas induk atau dokumen",
-          },
+          { id: "p1", left: "`position: static;`", right: "Kedudukan biasa mengikut susunan halaman" },
+          { id: "p2", left: "`position: fixed;`", right: "Kekal di tempat yang sama walaupun halaman ditatal" },
+          { id: "p3", left: "`position: relative;`", right: "Berganjak dari kedudukan asalnya" },
+          { id: "p4", left: "`position: absolute;`", right: "Diukur dari titik mula halaman" },
         ],
-        explanation:
-          "Empat mod kedudukan CSS dalam buku teks ialah `static` (lalai), `fixed` (kekal pada viewport semasa scroll), `relative` (anjakan dari kedudukan asal) dan `absolute` (diukur dari titik asal `(0,0)`).",
+        explanation: "`static` ialah kedudukan biasa. `relative` diukur dari kedudukan asal elemen, `absolute` dari titik mula halaman, dan `fixed` tidak bergerak semasa halaman ditatal.",
       },
       {
         id: "f5-3.3.4-q03",
@@ -1405,30 +1325,24 @@ export const checkpoints: Checkpoint[] = [
           "Latar belakang digayakan dengan `background-color` atau `background-image: url(...)`, manakala sempadan digayakan dengan `border-style` (`solid`/`dashed`), `border-width` dan `border-color`.",
       },
       {
-        id: "f5-3.3.4-q05",
-        kind: "match",
-        skill: "apply",
-        prompt:
-          "Padankan elemen HTML dan sifat CSS jadual (*Tables*, hlm. 313–324) dengan peranannya.",
-        pairs: [
-          {
-            id: "p1",
-            left: "<tr>, <th> dan <td>",
-            right: "Membina baris jadual, sel pengepala jadual dan sel data jadual",
-          },
-          {
-            id: "p2",
-            left: "border-collapse: collapse;",
-            right: "Menggabungkan garisan sempadan berkembar sel jadual menjadi satu garisan tunggal",
-          },
-          {
-            id: "p3",
-            left: "padding: 20px;",
-            right: "Memberi ruang jarak dalaman antara kandungan teks sel dengan garisan sempadannya",
-          },
+        id: "f5-3.3.4-q21",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap sifat CSS mengikut perkara yang diubahnya.",
+        buckets: [
+          { id: "b1", label: "Teks" },
+          { id: "b2", label: "Latar belakang" },
+          { id: "b3", label: "Garisan sempadan" },
         ],
-        explanation:
-          "Jadual HTML dibina menggunakan `<tr>`, `<th>` dan `<td>`, manakala CSS `border-collapse: collapse;` mencantumkan garisan sempadan sel dan `padding` menambah ruang dalaman sel. Nota: buku teks (hlm. 323) menyebut `padding` sebagai jarak di antara medan, tetapi ruang itu sebenarnya berada di dalam setiap sel.",
+        cards: [
+          { id: "c1", text: "`font-size`", bucket: "b1" },
+          { id: "c2", text: "`text-align`", bucket: "b1" },
+          { id: "c3", text: "`background-color`", bucket: "b2" },
+          { id: "c4", text: "`background-image`", bucket: "b2" },
+          { id: "c5", text: "`border-style`", bucket: "b3" },
+          { id: "c6", text: "`border-width`", bucket: "b3" },
+        ],
+        explanation: "Nama sifat memberi petunjuk: `font` dan `text` untuk teks, `background` untuk latar belakang, dan `border` untuk garisan sempadan.",
       },
       {
         id: "f5-3.3.4-q06",
@@ -1538,32 +1452,20 @@ export const checkpoints: Checkpoint[] = [
           "Dengan *External Style Sheet*, satu fail `.css` dikongsi oleh banyak halaman HTML, maka perubahan reka bentuk dan warna bagi kesemua 30 halaman dibuat sekali sahaja dalam fail itu, dan gaya seluruh laman web kekal seragam serta mudah diselenggara.",
       },
       {
-        id: "f5-3.3.4-q10",
-        kind: "mcq",
+        id: "f5-3.3.4-q22",
+        kind: "multi",
         skill: "apply",
-        prompt:
-          "Mengapakah garisan sempadan elemen tidak kelihatan jika seseorang hanya menulis `border-width: 5px; border-color: red;` tanpa menetapkan `border-style`?",
+        prompt: "Sebuah perenggan perlu mempunyai garisan sempadan **merah**, **tebal 5 piksel** dan **tidak terputus-putus**. Pilih TIGA tetapan CSS yang diperlukan.",
         options: [
-          {
-            id: "a",
-            text: "Nilai lalai `border-style` ialah `none`, jadi jenis garisan seperti `solid` mesti dinyatakan.",
-          },
-          {
-            id: "b",
-            text: "Kerana `border-color` hanya menerima kod heksadesimal seperti `#FF0000`, bukan nama warna `red`.",
-          },
-          {
-            id: "c",
-            text: "Kerana `border-width` mesti ditulis dalam unit `%`, bukan `px`, sebelum dipaparkan.",
-          },
-          {
-            id: "d",
-            text: "Kerana sifat sempadan hanya dipaparkan pada elemen `<table>`, bukan pada elemen lain.",
-          },
+          { id: "a", text: "`border-style: solid;`" },
+          { id: "b", text: "`border-color: red;`" },
+          { id: "c", text: "`font-size: 5px;`" },
+          { id: "d", text: "`background-color: red;`" },
+          { id: "e", text: "`border-style: dashed;`" },
+          { id: "f", text: "`border-width: 5px;`" },
         ],
-        answer: "a",
-        explanation:
-          "Sifat `border-style` (seperti `solid` atau `dashed`) mesti dinyatakan kerana nilai lalainya dalam CSS ialah `none`; tanpanya, `border-width` dan `border-color` tidak dilukis. Contoh buku teks (hlm. 324) menulis ketiga-tiga sifat itu bersama-sama. Tertib penulisan sifat-sifat ini di dalam peraturan CSS tidak penting.",
+        answer: ["a", "b", "f"],
+        explanation: "`border-color` menetapkan warna, `border-width` menetapkan ketebalan, dan `solid` menghasilkan garisan penuh. `dashed` menghasilkan garisan putus-putus.",
       },
       {
         id: "f5-3.3.4-q11",
@@ -1832,20 +1734,16 @@ export const checkpoints: Checkpoint[] = [
           "Butang `radio` digunakan bagi pilihan tunggal eksklusif (contohnya Jantina atau Mod Pengajian), manakala `checkbox` digunakan apabila pengguna boleh menanda beberapa subjek atau hobi serentak.",
       },
       {
-        id: "f5-3.3.5-q08",
-        kind: "mcq",
-        skill: "trace",
-        prompt:
-          "Apakah nilai yang dipulangkan oleh `window.prompt(\"Masukkan umur:\", \"\")` jika pengguna terus menekan butang **Cancel** tanpa memasukkan data?",
-        options: [
-          { id: "a", text: "`null`" },
-          { id: "b", text: "`true`", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "c", text: "`0`", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "d", text: "`\"OK\"`", misconception: "mc-f5-3c-popup-boxes" },
+        id: "f5-3.3.5-q20",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap keperluan dengan kotak popup JavaScript yang sesuai.",
+        pairs: [
+          { id: "p1", left: "Memberitahu \"Borang telah dihantar\"", right: "`window.alert()`" },
+          { id: "p2", left: "Bertanya \"Padam rekod ini?\" dengan butang OK dan Cancel", right: "`window.confirm()`" },
+          { id: "p3", left: "Meminta pengguna menaip nama", right: "`window.prompt()`" },
         ],
-        answer: "a",
-        explanation:
-          "Apabila pengguna membatalkan kotak `window.prompt()` dengan menekan **Cancel**, fungsi tersebut memulangkan nilai `null`, maka kod lazimnya menyemak `if (nama != null && nama != \"\")` sebelum memaparkan output.",
+        explanation: "`alert` hanya memberitahu, `confirm` meminta pengesahan, dan `prompt` menyediakan ruang untuk menaip.",
       },
       {
         id: "f5-3.3.5-q09",
@@ -2153,32 +2051,16 @@ export const checkpoints: Checkpoint[] = [
           "Gelung `while ($row = mysqli_fetch_array($hasil))` membaca setiap rekod jadual `MURID` dan menjana pautan dinamik `Kemaskini.php?nomurid=...` bagi baris tersebut.",
       },
       {
-        id: "f5-3.3.6-q06",
-        kind: "mcq",
-        skill: "apply",
-        prompt:
-          "Mengapakah buku teks menggunakan fungsi `htmlspecialchars($row['NAMA'], ENT_QUOTES)` apabila memaparkan nilai asal di dalam atribut `value=\"...\"` pada borang kemas kini?",
-        options: [
-          {
-            id: "a",
-            text: "Supaya tanda petikan dalam nama murid tidak menamatkan nilai atribut `value` lebih awal.",
-          },
-          {
-            id: "b",
-            text: "Untuk menukar semua huruf nama murid kepada huruf besar sebelum dipaparkan dalam kotak teks.",
-          },
-          {
-            id: "c",
-            text: "Untuk menyulitkan nama murid supaya tidak dapat dibaca oleh pengguna lain.",
-          },
-          {
-            id: "d",
-            text: "Kerana PHP tidak membenarkan `echo` digunakan di dalam atribut HTML tanpa fungsi ini.",
-          },
+        id: "f5-3.3.6-q18",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap fail PHP dengan tugasnya dalam sistem rekod murid.",
+        pairs: [
+          { id: "p1", left: "`Senarai.php`", right: "Memaparkan semua rekod dengan pautan Kemaskini" },
+          { id: "p2", left: "`Kemaskini.php`", right: "Memaparkan borang yang mengandungi data asal" },
+          { id: "p3", left: "`ProsesKemaskini.php`", right: "Menyimpan data baharu ke dalam pangkalan data" },
         ],
-        answer: "a",
-        explanation:
-          "`htmlspecialchars(..., ENT_QUOTES)` menukar `\"` kepada `&quot;` dan `'` kepada `&#039;`. Oleh itu, nama yang mengandungi tanda petikan tidak menamatkan nilai atribut `value` lebih awal, sama ada atribut itu ditulis dengan petikan berganda atau tunggal, dan nama dipaparkan penuh dalam kotak teks.",
+        explanation: "Pengguna bermula dari senarai, mengubah data dalam borang, kemudian fail proses menyimpannya.",
       },
       {
         id: "f5-3.3.6-q07",
@@ -2385,19 +2267,14 @@ export const checkpoints: Checkpoint[] = [
         explanation: "`Cari.php` hanya menerima no murid. Selepas butang Cari diklik, `Papar.php` mencapai rekod dalam pangkalan data dan memaparkannya.",
       },
       {
-        id: "f5-3.3.6-q17",
-        kind: "mcq",
-        skill: "trace",
-        prompt: "Pelayan MySQL sedang ditutup ketika kod berikut dijalankan. Apakah yang berlaku?",
-        code: "$con = mysqli_connect(\"localhost\",\"root\",\"\");\nif (!$con)\n{\n  die('Sambungan Gagal '.mysqli_connect_error());\n}\nmysqli_select_db($con,\"dbPelajar\");\n$hasil = mysqli_query($con,\"SELECT * FROM MURID\");",
-        options: [
-          { id: "a", text: "Mesej gagal dipaparkan, kemudian rekod murid tetap dicapai." },
-          { id: "b", text: "Mesej gagal dipaparkan dan `SELECT` tidak dilaksanakan." },
-          { id: "c", text: "Tiada mesej dipaparkan dan halaman itu dibuka semula." },
-          { id: "d", text: "Pangkalan data `dbPelajar` dipilih dan semua rekodnya dipadam." },
-        ],
-        answer: "b",
-        explanation: "Sambungan gagal, maka `!$con` bernilai benar. `die` memaparkan mesej ralat dan menghentikan skrip, jadi baris selepasnya tidak dilaksanakan. Nota: dalam PHP 8.1 ke atas, skrip berhenti dengan ralat PHP sebelum `die`; `SELECT` tetap tidak dilaksanakan.",
+        id: "f5-3.3.6-q19",
+        kind: "input",
+        skill: "apply",
+        prompt: "Lengkapkan satu kata kunci SQL pada `____` supaya kelas murid `M105` ditukar.",
+        code: "$q = \"____ MURID SET KELAS='5 Amanah' WHERE NOMURID='M105'\";",
+        inputMode: "text",
+        accept: ["UPDATE"],
+        explanation: "`UPDATE` mengubah rekod yang sudah ada. `SET` memberikan nilai baharu dan `WHERE` memilih rekodnya.",
       },
     ],
   },
@@ -2490,49 +2367,35 @@ export const checkpoints: Checkpoint[] = [
           "Borang log masuk menggunakan `method=\"POST\"` supaya kata laluan tidak terdedah pada URL, serta `<input type=\"password\">` supaya aksara yang ditaip disembunyikan sebagai titik/bintang. Kotak nama pengguna dan kata laluan boleh disusun dalam sebarang tertib.",
       },
       {
-        id: "f5-3.3.7-q04",
-        kind: "order",
+        id: "f5-3.3.7-q17",
+        kind: "sort",
         skill: "apply",
-        prompt:
-          "Susun baris kod PHP di dalam `Padam.php` yang dipanggil oleh pentadbir daripada `Admin.php` untuk menghapuskan rekod pengguna terpilih.",
-        steps: [
-          { id: "s1", text: "$namaP = $_GET['namapengguna'];" },
-          { id: "s2", text: '$con = mysqli_connect("localhost", "root", "");' },
-          { id: "s3", text: 'mysqli_select_db($con, "dbPelajar");' },
-          {
-            id: "s4",
-            text: 'mysqli_query($con, "DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = \'$namaP\'");',
-          },
-          { id: "s5", text: "header('location:Admin.php');" },
+        prompt: "Selepas log masuk, pentadbir dibawa ke `Admin.php` dan pengguna lain ke `Pengguna.php`. Asingkan setiap orang mengikut laman yang dibuka.",
+        code: "NAMAPENGGUNA | JENISPENGGUNA\naina         | Pentadbir\nravi         | Pelajar\nmei          | Guru\nosman        | Pentadbir",
+        buckets: [
+          { id: "b1", label: "Admin.php" },
+          { id: "b2", label: "Pengguna.php" },
         ],
-        altOrders: [
-          ["s2", "s1", "s3", "s4", "s5"],
-          ["s2", "s3", "s1", "s4", "s5"],
+        cards: [
+          { id: "c1", text: "aina", bucket: "b1" },
+          { id: "c2", text: "osman", bucket: "b1" },
+          { id: "c3", text: "ravi", bucket: "b2" },
+          { id: "c4", text: "mei", bucket: "b2" },
         ],
-        misconception: "mc-f5-3c-auth-role-redirect",
-        explanation:
-          "Apabila pentadbir menekan pautan *Hapus Rekod* (`Padam.php?namapengguna=...`), skrip membaca `$_GET['namapengguna']`, melaksanakan `DELETE FROM PENGGUNA WHERE NAMAPENGGUNA = '$namaP'`, dan kembali ke `Admin.php`. Bacaan `$_GET['namapengguna']` boleh dibuat sebelum, di antara atau selepas dua langkah sambungan, asalkan sebelum pertanyaan `DELETE`.",
+        explanation: "Jenis pengguna disemak dalam pangkalan data. Hanya `Pentadbir` dibawa ke `Admin.php`. Mei ialah guru, bukan pentadbir, jadi `Pengguna.php` dibuka.",
       },
       {
-        id: "f5-3.3.7-q05",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Susun baris kod PHP bagi `Pengguna.php` supaya laman ini memaparkan nama pengguna biasa yang baru sahaja log masuk, seperti Rajah 3.3.88(b) (hlm. 352).",
-        steps: [
-          { id: "s1", text: "$nama = $_GET['namapengguna'];" },
-          { id: "s2", text: '$con = mysqli_connect("localhost", "root", ""); mysqli_select_db($con, "dbPelajar");' },
-          {
-            id: "s3",
-            text: '$hasil = mysqli_query($con, "SELECT * FROM PENGGUNA WHERE NAMAPENGGUNA = \'$nama\'");',
-          },
-          { id: "s4", text: "$row = mysqli_fetch_array($hasil);" },
-          { id: "s5", text: 'echo "Pengguna Sistem :" . $row["NAMAPENGGUNA"];' },
+        id: "f5-3.3.7-q18",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap laman dengan tugasnya dalam sistem yang mempunyai pentadbir dan pengguna biasa.",
+        pairs: [
+          { id: "p1", left: "`LogMasuk.php`", right: "Menerima nama pengguna dan kata laluan" },
+          { id: "p2", left: "`JenisPengguna.php`", right: "Menentukan jenis pengguna" },
+          { id: "p3", left: "`Admin.php`", right: "Laman khas untuk pentadbir sistem" },
+          { id: "p4", left: "`Pengguna.php`", right: "Laman untuk pengguna biasa" },
         ],
-        altOrders: [["s2", "s1", "s3", "s4", "s5"]],
-        misconception: "mc-f5-3c-auth-role-redirect",
-        explanation:
-          "`Pengguna.php` menerima parameter `namapengguna` daripada lencongan `JenisPengguna.php`, membuat pertanyaan `SELECT` khusus untuk pengguna tersebut sahaja, dan memaparkan maklumat yang dibenarkan. Bacaan `$_GET` dan sambungan boleh ditulis dalam sebarang tertib kerana kedua-duanya hanya diperlukan semasa pertanyaan `SELECT`.",
+        explanation: "Pengguna log masuk, jenisnya ditentukan, kemudian laman yang sesuai dibuka.",
       },
       {
         id: "f5-3.3.7-q06",
@@ -2565,48 +2428,28 @@ export const checkpoints: Checkpoint[] = [
           "Pentadbir sistem mengurus akaun pengguna di `Admin.php`: mendaftar pengguna baharu (`Daftar.php`), melihat senarai semua pengguna dan memadam rekod (`Padam.php`). Pengguna biasa pula dihadkan kepada paparan maklumat yang ditetapkan untuknya sahaja di `Pengguna.php`.",
       },
       {
-        id: "f5-3.3.7-q07",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Fungsi PHP MySQLi manakah yang digunakan di dalam `JenisPengguna.php` untuk menyemak sama ada pertanyaan `SELECT` berjaya menemui sekurang-kurangnya satu baris padanan nama pengguna dan kata laluan?",
-        options: [
-          { id: "a", text: "`mysqli_num_rows($hasil)`" },
-          { id: "b", text: "`mysqli_select_db($con, $hasil)`", misconception: "mc-f5-3c-php-update-flow" },
-          { id: "c", text: "`mysqli_connect_error()`", misconception: "mc-f5-3c-php-update-flow" },
-          { id: "d", text: "`htmlspecialchars($hasil)`", misconception: "mc-f5-3c-php-update-flow" },
+        id: "f5-3.3.7-q19",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Langkah ini merancang `JenisPengguna.php`. Selepas dibina, pentadbir dibawa ke laman pengguna biasa. Tekan langkah yang salah.",
+        lines: [
+          "Terima nama pengguna dan kata laluan daripada borang",
+          "Cari rekod yang sepadan dalam jadual PENGGUNA",
+          "Jika jenisnya Pentadbir, buka Pengguna.php",
+          "Jika jenisnya bukan Pentadbir, buka Pengguna.php",
         ],
-        answer: "a",
-        explanation:
-          "`mysqli_num_rows($hasil)` memulangkan bilangan baris dalam set keputusan pertanyaan `SELECT`; nilai `> 0` mengesahkan kombinasi `NAMAPENGGUNA` dan `KATALALUAN` wujud.",
+        answer: 2,
+        explanation: "Pentadbir sepatutnya dibawa ke `Admin.php`. Pengguna lain pula dibawa ke `Pengguna.php`.",
       },
       {
-        id: "f5-3.3.7-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Mengapakah elemen `<input type=\"password\" name=\"katalaluan\">` dan `method=\"POST\"` wajib digunakan pada borang `LogMasuk.php`?",
-        options: [
-          {
-            id: "a",
-            text: "`password` menyembunyikan aksara yang ditaip, manakala `POST` tidak memaparkan data borang pada URL.",
-          },
-          {
-            id: "b",
-            text: "Kerana `method=\"GET\"` tidak disokong oleh mana-mana pelayar web moden.",
-          },
-          {
-            id: "c",
-            text: "`type=\"password\"` menyulitkan kata laluan sebelum disimpan dalam MySQL, manakala `method=\"POST\"` memadam kata laluan selepas dihantar.",
-          },
-          {
-            id: "d",
-            text: "Supaya pengguna tidak perlu menaip nama pengguna semasa log masuk.",
-          },
-        ],
-        answer: "a",
-        explanation:
-          "`type=\"password\"` menyembunyikan aksara kata laluan di skrin daripada dilihat orang sekeliling, manakala kaedah `POST` menghantar data borang tanpa memaparkannya dalam rentetan pertanyaan pada bar alamat URL. Kedua-duanya tidak menyulitkan kata laluan.",
+        id: "f5-3.3.7-q20",
+        kind: "input",
+        skill: "apply",
+        prompt: "Lengkapkan nilai `type` pada `____` supaya kata laluan yang ditaip tidak dapat dibaca pada skrin.",
+        code: "<input type=\"____\" name=\"katalaluan\">",
+        inputMode: "text",
+        accept: ["password"],
+        explanation: "`type=\"password\"` memaparkan simbol seperti titik, bukan huruf yang ditaip. `type=\"text\"` memaparkan semua huruf.",
       },
       {
         id: "f5-3.3.7-q09",
@@ -2856,19 +2699,19 @@ export const checkpoints: Checkpoint[] = [
           "Empat proses kerangka aplikasi menghasilkan inventori maklumat (kandungan), gambar rajah tapak (struktur halaman), *wireframe* (antara muka) dan elemen navigasi seperti *breadcrumbs*.",
       },
       {
-        id: "f5-3.3-q03",
-        kind: "order",
+        id: "f5-3.3-q19",
+        kind: "mcq",
         skill: "apply",
-        prompt:
-          "Susun keutamaan pelaksanaan gaya CSS (*cascading order*) daripada **keutamaan paling tinggi kepada keutamaan paling rendah** apabila ketiga-tiganya menetapkan warna pada elemen `<h1>` yang sama.",
-        steps: [
-          { id: "s1", text: 'Inline Style: <h1 style="color: blue;">Tajuk</h1>' },
-          { id: "s2", text: "Internal Style Sheet: <style> h1 { color: red; } </style> di bahagian bawah <head>" },
-          { id: "s3", text: 'External Style Sheet: <link rel="stylesheet" type="text/css" href="style1.css"> di bahagian atas <head>' },
+        prompt: "Fail `style1.css` menetapkan `h1` berwarna merah. Apakah warna tajuk yang dipaparkan oleh kod ini?",
+        code: "<head>\n  <link rel=\"stylesheet\" type=\"text/css\" href=\"style1.css\">\n  <style> h1 { color: green; } </style>\n</head>\n<body>\n  <h1 style=\"color: blue;\">Selamat Datang</h1>\n</body>",
+        options: [
+          { id: "a", text: "Biru" },
+          { id: "b", text: "Merah" },
+          { id: "c", text: "Hijau" },
+          { id: "d", text: "Hitam" },
         ],
-        misconception: "mc-f5-3c-css-cascade-priority",
-        explanation:
-          "*Inline Style* sentiasa memegang keutamaan paling tinggi pada elemen tersebut, diikuti peraturan `<style>` dalaman yang diisytiharkan selepas `<link>` fail CSS luaran.",
+        answer: "a",
+        explanation: "*Inline style* ditulis terus pada tag, jadi ia diutamakan daripada gaya dalam `<head>` dan fail luaran.",
       },
       {
         id: "f5-3.3-q04",
@@ -3011,36 +2854,33 @@ export const checkpoints: Checkpoint[] = [
           "Pernyataan tentang resolusi skrin yang lebih tinggi, kotak semak `checkbox` dan `Admin.php` bagi pentadbir adalah benar mengikut buku teks Bab 3.3. Tag `<br>` dan `<img>` ialah *empty elements* (tiada tag penutup), manakala elemen yang kekal pada *viewport* semasa ditatal ialah `position: fixed;`, bukan `static`.",
       },
       {
-        id: "f5-3.3-q10",
+        id: "f5-3.3-q20",
         kind: "mcq",
         skill: "trace",
-        prompt:
-          "Teliti keratan JavaScript berikut:\n`var jawapan = window.confirm(\"Padam rekod ini?\");`\nApakah jenis data dan nilai `jawapan` apabila pengguna menekan butang **Cancel**?",
+        prompt: "Pengguna menekan butang **Cancel**. Apakah yang dipaparkan?",
+        code: "var jawapan = window.confirm(\"Padam rekod ini?\");\nif (jawapan == true) {\n  document.write(\"Rekod dipadam\");\n} else {\n  document.write(\"Rekod dikekalkan\");\n}",
         options: [
-          { id: "a", text: "Nilai Boolean `false`" },
-          { id: "b", text: "Nilai rentetan `\"Cancel\"`", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "c", text: "Nilai `null`", misconception: "mc-f5-3c-popup-boxes" },
-          { id: "d", text: "Nilai Boolean `true`", misconception: "mc-f5-3c-popup-boxes" },
+          { id: "a", text: "Cancel", misconception: "mc-f5-3c-popup-boxes" },
+          { id: "b", text: "Rekod dikekalkan" },
+          { id: "c", text: "Rekod dipadam", misconception: "mc-f5-3c-popup-boxes" },
+          { id: "d", text: "Padam rekod ini?", misconception: "mc-f5-3c-popup-boxes" },
         ],
-        answer: "a",
-        explanation:
-          "`window.confirm()` sentiasa memulangkan nilai Boolean: `true` jika pengguna menekan **OK**, dan `false` jika pengguna menekan **Cancel**.",
+        answer: "b",
+        explanation: "`window.confirm()` memberi `true` hanya apabila OK ditekan. Apabila Cancel ditekan, nilainya bukan `true`, jadi blok `else` dilaksanakan.",
       },
       {
-        id: "f5-3.3-q11",
+        id: "f5-3.3-q21",
         kind: "mcq",
         skill: "apply",
-        prompt:
-          "Dalam `Senarai.php`, pautan ditulis sebagai `<a href=\"Kemaskini.php?nomurid=M105\">Kemaskini</a>`. Bagaimanakah fail `Kemaskini.php` mencapai nilai `'M105'` tersebut?",
+        prompt: "Dalam `Senarai.php`, pautan ditulis sebagai `<a href=\"Kemaskini.php?nomurid=M105\">`. Kod manakah dalam `Kemaskini.php` membaca nilai `M105`?",
         options: [
-          { id: "a", text: "Melalui pemboleh ubah superglobal `$_GET['nomurid']`" },
-          { id: "b", text: "Melalui pemboleh ubah superglobal `$_POST['M105']`", misconception: "mc-f5-3b-post-vs-get" },
-          { id: "c", text: "Melalui fungsi JavaScript `window.prompt('nomurid')`" },
-          { id: "d", text: "Melalui tag CSS `<link href=\"nomurid\">`" },
+          { id: "a", text: "`$_GET['nomurid']`" },
+          { id: "b", text: "`$_GET['M105']`", misconception: "mc-f5-3b-form-name-mismatch" },
+          { id: "c", text: "`$_POST['M105']`", misconception: "mc-f5-3b-post-vs-get" },
+          { id: "d", text: "`$_POST['nomurid']`", misconception: "mc-f5-3b-post-vs-get" },
         ],
         answer: "a",
-        explanation:
-          "Parameter yang dihantar melalui rentetan pertanyaan URL (`?nomurid=M105`) menggunakan kaedah HTTP `GET` dan dibaca di dalam PHP menggunakan `$_GET['nomurid']`.",
+        explanation: "Nilai yang dihantar melalui pautan dibaca dengan `$_GET`. Di dalam kurungan ialah namanya, `nomurid`, bukan nilainya.",
       },
       {
         id: "f5-3.3-q12",

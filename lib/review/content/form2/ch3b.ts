@@ -391,6 +391,20 @@ export const checkpoints: Checkpoint[] = [
         misconception: "mc-f2-32-jujukan",
         explanation: "Struktur jujukan berjalan dari atas ke bawah. Tapak dan tinggi mesti diterima sebelum luas dikira, dan luas mesti dikira sebelum dibundarkan dan dipaparkan.",
       },
+      {
+        id: "f2-3.2.1-i-q17",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Kod ini sepatutnya memaparkan luas 24, tetapi ia terhenti dengan ralat. Tekan baris yang salah **kedudukannya**.",
+        lines: [
+          "panjang = 8",
+          "luas = panjang * lebar",
+          "lebar = 3",
+          "print(luas)",
+        ],
+        answer: 1,
+        explanation: "Kod jujukan berjalan dari atas ke bawah. Pada baris 2, `lebar` belum mempunyai nilai. Kira `luas` selepas `lebar = 3`.",
+      },
     ]
   },
   {
@@ -811,6 +825,21 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "Bawah 7 ditulis `umur < 7` dan 60 ke atas ditulis `umur >= 60`. `or` digunakan kerana seseorang hanya perlu memenuhi salah satu syarat.",
       },
+      {
+        id: "f2-3.2.1-ii-q21",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun kod Python supaya markah 80 dan ke atas memaparkan `Cemerlang`, markah 50 hingga 79 memaparkan `Lulus`, dan markah lain memaparkan `Gagal`.",
+        steps: [
+          { id: "s1", text: "if markah >= 80:" },
+          { id: "s2", text: "    print(\"Cemerlang\")" },
+          { id: "s3", text: "elif markah >= 50:" },
+          { id: "s4", text: "    print(\"Lulus\")" },
+          { id: "s5", text: "else:" },
+          { id: "s6", text: "    print(\"Gagal\")" },
+        ],
+        explanation: "Syarat yang paling tinggi diuji dahulu dengan `if`, diikuti `elif`. `else` berada di akhir untuk semua markah yang lain.",
+      },
     ]
   },
   {
@@ -1084,33 +1113,14 @@ export const checkpoints: Checkpoint[] = [
         "explanation": "Syarat luar `68 >= 80` bernilai `False`, jadi keseluruhan blok dalaman dilangkau terus ke `else:` luar yang mencetak `Cuba Lagi`."
       },
       {
-        "id": "f2-3.2.1-iii-q09",
-        "kind": "mcq",
-        "skill": "understand",
-        "prompt": "Berapakah jarak inden lazim (dalam bilangan ruang kosong) bagi pernyataan cetakan yang berada di dalam `if` kedua (paras dalaman) struktur pilihan bersarang?",
-        "options": [
-          {
-            "id": "a",
-            "text": "0 ruang kosong",
-            "misconception": "mc-f2-32-bersarang"
-          },
-          {
-            "id": "b",
-            "text": "4 ruang kosong (sama dengan paras pertama)",
-            "misconception": "mc-f2-32-bersarang"
-          },
-          {
-            "id": "c",
-            "text": "8 ruang kosong (dua aras inden)"
-          },
-          {
-            "id": "d",
-            "text": "Bebas berubah-ubah pada setiap baris",
-            "misconception": "mc-f2-32-bersarang"
-          }
-        ],
-        "answer": "c",
-        "explanation": "Blok luar diinden 4 ruang kosong, manakala pernyataan di dalam blok `if` bersarang diinden satu aras lagi iaitu 8 ruang kosong."
+        id: "f2-3.2.1-iii-q17",
+        kind: "input",
+        skill: "trace",
+        prompt: "Nombor di kiri ialah nombor baris. Baris manakah dilaksanakan hanya apabila KEDUA-DUA syarat `if` benar? Taip nombor barisnya.",
+        code: "1  if umur >= 13:\n2      print(\"Remaja\")\n3      if ahli == \"Ya\":\n4          print(\"Dapat diskaun\")\n5  print(\"Tamat\")",
+        inputMode: "numeric",
+        accept: ["4"],
+        explanation: "Baris 4 diinden di bawah `if` kedua, dan `if` kedua pula berada di dalam `if` pertama. Jadi kedua-dua syarat mesti benar. Baris 2 hanya memerlukan syarat pertama.",
       },
       {
         "id": "f2-3.2.1-iii-q10",
@@ -1646,6 +1656,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "`duit` berubah daripada 50 kepada 35, 20 dan 5. Apabila `duit` ialah 5, syarat `duit >= 15` palsu dan gelung berhenti selepas 3 lelaran.",
       },
+      {
+        id: "f2-3.2.1-iv-q21",
+        kind: "match",
+        skill: "trace",
+        prompt: "Padankan setiap `range()` dengan nombor yang dihasilkannya.",
+        pairs: [
+          { id: "p1", left: "`range(3)`", right: "0, 1, 2" },
+          { id: "p2", left: "`range(1, 4)`", right: "1, 2, 3" },
+          { id: "p3", left: "`range(2, 9, 2)`", right: "2, 4, 6, 8" },
+          { id: "p4", left: "`range(3, 0, -1)`", right: "3, 2, 1" },
+        ],
+        explanation: "`range(mula, henti, langkah)` berhenti sebelum nilai `henti`. Jika nilai mula tidak diberi, ia bermula dengan 0.",
+      },
     ]
   },
   {
@@ -1999,6 +2022,26 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: 3,
         explanation: "Terdapat lima markah, maka jumlah mesti dibahagi dengan 5. Membahagi dengan bilangan yang salah memberi output yang salah tanpa mesej ralat.",
+      },
+      {
+        id: "f2-3.2.2-q19",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Asingkan setiap kod Python mengikut jenis ralatnya.",
+        buckets: [
+          { id: "b1", label: "Ralat sintaks" },
+          { id: "b2", label: "Ralat masa larian" },
+          { id: "b3", label: "Ralat logik" },
+        ],
+        cards: [
+          { id: "c1", text: "`print(\"Hai\"`", bucket: "b1" },
+          { id: "c2", text: "`if x > 5` ditulis tanpa `:`", bucket: "b1" },
+          { id: "c3", text: "`print(10 / 0)`", bucket: "b2" },
+          { id: "c4", text: "`int(\"abc\")`", bucket: "b2" },
+          { id: "c5", text: "Purata dua nombor: `a + b / 2`", bucket: "b3" },
+          { id: "c6", text: "Luas segi empat: `panjang + lebar`", bucket: "b3" },
+        ],
+        explanation: "Ralat sintaks melanggar peraturan bahasa. Ralat masa larian menghentikan atur cara semasa berjalan. Ralat logik memberi jawapan yang salah tanpa mesej ralat.",
       },
     ]
   },

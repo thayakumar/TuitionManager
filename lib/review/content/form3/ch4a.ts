@@ -114,23 +114,19 @@ export const checkpoints: Checkpoint[] = [
           "Pentadbir dan penganalisis mengurus sistem, manakala SQL ialah bahasa generasi keempat yang tidak sensitif huruf besar/kecil.",
       },
       {
-        id: "f3-4.1.1-q05",
-        kind: "sort",
-        skill: "recall",
-        prompt:
-          "Asingkan contoh sistem berikut sama ada merupakan aplikasi **Sistem Pangkalan Data** sebenar atau **Bukan Pangkalan Data**.",
-        buckets: [
-          { id: "ya", label: "Contoh Sistem Pangkalan Data" },
-          { id: "bukan", label: "Bukan Sistem Pangkalan Data" },
+        id: "f3-4.1.1-q17",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA situasi yang menggunakan **sistem pangkalan data**.",
+        options: [
+          { id: "a", text: "Kalkulator mengira 25 × 4 tanpa menyimpan jawapannya" },
+          { id: "b", text: "Perpustakaan merekod buku yang dipinjam oleh setiap ahli" },
+          { id: "c", text: "Jam digital memaparkan masa sekarang" },
+          { id: "d", text: "Sekolah menyimpan dan mencari markah semua murid dalam SAPS" },
+          { id: "e", text: "Pasar raya merekod stok setiap barang dalam sistem inventori" },
         ],
-        cards: [
-          { id: "c1", text: "Sistem Analisis Peperiksaan Sekolah (SAPS)", bucket: "ya", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c2", text: "Sistem Inventori Barangan di pasar raya", bucket: "ya", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c3", text: "SABRE System (tempahan penerbangan IBM 1960)", bucket: "ya", misconception: "mc-f3-41-sistem-fail" },
-          { id: "c4", text: "Kalkulator poket asas tanpa storan rekod", bucket: "bukan", misconception: "mc-f3-41-sistem-fail" },
-        ],
-        explanation:
-          "SAPS, Sistem Inventori Pasar Raya, SABRE (1960) dan IMS Apollo (1968) ialah contoh sistem pangkalan data dalam buku teks.",
+        answer: ["b", "d", "e"],
+        explanation: "Sistem pangkalan data menyimpan banyak rekod yang berkaitan supaya mudah dicari dan dikemas kini. Kalkulator dan jam tidak menyimpan rekod.",
       },
       {
         id: "f3-4.1.1-q06",
@@ -408,24 +404,17 @@ export const checkpoints: Checkpoint[] = [
           "Butiran peribadi pesakit diletakkan dalam entiti PESAKIT, manakala maklumat penempatan katil dan doktor rawatan diletakkan dalam entiti RAWATAN_WAD.",
       },
       {
-        id: "f3-4.1.2-q05",
-        kind: "sort",
+        id: "f3-4.1.2-q17",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Merujuk Jadual 4.1 buku teks, asingkan istilah jadual hubungan berikut mengikut strukturnya.",
-        buckets: [
-          { id: "jadual", label: "Mewakili Entiti" },
-          { id: "lajur", label: "Mewakili Atribut" },
-          { id: "baris", label: "Mewakili Satu Rekod" },
+        prompt: "Teliti jadual hubungan `MURID` di bawah. Padankan setiap bahagian dengan istilahnya.",
+        code: "MURID\nID_Murid | Nama  | Kelas\nM01      | Aiman | 3 Cekal\nM02      | Devi  | 3 Bestari",
+        pairs: [
+          { id: "p1", left: "Jadual `MURID`", right: "Entiti" },
+          { id: "p2", left: "Lajur `Kelas`", right: "Atribut" },
+          { id: "p3", left: "Baris `M02, Devi, 3 Bestari`", right: "Satu rekod" },
         ],
-        cards: [
-          { id: "c1", text: "Keseluruhan jadual hubungan MURID", bucket: "jadual", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c2", text: "Medan menegak seperti ID_Murid, Nama dan Jantina", bucket: "lajur", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c3", text: "Satu baris lengkap milik '2016020, Lee Yong Yong, 4.10.01, Lelaki'", bucket: "baris", misconception: "mc-f3-41-entiti-atribut" },
-          { id: "c4", text: "Satu baris lengkap milik '2016288, Elizabeth Paul, 30.4.01, Perempuan'", bucket: "baris", misconception: "mc-f3-41-entiti-atribut" },
-        ],
-        explanation:
-          "Dalam jadual hubungan: jadual = entiti, lajur (medan) = atribut, dan baris = satu rekod.",
+        explanation: "Jadual mewakili entiti, lajur mewakili atribut dan setiap baris ialah satu rekod.",
       },
       {
         id: "f3-4.1.2-q06",
@@ -637,20 +626,19 @@ export const checkpoints: Checkpoint[] = [
           "Kekunci primer mestilah unik, tidak berulang, tidak boleh kosong (`null`), dan hanya terdapat satu kekunci primer dalam sesebuah jadual.",
       },
       {
-        id: "f3-4.1.3-q02",
+        id: "f3-4.1.3-q21",
         kind: "multi",
         skill: "understand",
-        prompt:
-          "Pilih SEMUA pernyataan yang menerangkan **kepentingan Kekunci Primer** mengikut Rajah 4.12 buku teks.",
+        prompt: "Pilih SEMUA kepentingan **kekunci primer** dalam jadual.",
         options: [
-          { id: "a", text: "Mengelakkan pertindihan rekod lama dan baharu" },
-          { id: "b", text: "Memelihara integriti data" },
-          { id: "c", text: "Menjimatkan ruang storan komputer dan memberi nilai unik untuk simpanan data" },
-          { id: "d", text: "Menyulitkan pangkalan data menggunakan Caesar Cipher", misconception: "mc-f3-41-kekunci" },
+          { id: "a", text: "Membolehkan kekunci dibiarkan kosong", misconception: "mc-f3-41-kekunci" },
+          { id: "b", text: "Membolehkan dua rekod berkongsi nilai kekunci yang sama", misconception: "mc-f3-41-kekunci" },
+          { id: "c", text: "Memelihara integriti data" },
+          { id: "d", text: "Memberi nilai unik kepada setiap rekod" },
+          { id: "e", text: "Mengelakkan rekod yang sama disimpan dua kali" },
         ],
-        answer: ["a", "b", "c"],
-        explanation:
-          "Rajah 4.12 menyenaraikan empat kepentingan kekunci primer: mengelakkan pertindihan rekod, memelihara integriti data, menjimatkan storan dan memberi nilai unik.",
+        answer: ["c", "d", "e"],
+        explanation: "Kekunci primer mesti unik dan tidak boleh kosong. Jadi setiap rekod boleh dikenal pasti dan rekod tidak berulang.",
       },
       {
         id: "f3-4.1.3-q03",
@@ -797,20 +785,17 @@ export const checkpoints: Checkpoint[] = [
           "Kekunci primer menjamin keunikan setiap rekod dan menolak nilai pendua secara automatik. Kekunci asing pula boleh berulang, dan `Short Text` menerima huruf serta nombor.",
       },
       {
-        id: "f3-4.1.3-q12",
-        kind: "mcq",
+        id: "f3-4.1.3-q22",
+        kind: "match",
         skill: "understand",
-        prompt:
-          "Dalam jadual `BUKU` halaman 125, murid `PSS002` (Adam Aqil) muncul pada dua baris buku berbeza (`F101` dan `F102`). Mengapakah `PSS002` dibenarkan berulang di dalam jadual `BUKU`?",
-        options: [
-          { id: "a", text: "Dalam `BUKU`, `ID_Murid` ialah kekunci asing" },
-          { id: "b", text: "Dalam `BUKU`, `ID_Murid` ialah kekunci primer", misconception: "mc-f3-41-kekunci" },
-          { id: "c", text: "Setiap jadual boleh mempunyai lebih daripada satu kekunci primer", misconception: "mc-f3-41-kekunci" },
-          { id: "d", text: "Kekunci primer `ID_Murid` dalam `MURID` boleh berulang", misconception: "mc-f3-41-kekunci" },
+        prompt: "Jadual di bawah merekod buku yang dipinjam oleh murid. Padankan setiap atribut dengan keterangannya.",
+        code: "MURID                 BUKU\nID_Murid | Nama       No_Buku | Judul   | ID_Murid\nM01      | Adam       B10     | Sejarah | M01\nM02      | Siti       B11     | Sains   | M01",
+        pairs: [
+          { id: "p1", left: "`ID_Murid` dalam `MURID`", right: "Kekunci primer: nilainya tidak boleh berulang" },
+          { id: "p2", left: "`ID_Murid` dalam `BUKU`", right: "Kekunci asing: nilainya boleh berulang" },
+          { id: "p3", left: "`Judul` dalam `BUKU`", right: "Atribut biasa: bukan kekunci" },
         ],
-        answer: "a",
-        explanation:
-          "Dalam jadual `BUKU`, `ID_Murid` ialah kekunci asing. Nilai kekunci asing boleh berulang untuk mewakili seorang murid yang meminjam lebih daripada sebuah buku. Kekunci primer pula mesti unik dan hanya ada satu bagi setiap jadual.",
+        explanation: "Dalam `BUKU`, `M01` muncul dua kali kerana Adam meminjam dua buah buku. Ini dibenarkan kerana `ID_Murid` di situ ialah kekunci asing yang merujuk jadual `MURID`.",
       },
       {
         id: "f3-4.1.3-q13",
@@ -1212,6 +1197,18 @@ export const checkpoints: Checkpoint[] = [
         answer: "d",
         explanation: "Seorang penyanyi (`S01`) berhubung dengan tiga rekod lagu, manakala setiap lagu ada seorang penyanyi sahaja. Jadi hubungannya one to many (1:M).",
       },
+      {
+        id: "f3-4.1.4-q17",
+        kind: "match",
+        skill: "apply",
+        prompt: "Padankan setiap situasi dengan kekardinalannya.",
+        pairs: [
+          { id: "p1", left: "Sebuah sekolah ada seorang pengetua, dan seorang pengetua mengetuai sebuah sekolah", right: "1:1" },
+          { id: "p2", left: "Sebuah kelas ada ramai murid, dan setiap murid berada dalam satu kelas", right: "1:M" },
+          { id: "p3", left: "Seorang murid menyertai banyak kelab, dan setiap kelab ada ramai murid", right: "M:N" },
+        ],
+        explanation: "Semak dari kedua-dua arah. Jika kedua-dua arah \"banyak\", hubungannya M:N.",
+      },
     ],
   },
 
@@ -1540,6 +1537,25 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "Number hanya menyimpan nilai angka, tetapi nombor telefon ini mengandungi tanda `-`. Short Text menyimpan aksara sehingga 255, jadi ia sesuai.",
       },
+      {
+        id: "f3-4.1.5-q17",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Jadual `AHLI` dibina dalam Microsoft Access. Asingkan setiap medan mengikut jenis data yang sesuai.",
+        buckets: [
+          { id: "b1", label: "Short Text" },
+          { id: "b2", label: "Number" },
+          { id: "b3", label: "Date/Time" },
+        ],
+        cards: [
+          { id: "c1", text: "Nama, contohnya Siti", bucket: "b1" },
+          { id: "c2", text: "No_Telefon, contohnya 012-345 6789", bucket: "b1" },
+          { id: "c3", text: "Umur, contohnya 15", bucket: "b2" },
+          { id: "c4", text: "Bilangan_Buku, contohnya 3", bucket: "b2" },
+          { id: "c5", text: "Tarikh_Lahir, contohnya 5/3/2010", bucket: "b3" },
+        ],
+        explanation: "Nombor telefon tidak dikira dan mengandungi simbol `-`, jadi ia disimpan sebagai teks. Umur dan bilangan boleh dikira, jadi gunakan Number.",
+      },
     ],
   },
 
@@ -1668,20 +1684,17 @@ export const checkpoints: Checkpoint[] = [
           "`>` memindahkan medan tunggal yang dipilih; `>>` memindahkan semua medan serentak ke ruangan medan terpilih. Butang `<` dan `<<` pula mengembalikan medan ke senarai asal.",
       },
       {
-        id: "f3-4.1.6-q08",
+        id: "f3-4.1.6-q17",
         kind: "mcq",
         skill: "recall",
-        prompt:
-          "Merujuk jadual jenis susun atur borang pada halaman 142 buku teks, susun atur manakah yang **memaparkan rekod satu demi satu** pada skrin?",
+        prompt: "Susun atur borang manakah memaparkan **satu rekod pada satu masa**?",
         options: [
-          { id: "a", text: "Columnar" },
-          { id: "b", text: "Tabular (memaparkan semua rekod dalam bentuk jadual)", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c", text: "Datasheet (memaparkan semua rekod seperti helaian data)", misconception: "mc-f3-41-borang-laporan" },
-          { id: "d", text: "Landscape", misconception: "mc-f3-41-borang-laporan" },
+          { id: "a", text: "Tabular", misconception: "mc-f3-41-borang-laporan" },
+          { id: "b", text: "Columnar" },
+          { id: "c", text: "Datasheet", misconception: "mc-f3-41-borang-laporan" },
         ],
-        answer: "a",
-        explanation:
-          "Susun atur `Columnar` memaparkan satu rekod pada satu masa supaya pengguna fokus mengisi medan tanpa tersalah baris.",
+        answer: "b",
+        explanation: "`Columnar` memaparkan satu rekod pada satu masa. `Tabular` dan `Datasheet` memaparkan banyak rekod dalam baris dan lajur.",
       },
       {
         id: "f3-4.1.6-q09",
@@ -1799,6 +1812,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "c",
         explanation: "Bilangan rekod yang ditunjukkan pada borang sama dengan bilangan rekod dalam jadual sumbernya.",
+      },
+      {
+        id: "f3-4.1.6-q18",
+        kind: "match",
+        skill: "recall",
+        prompt: "Dalam Form Wizard, senarai **Available Fields** berada di kiri dan **Selected Fields** di kanan. Padankan setiap butang dengan fungsinya.",
+        pairs: [
+          { id: "p1", left: "`>`", right: "Memilih satu medan" },
+          { id: "p2", left: "`>>`", right: "Memilih semua medan" },
+          { id: "p3", left: "`<`", right: "Mengeluarkan satu medan yang telah dipilih" },
+          { id: "p4", left: "`<<`", right: "Mengeluarkan semua medan yang telah dipilih" },
+        ],
+        explanation: "Satu anak panah memindahkan satu medan dan dua anak panah memindahkan semua medan. Arah anak panah menunjukkan arah medan dipindahkan.",
       },
     ],
   },
@@ -2402,6 +2428,21 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "Kedua-dua kriteria mesti dipenuhi serentak, jadi gunakan `AND`. Dengan `OR`, murid perempuan yang berumur 16 tahun juga akan dipilih.",
       },
+      {
+        id: "f3-4.1.8-q21",
+        kind: "multi",
+        skill: "apply",
+        prompt: "Pilih SEMUA murid yang dipaparkan oleh pernyataan SQL ini.",
+        code: "MURID\nNama  | Kelas | Markah\nAli   | 3A    | 80\nBina  | 3A    | 60\nChong | 3B    | 90\nDevi  | 3B    | 75\n\nSELECT Nama FROM MURID\nWHERE Kelas = \"3A\" OR Markah >= 90;",
+        options: [
+          { id: "a", text: "Devi" },
+          { id: "b", text: "Bina" },
+          { id: "c", text: "Chong" },
+          { id: "d", text: "Ali" },
+        ],
+        answer: ["b", "c", "d"],
+        explanation: "Dengan `OR`, memenuhi satu kriteria sudah memadai. Ali dan Bina berada di 3A, dan Chong mendapat 90. Devi tidak memenuhi mana-mana kriteria.",
+      },
     ],
   },
 
@@ -2663,6 +2704,23 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "Tahap kumpulan (grouping) menentukan medan yang mengumpulkan rekod. Apabila `Kelas` dipilih, murid disenaraikan di bawah kelas masing-masing. Isihan hanya mengubah susunan rekod.",
       },
+      {
+        id: "f3-4.1.9-q18",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap tugas: adakah ia lebih sesuai menggunakan **borang** atau **laporan**?",
+        buckets: [
+          { id: "b1", label: "Borang" },
+          { id: "b2", label: "Laporan" },
+        ],
+        cards: [
+          { id: "c1", text: "Memasukkan rekod murid baharu", bucket: "b1" },
+          { id: "c2", text: "Membetulkan nombor telefon murid", bucket: "b1" },
+          { id: "c3", text: "Mencetak ringkasan markah untuk ibu bapa", bucket: "b2" },
+          { id: "c4", text: "Menunjukkan jumlah jualan kepada pengurus dalam mesyuarat", bucket: "b2" },
+        ],
+        explanation: "Borang digunakan untuk memasukkan dan mengubah data. Laporan digunakan untuk mempersembahkan dan mencetak maklumat.",
+      },
     ],
   },
 
@@ -2728,25 +2786,23 @@ export const checkpoints: Checkpoint[] = [
           "Pernyataan SQL disusun mengikut klausa `SELECT` → `FROM` → `WHERE (... AND ...)` → `ORDER BY ... ASC;`.",
       },
       {
-        id: "f3-4.1-b03",
+        id: "f3-4.1-b19",
         kind: "sort",
         skill: "analyse",
-        prompt:
-          "Pintu 3: Asingkan susun atur (*layout*) berikut mengikut tetingkap yang memaparkannya dalam buku teks: **Form Wizard (Borang)** atau **Report Wizard berkumpulan (Laporan, Rajah 4.41)**, iaitu Report Wizard selepas aras kumpulan (*grouping*) dipilih.",
+        prompt: "Pintu 3: Asingkan setiap susun atur: adakah untuk **borang** atau untuk **laporan berkumpulan**?",
         buckets: [
-          { id: "form", label: "Susun atur Form Wizard" },
-          { id: "report", label: "Susun atur Report Wizard berkumpulan (Rajah 4.41)" },
+          { id: "b1", label: "Borang (Form Wizard)" },
+          { id: "b2", label: "Laporan berkumpulan (Report Wizard)" },
         ],
         cards: [
-          { id: "c1", text: "Columnar", bucket: "form", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c2", text: "Datasheet", bucket: "form", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c3", text: "Justified", bucket: "form", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c4", text: "Stepped Layout", bucket: "report", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c5", text: "Block Layout", bucket: "report", misconception: "mc-f3-41-borang-laporan" },
-          { id: "c6", text: "Outline Layout", bucket: "report", misconception: "mc-f3-41-borang-laporan" },
+          { id: "c1", text: "Columnar", bucket: "b1" },
+          { id: "c2", text: "Datasheet", bucket: "b1" },
+          { id: "c3", text: "Justified", bucket: "b1" },
+          { id: "c4", text: "Stepped", bucket: "b2" },
+          { id: "c5", text: "Block", bucket: "b2" },
+          { id: "c6", text: "Outline", bucket: "b2" },
         ],
-        explanation:
-          "Form Wizard menyediakan Columnar, Datasheet dan Justified (serta Tabular). Report Wizard yang menggunakan aras kumpulan (Rajah 4.41) menyediakan Stepped Layout, Block Layout dan Outline Layout. Tanpa aras kumpulan, Report Wizard juga menawarkan Columnar dan Justified, sebab itu bakul kedua dihadkan kepada Report Wizard berkumpulan.",
+        explanation: "Form Wizard menyediakan Columnar, Tabular, Datasheet dan Justified. Apabila data laporan dikumpulkan, Report Wizard menyediakan Stepped, Block dan Outline.",
       },
       {
         id: "f3-4.1-b04",

@@ -149,49 +149,19 @@ export const checkpoints: Checkpoint[] = [
           "Kebolehgunaan tinggi menarik permintaan pasaran, penukaran input kepada output secara pantas dan optimum meningkatkan produktiviti, manakala hubungan sesama manusia melalui komputer ialah pengkomputeran sosial.",
       },
       {
-        id: "f4-3.1.1-q03",
-        kind: "sort",
-        skill: "analyse",
-        prompt:
-          "Bandingkan ciri penggunaan komputer dan interaksi pengguna mengikut era perkembangan teknologi komputer.",
-        buckets: [
-          { id: "awal", label: "Zaman Awal Pembangunan Komputer" },
-          { id: "kini", label: "Zaman Kini" },
+        id: "f4-3.1.1-q18",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA keadaan yang menggambarkan penggunaan komputer pada **zaman awal**.",
+        options: [
+          { id: "a", text: "Komputer digunakan dalam bidang industri dan penyelidikan" },
+          { id: "b", text: "Ikon dan gambar membantu orang awam menggunakan komputer" },
+          { id: "c", text: "Komputer besar dan mahal" },
+          { id: "d", text: "Hanya pakar yang terlatih dapat mengendalikan komputer" },
+          { id: "e", text: "Pelbagai lapisan masyarakat menggunakan komputer tanpa latihan" },
         ],
-        cards: [
-          {
-            id: "c1",
-            text: "Hanya pakar terlatih yang mengikuti latihan intensif berupaya mengendalikan komputer",
-            bucket: "awal",
-          },
-          {
-            id: "c2",
-            text: "Komputer bersaiz besar, mahal serta terhad dalam bidang industri dan penyelidikan",
-            bucket: "awal",
-          },
-          {
-            id: "c3",
-            text: "Majoriti pengguna daripada pelbagai lapisan masyarakat menggunakan komputer tanpa latihan intensif",
-            bucket: "kini",
-          },
-          {
-            id: "c4",
-            text: "Peranti bersaiz kecil, mudah didapati dan digunakan secara meluas dalam pelbagai bidang",
-            bucket: "kini",
-          },
-          {
-            id: "c5",
-            text: "Antara muka menggunakan metafora kehidupan seharian yang jelas, intuitif dan semula jadi",
-            bucket: "kini",
-          },
-          {
-            id: "c6",
-            text: "Pengendalian arahan sukar difahami oleh orang awam kerana tiada paparan grafik mesra pengguna",
-            bucket: "awal",
-          },
-        ],
-        explanation:
-          "Pada zaman awal, komputer bersaiz besar, mahal dan hanya dikendalikan pakar terlatih; kini komputer kecil serta memiliki antara muka intuitif yang mudah digunakan tanpa latihan intensif.",
+        answer: ["a", "c", "d"],
+        explanation: "Pada zaman awal, komputer besar, mahal dan hanya untuk pakar. Kini antara muka yang mesra pengguna membolehkan hampir semua orang menggunakannya.",
       },
       {
         id: "f4-3.1.1-q04",
@@ -620,20 +590,21 @@ export const checkpoints: Checkpoint[] = [
           "Contoh buku teks mengaitkan kedudukan butang Close dengan konsistensi, pengecaman butang baharu dengan pemerhatian, kemudahan ingat WhatsApp dengan boleh dipelajari, ikon emosi dengan jangkaan, dan status 'loading' dengan maklum balas.",
       },
       {
-        id: "f4-3.1.2-q03",
-        kind: "match",
-        skill: "recall",
-        prompt:
-          "Padankan setiap elemen soal selidik Bentuk Skala Likert (1932) dengan maksud atau peranannya.",
-        pairs: [
-          { id: "p1", left: "Skala 5", right: "Amat Setuju, iaitu tahap persetujuan paling tinggi" },
-          { id: "p2", left: "Skala 4", right: "Setuju" },
-          { id: "p3", left: "Tujuan Bentuk Skala Likert", right: "Mengukur tahap persetujuan pengguna secara berperingkat" },
-          { id: "p4", left: "Skor min bagi satu item", right: "Jumlah skor semua responden dibahagi dengan bilangan responden" },
-          { id: "p5", left: "Item bernilai positif dan negatif", right: "Memberi gambaran penerimaan produk yang seimbang" },
+        id: "f4-3.1.2-q18",
+        kind: "sort",
+        skill: "understand",
+        prompt: "Asingkan setiap ciri kepada bentuk skala soal selidik yang betul.",
+        buckets: [
+          { id: "b1", label: "Skala Likert" },
+          { id: "b2", label: "Skala Guttman" },
         ],
-        explanation:
-          "Skala Likert mengukur tahap persetujuan secara berperingkat: skala 5 ialah Amat Setuju dan skala 4 ialah Setuju. Skor min sesuatu item ialah jumlah skor dibahagi bilangan responden, dan gabungan item positif serta negatif memberi gambaran yang seimbang. Buku teks (hlm. 322) menggunakan 3 = Tidak Setuju, 2 = Sangat Tidak Setuju dan 1 = Tidak Pasti. Borang lain boleh menggunakan susunan yang berbeza, jadi maksud setiap angka mesti dinyatakan dengan jelas.",
+        cards: [
+          { id: "c1", text: "Jawapan dipilih daripada 5 (Amat Setuju) hingga 1", bucket: "b1" },
+          { id: "c2", text: "Mengukur sejauh mana pengguna bersetuju", bucket: "b1" },
+          { id: "c3", text: "Jawapan hanya \"Ya\" atau \"Tidak\"", bucket: "b2" },
+          { id: "c4", text: "Memberi jawapan yang tegas", bucket: "b2" },
+        ],
+        explanation: "Skala Likert mempunyai beberapa peringkat persetujuan. Skala Guttman hanya mempunyai dua pilihan, jadi jawapannya tegas.",
       },
       {
         id: "f4-3.1.2-q04",
@@ -1136,22 +1107,20 @@ export const checkpoints: Checkpoint[] = [
           "Matlamat kebolehgunaan tercapai apabila pengguna mudah belajar menggunakan produk, mendapat kesan penggunaan yang baik dan berasa puas serta seronok.",
       },
       {
-        id: "f4-3.1-b06",
+        id: "f4-3.1-b19",
         kind: "multi",
         skill: "recall",
-        prompt:
-          "Pilih EMPAT kaedah yang dinyatakan dalam buku teks untuk menilai sesuatu produk interaktif.",
+        prompt: "Pilih EMPAT kaedah untuk **menilai** produk interaktif.",
         options: [
-          { id: "a", text: "Soal selidik" },
-          { id: "b", text: "Temu bual" },
-          { id: "c", text: "Pemerhatian" },
-          { id: "d", text: "Perbincangan ahli kumpulan dan refleksi" },
-          { id: "e", text: "Pengkompilan kod sumber ke bahasa mesin" },
-          { id: "f", text: "Penormalan pangkalan data ke bentuk 3NF" },
+          { id: "a", text: "Membina prototaip" },
+          { id: "b", text: "Pemerhatian" },
+          { id: "c", text: "Melukis papan cerita" },
+          { id: "d", text: "Soal selidik" },
+          { id: "e", text: "Temu bual" },
+          { id: "f", text: "Perbincangan ahli kumpulan dan refleksi" },
         ],
-        answer: ["a", "b", "c", "d"],
-        explanation:
-          "Pelbagai kaedah penilaian boleh digunakan untuk menilai produk interaktif seperti temu bual, pemerhatian, soal selidik, perbincangan ahli kumpulan dan refleksi.",
+        answer: ["b", "d", "e", "f"],
+        explanation: "Keempat-empat kaedah itu mengumpulkan pendapat atau tingkah laku pengguna. Papan cerita dan prototaip pula dihasilkan semasa mereka bentuk produk, bukan untuk menilainya.",
       },
       {
         id: "f4-3.1-b07",
@@ -1834,6 +1803,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         explanation: "Fungsi utama program ialah menerima input, mengira dan memaparkan jawapan. Reset ialah fungsi tambahan untuk mengosongkan nilai input yang ada.",
       },
+      {
+        id: "f4-3.2.1-q23",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap aktiviti reka bentuk interaksi dengan contohnya.",
+        pairs: [
+          { id: "p1", left: "Mengenal pasti keperluan", right: "Bertanya kepada pengguna perkara yang mereka perlukan" },
+          { id: "p2", left: "Membangunkan reka bentuk alternatif", right: "Melakar tiga idea skrin yang berbeza" },
+          { id: "p3", left: "Membina prototaip", right: "Menghasilkan gambaran awal yang boleh dicuba" },
+          { id: "p4", left: "Membuat penilaian", right: "Mengumpulkan maklum balas selepas pengguna mencuba" },
+        ],
+        explanation: "Keperluan dikenal pasti dahulu, beberapa idea dilakar, prototaip dibina, kemudian pengguna menilainya.",
+      },
     ],
   },
 
@@ -2055,33 +2037,17 @@ export const checkpoints: Checkpoint[] = [
           "Maklumat statik tidak berubah semasa sesi interaksi (seperti teks label 'Nombor 1'), manakala maklumat dinamik berubah mengikut interaksi pengguna dan perlu dipaparkan semula (seperti hasil jawapan).",
       },
       {
-        id: "f4-3.2.2-q08",
-        kind: "mcq",
-        skill: "analyse",
-        prompt:
-          "Mengapakah responden mencadangkan supaya butang kawalan 'Reset' dan 'Keluar' diasingkan daripada butang kawalan operasi '+', '–', '×' dan '÷'?",
-        options: [
-          {
-            id: "a",
-            text: "Untuk mengelakkan butang Reset/Keluar tertekan secara tidak sengaja semasa memilih operator",
-          },
-          {
-            id: "b",
-            text: "Kerana perisian Java NetBeans menghalang enam komponen jButton disusun dalam satu baris",
-            misconception: "mc-f4-3-komponen-swing-salah",
-          },
-          {
-            id: "c",
-            text: "Supaya butang 'Reset' dan 'Keluar' disembunyikan daripada murid Darjah 3 yang belum mahir menggunakannya",
-          },
-          {
-            id: "d",
-            text: "Untuk memaksa pengguna menutup program setiap kali selesai satu operasi tambah",
-          },
+        id: "f4-3.2.2-q19",
+        kind: "match",
+        skill: "apply",
+        prompt: "Pengguna memberikan komen tentang sebuah prototaip. Padankan setiap komen dengan penambahbaikan yang sesuai.",
+        pairs: [
+          { id: "p1", left: "\"Saya tertekan butang Reset semasa mahu menekan +\"", right: "Asingkan kedudukan Reset daripada butang operasi" },
+          { id: "p2", left: "\"Saya perlu mendekatkan mata untuk membaca\"", right: "Besarkan saiz teks" },
+          { id: "p3", left: "\"Saya tidak tahu apa yang perlu ditaip dalam kotak ini\"", right: "Tambah label pada medan teks" },
+          { id: "p4", left: "\"Warna latar dan warna tulisan hampir sama\"", right: "Tukar warna supaya teks lebih jelas" },
         ],
-        answer: "a",
-        explanation:
-          "Mengasingkan butang tindakan sistem (Reset/Keluar) daripada kumpulan butang operasi matematik meningkatkan kejelasan visual dan mengurangkan kesilapan pengguna.",
+        explanation: "Prototaip diperbaik berdasarkan maklum balas. Setiap penambahbaikan perlu menyelesaikan masalah yang disebut oleh pengguna.",
       },
       {
         id: "f4-3.2.2-q09",
@@ -2350,21 +2316,17 @@ export const checkpoints: Checkpoint[] = [
           "Jumlah keseluruhan peratusan ialah 100%. Maka peratusan 'Tidak' = 100% − 95.1% = 4.9%.",
       },
       {
-        id: "f4-3.2.3-q06",
-        kind: "input",
+        id: "f4-3.2.3-q22",
+        kind: "match",
         skill: "apply",
-        prompt:
-          "Satu item soal selidik Skala Likert dinilai oleh 10 orang pengguna dengan taburan berikut: 5 orang memilih skor 5, 3 orang memilih skor 4, dan 2 orang memilih skor 3. Hitung skor min (purata) bagi item tersebut.",
-        inputMode: "numeric",
-        placeholder: "Contoh: 4.1",
-        accept: ["4.3", "4.30"],
-        traps: [
-          { answer: "43", misconception: "mc-f4-3-kira-peratus-responden" },
-          { answer: "4", misconception: "mc-f4-3-kira-peratus-responden" },
-          { answer: "3.3", misconception: "mc-f4-3-kira-peratus-responden" },
+        prompt: "Seramai 20 orang pengguna menjawab soal selidik. Padankan bilangan jawapan \"Ya\" dengan peratusnya.",
+        pairs: [
+          { id: "p1", left: "18 orang", right: "90%" },
+          { id: "p2", left: "15 orang", right: "75%" },
+          { id: "p3", left: "12 orang", right: "60%" },
+          { id: "p4", left: "9 orang", right: "45%" },
         ],
-        explanation:
-          "Jumlah skor = (5 × 5) + (3 × 4) + (2 × 3) = 25 + 12 + 6 = 43. Skor min = 43 / 10 = 4.3.",
+        explanation: "Peratus = bilangan \"Ya\" ÷ jumlah pengguna × 100%. Contohnya 15 ÷ 20 × 100% = 75%.",
       },
       {
         id: "f4-3.2.3-q07",

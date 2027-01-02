@@ -191,20 +191,18 @@ export const checkpoints: Checkpoint[] = [
           "'Kriptos' bermaksud sembunyi manakala 'graphein' bermaksud untuk tulis — kajian tentang teknik kerahsiaan komunikasi data.",
       },
       {
-        id: "f3-2.1.1-q07",
+        id: "f3-2.1.1-q17",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Mengapakah keperluan terhadap kriptografi menjadi semakin mendesak pada zaman pengkomputeran moden?",
+        prompt: "Mengapakah kriptografi semakin diperlukan pada zaman ini?",
         options: [
-          { id: "a", text: "Kerana data sulit kini disimpan dan dihantar melalui Internet" },
-          { id: "b", text: "Kerana semua surat masih dihantar menggunakan burung merpati", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "c", text: "Untuk melambatkan kelajuan capaian laman sesawang", misconception: "mc-f3-21-perkhidmatan" },
-          { id: "d", text: "Untuk menambah saiz fail imej dan audio yang disimpan di dalam komputer", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "a", text: "Data yang disulitkan menggunakan ruang storan yang lebih kecil", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "b", text: "Komputer hanya boleh memproses data yang telah disulitkan", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "c", text: "Data yang disulitkan sampai lebih cepat kepada penerima", misconception: "mc-f3-21-perkhidmatan" },
+          { id: "d", text: "Data sulit disimpan dan dihantar melalui Internet, jadi ia boleh dicuri" },
         ],
-        answer: "a",
-        explanation:
-          "Maklumat sulit individu, masyarakat dan negara kini disimpan secara digital dan dihantar melalui rangkaian Internet yang terdedah kepada pencerobohan, maka kriptografi diperlukan untuk melindungi maklumat.",
+        answer: "d",
+        explanation: "Kriptografi melindungi maklumat sulit daripada dibaca oleh pihak yang tidak berhak. Tujuannya ialah keselamatan, bukan untuk mengecilkan fail atau mempercepat penghantaran.",
       },
       {
         id: "f3-2.1.1-q08",
@@ -336,6 +334,21 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Pengesahan mengenal pasti pihak yang terlibat dalam komunikasi. Dengan itu, penyamaran dapat dielakkan.",
       },
+      {
+        id: "f3-2.1.1-q18",
+        kind: "multi",
+        skill: "apply",
+        prompt: "Pilih SEMUA situasi yang memerlukan kriptografi.",
+        options: [
+          { id: "a", text: "Menampal poster hari sukan di papan kenyataan" },
+          { id: "b", text: "Menghantar laporan kesihatan pesakit kepada doktor" },
+          { id: "c", text: "Menghantar nombor akaun bank melalui Internet" },
+          { id: "d", text: "Mengumumkan tarikh cuti sekolah kepada semua orang" },
+          { id: "e", text: "Menyimpan kata laluan pengguna dalam pelayan" },
+        ],
+        answer: ["b", "c", "e"],
+        explanation: "Kriptografi melindungi maklumat sulit daripada dibaca atau diubah. Maklumat untuk orang awam tidak perlu dirahsiakan.",
+      },
     ],
   },
 
@@ -433,23 +446,18 @@ export const checkpoints: Checkpoint[] = [
           "Dalam kriptografi tidak simetri, sesiapa boleh menyulitkan mesej dengan kunci awam penerima, tetapi hanya kunci persendirian rahsia penerima boleh menyahsulitnya.",
       },
       {
-        id: "f3-2.1.2-q05",
-        kind: "sort",
+        id: "f3-2.1.2-q18",
+        kind: "match",
         skill: "recall",
-        prompt:
-          "Asingkan istilah proses sifer berikut mengikut peranannya sebagai **Data** atau **Mekanisme Kawalan**.",
-        buckets: [
-          { id: "data", label: "Bentuk Data Mesej" },
-          { id: "kawalan", label: "Algoritma & Kunci Kawalan" },
+        prompt: "Padankan setiap istilah dengan maksudnya.",
+        pairs: [
+          { id: "p1", left: "Teks biasa (plaintext)", right: "Mesej asal yang boleh dibaca" },
+          { id: "p2", left: "Teks sifer (ciphertext)", right: "Mesej yang telah disulitkan" },
+          { id: "p3", left: "Penyulitan", right: "Proses menukar mesej asal kepada bentuk rahsia" },
+          { id: "p4", left: "Nyahsulit", right: "Proses mendapatkan semula mesej asal" },
+          { id: "p5", left: "Kunci", right: "Nombor, huruf, perkataan atau simbol yang mengawal sifer" },
         ],
-        cards: [
-          { id: "c1", text: "Teks biasa (plaintext)", bucket: "data", misconception: "mc-f3-21-proses-kunci" },
-          { id: "c2", text: "Teks sifer (ciphertext)", bucket: "data", misconception: "mc-f3-21-proses-kunci" },
-          { id: "c3", text: "Pasangan algoritma sifer", bucket: "kawalan", misconception: "mc-f3-21-proses-kunci" },
-          { id: "c4", text: "Kunci (nombor, huruf, perkataan atau simbol)", bucket: "kawalan", misconception: "mc-f3-21-proses-kunci" },
-        ],
-        explanation:
-          "Teks biasa dan teks sifer ialah keadaan mesej sebelum dan selepas diproses menggunakan algoritma sifer berserta kunci.",
+        explanation: "Penyulitan menukar teks biasa kepada teks sifer. Nyahsulit melakukan yang sebaliknya. Kedua-duanya dikawal oleh kunci.",
       },
       {
         id: "f3-2.1.2-q06",
@@ -516,20 +524,18 @@ export const checkpoints: Checkpoint[] = [
           "Mesej yang disulitkan menggunakan kunci awam penerima hanya boleh dinyahsulit menggunakan kunci persendirian rahsia milik penerima itu sendiri.",
       },
       {
-        id: "f3-2.1.2-q10",
+        id: "f3-2.1.2-q17",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Apakah yang berlaku sekiranya pihak tidak berhak memintas suatu teks sifer tetapi TIDAK memiliki kunci nyahsulit?",
+        prompt: "Seorang penggodam memintas teks sifer tetapi tidak memiliki kunci nyahsulit. Apakah yang dilihatnya?",
         options: [
-          { id: "a", text: "Teks sifer kekal dalam bentuk tidak bermakna dan tidak dapat dinyahsulit kepada mesej asal" },
-          { id: "b", text: "Teks sifer bertukar sendiri menjadi teks biasa selepas 5 minit", misconception: "mc-f3-21-proses-kunci" },
-          { id: "c", text: "Komputer pengirim akan terpadam", misconception: "mc-f3-21-proses-kunci" },
-          { id: "d", text: "Mesej tersebut boleh terus dibaca seperti biasa", misconception: "mc-f3-21-proses-kunci" },
+          { id: "a", text: "Kunci nyahsulit, kerana ia sama dengan teks sifer", misconception: "mc-f3-21-proses-kunci" },
+          { id: "b", text: "Mesej asal, kerana kunci dihantar di dalam teks sifer", misconception: "mc-f3-21-proses-kunci" },
+          { id: "c", text: "Mesej asal, kerana penyulitan hanya menyembunyikan nama pengirim", misconception: "mc-f3-21-proses-kunci" },
+          { id: "d", text: "Aksara yang tidak bermakna" },
         ],
-        answer: "a",
-        explanation:
-          "Tanpa kunci nyahsulit yang betul, pihak ketiga hanya melihat rentetan aksara sifer yang tidak bermakna.",
+        answer: "d",
+        explanation: "Teks sifer hanya boleh ditukar kepada teks biasa dengan kunci nyahsulit yang betul. Tanpa kunci, ia kelihatan tidak bermakna.",
       },
       {
         id: "f3-2.1.2-q11",
@@ -914,6 +920,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "c",
         explanation: "`KATAK` dibaca sama dari depan dan dari belakang. Oleh itu, teks sifernya sama dengan teks biasa.",
       },
+      {
+        id: "f3-2.1.3-i-q21",
+        kind: "bug",
+        skill: "debug",
+        prompt: "`CUTI` disulitkan dengan Reverse cipher berdasarkan abjad, iaitu A menjadi Z, B menjadi Y dan seterusnya. Tekan langkah yang salah.",
+        lines: [
+          "C menjadi X",
+          "U menjadi F",
+          "T menjadi H",
+          "I menjadi R",
+        ],
+        answer: 2,
+        explanation: "T ialah huruf ke-7 dari belakang, jadi ia menjadi huruf ke-7 dari depan, iaitu G. Teks sifer yang betul ialah `XFGR`.",
+      },
     ],
   },
 
@@ -1079,20 +1099,17 @@ export const checkpoints: Checkpoint[] = [
           "Caesar Cipher menganjak abjad kepada abjad lain, sedangkan Pigpen Cipher menukar setiap abjad kepada simbol grafik berdasarkan garis sempadan.",
       },
       {
-        id: "f3-2.1.3-ii-q12",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Berapakah jumlah abjad yang ditempatkan pada dua grid `#` (9 + 9) dan dua silang `X` (4 + 4) dalam Pigpen Cipher piawai (Rajah 2.8)?",
-        options: [
-          { id: "a", text: "26 abjad (A hingga Z)" },
-          { id: "b", text: "16 abjad sahaja", misconception: "mc-f3-21-substitution" },
-          { id: "c", text: "20 abjad sahaja", misconception: "mc-f3-21-substitution" },
-          { id: "d", text: "36 aksara termasuk nombor secara lalai", misconception: "mc-f3-21-substitution" },
+        id: "f3-2.1.3-ii-q22",
+        kind: "match",
+        skill: "understand",
+        prompt: "Dalam Pigpen Cipher, 26 huruf diisi mengikut urutan A hingga Z. Setiap grid `#` ada 9 ruang dan setiap silang `X` ada 4 ruang. Urutannya ialah: `#` tanpa titik, `#` bertitik, `X` tanpa titik, `X` bertitik. Padankan setiap bentuk dengan hurufnya.",
+        pairs: [
+          { id: "p1", left: "`#` tanpa titik", right: "A hingga I" },
+          { id: "p2", left: "`#` bertitik", right: "J hingga R" },
+          { id: "p3", left: "`X` tanpa titik", right: "S hingga V" },
+          { id: "p4", left: "`X` bertitik", right: "W hingga Z" },
         ],
-        answer: "a",
-        explanation:
-          "Grid `#` tanpa titik (A–I = 9), grid `#` bertitik (J–R = 9), silang `X` tanpa titik (S–V = 4), dan silang `X` bertitik (W–Z = 4) berjumlah 26 abjad; variasi 0–9 pula ialah tambahan Thomas Hunter II.",
+        explanation: "9 + 9 + 4 + 4 = 26, cukup untuk semua huruf. Titik membezakan grid kedua daripada grid pertama.",
       },
       {
         id: "f3-2.1.3-ii-q13",
@@ -1521,6 +1538,19 @@ export const checkpoints: Checkpoint[] = [
         answer: "d",
         explanation: "Transposition cipher hanya mengubah kedudukan huruf. Hanya `RMUIA` mengandungi huruf yang sama dengan `RIMAU`, iaitu R, I, M, A dan U.",
       },
+      {
+        id: "f3-2.1.3-iii-q22",
+        kind: "match",
+        skill: "apply",
+        prompt: "Setiap perkataan disulitkan dengan **Rail Fence Cipher**, kunci = 2. Padankan perkataan dengan teks sifernya.",
+        pairs: [
+          { id: "p1", left: "BUKU", right: "BKUU" },
+          { id: "p2", left: "PENA", right: "PNEA" },
+          { id: "p3", left: "MEJA", right: "MJEA" },
+          { id: "p4", left: "KOTA", right: "KTOA" },
+        ],
+        explanation: "Huruf ke-1 dan ke-3 berada pada baris atas, huruf ke-2 dan ke-4 pada baris bawah. Baca baris atas dahulu, kemudian baris bawah.",
+      },
     ],
   },
 
@@ -1682,20 +1712,21 @@ export const checkpoints: Checkpoint[] = [
           "Abjad Rumi mempunyai 26 huruf, maka penceroboh hanya perlu menguji maksimum 25 anjakan untuk membaca teks biasa Caesar Cipher.",
       },
       {
-        id: "f3-2.1.4-q10",
-        kind: "mcq",
+        id: "f3-2.1.4-q21",
+        kind: "sort",
         skill: "understand",
-        prompt:
-          "Apakah kekuatan utama **Rail Fence Cipher** berbanding Reverse cipher mengikut halaman 47 buku teks?",
-        options: [
-          { id: "a", text: "Menggunakan kunci, iaitu bilangan baris" },
-          { id: "b", text: "Menggantikan huruf dengan gambar haiwan", misconception: "mc-f3-21-transposition" },
-          { id: "c", text: "Tidak memerlukan sebarang langkah nyahsulit", misconception: "mc-f3-21-transposition" },
-          { id: "d", text: "Menukarkan mesej kepada fail audio", misconception: "mc-f3-21-transposition" },
+        prompt: "Asingkan setiap ciri kepada kaedah sifer yang betul.",
+        buckets: [
+          { id: "b1", label: "Reverse Cipher" },
+          { id: "b2", label: "Rail Fence Cipher" },
         ],
-        answer: "a",
-        explanation:
-          "Rail Fence Cipher menggunakan kunci bilangan baris jadual yang mencampurkan kedudukan aksara mengikut corak zig-zag. Bilangan baris ini sukar diramal terus daripada teks sifer.",
+        cards: [
+          { id: "c1", text: "Huruf A hingga Z disongsangkan, jadi A menjadi Z", bucket: "b1" },
+          { id: "c2", text: "Mesej ditulis dari belakang ke hadapan", bucket: "b1" },
+          { id: "c3", text: "Huruf mesej ditulis dalam corak zig-zag", bucket: "b2" },
+          { id: "c4", text: "Kuncinya ialah bilangan baris", bucket: "b2" },
+        ],
+        explanation: "Reverse Cipher hanya menyongsangkan susunan. Rail Fence Cipher memerlukan kunci, iaitu bilangan baris, jadi ia lebih sukar diteka.",
       },
       {
         id: "f3-2.1.4-q11",
@@ -1991,20 +2022,18 @@ export const checkpoints: Checkpoint[] = [
           "Bagi maklumat berkerahsiaan tinggi, Columnar Transposition dipilih kerana struktur kunci lajurnya paling rumit diceroboh.",
       },
       {
-        id: "f3-2.1.5-q08",
+        id: "f3-2.1.5-q17",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Apakah faktor utama yang menjadi asas pemilihan sesuatu kaedah sifer oleh pengirim mesej (halaman 48 buku teks)?",
+        prompt: "Apakah yang perlu dinilai dahulu oleh pengirim sebelum memilih kaedah sifer?",
         options: [
           { id: "a", text: "Tahap kerahsiaan mesej dan situasi penggunaannya" },
-          { id: "b", text: "Jenama papan kekunci komputer pengirim", misconception: "mc-f3-21-pemilihan" },
-          { id: "c", text: "Panjang mesej dan bilangan huruf vokal di dalamnya", misconception: "mc-f3-21-pemilihan" },
-          { id: "d", text: "Warna dakwat pencetak", misconception: "mc-f3-21-pemilihan" },
+          { id: "b", text: "Jenis komputer yang digunakan oleh penerima", misconception: "mc-f3-21-pemilihan" },
+          { id: "c", text: "Bahasa yang digunakan dalam mesej", misconception: "mc-f3-21-pemilihan" },
+          { id: "d", text: "Bilangan perkataan dalam mesej sahaja", misconception: "mc-f3-21-pemilihan" },
         ],
         answer: "a",
-        explanation:
-          "Pengirim menilai tahap kerahsiaan maklumat (rendah, sederhana atau tinggi) serta situasi dan kekangan masa sebelum memilih kaedah sifer yang sepadan.",
+        explanation: "Mesej yang sangat rahsia memerlukan sifer yang lebih kuat. Situasi, seperti masa yang singkat, juga mempengaruhi pilihan.",
       },
       {
         id: "f3-2.1.5-q09",
@@ -2084,22 +2113,22 @@ export const checkpoints: Checkpoint[] = [
         explanation: "Reverse cipher dan Pigpen Cipher sesuai untuk kerahsiaan rendah. Mesej berkerahsiaan tinggi memerlukan kaedah yang lebih sukar diceroboh seperti Columnar Transposition.",
       },
       {
-        id: "f3-2.1.5-q14",
+        id: "f3-2.1.5-q18",
         kind: "sort",
         skill: "understand",
-        prompt: "Asingkan setiap perkara: adakah perlu dipertimbangkan semasa memilih kaedah sifer?",
+        prompt: "Asingkan setiap perkara: adakah ia perlu dipertimbangkan semasa memilih kaedah sifer?",
         buckets: [
-          { id: "perlu", label: "Perlu dipertimbangkan" },
-          { id: "tak", label: "Tidak berkaitan" },
+          { id: "b1", label: "Perlu dipertimbangkan" },
+          { id: "b2", label: "Tidak perlu dipertimbangkan" },
         ],
         cards: [
-          { id: "c1", text: "Masa yang ada untuk menyulitkan mesej", bucket: "perlu" },
-          { id: "c2", text: "Warna pen yang digunakan oleh penghantar", bucket: "tak" },
-          { id: "c3", text: "Tahap kerahsiaan mesej", bucket: "perlu" },
-          { id: "c4", text: "Umur telefon bimbit penerima", bucket: "tak" },
-          { id: "c5", text: "Kekuatan dan kelemahan kaedah sifer", bucket: "perlu" },
+          { id: "c1", text: "Masa yang ada untuk menyulitkan mesej", bucket: "b1" },
+          { id: "c2", text: "Tahap kerahsiaan mesej", bucket: "b1" },
+          { id: "c3", text: "Kekuatan dan kelemahan kaedah sifer", bucket: "b1" },
+          { id: "c4", text: "Jenis fon yang digunakan untuk menaip mesej", bucket: "b2" },
+          { id: "c5", text: "Umur penerima mesej", bucket: "b2" },
         ],
-        explanation: "Pemilihan kaedah sifer bergantung kepada situasi, seperti tahap kerahsiaan dan masa yang ada, serta kekuatan dan kelemahan kaedah itu.",
+        explanation: "Pemilihan sifer bergantung pada kerahsiaan mesej, masa yang ada, serta kekuatan dan kelemahan kaedah itu. Fon dan umur penerima tidak mengubah keselamatan mesej.",
       },
       {
         id: "f3-2.1.5-q15",
@@ -2128,6 +2157,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "c",
         explanation: "Setiap mesej mempunyai tahap kerahsiaan yang berlainan. Pengirim memilih kaedah sifer mengikut tahap kerahsiaan mesej itu.",
+      },
+      {
+        id: "f3-2.1.5-q19",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap kaedah sifer dengan keterangannya.",
+        pairs: [
+          { id: "p1", left: "Reverse cipher", right: "Pantas dan tidak memerlukan kunci" },
+          { id: "p2", left: "Caesar Cipher", right: "Kuncinya ialah nombor anjakan huruf" },
+          { id: "p3", left: "Columnar Transposition", right: "Kuncinya boleh berupa satu perkataan" },
+          { id: "p4", left: "Pigpen Cipher", right: "Huruf diganti dengan simbol" },
+        ],
+        explanation: "Reverse cipher sesuai untuk mesej yang kurang penting. Kaedah yang memerlukan kunci lebih sesuai untuk mesej yang lebih rahsia.",
       },
     ],
   },
@@ -2219,20 +2261,18 @@ export const checkpoints: Checkpoint[] = [
           "Praktis Komputer 2.1 memperkenalkan Codemoji (`codemoji.org`) yang menggantikan aksara teks biasa dengan simbol emoji berdasarkan kunci.",
       },
       {
-        id: "f3-2.1.6-q07",
+        id: "f3-2.1.6-q20",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Merujuk halaman 51 buku teks, apakah **dua perkara utama** yang wajib dititikberatkan semasa mencipta satu kaedah sifer yang baharu?",
+        prompt: "Anda mahu mencipta kaedah sifer yang baharu. Apakah dua perkara utama yang perlu difikirkan?",
         options: [
-          { id: "a", text: "Kelebihan dan kelemahan kaedah sifer yang akan dibangunkan" },
-          { id: "b", text: "Harga kertas dan ketebalan pen yang digunakan", misconception: "mc-f3-21-pemilihan" },
-          { id: "c", text: "Saiz skrin telefon pintar penerima sahaja", misconception: "mc-f3-21-pemilihan" },
-          { id: "d", text: "Menghapuskan keupayaan penerima untuk menyahsulit mesej", misconception: "mc-f3-21-proses-kunci" },
+          { id: "a", text: "Kelebihan dan kelemahan kaedah itu" },
+          { id: "b", text: "Tarikh dan masa mesej dihantar", misconception: "mc-f3-21-pemilihan" },
+          { id: "c", text: "Nama kaedah dan nama penciptanya", misconception: "mc-f3-21-pemilihan" },
+          { id: "d", text: "Bilangan vokal dan konsonan dalam mesej", misconception: "mc-f3-21-pemilihan" },
         ],
         answer: "a",
-        explanation:
-          "Setiap pencipta sifer baharu perlu menilai kelebihan (kekuatan melindungi rahsia) dan kelemahan (risiko jika kaedah/kunci terbocor) sifernya.",
+        explanation: "Kelebihan menunjukkan sejauh mana sifer melindungi rahsia. Kelemahan menunjukkan cara sifer itu boleh dipecahkan.",
       },
       {
         id: "f3-2.1.6-q08",
@@ -2283,20 +2323,18 @@ export const checkpoints: Checkpoint[] = [
           "Safri menetapkan kunci `k`, membina jadual pemetaan A–Z dengan putaran simbol, menyulitkan nama calon, dan berkongsi kunci dengan guru penasihat.",
       },
       {
-        id: "f3-2.1.6-q11",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Jika satu mesej disulitkan dengan **(1) Caesar Cipher** diikuti **(2) Rail Fence Cipher**, susun langkah yang betul bagi penerima untuk **menyahsulit** mesej tersebut.",
-        steps: [
-          { id: "s1", text: "Terima teks sifer serta kedua-dua kunci (kunci baris Rail Fence dan kunci anjakan Caesar)" },
-          { id: "s2", text: "Lakukan nyahsulit Rail Fence Cipher dahulu bagi memulihkan susunan kedudukan huruf" },
-          { id: "s3", text: "Lakukan nyahsulit Caesar Cipher pada hasil tersebut bagi memulihkan abjad asal" },
-          { id: "s4", text: "Baca teks biasa yang telah dipulihkan sepenuhnya" },
+        id: "f3-2.1.6-q21",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Sifer baharu: setiap huruf diganti dengan huruf **selepasnya** dalam abjad. Seorang murid menyulitkan `BUKU`. Tekan langkah yang salah.",
+        lines: [
+          "Huruf 1: B menjadi C",
+          "Huruf 2: U menjadi V",
+          "Huruf 3: K menjadi J",
+          "Huruf 4: U menjadi V",
         ],
-        misconception: "mc-f3-21-proses-kunci",
-        explanation:
-          "Nyahsulit sifer berlapis wajib dilakukan dalam tertib songsang daripada proses penyulitannya (nyahsulit lapisan luar Rail Fence dahulu, kemudian lapisan dalam Caesar).",
+        answer: 2,
+        explanation: "Huruf selepas K ialah L. J ialah huruf sebelum K. Teks sifer yang betul ialah `CVLV`.",
       },
       {
         id: "f3-2.1.6-q12",

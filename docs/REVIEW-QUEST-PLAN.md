@@ -12,7 +12,7 @@ Last updated: 24 December 2026. Update the status table when something changes.
 | 4 | Correct and richer teacher numbers | Done |
 | 5 | Form 1 to 5 dropdown when adding or editing a student | Done |
 | 6 | Textbook check: how much is used, and is it right | Done for all five forms |
-| 7 | English beside the Malay, for the teacher only | Done for all 4,473 questions and all crossword words |
+| 7 | English beside the Malay, for the teacher only | Done for all 4,555 questions and all crossword words |
 | 8 | A theme for each chapter, a joined path, games that feel different | Done |
 
 ## Decisions
@@ -31,8 +31,10 @@ Last updated: 24 December 2026. Update the status table when something changes.
 | | Form 1 | Form 2 | Form 3 | Form 4 | Form 5 | Total |
 |---|---|---|---|---|---|---|
 | Before | 471 | 404 | 480 | 695 | 634 | 2,684 |
-| Now | 715 | 664 | 800 | 1,207 | 1,087 | 4,473 |
+| Now | 715 | 683 | 820 | 1,231 | 1,106 | 4,555 |
 | Crossword words | 384 | 373 | 429 | 658 | 783 | 2,627 |
+
+**Formats.** A level mixes question formats, and each round spreads them out. Every level in Forms 2 to 5 has at least three.
 
 **Retries.** A new round takes questions the student has not seen, then the ones they got wrong, then the ones they know. Every level holds at least two full rounds, so the second round has no repeated question.
 

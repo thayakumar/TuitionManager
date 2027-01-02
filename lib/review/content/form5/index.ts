@@ -57,6 +57,6 @@ const chapters: Chapter[] = [
 export const form5: Curriculum = {
   form: 5,
   subject: "Sains Komputer",
-  version: "f5-v6-bm",
+  version: "f5-v7-bm",
   chapters,
 };

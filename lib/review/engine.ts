@@ -15,7 +15,8 @@ export { rng, shuffleWith };
 /**
  * Draw `count` items for a new attempt. Questions the student has never seen
  * come first, so a retry tests the topic and not the answers just shown. Then
- * come missed questions, then mastered ones.
+ * come missed questions, then mastered ones. Within each of those groups the
+ * formats are spread out, so a round never uses one format while others wait.
  */
 export function selectAttemptItems(
   pool: readonly Item[],
@@ -33,12 +34,21 @@ export function selectAttemptItems(
     else if (!seenIds.has(item.id)) unseen.push(item);
     else mastered.push(item);
   }
-  const ordered = [
-    ...shuffleWith(unseen, rand),
-    ...shuffleWith(missed, rand),
-    ...shuffleWith(mastered, rand),
-  ].slice(0, Math.min(count, pool.length));
-  return shuffleWith(ordered, rand).map((i) => i.id);
+  const limit = Math.min(count, pool.length);
+  const drawn: Item[] = [];
+  const perKind = new Map<string, number>();
+  for (const group of [unseen, missed, mastered]) {
+    const waiting = shuffleWith(group, rand);
+    while (waiting.length && drawn.length < limit) {
+      let next = 0;
+      for (let i = 1; i < waiting.length; i++)
+        if ((perKind.get(waiting[i].kind) ?? 0) < (perKind.get(waiting[next].kind) ?? 0)) next = i;
+      const [item] = waiting.splice(next, 1);
+      perKind.set(item.kind, (perKind.get(item.kind) ?? 0) + 1);
+      drawn.push(item);
+    }
+  }
+  return shuffleWith(drawn, rand).map((i) => i.id);
 }
 
 /** Strip every answer key and diagnostic tag before sending an item to the client. */

@@ -1,6 +1,6 @@
-# Form 2 Chapter 1 teaching audit, updated 1 January 2027. One line per question:
+# Form 2 Chapter 1 teaching audit, updated 2 January 2027. One line per question:
 # id | verdict | what it tests | why it is worth testing | textbook page and part | note
-# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+# Verdicts: keep (complete in itself), rewritten (corrected, or written again in a clearer form), new (replaces a removed question, or adds a new format to the level)
 1.1.1-q01 | keep | Features of base 8 and base 10 | Every conversion in this chapter depends on this | p. 4: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (stated in the book) |
 1.1.1-q02 | keep | Which numbers are valid in base 8 | Every conversion in this chapter depends on this | p. 4: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (book method, new case) |
 1.1.1-q03 | keep | Place values of base 8 and base 10 | Every conversion in this chapter depends on this | p. 4: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (stated in the book) |
@@ -17,6 +17,7 @@
 1.1.1-q14 | keep | The value of digit 6 in different places | Every conversion in this chapter depends on this | p. 3: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (book method, new case) |
 1.1.1-q15 | keep | What 32-bit means | Later questions use this term | p. 1: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (stated in the book) |
 1.1.1-q16 | keep | Why the Yuki people counted in eights | Checks the reason, not only the steps | p. 3: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (stated in the book) |
+1.1.1-q17 | new | Match each octal number with the octal number that comes after it. | Students use the method on a new case | p. 3: Perbezaan antara Nombor Perlapanan dan Nombor Perpuluhan (page of the closest question in this level) |
 1.1.2-i-q01 | keep | Converting 58 to base 8 | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-i-q02 | keep | Converting 83 to base 8 | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-i-q03 | keep | Converting 128 to base 8 | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
@@ -37,6 +38,7 @@
 1.1.2-i-q18 | keep | Converting 200 to base 8 | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-i-q19 | keep | Converting 350 to base 8 | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-i-q20 | keep | Missing remainders in the working | Doing the conversion is the skill of this standard | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (book method, new case) |
+1.1.2-i-q21 | new | A student converts 100₁₀ to octal. Tap the wrong step. | Students find a mistake and know how to fix it | p. 5: Penukaran Nombor Perpuluhan kepada Nombor Perlapanan (page of the closest question in this level) |
 1.1.2-ii-q01 | keep | Converting 74 from base 8 | Doing the conversion is the skill of this standard | p. 6: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (book method, new case) |
 1.1.2-ii-q02 | keep | Converting 314 from base 8 | Doing the conversion is the skill of this standard | p. 6: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (book method, new case) |
 1.1.2-ii-q03 | keep | Converting 701 from base 8 | Doing the conversion is the skill of this standard | p. 6: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (book method, new case) |
@@ -57,6 +59,7 @@
 1.1.2-ii-q18 | keep | Finding a missing digit | Doing the conversion is the skill of this standard | p. 3: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (book method, new case) |
 1.1.2-ii-q19 | keep | The last step of the method | Doing the conversion is the skill of this standard | p. 7: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (stated in the book) |
 1.1.2-ii-q20 | keep | A base 8 number that looks binary | Every conversion in this chapter depends on this | p. 6: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (book method, new case) |
+1.1.2-ii-q21 | new | A student converts 235₈ to decimal. Tap the wrong step. | Students find a mistake and know how to fix it | p. 6: Penukaran Nombor Perlapanan kepada Nombor Perpuluhan (page of the closest question in this level) |
 1.1.2-iii-q01 | keep | Converting 132 to binary | Doing the conversion is the skill of this standard | p. 8: Penukaran Nombor Perlapanan kepada Nombor Perduaan (stated in the book) |
 1.1.2-iii-q02 | keep | Converting 356 to binary | Doing the conversion is the skill of this standard | p. 8: Penukaran Nombor Perlapanan kepada Nombor Perduaan (book method, new case) |
 1.1.2-iii-q03 | keep | A number with a zero in the middle | Doing the conversion is the skill of this standard | p. 8: Penukaran Nombor Perlapanan kepada Nombor Perduaan (book method, new case) |
@@ -95,6 +98,7 @@
 1.1.2-iv-q18 | keep | Converting 1 followed by six zeros | Doing the conversion is the skill of this standard | p. 10: Penukaran Nombor Perduaan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-iv-q19 | keep | The total for one group | Doing the conversion is the skill of this standard | p. 10: Penukaran Nombor Perduaan kepada Nombor Perlapanan (book method, new case) |
 1.1.2-iv-q20 | keep | Which number gives three digits | Doing the conversion is the skill of this standard | p. 10: Penukaran Nombor Perduaan kepada Nombor Perlapanan (book method, new case) |
+1.1.2-iv-q21 | new | A student converts 1011110₂ to octal. Tap the wrong step. | Students find a mistake and know how to fix it | p. 10: Penukaran Nombor Perduaan kepada Nombor Perlapanan (page of the closest question in this level) |
 1.1.3-q01 | keep | Converting the code of A | Links characters to numbers, the aim of this standard | p. 12: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (book method, new case) |
 1.1.3-q02 | keep | Converting the code of B | Links characters to numbers, the aim of this standard | p. 12: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
 1.1.3-q03 | keep | Converting the code of G | Links characters to numbers, the aim of this standard | p. 13: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
@@ -102,7 +106,7 @@
 1.1.3-q05 | keep | Converting the code of the character 0 | Links characters to numbers, the aim of this standard | p. 12: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (book method, new case) |
 1.1.3-q06 | keep | Converting the code of T | Links characters to numbers, the aim of this standard | p. 15: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
 1.1.3-q07 | keep | From binary code to base 8 | Links characters to numbers, the aim of this standard | p. 13: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
-1.1.3-q08 | optional | How many characters one byte can show | Every conversion in this chapter depends on this | p. 12: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) | Beyond the book. The words "standard dan lanjutan" are not in the book. Remove them.
+1.1.3-q21 | new | Match each character with its ASCII code in octal. The decimal ASCII code is given in brackets. | Students use the method on a new case | p. 13: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (page of the closest question in this level) |
 1.1.3-q09 | keep | Counting three letters on in base 8 | Links characters to numbers, the aim of this standard | p. 13: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
 1.1.3-q10 | keep | The two methods for ASCII codes | Later questions use this term | p. 13: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (stated in the book) |
 1.1.3-q11 | keep | Converting the code of a space | Links characters to numbers, the aim of this standard | p. 12: Penukaran Pengekodan ASCII kepada Nombor Perlapanan Berdasarkan Aksara (book method, new case) |
@@ -131,6 +135,7 @@
 1.1.4-q14 | keep | Counting base 8 digits in a word | Links characters to numbers, the aim of this standard | p. 15: Hubung Kait Nombor Perlapanan dengan Kod ASCII dalam Bahasa Mesin (book method, new case) |
 1.1.4-q15 | keep | Where the signal goes first | Links characters to numbers, the aim of this standard | p. 14: Hubung Kait Nombor Perlapanan dengan Kod ASCII dalam Bahasa Mesin (stated in the book) |
 1.1.4-q16 | keep | One letter in three number systems | Links characters to numbers, the aim of this standard | p. 15: Hubung Kait Nombor Perlapanan dengan Kod ASCII dalam Bahasa Mesin (stated in the book) |
+1.1.4-q17 | new | The ASCII code of `'E'` is 69₁₀. What is the code in octal? Write the digits only. | Students use the method on a new case | p. 15: Hubung Kait Nombor Perlapanan dengan Kod ASCII dalam Bahasa Mesin (page of the closest question in this level) |
 1.1-q01 | keep | Converting 300 to base 8 | Mixed review of the section | p. 5: Cabaran Penguasaan 1.1: Sistem Nombor Perlapanan (book method, new case) |
 1.1-q02 | keep | Converting 127 from base 8 | Mixed review of the section | p. 6: Cabaran Penguasaan 1.1: Sistem Nombor Perlapanan (book method, new case) |
 1.1-q03 | keep | From binary to base 8 | Mixed review of the section | p. 10: Cabaran Penguasaan 1.1: Sistem Nombor Perlapanan (book method, new case) |
@@ -169,6 +174,7 @@
 1.2.1-q18 | keep | Which numbers are valid | Every conversion in this chapter depends on this | p. 19: Perbezaan antara Nombor Perenambelasan dan Nombor Perpuluhan (book method, new case) |
 1.2.1-q19 | keep | The value of digit B | Every conversion in this chapter depends on this | p. 19: Perbezaan antara Nombor Perenambelasan dan Nombor Perpuluhan (book method, new case) |
 1.2.1-q20 | keep | Three equal values and one different | Every conversion in this chapter depends on this | p. 20: Perbezaan antara Nombor Perenambelasan dan Nombor Perpuluhan (book method, new case) |
+1.2.1-q21 | new | Arrange these hexadecimal numbers from the smallest to the largest. | Students use the method on a new case | p. 20: Perbezaan antara Nombor Perenambelasan dan Nombor Perpuluhan (page of the closest question in this level) |
 1.2.2-i-q01 | keep | Converting 45 | Doing the conversion is the skill of this standard | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-i-q02 | keep | Converting 175 | Doing the conversion is the skill of this standard | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-i-q03 | keep | Converting 255 | Doing the conversion is the skill of this standard | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (book method, new case) |
@@ -189,6 +195,7 @@
 1.2.2-i-q18 | keep | Finishing the working for 700 | Doing the conversion is the skill of this standard | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-i-q19 | keep | How the two methods differ | Checks the reason, not only the steps | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-i-q20 | keep | A remainder of 10 written wrongly | Finding a mistake shows deeper understanding than a correct answer | p. 21: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (stated in the book) |
+1.2.2-i-q21 | new | Match each decimal number with the hexadecimal number of the same value. | Students use the method on a new case | p. 20: Penukaran Nombor Perpuluhan kepada Nombor Perenambelasan (page of the closest question in this level) |
 1.2.2-ii-q01 | keep | Converting 2A | Doing the conversion is the skill of this standard | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
 1.2.2-ii-q02 | keep | Converting B4 | Doing the conversion is the skill of this standard | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
 1.2.2-ii-q03 | keep | Converting 1F | Doing the conversion is the skill of this standard | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
@@ -209,6 +216,7 @@
 1.2.2-ii-q18 | keep | The number that replaces D | Every conversion in this chapter depends on this | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
 1.2.2-ii-q19 | keep | The wrong place value | Finding a mistake shows deeper understanding than a correct answer | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
 1.2.2-ii-q20 | keep | Which number is below 512 | Doing the conversion is the skill of this standard | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (book method, new case) |
+1.2.2-ii-q21 | new | A student converts 3B₁₆ to decimal. Tap the wrong step. | Students find a mistake and know how to fix it | p. 22: Penukaran Nombor Perenambelasan kepada Nombor Perpuluhan (page of the closest question in this level) |
 1.2.2-iii-q01 | keep | Four bits for A | Doing the conversion is the skill of this standard | p. 24: Penukaran Nombor Perenambelasan kepada Nombor Perduaan (stated in the book) |
 1.2.2-iii-q02 | keep | Converting 9F | Doing the conversion is the skill of this standard | p. 24: Penukaran Nombor Perenambelasan kepada Nombor Perduaan (book method, new case) |
 1.2.2-iii-q03 | keep | Converting C3 | Doing the conversion is the skill of this standard | p. 24: Penukaran Nombor Perenambelasan kepada Nombor Perduaan (book method, new case) |
@@ -247,6 +255,7 @@
 1.2.2-iv-q18 | keep | Converting data from a device | Doing the conversion is the skill of this standard | p. 26: Penukaran Nombor Perduaan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-iv-q19 | keep | The digit for group 1011 | Doing the conversion is the skill of this standard | p. 27: Penukaran Nombor Perduaan kepada Nombor Perenambelasan (book method, new case) |
 1.2.2-iv-q20 | keep | Grouping by three instead of four | Finding a mistake shows deeper understanding than a correct answer | p. 26: Penukaran Nombor Perduaan kepada Nombor Perenambelasan (book method, new case) |
+1.2.2-iv-q21 | new | Match each binary number with the hexadecimal number of the same value. | Students use the method on a new case | p. 26: Penukaran Nombor Perduaan kepada Nombor Perenambelasan (page of the closest question in this level) |
 1.2.3-q01 | keep | Converting the code of a | Links characters to numbers, the aim of this standard | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
 1.2.3-q02 | keep | Converting the code of A | Links characters to numbers, the aim of this standard | p. 31: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
 1.2.3-q03 | keep | Converting the code of @ | Links characters to numbers, the aim of this standard | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (book method, new case) |
@@ -258,7 +267,7 @@
 1.2.3-q09 | keep | Counting two letters on in base 16 | Links characters to numbers, the aim of this standard | p. 31: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
 1.2.3-q10 | keep | The code of the character 5 | Links characters to numbers, the aim of this standard | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (book method, new case) |
 1.2.3-q11 | keep | Converting the code of Y | Links characters to numbers, the aim of this standard | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (book method, new case) |
-1.2.3-q12 | optional | The gap between capital and small letters | Links characters to numbers, the aim of this standard | p. 20: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (book method, new case) | Beyond the book. Needs subtraction in base 16 and a rule the book never gives. Ask for the code of one given character.
+1.2.3-q21 | new | The ASCII code of `'M'` is 77₁₀. A student converts it to hexadecimal. Tap the wrong step. | Students find a mistake and know how to fix it | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (page of the closest question in this level) |
 1.2.3-q13 | keep | Why 97 cannot be written as base 16 | Checks the reason, not only the steps | p. 28: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
 1.2.3-q14 | keep | The second method | Later questions use this term | p. 29: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
 1.2.3-q15 | keep | Reading a table of codes | Links characters to numbers, the aim of this standard | p. 29: Penukaran Pengekodan ASCII kepada Nombor Perenambelasan Berdasarkan Aksara (stated in the book) |
@@ -283,6 +292,7 @@
 1.2.4-q15 | keep | What a character code is | Later questions use this term | p. 31: Hubung Kait Nombor Perenambelasan dengan Kod ASCII dalam Bahasa Mesin (stated in the book) |
 1.2.4-q16 | keep | The effect of one shared standard | Checks the reason, not only the steps | p. 31: Hubung Kait Nombor Perenambelasan dengan Kod ASCII dalam Bahasa Mesin (book method, new case) |
 1.2.4-q17 | keep | What an encoding system makes possible | Checks the reason, not only the steps | p. 31: Hubung Kait Nombor Perenambelasan dengan Kod ASCII dalam Bahasa Mesin (stated in the book) |
+1.2.4-q18 | new | The ASCII code of `'K'` is 75₁₀. What is the code in hexadecimal? Write it without the subscript. | Students use the method on a new case | p. 31: Hubung Kait Nombor Perenambelasan dengan Kod ASCII dalam Bahasa Mesin (page of the closest question in this level) |
 1.2-q01 | keep | From base 8 to base 16 | Mixed review of the section | p. 26: Cabaran Penguasaan Bab 1: Sistem Perlapanan & Perenambelasan (book method, new case) |
 1.2-q02 | keep | From base 16 to base 8 | Mixed review of the section | p. 10: Cabaran Penguasaan Bab 1: Sistem Perlapanan & Perenambelasan (book method, new case) |
 1.2-q03 | keep | Adding numbers from two bases | Mixed review of the section | p. 22: Cabaran Penguasaan Bab 1: Sistem Perlapanan & Perenambelasan (book method, new case) |

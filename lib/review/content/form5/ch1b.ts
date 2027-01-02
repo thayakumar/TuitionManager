@@ -311,6 +311,21 @@ export const checkpoints: Checkpoint[] = [
         answer: "b",
         explanation: "Arus tinggi atau ada arus ialah 1. Tiada arus dan arus rendah kedua-duanya ialah 0. Jadi turutannya 1, 0, 0, 1.",
       },
+      {
+        id: "f5-1.3.1-q17",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA sebab litar bersepadu (IC) sesuai digunakan dalam telefon pintar.",
+        options: [
+          { id: "a", text: "Ia berfungsi pada voltan yang rendah" },
+          { id: "b", text: "Saiznya kecil" },
+          { id: "c", text: "Ia hanya boleh mengandungi satu get logik" },
+          { id: "d", text: "Setiap komponennya dipasang satu demi satu dengan tangan" },
+          { id: "e", text: "Harganya murah" },
+        ],
+        answer: ["a", "b", "e"],
+        explanation: "Satu IC memuatkan banyak komponen dan get logik dalam cip yang kecil. Oleh itu, peranti boleh dibuat kecil tetapi berkuasa.",
+      },
     ],
   },
 
@@ -435,20 +450,24 @@ export const checkpoints: Checkpoint[] = [
           "Menurut ruangan Tahukah Anda (hlm. 42), jumlah input bagi semua get logik ialah dua atau lebih kecuali get TAK (penyongsang) yang mempunyai satu input sahaja.",
       },
       {
-        id: "f5-1.3.2-q08",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Apakah fungsi simbol **bulatan kecil** pada hujung muncung output bagi simbol get `TAK`, `TAK DAN`, `TAK ATAU`, dan `XTAKATAU`?",
-        options: [
-          { id: "a", text: "Menandakan operasi penyongsangan nilai logik (menukar 0 kepada 1 dan 1 kepada 0)" },
-          { id: "b", text: "Menandakan get tersebut mempunyai empat talian input", misconception: "mc-f5-1b-gate-symbols" },
-          { id: "c", text: "Menandakan get tersebut melakukan operasi tambah Boolean A + B", misconception: "mc-f5-1b-and-vs-or-boolean" },
-          { id: "d", text: "Menandakan sambungan wayar ke bumi (ground)", misconception: "mc-f5-1b-gate-symbols" },
+        id: "f5-1.3.2-q17",
+        kind: "sort",
+        skill: "recall",
+        prompt: "Asingkan setiap get logik: adakah simbolnya mempunyai **bulatan kecil** pada output?",
+        buckets: [
+          { id: "b1", label: "Ada bulatan kecil" },
+          { id: "b2", label: "Tiada bulatan kecil" },
         ],
-        answer: "a",
-        explanation:
-          "Bulatan kecil (inversion bubble) pada muncung simbol IEEE/ANSI menunjukkan output get tersebut disongsangkan oleh tindakan get TAK.",
+        cards: [
+          { id: "c1", text: "TAK", bucket: "b1" },
+          { id: "c2", text: "TAK DAN", bucket: "b1" },
+          { id: "c3", text: "TAK ATAU", bucket: "b1" },
+          { id: "c4", text: "XTAKATAU", bucket: "b1" },
+          { id: "c5", text: "DAN", bucket: "b2" },
+          { id: "c6", text: "ATAU", bucket: "b2" },
+          { id: "c7", text: "XATAU", bucket: "b2" },
+        ],
+        explanation: "Get yang namanya mengandungi TAK mempunyai bulatan kecil pada output.",
       },
       {
         id: "f5-1.3.2-q09",
@@ -743,34 +762,18 @@ export const checkpoints: Checkpoint[] = [
           "Jadual kebenaran get TAK DAN menghasilkan output `1, 1, 1, 0` bagi `(0,0), (0,1), (1,0), (1,1)` — iaitu 3 baris bernilai `1`.",
       },
       {
-        id: "f5-1.3.3-q12",
-        kind: "mcq",
+        id: "f5-1.3.3-q21",
+        kind: "multi",
         skill: "understand",
-        prompt:
-          "Apakah dua kegunaan utama membina **jadual kebenaran** mengikut halaman 42 buku teks?",
+        prompt: "Pilih DUA kegunaan **jadual kebenaran**.",
         options: [
-          {
-            id: "a",
-            text: "Menyemak output get/litar logik serta membuktikan teorem algebra Boolean.",
-          },
-          {
-            id: "b",
-            text: "Mengira kos elektrik cip silikon serta menentukan bilangan pin fizikal perumah plastik.",
-            misconception: "mc-f5-1b-ic-components",
-          },
-          {
-            id: "c",
-            text: "Menukar kod sumber Java terus kepada pangkalan data SQL.",
-          },
-          {
-            id: "d",
-            text: "Menggantikan semua get logik dalam komputer dengan suis mekanikal.",
-            misconception: "mc-f5-1b-ic-components",
-          },
+          { id: "a", text: "Mengukur kelajuan sesebuah litar logik" },
+          { id: "b", text: "Membuktikan teorem algebra Boolean" },
+          { id: "c", text: "Mengira bilangan get yang perlu dibeli" },
+          { id: "d", text: "Menyemak output get atau litar logik" },
         ],
-        answer: "a",
-        explanation:
-          "Buku teks (hlm. 42) menyatakan jadual kebenaran digunakan untuk menyemak output get/litar logik dan membuktikan kesetaraan teorem algebra Boolean.",
+        answer: ["b", "d"],
+        explanation: "Jadual kebenaran menyenaraikan semua gabungan input dan outputnya. Jadi kita boleh menyemak litar, atau menunjukkan dua ungkapan mempunyai output yang sama.",
       },
       {
         id: "f5-1.3.3-q13",
@@ -1203,6 +1206,23 @@ export const checkpoints: Checkpoint[] = [
           { answer: "1", misconception: "mc-f5-1b-nand-nor-invert" },
         ],
         explanation: "P = 1,1,0,0 dan Q = 1,1,0,1. Q . A = 0,0,0,1, lalu disongsangkan menjadi F = 1,1,1,0. Terdapat 3 baris dengan F = 1.",
+      },
+      {
+        id: "f5-1.3.4-q21",
+        kind: "sort",
+        skill: "apply",
+        prompt: "Litar ini mempunyai output F = A' + B. Asingkan setiap gabungan input mengikut outputnya.",
+        buckets: [
+          { id: "b1", label: "F = 1" },
+          { id: "b2", label: "F = 0" },
+        ],
+        cards: [
+          { id: "c1", text: "A = 0, B = 0", bucket: "b1" },
+          { id: "c2", text: "A = 0, B = 1", bucket: "b1" },
+          { id: "c3", text: "A = 1, B = 1", bucket: "b1" },
+          { id: "c4", text: "A = 1, B = 0", bucket: "b2" },
+        ],
+        explanation: "F ialah 0 hanya apabila A' dan B kedua-duanya 0, iaitu apabila A = 1 dan B = 0.",
       },
     ],
   },
@@ -2117,6 +2137,19 @@ export const checkpoints: Checkpoint[] = [
         ],
         answer: "b",
         explanation: "A'.B' bernilai 1 hanya apabila A = 0 dan B = 0. Get TAK ATAU, (A + B)', mempunyai jadual kebenaran yang sama, jadi satu get sudah memadai.",
+      },
+      {
+        id: "f5-1.3.7-q21",
+        kind: "match",
+        skill: "apply",
+        prompt: "Sebuah penggera mempunyai input A (pintu terbuka) dan B (suis hidup). Padankan setiap syarat penggera berbunyi dengan ungkapan Boolean.",
+        pairs: [
+          { id: "p1", left: "Pintu terbuka DAN suis hidup", right: "F = A · B" },
+          { id: "p2", left: "Pintu terbuka ATAU suis hidup", right: "F = A + B" },
+          { id: "p3", left: "Pintu tidak terbuka tetapi suis hidup", right: "F = A' · B" },
+          { id: "p4", left: "Pintu terbuka tetapi suis tidak hidup", right: "F = A · B'" },
+        ],
+        explanation: "DAN ditulis sebagai `·`, ATAU sebagai `+`, dan TAK sebagai tanda `'`. Perkataan \"tetapi\" di sini bermaksud kedua-dua keadaan mesti berlaku.",
       },
     ],
   },

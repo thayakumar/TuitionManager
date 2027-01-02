@@ -127,40 +127,21 @@ export const checkpoints: Checkpoint[] = [
           "Struktur skema jadual dibina dalam Design View terlebih dahulu sebelum rekod data dimasukkan dalam Datasheet View atau melalui borang.",
       },
       {
-        id: "f4-2.3.1-q03",
-        kind: "match",
+        id: "f4-2.3.1-q21",
+        kind: "sort",
         skill: "apply",
-        prompt:
-          "Berdasarkan Sistem Pinjaman Buku Sekolah, padankan setiap atribut dengan jenis data Microsoft Access yang paling sesuai.",
-        pairs: [
-          {
-            id: "p1",
-            left: "telefonPeminjam (contoh: 012-2222222)",
-            right: "Short Text (Text)",
-          },
-          {
-            id: "p2",
-            left: "tarikhPulang (contoh: 10-Okt-2016)",
-            right: "Date/Time",
-          },
-          {
-            id: "p3",
-            left: "statusPulang (Ya atau Tidak)",
-            right: "Yes/No",
-          },
-          {
-            id: "p4",
-            left: "jumlahDendaLewat (contoh: RM 2.50)",
-            right: "Currency",
-          },
-          {
-            id: "p5",
-            left: "sinopsisPenuhBuku (ulasan melebihi 1,000 aksara)",
-            right: "Long Text (Memo)",
-          },
+        prompt: "Jadual `PINJAMAN` dibina dalam Microsoft Access. Asingkan setiap atribut mengikut jenis data yang sesuai.",
+        buckets: [
+          { id: "b1", label: "Short Text" },
+          { id: "b2", label: "Date/Time" },
         ],
-        explanation:
-          "Nombor telefon mengandungi sifar pendahulu dan sengkang serta tidak dikira secara aritmetik, maka ia disimpan sebagai Short Text, manakala teks panjang melebihi 255 aksara menggunakan Long Text (Memo).",
+        cards: [
+          { id: "c1", text: "telefonPeminjam, contohnya 012-2222222", bucket: "b1", misconception: "mc-f4-2b-text-vs-number" },
+          { id: "c2", text: "namaPeminjam, contohnya Aina", bucket: "b1" },
+          { id: "c3", text: "tarikhPinjam, contohnya 3-Mac-2017", bucket: "b2" },
+          { id: "c4", text: "tarikhPulang, contohnya 10-Mac-2017", bucket: "b2" },
+        ],
+        explanation: "Nombor telefon disimpan sebagai teks supaya sifar di hadapan dan tanda `-` kekal. Tarikh menggunakan `Date/Time` supaya boleh dibandingkan.",
       },
       {
         id: "f4-2.3.1-q04",
@@ -519,19 +500,17 @@ export const checkpoints: Checkpoint[] = [
           "Jadual sumber dipilih terlebih dahulu sebelum menekan Create -> Form. Selepas borang terjana, penggubalan pada tab Format dan penyimpanan sebagai BorangPinjaman boleh dibuat dalam mana-mana urutan, jadi kedua-dua susunan diterima.",
       },
       {
-        id: "f4-2.3.2-q02",
-        kind: "order",
-        skill: "apply",
-        prompt:
-          "Susun langkah menghasilkan borang baharu dengan memilih atribut tertentu sahaja menggunakan `Form Wizard`.",
-        steps: [
-          { id: "s1", text: "Klik tab Create dan pilih ikon Form Wizard" },
-          { id: "s2", text: "Pilih jadual sumber daripada senarai Tables/Queries dan pindahkan atribut yang dikehendaki ke Selected Fields" },
-          { id: "s3", text: "Pilih susun atur borang seperti Columnar atau Tabular dan klik Next" },
-          { id: "s4", text: "Masukkan tajuk borang yang sesuai dan klik Finish untuk membuka borang" },
+        id: "f4-2.3.2-q18",
+        kind: "match",
+        skill: "understand",
+        prompt: "Padankan setiap pilihan borang Microsoft Access dengan kegunaannya.",
+        pairs: [
+          { id: "p1", left: "Split Form", right: "Mempamerkan borang dan jadual serentak" },
+          { id: "p2", left: "Multiple Items", right: "Mempamerkan beberapa rekod dalam satu borang" },
+          { id: "p3", left: "Form Design", right: "Mereka bentuk borang sendiri daripada borang kosong" },
+          { id: "p4", left: "Layout View", right: "Mengubah rupa borang yang telah dijana" },
         ],
-        explanation:
-          "Form Wizard memandu pembangun langkah demi langkah untuk memilih jadual/query, menentukan medan yang perlu dipaparkan, memilih susun atur dan menamakan borang.",
+        explanation: "Pilih jenis borang mengikut keperluan: melihat jadual bersama borang, melihat banyak rekod, atau mereka borang sendiri.",
       },
       {
         id: "f4-2.3.2-q03",
@@ -1181,6 +1160,20 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "Pengesahan data memastikan input dalam format yang sesuai dan dalam julat yang logikal. Formatnya betul kerana 160 ialah nombor, tetapi umur 160 tahun tidak logik.",
       },
+      {
+        id: "f4-2.3.3-q17",
+        kind: "order",
+        skill: "apply",
+        prompt: "Susun langkah menambah rekod baharu melalui borang Microsoft Access mengikut buku teks.",
+        steps: [
+          { id: "s1", text: "Tekan butang `Last record`" },
+          { id: "s2", text: "Tekan butang `New (blank) record`" },
+          { id: "s3", text: "Masukkan data rekod baharu" },
+          { id: "s4", text: "Klik kanan tab borang dan pilih `Save`" },
+          { id: "s5", text: "Klik kanan tab borang dan pilih `Close`" },
+        ],
+        explanation: "Pergi ke rekod terakhir, buka borang kosong, masukkan data, simpan, kemudian tutup borang.",
+      },
     ],
   },
 
@@ -1248,21 +1241,18 @@ export const checkpoints: Checkpoint[] = [
           'Sebuah rekod buku mempunyai satu nilai subjek pada satu masa; untuk mendapatkan buku subjek Sains mahupun Matematik, operator logik "Sains" Or "Matematik" (atau baris Or) mesti digunakan.',
       },
       {
-        id: "f4-2.3.4-q04",
-        kind: "input",
-        skill: "apply",
-        prompt:
-          "Lengkapkan ungkapan `Criteria` pada medan `noPanggilanBuku` menggunakan kata kunci `Like` dan aksara kad bebas (`wildcard`) Access supaya memaparkan semua buku yang nombor panggilannya bermula dengan `IPB`:",
-        code: "Field:    noPanggilanBuku\nTable:    BUKU\nCriteria: _______________",
-        accept: ['Like "IPB*"', "Like 'IPB*'"],
-        placeholder: 'Contoh: Like "..."',
-        traps: [
-          { answer: '"IPB*"', misconception: "mc-f4-2b-query-wildcard-syntax" },
-          { answer: 'Like "IPB%"', misconception: "mc-f4-2b-query-wildcard-syntax" },
-          { answer: '"IPB"', misconception: "mc-f4-2b-query-wildcard-syntax" },
+        id: "f4-2.3.4-q21",
+        kind: "bug",
+        skill: "debug",
+        prompt: "Query ini sepatutnya memaparkan buku bersubjek `Sains` sahaja, tetapi tiada buku dipaparkan. Tekan baris yang salah.",
+        lines: [
+          "Field:     namaBuku    | subjek",
+          "Table:     BUKU        | BUKU",
+          "Show:      ✓           | ✓",
+          "Criteria:  \"Sains\"     |",
         ],
-        explanation:
-          'Dalam Microsoft Access, carian corak awalan menggunakan operator Like bersama tanda asterisk (*) iaitu Like "IPB*" untuk mewakili sebarang jujukan aksara selepas IPB.',
+        answer: 3,
+        explanation: "`\"Sains\"` diletakkan di bawah `namaBuku`, jadi query mencari buku yang bernama \"Sains\". Kriteria itu sepatutnya berada di bawah `subjek`.",
       },
       {
         id: "f4-2.3.4-q05",
@@ -1300,57 +1290,33 @@ export const checkpoints: Checkpoint[] = [
           'Walaupun kotak Show bagi noPanggilanBuku tidak ditandakan, kriterianya "IPB051375" tetap menapis rekod PINJAMAN milik idPeminjam 125096, lalu memaparkan namaPeminjam "Francis Embong" daripada jadual PEMINJAM. Jika kriteria itu diabaikan, kedua-dua nama akan terpapar.',
       },
       {
-        id: "f4-2.3.4-q07",
-        kind: "mcq",
-        skill: "understand",
-        prompt:
-          "Dalam grid `Query Design` bagi satu jadual `PESERTA`, syarat `\"Perak\"` diletakkan pada baris `Criteria` di bawah medan `negeri`, manakala syarat `\"Lulus\"` diletakkan pada baris `Or` (baris di bawahnya) di bawah medan `keputusan`. Rekod manakah yang akan dipaparkan?",
+        id: "f4-2.3.4-q22",
+        kind: "multi",
+        skill: "trace",
+        prompt: "Dalam `Query Design`, kriteria `\"Perak\"` diletakkan di bawah medan `negeri`. Pilih SEMUA peserta yang dipaparkan.",
+        code: "PESERTA\nnama  | negeri | keputusan\nAmir  | Perak  | Lulus\nBala  | Johor  | Lulus\nChin  | Perak  | Gagal\nDiana | Kedah  | Gagal",
         options: [
-          { id: "a", text: "Semua peserta dari negeri Perak ATAU mana-mana peserta yang mendapat keputusan Lulus" },
-          {
-            id: "b",
-            text: "Hanya peserta yang berasal dari negeri Perak DAN serentak mendapat keputusan Lulus sahaja",
-            misconception: "mc-f4-2b-query-and-vs-or-row",
-          },
-          { id: "c", text: "Tiada rekod dipaparkan kerana dua atribut berbeza tidak boleh diuji dalam satu query" },
-          {
-            id: "d",
-            text: "Semua rekod peserta dari negeri selain Perak yang gagal dalam ujian",
-          },
+          { id: "a", text: "Amir" },
+          { id: "b", text: "Diana" },
+          { id: "c", text: "Bala", misconception: "mc-f4-2b-query-and-vs-or-row" },
+          { id: "d", text: "Chin" },
         ],
-        answer: "a",
-        explanation:
-          "Meletakkan dua syarat pada baris berlainan (satu pada baris Criteria dan satu lagi pada baris Or) menghasilkan operasi logik ATAU (OR), iaitu rekod yang memenuhi sekurang-kurangnya satu syarat akan dipaparkan.",
+        answer: ["a", "d"],
+        explanation: "Hanya ada satu syarat, iaitu `negeri` mesti `Perak`. Keputusan lulus atau gagal tidak disemak, jadi Chin turut dipaparkan.",
       },
       {
-        id: "f4-2.3.4-q08",
+        id: "f4-2.3.4-q23",
         kind: "mcq",
         skill: "understand",
-        prompt:
-          "Apakah fungsi menyahtanda (membuang tanda semak) pada kotak `Show` bagi sesuatu atribut di dalam grid `Query Design`?",
+        prompt: "Tanda semak pada kotak `Show` bagi atribut `telefon` dibuang dalam `Query Design`. Apakah kesannya?",
         options: [
-          {
-            id: "a",
-            text: "Lajur itu disembunyikan daripada hasil query, tetapi masih boleh digunakan dalam Sort dan Criteria",
-          },
-          {
-            id: "b",
-            text: "Lajur itu disembunyikan dan syarat Criteria padanya turut diabaikan sepenuhnya apabila query dijalankan",
-            misconception: "mc-f4-2b-query-show-checkbox",
-          },
-          {
-            id: "c",
-            text: "Atribut tersebut akan dipadamkan secara kekal daripada jadual asal pangkalan data",
-            misconception: "mc-f4-2b-datasheet-vs-design",
-          },
-          {
-            id: "d",
-            text: "Atribut tersebut ditukarkan secara automatik menjadi kunci primer baharu",
-          },
+          { id: "a", text: "`telefon` tidak dipaparkan dalam hasil query" },
+          { id: "b", text: "`telefon` dipadamkan daripada jadual asal", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { id: "c", text: "Rekod tanpa nombor telefon dipadamkan" },
+          { id: "d", text: "Nombor telefon disusun secara menurun" },
         ],
         answer: "a",
-        explanation:
-          "Opsyen Show mengawal sama ada lajur atribut dipamerkan dalam output query; pengguna sering menyembunyikan lajur kriteria yang sudah diketahui nilainya supaya paparan hasil lebih kemas.",
+        explanation: "`Show` hanya menentukan sama ada atribut dipaparkan dalam hasil query. Data dalam jadual tidak berubah.",
       },
       {
         id: "f4-2.3.4-q09",
@@ -1567,19 +1533,17 @@ export const checkpoints: Checkpoint[] = [
           "Dengan memilih objek query terlebih dahulu lalu menekan Create -> Report, Microsoft Access terus membina laporan yang memaparkan rekod-rekod hasil tapisan query tersebut. Selepas laporan terjana, menyunting formatnya dan menyimpannya sebagai LaporanPinjamanLewat boleh dibuat dalam mana-mana urutan.",
       },
       {
-        id: "f4-2.3.5-q02",
-        kind: "order",
+        id: "f4-2.3.5-q17",
+        kind: "match",
         skill: "apply",
-        prompt:
-          "Susun langkah menjana laporan terperinci yang dikumpulkan dan diisih berdasarkan hasil `query` menggunakan `Report Wizard`.",
-        steps: [
-          { id: "s1", text: "Klik tab Create dan pilih ikon Report Wizard" },
-          { id: "s2", text: "Pilih objek query sumber daripada senarai Tables/Queries dan masukkan medan yang diperlukan ke Selected Fields" },
-          { id: "s3", text: "Tentukan aras pengumpulan (Grouping) serta tertib isihan (Sort order) bagi rekod laporan" },
-          { id: "s4", text: "Pilih susun atur serta orientasi halaman (Portrait/Landscape), namakan laporan dan klik Finish" },
+        prompt: "Padankan setiap kehendak dengan pilihan Microsoft Access yang betul.",
+        pairs: [
+          { id: "p1", left: "Menjana laporan daripada query yang dipilih", right: "Tab Create, kemudian ikon Report" },
+          { id: "p2", left: "Mengubah persembahan laporan secara manual", right: "Design View" },
+          { id: "p3", left: "Melihat rupa laporan sebelum dicetak", right: "Print Preview" },
+          { id: "p4", left: "Mencetak laporan di atas kertas", right: "Print" },
         ],
-        explanation:
-          "Report Wizard memudahkan pembangun memilih query sumber, mengumpulkan rekod mengikut kategori, menetapkan urutan isihan dan memilih orientasi kertas sebelum laporan terhasil.",
+        explanation: "Query dipilih dahulu, laporan dijana, persembahannya diubah jika perlu, pratonton disemak, dan akhirnya laporan dicetak.",
       },
       {
         id: "f4-2.3.5-q03",
@@ -1717,34 +1681,19 @@ export const checkpoints: Checkpoint[] = [
           "Borang mengendalikan interaksi input/edit rekod demi rekod oleh pengguna, manakala laporan mempersembahkan hasil carian atau rumusan data dalam bentuk sedia cetak.",
       },
       {
-        id: "f4-2.3.5-q09",
-        kind: "mcq",
-        skill: "apply",
-        prompt:
-          "Sekiranya tiga rekod pinjaman lewat yang baharu dimasukkan ke dalam jadual `PINJAMAN` pada hari ini, apakah yang perlu dilakukan untuk memastikan `LaporanPinjamanLewat` memaparkan data terkini?",
+        id: "f4-2.3.5-q18",
+        kind: "multi",
+        skill: "understand",
+        prompt: "Pilih SEMUA kegunaan laporan yang dijana daripada query.",
         options: [
-          {
-            id: "a",
-            text: "Buka semula LaporanPinjamanLewat kerana ia menilai semula hasil terkini daripada QueryPeminjamLewat secara automatik",
-          },
-          {
-            id: "b",
-            text: "Padamkan laporan lama dan bina semula laporan baharu dari awal melalui Create -> Report setiap hari",
-          },
-          {
-            id: "c",
-            text: "Taipkan ketiga-tiga rekod baharu tersebut secara manual di dalam Design View laporan",
-            misconception: "mc-f4-2b-report-edits-data",
-          },
-          {
-            id: "d",
-            text: "Tukarkan jenis data tarikhPulang daripada Date/Time kepada Short Text terlebih dahulu",
-            misconception: "mc-f4-2b-text-vs-number",
-          },
+          { id: "a", text: "Menetapkan kunci primer jadual", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { id: "b", text: "Bahan untuk mesyuarat" },
+          { id: "c", text: "Menambah rekod baharu ke dalam jadual", misconception: "mc-f4-2b-report-edits-data" },
+          { id: "d", text: "Membantu organisasi membuat keputusan" },
+          { id: "e", text: "Membantu dalam penerbitan" },
         ],
-        answer: "a",
-        explanation:
-          "Objek laporan dihubungkan secara langsung kepada query sumbernya; setiap kali laporan dibuka, query dijalankan secara dinamik terhadap data jadual yang paling mutakhir.",
+        answer: ["b", "d", "e"],
+        explanation: "Laporan mempersembahkan data dalam bentuk yang mudah difahami. Rekod baharu dimasukkan melalui borang atau jadual, bukan laporan.",
       },
       {
         id: "f4-2.3.5-q10",
@@ -1988,20 +1937,19 @@ export const checkpoints: Checkpoint[] = [
           "Argumen Data Mode bagi OpenForm mempunyai tiga pilihan iaitu Read-Only (baca sahaja), Edit (boleh sunting rekod sedia ada) dan Add (borang kosong untuk rekod baharu). Datasheet ialah pilihan bagi argumen View, bukan Data Mode.",
       },
       {
-        id: "f4-2.3.6-q08",
-        kind: "mcq",
-        skill: "recall",
-        prompt:
-          "Mengikut Standard Pembelajaran 2.3.6, tiga komponen utama yang perlu terkandung dalam menu antara muka (`Switchboard`) bagi satu sistem maklumat mudah ialah...",
+        id: "f4-2.3.6-q21",
+        kind: "multi",
+        skill: "apply",
+        prompt: "Menu utama (`Switchboard`) dibina untuk pengguna sistem pinjaman buku. Pilih SEMUA butang yang sesuai dalam menu itu.",
         options: [
-          { id: "a", text: "Borang, Laporan dan Keluar dari sistem" },
-          { id: "b", text: "Kamus data, Rajah Alir Data (DFD) dan Skema 0NF", misconception: "mc-f4-2b-data-dict-vs-dfd" },
-          { id: "c", text: "Design View, Relationships dan Field Size", misconception: "mc-f4-2b-datasheet-vs-design" },
-          { id: "d", text: "AutoNumber, Currency dan Validation Rule" },
+          { id: "a", text: "Keluar dari sistem" },
+          { id: "b", text: "Buka laporan pinjaman" },
+          { id: "c", text: "Tukar kunci primer jadual", misconception: "mc-f4-2b-datasheet-vs-design" },
+          { id: "d", text: "Buka borang pinjaman" },
+          { id: "e", text: "Tukar jenis data atribut", misconception: "mc-f4-2b-datasheet-vs-design" },
         ],
-        answer: "a",
-        explanation:
-          "Sistem maklumat mudah melalui Switchboard menyediakan navigasi lengkap kepada pengguna untuk mengakses Borang (input/kemas kini), menjana Laporan dan Keluar dari sistem dengan selamat.",
+        answer: ["a", "b", "d"],
+        explanation: "Menu utama membantu pengguna membuka borang, membuka laporan dan keluar. Struktur jadual hanya diubah oleh pembangun pangkalan data, bukan pengguna biasa.",
       },
       {
         id: "f4-2.3.6-q09",
@@ -2304,35 +2252,22 @@ export const checkpoints: Checkpoint[] = [
           "Kamus data memperincikan setiap atribut dari segi nama, jenis data, format/saiz dan penerangan supaya tiada kekeliruan takrifan data semasa membina jadual.",
       },
       {
-        id: "f4-2.3.7-q04",
-        kind: "match",
+        id: "f4-2.3.7-q17",
+        kind: "sort",
         skill: "understand",
-        prompt:
-          "Padankan peranan individu serta kategori dokumentasi sistem pangkalan data dengan tanggungjawab atau tujuannya.",
-        pairs: [
-          {
-            id: "p1",
-            left: "Pereka bentuk pangkalan data",
-            right: "Menghasilkan model konsep, skema hubungan ternormal dan dokumentasi reka bentuk awal",
-          },
-          {
-            id: "p2",
-            left: "Pembangun pangkalan data",
-            right: "Membina, mengubah suai dan menguji objek pangkalan data berpandukan dokumen reka bentuk",
-          },
-          {
-            id: "p3",
-            left: "Pentadbir pangkalan data",
-            right: "Merujuk dokumentasi teknikal untuk mengkonfigurasi, menyelenggara dan memelihara integriti data",
-          },
-          {
-            id: "p4",
-            left: "Dokumentasi pengguna (manual pengguna)",
-            right: "Panduan langkah demi langkah kepada pengguna akhir cara mengendalikan menu Switchboard, borang dan laporan",
-          },
+        prompt: "Asingkan setiap kerja mengikut orang yang melakukannya.",
+        buckets: [
+          { id: "b1", label: "Pereka bentuk pangkalan data" },
+          { id: "b2", label: "Pembangun pangkalan data" },
+          { id: "b3", label: "Pentadbir pangkalan data" },
         ],
-        explanation:
-          "Dokumentasi teknikal menghubungkan pereka bentuk, pembangun dan pentadbir pangkalan data, manakala dokumentasi pengguna membimbing pengguna akhir mengoperasikan sistem.",
+        cards: [
+          { id: "c1", text: "Menghasilkan model konsep", bucket: "b1" },
+          { id: "c2", text: "Menghasilkan skema hubungan", bucket: "b1" },
+          { id: "c3", text: "Membina jadual, borang dan query mengikut reka bentuk", bucket: "b2" },
+          { id: "c4", text: "Menyelenggara pangkalan data yang sedang digunakan", bucket: "b3" },
+        ],
+        explanation: "Dokumentasi menghubungkan ketiga-tiganya: pereka bentuk merancang, pembangun membina mengikut rancangan, dan pentadbir menyelenggara.",
       },
       {
         id: "f4-2.3.7-q05",
@@ -2674,27 +2609,18 @@ export const checkpoints: Checkpoint[] = [
           'Kedua-dua syarat berada pada baris Criteria yang sama (logik AND): idPeminjam = "125007" DAN tarikhPulang < 12-Okt-2016. Hanya rekod 1 dan rekod 2 memenuhi kedua-dua syarat tersebut.',
       },
       {
-        id: "f4-2.3-b05",
+        id: "f4-2.3-b19",
         kind: "bug",
         skill: "debug",
-        prompt:
-          "Pustakawan ingin membina `query` satu jadual untuk memaparkan buku yang bersubjek `\"Komputer\"` DAN diterbitkan oleh pengarang bermula huruf `\"M\"` serentak. Walau bagaimanapun, hasil carian turut memaparkan buku subjek Sains karangan Maruyama. Ketik baris tetapan grid `Query Design` yang mengandungi ralat logik.",
+        prompt: "Query ini sepatutnya memaparkan pinjaman yang **sudah lewat**, tetapi ia memaparkan pinjaman yang belum sampai tarikh pulangnya. `Date()` ialah tarikh hari ini. Tekan baris yang salah.",
         lines: [
-          "Field:    namaBuku   | subjek       | pengarang",
-          "Table:    BUKU       | BUKU         | BUKU",
-          "Sort:     Ascending  |              |",
-          "Show:     [✓]        | [✓]          | [✓]",
-          'Criteria:            | "Komputer"   |',
-          'Or:                  |              | Like "M*"',
+          "Field:     idPeminjam  | tarikhPulang",
+          "Table:     PINJAMAN    | PINJAMAN",
+          "Show:      ✓           | ✓",
+          "Criteria:              | >Date()",
         ],
-        answer: 5,
-        lineTraps: {
-          "2": "mc-f4-2b-query-show-checkbox",
-          "3": "mc-f4-2b-query-show-checkbox",
-          "4": "mc-f4-2b-query-and-vs-or-row",
-        },
-        explanation:
-          'Meletakkan Like "M*" pada baris Or (baris ke-6) mewujudkan syarat ATAU; syarat tersebut mesti diletakkan pada baris Criteria yang sama dengan "Komputer" untuk membentuk syarat DAN (AND).',
+        answer: 3,
+        explanation: "Pinjaman lewat mempunyai tarikh pulang **sebelum** hari ini, jadi kriterianya ialah `<Date()`.",
       },
       {
         id: "f4-2.3-b06",
@@ -3326,6 +3252,25 @@ export const checkpoints: Checkpoint[] = [
         answer: "a",
         explanation: "Dalam `2NF`, alamat Maju Jaya berulang pada tiga baris. Dalam jadual `PEMBEKAL`, setiap pembekal ada satu rekod sahaja, jadi alamat itu disimpan sekali.",
       },
+      {
+        id: "f4-2.4.1-q19",
+        kind: "sort",
+        skill: "analyse",
+        prompt: "Data kursus disimpan dalam tiga jadual yang ternormal. Asingkan setiap atribut ke dalam jadualnya.",
+        buckets: [
+          { id: "b1", label: "PESERTA (kunci: nokp)" },
+          { id: "b2", label: "KURSUS (kunci: kodKursus)" },
+          { id: "b3", label: "UJIAN (kunci: nokp dan kodKursus)" },
+        ],
+        cards: [
+          { id: "c1", text: "nama peserta", bucket: "b1" },
+          { id: "c2", text: "telefon peserta", bucket: "b1" },
+          { id: "c3", text: "nama kursus", bucket: "b2" },
+          { id: "c4", text: "tarikh peserta mengambil ujian", bucket: "b3" },
+          { id: "c5", text: "markah ujian peserta", bucket: "b3" },
+        ],
+        explanation: "Atribut disimpan bersama kunci yang menentukannya. Markah memerlukan peserta dan kursus, jadi ia berada dalam `UJIAN`.",
+      },
     ],
   },
 
@@ -3469,33 +3414,16 @@ export const checkpoints: Checkpoint[] = [
           "Tanpa memilih kedua-dua baris secara serentak menggunakan kekunci Ctrl, menekan ikon Primary Key pada baris baharu hanya akan mengalihkan kunci tunggal ke baris tersebut.",
       },
       {
-        id: "f4-2.4.2-q08",
-        kind: "mcq",
+        id: "f4-2.4.2-q18",
+        kind: "match",
         skill: "apply",
-        prompt:
-          "Dalam pembinaan jadual `UJIAN` (Jadual 2.4.9 buku teks), apakah fungsi menggunakan `Lookup Wizard` pada atribut kunci asing `kodKursus`?",
-        options: [
-          {
-            id: "a",
-            text: "Memaparkan senarai nilai kodKursus yang sah daripada jadual induk KURSUS",
-          },
-          {
-            id: "b",
-            text: "Menjana laporan cetakan bagi semua peserta yang gagal dalam kursus tersebut secara automatik",
-            misconception: "mc-f4-2b-report-edits-data",
-          },
-          {
-            id: "c",
-            text: "Menukarkan jadual UJIAN daripada bentuk 3NF kembali kepada bentuk 0NF",
-          },
-          {
-            id: "d",
-            text: "Menggantikan fungsi Switchboard sebagai menu utama aplikasi",
-          },
+        prompt: "Jadual `UJIAN` dan `PESERTA` sedang dibina dalam Microsoft Access. Padankan setiap kehendak dengan tetapan yang betul.",
+        pairs: [
+          { id: "p1", left: "Menyambung `kodKursus` kepada atribut `kodKursus` dalam jadual `KURSUS`", right: "Lookup Wizard" },
+          { id: "p2", left: "Hanya menerima \"Lelaki\" atau \"Wanita\"", right: "Validation Rule" },
+          { id: "p3", left: "Memastikan setiap peserta mempunyai nilai `nokp` yang unik", right: "Primary Key" },
         ],
-        answer: "a",
-        explanation:
-          "Lookup Wizard memudahkan pengguna memilih nilai kunci asing kodKursus yang sedia wujud daripada jadual KURSUS melalui senarai pilihan, sekali gus mengelakkan ralat salah taip.",
+        explanation: "`Lookup Wizard` menyambungkan atribut kepada jadual lain, `Validation Rule` mengehadkan nilai yang diterima, dan kunci primer memastikan nilai tidak berulang.",
       },
       {
         id: "f4-2.4.2-q09",

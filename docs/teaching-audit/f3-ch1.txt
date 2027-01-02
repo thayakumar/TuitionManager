@@ -1,6 +1,6 @@
-# Form 3 Chapter 1 teaching audit, updated 1 January 2027. One line per question:
+# Form 3 Chapter 1 teaching audit, updated 2 January 2027. One line per question:
 # id | verdict | what it tests | why it is worth testing | textbook page and part | note
-# Verdicts: keep (complete in itself), rewritten (corrected or given its missing information), new (written to replace a removed question), optional (correct and complete; the note says how it could be better)
+# Verdicts: keep (complete in itself), rewritten (corrected, or written again in a clearer form), new (replaces a removed question, or adds a new format to the level)
 1.1.1-i-q01 | keep | Input, process and output of a program | Input, process and output are planned before any code | p. 20: Fasa Analisis Masalah (stated in the book) |
 1.1.1-i-q02 | keep | Work that belongs to the analysis phase | Knowing what each phase does is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) |
 1.1.1-i-q03 | keep | Breaking down a water tank problem | Matching a thinking technique to its use is the skill of this standard | p. 3: Fasa Analisis Masalah (book method, new case) |
@@ -10,7 +10,7 @@
 1.1.1-i-q07 | keep | The technique used in the analysis phase | Matching a thinking technique to its use is the skill of this standard | p. 3: Fasa Analisis Masalah (stated in the book) |
 1.1.1-i-q08 | keep | The first programmer | Later questions use this term | p. 3: Fasa Analisis Masalah (stated in the book) |
 1.1.1-i-q09 | keep | Why customers are interviewed | Checks the reason, not only the steps | p. 3: Fasa Analisis Masalah (stated in the book) |
-1.1.1-i-q10 | optional | Input for a BMI program | Input, process and output are planned before any code | p. ?: Fasa Analisis Masalah (not stated in the book) | Could be sharper. The BMI formula is not in this book, and the other options are jokes. Give the formula and believable options.
+1.1.1-i-q18 | rewritten | A program calculates BMI with the formula BMI = weight ÷ (height × height). In the problem analysis phase, choose... | Students compare cases and choose correctly | p. 2: Fasa Analisis Masalah (page of the closest question in this level) |
 1.1.1-i-q11 | keep | What computational thinking means | Later questions use this term | p. 2: Fasa Analisis Masalah (stated in the book) |
 1.1.1-i-q12 | keep | Recognising computational thinking | Matching a thinking technique to its use is the skill of this standard | p. 2: Fasa Analisis Masalah (book method, new case) |
 1.1.1-i-q13 | keep | Who takes part in the phases | Later questions use this term | p. 2: Fasa Analisis Masalah (stated in the book) |
@@ -35,6 +35,7 @@
 1.1.1-ii-q15 | keep | The symbol for a calculation | Later questions use this term | p. 5: Fasa Reka Bentuk Atur Cara (stated in the book) |
 1.1.1-ii-q16 | keep | Leaving out a detail that does not matter | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (book method, new case) |
 1.1.1-ii-q17 | keep | The pattern in two formulas | Matching a thinking technique to its use is the skill of this standard | p. 4: Fasa Reka Bentuk Atur Cara (book method, new case) |
+1.1.1-ii-q18 | new | Match each flowchart symbol with its use. | Students need this term or fact before they can use it | p. 5: Fasa Reka Bentuk Atur Cara (page of the closest question in this level) |
 1.1.1-iii-q01 | keep | Reading a decimal number | Turning a plan into Python is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) |
 1.1.1-iii-q02 | keep | The multiplication symbol | Turning a plan into Python is the skill of this standard | p. 7: Fasa Pengekodan (stated in the book) |
 1.1.1-iii-q03 | keep | The perimeter shown | Tracing shows whether the code is really understood | p. 11: Fasa Pengekodan (stated in the book) |
@@ -75,15 +76,16 @@
 1.1.1-iv-q20 | keep | Dividing by zero | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
 1.1.1-iv-q21 | keep | Adding instead of subtracting | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
 1.1.1-iv-q22 | keep | A missing quotation mark | Finding a mistake shows deeper understanding than reading a correct answer | p. 9: Fasa Pengujian & Penyahpepijatan (book method, new case) |
+1.1.1-iv-q23 | new | This code has a logic error. What number is displayed when the length is 2 and the width is 3? | Students follow the steps and predict the result | p. 11: Fasa Pengujian & Penyahpepijatan (page of the closest question in this level) |
 1.1.1-v-q01 | keep | The types of documentation | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) |
 1.1.1-v-q02 | keep | Matching information to its document | Choosing the right document is the skill of this standard | p. 15: Fasa Dokumentasi (stated in the book) |
 1.1.1-v-q03 | keep | Thinking techniques in documentation | Matching a thinking technique to its use is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) |
-1.1.1-v-q04 | optional | Comment symbols and shortcut keys | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) | Could be sharper. The shortcut keys are only in a picture and do not test documentation. Keep the comment symbols.
+1.1.1-v-q17 | rewritten | Sort each Python line: is it a comment (ignored when the program runs) or an instruction (carried out)? | Students use the method on a new case | p. 14: Fasa Dokumentasi (page of the closest question in this level) |
 1.1.1-v-q05 | keep | Matching a question to its document | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (book method, new case) |
 1.1.1-v-q06 | keep | The two kinds of external documentation | Later questions use this term | p. 13: Fasa Dokumentasi (stated in the book) |
 1.1.1-v-q07 | keep | Why comments are written | Checks the reason, not only the steps | p. 13: Fasa Dokumentasi (stated in the book) |
 1.1.1-v-q08 | keep | Writing a comment of several lines | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (stated in the book) |
-1.1.1-v-q09 | optional | Who reads the user guide | Choosing the right document is the skill of this standard | p. 13: Fasa Dokumentasi (stated in the book) | Could be sharper. The other options are jokes, such as hackers. Use other people who work with a program.
+1.1.1-v-q18 | rewritten | Who is the main reader of the User Guide? | Shows that students understand the idea, not only the words | p. 22: Fasa Dokumentasi (page of the closest question in this level) |
 1.1.1-v-q10 | keep | What only the library document holds | Choosing the right document is the skill of this standard | p. 22: Fasa Dokumentasi (stated in the book) |
 1.1.1-v-q11 | keep | Choosing a comment for each line | Choosing the right document is the skill of this standard | p. 14: Fasa Dokumentasi (book method, new case) |
 1.1.1-v-q12 | keep | Why the information differs | Checks the reason, not only the steps | p. 14: Fasa Dokumentasi (stated in the book) |
@@ -95,10 +97,10 @@
 1.1.2-q02 | keep | Techniques in the testing phase | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
 1.1.2-q03 | keep | Library document or user guide | Choosing the right document is the skill of this standard | p. 22: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
 1.1.2-q04 | keep | Input, process and output lines | Reporting each phase is the skill of this standard | p. 20: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
-1.1.2-q05 | optional | Analysis phase or coding phase | Reporting each phase is the skill of this standard | p. 20: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Could be sharper. Names the chapter summary, and one card is a task, not a technique. Remove the mention and change that card.
+1.1.2-q18 | rewritten | Computational thinking techniques are reported in every phase. Sort each report by its phase. | Shows that students understand the idea, not only the words | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (page of the closest question in this level) |
 1.1.2-q06 | keep | What reporting means | Later questions use this term | p. 18: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
 1.1.2-q08 | rewritten | The difference between two formulas | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
-1.1.2-q09 | optional | What to check in variables | Reporting each phase is the skill of this standard | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) | Could be sharper. The other options are jokes, such as the brand of the mouse. Use other real checks.
+1.1.2-q19 | rewritten | Lina's group tests the part of the code that declares the variables. Choose THREE important things to check. | Students compare cases and choose correctly | p. 21: Pelaporan Penggunaan Teknik Pemikiran Komputasional (page of the closest question in this level) |
 1.1.2-q10 | keep | Software for writing reports | Reporting each phase is the skill of this standard | p. 24: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
 1.1.2-q11 | keep | What students learn from reporting | Checks the reason, not only the steps | p. 18: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
 1.1.2-q12 | keep | What goes under abstraction | Reporting each phase is the skill of this standard | p. 19: Pelaporan Penggunaan Teknik Pemikiran Komputasional (stated in the book) |
@@ -110,7 +112,7 @@
 1.1.3-q01 | keep | The order of the five phases | Knowing what each phase does is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
 1.1.3-q02 | keep | Ordering a water tank project | Applying the phases to a project is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
 1.1.3-q03 | keep | Ordering a testing checklist | Applying the phases to a project is the skill of this standard | p. 12: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
-1.1.3-q04 | optional | Ordering a book weight project | Applying the phases to a project is the skill of this standard | p. 2: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) | Beyond the book. Mentions loops, which this chapter does not use. Use a plain calculation.
+1.1.3-q19 | new | A mini project calculates the total weight of books with the formula total = number of books × weight of one book.... | Students use the method on a new case | p. 12: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (page of the closest question in this level) |
 1.1.3-q05 | keep | Ordering how Python is installed | Choosing the right document is the skill of this standard | p. 16: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
 1.1.3-q08 | keep | The aim of Hour of Code | Later questions use this term | p. 23: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (stated in the book) |
 1.1.3-q09 | keep | Skipping the first two phases | Checks the reason, not only the steps | p. 3: Projek Mini Berdasarkan Fasa Pembangunan Atur Cara (book method, new case) |
